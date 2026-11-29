@@ -485,6 +485,50 @@ test("a keyword grant names a keyword in capitals", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/keywords/0/keyword must match pattern "^[^a-z]*[A-Z0-9][^a-z]*$"`));
 });
 
+test("a rule can take keywords and abilities away and give another in their place", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).removes = { keywords: [{ keyword: "INFANTRY", to: "bearer" }], abilities: [{ ability: "Deadly Demise D3", to: "bearer" }] };
+  (given.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOUNTED", to: "bearer" }];
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
+});
+
+test("a rule never takes away and gives the same ability to the same recipient", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).removes = { abilities: [{ ability: (given.fields.grants.abilities[0] as { ability: string }).ability, to: (given.fields.grants.abilities[0] as { to: string }).to }] };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).some((e) => e.startsWith(`ability:${OATH.id} facts/removes/abilities/0 takes away`)));
+});
+
+test("a rule never takes away and gives the same keyword to the same recipient", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).removes = { keywords: [{ keyword: "MOBILE", to: "unit" }] };
+  (given.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOBILE", to: "unit" }];
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/removes/keywords/0 takes away MOBILE from the unit and gives it`));
+});
+
+test("an attachment list can replace the bearer's own", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { units: ["Inceptor Squad"], replaces: true };
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
+});
+
+test("an attachment can hold only while the bearer has some keywords", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { units: ["Neurogaunts"], bearerKeywords: ["INFANTRY"] };
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
+});
+
+test("a bearer's keywords limit no attachment without units", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { substitutes: ["Tactical Squad"], bearerKeywords: ["INFANTRY"] };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/attachment must have property units when property bearerKeywords is present`));
+});
+
+test("an attachment list replaces nothing without units", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { substitutes: ["Tactical Squad"], replaces: true };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/attachment must have property units when property replaces is present`));
+});
+
 test("a keyword grant goes to the bearer, the leader or the unit, never to some models", () => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOBILE", to: "models" }];
