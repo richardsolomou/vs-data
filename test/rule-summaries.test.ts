@@ -511,6 +511,18 @@ test("an attachment list can replace the bearer's own", () => {
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
 });
 
+test("an attachment can hold only while the bearer has some keywords", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { units: ["Neurogaunts"], bearerKeywords: ["INFANTRY"] };
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
+});
+
+test("a bearer's keywords limit no attachment without units", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { substitutes: ["Tactical Squad"], bearerKeywords: ["INFANTRY"] };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/attachment must have property units when property bearerKeywords is present`));
+});
+
 test("an attachment list replaces nothing without units", () => {
   const given = structuredClone(EFFECTS);
   (given.fields as Record<string, unknown>).attachment = { substitutes: ["Tactical Squad"], replaces: true };
