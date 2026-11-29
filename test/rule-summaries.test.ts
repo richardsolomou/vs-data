@@ -531,10 +531,30 @@ test("a reading cannot let a player apply more choices together than it has", ()
   assert.ok(picking({ max: 3 }).includes(`ability:${OATH.id} facts/combat/readings/0/picks/max is past its choices`));
 });
 
-test("a reading without choices lets a player apply none together", () => {
+// As Combat Drugs where only its Move drug is shown: no choice to calculate, two to show, and up to two at once.
+const showing = (picks: unknown, reading: Record<string, unknown>) => {
+  const given = structuredClone(EFFECTS);
+  const shown = { choices: ["Hypex", "Adrenalight"].map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] })), default: 0 };
+  given.fields.combat.readings[0] = { ...reading, shown, picks, roles: ["attacker"] } as (typeof given.fields.combat.readings)[0];
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a reading with no choices to calculate can let a player apply up to a number of the choices it shows", () => {
+  assert.deepEqual(showing({ max: 2 }, { choices: [], default: 0 }), []);
+});
+
+test("a reading that only shows its choices can say how many apply together", () => {
+  assert.deepEqual(showing({ max: 2 }, {}), []);
+});
+
+test("a reading cannot let a player apply more shown choices together than it shows", () => {
+  assert.ok(showing({ max: 3 }, { choices: [], default: 0 }).includes(`ability:${OATH.id} facts/combat/readings/0/picks/max is past its choices`));
+});
+
+test("a reading with neither choices nor shown choices lets a player apply none together", () => {
   const given = structuredClone(EFFECTS);
   (given.fields.combat.readings[1] as Record<string, unknown>).picks = { max: 2 };
-  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/combat/readings/1 must have property choices when property picks is present`));
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/combat/readings/1 must match a schema in anyOf`));
 });
 
 // Blessings of Khorne as single options with picks: each option a chip can explain.
