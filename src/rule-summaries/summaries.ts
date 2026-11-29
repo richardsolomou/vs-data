@@ -104,7 +104,7 @@ function factsShape(kind: SummaryKind, data: SummaryData): string {
 }
 
 type Choices = { choices: { conditions: { kind: string }[]; effects: Record<string, unknown>[]; option?: string }[]; default: number };
-type CombatFacts = { readings: (Partial<Choices> & { shown?: Choices | null; fallback?: Choices })[]; trees: ({ reading: number } | { yes: number; no: number })[][]; contexts: Record<string, number> };
+type CombatFacts = { readings: (Partial<Choices> & { shown?: Choices | null; fallback?: Choices; picks?: { max: number } })[]; trees: ({ reading: number } | { yes: number; no: number })[][]; contexts: Record<string, number> };
 
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {
@@ -114,6 +114,9 @@ function combatErrors(combat: CombatFacts): string[] {
     ...(r.shown ? [[`readings/${i}/shown`, r.shown] as const] : []),
     ...(r.fallback ? [[`readings/${i}/fallback`, r.fallback] as const] : []),
   ]);
+  combat.readings.forEach((r, i) => {
+    if (r.picks && r.choices && r.picks.max > r.choices.length) errors.push(`readings/${i}/picks/max is past its choices`);
+  });
   for (const [at, set] of sets) {
     if (set.default > set.choices.length) errors.push(`${at}/default is past its choices`);
     set.choices.forEach((c, j) => {

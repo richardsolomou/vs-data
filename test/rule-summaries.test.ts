@@ -511,6 +511,32 @@ test("an attachment list can replace the bearer's own", () => {
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
 });
 
+// As Blessings of Khorne: each blessing once, and up to two of them applied together.
+const picking = (picks: unknown, options = ["Martial Excellence", "Warp Blades"]) => {
+  const given = structuredClone(EFFECTS);
+  given.fields.combat.readings[0] = {
+    choices: options.map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] })),
+    default: 0,
+    picks,
+    roles: ["attacker"],
+  } as (typeof given.fields.combat.readings)[0];
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a reading can let a player apply up to a number of its choices together", () => {
+  assert.deepEqual(picking({ max: 2 }), []);
+});
+
+test("a reading cannot let a player apply more choices together than it has", () => {
+  assert.ok(picking({ max: 3 }).includes(`ability:${OATH.id} facts/combat/readings/0/picks/max is past its choices`));
+});
+
+test("a reading without choices lets a player apply none together", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.combat.readings[1] as Record<string, unknown>).picks = { max: 2 };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/combat/readings/1 must have property choices when property picks is present`));
+});
+
 test("an attachment can hold only while the bearer has some keywords", () => {
   const given = structuredClone(EFFECTS);
   (given.fields as Record<string, unknown>).attachment = { units: ["Neurogaunts"], bearerKeywords: ["INFANTRY"] };
