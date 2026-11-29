@@ -1626,6 +1626,11 @@
               "required": [
                 "multiply"
               ]
+            },
+            {
+              "required": [
+                "divide"
+              ]
             }
           ],
           "properties": {
@@ -1690,6 +1695,10 @@
               "type": "integer",
               "minimum": 2
             },
+            "divide": {
+              "type": "integer",
+              "minimum": 2
+            },
             "per": {
               "$ref": "#/$defs/per-models"
             },
@@ -1714,8 +1723,17 @@
               },
               "then": {
                 "not": {
-                  "required": [
-                    "multiply"
+                  "anyOf": [
+                    {
+                      "required": [
+                        "multiply"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "divide"
+                      ]
+                    }
                   ]
                 },
                 "properties": {
