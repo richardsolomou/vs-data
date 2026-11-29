@@ -13,7 +13,7 @@
   "data": {
     "ruleType": "detachment-rule",
     "group": "Shadowkeepers",
-    "summary": "While an **ADEPTUS CUSTODES** unit of yours is in range of an [objective](vsdata:core-rule/objectives) and is not a **MONSTER** or **VEHICLE** unit, melee attacks against it whose S is greater than its T get -1 to [Wound](vsdata:core-rule/wound-rolls).\n\n**Favoured Ka'tah: Kaptaris**: as an extra effect of [Kaptaris](vsdata:ability/adeptus-custodes.martial-katah), you can pick an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit. That enemy unit takes a [Battle-shock roll](vsdata:core-rule/battle-shock) at -1. Each enemy unit can be picked for this only once per phase.",
+    "summary": "While an **ADEPTUS CUSTODES** unit of yours is in range of an [objective](vsdata:core-rule/objectives) and is not a **MONSTER** or **VEHICLE** unit, melee attacks against it whose S is greater than its T get -1 to [Wound](vsdata:core-rule/wound-rolls).",
     "citations": [
       {
         "type": "app",
@@ -202,24 +202,18 @@
               "strengthGreaterThanTargetToughness": true
             },
             "woundRollSubtract": 1
-          },
-          "favouredKatah": {
-            "katah": "Kaptaris",
-            "armyRule": "Martial Ka'tah",
-            "additionalEffect": {
-              "optional": true,
-              "select": {
-                "side": "enemy",
-                "count": 1,
-                "engagedWithYourUnit": true
-              },
-              "battleShockRoll": {
-                "subtract": 1
-              },
-              "sameEnemyUnitMaxPerPhase": 1
-            }
           }
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
       }
     }
   }

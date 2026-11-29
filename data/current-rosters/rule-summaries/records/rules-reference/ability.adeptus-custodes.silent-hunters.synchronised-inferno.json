@@ -24,7 +24,12 @@
       ],
       "turn": "own"
     },
-    "summary": "In your [Shooting phase](vsdata:core-rule/shooting-phase), when 1 of your **WITCHSEEKERS** units is picked to shoot, use it on that unit. Its ranged attacks that have **[[TORRENT]](vsdata:weapon-ability/torrent)** also gain **[[BLAST 1]](vsdata:weapon-ability/blast)**.",
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **WITCHSEEKERS** units is **selected to shoot**.",
+      "target": "That **WITCHSEEKERS** unit.",
+      "effect": "The unit's ranged attacks with **[[TORRENT]](vsdata:weapon-ability/torrent)** get **[[BLAST 1]](vsdata:weapon-ability/blast)**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **WITCHSEEKERS** units is **selected to shoot**.\n\n**Target:** That **WITCHSEEKERS** unit.\n\n**Effect:** The unit's ranged attacks with **[[TORRENT]](vsdata:weapon-ability/torrent)** get **[[BLAST 1]](vsdata:weapon-ability/blast)**.",
     "citations": [
       {
         "type": "app",
@@ -73,6 +78,22 @@
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "TORRENT",
+                      "weaponAbility": "BLAST 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
               "roles": [
                 "attacker"
               ]
@@ -126,6 +147,14 @@
           }
         },
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "blast"
+          },
           {
             "kind": "weapon-ability",
             "id": "torrent"

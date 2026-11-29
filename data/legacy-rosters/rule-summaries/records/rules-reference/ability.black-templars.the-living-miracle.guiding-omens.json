@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.the-living-miracle.guiding-omens",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "The Living Miracle",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.the-living-miracle"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHAMPION** model.\n\nAs the first battle round begins, you can give the bearer up to three of these abilities, which it keeps until the battle ends:\n\n- **Instrument of the God-Emperor**: usable once in the battle across your army, as the bearer's unit is picked to fight during [either player's Fight phase](vsdata:core-rule/fight-phase) while in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy **CHARACTER** unit, the bearer's melee attacks can get **[[DEVASTATING WOUNDS]](vsdata:weapon-ability/devastating-wounds)**\n- **Foreseen Paths of the Unholy**: -3\" to the detection range of the bearer's unit\n- **Vision of Momentous Brutality**: +2 A for melee attacks by the bearer\n- **Augury of Retribution**: **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)** for melee attacks against the bearer's unit\n- **Omen of Sacred Intervention**: the Heroic Intervention Stratagem costs 1CP less used on the bearer's unit\n- **Harbinger of Judgement**: whenever an enemy unit in Engagement Range of the bearer, not a **MONSTER** or **VEHICLE** unit, is picked to [fall back](vsdata:core-rule/fall-back), roll a D6; on a 2+, it takes D6 [mortal wounds](vsdata:core-rule/mortal-wounds)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "outsideLimit": true,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "BLACK TEMPLARS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "black-templars.emperors-champion"
+                }
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "The Living Miracle",
+          "effects": [
+            {
+              "trigger": {
+                "timing": "start-of-first-battle-round"
+              },
+              "chooseUpTo": 3,
+              "duration": "rest-of-battle",
+              "options": [
+                "Instrument of the God-Emperor",
+                "Foreseen Paths of the Unholy",
+                "Vision of Momentous Brutality",
+                "Augury of Retribution",
+                "Omen of Sacred Intervention",
+                "Harbinger of Judgement"
+              ],
+              "values": {
+                "detectionRangeInches": -3,
+                "meleeAttacksDelta": 2,
+                "heroicInterventionCpModifier": -1,
+                "harbinger": {
+                  "roll": "D6",
+                  "min": 2,
+                  "mortalWounds": "D6"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

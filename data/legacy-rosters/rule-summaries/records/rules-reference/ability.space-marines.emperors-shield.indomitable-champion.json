@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.emperors-shield.indomitable-champion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Emperor’s Shield",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.emperors-shield"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES TERMINATOR** model.\n\nOn the bearer's first death, roll a D6 as the phase ends. On a 2+, it returns to the battlefield at the nearest spot to its last position outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit, with 3 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TERMINATOR"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Emperor’s Shield",
+          "effects": [
+            {
+              "limit": "first-time-destroyed",
+              "trigger": {
+                "event": "bearer-destroyed"
+              },
+              "roll": "D6",
+              "at": "end-of-phase",
+              "onRoll": {
+                "min": 2,
+                "effect": {
+                  "kind": "set-back-up",
+                  "placement": "closest-to-where-destroyed",
+                  "notInEngagementRange": true,
+                  "woundsRemaining": 3
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

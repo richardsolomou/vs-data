@@ -13,7 +13,7 @@
   },
   "data": {
     "ruleType": "army-rule",
-    "summary": "For a **NECRONS** [Army Faction](vsdata:core-rule/select-army-faction), **Reanimation Protocols** activates as your [Command phase](vsdata:core-rule/command-phase) finishes. It applies to your units on the battlefield that have the ability. The unit gets D3 wounds to restore. Resolve them singly. Heal a model that has a missing wound first. If the surviving models are unwounded and the unit is under Starting Strength, bring back a destroyed model with one wound. Continue while there are wounds to restore and the unit can benefit.",
+    "summary": "With **NECRONS** as your [Army Faction](vsdata:core-rule/select-army-faction), as [your Command phase](vsdata:core-rule/command-phase) ends, each unit of yours on the battlefield that has this ability reanimates D3 wounds through its Reanimation Protocols. For every wound it reanimates:\n\n- if any of its models has lost wounds, pick one of them; that model regains a lost wound\n- otherwise, if the unit is under its **Starting Strength**, a destroyed model returns to the unit with a single wound left\n\nOnce the unit is back to its **Starting Strength** and none of its models has lost wounds, nothing more happens.",
     "citations": [
       {
         "type": "app",
@@ -74,7 +74,17 @@
             }
           ],
           "repeat": "one-wound-at-a-time-until-pool-spent-or-unit-restored"
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          }
+        ]
       }
     }
   }

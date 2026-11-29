@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.hammer-of-avernii.medusan-roar-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4 · 2 Sep 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hammer of Avernii",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.hammer-of-avernii"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nWhile an enemy unit that is not a **MONSTER** or **VEHICLE** unit is up to 6\" from the bearer, whenever its Battle-shock test fails, its controlling player removes one of its models as destroyed. Once per battle, on such a failed test, you can have D3 of its models destroyed that way instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Hammer of Avernii",
+          "effects": [
+            {
+              "aura": true,
+              "select": {
+                "side": "enemy",
+                "excludeKeywords": [
+                  "MONSTER",
+                  "VEHICLE"
+                ],
+                "withinInchesOfBearer": 6
+              },
+              "trigger": {
+                "event": "fails-battle-shock-test"
+              },
+              "modelsDestroyed": 1,
+              "chosenBy": "controlling-player",
+              "oncePerBattleInstead": {
+                "modelsDestroyed": "D3"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

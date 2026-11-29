@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.repulsor.stabilised-disembarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4 · 2 Sep 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Repulsor",
+    "summary": "During [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes its shooting, if it targeted this **TRANSPORT** with any of its attacks, units [embarked](vsdata:core-rule/embarking) in this **TRANSPORT** can [disembark](vsdata:core-rule/disembarking). Their models can then be placed on the battlefield anywhere wholly within 6\" of the **TRANSPORT**, but none of them can end up in an enemy unit's [Engagement Range](vsdata:core-rule/engagement-range).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Repulsor",
+          "effects": [
+            {
+              "kind": "disembark",
+              "when": {
+                "turn": "opponent",
+                "phase": "shooting",
+                "trigger": "after an enemy unit selected to shoot has shot"
+              },
+              "condition": {
+                "anyAttacksTargetedThisTransport": true
+              },
+              "optional": true,
+              "recipients": "embarked-units",
+              "placement": {
+                "anywhereOnBattlefield": true,
+                "whollyWithinInchesOfThisTransport": 6,
+                "notWithinEngagementRangeOfEnemyUnits": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

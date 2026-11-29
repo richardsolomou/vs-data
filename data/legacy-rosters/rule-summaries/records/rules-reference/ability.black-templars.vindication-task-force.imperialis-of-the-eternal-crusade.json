@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.vindication-task-force.imperialis-of-the-eternal-crusade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Vindication Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.vindication-task-force"
+    },
+    "summary": "Bearer: an **ANCIENT** model.\n\nWhenever an enemy unit declares a charge against the bearer's unit, that Charge roll gets -2, which does not add to any other negative modifier on it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ANCIENT"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Vindication Task Force",
+          "effects": [
+            {
+              "trigger": {
+                "event": "enemy-targets-bearers-unit-with-charge"
+              },
+              "roll": "charge",
+              "modifier": -2,
+              "cumulativeWithOtherNegativeModifiers": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

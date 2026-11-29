@@ -36,7 +36,12 @@
         }
       ]
     },
-    "summary": "Use it in your opponent's Shooting phase or either player's Fight phase, right after an enemy unit selects its targets. Pick 1 **ADEPTUS ASTARTES** unit of yours that it targeted. Until the attacking unit finishes, attacks aimed at your unit get -1 AP.",
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit [selects its targets](vsdata:core-rule/select-targets).",
+      "target": "An **ADEPTUS ASTARTES** unit of yours that the enemy unit picked as a target of its attacks.",
+      "effect": "Attacks against the unit get -1 AP until the enemy unit finishes attacking."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit [selects its targets](vsdata:core-rule/select-targets).\n\n**Target:** An **ADEPTUS ASTARTES** unit of yours that the enemy unit picked as a target of its attacks.\n\n**Effect:** Attacks against the unit get -1 AP until the enemy unit finishes attacking.",
     "citations": [
       {
         "type": "app",
@@ -249,7 +254,21 @@
             }
           ],
           "duration": "until-that-enemy-unit-has-attacked"
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-targets"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
       }
     }
   }

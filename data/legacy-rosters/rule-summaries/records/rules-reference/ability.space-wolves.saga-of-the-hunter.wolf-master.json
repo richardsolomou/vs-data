@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.saga-of-the-hunter.wolf-master",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Saga of the Hunter",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-wolves.saga-of-the-hunter"
+    },
+    "summary": "Bearer: a **SPACE WOLVES** model.\n\nIn [your Command phase](vsdata:core-rule/command-phase), pick a **SPACE WOLVES** unit of yours up to 9\" from the bearer. Its models' teeth and claws, and their Tyrnak and Fenrir, get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 5,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "SPACE WOLVES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Saga of the Hunter",
+          "effects": [
+            {
+              "trigger": {
+                "turn": "own",
+                "phase": "command"
+              },
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "SPACE WOLVES"
+                ],
+                "withinInchesOfBearer": 9
+              },
+              "duration": "your-next-command-phase",
+              "weapons": [
+                "teeth and claws",
+                "Tyrnak and Fenrir"
+              ],
+              "weaponAbility": "LETHAL HITS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

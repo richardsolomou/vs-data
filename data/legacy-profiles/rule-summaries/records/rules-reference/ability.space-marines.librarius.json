@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.librarius",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.5 · 2 Oct 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.7.0, data build 963, released 2026-09-30",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "Each of your **ADEPTUS ASTARTES PSYKER** units that has this ability is rated at psyker level 1 or above, as that unit's abilities state. Each [psychic ability](vsdata:core-rule/psychic-abilities) is rated at psychic level 1 or above, as its name states.\n\nIn each [battle round](vsdata:core-rule/the-battle-round), an **ADEPTUS ASTARTES PSYKER** unit of yours can use psychic abilities whose psychic levels add up to no more than its psyker level. For example, a psyker level 3 unit could use 3 level 1 abilities, a level 1 ability and a level 2 ability, or a level 3 ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.7.0",
+        "dataBuild": 963,
+        "releaseDate": "2026-09-30"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "army-rule",
+          "appliesTo": {
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
+              "PSYKER"
+            ],
+            "requiresAbility": "Librarius"
+          },
+          "psykerLevel": {
+            "minimum": 1,
+            "statedIn": "unit-abilities"
+          },
+          "psychicLevel": {
+            "minimum": 1,
+            "statedIn": "ability-name"
+          },
+          "effects": [
+            {
+              "kind": "psychic-ability-budget",
+              "per": "battle-round",
+              "budget": "psyker-level",
+              "costPerAbility": "psychic-level",
+              "constraint": "total-psychic-level-at-most-psyker-level"
+            }
+          ],
+          "example": {
+            "psykerLevel": 3,
+            "allowedCombinations": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

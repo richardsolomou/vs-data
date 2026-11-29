@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.companions-of-vehemence.oathbound-exemplar",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Companions of Vehemence",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.companions-of-vehemence"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES INFANTRY** model.\n\nThe bearer's unit gets +1 to Advance rolls. If the mission pack uses Actions, that unit can still start an Action the same turn it Advances.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Companions of Vehemence",
+          "effects": [
+            {
+              "appliesTo": "bearers-unit",
+              "roll": "advance",
+              "modifier": 1
+            },
+            {
+              "condition": {
+                "missionPackHasActions": true
+              },
+              "appliesTo": "bearers-unit",
+              "permission": "start-action-after-advancing"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

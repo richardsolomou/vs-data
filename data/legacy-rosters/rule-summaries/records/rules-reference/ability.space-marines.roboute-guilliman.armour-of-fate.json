@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.roboute-guilliman.armour-of-fate",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Roboute Guilliman",
+    "summary": "After this model is **destroyed** for the first time, roll a D6 as the phase ends. On a 3+, return it to the battlefield with 6 wounds left, as near as possible to the place it was destroyed and outside the [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Roboute Guilliman",
+          "trigger": {
+            "event": "this-model-destroyed",
+            "occurrence": "first"
+          },
+          "effects": [
+            {
+              "kind": "return-to-battlefield",
+              "roll": "D6",
+              "success": "3+",
+              "timing": "end-of-phase",
+              "placement": "as-close-as-possible-not-in-engagement-range",
+              "woundsRemaining": 6
+            }
+          ]
+        }
+      }
+    }
+  }
+}

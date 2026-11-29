@@ -6,14 +6,14 @@ Every summary is original wording, checked against the official sources it cites
 
 | Category | Active entries | Records | Unresolved |
 | --- | --- | --- | --- |
-| `rules-reference` | 7,027 | 6,726 | 301 |
+| `rules-reference` | 7,164 | 6,870 | 294 |
 | `mission-rules` | 285 | 285 | 0 |
 
-6,258 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02; 593 records that no app row carries cite only the dated Games Workshop page that prints it. 160 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 960 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 17 records rest on a reading the sources leave open and carry an `interpretation` flag.
+6,394 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02; 599 records that no app row carries cite only the dated Games Workshop page that prints it. 162 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 966 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 17 records rest on a reading the sources leave open and carry an `interpretation` flag.
 
-Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 859 Enhancements carry their eligibility and 197 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 2672, `grants` 372, `weaponAbilities` 125, `reminder` 2096, `reserves` 1, `invulnerableSave` 116, `upgradesWeapon` 20, `givenWeapon` 5, `roster` 29, `options` 13, `attachment` 55, `references` 1018 (4,255 records with at least one). 100 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
+Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 905 Enhancements carry their eligibility and 197 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 2686, `grants` 374, `weaponAbilities` 127, `reminder` 2099, `reserves` 1, `invulnerableSave` 120, `upgradesWeapon` 20, `givenWeapon` 5, `roster` 29, `options` 13, `attachment` 55, `references` 3631 (4,275 records with at least one). 103 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
 
-The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,048 units with roster definitions (1,321 wargear options), 1,109 stat lines and 5,126 weapon profiles, and the `legacy-rosters` points snapshot of 1,047 units, 270 Detachments and 863 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it, and names the 224 cards it prints that this version publishes no record for in `stratagemsUnlisted` and `enhancementsUnlisted`. 859 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 357 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `legacy-rosters-legends` snapshot, the costs of 347 of them from the Munitorum Field Manual's Legends section. 343 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (37 of them with options left out, listed below), and their weapon profiles name that wargear. 62 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 13 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `legacy-rosters-extra` and `legacy-rosters-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields. In this release 4 Crucible or promotional datasheets the check did not prove have only an entry for their abilities, with no roster definition, stat lines or weapon profiles; all are listed below. A characteristic another of these units' choices changes is a gap.
+The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,048 units with roster definitions (1,321 wargear options), 1,109 stat lines and 5,126 weapon profiles, and the `legacy-rosters` points snapshot of 1,047 units, 270 Detachments and 907 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it, and names the 175 cards it prints that this version publishes no record for in `stratagemsUnlisted` and `enhancementsUnlisted`. 905 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 357 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `legacy-rosters-legends` snapshot, the costs of 347 of them from the Munitorum Field Manual's Legends section. 343 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (36 of them with options left out, listed below), and their weapon profiles name that wargear. 64 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 13 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `legacy-rosters-extra` and `legacy-rosters-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields. In this release 2 Crucible or promotional datasheets the check did not prove have only an entry for their abilities, with no roster definition, stat lines or weapon profiles; all are listed below. A characteristic another of these units' choices changes is a gap.
 
 The `mission-packs` category holds the [mission pack](../../../docs/mission-packs.md) Chapter Approved 2026-2027, built from the app build's mission tables: 5 force dispositions, 6 deployments, 45 layouts, 25 primary missions, 18 secondary cards and 6 twists. Award criteria and twist effects are the summaries above. Each member lists its app ID, in the catalogue's alias form, as `aliases`.
 
@@ -461,10 +461,12 @@ No official source in reach prints their base size, so their stat lines carry a 
 - `orks.squiggoth`
 - `orks.ufthak-blackhawk`
 
-### No base size: datasheets neither the app nor the guide in force sizes (5)
+### No base size: datasheets neither the app nor the guide in force sizes (7)
 
 The app build prints no base size and the guide dated before the cutoff does not list them, so their stat lines carry a `no-source` gap.
 
+- `chaos-daemons.daemonic-charioteer`
+- `chaos-daemons.immortal-champion`
 - `imperial-agents.enthroned-agent`
 - `imperial-agents.martial-agent`
 - `necrons.triarchal-overseer`
@@ -484,7 +486,7 @@ The app build prints no base size and the guide dated before the cutoff does not
 
 ## Absent
 
-32 abilities that saved rosters name on a datasheet this version's official sources do not print them on are entries with `absent: true`, no record and, where no other entry holds it, the rosters' ID as an alias.
+30 abilities that saved rosters name on a datasheet this version's official sources do not print them on are entries with `absent: true`, no record and, where no other entry holds it, the rosters' ID as an alias.
 
 - `ability` `blood-angels.blood-angels-captain.rites-of-battle`
 - `ability` `blood-angels.death-company-marines-with-jump-packs.attached-unit`
@@ -502,14 +504,12 @@ The app build prints no base size and the guide dated before the cutoff does not
 - `ability` `space-marines.captain-in-gravis-armour.rites-of-battle`
 - `ability` `space-marines.captain-in-phobos-armour.rites-of-battle`
 - `ability` `space-marines.captain-in-terminator-armour.rites-of-battle`
-- `ability` `space-marines.captain-on-bike.swift-assault`
 - `ability` `space-marines.captain-with-jump-pack.rites-of-battle`
 - `ability` `space-marines.chaplain-in-terminator-armour.recitation-of-faith`
 - `ability` `space-marines.company-heroes.ancient-banner`
 - `ability` `space-marines.eliminator-squad.mark-the-target`
 - `ability` `space-marines.gladiator-reaper.rotating-death`
 - `ability` `space-marines.gladiator-valiant.ferocious-assault`
-- `ability` `space-marines.impulsor.assault-vehicle`
 - `ability` `space-marines.infiltrator-squad.infiltrator-comms-array`
 - `ability` `space-marines.invader-atvs.outrider-escort`
 - `ability` `space-marines.invictor-tactical-warsuit.combat-support`
@@ -1068,14 +1068,6 @@ Active entries without a record, by reason. An entry with several reasons is lis
 - `ability` `core.sustained-hits-1-non-monster-vehicle`
 - `ability` `core.sustained-hits-2-non-monster-vehicle`
 
-### The summary links to a weapon profile, which has no catalogue entry yet (5)
-
-- `ability` `deathwatch.black-spear-task-force.dragonfire-rounds`
-- `ability` `deathwatch.black-spear-task-force.kraken-rounds`
-- `ability` `space-marines.blade-of-ultramar.armour-of-antoninus`
-- `ability` `space-marines.gladius-task-force.artificer-armour`
-- `ability` `space-wolves.saga-of-the-great-wolf.grimnars-command`
-
 ### The rule's text differs between the factions that share it (4)
 
 - `ability` `space-marines.gladiator-lancer.aquilon-optics.shared`
@@ -1083,11 +1075,14 @@ Active entries without a record, by reason. An entry with several reasons is lis
 - `ability` `space-marines.repulsor-executioner.transport.shared`
 - `ability` `space-marines.repulsor.transport.shared`
 
-### A datasheet the app does not carry whose choices the roster definition format does not yet reproduce exactly: an entry for its abilities and its faction's (4)
+### No official source dated before the update's cutoff prints the rule's text (2)
+
+- `ability` `space-marines.vanguard-veteran-squad.storm-shield`
+- `ability` `space-marines.victrix-honour-guard.honour-guard-of-macragge`
+
+### A datasheet the app does not carry whose choices the roster definition format does not yet reproduce exactly: an entry for its abilities and its faction's (2)
 
 - `unit` `aeldari-2.ghost-warrior`
-- `unit` `chaos-daemons.daemonic-charioteer`
-- `unit` `chaos-daemons.immortal-champion`
 - `unit` `necrons.hyperscientist`
 
 ## Wargear options left out
@@ -1148,7 +1143,6 @@ Options a source gives that are not stated: from the app build, structures the r
 - `space-wolves.wolf-guard-pack-leader-in-terminator-armour`: option not typed: its choices did not read as wargear (Legends PDF)
 - `space-wolves.wolf-guard-pack-leader-with-jump-pack`: option not typed: its choices did not read as wargear (Legends PDF)
 - `space-wolves.wolf-guard-pack-leader`: option not typed: its choices did not read as wargear (Legends PDF)
-- `space-wolves.wolf-guard`: option not typed: its wording is none of the typed forms (Legends PDF)
 - `tau-empire.commander-in-crisis-battlesuit`: option not typed: its choices did not read as wargear (Legends PDF)
 - `tau-empire.commander-in-crisis-battlesuit`: option not typed: its choices did not read as wargear (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)

@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.uriel-ventris.master-of-the-fleet",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Uriel Ventris",
+    "summary": "During [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), if this model is in your army, pick a **PHOBOS**, **GRAVIS** or **TACTICUS** **ADEPTUS ASTARTES INFANTRY** unit of yours. That unit gets [Deep Strike](vsdata:core-ability/deep-strike).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Uriel Ventris",
+          "condition": {
+            "armyIncludesThisModel": true
+          },
+          "effects": [
+            {
+              "kind": "select",
+              "when": {
+                "step": "declare-battle-formations"
+              },
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "entity": "unit",
+                "keywordsAny": [
+                  "PHOBOS",
+                  "GRAVIS",
+                  "TACTICUS"
+                ],
+                "keywordsAll": [
+                  "ADEPTUS ASTARTES",
+                  "INFANTRY"
+                ]
+              },
+              "effect": {
+                "kind": "grant-ability",
+                "ability": "Deep Strike"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

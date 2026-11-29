@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.ynnari-venom.transport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ynnari Venom",
+    "summary": "This model's [transport capacity](vsdata:core-rule/transport-capacity) is 6, for models from these units only: **YVRAINE**, **THE VISARCH**, **YNNARI ARCHON**, **YNNARI SUCCUBUS**, **YNNARI INCUBI**, **YNNARI KABALITE WARRIORS** or **YNNARI WYCHES**.\n\nAhead of the battle, as [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, you can pick a **YNNARI KABALITE WARRIORS** or **YNNARI WYCHES** unit of yours not yet split. If you do, split it into 2 units with as near equal a share of its models as you can, and note which models make up each one. One of the 2 units has to begin the battle [embarked](vsdata:core-rule/embarking) in this **TRANSPORT**, and the remaining one can begin embarked in a different **TRANSPORT** or be set up as a unit of its own.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Ynnari Venom",
+          "transport": {
+            "capacity": 6,
+            "passengerUnits": [
+              "YVRAINE",
+              "THE VISARCH",
+              "YNNARI ARCHON",
+              "YNNARI SUCCUBUS",
+              "YNNARI INCUBI",
+              "YNNARI KABALITE WARRIORS",
+              "YNNARI WYCHES"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "split-unit",
+              "when": {
+                "step": "declare-battle-formations",
+                "point": "start"
+              },
+              "optional": true,
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "units": [
+                  "YNNARI KABALITE WARRIORS",
+                  "YNNARI WYCHES"
+                ],
+                "notAlreadySplit": true
+              },
+              "into": 2,
+              "sizes": "as-equal-as-possible",
+              "recordModelsInEachUnit": true,
+              "placement": {
+                "oneUnit": "starts-embarked-in-this-transport",
+                "otherUnit": [
+                  "starts-embarked-in-another-transport",
+                  "deployed-as-separate-unit"
+                ]
+              },
+              "beforeTheBattle": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}
