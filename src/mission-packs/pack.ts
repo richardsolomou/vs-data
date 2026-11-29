@@ -35,7 +35,23 @@ export type NoEnemy = { entity: "model" | "unit"; characteristic: "wounds" | "st
 /** `redraw` shuffles the drawn card back into the deck and draws another; `discard` discards it and draws another. */
 export type WhenDrawn = { action: "redraw" | "discard"; required: boolean; untilRound?: number; ifActive?: string; ifNoEnemy?: NoEnemy };
 export type Secondary = Aliased & { id: string; name: string; source: Source; modes: Mode[]; awards: Award[]; whenDrawn?: OrUnresolved<WhenDrawn> };
-export type Twist = Aliased & { id: string; name: string; source: Source; changesPrimary: boolean; effect: OrUnresolved<{ summary: string }> };
+/** Each `results` entry gives the primary a roll of the die selects; a face in `reroll` is rolled again. */
+export type PrimaryRoll = { die: string; results: { roll: number; primary: string }[]; reroll: number[] };
+/**
+ * The primary a twist gives the players in place of their own: one `shared` card from `candidates`, which they pick by
+ * `agreement` where they agree and by the `roll` otherwise, or the `opponents` card, each player taking the other's.
+ */
+export type PrimaryReplacement =
+  | { players: "both"; with: "shared"; candidates: string[]; choice: { agreement: boolean; roll: PrimaryRoll } }
+  | { players: "both"; with: "opponents" };
+export type Twist = Aliased & {
+  id: string;
+  name: string;
+  source: Source;
+  changesPrimary: boolean;
+  effect: OrUnresolved<{ summary: string }>;
+  replacesPrimary?: PrimaryReplacement;
+};
 /** `perRoundExcludesBattleEnd`: what is scored at the battle end counts against `perBattle` but not `perRound`. */
 export type Cap = OrUnresolved<{ perRound?: number; perBattle?: number; perRoundExcludesBattleEnd?: true }>;
 

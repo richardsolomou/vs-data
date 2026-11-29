@@ -44,7 +44,7 @@ function referenceErrors(pack: MissionPack): string[] {
   const deployments = ids("/deployments", pack.deployments);
   const layouts = new Map(pack.layouts.map((layout) => [layout.id, layout]));
   ids("/layouts", pack.layouts);
-  ids("/primaries", pack.primaries);
+  const primaries = ids("/primaries", pack.primaries);
   const secondaries = ids("/secondaries", pack.secondaries);
   ids("/twists", pack.twists);
   const rounds = isUnresolved(pack.battleRounds) ? null : pack.battleRounds.count;
@@ -91,6 +91,28 @@ function referenceErrors(pack: MissionPack): string[] {
     }
     if (rounds !== null && drawn.untilRound !== undefined && drawn.untilRound > rounds)
       errors.push(`${path}/whenDrawn/untilRound is after the last battle round`);
+  });
+
+  pack.twists.forEach((twist, i) => {
+    const path = `/twists/${i}/replacesPrimary`;
+    const replacement = twist.replacesPrimary;
+    if (!replacement) return;
+    if (!twist.changesPrimary) errors.push(`${path} is on a twist that does not change the primary`);
+    if (replacement.with !== "shared") return;
+    replacement.candidates.forEach((id, j) => known(`${path}/candidates/${j}`, primaries, id, "primary"));
+    const { die, results, reroll } = replacement.choice.roll;
+    results.forEach((result, j) => {
+      if (!replacement.candidates.includes(result.primary)) errors.push(`${path}/choice/roll/results/${j}/primary "${result.primary}" is not a candidate`);
+    });
+    replacement.candidates.forEach((id, j) => {
+      if (!results.some((result) => result.primary === id)) errors.push(`${path}/candidates/${j} "${id}" has no roll result`);
+    });
+    const faces = [...results.map((result) => result.roll), ...reroll];
+    for (let face = 1; face <= Number(die.slice(1)); face++) {
+      const given = faces.filter((f) => f === face).length;
+      if (given !== 1) errors.push(`${path}/choice/roll gives face ${face} of the ${die} ${given ? "more than one result" : "no result"}`);
+    }
+    if (faces.some((face) => face > Number(die.slice(1)))) errors.push(`${path}/choice/roll gives a result for a face the ${die} does not have`);
   });
   return errors;
 }

@@ -14,16 +14,21 @@ A mission-pack record describes what a player decides and scores in one pack: fo
 | `deployments`, `layouts` | Stable battlefield references. A layout lists the deployments it can be played with. |
 | `primaries` | Primary missions. Each `pairing` names a `friendly` and `opposition` disposition and the deployments and layouts the pairing allows. A primary may also name a stable `detachment` ID; one chosen by detachment, as in Combat Patrol, has no pairings, and its battlefield is any layout with a deployment that layout permits. Each pairing or detachment maps to at most one primary in a pack. |
 | `secondaries` | Secondary cards, the `modes` (`fixed`, `tactical`) they can be played in, their awards, and an optional `whenDrawn` swap, whose `action` is `redraw` (shuffle the drawn card back into the deck and draw another) or `discard` (discard it and draw another): `required` or optional, limited to rounds up to `untilRound`, to while the card `ifActive` names is active, or to while no enemy model or unit on the battlefield has at least `ifNoEnemy.min` of `ifNoEnemy.characteristic` (`wounds` for a model, `starting-strength` for a unit). |
-| `twists` | Optional battle-wide changes, flagged `changesPrimary` when they rewrite primary scoring. |
+| `twists` | Optional battle-wide changes, flagged `changesPrimary` when they rewrite primary scoring. A twist that gives the players another primary in place of their own says which in `replacesPrimary`. |
 | `aliases` | On dispositions, deployments, layouts, primaries, secondaries and twists: other IDs of the same member, such as those another data source uses. |
 
 An award is `vp` scored `once` or for `each` occurrence, up to an optional `max`, limited to some `modes`, and in an optional `exclusive` group. Awards on one card add up, except that one claim per exclusive group is allowed at a moment: a group holds every tier of an objective a player can score only one of, the lowest included. `criterion` is a short summary in original wording. Apps show it for players to confirm; it is not machine-checkable.
 
 A window is the end of a named `phase`, the end of a `turn` (`own`, `opponent`, `any`), or `battle-end`, optionally limited to `rounds`. `orBattleEnd` on an opponent's-turn window also opens it at the battle end when this player took the last turn, because the opponent's next turn never comes. A battle-end moment with `drawnLastTurn: false`, for a card drawn before that last turn, keeps it closed; without the field it opens. A rule that scores in the command phase but at turn end in the final round is two windows with complementary round ranges.
 
+`replacesPrimary` names the `players` it applies to (`both`) and what each of them plays `with`:
+
+- `opponents`: each player takes the other player's primary in place of their own.
+- `shared`: both players play the same one of the `candidates`, primary IDs of the pack. Where `choice.agreement` is true and the players agree on a candidate, they play it; otherwise they roll `choice.roll.die`, whose `results` give the primary each face selects, and roll again on a face in `reroll`. Every face of the die has exactly one result or re-roll, and every candidate has a result.
+
 Any of `battleRounds`, `battleReady`, each cap, an award's `criterion`, each window, `whenDrawn`, and a twist's `effect` can be `{ "unresolved": "<what is missing>" }`. The validator lists each gap by JSON pointer. `scoreCard` refuses claims outside every resolved window and reports an unresolved window or cap as unenforced, rather than assuming a value.
 
-`validatePack` also checks that IDs are unique in each section and that pairings, layouts, and redraws name existing dispositions, deployments, layouts, and cards. It checks that each layout in a pairing permits one of the pairing's deployments, that award modes are modes the card can be played in, and that round ranges fit the battle.
+`validatePack` also checks that IDs are unique in each section and that pairings, layouts, and redraws name existing dispositions, deployments, layouts, and cards. It checks that each layout in a pairing permits one of the pairing's deployments, that award modes are modes the card can be played in, and that round ranges fit the battle. It checks that a primary replacement is on a twist flagged `changesPrimary`, that its candidates are the pack's primaries, and that its roll covers every face once and every candidate.
 
 ## In catalogue releases
 
@@ -39,7 +44,7 @@ Store the rules version with the pack, card, twist, layout and deployment IDs. W
 
 ## Fixtures and checks
 
-[fixtures/mission-packs/synthetic-pack.json](../fixtures/mission-packs/synthetic-pack.json) is an invented pack. Its names and numbers are made up, and it uses four battle rounds so tests show the count is read rather than assumed. It exercises disposition pairings, a final-round window change, per-each awards with a maximum, round, battle, and fixed-card caps, mode-limited and exclusive awards, the battle-end fallback with and without draw history, redraws, and four unresolved parts. [synthetic-cases.json](../fixtures/mission-packs/synthetic-cases.json) is a matching set of reference cases, including cap cases. [test/mission-packs.test.ts](../test/mission-packs.test.ts) runs both and the reference errors with `pnpm test`.
+[fixtures/mission-packs/synthetic-pack.json](../fixtures/mission-packs/synthetic-pack.json) is an invented pack. Its names and numbers are made up, and it uses four battle rounds so tests show the count is read rather than assumed. It exercises disposition pairings, a final-round window change, per-each awards with a maximum, round, battle, and fixed-card caps, mode-limited and exclusive awards, the battle-end fallback with and without draw history, redraws, a shared and an exchanged primary replacement, and four unresolved parts. [synthetic-cases.json](../fixtures/mission-packs/synthetic-cases.json) is a matching set of reference cases, including cap cases. [test/mission-packs.test.ts](../test/mission-packs.test.ts) runs both and the reference errors with `pnpm test`.
 
 ## Comparing with another implementation
 
