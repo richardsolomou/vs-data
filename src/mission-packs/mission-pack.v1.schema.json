@@ -348,6 +348,9 @@
               "$ref": "#/$defs/summary"
             }
           },
+          "replacesPrimary": {
+            "$ref": "#/$defs/primaryReplacement"
+          },
           "aliases": {
             "$ref": "#/$defs/aliases"
           }
@@ -735,6 +738,109 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "primaryReplacement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "players",
+            "with",
+            "candidates",
+            "choice"
+          ],
+          "properties": {
+            "players": {
+              "const": "both"
+            },
+            "with": {
+              "const": "shared"
+            },
+            "candidates": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "choice": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "agreement",
+                "roll"
+              ],
+              "properties": {
+                "agreement": {
+                  "type": "boolean"
+                },
+                "roll": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "die",
+                    "results",
+                    "reroll"
+                  ],
+                  "properties": {
+                    "die": {
+                      "type": "string",
+                      "pattern": "^D[1-9][0-9]*$"
+                    },
+                    "results": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "roll",
+                          "primary"
+                        ],
+                        "properties": {
+                          "roll": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "primary": {
+                            "$ref": "#/$defs/id"
+                          }
+                        }
+                      }
+                    },
+                    "reroll": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "players",
+            "with"
+          ],
+          "properties": {
+            "players": {
+              "const": "both"
+            },
+            "with": {
+              "const": "opponents"
+            }
+          }
+        }
+      ]
     }
   }
 }

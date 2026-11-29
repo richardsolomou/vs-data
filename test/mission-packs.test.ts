@@ -37,6 +37,14 @@ const broken: [string, (p: any) => void, string][] = [
   ["a window after the last round", (p) => (p.primaries[0].awards[0].windows[1].rounds = { from: 5 }), "/primaries/0/awards/0/windows/1/rounds is after the last battle round"],
   ["a card that redraws on itself", (p) => (p.secondaries[1].whenDrawn.ifActive = "watchful-eye"), "/secondaries/1/whenDrawn/ifActive cannot name the card itself"],
   ["a repeated deployment id", (p) => (p.deployments[1].id = "split-field"), `/deployments/1/id repeats "split-field"`],
+  ["a primary replacement on a twist that keeps the primary", (p) => (p.twists[2].changesPrimary = false), "/twists/2/replacesPrimary is on a twist that does not change the primary"],
+  ["a replacement candidate the pack lacks", (p) => (p.twists[2].replacesPrimary.candidates[1] = "take-and-hold"), `/twists/2/replacesPrimary/candidates/1 names unknown primary "take-and-hold"`],
+  ["a roll result outside the candidates", (p) => (p.twists[2].replacesPrimary.choice.roll.results[0].primary = "take-and-hold"), `/twists/2/replacesPrimary/choice/roll/results/0/primary "take-and-hold" is not a candidate`],
+  ["a candidate no roll gives", (p) => (p.twists[2].replacesPrimary.choice.roll.results[1].primary = "hold-the-line"), `/twists/2/replacesPrimary/candidates/1 "last-stand" has no roll result`],
+  ["a die face with no result", (p) => (p.twists[2].replacesPrimary.choice.roll.reroll = []), "/twists/2/replacesPrimary/choice/roll gives face 3 of the D3 no result"],
+  ["a die face with two results", (p) => p.twists[2].replacesPrimary.choice.roll.reroll.push(2), "/twists/2/replacesPrimary/choice/roll gives face 2 of the D3 more than one result"],
+  ["a result for a face the die lacks", (p) => (p.twists[2].replacesPrimary.choice.roll.reroll = [3, 4]), "/twists/2/replacesPrimary/choice/roll gives a result for a face the D3 does not have"],
+  ["a shared replacement without candidates", (p) => delete p.twists[2].replacesPrimary.candidates, "/twists/2/replacesPrimary must match exactly one schema in oneOf"],
   ["a phase-end window without a phase", (p) => delete p.primaries[0].awards[0].windows[0].phase, "/primaries/0/awards/0/windows/0 must match exactly one schema in oneOf"],
 ];
 
