@@ -9,7 +9,7 @@ The [example profiles](../fixtures/datasheet-profiles/README.md) show how these 
 | Kind | `data` | Meaning |
 | --- | --- | --- |
 | `unit-profile` | `unit`, optional `models`, the unit characteristics, optional `gaps` | One stat line. With neither `models` nor a model gap, it describes every model of the unit. |
-| `weapon-profile` | `unit`, `wargear`, the weapon characteristics, optional `keywords` and `gaps` | One stat line of a weapon as this unit's datasheet prints it. A weapon with several modes has one profile per mode, all naming the same `wargear`. |
+| `weapon-profile` | `unit`, `wargear`, the weapon characteristics, optional `keywords`, `onlyAgainst` and `gaps` | One stat line of a weapon as this unit's datasheet prints it. A weapon with several modes has one profile per mode, all naming the same `wargear`. A profile with `onlyAgainst` may be used only against a target that holds at least one of those keywords, as a Hunter profile limited to MONSTER and VEHICLE targets; a reader picks another profile of the weapon against any other target. |
 | `attachment` | `unit`, optional `leads`, `supports`, `conditional`, `withAnotherLeader`, `joins`, `insteadOf`, `capacity` and `gaps` | The units this unit may join as a Leader (`leads`) or as a support attachment (`supports`) in any roster, those it may join only in some rosters (`conditional`), and the rules described under [attachment rules](#attachment-rules). |
 | `transport-profile` | `unit`, `capacity` or a capacity gap, optional `firingDeck` | The transport's alternative loads, passenger allowances, exceptions and equipment-dependent capacities, and its Firing Deck. |
 

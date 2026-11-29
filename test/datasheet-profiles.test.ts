@@ -99,6 +99,10 @@ const nameWargear = (id: Release, recs: CatalogueRecord[], profile: string, warg
   entry(id, "weapon-profile", profile).references!.push({ kind: "wargear", id: wargear });
 };
 
+test("a weapon profile may apply only against targets with some keywords", () => {
+  assert.deepEqual(errors((_, recs) => (record(recs, "weapon-profile", `${WARDENS}.ember-rifle`).data.onlyAgainst = ["MONSTER", "VEHICLE"])), []);
+});
+
 test("a weapon profile may name wargear included by a bundle its unit offers", () => {
   assert.deepEqual(errors((id, recs) => nameWargear(id, recs, LORD_STAFF, "synthetic.ember-maul")), []);
 });
