@@ -120,7 +120,9 @@ function combatErrors(combat: CombatFacts): string[] {
     ...(r.fallback ? [[`readings/${i}/fallback`, r.fallback] as const] : []),
   ]);
   combat.readings.forEach((r, i) => {
-    if (r.picks && r.choices && r.picks.max > r.choices.length) errors.push(`readings/${i}/picks/max is past its choices`);
+    // `picks` counts the choices a reading calculates, else, where it has none, the choices it shows.
+    const counted = r.choices?.length ? r.choices : (r.shown?.choices ?? []);
+    if (r.picks && r.picks.max > counted.length) errors.push(`readings/${i}/picks/max is past its choices`);
   });
   const options = new Set(sets.flatMap(([, set]) => set.choices.flatMap((c) => (c.option ? [c.option] : []))));
   for (const option of Object.keys(combat.optionSummaries ?? {})) if (!options.has(option)) errors.push(`optionSummaries/${option} names no option of its readings`);
