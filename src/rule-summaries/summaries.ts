@@ -248,6 +248,18 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
         const combat = facts.fields.combat as CombatFacts | { unresolved: string } | undefined;
         if (combat && !("unresolved" in combat)) errors.push(...combatErrors(combat).map((e) => `${at} facts/combat/${e}`));
+        // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
+        type Given = { keywords?: { keyword: string; to: string }[]; abilities?: { ability: string; to: string }[] };
+        const removes = facts.fields.removes as Given | { unresolved: string } | undefined;
+        const grants = facts.fields.grants as Given | { unresolved: string } | undefined;
+        if (removes && !("unresolved" in removes) && grants && !("unresolved" in grants)) {
+          removes.keywords?.forEach((r, i) => {
+            if (grants.keywords?.some((g) => g.keyword === r.keyword && g.to === r.to)) errors.push(`${at} facts/removes/keywords/${i} takes away ${r.keyword} from the ${r.to} and gives it`);
+          });
+          removes.abilities?.forEach((r, i) => {
+            if (grants.abilities?.some((g) => g.ability === r.ability && g.to === r.to)) errors.push(`${at} facts/removes/abilities/${i} takes away ${r.ability} from the ${r.to} and gives it`);
+          });
+        }
         const modes = ((facts.fields.givenWeapon as { profiles?: { mode?: string }[] } | undefined)?.profiles ?? []).flatMap((p) => (p.mode ? [p.mode] : []));
         for (const mode of new Set(modes.filter((m, i) => modes.indexOf(m) !== i))) errors.push(`${at} facts/givenWeapon names the mode ${mode} twice`);
         // Rules the facts name are references of the record, as its summary links are.
