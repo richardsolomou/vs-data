@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.pedro-kantor.to-the-last",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Pedro Kantor",
+    "summary": "While this model leads a unit, whenever a model of that unit attacks while the unit is under its [Starting Strength](vsdata:core-rule/units-and-models), the attack gets +1 to [Hit](vsdata:core-rule/hit-rolls). If the unit is also **Below Half-strength**, the attack gets +1 to [Wound](vsdata:core-rule/wound-rolls) as well.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Pedro Kantor",
+          "condition": {
+            "leadingAUnit": true
+          },
+          "effects": [
+            {
+              "kind": "modify-roll",
+              "roll": "hit",
+              "modifier": 1,
+              "attacker": "models in the led unit",
+              "condition": {
+                "ledUnit": "below-starting-strength"
+              }
+            },
+            {
+              "kind": "modify-roll",
+              "roll": "wound",
+              "modifier": 1,
+              "attacker": "models in the led unit",
+              "condition": {
+                "ledUnit": "below-half-strength"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

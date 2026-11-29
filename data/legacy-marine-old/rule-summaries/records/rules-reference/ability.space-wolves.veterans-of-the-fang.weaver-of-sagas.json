@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.veterans-of-the-fang.weaver-of-sagas",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4 · 2 Sep 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Veterans of the Fang",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-wolves.veterans-of-the-fang"
+    },
+    "summary": "Bearer: a **WOLF PRIEST** model.\n\nOnce per battle round across your army, during [your Movement phase](vsdata:core-rule/movement-phase), as the bearer's unit starts or ends its move, you can pick one of these, which stops being battle-shocked:\n\n- an **ADEPTUS ASTARTES** unit of yours up to 6\" from the bearer's unit\n- a **GREY HUNTERS** unit of yours up to 18\" from the bearer's unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "SPACE WOLVES"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "space-wolves.wolf-priest"
+                }
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Veterans of the Fang",
+          "effects": [
+            {
+              "limit": "once-per-battle-round-per-army",
+              "trigger": {
+                "turn": "own",
+                "phase": "movement",
+                "event": "bearers-unit-starts-or-ends-move"
+              },
+              "optional": true,
+              "select": {
+                "oneOf": [
+                  {
+                    "side": "friendly",
+                    "keywordsAll": [
+                      "ADEPTUS ASTARTES"
+                    ],
+                    "withinInches": 6
+                  },
+                  {
+                    "side": "friendly",
+                    "keywordsAll": [
+                      "GREY HUNTERS"
+                    ],
+                    "withinInches": 18
+                  }
+                ]
+              },
+              "effect": "no-longer-battle-shocked"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

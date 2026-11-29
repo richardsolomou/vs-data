@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.hammer-of-avernii.spiritus-ferrum",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hammer of Avernii",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.hammer-of-avernii"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nMelee weapons of the bearer get +1 A.\n\nOnce per battle, as any phase begins, you can activate this Enhancement: the melee weapons of every other model of the bearer's unit also get +1 A, until the phase ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Hammer of Avernii",
+          "effects": [
+            {
+              "appliesTo": "bearer",
+              "weapons": "melee",
+              "characteristic": "A",
+              "delta": 1
+            },
+            {
+              "limit": "once-per-battle",
+              "trigger": {
+                "phase": "any",
+                "timing": "start"
+              },
+              "optional": true,
+              "duration": "end-of-phase",
+              "appliesTo": "other-models-in-bearers-unit",
+              "weapons": "melee",
+              "characteristic": "A",
+              "delta": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

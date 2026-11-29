@@ -13,7 +13,7 @@
   "data": {
     "ruleType": "unit-ability",
     "group": "Terminator Squad",
-    "summary": "At battle start, you may give the unit one Teleport Homer token by placing it on the battlefield. Use that token when selecting the unit for the **[Rapid Ingress stratagem](vsdata:ability/core.rapid-ingress)** to save 1 CP. Set the unit up within 3\" of its token and more than 8\" from every enemy unit. Discard the token on use. An enemy unit also removes it by finishing a move 1\" or closer.",
+    "summary": "As the battle begins, you can place a Teleport Homer token on the battlefield for this unit, outside the deployment zone of your opponent. If you do, you can, once per battle, use the [Rapid Ingress](vsdata:ability/core.rapid-ingress) Stratagem on this unit for 0CP, but the unit then has to be placed up to 3\" horizontally from the token and more than 8\" horizontally from every enemy model. After that, the token is removed.",
     "citations": [
       {
         "type": "app",
@@ -32,23 +32,23 @@
             "at": "battle start",
             "optional": true,
             "tokens": 1,
-            "location": "battlefield"
+            "location": "battlefield",
+            "excludedArea": "opponent-deployment-zone"
           },
-          "trigger": "owning unit selected for Rapid Ingress; token available",
-          "cpCostModifier": {
-            "operation": "subtract",
-            "value": 1
+          "grant": {
+            "stratagem": "Rapid Ingress",
+            "target": "this-unit",
+            "cpCost": 0,
+            "requires": "token-set-up"
           },
           "placement": {
-            "subject": "owning unit",
+            "subject": "this-unit",
             "withinInchesOfToken": 3,
-            "outsideInchesOfEnemyUnits": 8
+            "notWithinInchesOfEnemyModels": 8,
+            "measuredHorizontally": true
           },
           "removeToken": [
-            "after use",
-            {
-              "enemyMoveEndsWithinInches": 1
-            }
+            "after use"
           ],
           "titleUsage": {
             "maximum": 1,

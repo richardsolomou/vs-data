@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.hammer-of-avernii.steel-font",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hammer of Avernii",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.hammer-of-avernii"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES TERMINATOR** model.\n\nWhile the bearer leads a unit, that unit regains 1 of its destroyed Bodyguard models at your choice in [your Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TERMINATOR"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Hammer of Avernii",
+          "effects": [
+            {
+              "condition": "bearer-leading-a-unit",
+              "trigger": {
+                "turn": "own",
+                "phase": "command"
+              },
+              "optional": true,
+              "returnDestroyedModels": {
+                "count": 1,
+                "kind": "bodyguard",
+                "to": "led-unit"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.terminator-squad.judgement-of-the-weak",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Terminator Squad",
+    "summary": "Whenever an enemy unit (other than **MONSTERS** and **VEHICLES**) in this unit's [Engagement Range](vsdata:core-rule/engagement-range) makes a [Fall-Back move](vsdata:core-rule/fall-back), every model in that enemy unit takes a [Desperate Escape test](vsdata:core-rule/desperate-escape). Those tests each get -1 if the falling-back unit is [battle-shocked](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Terminator Squad",
+          "trigger": {
+            "event": "engaged-enemy-unit-falls-back",
+            "subject": {
+              "side": "enemy",
+              "excludeKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "withinEngagementRangeOf": "this unit"
+            }
+          },
+          "effects": [
+            {
+              "kind": "desperate-escape-tests",
+              "targets": "all-models-in-falling-back-enemy-unit",
+              "modifierIfBattleShocked": -1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

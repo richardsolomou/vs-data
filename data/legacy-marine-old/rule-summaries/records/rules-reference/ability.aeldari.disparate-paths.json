@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.disparate-paths",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4 · 2 Sep 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "When you [muster your army](vsdata:core-rule/muster-armies), it can contain **HARLEQUINS** units even though they lack **ASURYANI** as a Faction keyword.\n\nUnless a rule says otherwise, neither **HARLEQUINS** nor **YNNARI** can be picked as your [Army Faction](vsdata:core-rule/select-army-faction).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "army-rule",
+          "effects": [
+            {
+              "kind": "army-composition",
+              "when": "muster-armies",
+              "allowUnitsWithKeywordsAny": [
+                "HARLEQUINS"
+              ],
+              "despiteMissingFactionKeyword": "ASURYANI"
+            },
+            {
+              "kind": "army-faction-restriction",
+              "cannotPick": [
+                "HARLEQUINS",
+                "YNNARI"
+              ],
+              "unlessOtherwiseStated": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

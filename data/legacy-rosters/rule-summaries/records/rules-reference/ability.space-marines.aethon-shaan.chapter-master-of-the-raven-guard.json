@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.aethon-shaan.chapter-master-of-the-raven-guard",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Aethon Shaan",
+    "summary": "As [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, if your army contains both **AETHON SHAAN** and **KAYVAAN SHRIKE**, the **KAYVAAN SHRIKE** unit of your army loses [Lone Operative](vsdata:core-ability/lone-operative) and swaps its **CHAPTER MASTER** keyword for **CAPTAIN**, for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Aethon Shaan",
+          "when": {
+            "step": "declare-battle-formations",
+            "point": "start"
+          },
+          "condition": {
+            "armyIncludesAll": [
+              "AETHON SHAAN",
+              "KAYVAAN SHRIKE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "remove-ability",
+              "appliesTo": "KAYVAAN SHRIKE unit",
+              "ability": "Lone Operative",
+              "duration": "rest-of-battle"
+            },
+            {
+              "kind": "replace-keyword",
+              "appliesTo": "KAYVAAN SHRIKE unit",
+              "remove": "CHAPTER MASTER",
+              "add": "CAPTAIN",
+              "duration": "rest-of-battle"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@
   "data": {
     "ruleType": "detachment-rule",
     "group": "Emperor’s Chosen",
-    "summary": "Whenever an **ADEPTUS CUSTODES** unit of yours is picked to attack, its attacks can re-roll a single [Hit roll](vsdata:core-rule/hit-rolls) and a single [Wound roll](vsdata:core-rule/wound-rolls).\n\n**Favoured Ka'tah: Rendax**: as an extra effect of [Rendax](vsdata:ability/adeptus-custodes.martial-katah), you can pick an enemy **MONSTER** or **VEHICLE** unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit and roll a D6. The result sets how many [mortal wounds](vsdata:core-rule/mortal-wounds) the enemy unit takes:\n\n- 1-2: a mortal wound\n- 3-5: D3 mortal wounds\n- 6: 3 mortal wounds",
+    "summary": "Whenever an **ADEPTUS CUSTODES** unit of yours is picked to attack, its attacks can re-roll a single [Hit roll](vsdata:core-rule/hit-rolls) and a single [Wound roll](vsdata:core-rule/wound-rolls).",
     "citations": [
       {
         "type": "app",
@@ -57,75 +57,6 @@
                       }
                     }
                   ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "target-in-engagement-range"
-                    },
-                    {
-                      "kind": "stated",
-                      "label": "Additional effect"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged",
-                        "melee"
-                      ],
-                      "rolls": {
-                        "singleRerolls": [
-                          "hit",
-                          "wound"
-                        ]
-                      }
-                    },
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "targetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ],
-                      "mortalWounds": {
-                        "timing": "before",
-                        "rolls": 1,
-                        "outcomes": [
-                          {
-                            "min": 1,
-                            "max": 2,
-                            "damage": {
-                              "dice": 0,
-                              "sides": 6,
-                              "bonus": 1
-                            }
-                          },
-                          {
-                            "min": 3,
-                            "max": 5,
-                            "damage": {
-                              "dice": 1,
-                              "sides": 3,
-                              "bonus": 0
-                            }
-                          },
-                          {
-                            "min": 6,
-                            "max": 6,
-                            "damage": {
-                              "dice": 0,
-                              "sides": 6,
-                              "bonus": 3
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  ]
                 }
               ],
               "default": 1,
@@ -159,81 +90,6 @@
                         "singleRerolls": [
                           "hit",
                           "wound"
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "ADEPTUS CUSTODES"
-                      ]
-                    },
-                    {
-                      "kind": "target-in-engagement-range"
-                    },
-                    {
-                      "kind": "stated",
-                      "label": "Additional effect"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged",
-                        "melee"
-                      ],
-                      "rolls": {
-                        "singleRerolls": [
-                          "hit",
-                          "wound"
-                        ]
-                      }
-                    },
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "targetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ],
-                      "mortalWounds": {
-                        "timing": "before",
-                        "rolls": 1,
-                        "outcomes": [
-                          {
-                            "min": 1,
-                            "max": 2,
-                            "damage": {
-                              "dice": 0,
-                              "sides": 6,
-                              "bonus": 1
-                            }
-                          },
-                          {
-                            "min": 3,
-                            "max": 5,
-                            "damage": {
-                              "dice": 1,
-                              "sides": 3,
-                              "bonus": 0
-                            }
-                          },
-                          {
-                            "min": 6,
-                            "max": 6,
-                            "damage": {
-                              "dice": 0,
-                              "sides": 6,
-                              "bonus": 3
-                            }
-                          }
                         ]
                       }
                     }
@@ -299,12 +155,6 @@
             "army.many.unknown": 1
           }
         },
-        "references": [
-          {
-            "kind": "core-rule",
-            "id": "mortal-wounds"
-          }
-        ],
         "detail": {
           "kind": "detachment-rule",
           "detachment": "Emperor’s Chosen",
@@ -328,41 +178,18 @@
               "count": 1,
               "optional": true
             }
-          ],
-          "favouredKatah": {
-            "name": "Rendax",
-            "additionalEffect": {
-              "optional": true,
-              "select": {
-                "side": "enemy",
-                "count": 1,
-                "keywordsAny": [
-                  "MONSTER",
-                  "VEHICLE"
-                ],
-                "engagedWith": "your-unit"
-              },
-              "roll": "D6",
-              "results": [
-                {
-                  "from": 1,
-                  "to": 2,
-                  "mortalWounds": 1
-                },
-                {
-                  "from": 3,
-                  "to": 5,
-                  "mortalWounds": "D3"
-                },
-                {
-                  "from": 6,
-                  "to": 6,
-                  "mortalWounds": 3
-                }
-              ]
-            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
           }
-        }
+        ]
       }
     }
   }

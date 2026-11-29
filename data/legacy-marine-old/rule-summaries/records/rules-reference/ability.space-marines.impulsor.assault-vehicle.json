@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.impulsor.assault-vehicle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4 · 2 Sep 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Impulsor",
+    "summary": "Units embarked in this **TRANSPORT** can [disembark](vsdata:core-rule/disembarking) from it even after it made an [Advance move](vsdata:core-rule/advance-move). A unit that disembarks this way is treated as having moved with a [Normal move](vsdata:core-rule/normal-move), and it cannot [declare a charge](vsdata:core-rule/charge-step) for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-transport",
+          "trigger": "source-transport-has-advanced",
+          "permission": {
+            "recipient": "embarked-units",
+            "optional": true,
+            "kind": "disembark"
+          },
+          "requiredOnUse": [
+            {
+              "recipient": "disembarking-unit",
+              "countsAsMove": "normal"
+            },
+            {
+              "recipient": "disembarking-unit",
+              "prohibit": "declare-charge",
+              "duration": "remainder-of-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

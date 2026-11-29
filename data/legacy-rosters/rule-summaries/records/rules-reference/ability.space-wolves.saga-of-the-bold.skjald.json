@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.saga-of-the-bold.skjald",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Saga of the Bold",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-wolves.saga-of-the-bold"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nYou get 1CP whenever one of your **SPACE WOLVES CHARACTER** units achieves a Boast while the bearer is set up on the battlefield.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Saga of the Bold",
+          "effects": [
+            {
+              "trigger": {
+                "event": "friendly-unit-achieves-boast",
+                "keywordsAll": [
+                  "SPACE WOLVES",
+                  "CHARACTER"
+                ]
+              },
+              "condition": {
+                "bearerOnBattlefield": true
+              },
+              "gainCP": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

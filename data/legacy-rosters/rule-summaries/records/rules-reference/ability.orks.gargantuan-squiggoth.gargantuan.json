@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.gargantuan-squiggoth.gargantuan",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Gargantuan Squiggoth",
+    "summary": "Whenever this model moves with a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall-Back move](vsdata:core-rule/fall-back), models other than **TITANIC** ones and terrain features up to 4\" tall do not block it: it can move over them as though they were absent.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Gargantuan Squiggoth",
+          "trigger": {
+            "moves": [
+              "normal",
+              "advance",
+              "fall-back"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "move-through",
+              "appliesTo": "this model",
+              "optional": true,
+              "models": {
+                "excludeKeywords": [
+                  "TITANIC"
+                ]
+              },
+              "terrainFeatures": {
+                "maxHeightInches": 4
+              },
+              "asIfNotThere": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

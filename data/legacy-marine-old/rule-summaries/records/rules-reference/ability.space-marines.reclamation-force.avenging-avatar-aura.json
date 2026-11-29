@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.reclamation-force.avenging-avatar-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.4 · 2 Sep 2026"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.6.0, data build 946, released 2026-09-02",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Reclamation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.reclamation-force"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nAt the Battle-shock step in [your opponent's Command phase](vsdata:core-rule/command-phase), every enemy unit below its Starting Strength that is up to 9\" from the bearer has to test for Battle-shock.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.6.0",
+        "dataBuild": 946,
+        "releaseDate": "2026-09-02"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Reclamation Force",
+          "effects": [
+            {
+              "aura": true,
+              "trigger": {
+                "turn": "opponent",
+                "phase": "command",
+                "step": "battle-shock"
+              },
+              "select": {
+                "side": "enemy",
+                "belowStartingStrength": true,
+                "withinInchesOfBearer": 9
+              },
+              "effect": "must-take-battle-shock-test"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
