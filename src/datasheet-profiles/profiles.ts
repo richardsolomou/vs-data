@@ -43,7 +43,10 @@ export type UnitProfileData = {
   baseSizeSource?: Source;
   gaps?: Gap[];
 };
-/** `skill` is the ballistic or weapon skill; `null` means the weapon makes no hit roll. */
+/**
+ * `skill` is the ballistic or weapon skill; `null` means the weapon makes no hit roll. `onlyAgainst` limits the profile to
+ * targets holding at least one of its keywords.
+ */
 export type WeaponProfileData = {
   unit: string;
   wargear?: string;
@@ -54,6 +57,7 @@ export type WeaponProfileData = {
   armourPenetration?: number;
   damage?: Amount;
   keywords?: string[];
+  onlyAgainst?: string[];
   gaps?: Gap[];
 };
 /**
