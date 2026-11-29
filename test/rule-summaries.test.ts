@@ -537,6 +537,39 @@ test("a reading without choices lets a player apply none together", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/combat/readings/1 must have property choices when property picks is present`));
 });
 
+// Blessings of Khorne as single options with picks: each option a chip can explain.
+const summarising = (optionSummaries: Record<string, string>) => {
+  const given = structuredClone(EFFECTS);
+  given.fields.combat.readings[0] = {
+    choices: ["Martial Excellence", "Warp Blades"].map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] })),
+    default: 0,
+    picks: { max: 2 },
+    roles: ["attacker"],
+  } as (typeof given.fields.combat.readings)[0];
+  (given.fields.combat as Record<string, unknown>).optionSummaries = optionSummaries;
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a reading's single options can each carry a summary, some or all of them", () => {
+  assert.deepEqual(summarising({ "Martial Excellence": "Melee attacks get +1 to Hit.", "Warp Blades": "Melee attacks get +1 to Hit." }), []);
+});
+
+test("an option summary names an option its readings name", () => {
+  assert.ok(summarising({ "Martial Excellence and Warp Blades": "Both apply." }).includes(`ability:${OATH.id} facts/combat/optionSummaries/Martial Excellence and Warp Blades names no option of its readings`));
+});
+
+test("an option summary is not empty", () => {
+  assert.ok(summarising({ "Warp Blades": "" }).includes(`ability:${OATH.id} facts/combat/optionSummaries/Warp Blades must NOT have fewer than 1 characters`));
+});
+
+test("an option summary is summary Markdown", () => {
+  assert.ok(summarising({ "Warp Blades": "**open" }).some((e) => e.startsWith(`ability:${OATH.id} facts/combat/optionSummaries/Warp Blades `)));
+});
+
+test("a rule an option summary links is a reference of the record", () => {
+  assert.ok(summarising({ "Warp Blades": `Works as [Ember Volley](vsdata:ability/${VOLLEY}).` }).includes(`ability:${OATH.id} facts/combat/optionSummaries/Warp Blades names ability:${VOLLEY} but its identity entry does not reference it`));
+});
+
 test("an attachment can hold only while the bearer has some keywords", () => {
   const given = structuredClone(EFFECTS);
   (given.fields as Record<string, unknown>).attachment = { units: ["Neurogaunts"], bearerKeywords: ["INFANTRY"] };

@@ -38,6 +38,11 @@ test("a Stratagem's When part can name any phase", () => {
   assert.deepEqual(styleIssues(stratagem(parts)), []);
 });
 
+test("an option summary is held to the house style", () => {
+  const facts = { format: "vs-data-facts", version: "1", fields: { combat: { optionSummaries: { "Warp Blades": "Melee attacks may re-roll the Hit roll." } } } };
+  assert.deepEqual(styleIssues(ability("Pick a blessing.", { facts })), ["phrasing/may"]);
+});
+
 test("an Enhancement opens with its bearer", () => {
   assert.deepEqual(styleIssues(ability("Limited to an **EMBER HOST** model. The bearer gets +1 OC.", { ruleType: "enhancement" })), ["enhancement-bearer"]);
 });

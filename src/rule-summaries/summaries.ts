@@ -104,7 +104,12 @@ function factsShape(kind: SummaryKind, data: SummaryData): string {
 }
 
 type Choices = { choices: { conditions: { kind: string }[]; effects: Record<string, unknown>[]; option?: string }[]; default: number };
-type CombatFacts = { readings: (Partial<Choices> & { shown?: Choices | null; fallback?: Choices; picks?: { max: number } })[]; trees: ({ reading: number } | { yes: number; no: number })[][]; contexts: Record<string, number> };
+type CombatFacts = {
+  readings: (Partial<Choices> & { shown?: Choices | null; fallback?: Choices; picks?: { max: number } })[];
+  optionSummaries?: Record<string, string>;
+  trees: ({ reading: number } | { yes: number; no: number })[][];
+  contexts: Record<string, number>;
+};
 
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {
@@ -117,6 +122,8 @@ function combatErrors(combat: CombatFacts): string[] {
   combat.readings.forEach((r, i) => {
     if (r.picks && r.choices && r.picks.max > r.choices.length) errors.push(`readings/${i}/picks/max is past its choices`);
   });
+  const options = new Set(sets.flatMap(([, set]) => set.choices.flatMap((c) => (c.option ? [c.option] : []))));
+  for (const option of Object.keys(combat.optionSummaries ?? {})) if (!options.has(option)) errors.push(`optionSummaries/${option} names no option of its readings`);
   for (const [at, set] of sets) {
     if (set.default > set.choices.length) errors.push(`${at}/default is past its choices`);
     set.choices.forEach((c, j) => {
@@ -233,15 +240,17 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       else if (!entry.references?.some((r) => key(r) === key(printed))) errors.push(`${at} prints ${key(printed)} but its identity entry does not reference it`);
     }
     const { summary: text, facts } = summary.data;
+    // A summary may link its own rule's name, which needs no reference.
+    const linked = (where: string, refs: Ref[]) => {
+      for (const ref of refs.filter((r) => key(r) !== at)) {
+        const target = entries.get(key(ref));
+        if (!target || target.retired) errors.push(`${where} names ${key(ref)}, which is not current in the identity release`);
+        else if (!entry.references?.some((r) => key(r) === key(ref))) errors.push(`${where} names ${key(ref)} but its identity entry does not reference it`);
+      }
+    };
     const parsed = parseSummary(text);
     if (!parsed.ok) errors.push(`${at} summary ${parsed.error}`);
-    // A summary may link its own rule's name, which needs no reference.
-    const named = [...(parsed.ok ? links(parsed.blocks) : []), ...((summary.data as FaqData).amends ?? [])].filter((ref) => key(ref) !== at);
-    for (const ref of named) {
-      const target = entries.get(key(ref));
-      if (!target || target.retired) errors.push(`${at} names ${key(ref)}, which is not current in the identity release`);
-      else if (!entry.references?.some((r) => key(r) === key(ref))) errors.push(`${at} names ${key(ref)} but its identity entry does not reference it`);
-    }
+    linked(at, [...(parsed.ok ? links(parsed.blocks) : []), ...((summary.data as FaqData).amends ?? [])]);
     if (facts?.format === "vs-data-facts") {
       const check = checkFacts.get(factsShape(summary.kind, summary.data))!;
       if (facts.version !== "1") errors.push(`${at} facts use vs-data-facts version ${facts.version ?? "(none)"}, not 1`);
@@ -250,7 +259,15 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
         const combat = facts.fields.combat as CombatFacts | { unresolved: string } | undefined;
-        if (combat && !("unresolved" in combat)) errors.push(...combatErrors(combat).map((e) => `${at} facts/combat/${e}`));
+        if (combat && !("unresolved" in combat)) {
+          errors.push(...combatErrors(combat).map((e) => `${at} facts/combat/${e}`));
+          for (const [option, markdown] of Object.entries(combat.optionSummaries ?? {})) {
+            const where = `${at} facts/combat/optionSummaries/${option}`;
+            const parsedOption = parseSummary(markdown);
+            if (!parsedOption.ok) errors.push(`${where} ${parsedOption.error}`);
+            else linked(where, links(parsedOption.blocks));
+          }
+        }
         // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
         type Given = { keywords?: { keyword: string; to: string }[]; abilities?: { ability: string; to: string }[] };
         const removes = facts.fields.removes as Given | { unresolved: string } | undefined;

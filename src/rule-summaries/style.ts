@@ -88,11 +88,22 @@ export function styleIssues(record: StyleRecord): string[] {
   }
   if (data.ruleType === "enhancement" && !text.startsWith("Bearer: ")) issues.push("enhancement-bearer");
   if (data.ruleType === "unit-ability" && DAMAGED_ID.test(record.id.split(".").at(-1)!) && !DAMAGED.test(text)) issues.push("damaged-opening");
-  if (DURATION_FIRST.test(text)) issues.push("duration-first");
-  if (WHOSE_PHASE.test(text)) issues.push("phrasing/whose-phase");
-  const prose = unnamed(apostrophes(data.summary));
-  for (const [name, pattern] of REPLACED) if (pattern.test(prose)) issues.push(`phrasing/${name}`);
-  return issues;
+  // A reading's option summaries are read as the summary is, each in its own right.
+  const options = Object.values((data as { facts?: { fields?: { combat?: { optionSummaries?: Record<string, string> } } } }).facts?.fields?.combat?.optionSummaries ?? {});
+  for (const markdown of [data.summary, ...options]) {
+    let words: string;
+    try {
+      words = apostrophes(plain(markdown));
+    } catch {
+      issues.push("invalid-summary");
+      continue;
+    }
+    if (DURATION_FIRST.test(words)) issues.push("duration-first");
+    if (WHOSE_PHASE.test(words)) issues.push("phrasing/whose-phase");
+    const prose = unnamed(apostrophes(markdown));
+    for (const [name, pattern] of REPLACED) if (pattern.test(prose)) issues.push(`phrasing/${name}`);
+  }
+  return [...new Set(issues)];
 }
 
 export type StyleReport = { checked: number; issues: Record<string, string[]> };
