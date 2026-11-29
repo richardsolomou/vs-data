@@ -552,6 +552,14 @@ test("a weapon characteristic changes one way at a time", () => {
   assert.ok(withEffect({ characteristic: { name: "attacks", add: 1, multiply: 2 } }).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0/characteristic must match exactly one schema in oneOf`));
 });
 
+test("an effect can divide a weapon characteristic", () => {
+  assert.deepEqual(withEffect({ characteristic: { name: "attacks", divide: 2 } }), []);
+});
+
+test("only Attacks and Damage are divided", () => {
+  assert.ok(withEffect({ characteristic: { name: "armour-penetration", divide: 2 } }).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0/characteristic must NOT be valid`));
+});
+
 test("an effect can remove a weapon ability", () => {
   assert.deepEqual(withEffect({ lostWeaponAbility: "HAZARDOUS" }), []);
 });
