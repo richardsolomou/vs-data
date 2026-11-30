@@ -153,6 +153,26 @@ test("transport capacity distinguishes extra pools from alternative loads", () =
   assert.deepEqual(result.profiles.of("transport-profile", WARDENS)[0]?.data.capacity, capacity);
 });
 
+test("an exclusion may refuse models by their Wounds alone", () => {
+  const capacity = { loads: [[transportLoad]], excluded: [{ moreWoundsThan: 3, except: ["Hero"] }] };
+  const id = identity("1.1");
+  const recs = profileRecords("1.1");
+  transport(id, recs, capacity);
+  const result = validateProfiles(id, recs);
+  if (!result.ok) assert.fail(result.errors.join("\n"));
+  assert.deepEqual(result.profiles.of("transport-profile", WARDENS)[0]?.data.capacity, capacity);
+});
+
+test("an exclusion names selectors or a Wounds threshold", () => {
+  const found = errors((id, recs) => transport(id, recs, { loads: [[transportLoad]], excluded: [{ except: ["Hero"] }] }));
+  assert.ok(found.some((e) => e.startsWith(`transport-profile:${WARDENS} data/capacity/excluded/0`)), found.join("\n"));
+});
+
+test("an exclusion's Wounds threshold leaves some passenger out", () => {
+  const found = errors((id, recs) => transport(id, recs, { loads: [[transportLoad]], excluded: [{ moreWoundsThan: 0 }] }));
+  assert.ok(found.some((e) => e.startsWith(`transport-profile:${WARDENS} data/capacity/excluded/0/moreWoundsThan`)), found.join("\n"));
+});
+
 test("conditional capacity can only name gear the transport carries or offers", () => {
   const found = errors((id, recs) => {
     const wargear = "synthetic.ember-staff";

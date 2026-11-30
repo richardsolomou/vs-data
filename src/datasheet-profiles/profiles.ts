@@ -126,7 +126,7 @@ export type TransportProfileData = {
     loads: TransportPool[][];
     /** A pool that replaces the first load's first pool while the transport carries `wargear`, or its unit includes `model`. */
     whenEquipped?: (({ wargear: string; model?: never } | { model: string; wargear?: never }) & { pool: TransportPool })[];
-    excluded?: { selectors: string[]; except?: string[] }[];
+    excluded?: (({ selectors: string[]; moreWoundsThan?: number } | { selectors?: string[]; moreWoundsThan: number }) & { except?: string[] })[];
     space?: { selectors?: string[]; moreWoundsThan?: number; size: number }[];
   };
   /** How many embarked models can shoot as if on the battlefield. */
