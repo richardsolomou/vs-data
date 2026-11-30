@@ -104,7 +104,7 @@ Keyword values are written in capitals. A **selector** is a keyword, keywords pr
 
 **`reserves`**: `exempt: true` when this unit's points do not count towards the Strategic Reserves limit, and `exemptUnits` for the selectors of friendly units whose points do not.
 
-**`movement`**: how the rule changes moves, as a list of entries. Each entry's `kind` decides its other fields, and an entry holds only its own kind's fields. Every entry but `transport` names `to`, who it applies to: the rule's `unit` (with the unit its bearer leads), the `bearer`, the `leader` attached to this unit, or `enemy` units it affects. Any entry can add `recipientKeywords`, selectors the units must match one of, `withinInches` for an aura's or an enemy's distance, and `conditional: true` when a further condition only the summary gives applies.
+**`movement`**: how the rule changes moves, as a list of entries. Each entry's `kind` decides its other fields, and an entry holds only its own kind's fields. Every entry but `transport` names `to`, who it applies to: the rule's `unit` (with the unit its bearer leads), the `bearer`, the `leader` attached to this unit, `friendly` units the rule reaches other than its own, as an aura or a unit it selects does, or `enemy` units it affects. An `extra-move` that lets units disembark at a moment other than just after their transport moves goes `to` the `embarked` units, the units embarked within the rule's TRANSPORT; no other entry goes to them, and they take no `withinInches`. Any entry can add `recipientKeywords`, selectors the units must match one of, `withinInches` for an aura's or an enemy's distance, and `conditional: true` when a further condition only the summary gives applies.
 
 | `kind` | Fields |
 | --- | --- |

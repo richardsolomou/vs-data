@@ -1180,7 +1180,8 @@
                 "unit",
                 "bearer",
                 "leader",
-                "enemy"
+                "enemy",
+                "friendly"
               ]
             },
             "recipientKeywords": {
@@ -1253,7 +1254,8 @@
                 "unit",
                 "bearer",
                 "leader",
-                "enemy"
+                "enemy",
+                "friendly"
               ]
             },
             "recipientKeywords": {
@@ -1305,7 +1307,9 @@
                 "unit",
                 "bearer",
                 "leader",
-                "enemy"
+                "enemy",
+                "friendly",
+                "embarked"
               ]
             },
             "recipientKeywords": {
@@ -1374,25 +1378,50 @@
               ]
             }
           },
-          "if": {
-            "properties": {
-              "when": {
-                "const": "enemy-ended-move-within"
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "when": {
+                    "const": "enemy-ended-move-within"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "enemyWithinInches"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "enemyWithinInches"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "to": {
+                    "const": "embarked"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "move": {
+                    "const": "disembark"
+                  }
+                },
+                "not": {
+                  "required": [
+                    "withinInches"
+                  ]
+                }
               }
             }
-          },
-          "then": {
-            "required": [
-              "enemyWithinInches"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "enemyWithinInches"
-              ]
-            }
-          }
+          ]
         },
         {
           "type": "object",
@@ -1410,7 +1439,8 @@
                 "unit",
                 "bearer",
                 "leader",
-                "enemy"
+                "enemy",
+                "friendly"
               ]
             },
             "recipientKeywords": {
