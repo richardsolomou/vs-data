@@ -132,6 +132,22 @@ A move a datasheet always allows, which an army list needs to know, is `roster.m
 
 A change to a unit's Leadership characteristic is a `combat` effect's `unitStat`, not part of this block.
 
+**`restores`**: destroyed models a rule brings back, outside attacks, as a list of `entries`. Each entry's `kind` is one of:
+
+- `return`: destroyed models return to a unit.
+- `revive`: the rule's own model is set back up after it is destroyed.
+- `new-unit`: a new unit identical to the destroyed one is added to the army.
+
+Wounds a model regains are a `combat` effect's `regainWounds`, not part of this block.
+
+An entry has at most one trigger: `when` (the `phase` and `turn`, with `start: true` for the phase's start rather than any time during it), `after: "kill"` (each time the rule's weapon or attack destroys a model), or `destroyed: true`, which `revive` always has and no other kind does. A Stratagem's entry needs none, as its own **When** applies. `to` is the unit that gets them:
+
+- the rule's `unit`, the unit it is leading (`led-unit`) or the rule's model itself (`self`, for `revive`);
+- one `friendly` unit within `withinInches` of it (`select: "one"` when the player picks one);
+- a Stratagem's `target`, which a `new-unit` always uses.
+
+`recipientKeywords` and `excludedKeywords` narrow that unit as they do in `grants`. A `return` gives `models`, the number or dice of models returned (with `upTo: true` only when the rule says "up to"), or `all: true` when every destroyed model returns, never both. `modelKeywords`, `excludedModelKeywords` and `modelNames` (models named as the rule prints them, such as Geminae Superia) limit which destroyed models can return, and `bodyguard: true` limits them to the Bodyguard models of the unit the rule's model leads. `wounds` is how many wounds a returned or revived model has (`full`, or a number), given only where the rule states it. `conditions` are the conditions a `combat` choice gives under which the entry applies, with one more kind only this block has: `below-starting-strength`, the receiving unit is below its Starting Strength. `roll.min` is the D6 result needed (a `revive` on a 2+), `limit` is `once-per-phase` (a value only this block has), `once-per-turn`, `once-per-round` or `once-per-battle`, and `instead` lists a different count under further `conditions`, such as a larger return for a BATTLELINE unit.
+
 **`coreStratagems`**: what a rule changes about using the Fire Overwatch or Heroic Intervention Stratagem, as a list of entries. Each names the `stratagem` (`fire-overwatch` or `heroic-intervention`) and its `target`: the rule's `unit` as the Stratagem's target, or a `selected-enemy` unit the rule selects. An entry holds only the changes its rule makes, and at least one:
 
 | Field | Meaning |
