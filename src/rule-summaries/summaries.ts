@@ -260,6 +260,12 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       else {
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
+        // A threshold a condition makes better is a lower roll.
+        const core = facts.fields.coreStratagems as { hitsOn?: number; hitsOnInstead?: { hitsOn: number } }[] | { unresolved: string } | undefined;
+        if (Array.isArray(core))
+          core.forEach((e, i) => {
+            if (e.hitsOn !== undefined && e.hitsOnInstead && e.hitsOnInstead.hitsOn >= e.hitsOn) errors.push(`${at} facts/coreStratagems/${i}/hitsOnInstead is no better than hitsOn`);
+          });
         const combat = facts.fields.combat as CombatFacts | { unresolved: string } | undefined;
         if (combat && !("unresolved" in combat)) {
           errors.push(...combatErrors(combat).map((e) => `${at} facts/combat/${e}`));

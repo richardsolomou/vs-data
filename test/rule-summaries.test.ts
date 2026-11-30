@@ -564,6 +564,62 @@ test("a unit below its own Starting Strength is a restores condition only", () =
   assert.ok(restoresErrors(elsewhere).includes(`ability:${OATH.id} facts/battleShock/tests/2/conditions/0 must match exactly one schema in oneOf`));
 });
 
+const CORE_STRATAGEMS = {
+  format: "vs-data-facts",
+  version: "1",
+  fields: {
+    coreStratagems: [
+      { stratagem: "fire-overwatch", target: "unit", hitsOn: 5, hitsOnInstead: { hitsOn: 4, conditions: [{ kind: "on-objective" }] } },
+      { stratagem: "fire-overwatch", target: "unit", cp: { set: 0 }, otherUses: "ignored", limit: "turn", armyLimit: true, perTarget: "turn", conditions: [{ kind: "leading" }], more: true },
+      { stratagem: "heroic-intervention", target: "unit", cp: { add: -1 }, otherUses: "uncounted", limit: "battle-round", optional: true },
+      { stratagem: "fire-overwatch", target: "selected-enemy", denied: true, withinInches: 6, excludedKeywords: ["MONSTER", "VEHICLE"] },
+    ],
+  },
+};
+const coreStratagemErrors = (change: (entries: Record<string, unknown>[]) => void) => {
+  const facts = structuredClone(CORE_STRATAGEMS);
+  change(facts.fields.coreStratagems as Record<string, unknown>[]);
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+};
+// Whether the schema rejects an entry of the block itself, not the block as unknown.
+const rejectsEntry = (errs: string[]) => errs.some((e) => e.includes(`ability:${OATH.id} facts/coreStratagems/`));
+
+test("a core Stratagems block gives what a rule changes about Fire Overwatch and Heroic Intervention", () => {
+  assert.deepEqual(coreStratagemErrors(() => {}), []);
+});
+
+test("only Fire Overwatch has a hit threshold", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[2]!, { hitsOn: 5 }))));
+});
+
+test("a core Stratagem entry changes something", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => (e[0] = { stratagem: "fire-overwatch", target: "unit" }))));
+});
+
+test("a rule that keeps an enemy unit from a Stratagem denies it", () => {
+  assert.ok(coreStratagemErrors((e) => delete e[3]!.denied).includes(`ability:${OATH.id} facts/coreStratagems/3 must have required property 'denied'`));
+});
+
+test("only an enemy unit is denied a Stratagem", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[0]!, { denied: true }))));
+});
+
+test("a threshold instead comes with the threshold it replaces", () => {
+  assert.ok(coreStratagemErrors((e) => delete e[0]!.hitsOn).includes(`ability:${OATH.id} facts/coreStratagems/0 must have property hitsOn when property hitsOnInstead is present`));
+});
+
+test("a threshold instead is a better roll than the threshold", () => {
+  assert.ok(coreStratagemErrors((e) => Object.assign(e[0]!, { hitsOn: 4, hitsOnInstead: { hitsOn: 5, conditions: [{ kind: "on-objective" }] } })).includes(`ability:${OATH.id} facts/coreStratagems/0/hitsOnInstead is no better than hitsOn`));
+});
+
+test("a CP change sets the cost or adds to it, not both", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[1]!, { cp: { set: 0, add: -1 } }))));
+});
+
+test("an army-wide limit has a limit", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => delete e[1]!.limit)));
+});
+
 test("a combat reading's trees and contexts point at entries that exist", () => {
   const broken = structuredClone(EFFECTS);
   broken.fields.combat.trees[0]![2] = { reading: 2 } as never;
@@ -1053,4 +1109,22 @@ test("only an extra move goes to embarked units", () => {
 
 test("a move a rule gives friendly units is not one roster.movement states", () => {
   assert.deepEqual(moving([{ kind: "allows", to: "friendly", move: "advance", then: ["charge"], withinInches: 6 }], { movement: ["advance-and-charge"] }), []);
+});
+
+const splitting = (splitsUnit: unknown) => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).roster = { splitsUnit };
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a rule can split one unit at Declare Battle Formations, so half of it starts embarked", () => {
+  assert.deepEqual(splitting({ selectors: ["EMBER WARRIORS", "CINDER SQUAD"], unsplitOnly: true, oneHalfKeeps: ["Ashen Banner"] }), []);
+});
+
+test("a unit split names the units it can split", () => {
+  assert.ok(splitting({ unsplitOnly: true }).includes(`ability:${OATH.id} facts/roster/splitsUnit must have required property 'selectors'`));
+});
+
+test("a unit split states a bar on units already split only as true", () => {
+  assert.ok(splitting({ selectors: ["EMBER WARRIORS"], unsplitOnly: false }).includes(`ability:${OATH.id} facts/roster/splitsUnit/unsplitOnly must be equal to constant`));
 });
