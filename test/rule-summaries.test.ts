@@ -670,6 +670,43 @@ test("a grant can go to the units the player picks as the battle begins", () => 
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = picked)), []);
 });
 
+test("a grant can go to the units the player picks at a moment of the battle, until the next pick", () => {
+  const picked = structuredClone(EFFECTS);
+  Object.assign(picked.fields.grants.abilities[0] as Record<string, unknown>, { picked: { timing: { at: "round-start", turn: "any" } }, conditional: true });
+  (picked.fields.grants as Record<string, unknown>).keywords = [
+    { keyword: "MOBILE", to: "unit", recipientKeywords: ["INFANTRY"], picked: { count: 2, timing: { at: "phase-start", phase: "command", turn: "own" } }, conditional: true },
+  ];
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = picked)), []);
+});
+
+test("a pick's moment belongs to its pick, never to the grant alone", () => {
+  const timed = structuredClone(EFFECTS);
+  Object.assign(timed.fields.grants.abilities[0] as Record<string, unknown>, { timing: { at: "round-start", turn: "any" }, conditional: true });
+  const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = timed));
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must NOT have additional properties`), found.join("\n"));
+});
+
+test("a grant can hold only under a named option of its rule", () => {
+  const chosen = structuredClone(EFFECTS);
+  Object.assign(chosen.fields.grants.abilities[0] as Record<string, unknown>, { option: "Shrouding Veil", conditional: true });
+  (chosen.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOBILE", to: "unit", option: "Swift Stride", conditional: true }];
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = chosen)), []);
+});
+
+test("a grant under a named option is conditional", () => {
+  const chosen = structuredClone(EFFECTS);
+  (chosen.fields.grants.abilities[0] as Record<string, unknown>).option = "Shrouding Veil";
+  const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = chosen));
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must have property conditional when property option is present`), found.join("\n"));
+});
+
+test("a keyword grant under a named option is conditional", () => {
+  const chosen = structuredClone(EFFECTS);
+  (chosen.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOBILE", to: "unit", option: "Swift Stride" }];
+  const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = chosen));
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/keywords/0 must have property conditional when property option is present`), found.join("\n"));
+});
+
 test("a picked grant names how many units, not none", () => {
   const picked = structuredClone(EFFECTS);
   (picked.fields.grants.abilities[0] as Record<string, unknown>).picked = { count: 0 };
