@@ -949,3 +949,21 @@ test("only an extra move goes to embarked units", () => {
 test("a move a rule gives friendly units is not one roster.movement states", () => {
   assert.deepEqual(moving([{ kind: "allows", to: "friendly", move: "advance", then: ["charge"], withinInches: 6 }], { movement: ["advance-and-charge"] }), []);
 });
+
+const splitting = (splitsUnit: unknown) => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).roster = { splitsUnit };
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a rule can split one unit at Declare Battle Formations, so half of it starts embarked", () => {
+  assert.deepEqual(splitting({ selectors: ["EMBER WARRIORS", "CINDER SQUAD"], unsplitOnly: true, oneHalfKeeps: ["Ashen Banner"] }), []);
+});
+
+test("a unit split names the units it can split", () => {
+  assert.ok(splitting({ unsplitOnly: true }).includes(`ability:${OATH.id} facts/roster/splitsUnit must have required property 'selectors'`));
+});
+
+test("a unit split states a bar on units already split only as true", () => {
+  assert.ok(splitting({ selectors: ["EMBER WARRIORS"], unsplitOnly: false }).includes(`ability:${OATH.id} facts/roster/splitsUnit/unsplitOnly must be equal to constant`));
+});
