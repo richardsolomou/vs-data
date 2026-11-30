@@ -282,14 +282,16 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             if (grants.abilities?.some((g) => g.ability === r.ability && g.to === r.to)) errors.push(`${at} facts/removes/abilities/${i} takes away ${r.ability} from the ${r.to} and gives it`);
           });
         }
-        // A datasheet's standing permission is roster.movement's; a movement entry never states the same move again.
-        type Moves = { kind: string; move?: string; then?: string[]; when?: string }[];
+        // A datasheet's standing permission is roster.movement's; a movement entry never states the same move again for the
+        // units the rule is on. One that gives the move to other units, as an aura or an attached leader, is no repeat.
+        type Moves = { kind: string; to?: string; move?: string; then?: string[]; when?: string }[];
         const standing = (facts.fields.roster as { movement?: string[] } | undefined)?.movement ?? [];
         const movement = facts.fields.movement as Moves | { unresolved: string } | undefined;
         if (Array.isArray(movement)) {
           movement.forEach((m, i) => {
             const states =
-              m.kind === "allows" && m.move === "advance" && m.then?.includes("charge") ? "advance-and-charge"
+              m.to !== "unit" && m.to !== "bearer" ? undefined
+              : m.kind === "allows" && m.move === "advance" && m.then?.includes("charge") ? "advance-and-charge"
               : m.kind === "extra-move" && m.move === "surge" && m.when === "after-enemy-shooting" ? "surge-after-enemy-shooting"
               : undefined;
             if (states && standing.includes(states)) errors.push(`${at} facts/movement/${i} states ${states}, which facts/roster/movement already states`);

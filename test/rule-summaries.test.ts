@@ -925,3 +925,27 @@ test("a rule states advancing and charging once, in roster.movement or as a move
 test("a rule states a surge after enemy shooting once, in roster.movement or as an extra move", () => {
   assert.ok(moving([{ kind: "extra-move", to: "unit", move: "surge", distance: 6, when: "after-enemy-shooting" }], { movement: ["surge-after-enemy-shooting"] }).includes(`ability:${OATH.id} facts/movement/0 states surge-after-enemy-shooting, which facts/roster/movement already states`));
 });
+
+test("a movement entry can reach friendly units in range", () => {
+  assert.deepEqual(moving([{ kind: "roll", to: "friendly", roll: "charge", modifier: 1, recipientKeywords: ["EMBER INFANTRY"], withinInches: 6 }]), []);
+});
+
+test("an extra move can let embarked units disembark", () => {
+  assert.deepEqual(moving([{ kind: "extra-move", to: "embarked", move: "disembark", when: "movement-phase-end", turn: "opponent" }]), []);
+});
+
+test("only a disembark move goes to embarked units", () => {
+  assert.ok(moving([{ kind: "extra-move", to: "embarked", move: "normal", when: "movement-phase-end" }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("embarked units take no distance from the rule's unit", () => {
+  assert.ok(moving([{ kind: "extra-move", to: "embarked", move: "disembark", when: "movement-phase-end", withinInches: 6 }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("only an extra move goes to embarked units", () => {
+  assert.ok(moving([{ kind: "roll", to: "embarked", roll: "charge", modifier: 1 }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("a move a rule gives friendly units is not one roster.movement states", () => {
+  assert.deepEqual(moving([{ kind: "allows", to: "friendly", move: "advance", then: ["charge"], withinInches: 6 }], { movement: ["advance-and-charge"] }), []);
+});
