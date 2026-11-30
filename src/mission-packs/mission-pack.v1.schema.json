@@ -356,6 +356,190 @@
           }
         }
       }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "source",
+          "card",
+          "starts",
+          "units",
+          "limit",
+          "completes",
+          "gives"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "card": {
+            "$ref": "#/$defs/id"
+          },
+          "starts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "phase",
+              "turn"
+            ],
+            "properties": {
+              "phase": {
+                "$ref": "#/$defs/phase"
+              },
+              "turn": {
+                "$ref": "#/$defs/turn"
+              },
+              "at": {
+                "const": "start"
+              },
+              "fromRound": {
+                "type": "integer",
+                "minimum": 2
+              }
+            }
+          },
+          "units": {
+            "if": {
+              "type": "object",
+              "required": [
+                "unresolved"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/unresolved"
+            },
+            "else": {
+              "$ref": "#/$defs/summary"
+            }
+          },
+          "limit": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "per": {
+                "enum": [
+                  "phase",
+                  "turn",
+                  "battle"
+                ]
+              },
+              "apart": {
+                "enum": [
+                  "objective",
+                  "terrain-area"
+                ]
+              }
+            }
+          },
+          "completes": {
+            "type": "object",
+            "required": [
+              "at"
+            ],
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "at"
+                ],
+                "properties": {
+                  "at": {
+                    "const": "immediately"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "at",
+                  "phase",
+                  "turn"
+                ],
+                "properties": {
+                  "at": {
+                    "const": "phase-end"
+                  },
+                  "phase": {
+                    "$ref": "#/$defs/phase"
+                  },
+                  "turn": {
+                    "$ref": "#/$defs/turn"
+                  },
+                  "next": {
+                    "const": true
+                  },
+                  "orBattleEnd": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "at",
+                  "turn"
+                ],
+                "properties": {
+                  "at": {
+                    "const": "turn-end"
+                  },
+                  "turn": {
+                    "$ref": "#/$defs/turn"
+                  }
+                }
+              }
+            ]
+          },
+          "condition": {
+            "if": {
+              "type": "object",
+              "required": [
+                "unresolved"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/unresolved"
+            },
+            "else": {
+              "$ref": "#/$defs/summary"
+            }
+          },
+          "gives": {
+            "if": {
+              "type": "object",
+              "required": [
+                "unresolved"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/unresolved"
+            },
+            "else": {
+              "$ref": "#/$defs/summary"
+            }
+          },
+          "restricted": {
+            "const": true
+          },
+          "aliases": {
+            "$ref": "#/$defs/aliases"
+          }
+        }
+      }
     }
   },
   "$defs": {

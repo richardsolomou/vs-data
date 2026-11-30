@@ -15,7 +15,8 @@ A mission-pack record describes what a player decides and scores in one pack: fo
 | `primaries` | Primary missions. Each `pairing` names a `friendly` and `opposition` disposition and the deployments and layouts the pairing allows. A primary may also name a stable `detachment` ID; one chosen by detachment, as in Combat Patrol, has no pairings, and its battlefield is any layout with a deployment that layout permits. Each pairing or detachment maps to at most one primary in a pack. |
 | `secondaries` | Secondary cards, the `modes` (`fixed`, `tactical`) they can be played in, their awards, and an optional `whenDrawn` swap, whose `action` is `redraw` (shuffle the drawn card back into the deck and draw another) or `discard` (discard it and draw another): `required` or optional, limited to rounds up to `untilRound`, to while the card `ifActive` names is active, or to while no enemy model or unit on the battlefield has at least `ifNoEnemy.min` of `ifNoEnemy.characteristic` (`wounds` for a model, `starting-strength` for a unit). |
 | `twists` | Optional battle-wide changes, flagged `changesPrimary` when they rewrite primary scoring. A twist that gives the players another primary in place of their own says which in `replacesPrimary`. |
-| `aliases` | On dispositions, deployments, layouts, primaries, secondaries and twists: other IDs of the same member, such as those another data source uses. |
+| `actions` | Optional. The actions the pack's cards let units start, each naming its `card`; see below. |
+| `aliases` | On dispositions, deployments, layouts, primaries, secondaries, twists and actions: other IDs of the same member, such as those another data source uses. |
 
 An award is `vp` scored `once` or for `each` occurrence, up to an optional `max`, limited to some `modes`, and in an optional `exclusive` group. Awards on one card add up, except that one claim per exclusive group is allowed at a moment: a group holds every tier of an objective a player can score only one of, the lowest included. `criterion` is a short summary in original wording. Apps show it for players to confirm; it is not machine-checkable.
 
@@ -26,9 +27,18 @@ A window is the end of a named `phase`, the end of a `turn` (`own`, `opponent`, 
 - `opponents`: each player takes the other player's primary in place of their own.
 - `shared`: both players play the same one of the `candidates`, primary IDs of the pack. Where `choice.agreement` is true and the players agree on a candidate, they play it; otherwise they roll `choice.roll.die`, whose `results` give the primary each face selects, and roll again on a face in `reroll`. Every face of the die has exactly one result or re-roll, and every candidate has a result.
 
-Any of `battleRounds`, `battleReady`, each cap, an award's `criterion`, each window, `whenDrawn`, and a twist's `effect` can be `{ "unresolved": "<what is missing>" }`. The validator lists each gap by JSON pointer. `scoreCard` refuses claims outside every resolved window and reports an unresolved window or cap as unenforced, rather than assuming a value.
+An action is something a card lets a unit do in place of shooting, such as securing or sabotaging an objective. Each gives:
 
-`validatePack` also checks that IDs are unique in each section and that pairings, layouts, and redraws name existing dispositions, deployments, layouts, and cards. It checks that each layout in a pairing permits one of the pairing's deployments, that award modes are modes the card can be played in, and that round ranges fit the battle. It checks that a primary replacement is on a twist flagged `changesPrimary`, that its candidates are the pack's primaries, and that its roll covers every face once and every candidate.
+- `starts`: the `phase` and `turn` it is started in, `at: "start"` when only at the start of that phase, and `fromRound` when not before that battle round.
+- `units`: which units can start it, a short summary in original wording.
+- `limit`: how often it can be started, once `per` phase, turn or battle, and unlimited when `per` is absent; `apart` when each unit that starts it in the same phase must be at a different `objective` or `terrain-area`.
+- `completes`: `immediately`, at the end of a `phase` (`next` for the owner's next one, `orBattleEnd` when the battle's end comes first), or at the end of a `turn`; and `condition`, a short summary, when it completes only if something still holds.
+- `gives`: what completing it does, a short summary. An award that scores it says so in its own `criterion`.
+- `restricted: true` when the card limits who may start it further, which only the action's [rule summary](rule-summaries.md) gives.
+
+Any of `battleRounds`, `battleReady`, each cap, an award's `criterion`, each window, `whenDrawn`, a twist's `effect`, and an action's `units`, `condition` and `gives` can be `{ "unresolved": "<what is missing>" }`. The validator lists each gap by JSON pointer. `scoreCard` refuses claims outside every resolved window and reports an unresolved window or cap as unenforced, rather than assuming a value.
+
+`validatePack` also checks that IDs are unique in each section and that pairings, layouts, and redraws name existing dispositions, deployments, layouts, and cards. It checks that each layout in a pairing permits one of the pairing's deployments, that award modes are modes the card can be played in, and that round ranges fit the battle. It checks that each action names a card of the pack and does not start after the last battle round, and that a primary replacement is on a twist flagged `changesPrimary`, that its candidates are the pack's primaries, and that its roll covers every face once and every candidate.
 
 ## In catalogue releases
 

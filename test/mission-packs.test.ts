@@ -24,11 +24,14 @@ test("unresolved parts are reported as gaps", () => {
   assert.ok(result.ok);
   assert.deepEqual(
     result.gaps.map((g) => g.path),
-    ["/primaries/1/awards/0/criterion", "/secondaries/2/whenDrawn", "/secondaries/2/awards/0/windows/0", "/twists/1/effect"],
+    ["/primaries/1/awards/0/criterion", "/secondaries/2/whenDrawn", "/secondaries/2/awards/0/windows/0", "/twists/1/effect", "/actions/1/gives"],
   );
 });
 
 const broken: [string, (p: any) => void, string][] = [
+  ["an action on a card the pack lacks", (p) => (p.actions[0].card = "take-and-hold"), `/actions/0/card names unknown card "take-and-hold"`],
+  ["a repeated action id", (p) => (p.actions[1].id = "signal-beacon"), `/actions/1/id repeats "signal-beacon"`],
+  ["an action that starts after the last round", (p) => (p.actions[0].starts.fromRound = 5), "/actions/0/starts/fromRound is after the last battle round"],
   ["an unknown disposition", (p) => (p.primaries[0].pairings[0].friendly = "raiders"), `/primaries/0/pairings/0/friendly names unknown disposition "raiders"`],
   ["a repeated pairing", (p) => (p.primaries[1].pairings[0].opposition = "bulwark"), "/primaries/1/pairings/0 repeats the vanguard against bulwark pairing"],
   ["a layout outside the pairing's deployments", (p) => p.primaries[0].pairings[0].layouts.push("corner-clash-a"), `/primaries/0/pairings/0/layouts/2 "corner-clash-a" permits none of the pairing's deployments`],
@@ -240,4 +243,8 @@ test("a differing cap outcome is reported without the amounts", () => {
   const c = cases();
   c.scores![0]!.capped = false;
   assert.deepEqual(compare(pack(), c).scores.differences, ["last-stand/survivor at battle-end r4 last opponent: capped, expected not capped"]);
+});
+
+test("an action says who starts it, when, when it completes and what it gives", () => {
+  assert.deepEqual(pack().actions?.[0].completes, { at: "turn-end", turn: "own" });
 });
