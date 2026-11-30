@@ -459,6 +459,103 @@ test("a Battle-shock aura gives its range", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = unranged)).includes(`ability:${OATH.id} facts/battleShock/clears/0 must have required property 'withinInches'`));
 });
 
+const RESTORES = {
+  format: "vs-data-facts",
+  version: "1",
+  fields: {
+    restores: {
+      entries: [
+        {
+          kind: "return",
+          when: { phase: "command", turn: "own", start: true },
+          to: "led-unit",
+          models: { dice: 1, sides: 3, bonus: 1 },
+          upTo: true,
+          excludedModelKeywords: ["CHARACTER"],
+          bodyguard: true,
+          conditions: [{ kind: "below-starting-strength" }],
+          instead: [{ conditions: [{ kind: "on-objective" }], models: 3 }],
+        },
+        { kind: "return", after: "kill", to: "friendly", select: "one", withinInches: 12, recipientKeywords: ["PLAGUEBEARERS"], excludedKeywords: ["CHARACTER"], models: 1, modelNames: ["Plaguebearer"], wounds: "full", limit: "once-per-phase" },
+        { kind: "return", to: "target", all: true, modelKeywords: ["GUARDIANS"] },
+        { kind: "revive", destroyed: true, to: "self", roll: { min: 2 }, wounds: 3, limit: "once-per-battle" },
+        { kind: "new-unit", to: "target" },
+      ],
+    },
+  },
+};
+
+const RESTORE_CHOICE = {
+  format: "vs-data-facts",
+  version: "1",
+  fields: {
+    restores: {
+      choose: "one",
+      entries: [
+        { kind: "return", when: { phase: "command", turn: "own" }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["WRAITH CONSTRUCT"], models: 1 },
+        { kind: "regain", when: { phase: "command", turn: "own" }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["WRAITH CONSTRUCT"], wounds: { dice: 1, sides: 3, bonus: 0 } },
+      ],
+    },
+  },
+};
+
+const restoresErrors = (facts: unknown) => errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+const entry = (facts: typeof RESTORES, i: number) => facts.fields.restores.entries[i] as Record<string, unknown>;
+
+test("a restores block gives the destroyed models a rule returns, revives or replaces", () => {
+  assert.deepEqual(restoresErrors(RESTORES), []);
+});
+
+test("a restores block can offer a regain as the alternative to a return", () => {
+  assert.deepEqual(restoresErrors(RESTORE_CHOICE), []);
+});
+
+test("a regain stands in a restores block only as an alternative", () => {
+  const alone = { ...RESTORE_CHOICE, fields: { restores: { entries: [RESTORE_CHOICE.fields.restores.entries[1]] } } };
+  assert.ok(restoresErrors(alone).includes(`ability:${OATH.id} facts/restores/entries/0/kind must NOT be valid`));
+});
+
+test("a choice of restores offers at least two entries", () => {
+  const single = { ...RESTORE_CHOICE, fields: { restores: { choose: "one", entries: [RESTORE_CHOICE.fields.restores.entries[0]] } } };
+  assert.ok(restoresErrors(single).includes(`ability:${OATH.id} facts/restores/entries must NOT have fewer than 2 items`));
+});
+
+test("a restore has at most one trigger", () => {
+  const both = structuredClone(RESTORES);
+  Object.assign(entry(both, 0), { after: "kill" });
+  assert.ok(restoresErrors(both).includes(`ability:${OATH.id} facts/restores/entries/0 must NOT be valid`));
+});
+
+test("a return counts its models or returns them all, not both", () => {
+  const both = structuredClone(RESTORES);
+  Object.assign(entry(both, 1), { all: true });
+  assert.ok(restoresErrors(both).includes(`ability:${OATH.id} facts/restores/entries/1 must NOT be valid`));
+});
+
+test("a return of up to a number gives that number", () => {
+  const uncounted = structuredClone(RESTORES);
+  Object.assign(entry(uncounted, 2), { upTo: true });
+  assert.ok(restoresErrors(uncounted).includes(`ability:${OATH.id} facts/restores/entries/2 must have required property 'models'`));
+});
+
+test("a restore to a friendly unit gives its range", () => {
+  const unranged = structuredClone(RESTORES);
+  delete entry(unranged, 1).withinInches;
+  assert.ok(restoresErrors(unranged).includes(`ability:${OATH.id} facts/restores/entries/1 must have required property 'withinInches'`));
+});
+
+test("a revive happens when its model is destroyed", () => {
+  const untriggered = structuredClone(RESTORES);
+  delete entry(untriggered, 3).destroyed;
+  assert.ok(restoresErrors(untriggered).includes(`ability:${OATH.id} facts/restores/entries/3 must have required property 'destroyed'`));
+});
+
+test("only a revive is triggered by its own model's destruction", () => {
+  const misplaced = structuredClone(RESTORES);
+  Object.assign(entry(misplaced, 2), { destroyed: true });
+  assert.ok(restoresErrors(misplaced).includes(`ability:${OATH.id} facts/restores/entries/2/kind must be equal to constant`));
+});
+
 test("a combat reading's trees and contexts point at entries that exist", () => {
   const broken = structuredClone(EFFECTS);
   broken.fields.combat.trees[0]![2] = { reading: 2 } as never;

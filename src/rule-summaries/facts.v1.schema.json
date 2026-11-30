@@ -1909,7 +1909,8 @@
                 "target-below-half-strength",
                 "target-battle-shocked",
                 "target-tougher",
-                "on-objective"
+                "on-objective",
+                "below-starting-strength"
               ]
             }
           }
@@ -3130,6 +3131,20 @@
             "$ref": "#/$defs/battle-shock"
           }
         },
+        "restores": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/restores"
+          }
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -3681,6 +3696,482 @@
       "then": {
         "required": [
           "withinInches"
+        ]
+      }
+    },
+    "restores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries"
+      ],
+      "properties": {
+        "choose": {
+          "const": "one"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/restore-entry"
+          }
+        }
+      },
+      "if": {
+        "required": [
+          "choose"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 2
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "not": {
+                    "const": "regain"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "restore-entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "to"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "return",
+            "regain",
+            "revive",
+            "new-unit"
+          ]
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase",
+            "turn"
+          ],
+          "properties": {
+            "phase": {
+              "enum": [
+                "command",
+                "movement",
+                "shooting",
+                "charge",
+                "fight",
+                "any"
+              ]
+            },
+            "turn": {
+              "enum": [
+                "own",
+                "opponent",
+                "any"
+              ]
+            },
+            "start": {
+              "const": true
+            }
+          }
+        },
+        "after": {
+          "const": "kill"
+        },
+        "destroyed": {
+          "const": true
+        },
+        "to": {
+          "enum": [
+            "unit",
+            "led-unit",
+            "friendly",
+            "target",
+            "self"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "select": {
+          "const": "one"
+        },
+        "models": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "$ref": "#/$defs/dice"
+            }
+          ]
+        },
+        "upTo": {
+          "const": true
+        },
+        "all": {
+          "const": true
+        },
+        "modelKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedModelKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "modelNames": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bodyguard": {
+          "const": true
+        },
+        "wounds": {
+          "oneOf": [
+            {
+              "const": "full"
+            },
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "$ref": "#/$defs/dice"
+            }
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "roll": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6
+            }
+          }
+        },
+        "limit": {
+          "enum": [
+            "once-per-phase",
+            "once-per-turn",
+            "once-per-round",
+            "once-per-battle"
+          ]
+        },
+        "instead": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/restore-instead"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "when",
+              "after"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "when",
+              "destroyed"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "after",
+              "destroyed"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "models",
+              "all"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "upTo"
+            ]
+          },
+          "then": {
+            "required": [
+              "models"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "to"
+            ],
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "withinInches"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "destroyed"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "revive"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "revive"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "destroyed"
+            ],
+            "properties": {
+              "to": {
+                "const": "self"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "return"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "models"
+                ]
+              },
+              {
+                "required": [
+                  "all"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "regain"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "wounds"
+            ],
+            "properties": {
+              "wounds": {
+                "not": {
+                  "const": "full"
+                }
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "models"
+                  ]
+                },
+                {
+                  "required": [
+                    "all"
+                  ]
+                },
+                {
+                  "required": [
+                    "upTo"
+                  ]
+                },
+                {
+                  "required": [
+                    "instead"
+                  ]
+                },
+                {
+                  "required": [
+                    "bodyguard"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "new-unit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "const": "target"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "models"
+                  ]
+                },
+                {
+                  "required": [
+                    "all"
+                  ]
+                },
+                {
+                  "required": [
+                    "upTo"
+                  ]
+                },
+                {
+                  "required": [
+                    "instead"
+                  ]
+                },
+                {
+                  "required": [
+                    "wounds"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "restore-instead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conditions"
+      ],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "models": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "$ref": "#/$defs/dice"
+            }
+          ]
+        },
+        "upTo": {
+          "const": true
+        },
+        "all": {
+          "const": true
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "models"
+          ]
+        },
+        {
+          "required": [
+            "all"
+          ]
+        }
+      ],
+      "if": {
+        "required": [
+          "upTo"
+        ]
+      },
+      "then": {
+        "required": [
+          "models"
         ]
       }
     }
