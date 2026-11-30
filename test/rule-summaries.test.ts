@@ -903,3 +903,7 @@ test("embarked units take no distance from the rule's unit", () => {
 test("only an extra move goes to embarked units", () => {
   assert.ok(moving([{ kind: "roll", to: "embarked", roll: "charge", modifier: 1 }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
 });
+
+test("a move a rule gives friendly units is not one roster.movement states", () => {
+  assert.deepEqual(moving([{ kind: "allows", to: "friendly", move: "advance", then: ["charge"], withinInches: 6 }], { movement: ["advance-and-charge"] }), []);
+});
