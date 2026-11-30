@@ -111,6 +111,12 @@ type CombatFacts = {
   contexts: Record<string, number>;
 };
 
+/** The named options a `combat` block's choices give, calculated, shown or fallen back to. */
+function optionsOf(combat: CombatFacts): Set<string> {
+  const choices = combat.readings.flatMap((r) => [...(r.choices ?? []), ...(r.shown?.choices ?? []), ...(r.fallback?.choices ?? [])]);
+  return new Set(choices.flatMap((c) => (c.option ? [c.option] : [])));
+}
+
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {
   const errors: string[] = [];
@@ -124,7 +130,7 @@ function combatErrors(combat: CombatFacts): string[] {
     const counted = r.choices?.length ? r.choices : (r.shown?.choices ?? []);
     if (r.picks && r.picks.max > counted.length) errors.push(`readings/${i}/picks/max is past its choices`);
   });
-  const options = new Set(sets.flatMap(([, set]) => set.choices.flatMap((c) => (c.option ? [c.option] : []))));
+  const options = optionsOf(combat);
   for (const option of Object.keys(combat.optionSummaries ?? {})) if (!options.has(option)) errors.push(`optionSummaries/${option} names no option of its readings`);
   for (const [at, set] of sets) {
     if (set.default > set.choices.length) errors.push(`${at}/default is past its choices`);
@@ -277,9 +283,16 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
         }
         // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
-        type Given = { keywords?: { keyword: string; to: string }[]; abilities?: { ability: string; to: string }[] };
+        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; to: string; option?: string }[] };
         const removes = facts.fields.removes as Given | { unresolved: string } | undefined;
         const grants = facts.fields.grants as Given | { unresolved: string } | undefined;
+        // A grant's option is one its rule's combat choices name, where they name any.
+        const named = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
+        if (named.size && grants && !("unresolved" in grants))
+          for (const [list, given] of [["abilities", grants.abilities], ["keywords", grants.keywords]] as const)
+            given?.forEach((g, i) => {
+              if (g.option !== undefined && !named.has(g.option)) errors.push(`${at} facts/grants/${list}/${i}/option names no option of its combat choices`);
+            });
         if (removes && !("unresolved" in removes) && grants && !("unresolved" in grants)) {
           removes.keywords?.forEach((r, i) => {
             if (grants.keywords?.some((g) => g.keyword === r.keyword && g.to === r.to)) errors.push(`${at} facts/removes/keywords/${i} takes away ${r.keyword} from the ${r.to} and gives it`);

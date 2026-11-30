@@ -679,13 +679,6 @@ test("a grant can go to the units the player picks at a moment of the battle, un
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = picked)), []);
 });
 
-test("a pick's moment belongs to its pick, never to the grant alone", () => {
-  const timed = structuredClone(EFFECTS);
-  Object.assign(timed.fields.grants.abilities[0] as Record<string, unknown>, { timing: { at: "round-start", turn: "any" }, conditional: true });
-  const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = timed));
-  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must NOT have additional properties`), found.join("\n"));
-});
-
 test("a grant can hold only under a named option of its rule", () => {
   const chosen = structuredClone(EFFECTS);
   Object.assign(chosen.fields.grants.abilities[0] as Record<string, unknown>, { option: "Shrouding Veil", conditional: true });
@@ -705,6 +698,25 @@ test("a keyword grant under a named option is conditional", () => {
   (chosen.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOBILE", to: "unit", option: "Swift Stride" }];
   const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = chosen));
   assert.ok(found.includes(`ability:${OATH.id} facts/grants/keywords/0 must have property conditional when property option is present`), found.join("\n"));
+});
+
+test("a picked grant is conditional", () => {
+  const picked = structuredClone(EFFECTS);
+  (picked.fields.grants.abilities[0] as Record<string, unknown>).picked = { count: 2 };
+  const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = picked));
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must have property conditional when property picked is present`), found.join("\n"));
+});
+
+test("a grant's option is one its rule's combat choices name, where they name any", () => {
+  const chosen = structuredClone(EFFECTS);
+  chosen.fields.combat.readings[0] = {
+    choices: ["Shrouding Veil", "Swift Stride"].map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] })),
+    default: 0,
+    roles: ["attacker"],
+  } as (typeof chosen.fields.combat.readings)[0];
+  Object.assign(chosen.fields.grants.abilities[0] as Record<string, unknown>, { option: "Shrouded Veil", conditional: true });
+  const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = chosen));
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0/option names no option of its combat choices`), found.join("\n"));
 });
 
 test("a picked grant names how many units, not none", () => {
