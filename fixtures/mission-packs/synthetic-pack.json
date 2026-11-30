@@ -181,5 +181,31 @@
       "effect": { "summary": "Each player plays the other player's primary." },
       "replacesPrimary": { "players": "both", "with": "opponents" }
     }
+  ],
+  "actions": [
+    {
+      "id": "signal-beacon",
+      "name": "Signal Beacon",
+      "source": { "title": "Invented for the mission-pack tests", "page": "none" },
+      "card": "hold-the-line",
+      "starts": { "phase": "shooting", "turn": "own", "fromRound": 2 },
+      "units": { "summary": "One unit of yours in range of an objective that is not your home objective." },
+      "limit": { "per": "turn" },
+      "completes": { "at": "turn-end", "turn": "own" },
+      "condition": { "summary": "Your unit still controls that objective." },
+      "gives": { "summary": "The unit lights a beacon on that objective." }
+    },
+    {
+      "id": "scatter-charges",
+      "name": "Scatter Charges",
+      "source": { "title": "Invented for the mission-pack tests", "page": "none" },
+      "card": "relic-hunt",
+      "starts": { "phase": "shooting", "turn": "own", "at": "start" },
+      "units": { "summary": "Any unit of yours in a terrain area." },
+      "limit": { "apart": "terrain-area" },
+      "completes": { "at": "immediately" },
+      "gives": { "unresolved": "what the charges do is not modelled" },
+      "restricted": true
+    }
   ]
 }

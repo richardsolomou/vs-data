@@ -52,6 +52,26 @@ export type Twist = Aliased & {
   effect: OrUnresolved<{ summary: string }>;
   replacesPrimary?: PrimaryReplacement;
 };
+/**
+ * An action a card lets units start: when (`starts`, at the `start` of the phase or during it, `fromRound` on), which units
+ * (`units`), how often (`limit`: once `per` phase, turn or battle, else unlimited, and `apart` when each unit that starts it
+ * must be at a different objective or terrain area), when it completes (`immediately`, at a phase's end, `next` for the
+ * owner's next one, or at a turn's end) and on what `condition`, and what completing it gives (`gives`). `restricted` when
+ * the card limits who may start it further, which only the summary gives.
+ */
+export type Action = Aliased & {
+  id: string;
+  name: string;
+  source: Source;
+  card: string;
+  starts: { phase: Phase; turn: Turn; at?: "start"; fromRound?: number };
+  units: OrUnresolved<{ summary: string }>;
+  limit: { per?: "phase" | "turn" | "battle"; apart?: "objective" | "terrain-area" };
+  completes: { at: "immediately" } | { at: "phase-end"; phase: Phase; turn: Turn; next?: true; orBattleEnd?: true } | { at: "turn-end"; turn: Turn };
+  condition?: OrUnresolved<{ summary: string }>;
+  gives: OrUnresolved<{ summary: string }>;
+  restricted?: true;
+};
 /** `perRoundExcludesBattleEnd`: what is scored at the battle end counts against `perBattle` but not `perRound`. */
 export type Cap = OrUnresolved<{ perRound?: number; perBattle?: number; perRoundExcludesBattleEnd?: true }>;
 
@@ -73,4 +93,5 @@ export type MissionPack = {
   primaries: Primary[];
   secondaries: Secondary[];
   twists: Twist[];
+  actions?: Action[];
 };

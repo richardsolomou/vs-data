@@ -47,12 +47,18 @@ function referenceErrors(pack: MissionPack): string[] {
   const primaries = ids("/primaries", pack.primaries);
   const secondaries = ids("/secondaries", pack.secondaries);
   ids("/twists", pack.twists);
+  ids("/actions", pack.actions ?? []);
   const rounds = isUnresolved(pack.battleRounds) ? null : pack.battleRounds.count;
 
   const known = (path: string, set: { has(id: string): boolean }, id: string, what: string) => {
     if (!set.has(id)) errors.push(`${path} names unknown ${what} "${id}"`);
   };
   pack.layouts.forEach((layout, i) => layout.deployments.forEach((d, j) => known(`/layouts/${i}/deployments/${j}`, deployments, d, "deployment")));
+  const cards = new Set([...primaries, ...secondaries]);
+  (pack.actions ?? []).forEach((action, i) => {
+    known(`/actions/${i}/card`, cards, action.card, "card");
+    if (rounds !== null && action.starts.fromRound !== undefined && action.starts.fromRound > rounds) errors.push(`/actions/${i}/starts/fromRound is after the last battle round`);
+  });
 
   const pairings = new Set<string>();
   const detachments = new Set<string>();
