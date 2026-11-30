@@ -872,3 +872,56 @@ test("a Feel No Pain against Psychic Attacks is stated as psychicFeelNoPain", ()
   defender.fields.combat.readings[0]!.choices![0]!.effects[0] = { role: "defender", attacks: ["ranged", "melee"], weaponHas: "PSYCHIC", feelNoPain: 5 } as never;
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = defender)).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0 states a Feel No Pain against Psychic Attacks as feelNoPain`));
 });
+
+const MOVEMENT = [
+  { kind: "roll", to: "unit", roll: "charge", modifier: 1 },
+  { kind: "roll", to: "unit", roll: "advance", reroll: true, recipientKeywords: ["EMBER INFANTRY"], withinInches: 6 },
+  { kind: "roll", to: "bearer", roll: "advance", fixed: 8 },
+  { kind: "allows", to: "unit", move: "fall-back", then: ["shoot", "charge"], conditional: true },
+  { kind: "extra-move", to: "unit", move: "normal", distance: { dice: 1, sides: 6, bonus: 0 }, when: "enemy-ended-move-within", enemyWithinInches: 8, turn: "opponent" },
+  { kind: "extra-move", to: "unit", move: "surge", distance: 6, when: "after-shooting", turn: "own", noChargeAfter: true, limit: "battle" },
+  { kind: "move-over", to: "bearer", ignoresVerticalDistance: true, excludedModels: ["TITANIC"], terrainUpToInches: 4 },
+  { kind: "transport", after: ["normal", "advance"], as: "assault", disembarkedCan: ["charge"], recipientKeywords: ["EMBER INFANTRY"] },
+];
+const moving = (movement: unknown, roster?: unknown) => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).movement = movement;
+  if (roster) (given.fields as Record<string, unknown>).roster = roster;
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a rule can state each kind of movement effect", () => {
+  assert.deepEqual(moving(MOVEMENT), []);
+});
+
+test("a movement roll changes the roll in exactly one way", () => {
+  assert.ok(moving([{ kind: "roll", to: "unit", roll: "charge", modifier: 1, reroll: true }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("a movement permission names the move it follows", () => {
+  assert.ok(moving([{ kind: "allows", to: "unit", then: ["shoot"] }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("an extra move after an enemy move says how close that enemy ended", () => {
+  assert.ok(moving([{ kind: "extra-move", to: "unit", move: "normal", when: "enemy-ended-move-within" }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("moving over something names what it moves over", () => {
+  assert.ok(moving([{ kind: "move-over", to: "unit" }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("a transport entry names the moves after which units can disembark", () => {
+  assert.ok(moving([{ kind: "transport", as: "shock" }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("a movement entry takes only its own kind's fields", () => {
+  assert.ok(moving([{ kind: "allows", to: "unit", move: "advance", then: ["charge"], roll: "charge" }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("a rule states advancing and charging once, in roster.movement or as a movement permission", () => {
+  assert.ok(moving([{ kind: "allows", to: "unit", move: "advance", then: ["charge"] }], { movement: ["advance-and-charge"] }).includes(`ability:${OATH.id} facts/movement/0 states advance-and-charge, which facts/roster/movement already states`));
+});
+
+test("a rule states a surge after enemy shooting once, in roster.movement or as an extra move", () => {
+  assert.ok(moving([{ kind: "extra-move", to: "unit", move: "surge", distance: 6, when: "after-enemy-shooting" }], { movement: ["surge-after-enemy-shooting"] }).includes(`ability:${OATH.id} facts/movement/0 states surge-after-enemy-shooting, which facts/roster/movement already states`));
+});

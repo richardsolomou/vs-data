@@ -282,6 +282,19 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             if (grants.abilities?.some((g) => g.ability === r.ability && g.to === r.to)) errors.push(`${at} facts/removes/abilities/${i} takes away ${r.ability} from the ${r.to} and gives it`);
           });
         }
+        // A datasheet's standing permission is roster.movement's; a movement entry never states the same move again.
+        type Moves = { kind: string; move?: string; then?: string[]; when?: string }[];
+        const standing = (facts.fields.roster as { movement?: string[] } | undefined)?.movement ?? [];
+        const movement = facts.fields.movement as Moves | { unresolved: string } | undefined;
+        if (Array.isArray(movement)) {
+          movement.forEach((m, i) => {
+            const states =
+              m.kind === "allows" && m.move === "advance" && m.then?.includes("charge") ? "advance-and-charge"
+              : m.kind === "extra-move" && m.move === "surge" && m.when === "after-enemy-shooting" ? "surge-after-enemy-shooting"
+              : undefined;
+            if (states && standing.includes(states)) errors.push(`${at} facts/movement/${i} states ${states}, which facts/roster/movement already states`);
+          });
+        }
         const modes = ((facts.fields.givenWeapon as { profiles?: { mode?: string }[] } | undefined)?.profiles ?? []).flatMap((p) => (p.mode ? [p.mode] : []));
         for (const mode of new Set(modes.filter((m, i) => modes.indexOf(m) !== i))) errors.push(`${at} facts/givenWeapon names the mode ${mode} twice`);
         // Rules the facts name are references of the record, as its summary links are.
