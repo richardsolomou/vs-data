@@ -1128,3 +1128,15 @@ test("a unit split names the units it can split", () => {
 test("a unit split states a bar on units already split only as true", () => {
   assert.ok(splitting({ selectors: ["EMBER WARRIORS"], unsplitOnly: false }).includes(`ability:${OATH.id} facts/roster/splitsUnit/unsplitOnly must be equal to constant`));
 });
+
+// The effect blocks a rule can state, on a Stratagem or an Enhancement as on any other ability.
+const LATER_EFFECTS = { battleShock: BATTLE_SHOCK.fields.battleShock, restores: RESTORES.fields.restores, coreStratagems: CORE_STRATAGEMS.fields.coreStratagems };
+
+test("a Stratagem's facts take the Battle-shock, restores and core Stratagem effect blocks", () => {
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, ...LATER_EFFECTS } })), []);
+});
+
+test("an Enhancement's facts take the Battle-shock, restores and core Stratagem effect blocks", () => {
+  const facts = { ...ENHANCEMENT, fields: { ...ENHANCEMENT.fields, ...LATER_EFFECTS } };
+  assert.deepEqual(errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts })), []);
+});
