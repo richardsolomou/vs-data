@@ -417,6 +417,48 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = EFFECTS)), []);
 });
 
+const BATTLE_SHOCK = {
+  format: "vs-data-facts",
+  version: "1",
+  fields: {
+    battleShock: {
+      tests: [
+        { timing: { at: "phase-start", phase: "fight", turn: "any" }, to: "engaged", modifier: -1 },
+        { after: "shooting", to: "hit", select: "one", recipientKeywords: ["INFANTRY"], excludedKeywords: ["FLY"], limit: "once-per-turn" },
+        { battleShockStep: "opponent", to: "within", withinInches: 6, conditions: [{ kind: "target-below-starting-strength" }] },
+      ],
+      modifiers: [
+        { tests: ["battle-shock", "leadership"], to: "enemy", withinInches: 6, add: -1 },
+        { tests: ["battle-shock"], to: "friendly", withinInches: 6, recipientKeywords: ["ADEPTA SORORITAS"], reroll: true },
+        { tests: ["leadership"], to: "led-unit", reroll: true },
+      ],
+      clears: [{ timing: { at: "phase-start", phase: "any", turn: "any" }, to: "friendly", withinInches: 12, recipientKeywords: ["ASTRA MILITARUM INFANTRY"], limit: "once-per-turn", cost: "one-model-destroyed" }],
+    },
+  },
+};
+
+test("a Battle-shock block gives the tests a rule forces on enemy units, its test modifiers and the units it clears", () => {
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = BATTLE_SHOCK)), []);
+});
+
+test("a forced Battle-shock test has one trigger", () => {
+  const both = structuredClone(BATTLE_SHOCK);
+  Object.assign(both.fields.battleShock.tests[0]!, { after: "fighting" });
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = both)).includes(`ability:${OATH.id} facts/battleShock/tests/0 must match exactly one schema in oneOf`));
+});
+
+test("a Battle-shock test modifier adds to tests or re-rolls them, not both", () => {
+  const mixed = structuredClone(BATTLE_SHOCK);
+  Object.assign(mixed.fields.battleShock.modifiers[0]!, { reroll: true });
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = mixed)).includes(`ability:${OATH.id} facts/battleShock/modifiers/0 must match exactly one schema in oneOf`));
+});
+
+test("a Battle-shock aura gives its range", () => {
+  const unranged = structuredClone(BATTLE_SHOCK);
+  delete (unranged.fields.battleShock.clears[0] as Record<string, unknown>).withinInches;
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = unranged)).includes(`ability:${OATH.id} facts/battleShock/clears/0 must have required property 'withinInches'`));
+});
+
 test("a combat reading's trees and contexts point at entries that exist", () => {
   const broken = structuredClone(EFFECTS);
   broken.fields.combat.trees[0]![2] = { reading: 2 } as never;

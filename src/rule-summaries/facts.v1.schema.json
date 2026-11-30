@@ -3086,6 +3086,20 @@
             "$ref": "#/$defs/combat"
           }
         },
+        "battleShock": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/battle-shock"
+          }
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -3342,6 +3356,302 @@
             }
           }
         }
+      }
+    },
+    "battle-shock": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/battle-shock-test"
+          }
+        },
+        "modifiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/battle-shock-modifier"
+          }
+        },
+        "clears": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/battle-shock-clear"
+          }
+        }
+      }
+    },
+    "battle-shock-test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "to"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "timing"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        },
+        {
+          "required": [
+            "battleShockStep"
+          ]
+        }
+      ],
+      "properties": {
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "after": {
+          "enum": [
+            "shooting",
+            "fighting",
+            "charge-move",
+            "move"
+          ]
+        },
+        "battleShockStep": {
+          "enum": [
+            "own",
+            "opponent"
+          ]
+        },
+        "to": {
+          "enum": [
+            "engaged",
+            "within",
+            "hit",
+            "moved-over",
+            "on-objective"
+          ]
+        },
+        "select": {
+          "enum": [
+            "one",
+            "each"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "modifier": {
+          "type": "integer",
+          "not": {
+            "const": 0
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "limit": {
+          "enum": [
+            "once-per-turn",
+            "once-per-round",
+            "once-per-battle"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "to": {
+            "enum": [
+              "within",
+              "on-objective"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "withinInches"
+        ]
+      }
+    },
+    "battle-shock-modifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tests",
+        "to"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "add"
+          ]
+        },
+        {
+          "required": [
+            "reroll"
+          ]
+        }
+      ],
+      "properties": {
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "battle-shock",
+              "leadership"
+            ]
+          }
+        },
+        "to": {
+          "enum": [
+            "unit",
+            "led-unit",
+            "friendly",
+            "enemy"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "add": {
+          "type": "integer",
+          "not": {
+            "const": 0
+          }
+        },
+        "reroll": {
+          "const": true
+        }
+      },
+      "if": {
+        "properties": {
+          "to": {
+            "enum": [
+              "friendly",
+              "enemy"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "withinInches"
+        ]
+      }
+    },
+    "battle-shock-clear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "to"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "timing"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        },
+        {
+          "required": [
+            "battleShockStep"
+          ]
+        }
+      ],
+      "properties": {
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "after": {
+          "enum": [
+            "shooting",
+            "fighting",
+            "charge-move",
+            "move"
+          ]
+        },
+        "battleShockStep": {
+          "enum": [
+            "own",
+            "opponent"
+          ]
+        },
+        "to": {
+          "enum": [
+            "unit",
+            "friendly"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "limit": {
+          "enum": [
+            "once-per-turn",
+            "once-per-round",
+            "once-per-battle"
+          ]
+        },
+        "cost": {
+          "enum": [
+            "one-model-destroyed"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "to": {
+            "const": "friendly"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "withinInches"
+        ]
       }
     }
   }
