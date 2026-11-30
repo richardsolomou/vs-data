@@ -459,6 +459,54 @@ test("a Battle-shock aura gives its range", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = unranged)).includes(`ability:${OATH.id} facts/battleShock/clears/0 must have required property 'withinInches'`));
 });
 
+const CORE_STRATAGEMS = {
+  format: "vs-data-facts",
+  version: "1",
+  fields: {
+    coreStratagems: [
+      { stratagem: "fire-overwatch", target: "unit", hitsOn: 5, hitsOnInstead: { hitsOn: 4, conditions: [{ kind: "on-objective" }] } },
+      { stratagem: "fire-overwatch", target: "unit", cp: { set: 0 }, otherUses: "ignored", limit: "turn", armyLimit: true, perTargetLimit: "turn", conditions: [{ kind: "leading" }], more: true },
+      { stratagem: "heroic-intervention", target: "unit", cp: { add: -1 }, otherUses: "uncounted", limit: "battle-round", optional: true },
+      { stratagem: "fire-overwatch", target: "selected-enemy", denied: true, withinInches: 6, excludedKeywords: ["MONSTER", "VEHICLE"] },
+    ],
+  },
+};
+const coreStratagemErrors = (change: (entries: Record<string, unknown>[]) => void) => {
+  const facts = structuredClone(CORE_STRATAGEMS);
+  change(facts.fields.coreStratagems as Record<string, unknown>[]);
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+};
+// Whether the schema rejects an entry of the block itself, not the block as unknown.
+const rejectsEntry = (errs: string[]) => errs.some((e) => e.includes(`ability:${OATH.id} facts/coreStratagems/`));
+
+test("a core Stratagems block gives what a rule changes about Fire Overwatch and Heroic Intervention", () => {
+  assert.deepEqual(coreStratagemErrors(() => {}), []);
+});
+
+test("only Fire Overwatch has a hit threshold", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[2]!, { hitsOn: 5 }))));
+});
+
+test("a core Stratagem entry changes something", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => (e[0] = { stratagem: "fire-overwatch", target: "unit" }))));
+});
+
+test("a rule that keeps an enemy unit from a Stratagem denies it", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => delete e[3]!.denied)));
+});
+
+test("only an enemy unit is denied a Stratagem", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[0]!, { denied: true }))));
+});
+
+test("a CP change sets the cost or adds to it, not both", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[1]!, { cp: { set: 0, add: -1 } }))));
+});
+
+test("an army-wide limit has a limit", () => {
+  assert.ok(rejectsEntry(coreStratagemErrors((e) => delete e[1]!.limit)));
+});
+
 test("a combat reading's trees and contexts point at entries that exist", () => {
   const broken = structuredClone(EFFECTS);
   broken.fields.combat.trees[0]![2] = { reading: 2 } as never;

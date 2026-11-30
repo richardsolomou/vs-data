@@ -132,6 +132,22 @@ A move a datasheet always allows, which an army list needs to know, is `roster.m
 
 A change to a unit's Leadership characteristic is a `combat` effect's `unitStat`, not part of this block.
 
+**`coreStratagems`**: what a rule changes about using the Fire Overwatch or Heroic Intervention Stratagem, as a list of entries. Each names the `stratagem` (`fire-overwatch` or `heroic-intervention`) and its `target`: the rule's `unit` as the Stratagem's target, or a `selected-enemy` unit the rule selects. An entry holds only the changes its rule makes, and at least one:
+
+| Field | Meaning |
+| --- | --- |
+| `cp` | The Stratagem's CP cost when used this way: `set` to a value, or changed by `add` (`-1` makes it 1 CP cheaper). |
+| `otherUses` | `ignored` when it can be used even though it was already used on another unit this phase or turn; `uncounted` when, as well, this use does not stop it being used on other units. |
+| `hitsOn` | Fire Overwatch only: the unmodified Hit roll, from 2 to 5, at or above which its attacks score a hit while it is resolved, in place of 6. `hitsOnInstead` gives a better `hitsOn` and the `conditions` under which it applies instead. |
+| `limit` | How often the rule's change applies: once per `phase`, `turn`, `battle-round` or `battle`. `armyLimit: true` when that limit is shared by every unit with the rule. |
+| `perTargetLimit` | How often the unit can be the Stratagem's target, where the rule limits it. |
+| `denied` | Only with `selected-enemy`: the selected unit cannot be the Stratagem's target. `withinInches`, `recipientKeywords` and `excludedKeywords` narrow the units the rule can select, as they do in `battleShock`. |
+| `conditions` | The conditions a `combat` choice gives under which the entry applies, such as `leading`. |
+| `optional` | `true` when the player chooses whether to use the change. |
+| `more` | `true` when the rule attaches other terms only the summary gives. |
+
+How often the Stratagem itself can be used, and its CP cost without the rule, are the core Stratagem's own record.
+
 **`roster`**: what the rule adds to an army list's capabilities. `addsUnits` lists units it adds to the army during the battle: the `unit` by name, the `trigger` (`shooting` for a unit that makes one instead of shooting, `kill` for one made when it destroys a model) and whether one unit with the ability may use it per turn (`shared`). `movement` lists moves it always allows the units it is on, not ones it allows only under one of its options or for some of them: `advance-and-charge`, or `surge-after-enemy-shooting` for a surge move after an enemy unit's attacks destroy one of its models. Other moves a rule changes are its [`movement`](#effect-blocks) entries.
 
 **`options`**: the named options a rule has a player pick, and how many a unit can have at once. `offered` lists the kinds of option the rule offers, by their plural as printed (`Orders`, `Plagues`); the options themselves are the `option` choices of its `combat` block. `allowances` lists what the rule lets a unit have beyond the core rules' limit for a kind of option (`options`, as printed): be affected by up to `limit` different ones at once, gain `extra` more in addition to any others, or also be affected by the option named `also` whenever it is given one of that kind. `whileLeading: true` when an allowance holds only while the bearer is leading a unit.

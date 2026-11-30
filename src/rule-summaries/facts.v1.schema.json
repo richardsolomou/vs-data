@@ -3130,6 +3130,20 @@
             "$ref": "#/$defs/battle-shock"
           }
         },
+        "coreStratagems": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/core-stratagems"
+          }
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -3683,6 +3697,258 @@
           "withinInches"
         ]
       }
+    },
+    "core-stratagems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/core-stratagem"
+      }
+    },
+    "core-stratagem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stratagem",
+        "target"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "cp"
+          ]
+        },
+        {
+          "required": [
+            "otherUses"
+          ]
+        },
+        {
+          "required": [
+            "hitsOn"
+          ]
+        },
+        {
+          "required": [
+            "denied"
+          ]
+        },
+        {
+          "required": [
+            "perTargetLimit"
+          ]
+        }
+      ],
+      "properties": {
+        "stratagem": {
+          "enum": [
+            "fire-overwatch",
+            "heroic-intervention"
+          ]
+        },
+        "target": {
+          "enum": [
+            "unit",
+            "selected-enemy"
+          ]
+        },
+        "denied": {
+          "const": true
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "cp": {
+          "type": "object",
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "set"
+              ]
+            },
+            {
+              "required": [
+                "add"
+              ]
+            }
+          ],
+          "properties": {
+            "set": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "add": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            }
+          }
+        },
+        "otherUses": {
+          "enum": [
+            "ignored",
+            "uncounted"
+          ]
+        },
+        "hitsOn": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5
+        },
+        "hitsOnInstead": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hitsOn",
+            "conditions"
+          ],
+          "properties": {
+            "hitsOn": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 5
+            },
+            "conditions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        "limit": {
+          "enum": [
+            "phase",
+            "turn",
+            "battle-round",
+            "battle"
+          ]
+        },
+        "armyLimit": {
+          "const": true
+        },
+        "perTargetLimit": {
+          "enum": [
+            "phase",
+            "turn",
+            "battle-round",
+            "battle"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "optional": {
+          "const": true
+        },
+        "more": {
+          "const": true
+        }
+      },
+      "dependentRequired": {
+        "hitsOnInstead": [
+          "hitsOn"
+        ],
+        "armyLimit": [
+          "limit"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "selected-enemy"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "denied"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "cp"
+                  ]
+                },
+                {
+                  "required": [
+                    "otherUses"
+                  ]
+                },
+                {
+                  "required": [
+                    "hitsOn"
+                  ]
+                },
+                {
+                  "required": [
+                    "perTargetLimit"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "denied"
+                  ]
+                },
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "recipientKeywords"
+                  ]
+                },
+                {
+                  "required": [
+                    "excludedKeywords"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stratagem": {
+                "const": "heroic-intervention"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "hitsOn"
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }
