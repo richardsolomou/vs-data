@@ -528,6 +528,42 @@ test("only a revive is triggered by its own model's destruction", () => {
   assert.ok(restoresErrors(misplaced).includes(`ability:${OATH.id} facts/restores/entries/2/kind must be equal to constant`));
 });
 
+test("a revive counts no models", () => {
+  const counted = structuredClone(RESTORES);
+  Object.assign(entry(counted, 3), { models: 1 });
+  assert.ok(restoresErrors(counted).includes(`ability:${OATH.id} facts/restores/entries/3 must NOT be valid`));
+});
+
+test("a returned model's wounds are full or a number", () => {
+  const rolled = structuredClone(RESTORES);
+  Object.assign(entry(rolled, 1), { wounds: { dice: 1, sides: 3, bonus: 0 } });
+  assert.ok(restoresErrors(rolled).includes(`ability:${OATH.id} facts/restores/entries/1/wounds must match exactly one schema in oneOf`));
+});
+
+test("only a revive restores the rule's own model", () => {
+  const own = structuredClone(RESTORES);
+  Object.assign(entry(own, 0), { to: "self" });
+  assert.ok(restoresErrors(own).includes(`ability:${OATH.id} facts/restores/entries/0/kind must be equal to constant`));
+});
+
+test("a range belongs to a restore to a friendly unit", () => {
+  const ranged = structuredClone(RESTORES);
+  Object.assign(entry(ranged, 0), { withinInches: 6 });
+  assert.ok(restoresErrors(ranged).includes(`ability:${OATH.id} facts/restores/entries/0/to must be equal to constant`));
+});
+
+test("a selection belongs to a restore to a friendly unit", () => {
+  const selected = structuredClone(RESTORES);
+  Object.assign(entry(selected, 2), { select: "one" });
+  assert.ok(restoresErrors(selected).includes(`ability:${OATH.id} facts/restores/entries/2/to must be equal to constant`));
+});
+
+test("a unit below its own Starting Strength is a restores condition only", () => {
+  const elsewhere = structuredClone(BATTLE_SHOCK);
+  elsewhere.fields.battleShock.tests[2]!.conditions = [{ kind: "below-starting-strength" }];
+  assert.ok(restoresErrors(elsewhere).includes(`ability:${OATH.id} facts/battleShock/tests/2/conditions/0 must match exactly one schema in oneOf`));
+});
+
 test("a combat reading's trees and contexts point at entries that exist", () => {
   const broken = structuredClone(EFFECTS);
   broken.fields.combat.trees[0]![2] = { reading: 2 } as never;

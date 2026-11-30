@@ -1909,8 +1909,7 @@
                 "target-below-half-strength",
                 "target-battle-shocked",
                 "target-tougher",
-                "on-objective",
-                "below-starting-strength"
+                "on-objective"
               ]
             }
           }
@@ -3838,7 +3837,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/$defs/condition"
+            "$ref": "#/$defs/restore-condition"
           }
         },
         "roll": {
@@ -3963,6 +3962,30 @@
               "to": {
                 "const": "self"
               }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "models"
+                  ]
+                },
+                {
+                  "required": [
+                    "all"
+                  ]
+                },
+                {
+                  "required": [
+                    "upTo"
+                  ]
+                },
+                {
+                  "required": [
+                    "instead"
+                  ]
+                }
+              ]
             }
           }
         },
@@ -4033,6 +4056,48 @@
               ]
             }
           }
+        },
+        {
+          "if": {
+            "required": [
+              "to"
+            ],
+            "properties": {
+              "to": {
+                "const": "self"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "revive"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "withinInches"
+                ]
+              },
+              {
+                "required": [
+                  "select"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
+            }
+          }
         }
       ]
     },
@@ -4047,7 +4112,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/$defs/condition"
+            "$ref": "#/$defs/restore-condition"
           }
         },
         "models": {
@@ -4090,6 +4155,25 @@
           "models"
         ]
       }
+    },
+    "restore-condition": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/condition"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "below-starting-strength"
+            }
+          }
+        }
+      ]
     }
   }
 }
