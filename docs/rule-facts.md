@@ -138,10 +138,10 @@ A change to a unit's Leadership characteristic is a `combat` effect's `unitStat`
 | --- | --- |
 | `cp` | The Stratagem's CP cost when used this way: `set` to a value, or changed by `add` (`-1` makes it 1 CP cheaper). |
 | `otherUses` | `ignored` when it can be used even though it was already used on another unit this phase or turn; `uncounted` when, as well, this use does not stop it being used on other units. |
-| `hitsOn` | Fire Overwatch only: the unmodified Hit roll, from 2 to 5, at or above which its attacks score a hit while it is resolved, in place of 6. `hitsOnInstead` gives a better `hitsOn` and the `conditions` under which it applies instead. |
+| `hitsOn` | Fire Overwatch only: the unmodified Hit roll, from 2 to 5, at or above which its attacks score a hit while it is resolved, in place of 6. `hitsOnInstead` gives a better (lower) `hitsOn` and the `conditions` under which it applies instead. |
 | `limit` | How often the rule's change applies: once per `phase`, `turn`, `battle-round` or `battle`. `armyLimit: true` when that limit is shared by every unit with the rule. |
-| `perTargetLimit` | How often the unit can be the Stratagem's target, where the rule limits it. |
-| `denied` | Only with `selected-enemy`: the selected unit cannot be the Stratagem's target. `withinInches`, `recipientKeywords` and `excludedKeywords` narrow the units the rule can select, as they do in `battleShock`. |
+| `perTarget` | How often the unit can be the Stratagem's target, where the rule limits it, as in the `stratagem` block. |
+| `denied` | Only with `selected-enemy`, which it requires: the selected unit cannot be the Stratagem's target. `withinInches`, `recipientKeywords` and `excludedKeywords` narrow the units the rule can select, as they do in `battleShock`. A `selected-enemy` entry changes nothing else, but may carry `limit`, `armyLimit`, `conditions`, `optional` and `more`. |
 | `conditions` | The conditions a `combat` choice gives under which the entry applies, such as `leading`. |
 | `optional` | `true` when the player chooses whether to use the change. |
 | `more` | `true` when the rule attaches other terms only the summary gives. |

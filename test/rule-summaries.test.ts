@@ -465,7 +465,7 @@ const CORE_STRATAGEMS = {
   fields: {
     coreStratagems: [
       { stratagem: "fire-overwatch", target: "unit", hitsOn: 5, hitsOnInstead: { hitsOn: 4, conditions: [{ kind: "on-objective" }] } },
-      { stratagem: "fire-overwatch", target: "unit", cp: { set: 0 }, otherUses: "ignored", limit: "turn", armyLimit: true, perTargetLimit: "turn", conditions: [{ kind: "leading" }], more: true },
+      { stratagem: "fire-overwatch", target: "unit", cp: { set: 0 }, otherUses: "ignored", limit: "turn", armyLimit: true, perTarget: "turn", conditions: [{ kind: "leading" }], more: true },
       { stratagem: "heroic-intervention", target: "unit", cp: { add: -1 }, otherUses: "uncounted", limit: "battle-round", optional: true },
       { stratagem: "fire-overwatch", target: "selected-enemy", denied: true, withinInches: 6, excludedKeywords: ["MONSTER", "VEHICLE"] },
     ],
@@ -492,11 +492,19 @@ test("a core Stratagem entry changes something", () => {
 });
 
 test("a rule that keeps an enemy unit from a Stratagem denies it", () => {
-  assert.ok(rejectsEntry(coreStratagemErrors((e) => delete e[3]!.denied)));
+  assert.ok(coreStratagemErrors((e) => delete e[3]!.denied).includes(`ability:${OATH.id} facts/coreStratagems/3 must have required property 'denied'`));
 });
 
 test("only an enemy unit is denied a Stratagem", () => {
   assert.ok(rejectsEntry(coreStratagemErrors((e) => Object.assign(e[0]!, { denied: true }))));
+});
+
+test("a threshold instead comes with the threshold it replaces", () => {
+  assert.ok(coreStratagemErrors((e) => delete e[0]!.hitsOn).includes(`ability:${OATH.id} facts/coreStratagems/0 must have property hitsOn when property hitsOnInstead is present`));
+});
+
+test("a threshold instead is a better roll than the threshold", () => {
+  assert.ok(coreStratagemErrors((e) => Object.assign(e[0]!, { hitsOn: 4, hitsOnInstead: { hitsOn: 5, conditions: [{ kind: "on-objective" }] } })).includes(`ability:${OATH.id} facts/coreStratagems/0/hitsOnInstead is no better than hitsOn`));
 });
 
 test("a CP change sets the cost or adds to it, not both", () => {
