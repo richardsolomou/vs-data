@@ -168,6 +168,11 @@ test("an exclusion names selectors or a Wounds threshold", () => {
   assert.ok(found.some((e) => e.startsWith(`transport-profile:${WARDENS} data/capacity/excluded/0`)), found.join("\n"));
 });
 
+test("an exclusion's Wounds threshold leaves some passenger out", () => {
+  const found = errors((id, recs) => transport(id, recs, { loads: [[transportLoad]], excluded: [{ moreWoundsThan: 0 }] }));
+  assert.ok(found.some((e) => e.startsWith(`transport-profile:${WARDENS} data/capacity/excluded/0/moreWoundsThan`)), found.join("\n"));
+});
+
 test("conditional capacity can only name gear the transport carries or offers", () => {
   const found = errors((id, recs) => {
     const wargear = "synthetic.ember-staff";
