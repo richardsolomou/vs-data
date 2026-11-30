@@ -30,10 +30,10 @@ A window is the end of a named `phase`, the end of a `turn` (`own`, `opponent`, 
 An action is something a card lets a unit do in place of shooting, such as securing or sabotaging an objective. Each gives:
 
 - `starts`: the `phase` and `turn` it is started in, `at: "start"` when only at the start of that phase, and `fromRound` when not before that battle round.
-- `units`: which units can start it, a short summary in original wording.
+- `units`: which units can start it, a short summary in VS Data's own words.
 - `limit`: how often it can be started, once `per` phase, turn or battle, and unlimited when `per` is absent; `apart` when each unit that starts it in the same phase must be at a different `objective` or `terrain-area`.
-- `completes`: `immediately`, at the end of a `phase` (`next` for the owner's next one, `orBattleEnd` when the battle's end comes first), or at the end of a `turn`; and `condition`, a short summary, when it completes only if something still holds.
-- `gives`: what completing it does, a short summary. An award that scores it says so in its own `criterion`.
+- `completes`: `immediately`, at the end of a `phase` (`next` for the owner's next one, `orBattleEnd` when the battle's end comes first), or at the end of a `turn`; and `condition`, a short summary in VS Data's own words, when it completes only if something still holds.
+- `gives`: what completing it does, a short summary in VS Data's own words. An award that scores it says so in its own `criterion`.
 - `restricted: true` when the card limits who may start it further, which only the action's [rule summary](rule-summaries.md) gives.
 
 Any of `battleRounds`, `battleReady`, each cap, an award's `criterion`, each window, `whenDrawn`, a twist's `effect`, and an action's `units`, `condition` and `gives` can be `{ "unresolved": "<what is missing>" }`. The validator lists each gap by JSON pointer. `scoreCard` refuses claims outside every resolved window and reports an unresolved window or cap as unenforced, rather than assuming a value.
