@@ -485,39 +485,11 @@ const RESTORES = {
   },
 };
 
-const RESTORE_CHOICE = {
-  format: "vs-data-facts",
-  version: "1",
-  fields: {
-    restores: {
-      choose: "one",
-      entries: [
-        { kind: "return", when: { phase: "command", turn: "own" }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["WRAITH CONSTRUCT"], models: 1 },
-        { kind: "regain", when: { phase: "command", turn: "own" }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["WRAITH CONSTRUCT"], wounds: { dice: 1, sides: 3, bonus: 0 } },
-      ],
-    },
-  },
-};
-
 const restoresErrors = (facts: unknown) => errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
 const entry = (facts: typeof RESTORES, i: number) => facts.fields.restores.entries[i] as Record<string, unknown>;
 
 test("a restores block gives the destroyed models a rule returns, revives or replaces", () => {
   assert.deepEqual(restoresErrors(RESTORES), []);
-});
-
-test("a restores block can offer a regain as the alternative to a return", () => {
-  assert.deepEqual(restoresErrors(RESTORE_CHOICE), []);
-});
-
-test("a regain stands in a restores block only as an alternative", () => {
-  const alone = { ...RESTORE_CHOICE, fields: { restores: { entries: [RESTORE_CHOICE.fields.restores.entries[1]] } } };
-  assert.ok(restoresErrors(alone).includes(`ability:${OATH.id} facts/restores/entries/0/kind must NOT be valid`));
-});
-
-test("a choice of restores offers at least two entries", () => {
-  const single = { ...RESTORE_CHOICE, fields: { restores: { choose: "one", entries: [RESTORE_CHOICE.fields.restores.entries[0]] } } };
-  assert.ok(restoresErrors(single).includes(`ability:${OATH.id} facts/restores/entries must NOT have fewer than 2 items`));
 });
 
 test("a restore has at most one trigger", () => {

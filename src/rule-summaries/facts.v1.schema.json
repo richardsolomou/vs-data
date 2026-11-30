@@ -3706,41 +3706,11 @@
         "entries"
       ],
       "properties": {
-        "choose": {
-          "const": "one"
-        },
         "entries": {
           "type": "array",
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/restore-entry"
-          }
-        }
-      },
-      "if": {
-        "required": [
-          "choose"
-        ]
-      },
-      "then": {
-        "properties": {
-          "entries": {
-            "minItems": 2
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "entries": {
-            "items": {
-              "properties": {
-                "kind": {
-                  "not": {
-                    "const": "regain"
-                  }
-                }
-              }
-            }
           }
         }
       }
@@ -3756,7 +3726,6 @@
         "kind": {
           "enum": [
             "return",
-            "regain",
             "revive",
             "new-unit"
           ]
@@ -3862,9 +3831,6 @@
             {
               "type": "integer",
               "minimum": 1
-            },
-            {
-              "$ref": "#/$defs/dice"
             }
           ]
         },
@@ -4021,56 +3987,6 @@
                 ]
               }
             ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "regain"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "wounds"
-            ],
-            "properties": {
-              "wounds": {
-                "not": {
-                  "const": "full"
-                }
-              }
-            },
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "models"
-                  ]
-                },
-                {
-                  "required": [
-                    "all"
-                  ]
-                },
-                {
-                  "required": [
-                    "upTo"
-                  ]
-                },
-                {
-                  "required": [
-                    "instead"
-                  ]
-                },
-                {
-                  "required": [
-                    "bodyguard"
-                  ]
-                }
-              ]
-            }
           }
         },
         {
