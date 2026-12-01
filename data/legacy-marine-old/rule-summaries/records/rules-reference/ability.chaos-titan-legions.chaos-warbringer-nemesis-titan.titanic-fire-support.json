@@ -27,6 +27,204 @@
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "CHAOS"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "CHAOS"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "critical-wound",
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "critical-wound",
+                      "modelKeywords": [
+                        "CHAOS"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "critical-wound",
+                      "modelKeywords": [
+                        "CHAOS"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "CHAOS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 1
+              },
+              {
+                "ask": {
+                  "unitHas": "CHAOS"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 2
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 1,
+            "aura.one.unknown": 2,
+            "aura.many.known": 1,
+            "aura.many.unknown": 2,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 2,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 2,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 2,
+            "army.one.known": 1,
+            "army.one.unknown": 2,
+            "army.many.known": 1,
+            "army.many.unknown": 2
+          }
+        },
         "detail": {
           "actor": "controlling-player",
           "timing": "after-this-model-shoots-in-own-shooting-phase",
@@ -45,7 +243,17 @@
             "characteristic": "armour-penetration",
             "improveBy": 1
           }
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
       }
     }
   }
