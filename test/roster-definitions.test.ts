@@ -62,6 +62,8 @@ test("all three rules versions build complete catalogue releases", () => {
   assert.ok(third.ok, JSON.stringify(third));
   const manifest = JSON.parse(third.files.get("manifest.json")!.toString()) as Manifest;
   assert.deepEqual(manifest.categories.map((c) => [c.name, c.status]), [["rosters", "complete"]]);
+  // Version 2 records validate against the version 2 schema, so the archive carries it beside version 1.
+  assert.ok(manifest.schemas.some(({ path }) => path === "schema/roster-definitions/definitions.v2.schema.json"));
 });
 
 const invalid: Record<string, [(records: CatalogueRecord[], identity: Release) => void, string]> = {
@@ -205,6 +207,25 @@ test("a model lists the weapons it may carry in printed order", () => {
 
 test("a model's weapons are references of its identity entry", () => {
   assert.deepEqual(weaponErrors(["synthetic.ember-rifle", "synthetic.cinder-cannon"]), [`model:${WARDEN} names wargear:synthetic.cinder-cannon but its identity entry does not reference it`]);
+});
+
+/** Errors of the 1.2 definitions with the wardens' cannon option carrying `slotLabel`. */
+const slotLabelErrors = (slotLabel: unknown) => {
+  const { identity, records } = input("1.2");
+  (find(records, "roster-option", `${WARDENS}.cannon`).data as any).slotLabel = slotLabel;
+  const result = validateDefinitions(identity, records);
+  return result.ok ? [] : result.errors;
+};
+
+test("an option names the place or role its choices fill", () => {
+  assert.deepEqual(slotLabelErrors("Heavy weapon"), []);
+  assert.deepEqual(slotLabelErrors("Hull weapon · front"), []);
+});
+
+test("an option's slot label is one trimmed line", () => {
+  for (const label of ["", " Sponsons", "Sponsons ", "Hull\nweapon", "Hull\u2028weapon", "Hull\u0085weapon", 3]) {
+    assert.ok(slotLabelErrors(label).some((error) => error.includes("slotLabel")), JSON.stringify(label));
+  }
 });
 
 // Kindled Vow listing one Stratagem, whose rule summary entry the identity holds unless `listed` is false.

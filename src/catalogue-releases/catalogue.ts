@@ -14,6 +14,7 @@ import factsSchema from "../rule-summaries/facts.v1.schema.json" with { type: "j
 import summariesSchema from "../rule-summaries/summaries.v2.schema.json" with { type: "json" };
 import { canonicalJson, checkReleaseFiles, releaseFiles, sha256, type ReleaseFiles } from "../releases/release.ts";
 import rosterSchema from "../roster-definitions/definitions.v1.schema.json" with { type: "json" };
+import rosterV2Schema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
 import terrainSchema from "../terrain/terrain.v1.schema.json" with { type: "json" };
 import categoriesSchema from "./categories.v1.schema.json" with { type: "json" };
 import definitionsSchema from "./definitions.v1.schema.json" with { type: "json" };
@@ -75,6 +76,7 @@ const SCHEMAS = new Map<string, object>([
   ["schema/points/history.v1.schema.json", pointsHistorySchema],
   ["schema/points/points.v1.schema.json", pointsSchema],
   ["schema/roster-definitions/definitions.v1.schema.json", rosterSchema],
+  ["schema/roster-definitions/definitions.v2.schema.json", rosterV2Schema],
   ["schema/rule-summaries/facts.v1.schema.json", factsSchema],
   ["schema/rule-summaries/summaries.v2.schema.json", summariesSchema],
   ["schema/terrain/terrain.v1.schema.json", terrainSchema],
