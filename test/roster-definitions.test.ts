@@ -223,7 +223,7 @@ test("an option names the place or role its choices fill", () => {
 });
 
 test("an option's slot label is one trimmed line", () => {
-  for (const label of ["", " Sponsons", "Sponsons ", "Sponsons\n", "Hull\nweapon", "Hull\u2028weapon", "Hull\u0085weapon", 3]) {
+  for (const label of ["", " Sponsons", "Sponsons ", "\uFEFFSponsons", "Sponsons\n", "Hull\nweapon", "Hull\u2028weapon", "Hull\u0085weapon", 3]) {
     assert.ok(slotLabelErrors(label).some((error) => error.includes("slotLabel")), JSON.stringify(label));
   }
 });
