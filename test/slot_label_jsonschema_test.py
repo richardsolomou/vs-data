@@ -10,7 +10,9 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-SCHEMA = pathlib.Path(__file__).resolve().parent.parent / "src/roster-definitions/definitions.v2.schema.json"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCHEMA = ROOT / "src/roster-definitions/definitions.v2.schema.json"
+OPTION = ROOT / "fixtures/roster-definitions/1.2/records/rosters/roster-option.ember-host.flame-wardens.cannon.json"
 
 
 class SlotLabelTest(unittest.TestCase):

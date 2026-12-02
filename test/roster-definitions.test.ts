@@ -5,7 +5,6 @@ import { test } from "node:test";
 import { checkUpgrade, historyErrors, type Release } from "../src/catalogue-identity/identity.ts";
 import { buildCatalogueRelease, type CatalogueRecord, type Manifest } from "../src/catalogue-releases/catalogue.ts";
 import { validateDefinitions, type Definitions } from "../src/roster-definitions/definitions.ts";
-import v2Schema from "../src/roster-definitions/definitions.v2.schema.json" with { type: "json" };
 import { checkRoster, importUnit, pointsGaps, rosterRefs, unitKeywords, type Roster } from "../src/roster-definitions/roster.ts";
 import type { PointsSnapshot } from "../src/points/snapshot.ts";
 import { validateSnapshot } from "../src/points/validate.ts";
@@ -227,15 +226,6 @@ test("an option's slot label is one trimmed line", () => {
   for (const label of ["", " Sponsons", "Sponsons ", "\uFEFFSponsons", "Sponsons\n", "Hull\nweapon", "Hull\u2028weapon", "Hull\u0085weapon", 3]) {
     assert.ok(slotLabelErrors(label).some((error) => error.includes("slotLabel")), JSON.stringify(label));
   }
-});
-
-test("a slot label stays one line where `$` matches before a final newline", () => {
-  // Python's jsonschema lets `$` match before a final "\n", so the end anchor alone cannot refuse a trailing line break.
-  const { pattern, not } = (v2Schema as any).$defs["roster-option"].properties.slotLabel;
-  const accepts = (label: string) =>
-    [label, label.replace(/\n$/, "")].some((read) => new RegExp(pattern, "u").test(read)) && !new RegExp(not.pattern, "u").test(label);
-  for (const label of ["Sponsons\n", "Hull weapon\n"]) assert.equal(accepts(label), false, JSON.stringify(label));
-  assert.equal(accepts("Sponsons"), true);
 });
 
 // Kindled Vow listing one Stratagem, whose rule summary entry the identity holds unless `listed` is false.
