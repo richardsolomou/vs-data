@@ -13,9 +13,10 @@ pnpm render fixtures/valid/targeted-effect.json
 pnpm check
 pnpm test
 pnpm lint:md
+python3 -m unittest discover -s test -p '*_test.py'  # needs jsonschema
 ```
 
-Every pull request and every push to `main` runs `pnpm check`, `pnpm test` and `pnpm validate` on the valid fixtures in the [Checks workflow](.github/workflows/checks.yml). Merge a pull request only once it passes; it does not run `pnpm lint:md`, so run that yourself when you change Markdown.
+Every pull request and every push to `main` runs `pnpm check`, `pnpm test`, `pnpm validate` on the valid fixtures and the Python schema tests in the [Checks workflow](.github/workflows/checks.yml). Merge a pull request only once it passes; it does not run `pnpm lint:md`, so run that yourself when you change Markdown.
 
 ## Rules records
 
