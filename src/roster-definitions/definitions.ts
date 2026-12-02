@@ -172,6 +172,8 @@ export type OptionData = {
   caps?: { choices: string[]; max: number; per?: Per; bySize?: SizeMaximum[] }[];
   /** The option is closed until every requirement holds. */
   requires?: Requirement | Requirement[];
+  /** The one place on the model or role in the unit that every choice fills, as a reader shows it: "Sponsons", "Special weapon". */
+  slotLabel?: string;
 };
 export type WargearData = { includes?: Counts; rules?: string[] };
 

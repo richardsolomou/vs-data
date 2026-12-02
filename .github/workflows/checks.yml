@@ -31,3 +31,9 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm validate fixtures/valid/*.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema==4.23.0
+      # A reader in Python must refuse the labels Ajv refuses; see test/slot_label_jsonschema_test.py.
+      - run: python -m unittest discover -s test -p '*_test.py'
