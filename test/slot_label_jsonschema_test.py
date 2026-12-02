@@ -18,17 +18,23 @@ OPTION = ROOT / "fixtures/roster-definitions/1.2/records/rosters/roster-option.e
 class SlotLabelTest(unittest.TestCase):
     def setUp(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-        self.validator = Draft202012Validator(schema["$defs"]["roster-option"]["properties"]["slotLabel"])
+        # The whole roster-option definition, so a label is checked as part of the record a reader loads.
+        self.validator = Draft202012Validator({"$defs": schema["$defs"], "$ref": "#/$defs/roster-option"})
+        self.option = json.loads(OPTION.read_text(encoding="utf-8"))["data"]
 
-    def test_accepts_a_trimmed_line(self):
+    def labelled(self, label):
+        return self.validator.is_valid({**self.option, "slotLabel": label})
+
+    def test_accepts_an_option_with_a_trimmed_line(self):
+        self.assertTrue(self.validator.is_valid(self.option))
         for label in ["Sponsons", "Hull weapon", "x", "a\tb"]:
-            self.assertTrue(self.validator.is_valid(label), repr(label))
+            self.assertTrue(self.labelled(label), repr(label))
 
     def test_refuses_a_bom_prefixed_label(self):
-        self.assertFalse(self.validator.is_valid("﻿Sponsons"))
+        self.assertFalse(self.labelled("﻿Sponsons"))
 
     def test_refuses_a_final_newline(self):
-        self.assertFalse(self.validator.is_valid("Sponsons\n"))
+        self.assertFalse(self.labelled("Sponsons\n"))
 
 
 if __name__ == "__main__":
