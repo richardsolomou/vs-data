@@ -803,8 +803,8 @@ for (const [name, [roster, expected]] of Object.entries(barred)) {
   });
 }
 
-// The Flame Wardens' leader, a Character beside the unit's other models, and the Ash Seer, whose datasheets make them
-// the warlord whenever they are fielded. The leader may be left out.
+// The Flame Wardens' leader, a Character beside the unit's other models, and the Ash Seer, whose datasheets say they must
+// be the warlord: a roster fielding one or more of them takes one of them. The leader may be left out.
 function requiredWarlords(): Definitions {
   const { identity, records } = input("1.2");
   Object.assign(find(records, "model", `${WARDENS}.leader`).data, { keywords: ["Character"], min: 0, warlord: "required" });
@@ -819,7 +819,8 @@ const required: Record<string, [Roster, string[]]> = {
   "its required model as warlord": [incursion([{ unit: WARDENS, models: fielded(1), warlord: `${WARDENS}.leader` }]), []],
   "a unit holding a required model and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: LORD, warlord: LORD_MODEL }]), ["1 warlord-required"]],
   "a unit holding a required model and no warlord": [incursion([{ unit: WARDENS, models: fielded(1) }]), ["- warlord-required"]],
-  "two required models": [incursion([{ unit: WARDENS, models: fielded(1), warlord: `${WARDENS}.leader` }, { unit: SEER }]), ["0 warlord-required"]],
+  "two required models, one of them warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: SEER, warlord: `${SEER}.seer` }]), []],
+  "two required models and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: SEER }, { unit: LORD, warlord: LORD_MODEL }]), ["2 warlord-required"]],
   "a required model its unit leaves out": [incursion([{ unit: WARDENS, models: fielded(0) }, { unit: LORD, warlord: LORD_MODEL }]), []],
 };
 
