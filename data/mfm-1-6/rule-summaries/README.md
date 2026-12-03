@@ -6,14 +6,14 @@ Every summary is original wording, checked against the official sources it cites
 
 | Category | Active entries | Records | Unresolved |
 | --- | --- | --- | --- |
-| `rules-reference` | 7,001 | 7,000 | 1 |
+| `rules-reference` | 7,004 | 7,003 | 1 |
 | `mission-rules` | 291 | 291 | 0 |
 
-6,480 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16; 589 records that no app row carries cite only the dated Games Workshop page that prints it. 222 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 1,695 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 22 records rest on a reading the sources leave open and carry an `interpretation` flag.
+6,480 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16; 592 records that no app row carries cite only the dated Games Workshop page that prints it. 222 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 1,698 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 22 records rest on a reading the sources leave open and carry an `interpretation` flag.
 
-Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 201 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 2913, `grants` 470, `weaponAbilities` 135, `reminder` 2262, `reserves` 1, `invulnerableSave` 128, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 37, `options` 13, `attachment` 90, `references` 3952 (4,676 records with at least one). 144 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
+Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 201 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 2915, `grants` 470, `weaponAbilities` 136, `reminder` 2262, `reserves` 1, `invulnerableSave` 128, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 37, `options` 13, `attachment` 90, `references` 3953 (4,678 records with at least one). 144 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
 
-The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,061 units with roster definitions (1,314 wargear options), 1,123 stat lines and 5,170 weapon profiles, and the `mfm-1-6` points snapshot of 1,060 units, 256 Detachments and 817 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it. 817 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 340 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `mfm-1-6-legends` snapshot, the costs of 330 of them from the Munitorum Field Manual's Legends section. 328 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (33 of them with options left out, listed below), and their weapon profiles name that wargear. 97 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 12 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `mfm-1-6-extra` and `mfm-1-6-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields.  A characteristic another of these units' choices changes is a gap.
+The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,061 units with roster definitions (1,314 wargear options), 1,123 stat lines and 5,170 weapon profiles, and the `mfm-1-6` points snapshot of 1,060 units, 256 Detachments and 817 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it. 817 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 341 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `mfm-1-6-legends` snapshot, the costs of 331 of them from the Munitorum Field Manual's Legends section. 329 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (33 of them with options left out, listed below), and their weapon profiles name that wargear. 97 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 12 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `mfm-1-6-extra` and `mfm-1-6-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields.  A characteristic another of these units' choices changes is a gap.
 
 The `mission-packs` category holds the [mission pack](../../../docs/mission-packs.md) Chapter Approved 2026-2027, built from the app build's mission tables: 5 force dispositions, 6 deployments, 45 layouts, 25 primary missions, 18 secondary cards and 6 twists. Award criteria and twist effects are the summaries above. Each member lists its app ID, in the catalogue's alias form, as `aliases`.
 
@@ -51,7 +51,7 @@ Where the app and the guide in force differ, the app's size is published (21 sta
 - `space-marines.chaplain-in-terminator-armour`: app 50mm, guide 40mm
 - `space-marines.chaplain-with-jump-pack`: app 40mm, guide 32mm
 
-### VS Data's own base sizes (366)
+### VS Data's own base sizes (371)
 
 No official source in reach prints a base size for these datasheets, so their stat lines take VS Data's own, with no `baseSizeSource`.
 
@@ -76,6 +76,7 @@ No official source in reach prints a base size for these datasheets, so their st
 - `aeldari-2.corsair-reaver-band`
 - `aeldari-2.craftworld-warleader`
 - `aeldari-2.firestorm`
+- `aeldari-2.ghost-warrior`
 - `aeldari-2.hornet`
 - `aeldari-2.illic-nightspear`
 - `aeldari-2.irillyth`
@@ -175,11 +176,13 @@ No official source in reach prints a base size for these datasheets, so their st
 - `blood-angels.tycho-the-lost`
 - `chaos-daemons.aetaosraukeres`
 - `chaos-daemons.anggrath-the-unbound`
+- `chaos-daemons.daemonic-charioteer`
 - `chaos-daemons.daemonic-herald`
 - `chaos-daemons.exalted-seeker-chariot`
 - `chaos-daemons.furies`
 - `chaos-daemons.giant-chaos-spawn`
 - `chaos-daemons.herald-of-slaanesh-on-steed-of-slaanesh`
+- `chaos-daemons.immortal-champion`
 - `chaos-daemons.plague-toads`
 - `chaos-daemons.pox-riders`
 - `chaos-daemons.scabeiathrax-the-bloated`
@@ -258,6 +261,7 @@ No official source in reach prints a base size for these datasheets, so their st
 - `imperial-agents.janus-draik`
 - `imperial-agents.jokaero-weaponsmith`
 - `imperial-agents.kill-team-cassius`
+- `imperial-agents.martial-agent`
 - `imperial-agents.neyam-shai-murad`
 - `imperial-agents.proteus-kill-team`
 - `imperial-agents.ur-025`
@@ -271,6 +275,7 @@ No official source in reach prints a base size for these datasheets, so their st
 - `necrons.canoptek-tomb-stalker`
 - `necrons.dynastic-conqueror`
 - `necrons.gauss-pylon`
+- `necrons.hyperscientist`
 - `necrons.lord`
 - `necrons.nemesor-zahndrekh`
 - `necrons.night-shroud`
@@ -422,7 +427,7 @@ No official source in reach prints a base size for these datasheets, so their st
 - `world-eaters.butcherlord`
 - `world-eaters.eight-blessed-lord`
 
-### No base size: Warhammer Legends datasheets no guide lists (22)
+### No base size: Warhammer Legends datasheets no guide lists (23)
 
 No official source in reach prints their base size, so their stat lines carry a `no-source` gap.
 
@@ -448,17 +453,13 @@ No official source in reach prints their base size, so their stat lines carry a 
 - `orks.skorchas`
 - `orks.squiggoth`
 - `orks.ufthak-blackhawk`
+- `space-marines.captain-on-bike-legends`
 
-### No base size: datasheets neither the app nor the guide in force sizes (9)
+### No base size: datasheets neither the app nor the guide in force sizes (4)
 
 The app build prints no base size and the guide dated before the cutoff does not list them, so their stat lines carry a `no-source` gap.
 
-- `aeldari-2.ghost-warrior`
-- `chaos-daemons.daemonic-charioteer`
-- `chaos-daemons.immortal-champion`
 - `imperial-agents.enthroned-agent`
-- `imperial-agents.martial-agent`
-- `necrons.hyperscientist`
 - `necrons.triarchal-overseer`
 - `tyranids.macro-organism`
 - `tyranids.prime-organism`
