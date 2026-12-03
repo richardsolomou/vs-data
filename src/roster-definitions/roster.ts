@@ -166,10 +166,22 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   }
   const excluded = new Set([...(faction?.excludedUnits ?? []), ...detachments.flatMap((d) => d.data.excludedUnits ?? [])]);
   const granted = new Set([...detachments.flatMap((d) => d.data.warlords ?? []), ...(without?.warlords ?? [])]);
-  // The warlord must be one of each list, from the roster's detachments and a faction without detachments.
+  // The fielded models that must hold the role: a roster with one or more takes one of them.
+  const required = [
+    ...new Set(
+      roster.units.flatMap((picked) =>
+        definitions
+          .modelsOf(picked.unit)
+          .filter((m) => m.data.warlord === "required" && (picked.models && Object.hasOwn(picked.models, m.id) ? picked.models[m.id]! : m.data.min) > 0)
+          .map((m) => m.id),
+      ),
+    ),
+  ];
+  // The warlord must be one of each list: the roster's detachments', a faction's without detachments, the required models.
   const requiredWarlords = [
     ...detachments.flatMap((d) => (d.data.requiredWarlords ? [{ name: d.name, models: d.data.requiredWarlords }] : [])),
     ...(without ? [{ name: roster.faction, models: without.warlords }] : []),
+    ...(required.length ? [{ name: "a model that must be the warlord", models: required }] : []),
   ];
   const allies = faction?.allies ?? [];
   // A unit belongs to the first entry that offers it under one of the roster's detachments, and only that entry counts it.
