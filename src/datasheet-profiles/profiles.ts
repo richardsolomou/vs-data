@@ -132,8 +132,13 @@ export type AttachmentData = {
 export type AttachmentContext = { faction?: string; detachments?: string[]; units?: string[]; keywords?: Record<string, string[]>; wargear?: Record<string, string[]> };
 /** Each unit's attachment record, by unit ID. */
 export type AttachmentLookup = (unit: string) => AttachmentData | undefined;
+/**
+ * A leader or support unit attached to a bodyguard: its unit ID, or the ID with the wargear this copy carries, which
+ * stands in for the context's `wargear` of that unit, so two copies of one datasheet may carry different wargear.
+ */
+export type AttachedMember = string | { unit: string; wargear?: string[] };
 /** A bodyguard unit and the units attached to or joined with it, with its Starting Strength where it matters. */
-export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: string[]; supports?: string[]; joined?: string[] };
+export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: AttachedMember[]; supports?: AttachedMember[]; joined?: string[] };
 
 type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number };
 export type TransportProfileData = {
@@ -275,15 +280,23 @@ export function mustAttach(attachment: AttachmentData, context: AttachmentContex
  * `attachment-duplicate` for two of the same unit where that is refused, `attachment-limit` for more attached units
  * holding a capacity limit's keywords than it allows, `join-target` for a joined unit that may not join it and
  * `join-exclusive` for a joined unit sharing the bodyguard with one it refuses. By default a bodyguard takes one leader
- * and one support unit.
+ * and one support unit. A leader or support unit given with its own `wargear` is checked with that wargear in place of
+ * the context's for its unit.
  */
 export function attachedUnitProblems(attached: AttachedUnit, context: AttachmentContext, attachmentOf: AttachmentLookup): string[] {
-  const { bodyguard, startingStrength, leaders = [], supports = [], joined = [] } = attached;
+  const { bodyguard, startingStrength, joined = [] } = attached;
   const problems = new Set<string>();
-  const members = [...leaders.map((unit) => ({ unit, role: "leads" as const })), ...supports.map((unit) => ({ unit, role: "supports" as const }))];
-  for (const { unit, role } of members) {
+  const member = (m: AttachedMember, role: "leads" | "supports") => {
+    const unit = typeof m === "string" ? m : m.unit;
+    const wargear = typeof m === "string" ? undefined : m.wargear;
+    return { unit, role, context: wargear === undefined ? context : { ...context, wargear: { ...context.wargear, [unit]: wargear } } };
+  };
+  const members = [...(attached.leaders ?? []).map((m) => member(m, "leads")), ...(attached.supports ?? []).map((m) => member(m, "supports"))];
+  const leaders = members.filter((m) => m.role === "leads").map(({ unit }) => unit);
+  const supports = members.filter((m) => m.role === "supports").map(({ unit }) => unit);
+  for (const { unit, role, context: own } of members) {
     const record = attachmentOf(unit);
-    if (!record || !canAttach(record, role, bodyguard, context, attachmentOf)) problems.add("attachment-target");
+    if (!record || !canAttach(record, role, bodyguard, own, attachmentOf)) problems.add("attachment-target");
   }
   const capacity = attachmentOf(bodyguard)?.capacity;
   const raised = capacity !== undefined && (capacity.startingStrength === undefined || (startingStrength ?? 0) >= capacity.startingStrength);
