@@ -108,6 +108,7 @@ export type CoreAbility = { models?: string[] } & (
   | { ability: "deadly-demise"; mortalWounds: number | string }
   | { ability: "damaged"; wounds: number }
 );
+export type UnitRole = "epic-hero" | "character" | "battleline" | "dedicated-transport" | "fortification" | "mounted" | "vehicle" | "monster" | "swarm" | "beasts" | "drone" | "infantry" | "other";
 /** `enhancements: false` bars a unit that the keyword rules would otherwise admit. */
 export type UnitData = {
   faction: string;
@@ -128,6 +129,8 @@ export type UnitData = {
   legends?: true;
   /** A datasheet printed in the Crucible of Champions book. */
   crucible?: true;
+  /** The shelf a roster builder lists the unit on, from its keywords; absent in a release published before the field existed. */
+  role?: UnitRole;
   /** The core abilities its datasheet gives it, each with its value where it takes one; absent where not recorded. */
   coreAbilities?: CoreAbility[];
   enhancements?: false;
