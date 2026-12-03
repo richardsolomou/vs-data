@@ -659,6 +659,28 @@ test("a capacity taking two of the same unit is not narrowed by a leader joining
   assert.deepEqual(problems({ leaders: [KINDLER, KINDLER] }, hosts), []);
 });
 
+test("each copy of a leader joins with its own wargear", () => {
+  const hosts = { [WARDENS]: { capacity: { leads: 2 } }, [KINDLER]: { conditional: [{ role: "leads" as const, units: [WARDENS], when: { withWargear: [STAFF] } }] } };
+  const armed = { unit: KINDLER, wargear: [STAFF] };
+  const found = [problems({ leaders: [armed, { unit: KINDLER, wargear: [] }] }, hosts), problems({ leaders: [armed, armed] }, hosts)];
+  assert.deepEqual(found, [["attachment-target"], []]);
+});
+
+test("a leader and a support unit of one datasheet each join with their own wargear", () => {
+  const hosts = {
+    [KINDLER]: {
+      conditional: [
+        { role: "leads" as const, units: [WARDENS], when: { withWargear: [STAFF] } },
+        { role: "supports" as const, units: [WARDENS], when: { withoutWargear: [STAFF] } },
+      ],
+    },
+  };
+  const armed = { unit: KINDLER, wargear: [STAFF] };
+  const bare = { unit: KINDLER, wargear: [] };
+  const found = [problems({ leaders: [armed], supports: [bare] }, hosts), problems({ leaders: [bare], supports: [armed] }, hosts)];
+  assert.deepEqual(found, [[], ["attachment-target"]]);
+});
+
 test("a leader joins beside another only on units it leads", () => {
   const found = recordErrors({ withAnotherLeader: [{ units: [DRONES] }] }, { kind: "unit", id: DRONES });
   assert.deepEqual(found, [`attachment:${KINDLER} leads unit:${DRONES} beside another leader but does not lead it`]);
