@@ -12,9 +12,31 @@
   },
   "data": {
     "unit": "death-guard.plague-sorcerer",
-    "leads": [
-      "death-guard.plague-marines",
-      "death-guard.poxwalkers"
+    "conditional": [
+      {
+        "role": "leads",
+        "units": [
+          "death-guard.plague-marines",
+          "death-guard.poxwalkers"
+        ],
+        "when": {
+          "withoutWargear": [
+            "death-guard.plague-sorcerer.terminator-armour"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "death-guard.blightlord-terminators",
+          "death-guard.deathshroud-terminators"
+        ],
+        "when": {
+          "withWargear": [
+            "death-guard.plague-sorcerer.terminator-armour"
+          ]
+        }
+      }
     ]
   }
 }

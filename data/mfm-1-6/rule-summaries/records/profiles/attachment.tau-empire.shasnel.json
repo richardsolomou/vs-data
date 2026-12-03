@@ -12,9 +12,30 @@
   },
   "data": {
     "unit": "tau-empire.shasnel",
-    "leads": [
-      "tau-empire.breacher-team",
-      "tau-empire.strike-team"
+    "conditional": [
+      {
+        "role": "leads",
+        "units": [
+          "tau-empire.breacher-team",
+          "tau-empire.strike-team"
+        ],
+        "when": {
+          "withoutWargear": [
+            "tau-empire.shasnel.veteran-scout"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "tau-empire.pathfinder-team"
+        ],
+        "when": {
+          "withWargear": [
+            "tau-empire.shasnel.veteran-scout"
+          ]
+        }
+      }
     ]
   }
 }

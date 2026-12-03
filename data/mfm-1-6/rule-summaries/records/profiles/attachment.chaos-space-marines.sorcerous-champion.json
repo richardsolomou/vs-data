@@ -12,16 +12,76 @@
   },
   "data": {
     "unit": "chaos-space-marines.sorcerous-champion",
-    "leads": [
-      "chaos-space-marines.chosen",
-      "chaos-space-marines.havocs",
-      "chaos-space-marines.legionaries",
-      "chaos-space-marines.nemesis-claw",
-      "chaos-space-marines.red-corsairs-raiders"
+    "conditional": [
+      {
+        "role": "leads",
+        "units": [
+          "chaos-space-marines.chosen",
+          "chaos-space-marines.havocs",
+          "chaos-space-marines.legionaries",
+          "chaos-space-marines.nemesis-claw",
+          "chaos-space-marines.red-corsairs-raiders"
+        ],
+        "when": {
+          "withoutWargear": [
+            "chaos-space-marines.sorcerous-champion.combat-bike",
+            "chaos-space-marines.sorcerous-champion.daemon-host",
+            "chaos-space-marines.sorcerous-champion.jump-pack",
+            "chaos-space-marines.sorcerous-champion.terminator"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "chaos-space-marines.chaos-bikers"
+        ],
+        "when": {
+          "withWargear": [
+            "chaos-space-marines.sorcerous-champion.combat-bike"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "chaos-space-marines.possessed",
+          "death-guard.death-guard-possessed",
+          "world-eaters.eightbound",
+          "world-eaters.exalted-eightbound"
+        ],
+        "when": {
+          "withWargear": [
+            "chaos-space-marines.sorcerous-champion.daemon-host"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "chaos-space-marines.raptors"
+        ],
+        "when": {
+          "withWargear": [
+            "chaos-space-marines.sorcerous-champion.jump-pack"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "chaos-space-marines.chaos-terminator-squad"
+        ],
+        "when": {
+          "withWargear": [
+            "chaos-space-marines.sorcerous-champion.terminator"
+          ]
+        }
+      }
     ],
     "gaps": [
       {
-        "field": "leads",
+        "field": "conditional",
         "reason": "no-target"
       }
     ]
