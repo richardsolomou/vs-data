@@ -35,9 +35,22 @@ Unit profiles must state `movement`, `toughness`, `save`, `wounds`, `leadership`
 
 ## Conditional attachments
 
-Each `conditional` entry gives a `role`, `leads` or `supports`, and names its targets: the units in `units` and any unit holding every keyword in `keywords` and none in its optional `excludedKeywords`, which needs `keywords`. `excludedKeywords` narrows an entry, so a reader must apply it rather than skip it. An entry has `units`, `keywords` or both. It applies where the roster meets its optional `when` and both units hold its optional `shared` keyword. A `when` holds for a roster of its `faction` that includes its `detachment` and its `withUnit`, and includes neither its `withoutDetachment` nor its `withoutUnit`. Each field it omits holds for any roster. Keywords are written in capitals, as printed.
+Each `conditional` entry gives a `role`, `leads` or `supports`, and names its targets: the units in `units` and any unit holding every keyword in `keywords` and none in its optional `excludedKeywords`, which needs `keywords`. `excludedKeywords` narrows an entry, so a reader must apply it rather than skip it. An entry has `units`, `keywords` or both. It applies where the roster meets its optional `when` and both units hold its optional `shared` keyword. A `when` holds for a roster of its `faction` that includes its `detachment` and its `withUnit`, and includes neither its `withoutDetachment` nor its `withoutUnit`, while the joining unit carries at least one wargear item of its `withWargear` and none of its `withoutWargear`. Each field it omits holds for any roster and any wargear. Keywords are written in capitals, as printed.
 
-`canAttach(attachment, role, target, context)` answers whether the attachment's unit may join `target` in `role`. The optional `context` gives the roster's `faction` ID, its `detachments` and `units` as lists of IDs, and `keywords`, each unit's keywords by unit ID (a unit holds every keyword its models hold), compared ignoring case. A field it omits is empty: a roster of no faction with no detachments, units or keywords.
+`withWargear` and `withoutWargear` record hosts that depend on what the joining unit's own datasheet lets it take, such as a specialism or a mount: they name wargear the unit carries or offers, under the [local reference](#local-and-qualified-references) rules. Where a selection gives the unit more units to join, an entry with `withWargear` names them. Where it gives units in place of those the datasheet otherwise lists, those others move from `leads` or `supports` to an entry whose `withoutWargear` names every selection that replaces them. Hosts that an Enhancement or another rule outside the datasheet gives are that rule's [`attachment` fact](rule-facts.md#effect-blocks), not part of this record. The Champion of Titan, for one, leads other squads with Terminator Armour or a Personal Teleporter than without either; part of its record:
+
+```json
+{
+  "unit": "grey-knights.champion-of-titan",
+  "conditional": [
+    { "role": "leads", "units": ["grey-knights.purgation-squad", "grey-knights.strike-squad"], "when": { "withoutWargear": ["grey-knights.champion-of-titan.personal-teleporter", "grey-knights.champion-of-titan.terminator-armour"] } },
+    { "role": "leads", "units": ["grey-knights.brotherhood-terminator-squad", "grey-knights.paladin-squad"], "when": { "withWargear": ["grey-knights.champion-of-titan.terminator-armour"] } },
+    { "role": "leads", "units": ["grey-knights.interceptor-squad"], "when": { "withWargear": ["grey-knights.champion-of-titan.personal-teleporter"] } }
+  ]
+}
+```
+
+`canAttach(attachment, role, target, context)` answers whether the attachment's unit may join `target` in `role`. The optional `context` gives the roster's `faction` ID, its `detachments` and `units` as lists of IDs, `keywords`, each unit's keywords by unit ID (a unit holds every keyword its models hold), compared ignoring case, and `wargear`, the IDs of the wargear each unit carries by unit ID, including what a bundle it carries includes. Where a roster holds two of a unit with different wargear, ask about each with its own. A field it omits is empty: a roster of no faction with no detachments, units, keywords or wargear.
 
 ## Attachment rules
 
@@ -93,6 +106,7 @@ A profile's `unit` bounds what else it may name. Its `models` must belong to tha
 - Every ID a record names is current in the release and appears in its identity entry's `references`, so a release's `dependsOn` lists the roster category.
 - The local references above hold, and no unit attaches to itself.
 - A required characteristic is either stated or a gap, never both.
+- A conditional entry's `when` never both needs and excludes the same detachment, unit or wargear.
 - A list of invulnerable saves names each kind of attack once, and each save's `summary` parses with the summary grammar and has no links.
 - When a unit has several unit profiles, each names its models or has a `models` gap, and no model has two profiles.
 - A base size by model gives each model the profile describes (its `models`, else every model of its unit) exactly one base size and names no other model. A model or wargear a base size names follows the local reference rules above, and no wargear item is named twice in one model's base size.
