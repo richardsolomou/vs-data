@@ -814,12 +814,13 @@ function requiredWarlords(): Definitions {
   return result.definitions;
 }
 
+const fielded = (leader: number) => ({ [`${WARDENS}.leader`]: leader, [WARDEN]: 5 - leader });
 const required: Record<string, [Roster, string[]]> = {
-  "its required model as warlord": [incursion([{ unit: WARDENS, warlord: `${WARDENS}.leader` }]), []],
-  "a unit holding a required model and another warlord": [incursion([{ unit: WARDENS }, { unit: LORD, warlord: LORD_MODEL }]), ["1 warlord-required"]],
-  "a unit holding a required model and no warlord": [incursion([{ unit: WARDENS }]), ["- warlord-required"]],
-  "two required models": [incursion([{ unit: WARDENS, warlord: `${WARDENS}.leader` }, { unit: SEER }]), ["0 warlord-required"]],
-  "a required model its unit leaves out": [incursion([{ unit: WARDENS, models: { [`${WARDENS}.leader`]: 0 } }, { unit: LORD, warlord: LORD_MODEL }]), []],
+  "its required model as warlord": [incursion([{ unit: WARDENS, models: fielded(1), warlord: `${WARDENS}.leader` }]), []],
+  "a unit holding a required model and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: LORD, warlord: LORD_MODEL }]), ["1 warlord-required"]],
+  "a unit holding a required model and no warlord": [incursion([{ unit: WARDENS, models: fielded(1) }]), ["- warlord-required"]],
+  "two required models": [incursion([{ unit: WARDENS, models: fielded(1), warlord: `${WARDENS}.leader` }, { unit: SEER }]), ["0 warlord-required"]],
+  "a required model its unit leaves out": [incursion([{ unit: WARDENS, models: fielded(0) }, { unit: LORD, warlord: LORD_MODEL }]), []],
 };
 
 for (const [name, [roster, expected]] of Object.entries(required)) {
