@@ -376,6 +376,57 @@ test("a conditional entry cannot attach a unit to itself", () => {
   assert.deepEqual(found, [`attachment:${KINDLER} attaches unit:${KINDLER} to itself`]);
 });
 
+const STAFF = "synthetic.ember-staff";
+
+test("a conditional entry may need the joining unit to carry some wargear", () => {
+  const found = leadsWardens({ units: [WARDENS], when: { withWargear: [STAFF] } }, { wargear: { [KINDLER]: [STAFF] } }, { wargear: { [WARDENS]: [STAFF] } }, {});
+  assert.deepEqual(found, [true, false, false]);
+});
+
+test("a support entry that needs wargear makes a support unit only of one carrying it", () => {
+  const attachment: AttachmentData = { unit: KINDLER, conditional: [{ role: "supports", units: [DRONES], when: { withWargear: [STAFF] } }] };
+  assert.deepEqual([mustAttach(attachment, { wargear: { [KINDLER]: [STAFF] } }), mustAttach(attachment, {})], [true, false]);
+});
+
+test("a conditional entry's wargear is wargear its unit carries or offers", () => {
+  const found = conditionalErrors({ units: [DRONES], when: { withWargear: ["synthetic.ward-shield"] } }, { kind: "wargear", id: "synthetic.ward-shield" });
+  assert.deepEqual(found, [`attachment:${KINDLER} names wargear:synthetic.ward-shield, which unit:${KINDLER} neither carries nor offers`]);
+});
+
+test("a conditional entry cannot need and exclude the same wargear", () => {
+  const found = conditionalErrors({ units: [DRONES], when: { withWargear: [STAFF], withoutWargear: [STAFF] } }, { kind: "wargear", id: STAFF });
+  assert.deepEqual(found, [`attachment:${KINDLER} conditional 0 needs and excludes wargear:${STAFF}`]);
+});
+
+test("the Champion of Titan's specialism decides the units it leads", () => {
+  const titan = "grey-knights.champion-of-titan";
+  const armour = `${titan}.terminator-armour`;
+  const teleporter = `${titan}.personal-teleporter`;
+  const strike = "grey-knights.strike-squad";
+  const paladins = "grey-knights.paladin-squad";
+  const attachment: AttachmentData = {
+    unit: titan,
+    conditional: [
+      { role: "leads", units: ["grey-knights.purgation-squad", strike], when: { withoutWargear: [armour, teleporter] } },
+      { role: "leads", units: ["grey-knights.brotherhood-terminator-squad", paladins], when: { withWargear: [armour] } },
+    ],
+  };
+  const leads = (target: string, wargear: string[]) => canAttach(attachment, "leads", target, { wargear: { [titan]: wargear } });
+  assert.deepEqual([leads(strike, []), leads(paladins, []), leads(strike, [armour]), leads(paladins, [armour]), leads(strike, [teleporter])], [true, false, false, true, false]);
+
+  // The same record validates against the MFM 1.6 release, whose Champion of Titan offers both specialisms.
+  const mfm = new URL("../data/mfm-1-6/rule-summaries/", import.meta.url);
+  const release = JSON.parse(readFileSync(new URL("identity.json", mfm), "utf8")) as Release;
+  const printed = JSON.parse(readFileSync(new URL(`records/profiles/attachment.${titan}.json`, mfm), "utf8")) as CatalogueRecord;
+  const named = attachment.conditional!.flatMap(({ units = [], when = {} }) => [
+    ...units.map((id) => ({ kind: "unit", id })),
+    ...[...(when.withWargear ?? []), ...(when.withoutWargear ?? [])].map((id) => ({ kind: "wargear", id })),
+  ]);
+  entry(release, "attachment", titan).references!.push(...named.filter((r) => !entry(release, "attachment", titan).references!.some((e) => e.kind === r.kind && e.id === r.id)));
+  const result = validateProfiles(release, [{ ...printed, data: attachment }]);
+  assert.deepEqual(result.ok ? [] : result.errors, []);
+});
+
 const WARDEN = `${WARDENS}.warden`;
 const LEADER = `${WARDENS}.leader`;
 const baseSize = (size: unknown, refs: { kind: string; id: string }[] = []) =>
@@ -606,6 +657,28 @@ test("a leader joins beside another on a unit standing in for its bodyguard", ()
 test("a capacity taking two of the same unit is not narrowed by a leader joining beside another", () => {
   const hosts = { [WARDENS]: { capacity: { leads: 2 } }, [KINDLER]: { leads: [WARDENS], withAnotherLeader: [{ units: [WARDENS] }] } };
   assert.deepEqual(problems({ leaders: [KINDLER, KINDLER] }, hosts), []);
+});
+
+test("each copy of a leader joins with its own wargear", () => {
+  const hosts = { [WARDENS]: { capacity: { leads: 2 } }, [KINDLER]: { conditional: [{ role: "leads" as const, units: [WARDENS], when: { withWargear: [STAFF] } }] } };
+  const armed = { unit: KINDLER, wargear: [STAFF] };
+  const found = [problems({ leaders: [armed, { unit: KINDLER, wargear: [] }] }, hosts), problems({ leaders: [armed, armed] }, hosts)];
+  assert.deepEqual(found, [["attachment-target"], []]);
+});
+
+test("a leader and a support unit of one datasheet each join with their own wargear", () => {
+  const hosts = {
+    [KINDLER]: {
+      conditional: [
+        { role: "leads" as const, units: [WARDENS], when: { withWargear: [STAFF] } },
+        { role: "supports" as const, units: [WARDENS], when: { withoutWargear: [STAFF] } },
+      ],
+    },
+  };
+  const armed = { unit: KINDLER, wargear: [STAFF] };
+  const bare = { unit: KINDLER, wargear: [] };
+  const found = [problems({ leaders: [armed], supports: [bare] }, hosts), problems({ leaders: [bare], supports: [armed] }, hosts)];
+  assert.deepEqual(found, [[], ["attachment-target"]]);
 });
 
 test("a leader joins beside another only on units it leads", () => {
