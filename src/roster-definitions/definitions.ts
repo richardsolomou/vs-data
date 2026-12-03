@@ -150,7 +150,7 @@ type ModelCountBounds = Bounds & { bySize?: SizeBounds[] };
 /**
  * `keywords` are those this model has beyond its unit's, as when a squad's leader is a Character. `warlord: false` keeps
  * the model from the warlord role unless a grant lists it: one of the roster's detachments' `warlords` or its faction's
- * `withoutDetachments.warlords`. `warlord: "required"` makes a roster that fields the model take it as the warlord.
+ * `withoutDetachments.warlords`. `warlord: "required"` makes a roster that fields one or more such models take one of them as the warlord.
  * `weapons` are the wargear it may carry that its datasheet prints a weapon profile for, in
  * printed order.
  */
