@@ -803,6 +803,31 @@ for (const [name, [roster, expected]] of Object.entries(barred)) {
   });
 }
 
+// The Flame Wardens' leader, a Character beside the unit's other models, and the Ash Seer, whose datasheets make them
+// the warlord whenever they are fielded. The leader may be left out.
+function requiredWarlords(): Definitions {
+  const { identity, records } = input("1.2");
+  Object.assign(find(records, "model", `${WARDENS}.leader`).data, { keywords: ["Character"], min: 0, warlord: "required" });
+  Object.assign(find(records, "model", `${SEER}.seer`).data, { warlord: "required" });
+  const result = validateDefinitions(identity, records);
+  if (!result.ok) assert.fail(result.errors.join("\n"));
+  return result.definitions;
+}
+
+const required: Record<string, [Roster, string[]]> = {
+  "its required model as warlord": [incursion([{ unit: WARDENS, warlord: `${WARDENS}.leader` }]), []],
+  "a unit holding a required model and another warlord": [incursion([{ unit: WARDENS }, { unit: LORD, warlord: LORD_MODEL }]), ["1 warlord-required"]],
+  "a unit holding a required model and no warlord": [incursion([{ unit: WARDENS }]), ["- warlord-required"]],
+  "two required models": [incursion([{ unit: WARDENS, warlord: `${WARDENS}.leader` }, { unit: SEER }]), ["0 warlord-required"]],
+  "a required model its unit leaves out": [incursion([{ unit: WARDENS, models: { [`${WARDENS}.leader`]: 0 } }, { unit: LORD, warlord: LORD_MODEL }]), []],
+};
+
+for (const [name, [roster, expected]] of Object.entries(required)) {
+  test(`a roster with ${name} reports ${expected.join(", ") || "nothing"}`, () => {
+    assert.deepEqual(codes(requiredWarlords(), roster), expected);
+  });
+}
+
 // The Ash Pact or the Kindled Vow keeping its Character units to its own enhancements.
 function exclusive(detachment: string): Definitions {
   const { identity, records } = input("1.2");
