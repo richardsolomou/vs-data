@@ -856,19 +856,25 @@ test("a bearer's keywords limit no attachment without units", () => {
 
 test("an attachment may let its bearer join units as a support unit", () => {
   const given = structuredClone(EFFECTS);
-  (given.fields as Record<string, unknown>).attachment = { units: ["Lokhust Destroyers", "Skorpekh Destroyers"], role: "support" };
+  (given.fields as Record<string, unknown>).attachment = { units: ["Lokhust Destroyers", "Skorpekh Destroyers"], role: "supports" };
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
 });
 
-test("an attachment's role is leader or support", () => {
+test("an attachment may name the Leader role it holds without a role", () => {
   const given = structuredClone(EFFECTS);
-  (given.fields as Record<string, unknown>).attachment = { units: ["Lokhust Destroyers"], role: "supports" };
+  (given.fields as Record<string, unknown>).attachment = { units: ["Lokhust Destroyers"], role: "leads" };
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
+});
+
+test("an attachment's role is one an attachment profile names", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).attachment = { units: ["Lokhust Destroyers"], role: "support" };
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/attachment/role must be equal to one of the allowed values`));
 });
 
 test("an attachment's role applies only to units it names", () => {
   const given = structuredClone(EFFECTS);
-  (given.fields as Record<string, unknown>).attachment = { substitutes: ["Tactical Squad"], role: "support" };
+  (given.fields as Record<string, unknown>).attachment = { substitutes: ["Tactical Squad"], role: "supports" };
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/attachment must have property units when property role is present`));
 });
 
