@@ -61,16 +61,29 @@ export type WeaponProfileData = {
   gaps?: Gap[];
 };
 /**
- * Units this unit may join while a roster condition holds: those in `units` or holding every one of `keywords` and none of
- * `excludedKeywords`, where
- * the roster meets `when` and both units hold `shared`.
+ * When a conditional attachment applies: in a roster of `faction` that includes `detachment` and `withUnit` and neither
+ * `withoutDetachment` nor `withoutUnit`, while the joining unit carries at least one of `withWargear` and none of
+ * `withoutWargear`.
+ */
+export type AttachmentCondition = {
+  faction?: string;
+  detachment?: string;
+  withoutDetachment?: string;
+  withUnit?: string;
+  withoutUnit?: string;
+  withWargear?: string[];
+  withoutWargear?: string[];
+};
+/**
+ * Units this unit may join while a condition holds: those in `units` or holding every one of `keywords` and none of
+ * `excludedKeywords`, where the roster and the joining unit's wargear meet `when` and both units hold `shared`.
  */
 export type ConditionalAttachment = {
   role: "leads" | "supports";
   units?: string[];
   keywords?: string[];
   excludedKeywords?: string[];
-  when?: { faction?: string; detachment?: string; withoutDetachment?: string; withUnit?: string; withoutUnit?: string };
+  when?: AttachmentCondition;
   shared?: string;
 };
 /**
@@ -112,12 +125,20 @@ export type AttachmentData = {
   capacity?: AttachmentCapacity;
   gaps?: Gap[];
 };
-/** The roster an attachment is asked about; an omitted field is empty. `keywords` gives units' keywords by unit ID. */
-export type AttachmentContext = { faction?: string; detachments?: string[]; units?: string[]; keywords?: Record<string, string[]> };
+/**
+ * The roster an attachment is asked about; an omitted field is empty. `keywords` gives units' keywords and `wargear` the
+ * wargear each unit carries, by unit ID.
+ */
+export type AttachmentContext = { faction?: string; detachments?: string[]; units?: string[]; keywords?: Record<string, string[]>; wargear?: Record<string, string[]> };
 /** Each unit's attachment record, by unit ID. */
 export type AttachmentLookup = (unit: string) => AttachmentData | undefined;
+/**
+ * A leader or support unit attached to a bodyguard: its unit ID, or the ID with the wargear this copy carries, which
+ * stands in for the context's `wargear` of that unit, so two copies of one datasheet may carry different wargear.
+ */
+export type AttachedMember = string | { unit: string; wargear?: string[] };
 /** A bodyguard unit and the units attached to or joined with it, with its Starting Strength where it matters. */
-export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: string[]; supports?: string[]; joined?: string[] };
+export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: AttachedMember[]; supports?: AttachedMember[]; joined?: string[] };
 
 type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number };
 export type TransportProfileData = {
@@ -185,6 +206,7 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
     ...refs("unit", [...(data.leads ?? []), ...(data.supports ?? []), ...named]),
     ...conditional.flatMap(({ units = [], when = {} }) => [
       ...refs("unit", [...units, ...[when.withUnit, when.withoutUnit].filter((id) => id !== undefined)]),
+      ...refs("wargear", [...(when.withWargear ?? []), ...(when.withoutWargear ?? [])]),
       ...refs("faction", [when.faction].filter((id) => id !== undefined)),
       ...refs("detachment", [when.detachment, when.withoutDetachment].filter((id) => id !== undefined)),
     ]),
@@ -193,6 +215,21 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
 
 const holds = (context: AttachmentContext, unit: string, keyword: string) =>
   (context.keywords?.[unit] ?? []).some((k) => k.toUpperCase() === keyword.toUpperCase());
+
+/** Whether a conditional entry's `when` holds in the roster `context` for the joining `unit`. */
+function conditionHolds(when: AttachmentCondition, context: AttachmentContext, unit: string): boolean {
+  const { faction, detachments = [], units = [] } = context;
+  const carried = context.wargear?.[unit] ?? [];
+  return (
+    (when.faction === undefined || when.faction === faction) &&
+    (when.detachment === undefined || detachments.includes(when.detachment)) &&
+    (when.withoutDetachment === undefined || !detachments.includes(when.withoutDetachment)) &&
+    (when.withUnit === undefined || units.includes(when.withUnit)) &&
+    (when.withoutUnit === undefined || !units.includes(when.withoutUnit)) &&
+    (when.withWargear === undefined || when.withWargear.some((id) => carried.includes(id))) &&
+    !(when.withoutWargear ?? []).some((id) => carried.includes(id))
+  );
+}
 
 /**
  * Whether the attachment's unit may join `target` in `role` within the roster `context`: unconditionally through
@@ -207,16 +244,11 @@ function joinsDirectly(attachment: AttachmentData, role: "leads" | "supports", t
   // A unit never joins itself, whichever entry names it, as validation insists for entries that name units.
   if (target === attachment.unit) return false;
   if (attachment[role]?.includes(target)) return true;
-  const { faction, detachments = [], units = [] } = context;
   return (attachment.conditional ?? []).some(
     ({ role: entryRole, units: named, keywords, excludedKeywords = [], when = {}, shared }) =>
       entryRole === role &&
       (named?.includes(target) || (keywords !== undefined && keywords.every((k) => holds(context, target, k)) && !excludedKeywords.some((k) => holds(context, target, k)))) &&
-      (when.faction === undefined || when.faction === faction) &&
-      (when.detachment === undefined || detachments.includes(when.detachment)) &&
-      (when.withoutDetachment === undefined || !detachments.includes(when.withoutDetachment)) &&
-      (when.withUnit === undefined || units.includes(when.withUnit)) &&
-      (when.withoutUnit === undefined || !units.includes(when.withoutUnit)) &&
+      conditionHolds(when, context, attachment.unit) &&
       (shared === undefined || (holds(context, attachment.unit, shared) && holds(context, target, shared))),
   );
 }
@@ -235,22 +267,11 @@ function joinsInstead(attachment: AttachmentData, role: "leads" | "supports", ta
 
 /**
  * Whether the core rules make the attachment's unit join a bodyguard before the battle: a support unit, one with
- * `supports` or a `supports` entry of `conditional` whose `when` holds in this roster, must be attached to one.
+ * `supports` or a `supports` entry of `conditional` whose `when` holds in this roster for the unit's wargear, must be
+ * attached to one.
  */
 export function mustAttach(attachment: AttachmentData, context: AttachmentContext = {}): boolean {
-  const { faction, detachments = [], units = [] } = context;
-  return (
-    (attachment.supports?.length ?? 0) > 0 ||
-    (attachment.conditional ?? []).some(
-      ({ role, when = {} }) =>
-        role === "supports" &&
-        (when.faction === undefined || when.faction === faction) &&
-        (when.detachment === undefined || detachments.includes(when.detachment)) &&
-        (when.withoutDetachment === undefined || !detachments.includes(when.withoutDetachment)) &&
-        (when.withUnit === undefined || units.includes(when.withUnit)) &&
-        (when.withoutUnit === undefined || !units.includes(when.withoutUnit)),
-    )
-  );
+  return (attachment.supports?.length ?? 0) > 0 || (attachment.conditional ?? []).some(({ role, when = {} }) => role === "supports" && conditionHolds(when, context, attachment.unit));
 }
 
 /**
@@ -259,15 +280,23 @@ export function mustAttach(attachment: AttachmentData, context: AttachmentContex
  * `attachment-duplicate` for two of the same unit where that is refused, `attachment-limit` for more attached units
  * holding a capacity limit's keywords than it allows, `join-target` for a joined unit that may not join it and
  * `join-exclusive` for a joined unit sharing the bodyguard with one it refuses. By default a bodyguard takes one leader
- * and one support unit.
+ * and one support unit. A leader or support unit given with its own `wargear` is checked with that wargear in place of
+ * the context's for its unit.
  */
 export function attachedUnitProblems(attached: AttachedUnit, context: AttachmentContext, attachmentOf: AttachmentLookup): string[] {
-  const { bodyguard, startingStrength, leaders = [], supports = [], joined = [] } = attached;
+  const { bodyguard, startingStrength, joined = [] } = attached;
   const problems = new Set<string>();
-  const members = [...leaders.map((unit) => ({ unit, role: "leads" as const })), ...supports.map((unit) => ({ unit, role: "supports" as const }))];
-  for (const { unit, role } of members) {
+  const member = (m: AttachedMember, role: "leads" | "supports") => {
+    const unit = typeof m === "string" ? m : m.unit;
+    const wargear = typeof m === "string" ? undefined : m.wargear;
+    return { unit, role, context: wargear === undefined ? context : { ...context, wargear: { ...context.wargear, [unit]: wargear } } };
+  };
+  const members = [...(attached.leaders ?? []).map((m) => member(m, "leads")), ...(attached.supports ?? []).map((m) => member(m, "supports"))];
+  const leaders = members.filter((m) => m.role === "leads").map(({ unit }) => unit);
+  const supports = members.filter((m) => m.role === "supports").map(({ unit }) => unit);
+  for (const { unit, role, context: own } of members) {
     const record = attachmentOf(unit);
-    if (!record || !canAttach(record, role, bodyguard, context, attachmentOf)) problems.add("attachment-target");
+    if (!record || !canAttach(record, role, bodyguard, own, attachmentOf)) problems.add("attachment-target");
   }
   const capacity = attachmentOf(bodyguard)?.capacity;
   const raised = capacity !== undefined && (capacity.startingStrength === undefined || (startingStrength ?? 0) >= capacity.startingStrength);
@@ -401,6 +430,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
     for (const [index, { when }] of ((data as AttachmentData).conditional ?? []).entries()) {
       if (when?.detachment !== undefined && when.detachment === when.withoutDetachment) errors.push(`${at} conditional ${index} needs and excludes detachment:${when.detachment}`);
       if (when?.withUnit !== undefined && when.withUnit === when.withoutUnit) errors.push(`${at} conditional ${index} needs and excludes unit:${when.withUnit}`);
+      for (const id of when?.withWargear ?? []) if (when?.withoutWargear?.includes(id)) errors.push(`${at} conditional ${index} needs and excludes wargear:${id}`);
     }
     const saves = [(data as UnitProfileData).invulnerableSave ?? []].flat();
     for (const against of ["ranged", "melee"]) {
