@@ -170,6 +170,13 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   const requiredWarlords = [
     ...detachments.flatMap((d) => (d.data.requiredWarlords ? [{ name: d.name, models: d.data.requiredWarlords }] : [])),
     ...(without ? [{ name: roster.faction, models: without.warlords }] : []),
+    // A fielded model that must hold the role is a list of its own.
+    ...roster.units.flatMap((picked) =>
+      definitions
+        .modelsOf(picked.unit)
+        .filter((m) => m.data.warlord === "required" && (picked.models && Object.hasOwn(picked.models, m.id) ? picked.models[m.id]! : m.data.min) > 0)
+        .map((m) => ({ name: m.name, models: [m.id] })),
+    ),
   ];
   const allies = faction?.allies ?? [];
   // A unit belongs to the first entry that offers it under one of the roster's detachments, and only that entry counts it.
