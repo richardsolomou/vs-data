@@ -144,6 +144,22 @@ test("a unit may be marked as a Crucible datasheet", () => {
   assert.deepEqual(result.ok ? [] : result.errors, []);
 });
 
+/** Errors of the 1.2 definitions with the flame wardens' `role` set to `role`. */
+const roleErrors = (role: unknown) => {
+  const { identity, records } = input("1.2");
+  (find(records, "unit", WARDENS).data as any).role = role;
+  const result = validateDefinitions(identity, records);
+  return result.ok ? [] : result.errors;
+};
+
+test("a unit may name the shelf a roster builder lists it on", () => {
+  assert.deepEqual(roleErrors("infantry"), []);
+});
+
+test("a unit's role is one of the listed shelves", () => {
+  assert.ok(roleErrors("hero").includes(`unit:${WARDENS} data/role must be equal to one of the allowed values`));
+});
+
 /** Errors of the 1.2 definitions with the flame wardens' core abilities set to `abilities`, the identity referencing `models`. */
 const coreAbilityErrors = (abilities: object[], models: string[] = []) => {
   const { identity, records } = input("1.2");
