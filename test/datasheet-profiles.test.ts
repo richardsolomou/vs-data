@@ -480,6 +480,12 @@ test("unattributed alternatives list distinct bases", () => {
   assert.ok(baseSize({ alternatives: [{ diameter: 32 }, { diameter: 32 }] }).some((e) => e.startsWith(`unit-profile:${WARDEN} data/baseSize`)));
 });
 
+test("a flying base may carry VS Data's own diameter", () => {
+  assert.deepEqual(baseSize({ flyingBase: "large", diameter: 60 }), []);
+  assert.deepEqual(baseSize({ flyingBase: "small" }), []);
+  assert.ok(baseSize({ flyingBase: "small", diameter: 0 }).some((e) => e.startsWith(`unit-profile:${WARDEN} data/baseSize`)));
+});
+
 test("a base size's source needs a base size", () => {
   const found = errors((_, recs) => {
     const data = record(recs, "unit-profile", WARDEN).data;
