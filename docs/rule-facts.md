@@ -173,7 +173,7 @@ How often the Stratagem itself can be used, and its CP cost without the rule, ar
 
 **`references`**: the rules the rule's text names, as `{ kind, id }`. They are also the record's identity references.
 
-**`combat`**: how the rule changes attacks, in every place a rule can apply from. `null` when the rule was read and has no combat effect of its own: show it as having no effect on attacks, not as not calculated. A rule that confers an ability whose record states that ability's combat effect is `null` here, so the effect is counted once. An absent `combat` still means the rule has not been read, or states nothing the blocks type.
+**`combat`**: how the rule changes attacks, in every place a rule can apply from. `null` when the rule was read and has no combat effect of its own: show it as having no effect on attacks, not as not calculated. A rule that confers an ability or aura whose own record states its combat effect leaves that effect out of its own `combat`, so the effect is counted once: the rule keeps any combat effects it has besides the grant, and is `null` only when the grant is all it does. An absent `combat` still means the rule has not been read, or states nothing the blocks type.
 
 | Field | Meaning |
 | --- | --- |
