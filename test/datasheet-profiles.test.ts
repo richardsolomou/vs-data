@@ -486,6 +486,15 @@ test("a flying base may carry VS Data's own diameter", () => {
   assert.ok(baseSize({ flyingBase: "small", diameter: 0 }).some((e) => e.startsWith(`unit-profile:${WARDEN} data/baseSize`)));
 });
 
+test("alternatives name each flying base once, with or without its diameter", () => {
+  const twice = { alternatives: [{ flyingBase: "small" }, { flyingBase: "small", diameter: 32 }] };
+  assert.deepEqual(baseSize(twice), [`unit-profile:${WARDEN} lists the small flying base more than once among alternatives`]);
+  assert.deepEqual(baseSize({ size: { diameter: 32 }, withWargear: [{ wargear: ["synthetic.cinder-cannon"], size: twice }] }), [
+    `unit-profile:${WARDEN} lists the small flying base more than once among alternatives`,
+  ]);
+  assert.deepEqual(baseSize({ alternatives: [{ flyingBase: "small", diameter: 32 }, { flyingBase: "large", diameter: 60 }] }), []);
+});
+
 test("a base size's source needs a base size", () => {
   const found = errors((_, recs) => {
     const data = record(recs, "unit-profile", WARDEN).data;
