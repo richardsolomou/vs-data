@@ -477,22 +477,15 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
 
 /**
  * A base size by model names each model the profile describes (its `models`, else every model of its unit) exactly
- * once, and no other; a base by wargear names each item once. Alternatives name each flying base once: the schema's
- * `uniqueItems` compares whole bases, so it lets a flying base through twice when only one carries a diameter.
+ * once, and no other; a base by wargear names each item once.
  */
 function baseSizeErrors(at: string, data: UnitProfileData, unitModels: string[]): string[] {
   const size = data.baseSize;
   if (!size || typeof size !== "object") return [];
   const errors: string[] = [];
-  const flyingOnce = (choice: BaseChoice) => {
-    const names = typeof choice === "object" && "alternatives" in choice ? choice.alternatives.flatMap((base) => (typeof base === "object" && "flyingBase" in base ? [base.flyingBase] : [])) : [];
-    for (const name of new Set(names)) if (names.indexOf(name) !== names.lastIndexOf(name)) errors.push(`${at} lists the ${name} flying base more than once among alternatives`);
-  };
   const wargearOnce = (equipped: EquippedBase) => {
-    const withWargear = typeof equipped === "object" && "withWargear" in equipped;
-    const items = withWargear ? equipped.withWargear.flatMap((entry) => entry.wargear) : [];
+    const items = typeof equipped === "object" && "withWargear" in equipped ? equipped.withWargear.flatMap((entry) => entry.wargear) : [];
     for (const id of new Set(items)) if (items.indexOf(id) !== items.lastIndexOf(id)) errors.push(`${at} gives wargear:${id} more than one base size`);
-    for (const choice of withWargear ? [equipped.size, ...equipped.withWargear.map((entry) => entry.size)] : [equipped]) flyingOnce(choice);
   };
   if (!("byModel" in size)) {
     wargearOnce(size);

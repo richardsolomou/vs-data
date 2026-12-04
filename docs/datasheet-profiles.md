@@ -70,7 +70,7 @@ By the core rules, a bodyguard unit takes one leader unit and one support unit, 
 
 One base is `"hull"` for a model without a base, measured to its hull; `"unique"` for a model on no base of standard size, whose base players agree on; `{ "diameter": mm }` for a round base; `{ "length": mm, "width": mm }` for an oval; or `{ "flyingBase": "large" }` or `{ "flyingBase": "small" }` for a flying base the source names without a size. A round or oval base may be `approximate` or `flying`.
 
-A flying base may also carry a `diameter` in millimetres, as in `{ "flyingBase": "large", "diameter": 60 }`. No official source prints a size for a named flying base, so this diameter is VS Data's own: 32 for a small flying base and 60 for a large one. `flyingBase` keeps the name the source prints. A reader that finds no `diameter` has only the name.
+A flying base may also carry a `diameter` in millimetres, as in `{ "flyingBase": "large", "diameter": 60 }`. No official source prints a size for a named flying base, so this diameter is VS Data's own: 32 for a small flying base and 60 for a large one. `flyingBase` keeps the name the source prints. A reader that finds no `diameter` has only the name. Alternatives name each flying base once, whether or not it carries a diameter.
 
 The datasheet profile schema of earlier releases refuses `diameter` on a flying base. A reader that validates records against a pinned copy of that schema must take the schema from the same release archive, or update its copy, before it takes the first release whose flying bases carry a diameter.
 
@@ -114,7 +114,6 @@ A profile's `unit` bounds what else it may name. Its `models` must belong to tha
 - A list of invulnerable saves names each kind of attack once, and each save's `summary` parses with the summary grammar and has no links.
 - When a unit has several unit profiles, each names its models or has a `models` gap, and no model has two profiles.
 - A base size by model gives each model the profile describes (its `models`, else every model of its unit) exactly one base size and names no other model. A model or wargear a base size names follows the local reference rules above, and no wargear item is named twice in one model's base size.
-- Alternatives name each flying base once, whether or not it carries a diameter.
 - A unit has at most one attachment and one transport record. A transport can state one replacement pool for each wargear ID.
 
 `profiles.of(kind, unit)` lists a unit's records of one kind, and `profiles.attachedBy(unit, role)` lists the units whose `leads` or `supports` name it.

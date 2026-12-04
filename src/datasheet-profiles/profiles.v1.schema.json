@@ -74,7 +74,19 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["alternatives"],
-          "properties": { "alternatives": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/base" } } }
+          "properties": {
+            "alternatives": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/base" },
+              "$comment": "uniqueItems compares whole bases, so it lets one flying base through twice when only one carries a diameter.",
+              "allOf": [
+                { "contains": { "type": "object", "required": ["flyingBase"], "properties": { "flyingBase": { "const": "small" } } }, "minContains": 0, "maxContains": 1 },
+                { "contains": { "type": "object", "required": ["flyingBase"], "properties": { "flyingBase": { "const": "large" } } }, "minContains": 0, "maxContains": 1 }
+              ]
+            }
+          }
         }
       ]
     },
