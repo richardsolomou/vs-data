@@ -16,8 +16,8 @@ export type Amount = number | string;
  * applies, and `summary` says when, in the rule summary grammar without links.
  */
 export type InvulnerableSave = { roll: Roll; against?: "ranged" | "melee"; conditional?: true; summary?: string };
-/** One base: none (`hull`), one of no standard size (`unique`), round, oval, or a flying base whose size is not printed. */
-export type Base = "hull" | "unique" | { diameter: number; approximate?: true; flying?: true } | { length: number; width: number; approximate?: true; flying?: true } | { flyingBase: "large" | "small" };
+/** One base: none (`hull`), one of no standard size (`unique`), round, oval, or a flying base the source names without a size, with VS Data's own `diameter` where it has one. */
+export type Base = "hull" | "unique" | { diameter: number; approximate?: true; flying?: true } | { length: number; width: number; approximate?: true; flying?: true } | { flyingBase: "large" | "small"; diameter?: number };
 /** A base, or the bases the source lists without saying which model takes which. */
 export type BaseChoice = Base | { alternatives: Base[] };
 /** A base, replaced by another for models that carry any of some wargear. */

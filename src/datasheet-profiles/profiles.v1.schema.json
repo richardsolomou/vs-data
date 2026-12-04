@@ -56,7 +56,15 @@
             "flying": { "const": true }
           }
         },
-        { "type": "object", "additionalProperties": false, "required": ["flyingBase"], "properties": { "flyingBase": { "enum": ["large", "small"] } } }
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["flyingBase"],
+          "properties": {
+            "flyingBase": { "enum": ["large", "small"] },
+            "diameter": { "type": "number", "exclusiveMinimum": 0, "description": "VS Data's own size for a flying base the source names without one." }
+          }
+        }
       ]
     },
     "base-choice": {

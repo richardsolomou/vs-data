@@ -70,6 +70,8 @@ By the core rules, a bodyguard unit takes one leader unit and one support unit, 
 
 One base is `"hull"` for a model without a base, measured to its hull; `"unique"` for a model on no base of standard size, whose base players agree on; `{ "diameter": mm }` for a round base; `{ "length": mm, "width": mm }` for an oval; or `{ "flyingBase": "large" }` or `{ "flyingBase": "small" }` for a flying base the source names without a size. A round or oval base may be `approximate` or `flying`.
 
+A flying base may also carry a `diameter` in millimetres, as in `{ "flyingBase": "large", "diameter": 60 }`. No official source prints a size for a named flying base, so this diameter is VS Data's own: 32 for a small flying base and 60 for a large one. `flyingBase` keeps the name the source prints, and `baseSizeSource`, where present, cites the source that names it, not the diameter. A reader that finds no `diameter` has only the name.
+
 A profile's `baseSize` is one base, or one of these forms built from bases:
 
 | Form | Meaning | Example |
