@@ -272,7 +272,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           core.forEach((e, i) => {
             if (e.hitsOn !== undefined && e.hitsOnInstead && e.hitsOnInstead.hitsOn >= e.hitsOn) errors.push(`${at} facts/coreStratagems/${i}/hitsOnInstead is no better than hitsOn`);
           });
-        const combat = facts.fields.combat as CombatFacts | { unresolved: string } | undefined;
+        const combat = facts.fields.combat as CombatFacts | { unresolved: string } | null | undefined;
         if (combat && !("unresolved" in combat)) {
           errors.push(...combatErrors(combat).map((e) => `${at} facts/combat/${e}`));
           for (const [option, markdown] of Object.entries(combat.optionSummaries ?? {})) {

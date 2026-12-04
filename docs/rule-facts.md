@@ -75,7 +75,7 @@ Keywords are written in upper case, as the rules print them.
 
 ### Effect blocks
 
-The effect blocks say what an ability, Stratagem, Enhancement, army or detachment rule, or core or weapon ability does to the game. A record carries only the blocks its rule gives; a rule with none of them does nothing these blocks can state. A record without effect blocks has not been read, or its rule states nothing they type: treat what its summary describes as not calculated. A block other than `references` can be `{ "unresolved": "<why>" }` where the rule's reading is known to be wrong or incomplete: treat what that block would cover as not calculated.
+The effect blocks say what an ability, Stratagem, Enhancement, army or detachment rule, or core or weapon ability does to the game. A record carries only the blocks its rule gives; a rule with none of them does nothing these blocks can state. A record without effect blocks has not been read, or its rule states nothing they type: treat what its summary describes as not calculated. A block other than `references` can be `{ "unresolved": "<why>" }` where the rule's reading is known to be wrong or incomplete: treat what that block would cover as not calculated. `combat` can also be `null`: the rule was read and changes no attack.
 
 Keyword values are written in capitals. A **selector** is a keyword, keywords printed together (`ADEPTUS ASTARTES INFANTRY`), or a datasheet's name, and a unit matches it when its keywords include every keyword of it (a keyword also matches its plural). A few selectors name a status a rule treats like a keyword, such as `BATTLE-SHOCKED` or `AFFLICTED`. Where a rule names models of its own unit by their model name, which no keyword holds, the selector is that model's name in capitals (`SISTER REPENTIA`): only models of that name match it, and a unit has it while it contains one. Such a selector appears in an effect's `modelKeywords`, never as a unit target. A rule's `own` contexts read a model its datasheet always includes as present, as the unit starts the battle; a consumer that tracks casualties decides when that model is gone. A model the datasheet may leave out is a `stated` condition the player confirms.
 
@@ -173,7 +173,7 @@ How often the Stratagem itself can be used, and its CP cost without the rule, ar
 
 **`references`**: the rules the rule's text names, as `{ kind, id }`. They are also the record's identity references.
 
-**`combat`**: how the rule changes attacks, in every place a rule can apply from.
+**`combat`**: how the rule changes attacks, in every place a rule can apply from. `null` when the rule was read and has no combat effect of its own: show it as having no effect on attacks, not as not calculated. A rule that confers an ability whose record states that ability's combat effect is `null` here, so the effect is counted once. An absent `combat` still means the rule has not been read, or states nothing the blocks type.
 
 | Field | Meaning |
 | --- | --- |

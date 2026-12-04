@@ -3244,14 +3244,27 @@
           "$ref": "#/$defs/references"
         },
         "combat": {
+          "description": "How the rule changes attacks. null: the rule was read and has no combat effect of its own; absent: not read, or nothing these blocks type.",
           "if": {
-            "type": "object",
-            "required": [
-              "unresolved"
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "unresolved"
+                ]
+              }
             ]
           },
           "then": {
-            "$ref": "#/$defs/unresolved"
+            "if": {
+              "type": "null"
+            },
+            "else": {
+              "$ref": "#/$defs/unresolved"
+            }
           },
           "else": {
             "$ref": "#/$defs/combat"
