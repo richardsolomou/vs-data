@@ -651,6 +651,16 @@ test("a combat block can say the rule was read and changes no attack", () => {
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = read)), []);
 });
 
+test("a Stratagem's combat block can say it was read and changes no attack", () => {
+  const read = { ...STRATAGEM, fields: { ...STRATAGEM.fields, combat: null } };
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", VOLLEY).facts = read)), []);
+});
+
+test("an Enhancement's combat block can say it was read and changes no attack", () => {
+  const read = { ...ENHANCEMENT, fields: { ...ENHANCEMENT.fields, combat: null } };
+  assert.deepEqual(errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts: read })), []);
+});
+
 test("an effect can be the bearer's alone, and a target only an Attached unit", () => {
   const scoped = structuredClone(EFFECTS);
   (scoped.fields.combat.readings[0]!.choices![0]!.effects[0] as Record<string, unknown>).bearerOnly = true;
