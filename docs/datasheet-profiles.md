@@ -70,6 +70,10 @@ By the core rules, a bodyguard unit takes one leader unit and one support unit, 
 
 One base is `"hull"` for a model without a base, measured to its hull; `"unique"` for a model on no base of standard size, whose base players agree on; `{ "diameter": mm }` for a round base; `{ "length": mm, "width": mm }` for an oval; or `{ "flyingBase": "large" }` or `{ "flyingBase": "small" }` for a flying base the source names without a size. A round or oval base may be `approximate` or `flying`.
 
+A flying base may also carry a `diameter` in millimetres, as in `{ "flyingBase": "large", "diameter": 60 }`. No official source prints a size for a named flying base, so this diameter is VS Data's own: 32 for a small flying base and 60 for a large one. `flyingBase` keeps the name the source prints. A reader that finds no `diameter` has only the name. Alternatives name each flying base once, whether or not it carries a diameter.
+
+The datasheet profile schema of earlier releases refuses `diameter` on a flying base. A reader that validates records against a pinned copy of that schema must take the schema from the same release archive, or update its copy, before it takes the first release whose flying bases carry a diameter.
+
 A profile's `baseSize` is one base, or one of these forms built from bases:
 
 | Form | Meaning | Example |
@@ -78,7 +82,7 @@ A profile's `baseSize` is one base, or one of these forms built from bases:
 | `{ "size": base, "withWargear": [{ "wargear": [ID, ...], "size": base }] }` | Models carrying any of an entry's wargear stand on its `size`; other models on the first `size`. Each base here may also be alternatives. | Rangers on 25mm, a Rangers model with an arquebus on a 60 × 35.5mm oval |
 | `{ "byModel": [{ "models": [ID, ...], "size": ... }] }` | Each entry's models stand on its `size`, which may be any form above. The entries name every model the profile describes exactly once. | A leader on 32mm and the rest on 28.5mm |
 
-`baseSizeSource` names where the base size is printed, in a record's `source` shape, when that is not the record's own `source`, as when a profile read from the app takes its base from a base size guide. Where no official source prints a datasheet's base size, its profiles carry VS Data's own where VS Data has one, with no `baseSizeSource`, and the input's README lists the datasheet.
+`baseSizeSource` names where the base size is printed, in a record's `source` shape, when that is not the record's own `source`, as when a profile read from the app takes its base from a base size guide. For a flying base that carries VS Data's diameter, it names where the flying base's name is printed. Where no official source prints a datasheet's base size or names its flying base, its profiles carry VS Data's own where VS Data has one, with no `baseSizeSource`, and the input's README lists the datasheet.
 
 ## Transport capacity
 

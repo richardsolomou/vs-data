@@ -480,6 +480,20 @@ test("unattributed alternatives list distinct bases", () => {
   assert.ok(baseSize({ alternatives: [{ diameter: 32 }, { diameter: 32 }] }).some((e) => e.startsWith(`unit-profile:${WARDEN} data/baseSize`)));
 });
 
+test("a flying base may carry VS Data's own diameter", () => {
+  assert.deepEqual(baseSize({ flyingBase: "large", diameter: 60 }), []);
+  assert.deepEqual(baseSize({ flyingBase: "small" }), []);
+  assert.ok(baseSize({ flyingBase: "small", diameter: 0 }).some((e) => e.startsWith(`unit-profile:${WARDEN} data/baseSize`)));
+});
+
+test("alternatives name each flying base once, with or without its diameter", () => {
+  const twice = { alternatives: [{ flyingBase: "small" }, { flyingBase: "small", diameter: 32 }] };
+  const once = (found: string[], at: string) => assert.ok(found.includes(`unit-profile:${WARDEN} ${at} must contain at least 0 and no more than 1 valid item(s)`), found.join("\n"));
+  once(baseSize(twice), "data/baseSize/alternatives");
+  once(baseSize({ size: { diameter: 32 }, withWargear: [{ wargear: ["synthetic.cinder-cannon"], size: twice }] }), "data/baseSize/withWargear/0/size/alternatives");
+  assert.deepEqual(baseSize({ alternatives: [{ flyingBase: "small", diameter: 32 }, { flyingBase: "large", diameter: 60 }] }), []);
+});
+
 test("a base size's source needs a base size", () => {
   const found = errors((_, recs) => {
     const data = record(recs, "unit-profile", WARDEN).data;

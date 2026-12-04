@@ -56,7 +56,15 @@
             "flying": { "const": true }
           }
         },
-        { "type": "object", "additionalProperties": false, "required": ["flyingBase"], "properties": { "flyingBase": { "enum": ["large", "small"] } } }
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["flyingBase"],
+          "properties": {
+            "flyingBase": { "enum": ["large", "small"] },
+            "diameter": { "type": "number", "exclusiveMinimum": 0, "description": "VS Data's own size for a flying base the source names without one." }
+          }
+        }
       ]
     },
     "base-choice": {
@@ -66,7 +74,19 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["alternatives"],
-          "properties": { "alternatives": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/base" } } }
+          "properties": {
+            "alternatives": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/base" },
+              "$comment": "uniqueItems compares whole bases, so it lets one flying base through twice when only one carries a diameter.",
+              "allOf": [
+                { "contains": { "type": "object", "required": ["flyingBase"], "properties": { "flyingBase": { "const": "small" } } }, "minContains": 0, "maxContains": 1 },
+                { "contains": { "type": "object", "required": ["flyingBase"], "properties": { "flyingBase": { "const": "large" } } }, "minContains": 0, "maxContains": 1 }
+              ]
+            }
+          }
         }
       ]
     },
@@ -153,7 +173,7 @@
           "else": { "$ref": "#/$defs/invulnerable-save" }
         },
         "baseSize": { "$ref": "#/$defs/base-size" },
-        "baseSizeSource": { "$ref": "#/$defs/source", "description": "The source that prints the base size, where it is not the record's own source." },
+        "baseSizeSource": { "$ref": "#/$defs/source", "description": "The source that prints the base size, or a flying base's name where VS Data gives its diameter, where it is not the record's own source." },
         "gaps": { "$ref": "#/$defs/gaps" }
       }
     },
