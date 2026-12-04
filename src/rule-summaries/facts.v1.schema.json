@@ -357,18 +357,7 @@
           "$ref": "#/$defs/references"
         },
         "combat": {
-          "if": {
-            "type": "object",
-            "required": [
-              "unresolved"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/unresolved"
-          },
-          "else": {
-            "$ref": "#/$defs/combat"
-          }
+          "$ref": "#/$defs/combat-field"
         },
         "battleShock": {
           "if": {
@@ -602,18 +591,7 @@
           "$ref": "#/$defs/references"
         },
         "combat": {
-          "if": {
-            "type": "object",
-            "required": [
-              "unresolved"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/unresolved"
-          },
-          "else": {
-            "$ref": "#/$defs/combat"
-          }
+          "$ref": "#/$defs/combat-field"
         },
         "battleShock": {
           "if": {
@@ -3067,6 +3045,33 @@
         }
       }
     },
+    "combat-field": {
+      "description": "How the rule changes attacks. null: the rule was read and has no combat effect of its own (an effect of an ability or aura it confers, stated on that ability's own record, is left out here); absent: not read, or nothing these blocks type.",
+      "if": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "if": {
+          "type": "null"
+        },
+        "else": {
+          "$ref": "#/$defs/unresolved"
+        }
+      },
+      "else": {
+        "$ref": "#/$defs/combat"
+      }
+    },
     "ability-fields": {
       "type": "object",
       "additionalProperties": false,
@@ -3244,31 +3249,7 @@
           "$ref": "#/$defs/references"
         },
         "combat": {
-          "description": "How the rule changes attacks. null: the rule was read and has no combat effect of its own (an effect of an ability or aura it confers, stated on that ability's own record, is left out here); absent: not read, or nothing these blocks type.",
-          "if": {
-            "anyOf": [
-              {
-                "type": "null"
-              },
-              {
-                "type": "object",
-                "required": [
-                  "unresolved"
-                ]
-              }
-            ]
-          },
-          "then": {
-            "if": {
-              "type": "null"
-            },
-            "else": {
-              "$ref": "#/$defs/unresolved"
-            }
-          },
-          "else": {
-            "$ref": "#/$defs/combat"
-          }
+          "$ref": "#/$defs/combat-field"
         },
         "battleShock": {
           "if": {
