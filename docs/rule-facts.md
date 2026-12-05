@@ -211,6 +211,7 @@ An effect applies to one `role`, `attacker` or `defender`, for the `attacks` it 
 | `weaponLacks` | The effect applies only to weapons without this weapon ability, never one the same effect names in `weaponHas`, `weaponAbility` or `lostWeaponAbility`. |
 | `lostWeaponAbility` | A weapon ability the attacks lose. With `weaponAbility` in the same effect, the one replaces the other; an effect never gives and removes the same one. |
 | `weapon` | The effect applies only to this weapon, by name. |
+| `excludedWeapons` | The effect applies to every weapon it otherwise covers except these, by name, as "other melee weapons" leaves out the weapon a rule named before. Never beside `weapon`. |
 | `characteristic` | A weapon characteristic (`range`, `attacks`, `ballistic-skill`, `weapon-skill`, `strength`, `armour-penetration`, `damage`) changed by `add`, set to `set`, multiplied by `multiply`, or divided by `divide`, rounding up as the core rules round a halved characteristic, and `range` is in inches, at least 1 when set. For `attacks` and `damage` alone, `add` and `set` can be dice (at least one die: `dice` × D`sides` + `bonus`) and `multiply` and `divide` apply. A divided characteristic that is dice divides the roll's total. `nonCumulative` when it does not stack with other changes. `per` scales a whole-number `add` with the [models counted](#models-counted). |
 | `targetKeywords`, `excludedTargetKeywords` | Selectors the attack's target must match one of, or none of. |
 | `attackerKeywords` | On a defender's effect only: the attacking models must match one of these selectors ("attacks made by DAEMON models"). |
@@ -235,7 +236,7 @@ An effect applies to one `role`, `attacker` or `defender`, for the `attacks` it 
 | `bearerOnly` | The effect is the bearer's alone: only the attacks of the model with the rule, or attacks allocated to it, gain it, not the rest of a unit it leads. |
 | `activates` | Named options of the unit's other rules this makes active together. |
 
-On a defender's effect, the weapon fields (`weapon`, `weaponHas`, `weaponLacks`, `weaponAbility`, `lostWeaponAbility`) describe the attacking weapon: a defender's save with `weaponHas: "PSYCHIC"` applies only against Psychic Attacks. A Feel No Pain against Psychic Attacks is `psychicFeelNoPain`, never `feelNoPain` with `weaponHas: "PSYCHIC"`.
+On a defender's effect, the weapon fields (`weapon`, `excludedWeapons`, `weaponHas`, `weaponLacks`, `weaponAbility`, `lostWeaponAbility`) describe the attacking weapon: a defender's save with `weaponHas: "PSYCHIC"` applies only against Psychic Attacks. A Feel No Pain against Psychic Attacks is `psychicFeelNoPain`, never `feelNoPain` with `weaponHas: "PSYCHIC"`.
 
 #### Models counted
 

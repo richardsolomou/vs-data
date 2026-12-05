@@ -2236,6 +2236,14 @@
         "weapon": {
           "$ref": "#/$defs/text"
         },
+        "excludedWeapons": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
         "characteristic": {
           "type": "object",
           "additionalProperties": false,
@@ -2825,6 +2833,14 @@
                 "attackerKeywords"
               ]
             }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "weapon",
+              "excludedWeapons"
+            ]
           }
         }
       ]

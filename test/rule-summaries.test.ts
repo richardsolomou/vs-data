@@ -1063,6 +1063,20 @@ test("only a unit ability names wargear", () => {
   );
 });
 
+test("an effect can leave named weapons out", () => {
+  assert.deepEqual(withEffect({ excludedWeapons: ["Thunder Hammer"], characteristic: { name: "damage", add: 1 } }), []);
+});
+
+test("an effect leaves out at least one weapon, each named once", () => {
+  assert.ok(withEffect({ excludedWeapons: [] }).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0/excludedWeapons must NOT have fewer than 1 items`));
+  assert.ok(withEffect({ excludedWeapons: ["Thunder Hammer", "Thunder Hammer"] }).some((error) => error.includes("excludedWeapons must NOT have duplicate items")));
+  assert.ok(withEffect({ excludedWeapons: [" "] }).some((error) => error.includes("excludedWeapons/0 must match pattern")));
+});
+
+test("an effect names its one weapon or the weapons it leaves out, never both", () => {
+  assert.ok(withEffect({ weapon: "Chainsword", excludedWeapons: ["Thunder Hammer"] }).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0 must NOT be valid`));
+});
+
 test("an effect can apply only to weapons without a weapon ability", () => {
   assert.deepEqual(withEffect({ weaponLacks: "PSYCHIC" }), []);
 });
