@@ -75,11 +75,6 @@ export type Action = Aliased & {
 /** `perRoundExcludesBattleEnd`: what is scored at the battle end counts against `perBattle` but not `perRound`. */
 export type Cap = OrUnresolved<{ perRound?: number; perBattle?: number; perRoundExcludesBattleEnd?: true }>;
 
-type PlayerRole = "attacker" | "defender";
-
-/** Counts and player associations of the markers on a layout. Each role entry represents one marker. */
-export type ObjectiveSetup = { home: PlayerRole[]; expansion: PlayerRole[]; central: number; source: Source };
-
 export type MissionPack = {
   formatVersion: 1;
   kind: "mission-pack";
@@ -94,7 +89,7 @@ export type MissionPack = {
   dispositions: (Aliased & { id: string; name: string })[];
   /** Stable references only; zones, objective markers, and terrain geometry are published separately under the same IDs. */
   deployments: (Aliased & { id: string; name: string })[];
-  layouts: (Aliased & { id: string; name: string; deployments: string[]; objectiveSetup?: ObjectiveSetup })[];
+  layouts: (Aliased & { id: string; name: string; deployments: string[] })[];
   primaries: Primary[];
   secondaries: Secondary[];
   twists: Twist[];

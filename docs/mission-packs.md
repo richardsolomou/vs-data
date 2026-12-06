@@ -12,7 +12,6 @@ A mission-pack record describes what a player decides and scores in one pack: fo
 | `caps` | `primary` and `secondary` caps `perRound` and `perBattle`, and `fixedSecondaryPerCard`, the most one Fixed card can score. `perRoundExcludesBattleEnd` on a cap counts what is scored at the battle end against `perBattle` only. |
 | `dispositions` | Force dispositions players pick. Empty in a pack that pairs no primary by disposition, such as Combat Patrol. |
 | `deployments`, `layouts` | Stable battlefield references. A layout lists the deployments it can be played with. |
-| `layouts[].objectiveSetup` | Optional marker roles and counts for the layout, with a citation to its setup diagram. Each entry in `home` or `expansion` identifies the attacker or defender the marker is associated with. `central` counts markers with no player association. All markers start uncontrolled. |
 | `primaries` | Primary missions. Each `pairing` names a `friendly` and `opposition` disposition and the deployments and layouts the pairing allows. A primary may also name a stable `detachment` ID; one chosen by detachment, as in Combat Patrol, has no pairings, and its battlefield is any layout with a deployment that layout permits. Each pairing or detachment maps to at most one primary in a pack. |
 | `secondaries` | Secondary cards, the `modes` (`fixed`, `tactical`) they can be played in, their awards, and an optional `whenDrawn` swap, whose `action` is `redraw` (shuffle the drawn card back into the deck and draw another) or `discard` (discard it and draw another): `required` or optional, limited to rounds up to `untilRound`, to while the card `ifActive` names is active, or to while no enemy model or unit on the battlefield has at least `ifNoEnemy.min` of `ifNoEnemy.characteristic` (`wounds` for a model, `starting-strength` for a unit). |
 | `twists` | Optional battle-wide changes, flagged `changesPrimary` when they rewrite primary scoring. A twist that gives the players another primary in place of their own says which in `replacesPrimary`. |
@@ -50,6 +49,8 @@ Each rules version's input holds Chapter Approved 2026-2027 and Combat Patrol, b
 ## Joining terrain and saved battles
 
 A mission pack lists which layouts and deployments can be used. Load the [terrain records](terrain.md#joining-mission-packs) with the same layout and deployment IDs for zones, objective positions and terrain shapes.
+
+Chapter Approved marker roles and counts are published as a separate `mission-objective-setup` record in the `mission-objectives` category. Match its ID to the mission pack, then look up the layout ID in [`data.layouts`](../src/mission-packs/objective-setup.v1.schema.json). Each entry in `home` or `expansion` identifies the attacker or defender associated with one marker. `central` counts markers with no player association. All markers start uncontrolled. The record's `source` cites the publication and the layout's `page` points to its diagram.
 
 Chapter Approved marker positions currently come from the consumer's terrain source. For example, Praetorium joins these layout facts to Battlemaster placements.
 

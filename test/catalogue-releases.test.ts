@@ -215,6 +215,39 @@ test("a force disposition two mission packs define blocks the release", () => {
   assert.deepEqual(errors(dir), ["records/mission-packs: disposition synthetic.hold is defined by more than one mission pack"]);
 });
 
+test("publishes objective setup separately from the mission pack and checks its layout IDs", () => {
+  const dir = input("1.0");
+  const pack = "synthetic.objective-pack";
+  const layout = "synthetic.objective-layout";
+  const kind = "mission-objective-setup";
+  const source = { title: "Synthetic catalogue source", page: "1" };
+  const envelope = { formatVersion: 1, id: pack, rulesVersion: { edition: "synthetic", update: "1.0" }, source };
+  edit(join(dir, "categories.json"), (value) => {
+    value.categories.push(
+      { name: "mission-packs", status: "included", kinds: ["mission-pack"], sources: [source] },
+      { name: "mission-objectives", status: "included", kinds: [kind], sources: [source] },
+    );
+  });
+  edit(join(dir, "identity.json"), (value) => {
+    value.entries.push({ kind: "mission-pack", id: pack, name: pack }, { kind, id: pack, name: pack });
+  });
+  mkdirSync(join(dir, "records", "mission-packs"));
+  mkdirSync(join(dir, "records", "mission-objectives"));
+  const packRecord = { ...envelope, kind: "mission-pack", data: { layouts: [{ id: layout }] } };
+  writeFileSync(join(dir, "records", "mission-packs", "pack.json"), JSON.stringify(packRecord));
+  const setupPath = join(dir, "records", "mission-objectives", "setup.json");
+  const setup = { home: ["attacker"], expansion: ["defender"], central: 2, page: "4" };
+  writeFileSync(setupPath, JSON.stringify({ ...envelope, kind, data: { layouts: { [layout]: setup } } }));
+  const release = build(dir);
+  assert.deepEqual(JSON.parse(release.get(`records/mission-packs/mission-pack/${pack}.json`)!), packRecord);
+  assert.deepEqual(JSON.parse(release.get(`records/mission-objectives/${kind}/${pack}.json`)!).data.layouts, { [layout]: setup });
+
+  edit(setupPath, (value) => { value.data.layouts = { "synthetic.missing": setup }; });
+  assert.deepEqual(errors(dir), [
+    `records/mission-objectives/${kind}/${pack}.json: /layouts/synthetic.missing names an unknown layout`,
+  ]);
+});
+
 test("verification rejects changed localised names", () => {
   const dir = written(build(localised()));
   writeFileSync(join(dir, "localisation/fr.json"), "{}\n");

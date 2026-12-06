@@ -65,26 +65,6 @@ test("a disposition pairing selects its primary and battlefields", () => {
   assert.deepEqual([setup?.primary.id, setup?.deployments, setup?.layouts], ["hold-the-line", ["split-field"], ["split-field-a", "open-ground"]]);
 });
 
-test("layouts sharing a deployment can have different objective setups", () => {
-  const value = raw();
-  const one = value.layouts[0];
-  const two = value.layouts[2];
-  const setup = { home: ["attacker", "defender"], expansion: ["attacker", "defender"], central: 1, source: { title: "Test boards", page: "4" } };
-  one.objectiveSetup = setup;
-  two.objectiveSetup = { ...setup, central: 2, source: { ...setup.source, page: "5" } };
-  const result = validatePack(value);
-  assert.ok(result.ok);
-  assert.deepEqual(result.pack.layouts.filter((layout) => layout.deployments.includes("split-field")).map((layout) => layout.objectiveSetup?.central), [1, 2]);
-});
-
-test("rejects a disposition in place of an objective's player role", () => {
-  const value = raw();
-  value.layouts[0].objectiveSetup = { home: ["vanguard"], expansion: [], central: 1, source: { title: "Test boards", page: "4" } };
-  const result = validatePack(value);
-  assert.ok(!result.ok);
-  assert.ok(result.errors.some((error) => error.startsWith("/layouts/0/objectiveSetup/home/0")));
-});
-
 test("a pairing the pack does not offer has no setup", () => {
   assert.equal(setupFor(pack(), "vanguard", "raiders"), null);
 });
