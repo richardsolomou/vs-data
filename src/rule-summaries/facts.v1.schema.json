@@ -4661,6 +4661,25 @@
                 "properties": {
                   "at": {
                     "enum": [
+                      "turn-start",
+                      "turn-end"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "type": "object",
+                "required": [
+                  "turn"
+                ]
+              }
+            },
+            {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "enum": [
                       "round-start",
                       "round-end"
                     ]
@@ -4669,10 +4688,10 @@
               },
               "then": {
                 "type": "object",
-                "properties": {
-                  "turn": {
-                    "const": "any"
-                  }
+                "not": {
+                  "required": [
+                    "turn"
+                  ]
                 }
               }
             }
