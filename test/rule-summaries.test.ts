@@ -458,20 +458,95 @@ test("MFM 1.6 types exactly the CP gains a consumer applies on its own, and mark
   // player records by hand.
   const dir = fileURLToPath(new URL("../data/mfm-1-6/rule-summaries/records/rules-reference/", import.meta.url));
   const gains = readdirSync(dir)
-    .filter((file) => file.startsWith("ability."))
     .map((file): any => JSON.parse(readFileSync(join(dir, file), "utf8")))
-    .filter((record) => record.data.facts?.fields?.cpGain);
-  const unresolved: Record<string, number> = {};
+    .filter((record) => record.kind === "ability" && record.data.facts?.fields?.cpGain);
+  const unresolved: Record<string, string[]> = {};
   for (const record of gains) {
     const reason = record.data.facts.fields.cpGain.unresolved;
-    if (reason) unresolved[reason] = (unresolved[reason] ?? 0) + 1;
+    if (reason) (unresolved[reason] ??= []).push(record.id);
   }
+  for (const ids of Object.values(unresolved)) ids.sort();
   assert.deepEqual(unresolved, {
-    "The CP follows an event, not a moment of the battle.": 49,
-    "The CP depends on a roll or a test.": 15,
-    "The CP depends on a choice or a cost.": 4,
-    "The CP depends on a condition no field types.": 1,
-    "The CP is an exception to the limit of 1CP per battle round.": 1,
+    "The CP follows an event, not a moment of the battle.": [
+      "adepta-sororitas.champions-of-faith.eyes-of-the-oracle",
+      "adeptus-mechanicus.archaeopter-fusilave.command-uplink",
+      "adeptus-mechanicus.archaeopter-stratoraptor.command-uplink",
+      "adeptus-mechanicus.archaeopter-transvector.command-uplink",
+      "adeptus-mechanicus.ironstrider-ballistarii.broad-spectrum-data-tether",
+      "adeptus-mechanicus.onager-dunecrawler.broad-spectrum-data-tether",
+      "adeptus-mechanicus.secutarii-hoplites.enhanced-data-tether",
+      "adeptus-mechanicus.secutarii-peltasts.enhanced-data-tether",
+      "adeptus-mechanicus.serberys-raiders.enhanced-data-tether",
+      "adeptus-mechanicus.skitarii-rangers.enhanced-data-tether",
+      "adeptus-mechanicus.skitarii-vanguard.enhanced-data-tether",
+      "adeptus-mechanicus.skorpius-disintegrator.broad-spectrum-data-tether",
+      "adeptus-mechanicus.skorpius-dunerider.broad-spectrum-data-tether",
+      "adeptus-mechanicus.sydonian-dragoons-with-radium-jezzails.broad-spectrum-data-tether",
+      "adeptus-mechanicus.sydonian-dragoons-with-taser-lances.broad-spectrum-data-tether",
+      "astra-militarum.cadian-recon-squad.vox-caster",
+      "astra-militarum.cadian-shock-troops.vox-caster",
+      "astra-militarum.catachan-jungle-fighters.vox-caster",
+      "astra-militarum.death-korps-of-krieg.vox-caster",
+      "astra-militarum.kasrkin.vox-caster",
+      "astra-militarum.tempestus-scions.vox-caster",
+      "chaos-daemons.skulltaker.skulls-for-khorne",
+      "chaos-space-marines.abaddon-the-despoiler.dark-destiny",
+      "chaos-space-marines.master-of-executions.trophy-taker",
+      "chaos-space-marines.pactbound-zealots.eye-of-tzeentch",
+      "chaos-space-marines.soulforged-warpack.soul-harvester",
+      "chaos-space-marines.veterans-of-the-long-war.eye-of-abaddon",
+      "drukhari.archtormentor.cruel-example",
+      "drukhari.succubus.bloody-spectacle",
+      "grey-knights.brotherhood-champion.inspiring-exemplar",
+      "imperial-agents.inquisitor-coteaz.spy-network",
+      "imperial-agents.inquisitor.power-of-the-rosette",
+      "imperial-agents.spectrus-kill-team.infiltrator-comms-array",
+      "imperial-knights.questoris-companions.heroes-of-legend",
+      "leagues-of-votann.hernkyn-pioneers.multiwave-comms-array",
+      "necrons.canoptek-court.autodivinator",
+      "necrons.cryptek-conclave.quantum-abacus",
+      "space-marines.apothecary-on-bike.gene-seed-recovery",
+      "space-marines.rhino-primaris.orbital-comms-array",
+      "tau-empire.commander-shadowsun.command-link-drone-aura",
+      "tau-empire.remote-sensor-tower.orbital-comms-array-aura",
+      "tau-empire.retaliation-cadre.puretide-engram-neurochip",
+      "tyranids.deathleaper.feeder-tendrils",
+      "tyranids.lictor.feeder-tendrils",
+      "tyranids.macro-organism.feeder-tendrils",
+      "tyranids.neurolictor.feeder-tendrils",
+      "world-eaters.bloodcult-champion.murderous-insight",
+      "world-eaters.master-of-executions.a-worthy-skull",
+      "world-eaters.possessed-slaughterband.killing-clarity",
+    ],
+    "The CP depends on a roll or a test.": [
+      "adeptus-mechanicus.explorator-maniple.magos",
+      "aeldari.windrider-host.echoes-of-ulthanesh",
+      "chaos-daemons.kairos-fateweaver.one-head-looks-forward",
+      "chaos-space-marines.cult-of-the-arkifane.wyredjinn",
+      "chaos-space-marines.dread-talons.eater-of-dread",
+      "chaos-space-marines.renegade-raiders.despots-claim",
+      "death-guard.tallyman.sevenfold-chant",
+      "emperors-children.infractors.icon-of-excess",
+      "emperors-children.tormentors.icon-of-excess",
+      "genestealer-cults.acolyte-hybrids-with-autopistols.claimed-for-the-cult",
+      "tau-empire.ethereal.coordinated-leadership",
+      "unaligned-forces.bastion.comms-antenna",
+      "unaligned-forces.castellum-stronghold.comms-antenna",
+      "unaligned-forces.firestorm-redoubt.comms-antenna",
+      "unaligned-forces.wall-of-martyrs-bunker.comms-antenna",
+    ],
+    "The CP depends on a choice or a cost.": [
+      "adepta-sororitas.junith-eruita.fiery-conviction",
+      "chaos-space-marines.masters-of-the-maelstrom.choice-samples",
+      "drukhari.realspace-raiders.labyrinthine-cunning",
+      "leagues-of-votann.brandfast-oathband.tactical-alchemy",
+    ],
+    "The CP depends on a condition no field types.": [
+      "chaos-daemons.epidemius.tally-of-pestilence",
+    ],
+    "The CP is an exception to the limit of 1CP per battle round.": [
+      "imperial-knights.code-chivalric",
+    ],
   });
   const typed = Object.fromEntries(
     gains.filter((record) => !("unresolved" in record.data.facts.fields.cpGain)).map((record) => [record.id, record.data.facts.fields.cpGain]),
