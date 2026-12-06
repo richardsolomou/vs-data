@@ -9,6 +9,7 @@ import { releaseErrors, type Disposition } from "../localisation/release.ts";
 import { validateLocalisation, type LocalisationFile } from "../localisation/validate.ts";
 import missionPackSchema from "../mission-packs/mission-pack.v1.schema.json" with { type: "json" };
 import objectiveSetupSchema from "../mission-packs/objective-setup.v1.schema.json" with { type: "json" };
+import { validatePack } from "../mission-packs/validate.ts";
 import pointsHistorySchema from "../points/history.v1.schema.json" with { type: "json" };
 import pointsSchema from "../points/points.v1.schema.json" with { type: "json" };
 import factsSchema from "../rule-summaries/facts.v1.schema.json" with { type: "json" };
@@ -135,7 +136,7 @@ export function buildCatalogueRelease(
   }
 
   const included = new Set(declared.filter((c) => c.status === "included").map((c) => c.name));
-  const records = new Map<string, { category: string; record: CatalogueRecord }>();
+  const records = new Map<string, { category: string; record: CatalogueRecord; sourceFile: string }>();
   const recordDirs = top.some((e) => e.name === "records" && e.isDirectory()) ? sortedDir(join(dir, "records")) : [];
   for (const entry of recordDirs) {
     if (!entry.isDirectory() || !included.has(entry.name)) {
@@ -161,36 +162,40 @@ export function buildCatalogueRelease(
       if (status !== "current") errors.push(`${where}: ${k} is ${status} in ${IDENTITY}`);
       if (!sameVersion(value.rulesVersion, identity.rulesVersion)) errors.push(`${where}: rules version differs from ${IDENTITY}`);
       if (records.has(k)) errors.push(`${where}: duplicates ${k}`);
-      records.set(k, { category: entry.name, record: value });
+      records.set(k, { category: entry.name, record: value, sourceFile: where });
     }
   }
   for (const name of included) {
     if (![...records.values()].some((r) => r.category === name)) errors.push(`records/${name}: an included category needs records`);
   }
-  for (const { category, record } of records.values()) {
+  for (const { record, sourceFile } of records.values()) {
     if (record.kind !== "mission-objective-setup") continue;
-    const where = recordPath(category, record);
     if (!checkObjectiveSetup(record.data)) {
-      errors.push(...schemaErrors(where, checkObjectiveSetup.errors));
+      errors.push(...schemaErrors(sourceFile, checkObjectiveSetup.errors));
       continue;
     }
     const packRefs = entryByKey.get(key(record))?.references?.filter((reference) => reference.kind === "mission-pack") ?? [];
     const [packRef] = packRefs;
     if (packRefs.length !== 1 || packRef?.id !== record.id) {
-      errors.push(`${where}: the identity must reference the same-ID mission pack`);
+      errors.push(`${IDENTITY}: ${key(record)} must reference the same-ID mission pack`);
       continue;
     }
-    const pack = records.get(key(packRef))?.record.data as { layouts?: { id: string }[] } | undefined;
-    if (!pack || !Array.isArray(pack.layouts)) {
-      errors.push(`${where}: missing mission pack layouts for "${record.id}"`);
+    const pack = records.get(key(packRef));
+    if (!pack) {
+      errors.push(`${sourceFile}: missing mission pack "${record.id}"`);
       continue;
     }
-    const layouts = new Set(pack.layouts.map((layout) => layout?.id));
+    const validatedPack = validatePack(pack.record.data);
+    if (!validatedPack.ok) {
+      errors.push(...validatedPack.errors.map((error) => `${pack.sourceFile}: ${error}`));
+      continue;
+    }
+    const layouts = new Set(validatedPack.pack.layouts.map((layout) => layout.id));
     for (const id of Object.keys(record.data.layouts)) {
-      if (!layouts.has(id)) errors.push(`${where}: /layouts/${id} names an unknown layout`);
+      if (!layouts.has(id)) errors.push(`${sourceFile}: /layouts/${id} names an unknown layout`);
     }
     for (const id of layouts) {
-      if (id && !Object.hasOwn(record.data.layouts, id)) errors.push(`${where}: /layouts/${id} is missing objective setup`);
+      if (!Object.hasOwn(record.data.layouts, id)) errors.push(`${sourceFile}: /layouts/${id} is missing objective setup`);
     }
   }
 

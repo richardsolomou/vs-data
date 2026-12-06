@@ -216,7 +216,7 @@ test("a force disposition two mission packs define blocks the release", () => {
   assert.deepEqual(errors(dir), ["records/mission-packs: disposition synthetic.hold is defined by more than one mission pack"]);
 });
 
-function objectiveSetupRelease() {
+function objectiveSetupRelease(withPredecessor = false) {
   const dir = input("1.0");
   const pack = JSON.parse(readFileSync(new URL("../fixtures/mission-packs/synthetic-pack.json", import.meta.url), "utf8"));
   const kind = "mission-objective-setup";
@@ -235,7 +235,7 @@ function objectiveSetupRelease() {
   mkdirSync(join(dir, "records", "mission-packs"));
   const packRecord = { ...envelope, kind: "mission-pack", data: pack };
   writeFileSync(join(dir, "records", "mission-packs", "pack.json"), JSON.stringify(packRecord));
-  const before = build(dir);
+  const before = withPredecessor ? build(dir) : undefined;
 
   edit(categoriesPath, (value) => {
     value.categories.push({ name: "mission-objectives", status: "included", kinds: [kind], sources: [source] });
@@ -252,7 +252,8 @@ function objectiveSetupRelease() {
 }
 
 test("publishes objective setup independently of the original mission pack", () => {
-  const { dir, before, packId, kind, layouts } = objectiveSetupRelease();
+  const { dir, before, packId, kind, layouts } = objectiveSetupRelease(true);
+  assert.ok(before);
   const release = build(dir, "0.3.0", before);
   const packPath = `records/mission-packs/mission-pack/${packId}.json`;
   assert.equal(release.get(packPath), before.get(packPath));
@@ -261,21 +262,33 @@ test("publishes objective setup independently of the original mission pack", () 
 });
 
 test("rejects a setup that names a layout the pack does not offer", () => {
-  const { dir, setupPath, packId, kind, layouts } = objectiveSetupRelease();
+  const { dir, setupPath, layouts } = objectiveSetupRelease();
   edit(setupPath, (value) => { value.data.layouts["synthetic.missing"] = layouts["split-field-a"]; });
-  assert.deepEqual(errors(dir), [`records/mission-objectives/${kind}/${packId}.json: /layouts/synthetic.missing names an unknown layout`]);
+  assert.deepEqual(errors(dir), ["records/mission-objectives/setup.json: /layouts/synthetic.missing names an unknown layout"]);
 });
 
 test("rejects a setup that omits a layout the pack offers", () => {
-  const { dir, setupPath, packId, kind } = objectiveSetupRelease();
+  const { dir, setupPath } = objectiveSetupRelease();
   edit(setupPath, (value) => { delete value.data.layouts["split-field-a"]; });
-  assert.deepEqual(errors(dir), [`records/mission-objectives/${kind}/${packId}.json: /layouts/split-field-a is missing objective setup`]);
+  assert.deepEqual(errors(dir), ["records/mission-objectives/setup.json: /layouts/split-field-a is missing objective setup"]);
 });
 
 test("requires a setup identity to reference the pack it describes", () => {
   const { dir, identityPath, packId, kind } = objectiveSetupRelease();
   edit(identityPath, (value) => { delete value.entries.find((entry: { kind: string }) => entry.kind === kind).references; });
-  assert.deepEqual(errors(dir), [`records/mission-objectives/${kind}/${packId}.json: the identity must reference the same-ID mission pack`]);
+  assert.deepEqual(errors(dir), [`identity.json: ${kind}:${packId} must reference the same-ID mission pack`]);
+});
+
+test("rejects a companion setup with an invalid player role", () => {
+  const { dir, setupPath } = objectiveSetupRelease();
+  edit(setupPath, (value) => { value.data.layouts["split-field-a"].home = ["vanguard"]; });
+  assert.deepEqual(errors(dir), ["records/mission-objectives/setup.json: /layouts/split-field-a/home/0 must be equal to one of the allowed values"]);
+});
+
+test("rejects a companion whose mission pack repeats a layout", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.layouts.push(value.data.layouts[0]); });
+  assert.ok(errors(dir).includes('records/mission-packs/pack.json: /layouts/3/id repeats "split-field-a"'));
 });
 
 test("verification rejects changed localised names", () => {
