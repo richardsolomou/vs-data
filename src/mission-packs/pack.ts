@@ -77,7 +77,7 @@ export type Cap = OrUnresolved<{ perRound?: number; perBattle?: number; perRound
 
 type PlayerRole = "attacker" | "defender";
 
-/** Counts and ownership of the markers on a layout. Each role entry represents one marker. */
+/** Counts and player associations of the markers on a layout. Each role entry represents one marker. */
 export type ObjectiveSetup = { home: PlayerRole[]; expansion: PlayerRole[]; central: number; source: Source };
 
 export type MissionPack = {
