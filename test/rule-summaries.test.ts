@@ -425,6 +425,8 @@ test("a CP gain block gives the moment a rule gains 1CP and the condition it nee
     { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" },
     { timing: { at: "round-start" }, condition: "warlord" },
     { timing: { at: "round-end", firstRoundOnly: true } },
+    { timing: { at: "phase-end", phase: "fight", turn: "any" } },
+    { timing: { at: "turn-start", turn: "own" } },
     { timing: { at: "turn-end", turn: "opponent" } },
     { unresolved: "Gains 1CP only on a 4+." },
   ])
@@ -436,6 +438,7 @@ test("a CP gain happens in one named phase, in a named player's turn, or as a ba
     { timing: { at: "phase-start", phase: "any", turn: "own" } },
     { timing: { at: "turn-start" } },
     { timing: { at: "round-start", turn: "any" } },
+    { timing: { at: "round-start", turn: "own" } },
   ])
     assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
 });
@@ -448,6 +451,29 @@ test("a CP gain is one 1CP entry with a known condition, or a stated reason it i
     { unresolved: " " },
   ])
     assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
+});
+
+test("MFM 1.6 types exactly the CP gains a consumer applies on its own", () => {
+  // A converted update that drops or changes one of these changes how many CP a tracked battle gives.
+  const dir = fileURLToPath(new URL("../data/mfm-1-6/rule-summaries/records/rules-reference/", import.meta.url));
+  const typed = Object.fromEntries(
+    readdirSync(dir)
+      .filter((file) => file.startsWith("ability."))
+      .map((file): any => JSON.parse(readFileSync(join(dir, file), "utf8")))
+      .filter((record) => record.data.facts?.fields?.cpGain && !("unresolved" in record.data.facts.fields.cpGain))
+      .map((record) => [record.id, record.data.facts.fields.cpGain]),
+  );
+  const commandPhase = { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" };
+  const roundStart = { timing: { at: "round-start" }, condition: "warlord" };
+  assert.deepEqual(typed, {
+    "adeptus-custodes.aquila-commander": roundStart,
+    "aeldari.eldrad-ulthran.diviner-of-futures": commandPhase,
+    "astra-militarum.lord-solar-leontus.the-lord-solar": commandPhase,
+    "necrons.imotekh-the-stormlord.grand-strategist": commandPhase,
+    "orks.da-boss": roundStart,
+    "space-marines.transhuman-strategist": roundStart,
+    "tyranids.the-swarmlord.hive-commander": commandPhase,
+  });
 });
 
 const BATTLE_SHOCK = {
