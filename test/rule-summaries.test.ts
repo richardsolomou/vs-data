@@ -417,6 +417,32 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = EFFECTS)), []);
 });
 
+const withCpGain = (cpGain: unknown) =>
+  errors((_, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { cpGain } }));
+
+test("a CP gain block gives the moment a rule gains 1CP and the condition it needs", () => {
+  for (const cpGain of [
+    { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" },
+    { timing: { at: "round-start" }, condition: "warlord" },
+    { timing: { at: "round-end", turn: "any", firstRoundOnly: true } },
+    { timing: { at: "turn-end", turn: "opponent" } },
+    { unresolved: "Gains 1CP only on a 4+." },
+  ])
+    assert.deepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
+});
+
+test("a CP gain happens in one named phase, or as a battle round starts or ends for both players", () => {
+  for (const cpGain of [
+    { timing: { at: "phase-start", phase: "any", turn: "own" } },
+    { timing: { at: "round-start", turn: "own" } },
+    { timing: { at: "round-start" }, condition: "on-objective" },
+    { timing: { at: "round-start" }, amount: 2 },
+    [{ timing: { at: "round-start" } }],
+    { unresolved: " " },
+  ])
+    assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
+});
+
 const BATTLE_SHOCK = {
   format: "vs-data-facts",
   version: "1",
