@@ -216,6 +216,23 @@ test("a force disposition two mission packs define blocks the release", () => {
   assert.deepEqual(errors(dir), ["records/mission-packs: disposition synthetic.hold is defined by more than one mission pack"]);
 });
 
+test("a malformed disposition list on a standalone mission pack blocks the release", () => {
+  const dir = input("1.0");
+  const id = "synthetic.pack";
+  const kind = "mission-pack";
+  edit(join(dir, "categories.json"), (value) => value.categories.find((c: { name: string }) => c.name === "missions").kinds.push(kind));
+  edit(join(dir, "identity.json"), (value) => value.entries.push({ kind, id, name: "Synthetic pack" }));
+  writeFileSync(join(dir, "records", "missions", "pack.json"), JSON.stringify({
+    formatVersion: 1,
+    kind,
+    id,
+    rulesVersion: { edition: "synthetic", update: "1.0" },
+    source: { title: "Synthetic catalogue source", page: "1" },
+    data: { dispositions: {} },
+  }));
+  assert.deepEqual(errors(dir), ["records/missions/pack.json: /dispositions must be array"]);
+});
+
 function objectiveSetupRelease(withPredecessor = false) {
   const dir = input("1.0");
   const pack = JSON.parse(readFileSync(new URL("../fixtures/mission-packs/synthetic-pack.json", import.meta.url), "utf8"));

@@ -208,10 +208,16 @@ export function buildCatalogueRelease(
     }
   }
 
-  const dispositions = [...records.values()].flatMap(({ record }) => {
+  const dispositions = [...records.values()].flatMap(({ record, sourceFile }) => {
     if (record.kind !== "mission-pack") return [];
     const names = (record.data as { dispositions?: Disposition[] }).dispositions;
-    return Array.isArray(names) ? names.map(({ id, name }) => ({ id, name })) : [];
+    if (names == null) return [];
+    if (!Array.isArray(names)) {
+      const error = `${sourceFile}: /dispositions must be array`;
+      if (!errors.includes(error)) errors.push(error);
+      return [];
+    }
+    return names.map(({ id, name }) => ({ id, name }));
   });
   // A localised name joins a disposition by its ID alone, so no two packs may define one.
   for (const [i, { id }] of dispositions.entries()) {
