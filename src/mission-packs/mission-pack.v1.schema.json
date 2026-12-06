@@ -172,6 +172,17 @@
             "minItems": 1,
             "uniqueItems": true
           },
+          "objectiveSetup": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["home", "expansion", "central", "source"],
+            "properties": {
+              "home": { "$ref": "#/$defs/objectiveOwners" },
+              "expansion": { "$ref": "#/$defs/objectiveOwners" },
+              "central": { "type": "integer", "minimum": 0 },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          },
           "aliases": {
             "$ref": "#/$defs/aliases"
           }
@@ -543,6 +554,10 @@
     }
   },
   "$defs": {
+    "objectiveOwners": {
+      "type": "array",
+      "items": { "enum": ["attacker", "defender"] }
+    },
     "text": {
       "type": "string",
       "pattern": "\\S"
