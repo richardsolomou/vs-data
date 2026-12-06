@@ -9,7 +9,7 @@ import { releaseErrors, type Disposition } from "../localisation/release.ts";
 import { validateLocalisation, type LocalisationFile } from "../localisation/validate.ts";
 import missionPackSchema from "../mission-packs/mission-pack.v1.schema.json" with { type: "json" };
 import objectiveSetupSchema from "../mission-packs/objective-setup.v1.schema.json" with { type: "json" };
-import { validatePack } from "../mission-packs/validate.ts";
+import type { MissionPack } from "../mission-packs/pack.ts";
 import pointsHistorySchema from "../points/history.v1.schema.json" with { type: "json" };
 import pointsSchema from "../points/points.v1.schema.json" with { type: "json" };
 import factsSchema from "../rule-summaries/facts.v1.schema.json" with { type: "json" };
@@ -90,6 +90,7 @@ const checkCategories = ajv.compile<Categories>(categoriesSchema);
 const checkRecord = ajv.compile<CatalogueRecord>(recordSchema);
 const checkManifest = ajv.compile<Manifest>(manifestSchema);
 const checkObjectiveSetup = ajv.compile<{ layouts: Record<string, unknown> }>(objectiveSetupSchema);
+const checkMissionPack = ajv.compile<MissionPack>(missionPackSchema);
 
 const key = ({ kind, id }: Ref) => `${kind}:${id}`;
 const byKey = (a: Ref, b: Ref) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
@@ -185,12 +186,20 @@ export function buildCatalogueRelease(
       errors.push(`${sourceFile}: missing mission pack "${record.id}"`);
       continue;
     }
-    const validatedPack = validatePack(pack.record.data);
-    if (!validatedPack.ok) {
-      errors.push(...validatedPack.errors.map((error) => `${pack.sourceFile}: ${error}`));
+    const packData = pack.record.data;
+    if (!checkMissionPack(packData)) {
+      errors.push(...schemaErrors(pack.sourceFile, checkMissionPack.errors));
       continue;
     }
-    const layouts = new Set(validatedPack.pack.layouts.map((layout) => layout.id));
+    if (packData.id !== pack.record.id || !sameVersion(packData.rulesVersion, pack.record.rulesVersion)) {
+      errors.push(`${pack.sourceFile}: mission pack ID or rules version differs from its record`);
+      continue;
+    }
+    const layouts = new Set(packData.layouts.map((layout) => layout.id));
+    if (layouts.size !== packData.layouts.length) {
+      errors.push(`${pack.sourceFile}: mission pack repeats a layout ID`);
+      continue;
+    }
     for (const id of Object.keys(record.data.layouts)) {
       if (!layouts.has(id)) errors.push(`${sourceFile}: /layouts/${id} names an unknown layout`);
     }
@@ -199,9 +208,11 @@ export function buildCatalogueRelease(
     }
   }
 
-  const dispositions = [...records.values()].flatMap(({ record }) =>
-    record.kind === "mission-pack" ? ((record.data as { dispositions?: Disposition[] }).dispositions ?? []).map(({ id, name }) => ({ id, name })) : [],
-  );
+  const dispositions = [...records.values()].flatMap(({ record }) => {
+    if (record.kind !== "mission-pack") return [];
+    const names = (record.data as { dispositions?: Disposition[] }).dispositions;
+    return Array.isArray(names) ? names.map(({ id, name }) => ({ id, name })) : [];
+  });
   // A localised name joins a disposition by its ID alone, so no two packs may define one.
   for (const [i, { id }] of dispositions.entries()) {
     if (dispositions.findIndex((other) => other.id === id) < i) errors.push(`records/mission-packs: disposition ${id} is defined by more than one mission pack`);

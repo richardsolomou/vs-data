@@ -279,6 +279,29 @@ test("requires a setup identity to reference the pack it describes", () => {
   assert.deepEqual(errors(dir), [`identity.json: ${kind}:${packId} must reference the same-ID mission pack`]);
 });
 
+test("rejects a companion identity pointing to another published pack", () => {
+  const { dir, identityPath, packId, kind } = objectiveSetupRelease();
+  const other = "synthetic.other-pack";
+  edit(identityPath, (value) => {
+    value.entries.push({ kind: "mission-pack", id: other, name: "Other pack" });
+    value.entries.find((entry: { kind: string }) => entry.kind === kind).references[0].id = other;
+  });
+  const original = JSON.parse(readFileSync(join(dir, "records", "mission-packs", "pack.json"), "utf8"));
+  const otherPack = {
+    ...original.data,
+    id: other,
+    dispositions: [],
+    primaries: original.data.primaries.map((card: object) => ({ ...card, pairings: [] })),
+  };
+  assert.ok(validatePack(otherPack).ok);
+  writeFileSync(join(dir, "records", "mission-packs", "other.json"), JSON.stringify({
+    ...original,
+    id: other,
+    data: otherPack,
+  }));
+  assert.deepEqual(errors(dir), [`identity.json: ${kind}:${packId} must reference the same-ID mission pack`]);
+});
+
 test("rejects a companion setup with an invalid player role", () => {
   const { dir, setupPath } = objectiveSetupRelease();
   edit(setupPath, (value) => { value.data.layouts["split-field-a"].home = ["vanguard"]; });
@@ -288,7 +311,13 @@ test("rejects a companion setup with an invalid player role", () => {
 test("rejects a companion whose mission pack repeats a layout", () => {
   const { dir } = objectiveSetupRelease();
   edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.layouts.push(value.data.layouts[0]); });
-  assert.ok(errors(dir).includes('records/mission-packs/pack.json: /layouts/3/id repeats "split-field-a"'));
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack repeats a layout ID"]);
+});
+
+test("rejects a companion whose pack payload names another rules version", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.rulesVersion.update = "0.9"; });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack ID or rules version differs from its record"]);
 });
 
 test("verification rejects changed localised names", () => {
