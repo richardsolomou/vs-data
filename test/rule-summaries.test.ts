@@ -453,15 +453,28 @@ test("a CP gain is one 1CP entry with a known condition, or a stated reason it i
     assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
 });
 
-test("MFM 1.6 types exactly the CP gains a consumer applies on its own", () => {
-  // A converted update that drops or changes one of these changes how many CP a tracked battle gives.
+test("MFM 1.6 types exactly the CP gains a consumer applies on its own, and marks the rest", () => {
+  // A converted update that drops or changes one of these changes how many CP a tracked battle gives, or hides a gain a
+  // player records by hand.
   const dir = fileURLToPath(new URL("../data/mfm-1-6/rule-summaries/records/rules-reference/", import.meta.url));
+  const gains = readdirSync(dir)
+    .filter((file) => file.startsWith("ability."))
+    .map((file): any => JSON.parse(readFileSync(join(dir, file), "utf8")))
+    .filter((record) => record.data.facts?.fields?.cpGain);
+  const unresolved: Record<string, number> = {};
+  for (const record of gains) {
+    const reason = record.data.facts.fields.cpGain.unresolved;
+    if (reason) unresolved[reason] = (unresolved[reason] ?? 0) + 1;
+  }
+  assert.deepEqual(unresolved, {
+    "The CP follows an event, not a moment of the battle.": 49,
+    "The CP depends on a roll or a test.": 15,
+    "The CP depends on a choice or a cost.": 4,
+    "The CP depends on a condition no field types.": 1,
+    "The CP is an exception to the limit of 1CP per battle round.": 1,
+  });
   const typed = Object.fromEntries(
-    readdirSync(dir)
-      .filter((file) => file.startsWith("ability."))
-      .map((file): any => JSON.parse(readFileSync(join(dir, file), "utf8")))
-      .filter((record) => record.data.facts?.fields?.cpGain && !("unresolved" in record.data.facts.fields.cpGain))
-      .map((record) => [record.id, record.data.facts.fields.cpGain]),
+    gains.filter((record) => !("unresolved" in record.data.facts.fields.cpGain)).map((record) => [record.id, record.data.facts.fields.cpGain]),
   );
   const commandPhase = { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" };
   const roundStart = { timing: { at: "round-start" }, condition: "warlord" };
@@ -1300,4 +1313,16 @@ test("a Stratagem's facts take the Battle-shock, restores and core Stratagem eff
 test("an Enhancement's facts take the Battle-shock, restores and core Stratagem effect blocks", () => {
   const facts = { ...ENHANCEMENT, fields: { ...ENHANCEMENT.fields, ...LATER_EFFECTS } };
   assert.deepEqual(errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts })), []);
+});
+
+const ROUND_START_GAIN = { timing: { at: "round-start" }, condition: "on-battlefield" };
+
+test("an Enhancement can gain CP at a moment", () => {
+  const facts = { ...ENHANCEMENT, fields: { ...ENHANCEMENT.fields, cpGain: ROUND_START_GAIN } };
+  assert.deepEqual(errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts })), []);
+});
+
+test("a Stratagem never carries a CP gain", () => {
+  const found = errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, cpGain: ROUND_START_GAIN } }));
+  assert.ok(found.some((error) => error.includes("must NOT have additional properties")), found.join("\n"));
 });
