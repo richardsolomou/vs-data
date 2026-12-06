@@ -174,7 +174,13 @@ export function buildCatalogueRelease(
       errors.push(...schemaErrors(where, checkObjectiveSetup.errors));
       continue;
     }
-    const pack = records.get(`mission-pack:${record.id}`)?.record.data as { layouts?: { id: string }[] } | undefined;
+    const packRefs = entryByKey.get(key(record))?.references?.filter((reference) => reference.kind === "mission-pack") ?? [];
+    const [packRef] = packRefs;
+    if (packRefs.length !== 1 || packRef?.id !== record.id) {
+      errors.push(`${where}: the identity must reference the same-ID mission pack`);
+      continue;
+    }
+    const pack = records.get(key(packRef))?.record.data as { layouts?: { id: string }[] } | undefined;
     if (!pack || !Array.isArray(pack.layouts)) {
       errors.push(`${where}: missing mission pack layouts for "${record.id}"`);
       continue;
@@ -182,6 +188,9 @@ export function buildCatalogueRelease(
     const layouts = new Set(pack.layouts.map((layout) => layout?.id));
     for (const id of Object.keys(record.data.layouts)) {
       if (!layouts.has(id)) errors.push(`${where}: /layouts/${id} names an unknown layout`);
+    }
+    for (const id of layouts) {
+      if (id && !Object.hasOwn(record.data.layouts, id)) errors.push(`${where}: /layouts/${id} is missing objective setup`);
     }
   }
 
