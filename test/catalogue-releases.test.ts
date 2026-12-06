@@ -331,6 +331,18 @@ test("rejects a companion whose mission pack repeats a layout", () => {
   assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack repeats a layout ID"]);
 });
 
+test("rejects a companion whose mission pack has an invalid layout list", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.layouts = {}; });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: /layouts must be array"]);
+});
+
+test("rejects a companion whose pack payload has a different ID from its record", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.id = "synthetic.other-pack"; });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack ID or rules version differs from its record"]);
+});
+
 test("rejects a companion whose pack payload names another rules version", () => {
   const { dir } = objectiveSetupRelease();
   edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.rulesVersion.update = "0.9"; });
