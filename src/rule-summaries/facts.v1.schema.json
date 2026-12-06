@@ -545,6 +545,20 @@
             "$ref": "#/$defs/reminder"
           }
         },
+        "cpGain": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/cp-gain"
+          }
+        },
         "roster": {
           "if": {
             "type": "object",
@@ -3219,6 +3233,20 @@
             "$ref": "#/$defs/reminder"
           }
         },
+        "cpGain": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/cp-gain"
+          }
+        },
         "roster": {
           "if": {
             "type": "object",
@@ -4591,6 +4619,91 @@
           }
         }
       ]
+    },
+    "cp-gain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timing"
+      ],
+      "properties": {
+        "timing": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/timing"
+            },
+            {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "enum": [
+                      "phase-start",
+                      "phase-end"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "type": "object",
+                "properties": {
+                  "phase": {
+                    "not": {
+                      "const": "any"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "enum": [
+                      "turn-start",
+                      "turn-end"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "type": "object",
+                "required": [
+                  "turn"
+                ]
+              }
+            },
+            {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "enum": [
+                      "round-start",
+                      "round-end"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "type": "object",
+                "not": {
+                  "required": [
+                    "turn"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "condition": {
+          "enum": [
+            "on-battlefield",
+            "warlord"
+          ]
+        }
+      }
     }
   }
 }

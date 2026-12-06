@@ -417,6 +417,154 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = EFFECTS)), []);
 });
 
+const withCpGain = (cpGain: unknown) =>
+  errors((_, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { cpGain } }));
+
+test("a CP gain block gives the moment a rule gains 1CP and the condition it needs", () => {
+  for (const cpGain of [
+    { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" },
+    { timing: { at: "round-start" }, condition: "warlord" },
+    { timing: { at: "round-end", firstRoundOnly: true } },
+    { timing: { at: "phase-end", phase: "fight", turn: "any" } },
+    { timing: { at: "turn-start", turn: "own" } },
+    { timing: { at: "turn-end", turn: "opponent" } },
+    { unresolved: "Gains 1CP only on a 4+." },
+  ])
+    assert.deepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
+});
+
+test("a CP gain happens in one named phase, in a named player's turn, or as a battle round starts or ends for both players", () => {
+  for (const cpGain of [
+    { timing: { at: "phase-start", phase: "any", turn: "own" } },
+    { timing: { at: "turn-start" } },
+    { timing: { at: "round-start", turn: "any" } },
+    { timing: { at: "round-start", turn: "own" } },
+  ])
+    assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
+});
+
+test("a CP gain is one 1CP entry with a known condition, or a stated reason it is unresolved", () => {
+  for (const cpGain of [
+    { condition: "warlord" },
+    { timing: { at: "round-start" }, condition: "on-objective" },
+    { timing: { at: "round-start" }, amount: 2 },
+    [{ timing: { at: "round-start" } }],
+    { unresolved: " " },
+  ])
+    assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
+});
+
+test("MFM 1.6 types exactly the CP gains a consumer applies on its own, and marks the rest", () => {
+  // A converted update that drops or changes one of these changes how many CP a tracked battle gives, or hides a gain a
+  // player records by hand.
+  const dir = fileURLToPath(new URL("../data/mfm-1-6/rule-summaries/records/rules-reference/", import.meta.url));
+  const gains = readdirSync(dir)
+    .map((file): any => JSON.parse(readFileSync(join(dir, file), "utf8")))
+    .filter((record) => record.kind === "ability" && record.data.facts?.fields?.cpGain);
+  const unresolved: Record<string, string[]> = {};
+  for (const record of gains) {
+    const reason = record.data.facts.fields.cpGain.unresolved;
+    if (reason) (unresolved[reason] ??= []).push(record.id);
+  }
+  for (const ids of Object.values(unresolved)) ids.sort();
+  assert.deepEqual(unresolved, {
+    "The CP follows an event, not a moment of the battle.": [
+      "adepta-sororitas.champions-of-faith.eyes-of-the-oracle",
+      "adeptus-mechanicus.archaeopter-fusilave.command-uplink",
+      "adeptus-mechanicus.archaeopter-stratoraptor.command-uplink",
+      "adeptus-mechanicus.archaeopter-transvector.command-uplink",
+      "adeptus-mechanicus.ironstrider-ballistarii.broad-spectrum-data-tether",
+      "adeptus-mechanicus.onager-dunecrawler.broad-spectrum-data-tether",
+      "adeptus-mechanicus.secutarii-hoplites.enhanced-data-tether",
+      "adeptus-mechanicus.secutarii-peltasts.enhanced-data-tether",
+      "adeptus-mechanicus.serberys-raiders.enhanced-data-tether",
+      "adeptus-mechanicus.skitarii-rangers.enhanced-data-tether",
+      "adeptus-mechanicus.skitarii-vanguard.enhanced-data-tether",
+      "adeptus-mechanicus.skorpius-disintegrator.broad-spectrum-data-tether",
+      "adeptus-mechanicus.skorpius-dunerider.broad-spectrum-data-tether",
+      "adeptus-mechanicus.sydonian-dragoons-with-radium-jezzails.broad-spectrum-data-tether",
+      "adeptus-mechanicus.sydonian-dragoons-with-taser-lances.broad-spectrum-data-tether",
+      "astra-militarum.cadian-recon-squad.vox-caster",
+      "astra-militarum.cadian-shock-troops.vox-caster",
+      "astra-militarum.catachan-jungle-fighters.vox-caster",
+      "astra-militarum.death-korps-of-krieg.vox-caster",
+      "astra-militarum.kasrkin.vox-caster",
+      "astra-militarum.tempestus-scions.vox-caster",
+      "chaos-daemons.skulltaker.skulls-for-khorne",
+      "chaos-space-marines.abaddon-the-despoiler.dark-destiny",
+      "chaos-space-marines.master-of-executions.trophy-taker",
+      "chaos-space-marines.pactbound-zealots.eye-of-tzeentch",
+      "chaos-space-marines.soulforged-warpack.soul-harvester",
+      "chaos-space-marines.veterans-of-the-long-war.eye-of-abaddon",
+      "drukhari.archtormentor.cruel-example",
+      "drukhari.succubus.bloody-spectacle",
+      "grey-knights.brotherhood-champion.inspiring-exemplar",
+      "imperial-agents.inquisitor-coteaz.spy-network",
+      "imperial-agents.inquisitor.power-of-the-rosette",
+      "imperial-agents.spectrus-kill-team.infiltrator-comms-array",
+      "imperial-knights.questoris-companions.heroes-of-legend",
+      "leagues-of-votann.hernkyn-pioneers.multiwave-comms-array",
+      "necrons.canoptek-court.autodivinator",
+      "necrons.cryptek-conclave.quantum-abacus",
+      "space-marines.apothecary-on-bike.gene-seed-recovery",
+      "space-marines.rhino-primaris.orbital-comms-array",
+      "tau-empire.commander-shadowsun.command-link-drone-aura",
+      "tau-empire.remote-sensor-tower.orbital-comms-array-aura",
+      "tau-empire.retaliation-cadre.puretide-engram-neurochip",
+      "tyranids.deathleaper.feeder-tendrils",
+      "tyranids.lictor.feeder-tendrils",
+      "tyranids.macro-organism.feeder-tendrils",
+      "tyranids.neurolictor.feeder-tendrils",
+      "world-eaters.bloodcult-champion.murderous-insight",
+      "world-eaters.master-of-executions.a-worthy-skull",
+      "world-eaters.possessed-slaughterband.killing-clarity",
+    ],
+    "The CP depends on a roll or a test.": [
+      "adeptus-mechanicus.explorator-maniple.magos",
+      "aeldari.windrider-host.echoes-of-ulthanesh",
+      "chaos-daemons.kairos-fateweaver.one-head-looks-forward",
+      "chaos-space-marines.cult-of-the-arkifane.wyredjinn",
+      "chaos-space-marines.dread-talons.eater-of-dread",
+      "chaos-space-marines.renegade-raiders.despots-claim",
+      "death-guard.tallyman.sevenfold-chant",
+      "emperors-children.infractors.icon-of-excess",
+      "emperors-children.tormentors.icon-of-excess",
+      "genestealer-cults.acolyte-hybrids-with-autopistols.claimed-for-the-cult",
+      "tau-empire.ethereal.coordinated-leadership",
+      "unaligned-forces.bastion.comms-antenna",
+      "unaligned-forces.castellum-stronghold.comms-antenna",
+      "unaligned-forces.firestorm-redoubt.comms-antenna",
+      "unaligned-forces.wall-of-martyrs-bunker.comms-antenna",
+    ],
+    "The CP depends on a choice or a cost.": [
+      "adepta-sororitas.junith-eruita.fiery-conviction",
+      "chaos-space-marines.masters-of-the-maelstrom.choice-samples",
+      "drukhari.realspace-raiders.labyrinthine-cunning",
+      "leagues-of-votann.brandfast-oathband.tactical-alchemy",
+    ],
+    "The CP depends on a condition no field types.": [
+      "chaos-daemons.epidemius.tally-of-pestilence",
+    ],
+    "The CP is an exception to the limit of 1CP per battle round.": [
+      "imperial-knights.code-chivalric",
+    ],
+  });
+  const typed = Object.fromEntries(
+    gains.filter((record) => !("unresolved" in record.data.facts.fields.cpGain)).map((record) => [record.id, record.data.facts.fields.cpGain]),
+  );
+  const commandPhase = { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" };
+  const roundStart = { timing: { at: "round-start" }, condition: "warlord" };
+  assert.deepEqual(typed, {
+    "adeptus-custodes.aquila-commander": roundStart,
+    "aeldari.eldrad-ulthran.diviner-of-futures": commandPhase,
+    "astra-militarum.lord-solar-leontus.the-lord-solar": commandPhase,
+    "necrons.imotekh-the-stormlord.grand-strategist": commandPhase,
+    "orks.da-boss": roundStart,
+    "space-marines.transhuman-strategist": roundStart,
+    "tyranids.the-swarmlord.hive-commander": commandPhase,
+  });
+});
+
 const BATTLE_SHOCK = {
   format: "vs-data-facts",
   version: "1",
@@ -1241,4 +1389,16 @@ test("a Stratagem's facts take the Battle-shock, restores and core Stratagem eff
 test("an Enhancement's facts take the Battle-shock, restores and core Stratagem effect blocks", () => {
   const facts = { ...ENHANCEMENT, fields: { ...ENHANCEMENT.fields, ...LATER_EFFECTS } };
   assert.deepEqual(errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts })), []);
+});
+
+const ROUND_START_GAIN = { timing: { at: "round-start" }, condition: "on-battlefield" };
+
+test("an Enhancement can gain CP at a moment", () => {
+  const facts = { ...ENHANCEMENT, fields: { ...ENHANCEMENT.fields, cpGain: ROUND_START_GAIN } };
+  assert.deepEqual(errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts })), []);
+});
+
+test("a Stratagem never carries a CP gain", () => {
+  const found = errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, cpGain: ROUND_START_GAIN } }));
+  assert.ok(found.some((error) => error.includes("must NOT have additional properties")), found.join("\n"));
 });
