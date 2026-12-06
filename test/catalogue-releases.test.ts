@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { buildCatalogueRelease, readCatalogueRelease, verifyCatalogueRelease, type Manifest } from "../src/catalogue-releases/catalogue.ts";
+import { validatePack } from "../src/mission-packs/validate.ts";
 import { packRelease, writeRelease, type ReleaseFiles } from "../src/releases/release.ts";
 
 const fixtures = fileURLToPath(new URL("../fixtures/catalogue-releases/", import.meta.url));
@@ -213,6 +214,139 @@ test("a force disposition two mission packs define blocks the release", () => {
     );
   }
   assert.deepEqual(errors(dir), ["records/mission-packs: disposition synthetic.hold is defined by more than one mission pack"]);
+});
+
+test("a malformed disposition list on a standalone mission pack blocks the release", () => {
+  const dir = input("1.0");
+  const id = "synthetic.pack";
+  const kind = "mission-pack";
+  edit(join(dir, "categories.json"), (value) => value.categories.find((c: { name: string }) => c.name === "missions").kinds.push(kind));
+  edit(join(dir, "identity.json"), (value) => value.entries.push({ kind, id, name: "Synthetic pack" }));
+  writeFileSync(join(dir, "records", "missions", "pack.json"), JSON.stringify({
+    formatVersion: 1,
+    kind,
+    id,
+    rulesVersion: { edition: "synthetic", update: "1.0" },
+    source: { title: "Synthetic catalogue source", page: "1" },
+    data: { dispositions: {} },
+  }));
+  assert.deepEqual(errors(dir), ["records/missions/pack.json: /dispositions must be array"]);
+});
+
+function objectiveSetupRelease(withPredecessor = false) {
+  const dir = input("1.0");
+  const pack = JSON.parse(readFileSync(new URL("../fixtures/mission-packs/synthetic-pack.json", import.meta.url), "utf8"));
+  const kind = "mission-objective-setup";
+  const source = { title: "Synthetic catalogue source", page: "1" };
+  const envelope = { formatVersion: 1, id: pack.id, rulesVersion: { edition: "synthetic", update: "1.0" }, source };
+  pack.rulesVersion = envelope.rulesVersion;
+  assert.ok(validatePack(pack).ok);
+  const categoriesPath = join(dir, "categories.json");
+  const identityPath = join(dir, "identity.json");
+  edit(categoriesPath, (value) => {
+    value.categories.push({ name: "mission-packs", status: "included", kinds: ["mission-pack"], sources: [source] });
+  });
+  edit(identityPath, (value) => {
+    value.entries.push({ kind: "mission-pack", id: pack.id, name: pack.name });
+  });
+  mkdirSync(join(dir, "records", "mission-packs"));
+  const packRecord = { ...envelope, kind: "mission-pack", data: pack };
+  writeFileSync(join(dir, "records", "mission-packs", "pack.json"), JSON.stringify(packRecord));
+  const before = withPredecessor ? build(dir) : undefined;
+
+  edit(categoriesPath, (value) => {
+    value.categories.push({ name: "mission-objectives", status: "included", kinds: [kind], sources: [source] });
+  });
+  edit(identityPath, (value) => {
+    value.revision += 1;
+    value.entries.push({ kind, id: pack.id, name: pack.name, references: [{ kind: "mission-pack", id: pack.id }] });
+  });
+  mkdirSync(join(dir, "records", "mission-objectives"));
+  const setupPath = join(dir, "records", "mission-objectives", "setup.json");
+  const layouts = Object.fromEntries(pack.layouts.map(({ id }: { id: string }) => [id, { home: ["attacker"], expansion: ["defender"], central: 2, page: "4" }]));
+  writeFileSync(setupPath, JSON.stringify({ ...envelope, kind, data: { layouts } }));
+  return { dir, setupPath, identityPath, before, packId: pack.id, kind, layouts };
+}
+
+test("publishes objective setup independently of the original mission pack", () => {
+  const { dir, before, packId, kind, layouts } = objectiveSetupRelease(true);
+  assert.ok(before);
+  const release = build(dir, "0.3.0", before);
+  const packPath = `records/mission-packs/mission-pack/${packId}.json`;
+  assert.equal(release.get(packPath), before.get(packPath));
+  assert.deepEqual(JSON.parse(release.get(`records/mission-objectives/${kind}/${packId}.json`)!).data.layouts, layouts);
+  assert.deepEqual(category(release, "mission-objectives").dependsOn, ["mission-packs"]);
+});
+
+test("rejects a setup that names a layout the pack does not offer", () => {
+  const { dir, setupPath, layouts } = objectiveSetupRelease();
+  edit(setupPath, (value) => { value.data.layouts["synthetic.missing"] = layouts["split-field-a"]; });
+  assert.deepEqual(errors(dir), ["records/mission-objectives/setup.json: /layouts/synthetic.missing names an unknown layout"]);
+});
+
+test("rejects a setup that omits a layout the pack offers", () => {
+  const { dir, setupPath } = objectiveSetupRelease();
+  edit(setupPath, (value) => { delete value.data.layouts["split-field-a"]; });
+  assert.deepEqual(errors(dir), ["records/mission-objectives/setup.json: /layouts/split-field-a is missing objective setup"]);
+});
+
+test("requires a setup identity to reference the pack it describes", () => {
+  const { dir, identityPath, packId, kind } = objectiveSetupRelease();
+  edit(identityPath, (value) => { delete value.entries.find((entry: { kind: string }) => entry.kind === kind).references; });
+  assert.deepEqual(errors(dir), [`identity.json: ${kind}:${packId} must reference the same-ID mission pack`]);
+});
+
+test("rejects a companion identity pointing to another published pack", () => {
+  const { dir, identityPath, packId, kind } = objectiveSetupRelease();
+  const other = "synthetic.other-pack";
+  edit(identityPath, (value) => {
+    value.entries.push({ kind: "mission-pack", id: other, name: "Other pack" });
+    value.entries.find((entry: { kind: string }) => entry.kind === kind).references[0].id = other;
+  });
+  const original = JSON.parse(readFileSync(join(dir, "records", "mission-packs", "pack.json"), "utf8"));
+  const otherPack = {
+    ...original.data,
+    id: other,
+    dispositions: [],
+    primaries: original.data.primaries.map((card: object) => ({ ...card, pairings: [] })),
+  };
+  assert.ok(validatePack(otherPack).ok);
+  writeFileSync(join(dir, "records", "mission-packs", "other.json"), JSON.stringify({
+    ...original,
+    id: other,
+    data: otherPack,
+  }));
+  assert.deepEqual(errors(dir), [`identity.json: ${kind}:${packId} must reference the same-ID mission pack`]);
+});
+
+test("rejects a companion setup with an invalid player role", () => {
+  const { dir, setupPath } = objectiveSetupRelease();
+  edit(setupPath, (value) => { value.data.layouts["split-field-a"].home = ["vanguard"]; });
+  assert.deepEqual(errors(dir), ["records/mission-objectives/setup.json: /layouts/split-field-a/home/0 must be equal to one of the allowed values"]);
+});
+
+test("rejects a companion whose mission pack repeats a layout", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.layouts.push(value.data.layouts[0]); });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack repeats a layout ID"]);
+});
+
+test("rejects a companion whose mission pack has an invalid layout list", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.layouts = {}; });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: /layouts must be array"]);
+});
+
+test("rejects a companion whose pack payload has a different ID from its record", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.id = "synthetic.other-pack"; });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack ID or rules version differs from its record"]);
+});
+
+test("rejects a companion whose pack payload names another rules version", () => {
+  const { dir } = objectiveSetupRelease();
+  edit(join(dir, "records", "mission-packs", "pack.json"), (value) => { value.data.rulesVersion.update = "0.9"; });
+  assert.deepEqual(errors(dir), ["records/mission-packs/pack.json: mission pack ID or rules version differs from its record"]);
 });
 
 test("verification rejects changed localised names", () => {

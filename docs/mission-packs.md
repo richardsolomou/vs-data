@@ -50,6 +50,12 @@ Each rules version's input holds Chapter Approved 2026-2027 and Combat Patrol, b
 
 A mission pack lists which layouts and deployments can be used. Load the [terrain records](terrain.md#joining-mission-packs) with the same layout and deployment IDs for zones, objective positions and terrain shapes.
 
+Chapter Approved marker roles and counts are published as a separate `mission-objective-setup` record in the `mission-objectives` category. Match its ID to the mission pack, then look up the layout ID in [`data.layouts`](../src/mission-packs/objective-setup.v1.schema.json). Each entry in `home` or `expansion` identifies the attacker or defender associated with one marker. `central` counts markers with no player association. All markers start uncontrolled. The record's `source` cites the publication and the layout's `page` points to its diagram.
+
+The release builder checks that each setup record references its mission pack and covers every layout the pack lists.
+
+Chapter Approved marker positions currently come from the consumer's terrain source. For example, Praetorium joins these layout facts to Battlemaster placements.
+
 Store the rules version with the pack, card, twist, layout and deployment IDs. When importing saved battles from another source, resolve their IDs through the pack's `aliases` and the catalogue identity, and map any other IDs in the consumer. Keep references to retired versions resolvable.
 
 ## Fixtures and checks
