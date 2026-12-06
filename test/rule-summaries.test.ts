@@ -445,6 +445,7 @@ test("a CP gain happens in one named phase, in a named player's turn, or as a ba
 
 test("a CP gain is one 1CP entry with a known condition, or a stated reason it is unresolved", () => {
   for (const cpGain of [
+    { condition: "warlord" },
     { timing: { at: "round-start" }, condition: "on-objective" },
     { timing: { at: "round-start" }, amount: 2 },
     [{ timing: { at: "round-start" } }],
