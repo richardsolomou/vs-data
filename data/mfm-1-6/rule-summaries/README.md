@@ -25,9 +25,9 @@ FAQs also name 1 publication, an identity entry of the retained `publications` c
 
 ## Base sizes
 
-1,115 stat lines take the base size the app build prints and 52 stat lines the one Games Workshop's Base Size Guide (in the Event Companion) prints, cited in `baseSizeSource`: where the app prints none or none the format types, and for a Warhammer Legends datasheet, whose PDF prints none, from the newest guide dated before the cutoff that lists it. For 9 units the guide says which model takes which of the sizes the app lists. For 1 unit the guide sizes some models apart from the one size the app prints for all, which the guide gives the rest.
+1,085 stat lines take the base size the app build prints and 82 stat lines the one Games Workshop's Base Size Guide (in the Event Companion) prints, cited in `baseSizeSource`: where the app prints none or none the format types, where the guide in force sizes a stat line differently, and for a Warhammer Legends datasheet, whose PDF prints none, from the newest guide dated before the cutoff that lists it. For 12 units the guide says which model takes which of the sizes the app lists. For 1 unit the guide sizes some models apart from the one size the app prints for all, which the guide gives the rest.
 
-Where the app and the guide in force differ, the app's size is published (21 stat lines):
+Where the app and the guide in force differ, the guide's size is published (22 stat lines):
 
 - `adeptus-custodes.caladius-grav-tank`: app 150x95mm oval, guide 170x109mm oval
 - `adeptus-custodes.coronus-grav-carrier`: app 150x95mm oval, guide 170x109mm oval
@@ -44,12 +44,13 @@ Where the app and the guide in force differ, the app's size is published (21 sta
 - `orks.dakkajet`: app 120mm, guide 120x92mm oval
 - `orks.deffkoptas`: app 75mm, guide 75x42mm oval
 - `orks.nobz`: app 40mm, guide 32mm
+- `orks.rukkatrukk-squigbuggies`: app 150mm, guide 150x95mm oval
 - `orks.squighog-boyz`: app 75mm or 90x52.5mm oval, guide 75x42mm oval
-- `orks.warboss`: app 50mm, guide 40mm
-- `orks.weirdboy`: app 50mm, guide 40mm
+- `orks.warboss`: app 50mm, guide 40mm or 50mm
+- `orks.weirdboy`: app 50mm, guide 40mm or 50mm
 - `space-marines.captain-in-terminator-armour`: app 40mm, guide 50mm
 - `space-marines.chaplain-in-terminator-armour`: app 50mm, guide 40mm
-- `space-marines.chaplain-with-jump-pack`: app 40mm, guide 32mm
+- `space-marines.chaplain-with-jump-pack`: app 40mm, guide 32mm or 40mm
 
 ### VS Data's own base sizes (371)
 
@@ -463,6 +464,38 @@ The app build prints no base size and the guide dated before the cutoff does not
 - `necrons.triarchal-overseer`
 - `tyranids.macro-organism`
 - `tyranids.prime-organism`
+
+### Guide rows no stat line takes a size from (27)
+
+Each row of the Base Size Guide in force that sizes no stat line of this release, with the reviewed reason. A row that is neither read nor listed here stops the conversion.
+
+- ADEPTUS CUSTODES, Agamatus Custodians (75x42mm Oval Base): Names the Gyrfalcon Jetbike Sodality by its model, the Agamatus Custodians, which the app prints at the same 75x42mm oval.
+- ADEPTUS CUSTODES, Aquilon Custodians (50mm): Names both Aquilon Terminators sheets (with Solarite Power Talons, with Solarite Power Gauntlets) by their model; the app prints the same 50mm for each.
+- ADEPTUS CUSTODES, Custodian Guard with Adrasite and Pyrithite Spears (40mm): Names both Custodian Guard Sodality loadout sheets (with Adrasite Spears, with Pyrithite Spears) in one row; the app prints the same 40mm for each.
+- ADEPTUS CUSTODES, Venatari Custodians (40mm): Names both Venatari sheets (with Kinetic Destroyers, with Verutum Lances) by their model; the app prints the same 40mm for each.
+- BLACK TEMPLARS, Land Raider Crusader (Hull): Black Templars field the Space Marines datasheet, which takes the Space Marines section's row of the same size (Hull).
+- BLACK TEMPLARS, Sternguard Veteran Squad (32mm): Black Templars field the Space Marines datasheet, which takes the Space Marines section's row of the same size (32mm).
+- BLACK TEMPLARS, Terminator Squad (40mm): Black Templars field the Space Marines datasheet, which takes the Space Marines section's row of the same size (40mm).
+- BLOOD ANGELS, Death Company Marines with Bolt Rifles (32mm): No datasheet of that name; every Death Company Marines datasheet VS Data publishes takes 32mm, this row's size.
+- ORKS, Boomdakka Snazzwagon (150x95mm Oval Base): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- ORKS, Ghazghkull Thraka (80mm): Read with the Makari row below, which names no model of the unit, so the guide's lines give no size; the app prints the same 80mm.
+- ORKS, Ghazghkull Thraka: Makari (25mm): Makari is not a model of the app's Ghazghkull Thraka roster, so no stat line stands for him.
+- ORKS, Gretchin (25mm): Read with the Runtherd row below, which names no model of the unit, so the guide's lines give no size; the app prints the same 25mm.
+- ORKS, Gretchin: Runtherd (32mm): The Runtherd is its own datasheet in the app, not a Gretchin model, and the app prints this row's 32mm for it.
+- ORKS, Kustom Boosta-blasta (150x95mm Oval Base): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- ORKS, Megatrakk Scrapjet (150x95mm Oval Base): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- ORKS, Shokkjump Dragsta (150x95mm Oval Base): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- ORKS, Wurrboy (32mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- SPACE MARINES, Devastator Squad (32mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- SPACE MARINES, Eradicator Squad (40mm): Names the Eradicator Squad with melta rifles, which the app prints at the same 40mm; the heavy bolter sheet takes its own row.
+- SPACE MARINES, Lieutenant in Reiver Armour (40mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- SPACE MARINES, Marneus Calgar in Armour of Antilochus (50mm): Names VS Data's Marneus Calgar, a single model, by his armour; the app prints the same 50mm.
+- SPACE MARINES, Pedro Kantor (32mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- SPACE MARINES, Suppressor Squad (40mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- SPACE MARINES, Tactical Squad (32mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- SPACE MARINES, Uriel Ventris (40mm): No such datasheet: neither the app build nor a Warhammer Legends PDF prints it, so VS Data publishes none.
+- T’AU EMPIRE, The Twin Lance: MV15 Gun Drone (32mm): Sizes the MV15 Gun Drone token, not a model: both riders start with the drone, so the riders keep the row above's 60mm and no stat line takes 32mm.
+- WORLD EATERS, Terminator Squad (40mm): Names the World Eaters' Chaos Terminators by another name; the app prints the same 40mm.
 
 ## Retired
 
