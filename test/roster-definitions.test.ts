@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { checkUpgrade, historyErrors, type Release } from "../src/catalogue-identity/identity.ts";
 import { buildCatalogueRelease, type CatalogueRecord, type Manifest } from "../src/catalogue-releases/catalogue.ts";
 import { validateDefinitions, type Definitions } from "../src/roster-definitions/definitions.ts";
-import { checkRoster, importUnit, pointsGaps, rosterRefs, unitKeywords, type Roster } from "../src/roster-definitions/roster.ts";
+import { checkRoster, importUnit, pointsGaps, rosterRefs, unitKeywords, type Roster, type RosterUnit } from "../src/roster-definitions/roster.ts";
 import type { PointsSnapshot } from "../src/points/snapshot.ts";
 import { validateSnapshot } from "../src/points/validate.ts";
 
@@ -766,6 +766,28 @@ for (const [name, [roster, expected]] of Object.entries(construction)) {
   });
 }
 
+// Four datasheets of the 1.2 definitions marked Crucible, three of them the Ember Host's and one its parent's.
+const crucible = (() => {
+  const { identity, records } = input("1.2");
+  for (const id of [WARDENS, LORD, KINDLER, SEER]) (find(records, "unit", id).data as any).crucible = true;
+  const result = validateDefinitions(identity, records);
+  if (!result.ok) assert.fail(result.errors.join("\n"));
+  return result.definitions;
+})();
+const crucibleRosters: Record<string, [Roster, string[]]> = {
+  "three Crucible units of different datasheets": [incursion([{ unit: WARDENS }, { unit: LORD }, { unit: SEER }]), []],
+  "a fourth Crucible unit of another datasheet": [incursion([{ unit: WARDENS }, { unit: LORD }, { unit: SEER }, { unit: KINDLER }]), ["3 crucible-limit"]],
+  "a fourth Crucible unit repeating a datasheet": [incursion([{ unit: LORD }, { unit: WARDENS }, { unit: LORD }, { unit: SEER }]), ["3 crucible-limit"]],
+  "a Crucible datasheet past its own copies, within the shared cap": [incursion([{ unit: LORD }, { unit: LORD }, { unit: LORD }]), ["2 roster-limit"]],
+  "four units, only three of them Crucible": [incursion([{ unit: WARDENS }, PACK_UNIT, { unit: LORD }, { unit: SEER }]), []],
+};
+
+for (const [name, [roster, expected]] of Object.entries(crucibleRosters)) {
+  test(`a roster with ${name} reports ${expected.join(", ") || "nothing"}`, () => {
+    assert.deepEqual(codes(crucible, roster), expected);
+  });
+}
+
 // The Ember Host excluding a detachment of its parent, and the Smoke Kin, who own none, taking no detachment.
 const SMOKE_KIN = "synthetic.smoke-kin";
 function factionVariant(id: string, data: object, references: { kind: "model" | "detachment"; id: string }[]): Definitions {
@@ -1419,4 +1441,20 @@ test("an automatic enhancement a roster names on a unit that takes no enhancemen
   const validated = validateDefinitions(identity, records);
   if (!validated.ok) assert.fail(validated.errors.join("\n"));
   assert.deepEqual(codesOf(validated.definitions, incursion([{ unit: LORD, enhancement: SIGIL }]), "enhancement-keywords"), []);
+});
+
+// The MFM 1.6 Captain on Bike [Legends] offers its relic shield through two swaps, and its datasheet allows one per model.
+test("the MFM 1.6 Captain on Bike [Legends] takes at most one relic shield", () => {
+  const mfm = new URL("../data/mfm-1-6/rule-summaries/", import.meta.url);
+  const rosters = new URL("records/rosters/", mfm);
+  const CAPTAIN = "space-marines.captain-on-bike-legends";
+  const records = readdirSync(rosters).map((f) => JSON.parse(readFileSync(new URL(f, rosters), "utf8")) as CatalogueRecord);
+  const validated = validateDefinitions(JSON.parse(readFileSync(new URL("identity.json", mfm), "utf8")), records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const pistol = { [`${CAPTAIN}.captain-on-bike-bolt-pistol`]: { [`${CAPTAIN}.relic-shield`]: 1 } };
+  const chainsword = { [`${CAPTAIN}.captain-on-bike-astartes-chainsword`]: { [`${CAPTAIN}.close-combat-weapon-and-relic-shield`]: 1 } };
+  const captain = (options: RosterUnit["options"]): Roster => ({ faction: "space-marines", units: [{ unit: CAPTAIN, options }] });
+  // The unit's own problems: the roster names no detachment, which only the roster as a whole answers for.
+  const problems = (options: RosterUnit["options"]) => checkRoster(validated.definitions, captain(options)).filter((p) => p.unit === 0).map((p) => p.code);
+  assert.deepEqual([problems(pistol), problems(chainsword), problems({ ...pistol, ...chainsword })], [[], [], ["option-group-count"]]);
 });
