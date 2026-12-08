@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { checkUpgrade, historyErrors, type Release } from "../src/catalogue-identity/identity.ts";
 import { buildCatalogueRelease, type CatalogueRecord, type Manifest } from "../src/catalogue-releases/catalogue.ts";
 import { validateDefinitions, type Definitions } from "../src/roster-definitions/definitions.ts";
-import { checkRoster, importUnit, pointsGaps, rosterRefs, unitKeywords, type Roster } from "../src/roster-definitions/roster.ts";
+import { checkRoster, importUnit, pointsGaps, rosterRefs, unitKeywords, type Roster, type RosterUnit } from "../src/roster-definitions/roster.ts";
 import type { PointsSnapshot } from "../src/points/snapshot.ts";
 import { validateSnapshot } from "../src/points/validate.ts";
 
@@ -1441,4 +1441,20 @@ test("an automatic enhancement a roster names on a unit that takes no enhancemen
   const validated = validateDefinitions(identity, records);
   if (!validated.ok) assert.fail(validated.errors.join("\n"));
   assert.deepEqual(codesOf(validated.definitions, incursion([{ unit: LORD, enhancement: SIGIL }]), "enhancement-keywords"), []);
+});
+
+// The MFM 1.6 Captain on Bike [Legends] offers its relic shield through two swaps, and its datasheet allows one per model.
+test("the MFM 1.6 Captain on Bike [Legends] takes at most one relic shield", () => {
+  const mfm = new URL("../data/mfm-1-6/rule-summaries/", import.meta.url);
+  const rosters = new URL("records/rosters/", mfm);
+  const CAPTAIN = "space-marines.captain-on-bike-legends";
+  const records = readdirSync(rosters).map((f) => JSON.parse(readFileSync(new URL(f, rosters), "utf8")) as CatalogueRecord);
+  const validated = validateDefinitions(JSON.parse(readFileSync(new URL("identity.json", mfm), "utf8")), records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const pistol = { [`${CAPTAIN}.captain-on-bike-bolt-pistol`]: { [`${CAPTAIN}.relic-shield`]: 1 } };
+  const chainsword = { [`${CAPTAIN}.captain-on-bike-astartes-chainsword`]: { [`${CAPTAIN}.close-combat-weapon-and-relic-shield`]: 1 } };
+  const captain = (options: RosterUnit["options"]): Roster => ({ faction: "space-marines", units: [{ unit: CAPTAIN, options }] });
+  // The unit's own problems: the roster names no detachment, which only the roster as a whole answers for.
+  const problems = (options: RosterUnit["options"]) => checkRoster(validated.definitions, captain(options)).filter((p) => p.unit === 0).map((p) => p.code);
+  assert.deepEqual([problems(pistol), problems(chainsword), problems({ ...pistol, ...chainsword })], [[], [], ["option-group-count"]]);
 });
