@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { checkUpgrade, historyErrors, type Release } from "../src/catalogue-identity/identity.ts";
 import { buildCatalogueRelease, type CatalogueRecord, type Manifest } from "../src/catalogue-releases/catalogue.ts";
 import { validateDefinitions, type Definitions } from "../src/roster-definitions/definitions.ts";
-import { checkRoster, importUnit, pointsGaps, rosterRefs, unitKeywords, type Roster, type RosterUnit } from "../src/roster-definitions/roster.ts";
+import { checkRoster, importUnit, optionBounds, pointsGaps, rosterRefs, unitKeywords, type Roster, type RosterUnit } from "../src/roster-definitions/roster.ts";
 import type { PointsSnapshot } from "../src/points/snapshot.ts";
 import { validateSnapshot } from "../src/points/validate.ts";
 
@@ -1443,18 +1443,84 @@ test("an automatic enhancement a roster names on a unit that takes no enhancemen
   assert.deepEqual(codesOf(validated.definitions, incursion([{ unit: LORD, enhancement: SIGIL }]), "enhancement-keywords"), []);
 });
 
-// The MFM 1.6 Captain on Bike [Legends] offers its relic shield through two swaps, and its datasheet allows one per model.
-test("the MFM 1.6 Captain on Bike [Legends] takes at most one relic shield", () => {
+// The released MFM 1.6 roster definitions, loaded once for the tests that check its records.
+let mfm16Definitions: Definitions | undefined;
+const mfm16 = (): Definitions => {
+  if (mfm16Definitions) return mfm16Definitions;
   const mfm = new URL("../data/mfm-1-6/rule-summaries/", import.meta.url);
   const rosters = new URL("records/rosters/", mfm);
-  const CAPTAIN = "space-marines.captain-on-bike-legends";
   const records = readdirSync(rosters).map((f) => JSON.parse(readFileSync(new URL(f, rosters), "utf8")) as CatalogueRecord);
   const validated = validateDefinitions(JSON.parse(readFileSync(new URL("identity.json", mfm), "utf8")), records);
   if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  return (mfm16Definitions = validated.definitions);
+};
+// One unit's own problems: the roster names no detachment, which only the roster as a whole answers for.
+const mfm16UnitCodes = (unit: RosterUnit) =>
+  checkRoster(mfm16(), { faction: unit.unit.split(".")[0]!, units: [unit] }).filter((p) => p.unit === 0).map((p) => p.code);
+
+// The MFM 1.6 Captain on Bike [Legends] offers its relic shield through two swaps, and its datasheet allows one per model.
+test("the MFM 1.6 Captain on Bike [Legends] takes at most one relic shield", () => {
+  const CAPTAIN = "space-marines.captain-on-bike-legends";
   const pistol = { [`${CAPTAIN}.captain-on-bike-bolt-pistol`]: { [`${CAPTAIN}.relic-shield`]: 1 } };
   const chainsword = { [`${CAPTAIN}.captain-on-bike-astartes-chainsword`]: { [`${CAPTAIN}.close-combat-weapon-and-relic-shield`]: 1 } };
-  const captain = (options: RosterUnit["options"]): Roster => ({ faction: "space-marines", units: [{ unit: CAPTAIN, options }] });
-  // The unit's own problems: the roster names no detachment, which only the roster as a whole answers for.
-  const problems = (options: RosterUnit["options"]) => checkRoster(validated.definitions, captain(options)).filter((p) => p.unit === 0).map((p) => p.code);
+  const problems = (options: RosterUnit["options"]) => mfm16UnitCodes({ unit: CAPTAIN, options });
   assert.deepEqual([problems(pistol), problems(chainsword), problems({ ...pistol, ...chainsword })], [[], [], ["option-group-count"]]);
 });
+
+// A "for every 5 models, 1 model's weapon can be replaced" swap offered to a unit's lone model (its one sergeant or
+// leader) gives that model one swap at any unit size. The squad-wide per-5 limit lives in the group the lone model's
+// option shares with its squadmates' option, so it still grows with the unit.
+const loneCarriers = [
+  {
+    unit: "space-marines.assault-squad",
+    lone: "space-marines.assault-squad.assault-sergeant",
+    squad: "space-marines.assault-squad.assault-marines",
+    loneOption: "space-marines.assault-squad.assault-sergeant-astartes-chainsword-2",
+    squadOption: "space-marines.assault-squad.assault-marines-astartes-chainsword",
+    choice: "space-marines.assault-squad.eviscerator",
+    small: 5,
+  },
+  {
+    unit: "space-marines.assault-squad-with-jump-packs",
+    lone: "space-marines.assault-squad-with-jump-packs.assault-sergeant-with-jump-pack",
+    squad: "space-marines.assault-squad-with-jump-packs.assault-marines-with-jump-packs",
+    loneOption: "space-marines.assault-squad-with-jump-packs.assault-sergeant-with-jump-pack-astartes-chainsword-2",
+    squadOption: "space-marines.assault-squad-with-jump-packs.assault-marines-with-jump-packs-astartes-chainsword",
+    choice: "space-marines.assault-squad-with-jump-packs.eviscerator",
+    small: 5,
+  },
+  // The band fields at least 5 Corsair Reavers, so its smallest unit with a Felarch has 6 models.
+  {
+    unit: "aeldari-2.corsair-reaver-band",
+    lone: "aeldari-2.corsair-reaver-band.corsair-reaver-felarch",
+    squad: "aeldari-2.corsair-reaver-band.corsair-reavers",
+    loneOption: "aeldari-2.corsair-reaver-band.corsair-reaver-felarch-corsair-firearm-2",
+    squadOption: "aeldari-2.corsair-reaver-band.corsair-reavers-corsair-firearm-2",
+    choice: "aeldari-2.corsair-reaver-band.dark-lance",
+    small: 6,
+  },
+];
+
+for (const { unit, lone, squad, loneOption, squadOption, choice, small } of loneCarriers) {
+  const fielded = (total: number, loneTakes: number, squadTakes: number): RosterUnit => ({
+    unit,
+    models: { [lone]: 1, [squad]: total - 1 },
+    options: { [loneOption]: { [choice]: loneTakes }, [squadOption]: { [choice]: squadTakes } },
+  });
+
+  test(`the MFM 1.6 ${unit} lone model swaps its one weapon at most once at ${small} and 10 models`, () => {
+    for (const total of [small, 10]) {
+      const option = mfm16().optionsOf(unit).find((o) => o.id === loneOption)!;
+      assert.deepEqual(optionBounds(option, total, 1), { min: 0, max: 1 }, `${total} models`);
+      assert.deepEqual(mfm16UnitCodes(fielded(total, 1, 0)), [], `${total} models`);
+      assert.ok(mfm16UnitCodes(fielded(total, 2, 0)).includes("option-count"), `${total} models`);
+    }
+  });
+
+  test(`the MFM 1.6 ${unit} takes one swap per 5 models across its lone model and squadmates`, () => {
+    assert.deepEqual(
+      [fielded(small, 1, 0), fielded(small, 0, 1), fielded(small, 1, 1), fielded(10, 1, 1), fielded(10, 0, 2), fielded(10, 1, 2)].map(mfm16UnitCodes),
+      [[], [], ["option-group-count"], [], [], ["option-group-count"]],
+    );
+  });
+}
