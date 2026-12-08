@@ -766,6 +766,28 @@ for (const [name, [roster, expected]] of Object.entries(construction)) {
   });
 }
 
+// Four datasheets of the 1.2 definitions marked Crucible, three of them the Ember Host's and one its parent's.
+const crucible = (() => {
+  const { identity, records } = input("1.2");
+  for (const id of [WARDENS, LORD, KINDLER, SEER]) (find(records, "unit", id).data as any).crucible = true;
+  const result = validateDefinitions(identity, records);
+  if (!result.ok) assert.fail(result.errors.join("\n"));
+  return result.definitions;
+})();
+const crucibleRosters: Record<string, [Roster, string[]]> = {
+  "three Crucible units of different datasheets": [incursion([{ unit: WARDENS }, { unit: LORD }, { unit: SEER }]), []],
+  "a fourth Crucible unit of another datasheet": [incursion([{ unit: WARDENS }, { unit: LORD }, { unit: SEER }, { unit: KINDLER }]), ["3 crucible-limit"]],
+  "a fourth Crucible unit repeating a datasheet": [incursion([{ unit: LORD }, { unit: WARDENS }, { unit: LORD }, { unit: SEER }]), ["3 crucible-limit"]],
+  "a Crucible datasheet past its own copies, within the shared cap": [incursion([{ unit: LORD }, { unit: LORD }, { unit: LORD }]), ["2 roster-limit"]],
+  "four units, only three of them Crucible": [incursion([{ unit: WARDENS }, PACK_UNIT, { unit: LORD }, { unit: SEER }]), []],
+};
+
+for (const [name, [roster, expected]] of Object.entries(crucibleRosters)) {
+  test(`a roster with ${name} reports ${expected.join(", ") || "nothing"}`, () => {
+    assert.deepEqual(codes(crucible, roster), expected);
+  });
+}
+
 // The Ember Host excluding a detachment of its parent, and the Smoke Kin, who own none, taking no detachment.
 const SMOKE_KIN = "synthetic.smoke-kin";
 function factionVariant(id: string, data: object, references: { kind: "model" | "detachment"; id: string }[]): Definitions {

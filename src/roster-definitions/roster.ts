@@ -39,6 +39,7 @@ export type ProblemCode =
   | "enhancement-repeated"
   | "enhancement-exclusive"
   | "roster-limit"
+  | "crucible-limit"
   | "unit-limit"
   | "warlord-repeated"
   | "warlord-ineligible"
@@ -123,6 +124,12 @@ export function unitKeywords(unit: UnitData, roster: Roster, allegiance?: string
   return [...new Set([...unit.keywords.filter((k) => !replaced.has(k)), ...held.flatMap((c) => c.keywords)])];
 }
 
+/**
+ * How many units of Crucible datasheets (`crucible: true`) a roster holds together, whichever datasheets they are. It
+ * bounds them across datasheets, beside each datasheet's own copy limit, and no keyword or per-unit limit can state it.
+ */
+export const CRUCIBLE_UNITS_PER_ROSTER = 3;
+
 const holdsAll = (keywords: string[], wanted: string[]) => wanted.every((k) => keywords.includes(k));
 
 /**
@@ -195,6 +202,7 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   };
 
   const copies = new Map<string, number>();
+  let crucibleUnits = 0;
   const enhancementCopies = new Map<string, number>();
   let enhancementCount = 0;
   // The automatic enhancements of the roster's detachments, and those some unit of the roster has.
@@ -230,6 +238,9 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
     copies.set(unit.id, (copies.get(unit.id) ?? 0) + 1);
     const limit = unit.data.limits?.find((l) => l.battleSize === battleSize && holds(l.when, roster))?.perRoster ?? unit.data.perRoster ?? size?.duplicates;
     if (copies.get(unit.id) === (limit ?? Infinity) + 1) add("roster-limit", `${unit.name} is limited to ${limit} per roster`);
+    if (unit.data.crucible && ++crucibleUnits === CRUCIBLE_UNITS_PER_ROSTER + 1) {
+      add("crucible-limit", `a roster holds at most ${CRUCIBLE_UNITS_PER_ROSTER} Crucible units across all datasheets`);
+    }
 
     const models = definitions.modelsOf(unit.id);
     for (const id of Object.keys(picked.models ?? {})) {
