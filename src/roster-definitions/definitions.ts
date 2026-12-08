@@ -127,7 +127,7 @@ export type UnitData = {
   perRoster?: number;
   limits?: Limit[];
   legends?: true;
-  /** A datasheet printed in the Crucible of Champions book. */
+  /** A datasheet printed in the Crucible of Champions book; a roster holds `CRUCIBLE_UNITS_PER_ROSTER` such units at most. */
   crucible?: true;
   /** The shelf a roster builder lists the unit on, from its keywords; absent in a release published before the field existed. */
   role?: UnitRole;
@@ -212,7 +212,7 @@ export type DefinitionsValidation = { ok: true; definitions: Definitions } | { o
 export const KINDS: DefinitionKind[] = ["faction", "battle-size", "detachment", "enhancement", "unit", "model", "roster-option", "wargear", "allegiance"];
 
 // Problems a unit's first fielding cannot be held to: limits on the roster as a whole, and the allegiance it is yet to choose.
-const ROSTER_WIDE = new Set(["roster-limit", "unit-limit", "unit-excluded", "ally-detachment", "ally-limit", "allegiance-missing"]);
+const ROSTER_WIDE = new Set(["roster-limit", "crucible-limit", "unit-limit", "unit-excluded", "ally-detachment", "ally-limit", "allegiance-missing"]);
 
 export function modelBounds(model: ModelCountBounds, size: number): Bounds {
   return model.bySize?.find((bounds) => bounds.size === size) ?? model;
