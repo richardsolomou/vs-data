@@ -4621,6 +4621,20 @@
       ]
     },
     "cp-gain": {
+      "if": {
+        "type": "object",
+        "required": [
+          "event"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/cp-gain-event"
+      },
+      "else": {
+        "$ref": "#/$defs/cp-gain-moment"
+      }
+    },
+    "cp-gain-moment": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -4702,6 +4716,23 @@
             "on-battlefield",
             "warlord"
           ]
+        }
+      }
+    },
+    "cp-gain-event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event"
+      ],
+      "properties": {
+        "event": {
+          "enum": [
+            "oath-deed-completed"
+          ]
+        },
+        "conditional": {
+          "const": true
         }
       }
     }
