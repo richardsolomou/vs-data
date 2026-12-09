@@ -420,7 +420,7 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
 const withCpGain = (cpGain: unknown) =>
   errors((_, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { cpGain } }));
 
-test("a CP gain block gives the moment a rule gains 1CP and the condition it needs", () => {
+test("a CP gain block gives the moment or the event a rule gains 1CP at, and the condition it needs", () => {
   for (const cpGain of [
     { timing: { at: "phase-start", phase: "command", turn: "own" }, condition: "on-battlefield" },
     { timing: { at: "round-start" }, condition: "warlord" },
@@ -428,6 +428,8 @@ test("a CP gain block gives the moment a rule gains 1CP and the condition it nee
     { timing: { at: "phase-end", phase: "fight", turn: "any" } },
     { timing: { at: "turn-start", turn: "own" } },
     { timing: { at: "turn-end", turn: "opponent" } },
+    { event: "oath-deed-completed" },
+    { event: "oath-deed-completed", conditional: true },
     { unresolved: "Gains 1CP only on a 4+." },
   ])
     assert.deepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
@@ -443,13 +445,19 @@ test("a CP gain happens in one named phase, in a named player's turn, or as a ba
     assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
 });
 
-test("a CP gain is one 1CP entry with a known condition, or a stated reason it is unresolved", () => {
+test("a CP gain is one 1CP entry with a known moment and condition or a known event, or a stated reason it is unresolved", () => {
   for (const cpGain of [
     { condition: "warlord" },
     { timing: { at: "round-start" }, condition: "on-objective" },
     { timing: { at: "round-start" }, amount: 2 },
     [{ timing: { at: "round-start" } }],
     { unresolved: " " },
+    { event: "unit-destroyed" },
+    { event: "oath-deed-completed", conditional: false },
+    { event: "oath-deed-completed", condition: "warlord" },
+    { event: "oath-deed-completed", timing: { at: "round-start" } },
+    { event: "oath-deed-completed", unresolved: "Gains 1CP only on a 4+." },
+    { timing: { at: "round-start" }, conditional: true },
   ])
     assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
 });
