@@ -890,6 +890,60 @@ test("a grant's option is one its rule's combat choices name, where they name an
   assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0/option names no option of its combat choices`), found.join("\n"));
 });
 
+const WARD = "synthetic.ember-host.kindled-vow.cinder-ward";
+const grantingWard = (change: (identity: Release) => void = () => {}) => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
+  return errors((id, recs) => {
+    id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.push({ kind: "ability", id: WARD });
+    change(id);
+    data(recs, "ability", OATH.id).facts = given;
+  });
+};
+
+test("a grant can name the granted ability's record", () => {
+  assert.deepEqual(grantingWard(), []);
+});
+
+test("a grant's record is a reference of the granting rule's identity entry", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${WARD}, which its identity entry does not reference`));
+});
+
+test("a grant's record is not an ability absent from the rules version", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
+  const found = errors((id, recs) => {
+    id.entries.find((e) => e.id === WARD)!.absent = true;
+    data(recs, "ability", OATH.id).facts = given;
+  });
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${WARD}, which is not current in the identity release`), found.join("\n"));
+});
+
+test("a grant names no record where several current abilities share its name", () => {
+  const found = grantingWard((id) => id.entries.push({ kind: "ability", id: "synthetic.ember-host.cinder-ward", name: "Cinder Ward", aliases: ["synthetic.second-cinder-ward"], references: [] }));
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${WARD}, though more than one current ability is named Cinder Ward`), found.join("\n"));
+});
+
+test("a grant's record is an ability of the grant's name", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: VOLLEY }];
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${VOLLEY}, which is not named Cinder Ward`));
+});
+
+test("a normalized grant's record is checked as a grant's is", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).normalized = { abilities: [{ ability: "Cinder Ward", to: "unit", record: VOLLEY }] };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/normalized/abilities/0/record names ability:${VOLLEY}, which is not named Cinder Ward`));
+});
+
+test("a grant's record is current in the identity release", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: "synthetic.ember-host.lost-ward" }];
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:synthetic.ember-host.lost-ward, which is not current in the identity release`));
+});
+
 test("a picked grant names how many units, not none", () => {
   const picked = structuredClone(EFFECTS);
   (picked.fields.grants.abilities[0] as Record<string, unknown>).picked = { count: 0 };

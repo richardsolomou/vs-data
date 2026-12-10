@@ -84,6 +84,7 @@ Keyword values are written in capitals. A **selector** is a keyword, keywords pr
 | Field | Meaning |
 | --- | --- |
 | `ability` | The ability or abilities given, by name with any value as printed (`Feel No Pain 5+`, `Scouts 6"`, `Infiltrators and Stealth`). |
+| `record` | The ID of the granted ability's record, where the name is exactly the name of one current ability in the rules version. Left out where no ability, or more than one, has that name, as across books. The granting record's identity entry references it. Join a grant to the ability's record by this ID, not by its name. |
 | `to` | Who gains it: the `bearer`, the `leader` attached to this unit, the `unit`, or the `models` the `models` selector names. |
 | `named` | `true` when the rule names the ability outright, so it applies even where the unit has no such rule of its own. |
 | `whileAttached` | `true` when it applies only while the bearer and its unit are attached. |
