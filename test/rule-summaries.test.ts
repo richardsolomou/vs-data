@@ -932,6 +932,12 @@ test("a grant's record is an ability of the grant's name", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${VOLLEY}, which is not named Cinder Ward`));
 });
 
+test("a normalized grant's record is checked as a grant's is", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).normalized = { abilities: [{ ability: "Cinder Ward", to: "unit", record: VOLLEY }] };
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/normalized/abilities/0/record names ability:${VOLLEY}, which is not named Cinder Ward`));
+});
+
 test("a grant's record is current in the identity release", () => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: "synthetic.ember-host.lost-ward" }];
