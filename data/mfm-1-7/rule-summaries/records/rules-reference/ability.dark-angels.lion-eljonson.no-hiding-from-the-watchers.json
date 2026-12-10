@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Lion El'Jonson",
-    "summary": "**Aura (6\")**: your **DARK ANGELS** units in range get **[Feel No Pain 5+](vsdata:core-ability/feel-no-pain)** for **[mortal wounds](vsdata:core-rule/mortal-wounds)** and [psychic attacks](vsdata:core-rule/psychic-abilities).",
+    "summary": "Your **ADEPTUS ASTARTES** units up to 6\" from this unit get [Feel No Pain 5+](vsdata:core-ability/feel-no-pain) for [mortal wounds](vsdata:core-rule/mortal-wounds) and [psychic attacks](vsdata:core-rule/psychic-abilities).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -38,7 +38,7 @@
                 "mortal-wounds"
               ],
               "recipientKeywords": [
-                "DARK ANGELS"
+                "ADEPTUS ASTARTES"
               ],
               "option": "No Hiding from the Watchers",
               "conditional": true
@@ -50,7 +50,7 @@
             "target": {
               "anyOf": [
                 [
-                  "DARK ANGELS"
+                  "ADEPTUS ASTARTES"
                 ]
               ]
             },
@@ -58,7 +58,7 @@
               "target": {
                 "anyOf": [
                   [
-                    "DARK ANGELS"
+                    "ADEPTUS ASTARTES"
                   ]
                 ]
               }
@@ -107,7 +107,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "DARK ANGELS"
+                        "ADEPTUS ASTARTES"
                       ]
                     }
                   ],
@@ -171,7 +171,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "DARK ANGELS"
+                        "ADEPTUS ASTARTES"
                       ]
                     },
                     {
@@ -238,7 +238,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "DARK ANGELS"
+                        "ADEPTUS ASTARTES"
                       ]
                     },
                     {
@@ -304,7 +304,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "DARK ANGELS"
+                        "ADEPTUS ASTARTES"
                       ]
                     },
                     {
@@ -334,7 +334,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "DARK ANGELS"
+                  "unitHas": "ADEPTUS ASTARTES"
                 },
                 "yes": 1,
                 "no": 2
@@ -354,7 +354,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "DARK ANGELS"
+                  "unitHas": "ADEPTUS ASTARTES"
                 },
                 "yes": 1,
                 "no": 2
@@ -374,7 +374,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "DARK ANGELS"
+                  "unitHas": "ADEPTUS ASTARTES"
                 },
                 "yes": 1,
                 "no": 2
@@ -394,7 +394,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "DARK ANGELS"
+                  "unitHas": "ADEPTUS ASTARTES"
                 },
                 "yes": 1,
                 "no": 2
@@ -463,35 +463,28 @@
           }
         ],
         "detail": {
-          "role": "aura-option",
-          "activation": {
-            "event": "parent-option-active",
-            "parentAbility": "Primarch of the First Legion"
-          },
-          "area": {
-            "comparison": "within",
-            "inclusive": true,
-            "distanceInches": 6,
-            "origin": "this-unit",
-            "candidate": {
-              "entity": "unit",
-              "side": "friendly",
-              "requireAllKeywords": [
-                "DARK ANGELS"
-              ],
-              "excludeAnyKeywords": []
-            }
-          },
-          "effect": {
-            "recipient": "eligible-unit",
-            "label": "Feel No Pain",
-            "minimum": 5,
-            "againstAny": [
-              "psychic-attack",
-              "mortal-wounds"
+          "kind": "unit-ability",
+          "datasheet": "Lion El'Jonson",
+          "recipients": {
+            "side": "friendly",
+            "entity": "unit",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
             ],
-            "kind": "grant-ability"
-          }
+            "withinInches": 6,
+            "of": "this-unit"
+          },
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Feel No Pain",
+              "roll": 5,
+              "against": [
+                "psychic-attacks",
+                "mortal-wounds"
+              ]
+            }
+          ]
         }
       }
     }

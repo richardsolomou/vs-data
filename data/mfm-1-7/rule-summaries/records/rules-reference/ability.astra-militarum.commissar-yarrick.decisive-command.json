@@ -7,18 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Commissar Yarrick",
-    "summary": "Once per battle round for your whole army: whenever this model gives a unit of yours an Order, you can have that Order also go to every other eligible unit up to 6\" from that unit.",
+    "summary": "Whenever this model gives a unit of yours an [Order](vsdata:ability/astra-militarum.voice-of-command), you can have that Order also given to every eligible unit up to 6\" from that unit.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -26,23 +28,22 @@
       "version": "1",
       "fields": {
         "detail": {
-          "ability": {
-            "usage": {
-              "count": 1,
-              "per": "battle-round",
-              "scope": "army"
-            },
-            "optional": true,
-            "trigger": {
-              "event": "this-model-issues-order",
-              "recipient": "friendly-unit"
-            },
-            "spread": {
-              "to": "each-eligible-friendly-unit",
+          "kind": "unit-ability",
+          "datasheet": "Commissar Yarrick",
+          "trigger": {
+            "event": "this-model-issues-order",
+            "to": "friendly-unit"
+          },
+          "optional": true,
+          "effects": [
+            {
+              "kind": "issue-order",
+              "same": true,
+              "to": "each-eligible-unit",
               "withinInches": 6,
-              "of": "unit-that-received-the-order"
+              "measuredFrom": "order-recipient"
             }
-          }
+          ]
         }
       }
     }
