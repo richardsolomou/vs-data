@@ -283,7 +283,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
         }
         // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
-        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; to: string; option?: string }[] };
+        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; to: string; option?: string; record?: string }[]; normalized?: { abilities?: { ability: string; record?: string }[] } | null };
         const removes = facts.fields.removes as Given | { unresolved: string } | undefined;
         const grants = facts.fields.grants as Given | { unresolved: string } | undefined;
         // A grant's option is one its rule's combat choices name, where they name any.
@@ -293,6 +293,19 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             given?.forEach((g, i) => {
               if (g.option !== undefined && !named.has(g.option)) errors.push(`${at} facts/grants/${list}/${i}/option names no option of its combat choices`);
             });
+        // A grant's record is the current ability of the grant's name, so a consumer joins the two by ID.
+        if (grants && !("unresolved" in grants)) {
+          const given = (list: string, abilities?: { ability: string; record?: string }[]) =>
+            abilities?.forEach((g, i) => {
+              if (g.record === undefined) return;
+              const target = entries.get(`ability:${g.record}`);
+              const where = `${at} facts/grants/${list}/${i}/record names ability:${g.record}`;
+              if (!target || target.retired) errors.push(`${where}, which is not current in the identity release`);
+              else if (target.name !== g.ability) errors.push(`${where}, which is not named ${g.ability}`);
+            });
+          given("abilities", grants.abilities);
+          given("normalized/abilities", grants.normalized?.abilities);
+        }
         if (removes && !("unresolved" in removes) && grants && !("unresolved" in grants)) {
           removes.keywords?.forEach((r, i) => {
             if (grants.keywords?.some((g) => g.keyword === r.keyword && g.to === r.to)) errors.push(`${at} facts/removes/keywords/${i} takes away ${r.keyword} from the ${r.to} and gives it`);

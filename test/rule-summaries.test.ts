@@ -890,6 +890,24 @@ test("a grant's option is one its rule's combat choices name, where they name an
   assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0/option names no option of its combat choices`), found.join("\n"));
 });
 
+test("a grant can name the granted ability's record", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: "synthetic.ember-host.kindled-vow.cinder-ward" }];
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
+});
+
+test("a grant's record is an ability of the grant's name", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: VOLLEY }];
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${VOLLEY}, which is not named Cinder Ward`));
+});
+
+test("a grant's record is current in the identity release", () => {
+  const given = structuredClone(EFFECTS);
+  (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: "synthetic.ember-host.lost-ward" }];
+  assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:synthetic.ember-host.lost-ward, which is not current in the identity release`));
+});
+
 test("a picked grant names how many units, not none", () => {
   const picked = structuredClone(EFFECTS);
   (picked.fields.grants.abilities[0] as Record<string, unknown>).picked = { count: 0 };
