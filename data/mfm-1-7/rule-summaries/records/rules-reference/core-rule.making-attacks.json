@@ -1,0 +1,108 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "making-attacks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "04. Making Attacks",
+    "ruleNumber": "04.00",
+    "order": 75,
+    "anchor": "04.00",
+    "summary": "When shooting or fighting, a unit's attacks are made in 3 steps:\n\n1. [Select Weapons](vsdata:core-rule/select-weapons) (04.01), for each model\n2. [Select Targets](vsdata:core-rule/select-targets) (04.02), for each weapon\n3. [Resolve Attacks](vsdata:core-rule/resolve-attacks) (04.03)\n\nThe [active player](vsdata:core-rule/active-player-and-opposing-player) carries them out; here that means whoever controls the unit **selected to shoot** or fight, until its attacks are resolved (01.03).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-procedure-overview",
+          "trigger": {
+            "any": [
+              "unit-shoots",
+              "unit-fights"
+            ]
+          },
+          "actor": {
+            "role": "active-player",
+            "definedIn": "01.03",
+            "meaning": "controlling-player-of-the-unit-selected-to-shoot-or-fight",
+            "until": "its-attacks-are-resolved"
+          },
+          "steps": [
+            {
+              "order": 1,
+              "ruleNumber": "04.01",
+              "name": "Select Weapons"
+            },
+            {
+              "order": 2,
+              "ruleNumber": "04.02",
+              "name": "Select Targets"
+            },
+            {
+              "order": 3,
+              "ruleNumber": "04.03",
+              "name": "Resolve Attacks"
+            }
+          ],
+          "stepCount": 3,
+          "inboundModes": [
+            {
+              "ruleNumber": "10.04",
+              "citesMakingAttacks04": true
+            },
+            {
+              "ruleNumber": "10.05",
+              "citesMakingAttacks04": true
+            },
+            {
+              "ruleNumber": "10.06",
+              "citesMakingAttacks04": true
+            },
+            {
+              "ruleNumber": "10.07",
+              "citesMakingAttacks04": true
+            },
+            {
+              "ruleNumber": "12.05",
+              "citesMakingAttacks04": true
+            },
+            {
+              "ruleNumber": "12.06",
+              "citesMakingAttacks04": true
+            }
+          ],
+          "seeAlso": {
+            "selectWeapons": [
+              "24.07",
+              "24.11"
+            ],
+            "selectTargets": [
+              "17.02",
+              "17.03"
+            ],
+            "resolveAttacks": [],
+            "printedAs": "p17 right-hand panel"
+          },
+          "gdcAddsStepCodes": true
+        }
+      }
+    }
+  }
+}

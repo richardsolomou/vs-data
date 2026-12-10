@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.delve-assault-shift.tectonic-fracture",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Dêlve Assault Shift",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.delve-assault-shift"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **CTHONIAN EARTHSHAKERS** units has shot.",
+      "target": "That **CTHONIAN EARTHSHAKERS** unit.",
+      "effect": "Pick an enemy unit hit by at least one of the unit's attacks in the phase. That enemy unit's models get -2 M until [your next Shooting phase](vsdata:core-rule/shooting-phase). You can spend 2YP on this use to also give it -2 to its [Charge rolls](vsdata:core-rule/charge-step) until then."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **CTHONIAN EARTHSHAKERS** units has shot.\n\n**Target:** That **CTHONIAN EARTHSHAKERS** unit.\n\n**Effect:** Pick an enemy unit hit by at least one of the unit's attacks in the phase. That enemy unit's models get -2 M until [your next Shooting phase](vsdata:core-rule/shooting-phase). You can spend 2YP on this use to also give it -2 to its [Charge rolls](vsdata:core-rule/charge-step) until then.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "CTHONIAN",
+              "EARTHSHAKERS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Dêlve Assault Shift",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "moment": "after-unit-has-shot"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "CTHONIAN EARTHSHAKERS"
+            ],
+            "justShot": true
+          },
+          "effects": [
+            {
+              "kind": "optional-cost",
+              "spendYP": 2
+            },
+            {
+              "kind": "debuff",
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "struck by at least one of your unit's attacks this phase"
+              },
+              "until": "start-of-your-next-shooting-phase",
+              "modifiers": [
+                {
+                  "characteristic": "M",
+                  "op": "subtract",
+                  "value": 2
+                },
+                {
+                  "roll": "charge",
+                  "op": "subtract",
+                  "value": 2,
+                  "condition": "YP spent on this use"
+                }
+              ]
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

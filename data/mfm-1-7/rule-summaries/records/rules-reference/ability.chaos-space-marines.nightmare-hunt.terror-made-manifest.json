@@ -1,0 +1,2338 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.nightmare-hunt.terror-made-manifest",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Nightmare Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.nightmare-hunt"
+    },
+    "summary": "During [your opponent's Command phase](vsdata:core-rule/command-phase), in its [Battle-shock step](vsdata:core-rule/battle-shock-step), each enemy unit below its [Starting Strength](vsdata:core-rule/units-and-models) that is up to 12\" from any of your **HERETIC ASTARTES** units has to make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the result. An enemy unit this Detachment rule affects need not make another Battle-shock test that phase.\n\nWhenever a **HERETIC ASTARTES** model of yours attacks a **Below Half-strength** unit, the attack gets +1 to [Hit](vsdata:core-rule/hit-rolls).\n\nWhenever a [Battle-shocked](vsdata:core-rule/battle-shock) model attacks one of your **HERETIC ASTARTES** units, the attack gets -1 to Hit.\n\nWhenever a **HERETIC ASTARTES** model of yours attacks a Battle-shocked unit, the attack gets +1 to [Wound](vsdata:core-rule/wound-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "HERETIC ASTARTES"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-below-half-strength"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-below-half-strength"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES"
+                      ]
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "BATTLE-SHOCKED"
+                    },
+                    {
+                      "kind": "target-battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "HERETIC ASTARTES"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "everyModelHas": "HERETIC ASTARTES"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "HERETIC ASTARTES"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "HERETIC ASTARTES"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 7
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 8
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 9
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Nightmare Hunt",
+          "source": {
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ]
+          },
+          "effects": [
+            {
+              "when": {
+                "phase": "command",
+                "turn": "opponent",
+                "step": "battle-shock"
+              },
+              "target": "enemy-unit-below-starting-strength-within-range",
+              "rangeInches": 12,
+              "forcedTest": "Battle-shock",
+              "testModifier": -1,
+              "limit": "affected-enemy-units-take-no-other-battle-shock-tests-that-phase"
+            },
+            {
+              "attacker": "friendly-heretic-astartes-model",
+              "condition": "target-below-half-strength",
+              "hitRollModifier": 1
+            },
+            {
+              "defender": "friendly-heretic-astartes-unit",
+              "condition": "attacking-model-battle-shocked",
+              "hitRollModifier": -1
+            },
+            {
+              "attacker": "friendly-heretic-astartes-model",
+              "condition": "target-battle-shocked",
+              "woundRollModifier": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.farseekers.pan-spectral-lockons-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Leagues of Votann Faction Pack: Version 1.2",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Farseekers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.farseekers"
+    },
+    "summary": "Bearer: a **PIONEERS** unit (Upgrade).\n\nYou can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from the bearer in [your Shooting phase](vsdata:core-rule/shooting-phase). That unit becomes **spotted**, and gets +3\" **detection range** while it stays **spotted**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Leagues of Votann Faction Pack: Version 1.2",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "PIONEERS"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "selected visible enemy unit",
+              "actor": "controlling player",
+              "optional": true,
+              "select": 1,
+              "rangeInches": 12,
+              "rangeFrom": "upgrade unit",
+              "timing": "your Shooting phase",
+              "state": "spotted",
+              "whileActive": [
+                {
+                  "recipient": "spotted unit",
+                  "stat": "detection range",
+                  "deltaInches": 3,
+                  "kind": "modify-distance"
+                }
+              ],
+              "kind": "apply-state"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

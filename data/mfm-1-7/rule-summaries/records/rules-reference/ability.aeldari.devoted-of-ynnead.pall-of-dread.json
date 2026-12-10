@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.devoted-of-ynnead.pall-of-dread",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Devoted of Ynnead",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.devoted-of-ynnead"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "A **YNNARI** unit of yours that has just been **destroyed** while in range of any [objective markers](vsdata:core-rule/objectives) that were under your control as the previous phase ended. It can be targeted although it has been destroyed.",
+      "effect": "Pick one of those markers. It stays yours until, as a phase ends, the [Level of Control](vsdata:core-rule/level-of-control) your opponent has over it is higher than yours."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** A **YNNARI** unit of yours that has just been **destroyed** while in range of any [objective markers](vsdata:core-rule/objectives) that were under your control as the previous phase ended. It can be targeted although it has been destroyed.\n\n**Effect:** Pick one of those markers. It stays yours until, as a phase ends, the [Level of Control](vsdata:core-rule/level-of-control) your opponent has over it is higher than yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "YNNARI"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "YNNARI"
+            ],
+            "state": "just-destroyed",
+            "whenDestroyed": {
+              "withinRangeOf": {
+                "entity": "objective-marker",
+                "minCount": 1,
+                "controlledBy": "your-army"
+              }
+            },
+            "allowDestroyed": true
+          },
+          "effects": [
+            {
+              "action": "select-objective-marker",
+              "recipient": "one-of-those-controlled-markers"
+            },
+            {
+              "action": "retain-objective-control",
+              "recipient": "selected-marker",
+              "owner": "your-army",
+              "duration": {
+                "until": "end-of-phase-when-opposing-level-of-control-exceeds-yours"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

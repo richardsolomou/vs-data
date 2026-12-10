@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.champions-of-contagion.manifold-maladies",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Champions of Contagion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.champions-of-contagion"
+    },
+    "summary": "As each [battle round](vsdata:core-rule/start-of-battle-round) begins, you can pick a Plague from [Nurgle’s Gift](vsdata:ability/death-guard.nurgles-gift-aura). It becomes your Plague in place of any you picked before, for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "battle-round-start"
+          },
+          "selection": {
+            "type": "select-ability-option",
+            "ability": "Nurgle’s Gift (Aura)",
+            "optionType": "plague",
+            "count": 1,
+            "optional": true
+          },
+          "effect": {
+            "type": "replace-active-option",
+            "replace": "original-plague-selection",
+            "with": "chosen-plague"
+          },
+          "expiry": {
+            "event": "battle-end"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "death-guard.nurgles-gift-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

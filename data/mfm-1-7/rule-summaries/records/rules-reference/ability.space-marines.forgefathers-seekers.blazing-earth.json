@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.forgefathers-seekers.blazing-earth",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Forgefather's Seekers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "salamanders.forgefathers-seekers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "An **unengaged** **ADEPTUS ASTARTES** unit of yours equipped with any **[[TORRENT]](vsdata:weapon-ability/torrent)** or **[[MELTA]](vsdata:weapon-ability/melta)** weapons.",
+      "effect": "Pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from the unit. That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step)."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** An **unengaged** **ADEPTUS ASTARTES** unit of yours equipped with any **[[TORRENT]](vsdata:weapon-ability/torrent)** or **[[MELTA]](vsdata:weapon-ability/melta)** weapons.\n\n**Effect:** Pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from the unit. That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants or depends on a keyword or ability that conditions combat effects, which the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "melta"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "torrent"
+          }
+        ],
+        "detail": {
+          "detachment": "Forgefather's Seekers",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponents"
+              }
+            ],
+            "event": "phase-start"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "controller": "friendly",
+            "allKeywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "engaged": false,
+            "weaponAny": [
+              "TORRENT",
+              "MELTA"
+            ],
+            "minimumWeapons": 1
+          },
+          "effects": [
+            {
+              "action": "modify-charge-roll",
+              "amount": -1,
+              "target": {
+                "controller": "enemy",
+                "entity": "unit",
+                "count": 1,
+                "visibleFrom": "selected-unit",
+                "distanceInches": 12,
+                "boundary": "at-most"
+              }
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

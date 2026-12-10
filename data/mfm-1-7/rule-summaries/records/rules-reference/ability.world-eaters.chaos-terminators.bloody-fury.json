@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.chaos-terminators.bloody-fury",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chaos Terminators",
+    "summary": "Against the closest eligible target, ranged attacks this unit makes can re-roll their [Hit rolls](vsdata:core-rule/hit-rolls).\n\nYou can opt in to the unit's charge benefit whenever it **declares a charge**. Having opted in, the unit can re-roll its [Charge roll](vsdata:core-rule/charge-step), and its **[charge move](vsdata:core-rule/charge-move)** must finish in [Engagement Range](vsdata:core-rule/engagement-range) of the closest **charge target**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "unresolved": "The reading gives one unit the same effect twice, which the rule does not."
+        },
+        "detail": {
+          "ability": {
+            "effects": [
+              {
+                "attackType": "ranged",
+                "targetCondition": "closest eligible target",
+                "reroll": "hit"
+              },
+              {
+                "trigger": "this unit declares a charge",
+                "optional": true,
+                "choiceMadeBeforeRoll": true,
+                "ifUsed": [
+                  {
+                    "reroll": "charge"
+                  },
+                  {
+                    "chargeMoveMustEndWithinEngagementRangeOf": "closest charge target"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

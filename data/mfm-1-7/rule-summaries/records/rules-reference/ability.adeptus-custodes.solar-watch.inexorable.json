@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.solar-watch.inexorable",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Solar Watch",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.solar-watch"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **ADEPTUS CUSTODES** units is **selected to move**.",
+      "target": "That **ADEPTUS CUSTODES** unit.",
+      "effect": "The unit can disregard any modifier to its M, its [Advance rolls](vsdata:core-rule/advance-move) and its [Charge rolls](vsdata:core-rule/charge-step) for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **ADEPTUS CUSTODES** units is **selected to move**.\n\n**Target:** That **ADEPTUS CUSTODES** unit.\n\n**Effect:** The unit can disregard any modifier to its M, its [Advance rolls](vsdata:core-rule/advance-move) and its [Charge rolls](vsdata:core-rule/charge-step) for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-move"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Solar Watch",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement"
+            }
+          ],
+          "trigger": "a friendly unit is selected to move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "is": "the unit selected to move"
+          },
+          "effects": [
+            {
+              "mayIgnoreModifiers": [
+                "M",
+                "advance-roll",
+                "charge-roll"
+              ]
+            }
+          ],
+          "duration": "end-of-turn"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

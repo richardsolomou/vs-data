@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.scintillating-legion.infernal-puppeteer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Scintillating Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.scintillating-legion"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA TZEENTCH MONSTER** model.\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), as the bearer's unit gets **selected to shoot**, every enemy unit that is **visible** to a **LEGIONES DAEMONICA TZEENTCH** unit of yours gets +9\" **[detection range](vsdata:core-rule/hidden)** while it stays visible to it, until the bearer's unit has shot.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MONSTER",
+                  "TZEENTCH"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "conditional-enemy-detection-range-increase",
+          "trigger": {
+            "turn": "your",
+            "phase": "shooting",
+            "event": "bearer-unit-selected-to-shoot"
+          },
+          "condition": {
+            "subject": "enemy-unit",
+            "relation": "visible-to",
+            "observer": {
+              "scope": "friendly-unit",
+              "keywordsAll": [
+                "LEGIONES DAEMONICA",
+                "TZEENTCH"
+              ]
+            },
+            "evaluation": "while-true"
+          },
+          "effect": {
+            "recipient": "visible-enemy-unit",
+            "characteristic": "detection-range",
+            "operation": "add",
+            "amount": 9,
+            "unit": "inch"
+          },
+          "expiration": {
+            "event": "bearer-unit-finished-shooting"
+          },
+          "hiddenScope": {
+            "rangeOwner": "hidden-model-in-recipient-unit",
+            "rangeMeasuredTo": "enemy-observer-model",
+            "ordinaryVisibilityStillRequired": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

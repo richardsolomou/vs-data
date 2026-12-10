@@ -1,0 +1,563 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.farseer.guide",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Farseer",
+    "summary": "As [your Movement phase](vsdata:core-rule/movement-phase) ends, pick an enemy unit up to 18\" from this model and [visible](vsdata:core-rule/visibility) to it. Whenever an **AELDARI** model of yours attacks that enemy unit, the attack gets +1 to [Hit](vsdata:core-rule/hit-rolls), until [your next Command phase](vsdata:core-rule/command-phase). No unit can be picked for this ability more than once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "AELDARI"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "AELDARI"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "AELDARI"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "AELDARI"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 7
+              },
+              {
+                "ask": {
+                  "unitHas": "AELDARI"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 8
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 9
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 6,
+            "own.one.unknown": 1,
+            "own.many.known": 6,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "ability": {
+            "timing": {
+              "turn": "own",
+              "phase": "movement",
+              "at": "end-of-phase"
+            },
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "withinInches": 18,
+              "visibleTo": "this-model"
+            },
+            "duration": "until-start-of-next-own-command-phase",
+            "effect": {
+              "attackers": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "AELDARI"
+                ],
+                "entity": "model"
+              },
+              "against": "selected-unit",
+              "roll": "hit",
+              "delta": 1
+            },
+            "limit": {
+              "eachUnitSelectableTimesPerTurn": 1
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

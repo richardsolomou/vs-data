@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.runtherd.thatll-learn-ya-once-per-battle-round-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Runtherd",
+    "summary": "Once per battle round, for this unit, as it becomes **[battle-shocked](vsdata:core-rule/battle-shock)**, if it holds 4+ Gretchin models, it can roll a D3. Then:\n\n- that many of this unit's Gretchin models are **destroyed**\n- the unit stops being **battle-shocked**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "limit": {
+            "count": 1,
+            "period": "battle-round",
+            "counterOwner": "source-unit",
+            "resetsAt": "start-of-next-battle-round"
+          },
+          "trigger": "this-unit-becomes-battle-shocked",
+          "condition": {
+            "modelsInThisUnitOfType": "Gretchin",
+            "minimum": 4
+          },
+          "optional": true,
+          "roll": {
+            "dice": 1,
+            "sides": 3
+          },
+          "requiredEffects": [
+            {
+              "recipient": "Gretchin-models-in-this-unit",
+              "countFrom": "D3-result",
+              "kind": "destroy-models"
+            },
+            {
+              "recipient": "this-unit",
+              "kind": "clear-battle-shock"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

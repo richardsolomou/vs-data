@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-adeptus-mechanicus.errata.belisarius-cawl",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Adeptus Mechanicus",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "adeptus-mechanicus.belisarius-cawl"
+      }
+    ],
+    "summary": "The errata makes these changes to **Belisarius Cawl**:\n\n- He gains the **MOBILE** keyword and a Move of 8\".\n- [Canticles of the Omnissiah](vsdata:ability/adeptus-mechanicus.belisarius-cawl.canticles-of-the-omnissiah): as your Command phase starts, pick 1 ability from the Canticles of the Omnissiah section, which he has until your next Command phase starts.\n- [Invocation of Machine Vengeance](vsdata:ability/adeptus-mechanicus.belisarius-cawl.invocation-of-machine-vengeance-aura): as your Command phase starts, pick 1 enemy unit as your Machine Vengeance target until your next Command phase starts; the **Hit roll** of each attack a friendly **ADEPTUS MECHANICUS** model makes against it may be re-rolled.\n- [Mantra of Discipline](vsdata:ability/adeptus-mechanicus.belisarius-cawl.mantra-of-discipline): he gains the **BATTLELINE** keyword plus Binharic Courage (Aura), which gives friendly **ADEPTUS MECHANICUS** units no more than 6\" from him +1 Objective Control on their models and +1 to their Battle-shock and Leadership tests.\n- [Shroudpsalm (Aura)](vsdata:ability/adeptus-mechanicus.belisarius-cawl.shroudpsalm-aura): friendly **ADEPTUS MECHANICUS** units no more than 6\" from him have **[Stealth](vsdata:core-ability/stealth)**.\n- **Solar atomiser**: 3 attacks and D6 Damage.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "31cf0b5f-c858-4b3c-bcfb-a2721b043eec",
+            "typedMechanics": {
+              "operations": [
+                {
+                  "keyword": "MOBILE",
+                  "kind": "add-keyword"
+                },
+                {
+                  "inches": 8,
+                  "kind": "set-move"
+                },
+                {
+                  "ability": "Canticles of the Omnissiah",
+                  "chooseCount": 1,
+                  "options": "its-canticles-section",
+                  "trigger": "own-command-phase-start",
+                  "expires": "next-own-command-phase-start",
+                  "grantsTo": "bearer",
+                  "kind": "replace-ability"
+                },
+                {
+                  "ability": "Invocation of Machine Vengeance",
+                  "selectionCount": 1,
+                  "selectionPool": "opponents-army",
+                  "trigger": "own-command-phase-start",
+                  "expires": "next-own-command-phase-start",
+                  "effect": {
+                    "recipient": "friendly-adeptus-mechanicus-model",
+                    "condition": "attacks-selected-enemy-unit",
+                    "roll": "hit",
+                    "mayReroll": true
+                  },
+                  "kind": "replace-ability"
+                },
+                {
+                  "ability": "Mantra of Discipline",
+                  "addBearerKeyword": "BATTLELINE",
+                  "grants": {
+                    "ability": "Binharic Courage",
+                    "radiusInches": 6,
+                    "center": "bearer",
+                    "recipient": "friendly-adeptus-mechanicus-unit",
+                    "objectiveControl": {
+                      "per": "model",
+                      "modifier": 1
+                    },
+                    "tests": {
+                      "eachOf": [
+                        "battle-shock",
+                        "leadership"
+                      ],
+                      "modifier": 1
+                    }
+                  },
+                  "kind": "replace-ability"
+                },
+                {
+                  "ability": "Shroudpsalm",
+                  "radiusInches": 6,
+                  "center": "bearer",
+                  "recipient": "friendly-adeptus-mechanicus-unit",
+                  "grants": "Stealth",
+                  "kind": "replace-ability"
+                },
+                {
+                  "weapon": "Solar atomiser",
+                  "attacks": 3,
+                  "damage": {
+                    "dice": 1,
+                    "sides": 6
+                  },
+                  "kind": "set-weapon-profile-values"
+                }
+              ]
+            },
+            "signedValueMagnitudes": []
+          }
+        }
+      }
+    }
+  }
+}

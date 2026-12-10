@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.warhost.timeless-strategist",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warhost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.warhost"
+    },
+    "summary": "Bearer: an **ASURYANI** model.\n\nAs each [battle round](vsdata:core-rule/start-of-battle-round) begins, if the bearer, or a **TRANSPORT** it is [embarked](vsdata:core-rule/embarking) in, is on the battlefield, then you get 1 extra [Battle Focus](vsdata:ability/aeldari.battle-focus) token.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ASURYANI"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "battle-round-start"
+          },
+          "condition": {
+            "anyOf": [
+              "bearer-on-battlefield",
+              "transport-carrying-bearer-on-battlefield"
+            ]
+          },
+          "effect": {
+            "type": "gain-resource",
+            "recipient": "own-player",
+            "pool": "Battle Focus",
+            "amount": 1
+          },
+          "additional": true
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.battle-focus"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

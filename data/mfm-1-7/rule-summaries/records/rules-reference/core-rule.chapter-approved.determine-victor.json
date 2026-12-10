@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "chapter-approved.determine-victor",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Chapter Approved",
+    "section": "Mission Sequence",
+    "order": 19,
+    "anchor": "14-determine-victor",
+    "summary": "Each player whose army meets the Battle Ready painting standard scores 10 VP. Most VP wins; equal totals are a draw.\n\nVP above these caps are ignored:\n\n- Primary Mission: 45 VP per battle, at most 15 VP per battle round.\n- Secondary Missions: 45 VP per battle, at most 15 VP per battle round, and at most 20 VP from each [Fixed Secondary Mission](vsdata:core-rule/chapter-approved.fixed-secondary-missions) card.\n- Battle Ready: 10 VP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "step": 14,
+          "battleReady": {
+            "vp": 10,
+            "requirement": "army-painted-to-battle-ready-standard",
+            "maximumVp": 10
+          },
+          "winner": "highest-vp",
+          "equalTotals": "draw",
+          "excessVp": "ignore",
+          "limits": {
+            "primary": {
+              "battleVp": 45,
+              "battleRoundVp": 15
+            },
+            "secondary": {
+              "battleVp": 45,
+              "battleRoundVp": 15
+            },
+            "fixedSecondary": {
+              "perCardVp": 20,
+              "alsoAppliesTo": "secondary-vp-limits"
+            }
+          },
+          "references": [
+            {
+              "target": {
+                "kind": "core-section",
+                "id": "0f10beea-e594-4a21-9c0a-67d59f07ccce.74530cff-e8e2-45e6-acc1-01438eb0997e"
+              },
+              "relationship": "fixed-card-scoring-cap"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

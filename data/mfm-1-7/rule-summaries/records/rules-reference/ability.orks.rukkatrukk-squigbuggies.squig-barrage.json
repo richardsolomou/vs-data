@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.rukkatrukk-squigbuggies.squig-barrage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Rukkatrukk Squigbuggies",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), after this unit has shot, pick an enemy unit, other than a **MONSTER** or **VEHICLE** unit, that its Squig Launchas weapons hit. That unit becomes **covered in Squigs** until your next turn, and while it is, its attacks get -1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The rule gives an enemy unit a status that worsens its attacks, which the reading gives the rule's own unit."
+        },
+        "detail": {
+          "timing": {
+            "player": "own",
+            "phase": "Shooting",
+            "event": "after-owner-unit-shoots"
+          },
+          "selection": {
+            "side": "enemy",
+            "kind": "unit",
+            "count": 1,
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "requiredHit": {
+              "from": "owner-unit",
+              "weaponProfile": "Squig launcha"
+            }
+          },
+          "effect": {
+            "type": "apply-condition",
+            "subject": "selected-enemy-unit",
+            "condition": "Covered in Squigs",
+            "expires": {
+              "boundary": "start",
+              "player": "own",
+              "turn": "next"
+            },
+            "whileCondition": {
+              "type": "roll-modifier",
+              "roll": "Hit",
+              "delta": -1,
+              "appliesTo": "affected-unit-attacks"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

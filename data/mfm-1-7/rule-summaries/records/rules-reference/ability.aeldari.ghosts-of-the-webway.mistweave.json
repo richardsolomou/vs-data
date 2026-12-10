@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.ghosts-of-the-webway.mistweave",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ghosts of the Webway",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.ghosts-of-the-webway"
+    },
+    "summary": "Bearer: a **SHADOWSEER** model.\n\nWhile the bearer leads a unit, that unit's models get [Infiltrators](vsdata:core-ability/infiltrators).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SHADOWSEER"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "to": "unit",
+              "named": true,
+              "whileAttached": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Ghosts of the Webway",
+          "effects": [
+            {
+              "condition": {
+                "bearerLeading": true
+              },
+              "appliesTo": "led-unit",
+              "grantAbility": "Infiltrators"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          }
+        ]
+      }
+    }
+  }
+}

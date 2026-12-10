@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.cultist-firebrand.cursed-flames",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cultist Firebrand",
+    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase), once this model has shot, pick an enemy **INFANTRY** unit that any of those attacks hit. That unit takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Cultist Firebrand",
+          "when": {
+            "phase": "shooting",
+            "turn": "own",
+            "after": "this-model-has-shot"
+          },
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "keywordsAll": [
+              "INFANTRY"
+            ],
+            "hitByThoseAttacks": true
+          },
+          "forcedTest": "Battle-shock"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

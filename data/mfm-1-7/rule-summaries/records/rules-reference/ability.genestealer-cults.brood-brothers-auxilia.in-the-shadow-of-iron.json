@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.brood-brothers-auxilia.in-the-shadow-of-iron",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brood Brothers Auxilia",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.brood-brothers-auxilia"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after an enemy unit finishes a move up to 8\" from any [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker of yours.",
+      "target": "An **ASTRA MILITARUM VEHICLE** unit of yours.",
+      "effect": "Pick one of those markers. You can set it up again at any spot on the battlefield more than 8\" horizontally from every enemy unit, and also wholly within 6\" of the unit."
+    },
+    "summary": "**When:** Any phase, after an enemy unit finishes a move up to 8\" from any [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker of yours.\n\n**Target:** An **ASTRA MILITARUM VEHICLE** unit of yours.\n\n**Effect:** Pick one of those markers. You can set it up again at any spot on the battlefield more than 8\" horizontally from every enemy unit, and also wholly within 6\" of the unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "VEHICLE"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "References Cult Ambush, whose combat effects the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "enemy-unit-finishes-move-near-marker",
+            "rangeInches": 8,
+            "marker": "cult-ambush"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "ASTRA MILITARUM VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "relocate-marker",
+              "marker": "cult-ambush",
+              "choose": 1,
+              "from": "markers-within-trigger-range-of-enemy",
+              "optional": true,
+              "setup": {
+                "onBattlefield": true,
+                "minimumHorizontalDistanceFromAllEnemyUnitsExclusive": 8,
+                "whollyWithinInchesOfSelectedUnit": 6
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "genestealer-cults.cult-ambush"
+          }
+        ]
+      }
+    }
+  }
+}

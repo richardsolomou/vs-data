@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.biophagic-flow-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "summary": "Bearer: a **TYRANIDS** model.\n\n**Aura (12\")**: whenever a **HARVESTER** model of yours up to 12\" from the bearer uses [Feed the Swarm](vsdata:ability/tyranids.assimilation-swarm.feed-the-swarm), it can Regenerate a **TYRANIDS** unit of yours up to 9\" from it, rather than up to 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "recipient": "friendly HARVESTER",
+            "distanceFromBearer": 12
+          },
+          "effect": {
+            "rule": "Feed the Swarm",
+            "recipient": "friendly TYRANIDS unit",
+            "rangeFromHarvester": {
+              "original": 6,
+              "replacement": 9
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.avatar-of-khaine.the-bloody-handed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Avatar of Khaine",
+    "summary": "**Aura (6\")**: your **AELDARI** units in range get +1 to their [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "origin": "this-model",
+          "aura": {
+            "emitter": {
+              "entity": "model",
+              "selector": "this-model"
+            },
+            "recipient": {
+              "side": "friendly",
+              "entity": "unit",
+              "allKeywords": [
+                "AELDARI"
+              ],
+              "excludedKeywords": []
+            },
+            "measurement": {
+              "from": "this-model",
+              "to": "recipient-unit",
+              "kind": "within",
+              "distanceInches": 6
+            },
+            "duration": "while-recipient-meets-range-and-filter",
+            "stacking": {
+              "sameAuraOnSameUnit": "single-application",
+              "basis": {
+                "kind": "core-rule",
+                "id": "75f704c6-b00a-4461-a01c-f1f2264eb2b0"
+              }
+            }
+          },
+          "effects": [
+            {
+              "kind": "roll-modifier",
+              "recipient": "recipient-unit",
+              "roll": "advance",
+              "modifier": 1
+            },
+            {
+              "kind": "roll-modifier",
+              "recipient": "recipient-unit",
+              "roll": "charge",
+              "modifier": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

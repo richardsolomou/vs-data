@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.tallyband-summoners.persistent-pests",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tallyband Summoners",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.tallyband-summoners"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **NURGLINGS** units is **destroyed**.",
+      "target": "That **NURGLINGS** unit, despite its destruction.",
+      "effect": "Add a copy of the destroyed unit to your army, placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves) at full **Starting Strength** with every wound intact."
+    },
+    "summary": "**When:** Any phase, after one of your **NURGLINGS** units is **destroyed**.\n\n**Target:** That **NURGLINGS** unit, despite its destruction.\n\n**Effect:** Add a copy of the destroyed unit to your army, placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves) at full **Starting Strength** with every wound intact.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NURGLINGS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "target-unit-just-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "NURGLINGS"
+            ],
+            "mode": "destroyed-trigger-unit",
+            "allowDestroyed": true
+          },
+          "effects": [
+            {
+              "kind": "add-identical-replacement-unit",
+              "recipient": "your-army",
+              "count": 1,
+              "copy": "target-unit",
+              "startingStrength": "full",
+              "wounds": "full",
+              "destination": "strategic-reserves",
+              "duration": {
+                "until": "resolution"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

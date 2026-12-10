@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "chapter-approved.determine-mission",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Chapter Approved",
+    "section": "Mission Sequence",
+    "order": 3,
+    "anchor": "2-determine-mission",
+    "summary": "Each player's Primary Mission comes from the Force Disposition cards:\n\n1. In secret, each player picks one Force Disposition card that their muster made available; then both reveal together.\n2. On your own card, look up the symbol of your opponent's disposition. The Primary Mission listed under it is yours and sets how you earn VP.\n\nPlayers who pick the same Force Disposition share a Primary Mission; each card comes in 2 copies so both can hold it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "step": 2,
+          "forceDisposition": {
+            "eligible": "available-from-muster",
+            "choose": 1,
+            "choiceVisibility": "private",
+            "reveal": "simultaneous"
+          },
+          "primaryMission": {
+            "lookupCard": "own-force-disposition",
+            "lookupKey": "opponent-force-disposition-symbol",
+            "defines": "vp-scoring"
+          },
+          "matchingDispositions": "same-primary-mission",
+          "copiesPerCard": 2
+        }
+      }
+    }
+  }
+}

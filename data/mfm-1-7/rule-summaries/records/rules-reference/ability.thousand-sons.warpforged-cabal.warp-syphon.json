@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpforged-cabal.warp-syphon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warpforged Cabal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpforged-cabal"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nWhile the bearer is up to 6\" from a **THOUSAND SONS VEHICLE** unit of yours, whenever it Channels the Warp, it can use this Enhancement after the extra D6 is rolled and before doubles or triples are checked. If it does, pick one of those **THOUSAND SONS VEHICLE** units to take a [mortal wound](vsdata:core-rule/mortal-wounds); that extra D6 can then be re-rolled.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 5,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Warpforged Cabal",
+          "effects": [
+            {
+              "kind": "channel-reroll",
+              "trigger": "bearer-channels-the-warp",
+              "while": {
+                "withinInchesOfFriendly": 6,
+                "keywordsAll": [
+                  "THOUSAND SONS",
+                  "VEHICLE"
+                ]
+              },
+              "timing": "after-additional-D6-before-doubles-or-triples-check",
+              "optional": true,
+              "cost": {
+                "select": "one-of-those-VEHICLE-units",
+                "mortalWounds": 1
+              },
+              "reroll": "additional-D6"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.infernal-lance.corrupting-taint",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Infernal Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.infernal-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), after one of your **CHAOS KNIGHTS CHARACTER** units makes a **[Malefic Surge](vsdata:ability/chaos-knights.infernal-lance.malefic-surge)**.",
+      "target": "That same **CHAOS KNIGHTS CHARACTER** unit.",
+      "effect": "Pick an objective marker you control that the unit is in range of. It stays under your control until a phase ends with your [Level of Control](vsdata:core-rule/level-of-control) over it lower than your opponent's."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), after one of your **CHAOS KNIGHTS CHARACTER** units makes a **[Malefic Surge](vsdata:ability/chaos-knights.infernal-lance.malefic-surge)**.\n\n**Target:** That same **CHAOS KNIGHTS CHARACTER** unit.\n\n**Effect:** Pick an objective marker you control that the unit is in range of. It stays under your control until a phase ends with your [Level of Control](vsdata:core-rule/level-of-control) over it lower than your opponent's.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Infernal Lance",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "command"
+            ],
+            "timing": "after-unit-makes-malefic-surge"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ],
+            "is": "surging-unit"
+          },
+          "effects": [
+            {
+              "kind": "sticky-objective",
+              "objective": "one-controlled-marker-unit-is-within-range-of",
+              "until": "opponent-level-of-control-greater-at-end-of-a-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-knights.infernal-lance.malefic-surge"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          }
+        ]
+      }
+    }
+  }
+}

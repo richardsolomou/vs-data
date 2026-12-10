@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-trail-shaper.kroot-ambush",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kroot Trail Shaper",
+    "summary": "After both armies are deployed, you can redeploy another **KROOT** unit of yours as well as this model's unit. Either or both of them can be put into [Strategic Reserves](vsdata:core-rule/strategic-reserves), however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-model",
+          "actor": "controlling-player",
+          "trigger": {
+            "event": "deployment-completed",
+            "by": "both-players"
+          },
+          "optional": true,
+          "effect": {
+            "action": "redeploy",
+            "selection": [
+              {
+                "entity": "unit",
+                "relation": "this-models-unit",
+                "count": 1
+              },
+              {
+                "entity": "unit",
+                "relation": "other",
+                "side": "friendly",
+                "keyword": "KROOT",
+                "count": 1
+              }
+            ],
+            "alternative": {
+              "action": "place-in-strategic-reserves",
+              "selection": "any-of-the-redeploying-units",
+              "optional": true,
+              "ignore": "number-of-units-already-in-strategic-reserves"
+            }
+          }
+        }
+      }
+    }
+  }
+}

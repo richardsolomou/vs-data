@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "flying-models",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "21. Flying and Surging",
+    "ruleNumber": "21.03",
+    "order": 243,
+    "anchor": "21.03",
+    "summary": "A model with **FLY**, and any unit it is part of, can fly. Each time such a unit is picked for a [Normal](vsdata:core-rule/normal-move), [Advance](vsdata:core-rule/advance-move), [Fall Back](vsdata:core-rule/fall-back) or **[Charge move](vsdata:core-rule/charge-move)**, its player may announce, before moving any model, that it takes to the skies. For that move:\n\n- its maximum distance drops by 2\"\n- only horizontal travel counts toward the distance each model moves\n- its models can pass through any other model and move up, down or across terrain of every category\n\n**[Hover](vsdata:core-ability/hover)** removes the 2\" reduction.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "movement-mode-rule",
+          "flyingModel": {
+            "keyword": "FLY"
+          },
+          "flyingUnit": {
+            "definition": "any unit that a FLY model is part of",
+            "allModelsNeedFly": "not printed"
+          },
+          "aliases": [
+            "flying models",
+            "flying units"
+          ],
+          "declaration": {
+            "who": "active player",
+            "when": "on every selection of a flying unit for one of the listed moves, ahead of moving any of its models",
+            "optional": true,
+            "moves": [
+              "Normal",
+              "Advance",
+              "Fall Back",
+              "Charge"
+            ],
+            "name": "take to the skies",
+            "keywordGate": false
+          },
+          "whileTakingToTheSkies": {
+            "scope": "only the move for which it was declared",
+            "maxDistanceReductionInches": 2,
+            "eachModelAsItMoves": {
+              "verticalDistanceCounts": false,
+              "throughModels": "all, including enemy and MONSTER/VEHICLE models",
+              "throughTerrain": {
+                "horizontal": true,
+                "vertical": true,
+                "categories": "all"
+              }
+            }
+          },
+          "withoutDeclaration": {
+            "terrainOverride": false,
+            "distanceReduction": false
+          },
+          "raisedSurfaces": {
+            "mentioned": false,
+            "governedBy": "13.06, which lists FLY among the keywords that may end on a raised surface"
+          },
+          "example": {
+            "page": 71,
+            "moveInches": 16,
+            "afterDeclarationInches": 14,
+            "consistentWithReduction": true
+          },
+          "listStructure": {
+            "print": "two first-level bullets after the conditional lead-in that ends in a colon; three second-level bullets under the per-model item",
+            "agree": true
+          },
+          "removesReduction": {
+            "rule": "24.17",
+            "effect": "a unit with it takes to the skies without the 2\" reduction"
+          },
+          "faq": "silent"
+        }
+      }
+    }
+  }
+}

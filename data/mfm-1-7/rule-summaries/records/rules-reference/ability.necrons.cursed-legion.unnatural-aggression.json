@@ -1,0 +1,147 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cursed-legion.unnatural-aggression",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Necrons Faction Pack: Version 1.3",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=10"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cursed Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cursed-legion"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.",
+      "target": "A **NECRONS** unit of yours, other than a **MONSTER** or **VEHICLE** unit, that has at least one enemy unit up to 6\" from it and could declare a charge against any of them, were this your Charge phase.",
+      "effect": "The unit declares a charge whose targets are all among those enemy units, then you resolve that charge."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.\n\n**Target:** A **NECRONS** unit of yours, other than a **MONSTER** or **VEHICLE** unit, that has at least one enemy unit up to 6\" from it and could declare a charge against any of them, were this your Charge phase.\n\n**Effect:** The unit declares a charge whose targets are all among those enemy units, then you resolve that charge.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Necrons Faction Pack: Version 1.3",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=10"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit charge outside its own Charge phase and keep the Charge bonus, which changes when that bonus applies; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "phase-end"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludingKeywords": [
+              "MONSTERS",
+              "VEHICLES"
+            ],
+            "state": "eligible-to-charge-if-your-charge-phase",
+            "nearEnemy": {
+              "minCount": 1,
+              "distance": {
+                "unit": "inch",
+                "amount": 6,
+                "from": "target-unit",
+                "comparator": "at-most"
+              },
+              "state": "within-range-of-friendly-target"
+            }
+          },
+          "effects": [
+            {
+              "action": "declare-charge",
+              "actor": "target-unit",
+              "allowedTargets": {
+                "owner": "opponent",
+                "minCount": 1,
+                "distance": {
+                  "unit": "inch",
+                  "amount": 6,
+                  "from": "target-unit",
+                  "comparator": "at-most"
+                },
+                "state": "within-range-of-friendly-target"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

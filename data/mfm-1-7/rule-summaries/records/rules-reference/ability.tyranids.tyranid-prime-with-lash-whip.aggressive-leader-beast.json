@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.tyranid-prime-with-lash-whip.aggressive-leader-beast",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tyranid Prime with Lash Whip",
+    "summary": "During [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if those attacks destroyed any of this unit's models, it can move up to D6\" in a **[surge move](vsdata:core-rule/surge-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "roster": {
+          "movement": [
+            "surge-after-enemy-shooting"
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Tyranid Prime with Lash Whip",
+          "trigger": {
+            "phase": "shooting",
+            "turn": "opponent",
+            "event": "enemy-unit-has-shot",
+            "condition": "model-in-this-unit-destroyed-by-those-attacks"
+          },
+          "effects": [
+            {
+              "move": "surge",
+              "maxInches": "D6",
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ]
+      }
+    }
+  }
+}

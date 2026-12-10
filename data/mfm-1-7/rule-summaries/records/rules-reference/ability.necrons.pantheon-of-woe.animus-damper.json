@@ -1,0 +1,223 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.pantheon-of-woe.animus-damper",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Pantheon of Woe",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.pantheon-of-woe"
+    },
+    "summary": "Bearer: a **C'TAN SHARD OF THE VOID DRAGON** model.\n\nOnce per turn, as [your opponent's Shooting phase](vsdata:core-rule/shooting-phase) begins, pick an enemy **VEHICLE** unit; it must be **visible** to the bearer, and it has to take a [Leadership test](vsdata:core-rule/leadership-rolls). Attacks by its models get -1 to [Hit](vsdata:core-rule/hit-rolls), and also -1 to [Wound](vsdata:core-rule/wound-rolls) if it failed that test, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "rule-text",
+            "anyOf": [
+              {
+                "keywords": [
+                  "C’TAN SHARD OF THE VOID DRAGON"
+                ],
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-visible-attacker"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Attacker is a VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-visible-attacker"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Attacker is a VEHICLE"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Failed the Leadership test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Pantheon of Woe",
+          "effects": [
+            {
+              "kind": "debuff",
+              "timing": {
+                "phase": "shooting",
+                "turn": "opponent",
+                "at": "start"
+              },
+              "on": {
+                "side": "enemy",
+                "count": 1,
+                "unitKeywords": [
+                  "VEHICLE"
+                ],
+                "visibleToBearer": true
+              },
+              "leadershipTest": true,
+              "hitRollModifier": -1,
+              "woundRollModifier": {
+                "value": -1,
+                "condition": "leadership-test-failed",
+                "magnitude": 1
+              },
+              "duration": "end-of-phase",
+              "magnitude": 1
+            }
+          ],
+          "usage": {
+            "limit": "once-per-turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

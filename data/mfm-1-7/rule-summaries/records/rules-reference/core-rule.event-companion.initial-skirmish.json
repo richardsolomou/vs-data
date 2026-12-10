@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.initial-skirmish",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Teams Event Companion",
+    "order": 119,
+    "anchor": "initial-skirmish",
+    "summary": "Each pick below is made in secret, then both teams reveal at the same time:\n\n1. Each team picks 1 member as its Defender.\n2. Each team picks 2 other members as Attackers to face the opposing Defender.\n3. Teams choose which of the 2 opposing Attackers their Defender will play. This sets 2 games.\n\nEach Defender then picks a layout. Each pairing of Primary Missions has 3 suggested layouts, A, B and C, which both the Warhammer Event Companion and your Warhammer 40,000 app list.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "mode": "teams",
+          "procedure": [
+            {
+              "action": "choose defenders",
+              "choicesPerTeam": 1,
+              "selection": "secret",
+              "reveal": "simultaneous"
+            },
+            {
+              "action": "nominate attackers for opposing defender",
+              "choicesPerTeam": 2,
+              "fromPlayers": "remaining teammates",
+              "selection": "secret",
+              "reveal": "simultaneous"
+            },
+            {
+              "action": "assign opposing attacker to own defender",
+              "choicesPerTeam": 1,
+              "selection": "secret",
+              "reveal": "simultaneous",
+              "matchupsSet": 2
+            },
+            {
+              "action": "declare layout",
+              "chosenBy": "each defender"
+            }
+          ],
+          "layouts": {
+            "countPerPrimaryMissionCombination": 3,
+            "labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "sources": [
+              "Warhammer 40,000 app",
+              "Warhammer Event Companion"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

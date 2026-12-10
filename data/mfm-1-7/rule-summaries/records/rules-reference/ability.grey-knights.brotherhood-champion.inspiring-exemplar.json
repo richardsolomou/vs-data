@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.brotherhood-champion.inspiring-exemplar",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Brotherhood Champion",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), whenever an enemy **CHARACTER** model is **destroyed** by this model, you gain 1CP, and this model's Nemesis force weapon gets +1 A for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "cpGain": {
+          "unresolved": "The CP follows an event, not a moment of the battle."
+        },
+        "combat": {
+          "unresolved": "The effect follows an event in the battle, which the reading has no condition for and applies from the start."
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Brotherhood Champion",
+          "trigger": {
+            "event": "this-model-destroys-enemy-character-model",
+            "window": {
+              "phase": "fight",
+              "turn": "either"
+            }
+          },
+          "effects": [
+            {
+              "kind": "gain-cp",
+              "amount": 1
+            },
+            {
+              "kind": "characteristic-modifier",
+              "weapon": "Nemesis force weapon",
+              "characteristic": "A",
+              "delta": 1,
+              "expires": "end-of-battle"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

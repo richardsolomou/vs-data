@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.da-big-hunt.glory-hog",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Da Big Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.da-big-hunt"
+    },
+    "summary": "Bearer: a **BEAST SNAGGA** model.\n\nWhenever the bearer's unit is picked for a [Fall-back move](vsdata:core-rule/fall-back), it is not made ineligible to [declare a charge](vsdata:core-rule/charge-phase) by that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BEAST SNAGGA"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Da Big Hunt",
+          "effects": [
+            {
+              "unit": "bearer-unit",
+              "fallBackDoesNotBlock": [
+                "declare-charge"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.blue-horrors.split",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Blue Horrors",
+    "summary": "Whenever a **BLUE HORROR** model of this unit is **destroyed**, once the attacking unit's attacks are all done, if this unit survives, roll a D6 for the destroyed model. If it rolls 4+, this unit gets an extra **BRIMSTONE HORROR** model.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-unit",
+          "trigger": {
+            "destroyedModelKeyword": "BLUE HORROR",
+            "memberOf": "source-unit",
+            "perModel": true,
+            "resolveAfter": "attacking unit finishes attacks"
+          },
+          "condition": {
+            "sourceUnitSurvives": true
+          },
+          "roll": "D6",
+          "branch": {
+            "threshold": 4,
+            "comparator": "at-least",
+            "effect": {
+              "addModel": "BRIMSTONE HORROR",
+              "count": 1,
+              "recipient": "source-unit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

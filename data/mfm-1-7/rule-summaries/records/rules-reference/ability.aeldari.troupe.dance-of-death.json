@@ -1,0 +1,208 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.troupe.dance-of-death",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Troupe",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) begins, pick one of these abilities; this unit gets the picked one for the rest of the phase. The abilities are:\n\n- **Hero’s Prowess**: attacks by this unit's models can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls).\n- **Villain’s Doom**: attacks by this unit's models get +1 to [Wound](vsdata:core-rule/wound-rolls).\n- **Trickster’s Grace**: attacks against this unit get -1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Hero's Prowess",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Villain's Doom",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Trickster's Grace",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Hero's Prowess": "Its models' attacks re-roll Hit rolls of 1.",
+            "Trickster's Grace": "Attacks against the unit get -1 to Hit.",
+            "Villain's Doom": "Its models' attacks get +1 to Wound."
+          }
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "start-of-phase"
+            },
+            "chooseOne": [
+              {
+                "name": "Hero's Prowess",
+                "reroll": "hit",
+                "onlyValue": 1
+              },
+              {
+                "name": "Villain's Doom",
+                "roll": "wound",
+                "delta": 1
+              },
+              {
+                "name": "Trickster's Grace",
+                "attacksTargetingUnit": true,
+                "roll": "hit",
+                "penalty": 1
+              }
+            ],
+            "duration": "end-of-phase"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

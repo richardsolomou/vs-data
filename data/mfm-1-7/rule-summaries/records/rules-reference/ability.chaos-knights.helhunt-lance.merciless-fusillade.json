@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.helhunt-lance.merciless-fusillade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Knights Faction Pack: Version 1.2",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_chaos_knights-87ywk2jovh-xk68yzyb18.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Helhunt Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.helhunt-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.",
+      "target": "A **TITANIC CHAOS KNIGHTS** unit of yours and up to 2 **WAR DOG** units of yours, none of them yet **selected to shoot** or **selected to fight** in the phase.",
+      "effect": "Pick an enemy unit that every one of those units could target. Whenever one of them gets **selected to shoot** or **selected to fight** while it can still target that enemy unit, all its attacks must target that enemy unit, and they get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.\n\n**Target:** A **TITANIC CHAOS KNIGHTS** unit of yours and up to 2 **WAR DOG** units of yours, none of them yet **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** Pick an enemy unit that every one of those units could target. Whenever one of them gets **selected to shoot** or **selected to fight** while it can still target that enemy unit, all its attacks must target that enemy unit, and they get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Knights Faction Pack: Version 1.2",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_chaos_knights-87ywk2jovh-xk68yzyb18.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TITANIC",
+              "CHAOS KNIGHTS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The Stratagem's weapon ability holds only while its units may target the one enemy unit it selected, a lock on targeting the format can't state; withheld until it has a kind for it."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "start-of-phase"
+            },
+            {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "units": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "TITANIC",
+                  "CHAOS KNIGHTS"
+                ]
+              },
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "WAR DOG"
+                ]
+              }
+            ],
+            "notSelectedToShootOrFightThisPhase": true
+          },
+          "effects": [
+            {
+              "selectEnemy": {
+                "count": 1,
+                "eligibleTargetFor": "each selected CHAOS KNIGHTS unit"
+              }
+            },
+            {
+              "duration": "end-of-phase",
+              "whenSelectedToShootOrFight": true,
+              "condition": "that enemy unit is an eligible target",
+              "onlyTarget": "that enemy unit",
+              "grantWeaponAbility": {
+                "name": "SUSTAINED HITS",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ]
+      }
+    }
+  }
+}

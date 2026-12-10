@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.medusas-wrath.vengeful-animus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Medusa's Wrath",
+    "detachment": {
+      "kind": "detachment",
+      "id": "iron-hands.medusas-wrath"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, as one of your **ADEPTUS ASTARTES VEHICLE** units is **destroyed**, before you roll for its [Deadly Demise](vsdata:core-ability/deadly-demise).",
+      "target": "That **ADEPTUS ASTARTES VEHICLE** unit.",
+      "effect": "Each of the unit's [Deadly Demise](vsdata:core-ability/deadly-demise) rolls counts as an unmodified 6."
+    },
+    "summary": "**When:** Any phase, as one of your **ADEPTUS ASTARTES VEHICLE** units is **destroyed**, before you roll for its [Deadly Demise](vsdata:core-ability/deadly-demise).\n\n**Target:** That **ADEPTUS ASTARTES VEHICLE** unit.\n\n**Effect:** Each of the unit's [Deadly Demise](vsdata:core-ability/deadly-demise) rolls counts as an unmodified 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed"
+          },
+          "target": {
+            "triggering": true,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "VEHICLE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "type": "",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "before-deadly-demise-roll-for-destroyed-friendly",
+            "window": "any-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "ADEPTUS ASTARTES VEHICLE"
+            ],
+            "referencedByTrigger": true
+          },
+          "effects": [
+            {
+              "kind": "replace-roll-result",
+              "roll": "deadly-demise",
+              "result": 6,
+              "automatic": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-action",
+  "id": "chapter-approved-2026-2027.secure-asset.secure-asset",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "Once per turn in your [Shooting phase](vsdata:core-rule/shooting-phase), a unit of yours in range of an **[objective](vsdata:core-rule/objectives)** other than your **[home objective](vsdata:core-rule/objectives)** starts this [action](vsdata:core-rule/performing-actions). If it still controls that [objective](vsdata:core-rule/objectives) as your turn ends, it **secures the asset**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "starts": {
+            "player": "acting-player",
+            "phase": "shooting"
+          },
+          "eligibleUnit": {
+            "side": "friendly",
+            "countPerStart": 1,
+            "position": {
+              "relation": "within-range",
+              "selector": "objective",
+              "exclude": "own-home-objective"
+            }
+          },
+          "useLimit": {
+            "maxStartsPerOwnTurn": 1
+          },
+          "completes": {
+            "window": "end-of-own-turn",
+            "requires": {
+              "subject": "acting-unit",
+              "predicate": "controls",
+              "object": "selected-objective"
+            }
+          },
+          "effects": [
+            {
+              "kind": "record-unit-result",
+              "unit": "acting-unit",
+              "result": "secure-asset"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

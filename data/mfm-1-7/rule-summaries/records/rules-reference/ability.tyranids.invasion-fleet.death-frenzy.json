@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.invasion-fleet.death-frenzy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Invasion Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.invasion-fleet"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **TYRANIDS** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "Whenever a model in the unit is **destroyed**, if it has not fought in the phase, roll a D6. On a 4+, leave it on the battlefield: once the attacking unit has finished its attacks, the model can fight, and it is then removed. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **TYRANIDS** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** Whenever a model in the unit is **destroyed**, if it has not fought in the phase, roll a D6. On a 4+, leave it on the battlefield: once the attacking unit has finished its attacks, the model can fight, and it is then removed. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Invasion Fleet",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "event": "enemy-unit-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "TYRANIDS"
+            ],
+            "condition": "targeted-by-that-enemy-unit"
+          },
+          "effects": [
+            {
+              "onModelDestroyed": {
+                "condition": "model-has-not-fought-this-phase",
+                "roll": "D6",
+                "success": "4+",
+                "delayRemoval": true,
+                "mayFight": "after-attacking-unit-finishes-attacks",
+                "thenRemoved": true
+              },
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.synaptic-nexus.the-smothering-shadow",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Synaptic Nexus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.synaptic-nexus"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after an enemy unit has failed a [Battle-shock test](vsdata:core-rule/battle-shock).",
+      "target": "A **SYNAPSE** unit of yours up to 12\" from that enemy unit.",
+      "effect": "Roll 6D6: the enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 3+."
+    },
+    "summary": "**When:** Any phase, after an enemy unit has failed a [Battle-shock test](vsdata:core-rule/battle-shock).\n\n**Target:** A **SYNAPSE** unit of yours up to 12\" from that enemy unit.\n\n**Effect:** Roll 6D6: the enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 3+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "SYNAPSE"
+            ],
+            "more": true
+          }
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "SYNAPSE"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 6,
+                        "outcomes": [
+                          {
+                            "min": 3,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 6,
+                        "outcomes": [
+                          {
+                            "min": 3,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 6,
+                        "outcomes": [
+                          {
+                            "min": 3,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Synaptic Nexus",
+          "when": {
+            "phase": "any",
+            "turn": "either",
+            "event": "enemy-unit-failed-battle-shock-test"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "SYNAPSE"
+            ],
+            "withinInchesOfEnemyUnit": 12
+          },
+          "effects": [
+            {
+              "roll": {
+                "dice": "D6",
+                "count": 6
+              },
+              "success": "3+",
+              "mortalWoundsPerSuccess": 1,
+              "recipient": "that-enemy-unit"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.razorback.fire-focus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Razorback",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this model has shot, pick an enemy unit hit by any of those attacks. Attacks against that unit by models of yours that have [disembarked](vsdata:core-rule/disembarking) from this **TRANSPORT** earlier in this turn get +1 AP for the rest of the turn. This ability can affect each enemy unit only once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Razorback",
+          "trigger": {
+            "event": "this-model-has-shot",
+            "window": {
+              "phase": "shooting",
+              "turn": "own"
+            }
+          },
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "hitByThoseAttacks": true
+          },
+          "effects": [
+            {
+              "kind": "characteristic-modifier",
+              "characteristic": "AP",
+              "improveBy": 1,
+              "appliesTo": "attacks by friendly models that disembarked from this TRANSPORT this turn against the selected unit",
+              "expires": "end-of-turn"
+            }
+          ],
+          "limit": "each enemy unit affected once per turn"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

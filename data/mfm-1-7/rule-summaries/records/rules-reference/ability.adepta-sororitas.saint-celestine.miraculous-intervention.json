@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.saint-celestine.miraculous-intervention",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Saint Celestine",
+    "summary": "The first time Celestine in this unit is **destroyed**, roll a D6 as the phase ends. On a 2+, place her on the battlefield again with her full wounds, as near as possible to the spot where she was destroyed and outside the [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Saint Celestine",
+          "usage": {
+            "firstTimeOnly": true
+          },
+          "trigger": {
+            "event": "Celestine-model-destroyed"
+          },
+          "roll": {
+            "timing": "end-of-phase",
+            "dice": "D6",
+            "diceSides": 6,
+            "success": "2+"
+          },
+          "effects": [
+            {
+              "kind": "return-to-battlefield",
+              "placement": "as-close-as-possible-to-where-destroyed",
+              "outsideEngagementRange": true,
+              "wounds": "full"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

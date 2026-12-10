@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.null-maiden-vigil.anathema-blademastery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Null Maiden Vigil",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.null-maiden-vigil"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **VIGILATOR SQUAD** units is **selected to fight**.",
+      "target": "That **VIGILATOR SQUAD** unit.",
+      "effect": "Pick which of these the unit's attacks get:\n\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**"
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **VIGILATOR SQUAD** units is **selected to fight**.\n\n**Target:** That **VIGILATOR SQUAD** unit.\n\n**Effect:** Pick which of these the unit's attacks get:\n\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fight"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "A selector in the reading names no keyword of the build."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "detachment": "Null Maiden Vigil",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "a friendly unit is selected to fight",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "VIGILATOR SQUAD"
+            ],
+            "is": "the unit selected to fight"
+          },
+          "effects": [
+            {
+              "chooseOne": [
+                {
+                  "weaponAbility": "SUSTAINED HITS",
+                  "value": 1
+                },
+                {
+                  "weaponAbility": "LETHAL HITS"
+                }
+              ],
+              "attacks": "all"
+            }
+          ],
+          "duration": "end-of-phase"
+        }
+      }
+    }
+  }
+}

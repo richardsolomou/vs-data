@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "profiles",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "02. Datasheets",
+    "ruleNumber": "02.02",
+    "order": 44,
+    "anchor": "02.02",
+    "summary": "A model’s profile gives:\n\n- **M**: move speed; with M ‘-’ it can only be set up, never moved.\n- **T**: toughness.\n- **Sv**: armour save, as a dice result.\n- **InSv**: invulnerable save, as a dice result, if it has one.\n- **W**: wounds; at 0 or fewer it is **destroyed**.\n- **Ld**: leadership, as a dice result.\n- **OC**: objective control; with OC ‘-’ it can’t control objectives.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "model-profiles-and-modifiers",
+          "modelProfile": [
+            "M",
+            "T",
+            "Sv",
+            "InSv-when-present",
+            "W",
+            "Ld",
+            "OC"
+          ],
+          "withoutMoveCharacteristic": "setup-only",
+          "destroyedAtWoundsAtMost": 0,
+          "withoutObjectiveControlCharacteristic": "cannot-control-objectives",
+          "modifiers": {
+            "stack": true,
+            "steps": [
+              "replace",
+              "multiply",
+              "add",
+              "divide",
+              "subtract",
+              "round-up"
+            ],
+            "replacementCharacteristicZeroStopsArithmetic": true,
+            "unmodifiablePlaceholder": "N/A",
+            "modelSkillModifierAppliesTo": "each-equipped-weapon",
+            "improve": {
+              "skills-save-leadership": "subtract-from-target-number",
+              "AP": "subtract",
+              "others": "add"
+            },
+            "worsen": {
+              "skills-save-leadership": "add-to-target-number",
+              "AP": "add-to-maximum-zero",
+              "others": "subtract"
+            }
+          },
+          "bounds": {
+            "M-min": 1,
+            "T-min": 1,
+            "OC-min": 0,
+            "range-min-inches": 1,
+            "A-min": 1,
+            "S-min": 1,
+            "AP-worst": 0,
+            "D-min": 1,
+            "dice-roll-min": 1,
+            "hit-wound-modifier-absolute-max": 1,
+            "charge-roll-max": 12,
+            "lone-operative-detection-min-inches": 9,
+            "lone-operative-detection-max-inches": 30,
+            "stratagem-cost-max-increase": 1,
+            "stratagem-cost-min": 0,
+            "Sv-best-forbidden": 1,
+            "InSv-best-forbidden": 1,
+            "Ld-best-forbidden": 4,
+            "Ld-worst-forbidden": 9,
+            "WS-best-forbidden": 1,
+            "WS-worst-forbidden": 7,
+            "BS-best-forbidden": 1,
+            "BS-worst-forbidden": 7
+          },
+          "rolls": {
+            "modifyAfterRerolls": true,
+            "unmodified": "after-rerolls-before-modifiers",
+            "canExceedDieFaces": true
+          },
+          "ignoringModifiers": {
+            "selection": "any-subset",
+            "defaultScopes": [
+              "unit-rolls",
+              "unit-profile",
+              "weapon-characteristics"
+            ]
+          },
+          "random": {
+            "movement": "roll-per-unit-at-selection-to-move",
+            "attacks": "roll-per-weapon-at-generation-then-group-identical",
+            "damage": "roll-per-damaging-attack-after-allocation",
+            "builtInDamageArithmeticIsModifier": false,
+            "other": "roll-per-model-or-weapon-on-use"
+          },
+          "healing": {
+            "unit": [
+              "heal-one-wound-on-a-wounded-model",
+              "if-all-survivors-full-revive-a-destroyed-non-character-with-one-wound"
+            ],
+            "model": "heal-named-model-only-without-revival",
+            "cap": "starting-wounds",
+            "full": "remaining-wounds-equal-to-W"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.prosecutor-squad.purity-of-execution",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Prosecutor Squad",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), this unit can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 18\" from it. That unit becomes **detected**, and while it is **detected** it gets +3\" **detection range**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "turn": "own",
+            "phase": "shooting"
+          },
+          "optional": true,
+          "target": {
+            "side": "enemy",
+            "count": 1,
+            "withinInches": 18,
+            "visible": true
+          },
+          "effect": {
+            "status": "detected",
+            "whileDetected": {
+              "detectionRange": {
+                "direction": "add",
+                "amount": 3,
+                "unit": "inches"
+              }
+            },
+            "duration": "end-of-phase",
+            "durationBasis": {
+              "rule": "01.02.02 Persisting Rules Effects",
+              "appliedBecause": "card states no duration"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

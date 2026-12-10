@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.possessed-slaughterband.immortal-fury",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Possessed Slaughterband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.possessed-slaughterband"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.",
+      "target": "A **WORLD EATERS POSSESSED** unit of yours that any of those attacks target.",
+      "effect": "Whenever a model of the unit that is yet to fight in this phase is **destroyed** during the rest of the phase, keep it on the battlefield: once the attacking unit finishes its attacks, it can fight, and then it is removed."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.\n\n**Target:** A **WORLD EATERS POSSESSED** unit of yours that any of those attacks target.\n\n**Effect:** Whenever a model of the unit that is yet to fight in this phase is **destroyed** during the rest of the phase, keep it on the battlefield: once the attacking unit finishes its attacks, it can fight, and then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WORLD EATERS",
+              "POSSESSED"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Possessed Slaughterband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-has-selected-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "WORLD EATERS",
+              "POSSESSED"
+            ],
+            "wasSelectedAsTargetOfThatUnit": true
+          },
+          "effects": [
+            {
+              "when": "model-destroyed-before-fighting-this-phase",
+              "effect": "not-removed-fights-after-attacking-unit-then-removed"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

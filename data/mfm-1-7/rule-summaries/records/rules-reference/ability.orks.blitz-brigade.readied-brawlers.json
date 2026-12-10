@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.blitz-brigade.readied-brawlers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Blitz Brigade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.blitz-brigade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **WAGON** units ends a [normal move](vsdata:core-rule/normal-move).",
+      "target": "That **WAGON** unit.",
+      "effect": "Units embarked within it can carry out an [Assault Disembark move](vsdata:core-rule/assault-disembark-move)."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **WAGON** units ends a [normal move](vsdata:core-rule/normal-move).\n\n**Target:** That **WAGON** unit.\n\n**Effect:** Units embarked within it can carry out an [Assault Disembark move](vsdata:core-rule/assault-disembark-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "WAGON"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "assault-disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Blitz Brigade",
+          "when": {
+            "phase": "movement",
+            "turn": "own",
+            "event": "friendly-unit-ended-normal-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "WAGON"
+            ]
+          },
+          "effects": [
+            {
+              "embarkedUnits": "may-make-assault-disembark-move",
+              "rulesReferencePage": 121
+            }
+          ]
+        }
+      }
+    }
+  }
+}

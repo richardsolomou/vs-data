@@ -1,0 +1,298 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.obeisance-phalanx.territorial-obsession",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Obeisance Phalanx",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.obeisance-phalanx"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **LYCHGUARD** or **TRIARCH** unit of yours.",
+      "effect": "Models in the unit get +1 OC, or +3 OC instead if the unit has **VEHICLE**, until your next Command phase."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **LYCHGUARD** or **TRIARCH** unit of yours.\n\n**Effect:** Models in the unit get +1 OC, or +3 OC instead if the unit has **VEHICLE**, until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "LYCHGUARD"
+                ]
+              },
+              {
+                "keywords": [
+                  "TRIARCH"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LYCHGUARD"
+                ],
+                [
+                  "TRIARCH"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 3
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "VEHICLE"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 3
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "VEHICLE"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachment": "Obeisance Phalanx",
+          "when": [
+            {
+              "phase": "command",
+              "turn": "own"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "LYCHGUARD",
+              "TRIARCH"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "objective-control-modifier",
+              "value": 1
+            },
+            {
+              "kind": "objective-control-modifier",
+              "value": 3,
+              "condition": {
+                "unitKeywords": [
+                  "VEHICLE"
+                ]
+              },
+              "replaces": "previous"
+            }
+          ],
+          "restrictions": [],
+          "duration": "start-of-your-next-command-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

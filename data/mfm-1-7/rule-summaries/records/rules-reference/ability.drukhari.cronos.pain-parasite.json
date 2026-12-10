@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.cronos.pain-parasite",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cronos",
+    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as this unit is **selected to shoot** or **selected to fight**, you can Empower it by paying a [Pain token](vsdata:ability/drukhari.power-from-pain). While it remains Empowered, whenever it shoots or fights, once its attacks are resolved, if they **destroyed** any enemy models, one of its models regains as many as 3 lost wounds. If instead every model in this unit has its starting wounds and the unit is under its **Starting Strength**, a model returns to it with 3 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "pain-ability-healing-and-model-return",
+          "activation": {
+            "phases": [
+              {
+                "phase": "shooting",
+                "owner": "self",
+                "selectedFor": "shoot"
+              },
+              {
+                "phase": "fight",
+                "selectedFor": "fight"
+              }
+            ],
+            "spendPainTokens": 1,
+            "empower": "this-unit",
+            "optional": true
+          },
+          "resolution": {
+            "while": "empowered",
+            "after": "this-unit-resolves-its-attacks",
+            "requires": {
+              "enemyModelsDestroyedByThoseAttacksAtLeast": 1
+            },
+            "heal": {
+              "maxWounds": 3,
+              "maxModels": 1,
+              "recipient": "model-in-this-unit",
+              "onlyLostWounds": true
+            },
+            "return": {
+              "requiresEverySurvivingModelAtStartingWounds": true,
+              "requiresBelowStartingStrength": true,
+              "models": 1,
+              "woundsRemaining": 3
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.captain-titus.righteous-fury-once-per-battle-per-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Captain Titus",
+    "summary": "Once per battle, for your whole army, in [either player's Fight phase](vsdata:core-rule/fight-phase), you can give the melee attacks of this unit +1 S. If you do, once the unit has fought, **heal** this model for D3 wounds, or for 2D3 wounds if it **destroyed** an enemy model in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading's numbered options carry no effects."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "limit": {
+            "period": "battle",
+            "scope": "army",
+            "count": 1
+          },
+          "trigger": {
+            "phase": "fight",
+            "optional": true
+          },
+          "strength": {
+            "recipient": "melee-attacks-of-owning-unit",
+            "modifier": 1,
+            "expires": "end-of-triggering-fight-phase"
+          },
+          "healing": {
+            "trigger": "after-owning-unit-fights",
+            "recipient": "owning-model",
+            "default": {
+              "dice": 1,
+              "sides": 3
+            },
+            "alternative": {
+              "dice": 2,
+              "sides": 3,
+              "requires": "owning-model-destroyed-an-enemy-model-this-phase"
+            }
+          }
+        }
+      }
+    }
+  }
+}

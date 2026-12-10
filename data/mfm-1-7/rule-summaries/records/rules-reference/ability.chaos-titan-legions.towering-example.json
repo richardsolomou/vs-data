@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-titan-legions.towering-example",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **TITANICUS TRAITORIS** as your [Army Faction](vsdata:core-rule/select-army-faction), when you [muster your army](vsdata:core-rule/muster-armies), skip its **Select Detachment Rules** step. At its **Select Warlord** step, pick a **TITANICUS TRAITORIS** model of yours as your **WARLORD**, even though it lacks the **CHARACTER** keyword.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "army-rule",
+          "faction": "TITANICUS TRAITORIS",
+          "condition": {
+            "armyFaction": "TITANICUS TRAITORIS"
+          },
+          "when": "mustering",
+          "effects": [
+            {
+              "skipStep": "Select Detachment Rules"
+            },
+            {
+              "step": "Select Warlord",
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "TITANICUS TRAITORIS"
+                ]
+              },
+              "becomes": "WARLORD",
+              "characterKeywordNotRequired": true
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

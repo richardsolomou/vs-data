@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpmeld-pact.touched-by-tzeentch",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpmeld Pact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpmeld-pact"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "A **TZEENTCH MUTANT** unit of yours.",
+      "effect": "Having [Advanced](vsdata:core-rule/advance-move) does not stop the unit from doing one of these for the rest of the turn: shooting, or declaring a charge."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **TZEENTCH MUTANT** unit of yours.\n\n**Effect:** Having [Advanced](vsdata:core-rule/advance-move) does not stop the unit from doing one of these for the rest of the turn: shooting, or declaring a charge.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TZEENTCH",
+              "MUTANT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warpmeld Pact",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "start-of-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "TZEENTCH",
+              "MUTANT"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "eligible-after-advance",
+              "actions": [
+                "shoot",
+                "declare-charge"
+              ],
+              "duration": "end-of-turn"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

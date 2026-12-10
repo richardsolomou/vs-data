@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.serpents-brood.weavers-coils",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Serpent’s Brood",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.serpents-brood"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **HARLEQUINS MOUNTED** unit of yours that has been **eligible to fight** in the phase.",
+      "effect": "If the unit is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit, it can then move as a [Normal move](vsdata:core-rule/normal-move). If not, it can [Fall Back](vsdata:core-rule/fall-back) up to 6\"."
+    },
+    "summary": "**When:** [Your Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **HARLEQUINS MOUNTED** unit of yours that has been **eligible to fight** in the phase.\n\n**Effect:** If the unit is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit, it can then move as a [Normal move](vsdata:core-rule/normal-move). If not, it can [Fall Back](vsdata:core-rule/fall-back) up to 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HARLEQUINS",
+              "MOUNTED"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Serpent’s Brood",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "fight",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "HARLEQUINS MOUNTED"
+            ],
+            "wasEligibleToFightThisPhase": true
+          },
+          "effects": [
+            {
+              "condition": "not-within-engagement-range",
+              "move": "normal",
+              "optional": true
+            },
+            {
+              "condition": "within-engagement-range",
+              "move": "fall-back",
+              "maxInches": 6,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

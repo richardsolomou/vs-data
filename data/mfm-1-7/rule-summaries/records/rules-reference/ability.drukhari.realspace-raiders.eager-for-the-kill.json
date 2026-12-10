@@ -1,0 +1,140 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.realspace-raiders.eager-for-the-kill",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Realspace Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.realspace-raiders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "Up to 2 **WYCHES** units of yours, or a single other **DRUKHARI** unit of yours, that have not yet been **selected to move** in the phase.",
+      "effect": "Whenever one of those units makes an **[advance move](vsdata:core-rule/advance-move)**, it skips its Advance roll, and its models get +6\" M instead, for the rest of the phase. This does not stack with **REAVERS**' **Matchless Swiftness** ability."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** Up to 2 **WYCHES** units of yours, or a single other **DRUKHARI** unit of yours, that have not yet been **selected to move** in the phase.\n\n**Effect:** Whenever one of those units makes an **[advance move](vsdata:core-rule/advance-move)**, it skips its Advance roll, and its models get +6\" M instead, for the rest of the phase. This does not stack with **REAVERS**' **Matchless Swiftness** ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "phase-start"
+          },
+          "target": {
+            "any": [
+              {
+                "owner": "your-army",
+                "entity": "unit",
+                "keywords": [
+                  "WYCHES"
+                ],
+                "count": {
+                  "upTo": 2
+                }
+              },
+              {
+                "owner": "your-army",
+                "entity": "unit",
+                "keywords": [
+                  "DRUKHARI"
+                ],
+                "count": 1,
+                "exclude": [
+                  "WYCHES"
+                ]
+              }
+            ],
+            "state": "not-selected-to-move-this-phase"
+          },
+          "effects": [
+            {
+              "action": "replace-advance-roll",
+              "recipient": "each-selected-unit-that-advances",
+              "replacement": {
+                "characteristic": "move",
+                "operation": "add",
+                "amount": 6,
+                "unit": "inch",
+                "recipient": "models-in-that-unit"
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            },
+            {
+              "action": "prevent-stacking",
+              "recipient": "affected-reavers",
+              "withAbility": "matchless-swiftness"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

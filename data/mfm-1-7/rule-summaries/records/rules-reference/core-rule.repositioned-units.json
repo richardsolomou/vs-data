@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "repositioned-units",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "20. Strategic Reserves",
+    "ruleNumber": "20.02",
+    "order": 236,
+    "anchor": "20.02",
+    "summary": "A unit that a rule removes from the battlefield and puts into **strategic reserves** during the battle is a **repositioned** unit. Besides that rule's own terms, such as where it may arrive, all of these apply:\n\n- In the Movement phase, the rule can pick a unit that already moved that phase.\n- If it is set up again in the same turn it Advanced, Fell Back or made a **Disembark move**, that move still counts.\n- Effects with a set duration or set conditions keep applying to it off the battlefield for as long as they last.\n\nRepositioned units are exempt from the end-of-battle-round-3 destruction in [Arriving From Strategic Reserves](vsdata:core-rule/arriving-from-strategic-reserves) (20.03).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "reserves-category",
+          "definition": {
+            "rulesRemoveUnitsFrom": "the battlefield",
+            "placeThemIn": "Strategic Reserves",
+            "name": "Repositioned Units"
+          },
+          "otherRulesStillApply": {
+            "including": "when such units can and cannot arrive"
+          },
+          "rules": [
+            {
+              "order": 1,
+              "topic": "Movement phase use",
+              "canTargetUnitsThatAlreadyMovedThatPhase": true
+            },
+            {
+              "order": 2,
+              "topic": "moves kept",
+              "moves": [
+                "Advance",
+                "Fall Back",
+                "Disembark"
+              ],
+              "window": "placed again later that turn",
+              "stillCountsAsMade": true
+            },
+            {
+              "order": 3,
+              "topic": "lasting effects",
+              "effects": "for a specified duration or specified circumstances",
+              "continueWhileRemoved": true
+            }
+          ],
+          "ruleDepth": "three first-level items in print",
+          "example": {
+            "aura": true,
+            "endsOnRemoval": true,
+            "laterClauses": "not characterised"
+          },
+          "arrivalTiming": "set by the repositioning rule; 20.02 names no battle round",
+          "destructionExemption": {
+            "rule": "20.03",
+            "endOfBattleRound": 3,
+            "statedIn": "20.03, not 20.02"
+          },
+          "faq": "silent"
+        }
+      }
+    }
+  }
+}

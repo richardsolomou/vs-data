@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.horticulous-slimux.seed-the-garden-of-nurgle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Horticulous Slimux",
+    "summary": "As [your Movement phase](vsdata:core-rule/movement-phase) ends, if this model is inside an **AREA TERRAIN** feature, that feature is in the [Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos) of your army for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "end-of-phase"
+            },
+            "condition": {
+              "withinAreaTerrainFeatures": 1
+            },
+            "effect": {
+              "thatFeatureCountsAsWithin": "your army's Shadow of Chaos"
+            },
+            "duration": "end-of-battle"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.the-shadow-of-chaos"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

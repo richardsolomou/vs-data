@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.needgaard-oathband.reactive-reprisal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Needgaârd Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.needgaard-oathband"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots, if your units have [Fortify Takeover](vsdata:ability/leagues-of-votann.prioritised-efficiency).",
+      "target": "A **LEAGUES OF VOTANN** unit of yours that was a target of any of those attacks.",
+      "effect": "The unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but only at that enemy unit, and only if it is eligible."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots, if your units have [Fortify Takeover](vsdata:ability/leagues-of-votann.prioritised-efficiency).\n\n**Target:** A **LEAGUES OF VOTANN** unit of yours that was a target of any of those attacks.\n\n**Effect:** The unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but only at that enemy unit, and only if it is eligible.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-shoots"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ],
+            "eligibility": "selected-as-target-of-one-or-more-trigger-attacks"
+          },
+          "effects": [
+            {
+              "action": "shoot",
+              "actor": "target-unit",
+              "attackTarget": "trigger-enemy-unit-only",
+              "mode": "as-if-your-shooting-phase",
+              "optional": true,
+              "condition": "otherwise-eligible-to-shoot"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "leagues-of-votann.prioritised-efficiency"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

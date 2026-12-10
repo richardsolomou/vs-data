@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "performing-actions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "58",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=58"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "16. Actions",
+    "ruleNumber": "16.01",
+    "order": 209,
+    "anchor": "16.01",
+    "summary": "Each Action states when it starts, which friendly units may perform it, its use limit, when it completes, its effect and any extra restrictions. A unit cannot **start an Action** if it:\n\n- is off the battlefield\n- is **AIRCRAFT** or **FORTIFICATION**\n- is **[Battle-shocked](vsdata:core-rule/battle-shock)**\n- has an [Objective Control](vsdata:core-rule/profiles) value of 0 or –\n- is **[Engaged](vsdata:core-rule/engagement-range)**, other than a **TITANIC** unit\n- [Advanced](vsdata:core-rule/advance-move) or [Fell Back](vsdata:core-rule/fall-back) this turn\n- already started an Action this turn\n\nOnce it starts one, until the turn ends it cannot declare a charge, and it can shoot only if it is **TITANIC**.\n\nIt fails to complete the Action if it leaves the battlefield or makes any move other than a [Pile-in](vsdata:core-rule/pile-in-move) or [Consolidation](vsdata:core-rule/consolidation-move); otherwise the Action's Effect applies when it completes.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "58",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=58"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "action-procedure",
+          "entryFields": [
+            "startTiming",
+            "eligibleFriendlyUnits",
+            "useLimit",
+            "completionTiming",
+            "effect",
+            "additionalRestrictions"
+          ],
+          "useLimit": {
+            "configuredPerAction": true,
+            "universalCount": null
+          },
+          "startEligibility": {
+            "requiredLocation": "battlefield",
+            "keywordExclusions": {
+              "operator": "any-of",
+              "keywords": [
+                "AIRCRAFT",
+                "FORTIFICATION"
+              ]
+            },
+            "battleShocked": false,
+            "objectiveControl": {
+              "subject": "unit as stated",
+              "excludedValues": [
+                0,
+                "-"
+              ],
+              "mixedModelResolution": null
+            },
+            "engagedRequiresKeyword": "TITANIC",
+            "prohibitedMovesThisTurn": [
+              "advance",
+              "fall-back"
+            ],
+            "previousActionStartedThisTurn": false
+          },
+          "afterStarting": {
+            "ends": "end-of-turn",
+            "chargeDeclaration": false,
+            "shootingRequiresKeyword": "TITANIC"
+          },
+          "completion": {
+            "failsIfLeavesBattlefield": true,
+            "failsIfMoves": true,
+            "moveExceptions": [
+              "pile-in",
+              "consolidation"
+            ],
+            "successTriggers": "action-effect"
+          }
+        }
+      }
+    }
+  }
+}

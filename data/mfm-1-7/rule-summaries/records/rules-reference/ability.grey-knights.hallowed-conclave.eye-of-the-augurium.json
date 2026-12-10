@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.hallowed-conclave.eye-of-the-augurium",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hallowed Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.hallowed-conclave"
+    },
+    "summary": "Bearer: a **GREY KNIGHTS** model.\n\nYou can use the **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on the bearer's unit even if that Stratagem has already been used in this phase. Doing so:\n\n- costs 1CP less\n- does not stop other units from being targeted by that Stratagem in this phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "GREY KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "event": "use-stratagem-to-target",
+            "actor": "own-player",
+            "recipient": "this-unit",
+            "stratagems": [
+              "Heroic Intervention"
+            ]
+          },
+          "effect": {
+            "permission": "despite-use-on-other-units-this-phase",
+            "cost": {
+              "type": "modify-cp-cost",
+              "operation": "subtract",
+              "amount": 1,
+              "use": "triggering-use"
+            },
+            "doesNotPreventUseOn": "other-units-same-phase"
+          }
+        }
+      }
+    }
+  }
+}

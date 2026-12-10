@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthfyre-arsenal.cogitated-need",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hearthfyre Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthfyre-arsenal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **IRONKIN STEELJACKS** unit of yours.",
+      "effect": "The unit can carry out a [Normal move](vsdata:core-rule/normal-move), ending it as near as it can to the nearest [objective marker](vsdata:core-rule/objectives)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **IRONKIN STEELJACKS** unit of yours.\n\n**Effect:** The unit can carry out a [Normal move](vsdata:core-rule/normal-move), ending it as near as it can to the nearest [objective marker](vsdata:core-rule/objectives).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "IRONKIN STEELJACKS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hearthfyre Arsenal",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "moment": "end-of-phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "IRONKIN STEELJACKS"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "normal-move",
+              "mustEnd": "as close as possible to the closest objective marker"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

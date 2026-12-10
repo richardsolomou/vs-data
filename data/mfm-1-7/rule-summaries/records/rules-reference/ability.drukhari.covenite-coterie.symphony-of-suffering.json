@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.covenite-coterie.symphony-of-suffering",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Covenite Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.covenite-coterie"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after a **DRUKHARI** unit of yours **destroys** an enemy unit.",
+      "target": "That **DRUKHARI** unit.",
+      "effect": "Every enemy unit up to 9\" from the unit and **visible** to it takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it if the unit has the **HAEMONCULUS COVENS** keyword."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after a **DRUKHARI** unit of yours **destroys** an enemy unit.\n\n**Target:** That **DRUKHARI** unit.\n\n**Effect:** Every enemy unit up to 9\" from the unit and **visible** to it takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it if the unit has the **HAEMONCULUS COVENS** keyword.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "DRUKHARI"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "detachment": "Covenite Coterie",
+          "type": "Epic Deed",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "timing": "after-friendly-unit-destroys-enemy-unit",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "sameAs": "triggering-unit",
+            "keywordsAll": [
+              "DRUKHARI"
+            ]
+          },
+          "effects": [
+            {
+              "appliesTo": {
+                "side": "enemy",
+                "withinInches": 9,
+                "visible": true,
+                "all": true
+              },
+              "battleShockTest": true
+            },
+            {
+              "condition": {
+                "unitKeywordsAll": [
+                  "HAEMONCULUS COVENS"
+                ]
+              },
+              "battleShockTestModifier": {
+                "subtract": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

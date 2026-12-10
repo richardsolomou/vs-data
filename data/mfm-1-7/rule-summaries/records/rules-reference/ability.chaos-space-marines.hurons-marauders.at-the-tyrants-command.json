@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.hurons-marauders.at-the-tyrants-command",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Huron’s Marauders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.hurons-marauders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **HERETIC ASTARTES** unit of yours, not a **MONSTER** or **VEHICLE** unit.",
+      "effect": "The unit can still shoot and still declare a charge after [Advancing](vsdata:core-rule/advance-move) this turn, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **HERETIC ASTARTES** unit of yours, not a **MONSTER** or **VEHICLE** unit.\n\n**Effect:** The unit can still shoot and still declare a charge after [Advancing](vsdata:core-rule/advance-move) this turn, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "in-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "excludingKeywords": [
+              "MONSTERS",
+              "VEHICLES"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "movement-eligibility-exception",
+              "recipient": "target-unit",
+              "moveType": "advance",
+              "actions": [
+                "shoot",
+                "declare-charge"
+              ],
+              "duration": {
+                "until": "end-of-this-turn"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

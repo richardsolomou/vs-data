@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.cult-of-the-arkifane.wyredjinn",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Cult of the Arkifane",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.cult-of-the-arkifane"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model, not a **DAMNED** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, with the bearer on the battlefield, roll a D6, adding 1 if you control an [objective marker](vsdata:core-rule/objectives) the bearer is in range of: on a 4+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "cpGain": {
+          "unresolved": "The CP depends on a roll or a test."
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Cult of the Arkifane",
+          "effects": [
+            {
+              "when": {
+                "phase": "command",
+                "turn": "own",
+                "timing": "start"
+              },
+              "condition": "bearer-on-battlefield",
+              "roll": "D6",
+              "rollModifier": {
+                "condition": "bearer-within-range-of-controlled-objective",
+                "delta": 1
+              },
+              "success": "4+",
+              "gainCP": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

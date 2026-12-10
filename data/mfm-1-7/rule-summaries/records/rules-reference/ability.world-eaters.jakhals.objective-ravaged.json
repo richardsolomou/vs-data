@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.jakhals.objective-ravaged",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Jakhals",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if you control an [objective marker](vsdata:core-rule/objectives) this unit is in range of, that marker stays under your control until a phase ends with the **Level of Control** your opponent has over it higher than yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Jakhals",
+          "when": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "end"
+          },
+          "condition": "unit-within-range-of-controlled-objective-marker",
+          "stickyObjective": true,
+          "lostWhen": "opponent-level-of-control-greater-at-end-of-a-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

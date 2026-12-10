@@ -1,0 +1,247 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.starfangs.hallucinogen-grenades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Starfangs",
+    "summary": "As [your opponent's Shooting phase](vsdata:core-rule/shooting-phase) begins, you can have this unit pick an **AELDARI INFANTRY** unit of yours that is [visible](vsdata:core-rule/visibility) to it and up to 36\" from it. That unit gets [Stealth](vsdata:core-ability/stealth) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Stealth",
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "AELDARI INFANTRY"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "AELDARI INFANTRY"
+                ]
+              ]
+            },
+            "selectsOther": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated"
+                    },
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 36
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      },
+                      "ability": "Stealth"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI INFANTRY"
+                      ]
+                    },
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 36
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      },
+                      "ability": "Stealth"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "AELDARI INFANTRY"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 3,
+            "own.one.unknown": 3,
+            "own.many.known": 3,
+            "own.many.unknown": 3,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "opponent",
+              "phase": "shooting",
+              "timing": "start-of-phase"
+            },
+            "optional": true,
+            "select": {
+              "side": "friendly",
+              "count": 1,
+              "keywordsAll": [
+                "AELDARI",
+                "INFANTRY"
+              ],
+              "visible": true,
+              "withinInches": 36
+            },
+            "effects": [
+              {
+                "grantAbility": "Stealth"
+              }
+            ],
+            "duration": "end-of-phase"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "stealth"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

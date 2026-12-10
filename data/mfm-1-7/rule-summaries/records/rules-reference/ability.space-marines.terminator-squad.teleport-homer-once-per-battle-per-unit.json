@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.terminator-squad.teleport-homer-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Terminator Squad",
+    "summary": "Once per battle, for this unit, as the battle begins, you can place a Teleport Homer token on the battlefield for this unit. If you do:\n\n- if this unit is targeted with **[Rapid Ingress](vsdata:ability/core.rapid-ingress)**, you can use that token: that use costs 1CP less, but the Stratagem then sets this unit up within 3\" of the token and more than 8\" from every enemy unit, after which the token is removed\n- if an enemy unit finishes a move up to 1\" from the token, the token is removed",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.rapid-ingress"
+          },
+          {
+            "kind": "core-rule",
+            "id": "rapid-ingress"
+          }
+        ],
+        "detail": {
+          "setup": {
+            "at": "battle start",
+            "optional": true,
+            "tokens": 1,
+            "location": "battlefield"
+          },
+          "trigger": "owning unit selected for Rapid Ingress; token available",
+          "cpCostModifier": {
+            "operation": "subtract",
+            "value": 1
+          },
+          "placement": {
+            "subject": "owning unit",
+            "withinInchesOfToken": 3,
+            "outsideInchesOfEnemyUnits": 8
+          },
+          "removeToken": [
+            "after use",
+            {
+              "enemyMoveEndsWithinInches": 1
+            }
+          ],
+          "titleUsage": {
+            "maximum": 1,
+            "scope": "unit",
+            "reset": "battle"
+          },
+          "singleUseToken": true
+        }
+      }
+    }
+  }
+}

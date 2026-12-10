@@ -1,0 +1,108 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.beacon.o1-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "vp": 3,
+    "summary": "Your **beacon** unit, on the battlefield, is outside your deployment zone.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "scoring": "standard",
+          "cumulative": false,
+          "mutuallyExclusive": true
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            },
+            {
+              "at": "battle-round-end",
+              "rounds": {
+                "from": 5,
+                "to": 5
+              }
+            }
+          ],
+          "mode": "standard",
+          "count": "once",
+          "cardModes": [
+            "tactical"
+          ],
+          "exclusiveGroup": "50d30c48-79c2-400d-bcfa-ba9758ac39a3:standard",
+          "exclusivePolicy": "highest-qualifying-award-once",
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45,
+            "perFixedCard": 20
+          },
+          "windowPolicy": "first-occurring-window",
+          "criterion": {
+            "predicate": "designated-unit-position",
+            "designation": {
+              "timing": "when-drawn",
+              "actor": "drawing-player",
+              "mode": "required",
+              "selector": {
+                "kind": "unit",
+                "side": "friendly",
+                "count": 1,
+                "embarkedIn": {
+                  "keyword": "TRANSPORT",
+                  "position": "on-battlefield"
+                }
+              },
+              "effect": {
+                "kind": "designate-unit",
+                "status": "beacon",
+                "recipient": "drawing-player"
+              }
+            },
+            "requiredPosition": {
+              "onBattlefield": true,
+              "outside": {
+                "side": "mission-player",
+                "area": "deployment zone"
+              }
+            }
+          },
+          "exclusiveAwards": [
+            {
+              "qid": "mission-award:chapter-approved-2026-2027.beacon.o1-s1",
+              "vp": 3
+            },
+            {
+              "qid": "mission-award:chapter-approved-2026-2027.beacon.o1-s2",
+              "vp": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.brute-bosses.morgogs-finkin-cap",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Brute Bosses",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.brute-bosses"
+    },
+    "summary": "Bearer: a **WARBOSS** model.\n\nOnce per battle, for your whole army, as [your opponent's Movement phase](vsdata:core-rule/movement-phase) ends, if the bearer's unit is **unengaged**, it can move up to D6\" as a [normal move](vsdata:core-rule/normal-move); a **riled up** unit can re-roll the D6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 50,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WARBOSS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "actor": "bearer unit",
+              "optional": true,
+              "timing": {
+                "phase": "Movement",
+                "at": "end",
+                "side": "opponent"
+              },
+              "condition": "bearer unit unengaged",
+              "mode": "normal",
+              "maximumInches": "D6",
+              "limit": {
+                "count": 1,
+                "period": "battle",
+                "sharedBy": "army"
+              },
+              "reroll": {
+                "die": "that D6",
+                "optional": true,
+                "condition": "bearer unit riled up"
+              },
+              "kind": "make-move"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

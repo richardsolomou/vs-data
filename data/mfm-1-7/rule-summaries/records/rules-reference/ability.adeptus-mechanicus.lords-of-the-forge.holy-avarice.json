@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.lords-of-the-forge.holy-avarice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of the Forge",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.lords-of-the-forge"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as a **TECH-PRIEST** unit of yours **starts an action**.",
+      "target": "That **TECH-PRIEST** unit.",
+      "effect": "That [action](vsdata:core-rule/actions) does not stop the unit being **eligible to shoot**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as a **TECH-PRIEST** unit of yours **starts an action**.\n\n**Target:** That **TECH-PRIEST** unit.\n\n**Effect:** That [action](vsdata:core-rule/actions) does not stop the unit being **eligible to shoot**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-started-action"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "TECH-PRIEST"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Lords of the Forge",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-tech-priest-unit-starts-action"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "TECH-PRIEST"
+            ],
+            "is": "that-unit"
+          },
+          "effects": [
+            {
+              "kind": "shoot-while-performing-action",
+              "source": "that-action"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

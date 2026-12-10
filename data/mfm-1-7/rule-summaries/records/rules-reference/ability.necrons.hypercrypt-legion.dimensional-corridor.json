@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.hypercrypt-legion.dimensional-corridor",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hypercrypt Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.hypercrypt-legion"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **NECRONS** unit of yours that a **MONOLITH** model set up this turn with its [Eternity Gate](vsdata:ability/necrons.monolith.eternity-gate) ability, where that **MONOLITH** model was on the battlefield as the turn began.",
+      "effect": "The unit can declare a charge in the phase."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **NECRONS** unit of yours that a **MONOLITH** model set up this turn with its [Eternity Gate](vsdata:ability/necrons.monolith.eternity-gate) ability, where that **MONOLITH** model was on the battlefield as the turn began.\n\n**Effect:** The unit can declare a charge in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hypercrypt Legion",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "charge"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "NECRONS"
+            ],
+            "setUpThisTurnUsing": {
+              "ability": "Eternity Gate",
+              "ofModelWith": [
+                "MONOLITH"
+              ],
+              "thatModelStartedTurnOnBattlefield": true
+            }
+          },
+          "effects": [
+            {
+              "eligibleToCharge": true,
+              "subject": "target-unit"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.monolith.eternity-gate"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

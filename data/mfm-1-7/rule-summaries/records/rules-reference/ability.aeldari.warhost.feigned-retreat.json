@@ -1,0 +1,108 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.warhost.feigned-retreat",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warhost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.warhost"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **ASURYANI** units Falls Back.",
+      "target": "That **ASURYANI** unit.",
+      "effect": "The unit can still shoot and can still declare a charge even though it Fell Back, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **ASURYANI** units Falls Back.\n\n**Target:** That **ASURYANI** unit.\n\n**Effect:** The unit can still shoot and can still declare a charge even though it Fell Back, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ASURYANI"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warhost",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement"
+            }
+          ],
+          "timing": "after-friendly-unit-falls-back",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "sameAs": "triggering-unit",
+            "keywordsAll": [
+              "ASURYANI"
+            ]
+          },
+          "effects": [
+            {
+              "shootAfterFallBack": true
+            },
+            {
+              "chargeAfterFallBack": true
+            }
+          ],
+          "duration": "end-of-turn"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

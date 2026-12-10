@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.guardian-battlehost.cost-of-victory",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Guardian Battlehost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.guardian-battlehost"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **GUARDIANS** unit of yours.",
+      "effect": "If the unit is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit, take it off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves). As you do, every **destroyed** **GUARDIANS** model returns to the unit."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **GUARDIANS** unit of yours.\n\n**Effect:** If the unit is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit, take it off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves). As you do, every **destroyed** **GUARDIANS** model returns to the unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GUARDIANS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Guardian Battlehost",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "fight",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "GUARDIANS"
+            ]
+          },
+          "effects": [
+            {
+              "condition": "not-within-engagement-range",
+              "removeFromBattlefield": true,
+              "placeInto": "strategic-reserves",
+              "returnDestroyedModels": {
+                "keywordsAll": [
+                  "GUARDIANS"
+                ],
+                "all": true
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

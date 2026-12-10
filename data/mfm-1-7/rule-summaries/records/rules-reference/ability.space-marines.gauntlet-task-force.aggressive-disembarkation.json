@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.gauntlet-task-force.aggressive-disembarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Gauntlet Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.gauntlet-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, as one of your **ADEPTUS ASTARTES** units [embarked](vsdata:core-rule/embarking) in a **TRANSPORT** gets **selected to move**.",
+      "target": "That **ADEPTUS ASTARTES** unit.",
+      "effect": "For that move, each of the unit's models only needs to be within the **TRANSPORT**'s **set-up distance** when set up, rather than wholly within it."
+    },
+    "summary": "**When:** Any phase, as one of your **ADEPTUS ASTARTES** units [embarked](vsdata:core-rule/embarking) in a **TRANSPORT** gets **selected to move**.\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** For that move, each of the unit's models only needs to be within the **TRANSPORT**'s **set-up distance** when set up, rather than wholly within it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-move"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "selected-to-move",
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Adeptus Astartes"
+            ],
+            "embarkedWithin": {
+              "owner": "your-army",
+              "keywords": [
+                "Transport"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "kind": "replace-setup-containment",
+              "recipient": "each-target-unit-model",
+              "anchor": "transport-unit-embarked-within",
+              "distance": "transport-set-up-distance",
+              "optional": true,
+              "previous": "wholly-within",
+              "replacement": "within"
+            }
+          ],
+          "duration": {
+            "scope": "triggering-move"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

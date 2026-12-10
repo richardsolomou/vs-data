@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.helhunt-lance.aspect-of-the-beast",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Knights Faction Pack: Version 1.2",
+    "page": "5",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_chaos_knights-87ywk2jovh-xk68yzyb18.pdf#page=5"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Helhunt Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.helhunt-lance"
+    },
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, pick a [Dread ability](vsdata:ability/chaos-knights.harbingers-of-dread) for the bearer. It is active for the bearer, on top of your army's active Dread abilities, until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Knights Faction Pack: Version 1.2",
+        "page": "5",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_chaos_knights-87ywk2jovh-xk68yzyb18.pdf#page=5"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "CHAOS KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "grant-additional-ability",
+              "target": "bearer",
+              "abilityFamily": "Dread",
+              "selectCount": 1,
+              "retainArmyAbilities": true
+            }
+          ],
+          "trigger": "start-of-own-command-phase",
+          "duration": "until-start-of-next-own-command-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-knights.harbingers-of-dread"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

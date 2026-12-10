@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.dread-host.favoured-katah-dacatarai",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Dread Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.dread-host"
+    },
+    "summary": "**Additional Effect**: whenever your unit is [engaged](vsdata:core-rule/engagement-range) with an enemy unit that makes a [pile-in move](vsdata:core-rule/pile-in-move) or [consolidation move](vsdata:core-rule/consolidation-move), that move is 2\" shorter.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Dread Host",
+          "favouredKatah": {
+            "armyRule": "Martial Ka'tah",
+            "ability": "Dacatarai",
+            "grants": "additional-effect",
+            "recipient": "unit-using-the-ability",
+            "katahTiming": "start-of-fight-phase"
+          },
+          "effect": {
+            "affects": {
+              "side": "enemy",
+              "scope": "unit",
+              "condition": "engaged-with-your-unit"
+            },
+            "moves": [
+              "pile-in",
+              "consolidation"
+            ],
+            "distanceReductionInches": 2
+          },
+          "duration": "end-of-that-fight-phase",
+          "durationBasis": "core 01.02.02 persisting rules effects"
+        },
+        "combat": null
+      }
+    }
+  }
+}

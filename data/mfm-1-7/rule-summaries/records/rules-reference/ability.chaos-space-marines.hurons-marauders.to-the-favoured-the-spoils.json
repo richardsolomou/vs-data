@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.hurons-marauders.to-the-favoured-the-spoils",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Space Marines Faction Pack: Version 1.3",
+    "page": "14",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=14"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Huron’s Marauders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.hurons-marauders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots.",
+      "target": "A **HERETIC ASTARTES** unit of yours that lost at least one wound to those attacks.",
+      "effect": "The unit can move up to D6\" as a [Surge move](vsdata:core-rule/surge-move)."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots.\n\n**Target:** A **HERETIC ASTARTES** unit of yours that lost at least one wound to those attacks.\n\n**Effect:** The unit can move up to D6\" as a [Surge move](vsdata:core-rule/surge-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Space Marines Faction Pack: Version 1.3",
+        "page": "14",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=14"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-shoots",
+            "actor": "enemy-shooting-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "triggerRelation": {
+              "event": "lost-wounds-from-triggering-attacks",
+              "minimum": 1
+            }
+          },
+          "effects": [
+            {
+              "kind": "optional-move",
+              "recipient": "target-unit",
+              "moveType": "surge",
+              "distanceCap": {
+                "kind": "die",
+                "sides": 6,
+                "count": 1,
+                "unit": "inch"
+              },
+              "duration": {
+                "until": "resolution"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

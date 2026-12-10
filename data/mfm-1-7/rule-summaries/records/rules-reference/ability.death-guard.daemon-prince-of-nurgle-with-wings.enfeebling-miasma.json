@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.daemon-prince-of-nurgle-with-wings.enfeebling-miasma",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Daemon Prince of Nurgle with Wings",
+    "summary": "Whenever an enemy unit up to 6\" from this model, other than **MONSTERS** and **VEHICLES**, is picked to **[Fall Back](vsdata:core-rule/fall-back)**, each of its models takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each of those tests if that unit is [Battle-shocked](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "datasheet": "Daemon Prince of Nurgle with Wings",
+          "trigger": {
+            "event": "enemy-unit-selected-to-fall-back",
+            "enemyExcludesKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "enemyWithinInches": 6
+          },
+          "effect": {
+            "desperateEscapeTests": "every model in the enemy unit",
+            "modifier": {
+              "op": "subtract",
+              "value": 1,
+              "condition": "enemy unit is Battle-shocked"
+            }
+          }
+        }
+      }
+    }
+  }
+}

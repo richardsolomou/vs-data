@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.ethereal-phantasm",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "A **SCINTILLATING LEGIONS** unit of yours up to 8\" from that enemy unit, not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "The unit can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most D6\", or of at most 6\" while wholly within 6\" of a **THOUSAND SONS** unit of yours."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** A **SCINTILLATING LEGIONS** unit of yours up to 8\" from that enemy unit, not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** The unit can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most D6\", or of at most 6\" while wholly within 6\" of a **THOUSAND SONS** unit of yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "SCINTILLATING LEGIONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Changehost of Deceit",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "movement"
+            ],
+            "timing": "after-enemy-unit-ends-normal-advance-or-fall-back-move"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "SCINTILLATING LEGIONS"
+            ],
+            "withinInchesOfEnemyUnit": 8,
+            "notInEngagementRange": true
+          },
+          "effects": [
+            {
+              "kind": "normal-move",
+              "maxInches": "D6",
+              "insteadIf": {
+                "whollyWithinInchesOfFriendly": 6,
+                "keywordsAll": [
+                  "THOUSAND SONS"
+                ],
+                "maxInches": 6
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

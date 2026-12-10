@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-hereticus-purgation-force.liber-heresius",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ordo Hereticus, Purgation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-hereticus-purgation-force"
+    },
+    "summary": "Bearer: an **INQUISITOR** or **MINISTORUM PRIEST** model.\n\nOnce both armies are deployed, you can pick up to 3 **AGENTS OF THE IMPERIUM** units of yours and redeploy them. Any of them can be set up in [Strategic Reserves](vsdata:core-rule/strategic-reserves), however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INQUISITOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "MINISTORUM PRIEST"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Ordo Hereticus, Purgation Force",
+            "pointsCost": 10,
+            "eligibility": {
+              "scope": "model",
+              "keywordsAny": [
+                "INQUISITOR",
+                "MINISTORUM PRIEST"
+              ]
+            },
+            "effects": [
+              {
+                "timing": "after-both-players-deploy",
+                "select": {
+                  "side": "friendly",
+                  "upTo": 3,
+                  "keywordsAll": [
+                    "AGENTS OF THE IMPERIUM"
+                  ]
+                },
+                "redeploy": true,
+                "mayPlaceInStrategicReserves": true,
+                "ignoresStrategicReservesCount": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

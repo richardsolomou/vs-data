@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.war-horde.breakin-heads",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "War Horde",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.war-horde"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, after one of your [attached](vsdata:core-rule/attached-units) **ORKS INFANTRY** units becomes **battle-shocked**.",
+      "target": "That **ORKS INFANTRY** unit. This Stratagem can target it even while it is **battle-shocked**.",
+      "effect": "Roll a D3. The unit takes that many [mortal wounds](vsdata:core-rule/mortal-wounds) and stops being **battle-shocked**."
+    },
+    "summary": "**When:** Any phase, after one of your [attached](vsdata:core-rule/attached-units) **ORKS INFANTRY** units becomes **battle-shocked**.\n\n**Target:** That **ORKS INFANTRY** unit. This Stratagem can target it even while it is **battle-shocked**.\n\n**Effect:** Roll a D3. The unit takes that many [mortal wounds](vsdata:core-rule/mortal-wounds) and stops being **battle-shocked**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ORKS",
+              "INFANTRY"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "attached-friendly-unit-becomes-battle-shocked",
+            "actor": {
+              "keywords": [
+                "Orks Infantry"
+              ]
+            }
+          },
+          "target": {
+            "fromTrigger": "newly-battle-shocked-attached-unit",
+            "keywords": [
+              "Orks Infantry"
+            ],
+            "canTargetDespiteBattleShock": true
+          },
+          "effects": [
+            {
+              "action": "inflict-mortal-wounds",
+              "recipient": "target-unit",
+              "amount": {
+                "kind": "die",
+                "sides": 3,
+                "count": 1
+              }
+            },
+            {
+              "action": "clear-battle-shock",
+              "recipient": "target-unit",
+              "after": "inflict-mortal-wounds"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

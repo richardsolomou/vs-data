@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cryptek-conclave.synergistic-empowerment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cryptek Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cryptek-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.",
+      "target": "A **CRYPTEK** unit of yours.",
+      "effect": "Pick a **NECRONS** model of yours, other than **MONSTER** and **VEHICLE** models, up to 12\" from a **CRYPTEK** model in the unit. That model gets the **CRYPTEK** keyword for the rest of the phase."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.\n\n**Target:** A **CRYPTEK** unit of yours.\n\n**Effect:** Pick a **NECRONS** model of yours, other than **MONSTER** and **VEHICLE** models, up to 12\" from a **CRYPTEK** model in the unit. That model gets the **CRYPTEK** keyword for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CRYPTEK"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Spreads combat effects to more units, through an Order, a Leader, a keyword or a status, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Cryptek Conclave",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "own",
+              "timing": "start"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "CRYPTEK"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "grant-keyword",
+              "keyword": "CRYPTEK",
+              "recipient": {
+                "count": 1,
+                "side": "friendly",
+                "modelKeywords": [
+                  "NECRONS"
+                ],
+                "excludeKeywords": [
+                  "MONSTER",
+                  "VEHICLE"
+                ],
+                "withinInchesOfCryptekInTarget": 12
+              }
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.cthonian-earthshakers.destabilising-quakes",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cthonian Earthshakers",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this unit shoots, pick an enemy unit hit at least once by its tremor shells. That enemy unit then takes a [Battle-shock test](vsdata:core-rule/battle-shock) with -1 to its result.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "datasheet": "Cthonian Earthshakers",
+          "trigger": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "after-this-unit-has-shot"
+          },
+          "effect": {
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "condition": "hit by one or more attacks made with its tremor shells"
+            },
+            "battleShockTest": true,
+            "modifier": {
+              "op": "subtract",
+              "value": 1
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.da-big-hunt.instinctive-hunters",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Da Big Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.da-big-hunt"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **unengaged** **BEAST SNAGGA** unit of yours up to 6\" from a battlefield edge.",
+      "effect": "The unit goes into [Strategic Reserves](vsdata:core-rule/strategic-reserves)."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **unengaged** **BEAST SNAGGA** unit of yours up to 6\" from a battlefield edge.\n\n**Effect:** The unit goes into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "BEAST SNAGGA"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "detachment": "Da Big Hunt",
+          "when": {
+            "phase": "fight",
+            "turn": "opponent",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "BEAST SNAGGA"
+            ],
+            "state": "unengaged",
+            "withinInchesOfBattlefieldEdge": 6
+          },
+          "effects": [
+            {
+              "placeIn": "strategic-reserves"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

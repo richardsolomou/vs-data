@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.angron.driven-by-ultimate-rage-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Angron",
+    "summary": "**Aura (6\")**: your **WORLD EATERS** units in range can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) and 1s to [Wound](vsdata:core-rule/wound-rolls) with their melee attacks.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "unresolved": "The rule names only melee or only ranged attacks, but the reading's attacks cover both."
+        },
+        "detail": {
+          "role": "aura-option",
+          "activation": {
+            "event": "parent-option-active",
+            "parentAbility": "Wrathful Presence"
+          },
+          "area": {
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 6,
+            "origin": "this-unit",
+            "candidate": {
+              "entity": "unit",
+              "side": "friendly",
+              "requireAllKeywords": [
+                "WORLD EATERS"
+              ],
+              "excludeAnyKeywords": []
+            }
+          },
+          "trigger": {
+            "event": "attack",
+            "actor": "model-in-eligible-unit",
+            "mode": "melee"
+          },
+          "effect": {
+            "rolls": [
+              "hit",
+              "wound"
+            ],
+            "optional": true,
+            "unmodifiedFace": 1,
+            "kind": "re-roll"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

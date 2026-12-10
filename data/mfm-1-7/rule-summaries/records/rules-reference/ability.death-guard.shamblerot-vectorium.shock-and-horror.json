@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.shamblerot-vectorium.shock-and-horror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Shamblerot Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.shamblerot-vectorium"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), after one of your **DEATH GUARD** units ends a [Charge move](vsdata:core-rule/charge-move).",
+      "target": "That **DEATH GUARD** unit.",
+      "effect": "Every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to that test."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), after one of your **DEATH GUARD** units ends a [Charge move](vsdata:core-rule/charge-move).\n\n**Target:** That **DEATH GUARD** unit.\n\n**Effect:** Every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to that test.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-ended-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "DEATH GUARD"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Shamblerot Vectorium",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "moment": "after-charge-move"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "DEATH GUARD"
+            ],
+            "justEndedChargeMove": true
+          },
+          "effects": [
+            {
+              "kind": "battle-shock-test",
+              "affects": "each enemy unit within Engagement Range of the target",
+              "modifier": {
+                "op": "subtract",
+                "value": 1
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

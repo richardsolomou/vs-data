@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.traitor-enforcer.brutal-example",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Traitor Enforcer",
+    "summary": "Once per turn, if this unit leads a unit and still includes a **TRAITOR ENFORCER** model, the led unit can be the target of a [Fire Overwatch](vsdata:ability/core.fire-overwatch) Stratagem costing 0CP, even when you already used it on another unit of yours this turn. Whenever you use this ability, destroy a Bodyguard model of that unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "usage": {
+            "count": 1,
+            "period": "turn",
+            "optional": true
+          },
+          "condition": {
+            "thisUnitIsLeading": true,
+            "containsModelKeyword": "TRAITOR ENFORCER"
+          },
+          "effect": {
+            "stratagem": "Fire Overwatch",
+            "target": "the unit being led",
+            "cpCost": 0,
+            "ignoresOncePerTurnUseOnOtherUnit": true
+          },
+          "costPerUse": {
+            "destroyBodyguardModels": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.reapers-wager.conductor-of-torment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Reaper’s Wager",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.reapers-wager"
+    },
+    "summary": "Bearer: a **DRUKHARI** model.\n\nYou can pick one of these during [your Command phase](vsdata:core-rule/command-phase):\n\n- while your **DRUKHARI** units are losing the [wager](vsdata:ability/drukhari.reapers-wager.callous-competition), gain 1 [Pain token](vsdata:ability/drukhari.power-from-pain); then your **DRUKHARI** units are winning the wager\n- while your **DRUKHARI** units are winning the wager, discard 1 Pain token; then your **HARLEQUINS** units are winning the wager",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "DRUKHARI"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "in-phase",
+            "phase": "command",
+            "owner": "self"
+          },
+          "branches": [
+            {
+              "condition": {
+                "subject": {
+                  "side": "own-army",
+                  "level": "unit-class",
+                  "allKeywords": [
+                    "DRUKHARI"
+                  ]
+                },
+                "wagerState": "losing"
+              },
+              "optional": true,
+              "effects": [
+                {
+                  "type": "resource-gain",
+                  "resource": "pain-token",
+                  "amount": 1,
+                  "recipient": "own-player"
+                },
+                {
+                  "type": "set-wager-winner",
+                  "factionKeyword": "DRUKHARI",
+                  "scope": "own-army"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "subject": {
+                  "side": "own-army",
+                  "level": "unit-class",
+                  "allKeywords": [
+                    "DRUKHARI"
+                  ]
+                },
+                "wagerState": "winning"
+              },
+              "optional": true,
+              "effects": [
+                {
+                  "type": "resource-spend",
+                  "resource": "pain-token",
+                  "amount": 1,
+                  "payer": "own-player"
+                },
+                {
+                  "type": "set-wager-winner",
+                  "factionKeyword": "HARLEQUINS",
+                  "scope": "own-army"
+                }
+              ]
+            }
+          ],
+          "wagerRule": "Callous Competition"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "ability",
+            "id": "drukhari.reapers-wager.callous-competition"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

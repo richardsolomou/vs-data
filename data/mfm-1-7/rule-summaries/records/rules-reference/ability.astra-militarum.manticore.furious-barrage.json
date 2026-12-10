@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.manticore.furious-barrage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Manticore",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit, other than **MONSTERS** and **VEHICLES**, hit by any of its storm eagle rockets attacks. That unit is staggered until [your next Shooting phase](vsdata:core-rule/shooting-phase).\n\nA staggered unit's models get -1 OC, but never below 1 OC.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "turn": "own",
+            "phase": "shooting",
+            "point": "after-this-model-has-shot"
+          },
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "excludesKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "hitByWeapon": "storm eagle rockets"
+          },
+          "status": "staggered",
+          "until": "start-of-your-next-shooting-phase",
+          "whileStaggered": {
+            "characteristic": "OC",
+            "modifier": {
+              "direction": "subtract",
+              "amount": 1
+            },
+            "minimum": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

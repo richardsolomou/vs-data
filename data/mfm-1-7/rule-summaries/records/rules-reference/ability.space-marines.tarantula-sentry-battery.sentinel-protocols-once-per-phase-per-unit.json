@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.tarantula-sentry-battery.sentinel-protocols-once-per-phase-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tarantula Sentry Battery",
+    "summary": "Once per phase, for this unit, whenever you target it with **[Fire Overwatch](vsdata:ability/core.fire-overwatch)**, its **[snap shooting](vsdata:core-rule/snap-shooting)** attacks score a hit on an unmodified [Hit roll](vsdata:core-rule/hit-rolls) of 4+ until the Stratagem resolves.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "limit": {
+            "count": 1,
+            "period": "phase",
+            "counterOwner": "source-unit",
+            "resetsAt": "start-of-next-phase"
+          },
+          "trigger": {
+            "stratagem": "Fire Overwatch",
+            "target": "this-unit"
+          },
+          "duration": "through-triggering-stratagem-resolution",
+          "requiredEffect": {
+            "actor": "this-unit",
+            "attackType": "snap-shooting",
+            "roll": "hit",
+            "minimumUnmodified": 4
+          }
+        }
+      }
+    }
+  }
+}

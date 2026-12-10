@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.warhost.phoenix-gem",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warhost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.warhost"
+    },
+    "summary": "Bearer: an **ASURYANI** model.\n\nWhen the bearer is **destroyed** for the first time, take it out of play. As that phase ends, roll a D6. On a 2+, return the bearer to the battlefield, as near as it can be to the spot where it was destroyed, out of [Engagement Range](vsdata:core-rule/engagement-range) of all enemy units, with all its wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ASURYANI"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Warhost",
+          "effects": [
+            {
+              "trigger": "bearer-destroyed-first-time",
+              "removeFromPlay": true,
+              "atEndOfPhase": {
+                "roll": "D6",
+                "threshold": "2+",
+                "onSuccess": {
+                  "setBackUp": {
+                    "placement": "as-close-as-possible-to-where-destroyed",
+                    "outsideEngagementRangeOfEnemies": true,
+                    "woundsRemaining": "full"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

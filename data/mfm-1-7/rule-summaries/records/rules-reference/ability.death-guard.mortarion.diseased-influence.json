@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.mortarion.diseased-influence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mortarion",
+    "summary": "After an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** up to 8\" from a **DEATH GUARD** unit of yours that is up to 6\" from this model, if no enemy units are in [Engagement Range](vsdata:core-rule/engagement-range) of that **DEATH GUARD** unit, it can move up to 5\" in a **[normal move](vsdata:core-rule/normal-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "event": "enemy unit completes Normal, Advance or Fall Back move",
+            "enemyEndsWithinInchesOfFriendlyRecipient": 8
+          },
+          "recipient": {
+            "side": "friendly",
+            "keyword": "DEATH GUARD",
+            "withinInchesOfMortarion": 6,
+            "count": 1,
+            "outsideEnemyEngagementRange": true
+          },
+          "effect": {
+            "optionalNormalMoveMaximumInches": 5
+          }
+        }
+      }
+    }
+  }
+}

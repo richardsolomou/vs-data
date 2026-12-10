@@ -1,0 +1,207 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.lords-of-the-warp.skirling-magicks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of the Warp",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.lords-of-the-warp"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **LEGIONES DAEMONICA CHARACTER TZEENTCH** units that is not a **MONSTER** unit is **selected to shoot**.",
+      "target": "That same **LEGIONES DAEMONICA CHARACTER TZEENTCH** unit.",
+      "effect": "The unit's ranged attacks get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **LEGIONES DAEMONICA CHARACTER TZEENTCH** units that is not a **MONSTER** unit is **selected to shoot**.\n\n**Target:** That same **LEGIONES DAEMONICA CHARACTER TZEENTCH** unit.\n\n**Effect:** The unit's ranged attacks get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-shoot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "CHARACTER",
+              "TZEENTCH"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LEGIONES DAEMONICA CHARACTER TZEENTCH"
+                ]
+              ],
+              "excluded": [
+                "MONSTER"
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          }
+        ],
+        "detail": {
+          "detachment": "Lords of the Warp",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "moment": "unit-selected-to-shoot"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "CHARACTER",
+              "TZEENTCH"
+            ],
+            "keywordsNone": [
+              "MONSTER"
+            ],
+            "selectedToShoot": true
+          },
+          "effects": [
+            {
+              "kind": "weapon-ability",
+              "attacks": "ranged",
+              "ability": "LETHAL HITS"
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase",
+          "durationBasis": {
+            "coreRule": "01.02.02",
+            "name": "Persisting Rules Effects",
+            "reason": "the card prints no duration, so the effect lasts only for the phase in which it was applied"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.fateful-performance.heroes-fall",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Aeldari Faction Pack: Version 1.4",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Fateful Performance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.fateful-performance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit picks a **HARLEQUINS** unit of yours as a target.",
+      "target": "That **HARLEQUINS** unit.",
+      "effect": "Whenever a model in the unit is **destroyed**, if the unit has not yet been **selected to fight** in the phase, roll a D6: on a 4+, leave that model on the battlefield until the unit has fought or the phase ends, whichever is first, then remove it."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit picks a **HARLEQUINS** unit of yours as a target.\n\n**Target:** That **HARLEQUINS** unit.\n\n**Effect:** Whenever a model in the unit is **destroyed**, if the unit has not yet been **selected to fight** in the phase, roll a D6: on a 4+, leave that model on the battlefield until the unit has fought or the phase ends, whichever is first, then remove it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Aeldari Faction Pack: Version 1.4",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "HARLEQUINS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "window": [
+            "either Fight phase",
+            "enemy targets friendly HARLEQUINS"
+          ],
+          "target": {
+            "unit": "HARLEQUINS",
+            "binding": "attacker’s selected target"
+          },
+          "effect": {
+            "trigger": "a target model is destroyed before its unit is selected to fight",
+            "roll": "D6",
+            "threshold": "4+",
+            "onSuccess": "defer the destroyed model’s removal",
+            "removeAtEarlierOf": [
+              "unit has fought",
+              "phase ends"
+            ]
+          },
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

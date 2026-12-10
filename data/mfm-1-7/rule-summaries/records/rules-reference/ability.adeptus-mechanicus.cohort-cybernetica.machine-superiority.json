@@ -1,0 +1,276 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.cohort-cybernetica.machine-superiority",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cohort Cybernetica",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.cohort-cybernetica"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **LEGIO CYBERNETICA** or **ADEPTUS MECHANICUS VEHICLE** unit of yours.",
+      "effect": "These apply to the unit for the rest of the turn:\n\n- it can shoot even though it [Fell Back](vsdata:core-rule/fall-back) in the turn\n- you can ignore whichever modifiers you like to its rolls, its tests and its characteristics, except modifiers to [saving throws](vsdata:core-rule/save-rolls)"
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **LEGIO CYBERNETICA** or **ADEPTUS MECHANICUS VEHICLE** unit of yours.\n\n**Effect:** These apply to the unit for the rest of the turn:\n\n- it can shoot even though it [Fell Back](vsdata:core-rule/fall-back) in the turn\n- you can ignore whichever modifiers you like to its rolls, its tests and its characteristics, except modifiers to [saving throws](vsdata:core-rule/save-rolls)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "LEGIO CYBERNETICA"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTUS MECHANICUS",
+                  "VEHICLE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LEGIO CYBERNETICA"
+                ],
+                [
+                  "ADEPTUS MECHANICUS VEHICLE"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "ignoreSkillModifiers": true,
+                      "ignoreHitModifiers": true,
+                      "ignoreWoundModifiers": true
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "ignoreSkillModifiers": true,
+                      "ignoreHitModifiers": true,
+                      "ignoreWoundModifiers": true
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "ignoreSkillModifiers": true,
+                      "ignoreHitModifiers": true,
+                      "ignoreWoundModifiers": true
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Cohort Cybernetica",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "alternatives": [
+              {
+                "keywordsAll": [
+                  "LEGIO CYBERNETICA"
+                ]
+              },
+              {
+                "keywordsAll": [
+                  "ADEPTUS MECHANICUS",
+                  "VEHICLE"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "after-fall-back",
+              "allow": "shoot",
+              "duration": "turn"
+            },
+            {
+              "kind": "ignore-modifiers",
+              "mayIgnore": [
+                "characteristics",
+                "rolls-and-tests-for-unit"
+              ],
+              "except": [
+                "saving-throws"
+              ],
+              "partial": true,
+              "duration": "turn"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

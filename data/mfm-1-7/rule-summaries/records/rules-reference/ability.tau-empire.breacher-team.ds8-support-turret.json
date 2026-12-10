@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.breacher-team.ds8-support-turret",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Breacher Team",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), whenever this unit **[Remains Stationary](vsdata:core-rule/remain-stationary)**, its Shas’ui model carries the support turret weapon until your next turn begins.\n\n**Designer’s Note**: a Support Turret token placed beside this unit acts as a reminder.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "actor": "this unit",
+            "move": "Remain Stationary",
+            "phase": "your Movement phase"
+          },
+          "effect": {
+            "recipient": "this unit’s Shas’ui",
+            "equips": "support turret",
+            "until": "start of your next turn"
+          },
+          "designerNote": {
+            "token": "support turret",
+            "placement": "next to this unit",
+            "role": "reminder"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "remain-stationary"
+          }
+        ]
+      }
+    }
+  }
+}

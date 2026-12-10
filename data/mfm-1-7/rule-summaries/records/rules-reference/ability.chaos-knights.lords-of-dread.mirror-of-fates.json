@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.mirror-of-fates",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nOnce per turn, as your opponent uses a [Stratagem](vsdata:core-rule/using-stratagems) on one of their units up to 12\" from the bearer, you can make that use cost 1CP more.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "CHAOS KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "modify-cp-cost",
+              "target": "opponent-stratagem-use",
+              "delta": 1,
+              "window": "triggering-use"
+            }
+          ],
+          "trigger": {
+            "event": "opponent-targets-own-unit-with-stratagem",
+            "rangeInches": 12,
+            "rangeOrigin": "bearer"
+          },
+          "usage": {
+            "optional": true,
+            "limit": "once-per-turn"
+          }
+        }
+      }
+    }
+  }
+}

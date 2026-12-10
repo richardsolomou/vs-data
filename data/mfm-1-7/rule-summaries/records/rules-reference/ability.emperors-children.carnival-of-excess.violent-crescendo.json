@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.carnival-of-excess.violent-crescendo",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Carnival of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.carnival-of-excess"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **SLAANESH BEASTS**, **SLAANESH INFANTRY** or **SLAANESH MOUNTED** unit of yours that has not yet been **selected to fight** in this phase.",
+      "effect": "The unit's models can cover up to 6\", not 3\", in their **[pile-in moves](vsdata:core-rule/pile-in-move)** and **[Consolidation moves](vsdata:core-rule/consolidation-move)** for the rest of the phase. In those moves, a model does not have to end nearer the nearest enemy model, if it ends as near as it can to the nearest enemy unit."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **SLAANESH BEASTS**, **SLAANESH INFANTRY** or **SLAANESH MOUNTED** unit of yours that has not yet been **selected to fight** in this phase.\n\n**Effect:** The unit's models can cover up to 6\", not 3\", in their **[pile-in moves](vsdata:core-rule/pile-in-move)** and **[Consolidation moves](vsdata:core-rule/consolidation-move)** for the rest of the phase. In those moves, a model does not have to end nearer the nearest enemy model, if it ends as near as it can to the nearest enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "choose",
+            "anyKeyword": [
+              "SLAANESH BEASTS",
+              "SLAANESH INFANTRY",
+              "SLAANESH MOUNTED"
+            ],
+            "fightSelection": "not-selected-this-phase"
+          },
+          "effects": [
+            {
+              "kind": "replace-move-cap",
+              "recipient": "each-target-unit-model",
+              "moves": [
+                "pile-in",
+                "consolidate"
+              ],
+              "previousMaximum": {
+                "amount": 3,
+                "unit": "inches",
+                "comparison": "at-most"
+              },
+              "maximum": {
+                "amount": 6,
+                "unit": "inches",
+                "comparison": "at-most"
+              },
+              "duration": {
+                "until": "end-of-this-fight-phase"
+              }
+            },
+            {
+              "kind": "replace-move-end-condition",
+              "recipient": "each-target-unit-model",
+              "moves": [
+                "pile-in",
+                "consolidate"
+              ],
+              "optional": true,
+              "original": {
+                "closerTo": "closest-enemy-model"
+              },
+              "replacement": {
+                "asCloseAsPossibleTo": "closest-enemy-unit"
+              },
+              "duration": {
+                "until": "end-of-this-fight-phase"
+              }
+            }
+          ],
+          "type": "strategic-ploy"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ]
+      }
+    }
+  }
+}

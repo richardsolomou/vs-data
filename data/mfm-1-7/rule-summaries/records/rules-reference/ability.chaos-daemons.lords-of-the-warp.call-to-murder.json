@@ -1,0 +1,217 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.lords-of-the-warp.call-to-murder",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of the Warp",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.lords-of-the-warp"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **LEGIONES DAEMONICA KHORNE CHARACTER** units that is not a **MONSTER** unit is **selected to fight** after making a [charge move](vsdata:core-rule/charge-move) earlier in the turn.",
+      "target": "That same **LEGIONES DAEMONICA CHARACTER KHORNE** unit.",
+      "effect": "The unit's melee attacks get +1 A."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **LEGIONES DAEMONICA KHORNE CHARACTER** units that is not a **MONSTER** unit is **selected to fight** after making a [charge move](vsdata:core-rule/charge-move) earlier in the turn.\n\n**Target:** That same **LEGIONES DAEMONICA CHARACTER KHORNE** unit.\n\n**Effect:** The unit's melee attacks get +1 A.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fight"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "CHARACTER",
+              "KHORNE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LEGIONES DAEMONICA CHARACTER KHORNE"
+                ]
+              ],
+              "excluded": [
+                "MONSTER"
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "charged"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Lords of the Warp",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "moment": "unit-selected-to-fight"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "KHORNE",
+              "CHARACTER"
+            ],
+            "keywordsNone": [
+              "MONSTER"
+            ],
+            "madeChargeMoveThisTurn": true,
+            "selectedToFight": true
+          },
+          "effects": [
+            {
+              "kind": "characteristic-modifier",
+              "characteristic": "A",
+              "attacks": "melee",
+              "op": "add",
+              "value": 1
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase",
+          "durationBasis": {
+            "coreRule": "01.02.02",
+            "name": "Persisting Rules Effects",
+            "reason": "the card prints no duration, so the effect lasts only for the phase in which it was applied"
+          }
+        }
+      }
+    }
+  }
+}

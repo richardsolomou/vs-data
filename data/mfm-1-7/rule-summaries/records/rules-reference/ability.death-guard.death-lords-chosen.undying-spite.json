@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.death-lords-chosen.undying-spite",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Death Lord’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.death-lords-chosen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **TERMINATOR** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "Whenever a model in the unit is **destroyed** before it has fought in the phase, roll a D6. On a 4+, leave the model on the battlefield; it can still fight once the enemy unit finishes attacking, and is then removed. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **TERMINATOR** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** Whenever a model in the unit is **destroyed** before it has fought in the phase, roll a D6. On a 4+, leave the model on the battlefield; it can still fight once the enemy unit finishes attacking, and is then removed. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TERMINATOR"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Death Lord’s Chosen",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "moment": "after-enemy-unit-selects-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "TERMINATOR"
+            ],
+            "targetedByTriggeringUnit": true
+          },
+          "effects": [
+            {
+              "kind": "fight-on-death",
+              "trigger": "model destroyed",
+              "condition": "model has not fought this phase",
+              "roll": "D6",
+              "success": "4+",
+              "then": "not removed; fights after the attacking unit finishes its attacks, then removed from play"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

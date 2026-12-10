@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.exaction-squad.nuncio-acquila",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Exaction Squad",
+    "summary": "Once per battle, as [either player's Command phase](vsdata:core-rule/command-phase) begins, you can pick an [objective marker](vsdata:core-rule/objectives) up to 6\" from the bearer, but not one already picked for this ability this turn. Every enemy unit in range of it, other than **MONSTERS** and **VEHICLES**, takes a [Battle-shock test](vsdata:core-rule/battle-shock).\n\n**Designer's Note**: keep a Nuncio-aquila token beside the bearer, and take it away once the bearer has used this ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "usage": {
+            "maximum": 1,
+            "reset": "battle"
+          },
+          "timing": "start of either Command phase",
+          "optional": true,
+          "selection": {
+            "count": 1,
+            "object": "objective marker",
+            "withinInchesOfBearer": 6,
+            "maxSelectionsPerMarkerPerTurn": 1
+          },
+          "effect": {
+            "recipients": "enemy units in range of marker",
+            "excludedKeywords": [
+              "MONSTERS",
+              "VEHICLES"
+            ],
+            "mandatoryTest": "Battle-shock"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "imperial-agents.exaction-squad.nuncio-acquila"
+      }
+    ]
+  }
+}

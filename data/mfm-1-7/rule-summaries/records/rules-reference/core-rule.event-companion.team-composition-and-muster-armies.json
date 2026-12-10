@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.team-composition-and-muster-armies",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer Teams Event Companion, Version 1.0",
+    "page": "1",
+    "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_teams_event_companion-7ow8c92xdm-dyf3i4qpst.pdf#page=1"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Teams Event Companion",
+    "order": 117,
+    "anchor": "1-team-composition-and-muster-armies",
+    "summary": "Before the event, each team sets up as follows:\n\n- Pick 1 captain, who makes sure lists go in on time and scores are reported after each round.\n- Each faction keyword may be used by just 1 player per team, so normally only 1 player uses each Codex, allies included. Exceptions: ally rules that alter faction keywords, and datasheets printed in several Codexes with differing faction keywords, such as Chaos Daemons, also printed as Khorne Daemons (Codex: World Eaters).\n- Every player musters an army by following their Warhammer 40,000 app, then picks 1 Force Disposition card open to them and notes it on their roster.\n- Each Force Disposition can be picked by at most 1 player per 5 team members, rounding up.\n\nExamples:\n\n- 5-player team: every player has a different Force Disposition.\n- 8-player team: different players pick each Force Disposition once, then the other 3 players may each pick a 2nd copy of one.\n\nThe rest of the sequence is then played as a Warhammer Event battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer Teams Event Companion, Version 1.0",
+        "page": "1",
+        "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_teams_event_companion-7ow8c92xdm-dyf3i4qpst.pdf#page=1"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "mode": "teams",
+          "timing": "before-event",
+          "captain": {
+            "count": 1,
+            "duties": [
+              "ensure timely army list submission",
+              "ensure scores are submitted at each round end"
+            ]
+          },
+          "factionKeyword": {
+            "maxPlayersPerTeamPerKeyword": 1,
+            "includesAlliedUnits": true,
+            "exceptions": [
+              "ally rules change faction keywords",
+              "same datasheet occurs in multiple Codexes under different faction keywords"
+            ],
+            "example": {
+              "first": "Chaos Daemons",
+              "second": "Khorne Daemons",
+              "secondCodex": "World Eaters"
+            }
+          },
+          "muster": {
+            "procedure": "Warhammer 40,000 app",
+            "then": {
+              "dispositionCardsPerPlayer": 1,
+              "mustBeAvailableToPlayer": true,
+              "recordOnRoster": true
+            }
+          },
+          "forceDisposition": {
+            "capPerDisposition": {
+              "teamSizeDivisor": 5,
+              "rounding": "up"
+            },
+            "fivePlayerTeam": {
+              "teamSize": 5,
+              "distinctRequired": 5,
+              "maxPlayersPerDisposition": 1
+            },
+            "eightPlayerTeam": {
+              "teamSize": 8,
+              "distinctRequired": 5,
+              "additionalPlayers": 3,
+              "maxPlayersPerDisposition": 2
+            }
+          },
+          "then": "continue remaining event mission sequence"
+        }
+      }
+    }
+  }
+}

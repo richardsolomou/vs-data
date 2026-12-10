@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "core-rules.faq.benefit-of-cover-and-resolve-attacks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Core Rules",
+    "amends": [
+      {
+        "kind": "core-rule",
+        "id": "benefit-of-cover"
+      },
+      {
+        "kind": "core-rule",
+        "id": "resolve-attacks"
+      }
+    ],
+    "summary": "With mixed visibility or positions in area terrain, check **[Benefit of Cover](vsdata:core-rule/benefit-of-cover)** for the defending unit from each shooter’s position. Some shooters may face cover while others do not. In [Resolve Attacks](vsdata:core-rule/resolve-attacks), if the shooters use the same weapon, gather dice in separate batches for those two cover outcomes.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "qa",
+            "publicationId": "4cdf7a87-0914-49e8-b5df-b9f8be4d13c6",
+            "orderedRuleRelationships": [
+              {
+                "role": "perShooterCoverCheck",
+                "ruleNumber": "13.08",
+                "qid": "core-rule:benefit-of-cover",
+                "declaredByFaq": true
+              },
+              {
+                "role": "separateDicePools",
+                "ruleNumber": "04.03",
+                "qid": "core-rule:resolve-attacks",
+                "declaredByFaq": true
+              }
+            ],
+            "typedMechanics": {
+              "scenario": {
+                "kind": "ranged",
+                "someTargetModelsFullyVisibleToSomeShooters": true,
+                "otherTargetModelsWithinTerrainOrNotFullyVisible": true
+              },
+              "cover": {
+                "assessedFor": "target-unit",
+                "per": "attacking-model",
+                "mayVaryAcrossShooters": true
+              },
+              "diceGatheringExample": {
+                "condition": "same-weapon-used-by-all-shooters",
+                "separatePoolsByCoverOutcome": true,
+                "step": "04.03"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.devotees-of-destruction.eye-of-oblivion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Devotees of Destruction",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.devotees-of-destruction"
+    },
+    "summary": "Bearer: a **WARPSMITH** model.\n\nWhenever the bearer's unit gets **selected to shoot**, pick an enemy unit up to 24\" from it. That enemy unit gets +6\" [detection range](vsdata:core-rule/hidden) until the bearer's unit has shot.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WARPSMITH"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Devotees of Destruction",
+          "effects": [
+            {
+              "when": "bearer-unit-selected-to-shoot",
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "withinInches": 24
+              },
+              "detectionRangeDeltaInches": 6,
+              "duration": "until-bearer-unit-has-shot"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

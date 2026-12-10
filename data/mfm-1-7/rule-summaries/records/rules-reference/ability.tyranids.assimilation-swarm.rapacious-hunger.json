@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.rapacious-hunger",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **TYRANIDS** unit of yours that has **destroyed** an enemy unit just before.",
+      "effect": "The unit Regenerates at once (see [Feed the Swarm](vsdata:ability/tyranids.assimilation-swarm.feed-the-swarm)). If you pick the healing option for a **HARVESTER** unit, the model it heals can get back as many as 3 lost wounds, not D3."
+    },
+    "summary": "**When:** [Your Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **TYRANIDS** unit of yours that has **destroyed** an enemy unit just before.\n\n**Effect:** The unit Regenerates at once (see [Feed the Swarm](vsdata:ability/tyranids.assimilation-swarm.feed-the-swarm)). If you pick the healing option for a **HARVESTER** unit, the model it heals can get back as many as 3 lost wounds, not D3.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Regenerates the unit through Feed the Swarm, restoring lost wounds or destroyed models (more wounds for a HARVESTER model), which changes the attacks that follow; withheld."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "fight"
+            ],
+            "event": "friendly-unit-destroyed-enemy-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "destroyedEnemyUnit": true
+          },
+          "effects": [
+            {
+              "kind": "regenerate",
+              "subject": "selected-unit",
+              "timing": "immediate",
+              "rule": "feed-the-swarm",
+              "modifyWhen": {
+                "unitKeyword": "HARVESTER",
+                "regenerationOption": "recover-lost-wounds-on-one-model"
+              },
+              "replaceMaximumRecoveredWounds": {
+                "normal": "D3",
+                "maximum": 3
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.assimilation-swarm.feed-the-swarm"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

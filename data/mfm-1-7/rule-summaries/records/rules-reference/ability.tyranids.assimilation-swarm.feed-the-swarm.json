@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.feed-the-swarm",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "summary": "During [your Command phase](vsdata:core-rule/command-phase), every **HARVESTER** unit of yours can Regenerate a **TYRANIDS** unit of yours up to 6\" from it. No unit can be regenerated more than once per phase. Whenever a unit regenerates, pick one of these:\n\n- a model in the unit gets back as many as D3+1 lost wounds\n- a **destroyed** **INFANTRY** model, other than a **CHARACTERS** model, returns to the unit at full wounds; for an **ENDLESS MULTITUDE** unit, as many as 3 **destroyed** models return instead",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "command",
+            "player": "self"
+          },
+          "origin": {
+            "owner": "friendly",
+            "allOf": [
+              "HARVESTER"
+            ],
+            "quantifier": "each"
+          },
+          "selection": {
+            "owner": "friendly",
+            "allOf": [
+              "TYRANIDS"
+            ],
+            "rangeInches": 6,
+            "count": 1,
+            "optional": true,
+            "maxRegenerationsPerRecipientPerPhase": 1
+          },
+          "choices": [
+            {
+              "type": "heal",
+              "selectModels": 1,
+              "recipient": "selected-unit-model",
+              "maxLostWoundsRestored": "D3+1"
+            },
+            {
+              "type": "return-destroyed-models",
+              "unitAllOf": [
+                "INFANTRY"
+              ],
+              "modelNoneOf": [
+                "CHARACTERS"
+              ],
+              "woundsOnReturn": "full",
+              "maxModels": 1,
+              "countOverride": {
+                "unitAllOf": [
+                  "ENDLESS MULTITUDE"
+                ],
+                "maxModels": 3
+              }
+            }
+          ],
+          "choosePerRegeneration": 1
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

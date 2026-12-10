@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.aspect-host.mantle-of-wisdom",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Aspect Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.aspect-host"
+    },
+    "summary": "Bearer: an **AUTARCH** or **AUTARCH WAYLEAPER** model.\n\nWhile the bearer leads an **ASPECT WARRIORS** unit, whenever that unit gets **selected to fight** or **selected to shoot**, its models get both abilities from the Detachment rule [Path of the Warrior](vsdata:ability/aeldari.aspect-host.path-of-the-warrior) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "AUTARCH WAYLEAPER"
+                ]
+              },
+              {
+                "keywords": [
+                  "AUTARCH"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Aspect Host",
+          "effects": [
+            {
+              "condition": {
+                "bearerLeading": {
+                  "keywordsAll": [
+                    "ASPECT WARRIORS"
+                  ]
+                }
+              },
+              "trigger": "unit-selected-to-shoot-or-fight",
+              "grantDetachmentRuleAbilities": {
+                "rule": "Path of the Warrior",
+                "count": "both"
+              },
+              "duration": "end-of-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.guardians-of-the-throne.eagles-eye",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Guardians of the Throne",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.guardians-of-the-throne"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES** model.\n\nThe bearer gets +1 W and this ability:\n\nOnce per battle for your whole army, as attacks are allocated to the bearer, you can activate it to give the bearer a 3+ [invulnerable save](vsdata:core-rule/save-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              }
+            ]
+          }
+        },
+        "invulnerableSave": {
+          "roll": 3,
+          "conditional": true
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Guardians of the Throne",
+          "effects": [
+            {
+              "characteristic": "W",
+              "delta": 1
+            },
+            {
+              "usage": "once-per-battle-per-army",
+              "trigger": "attacks-allocated-to-bearer",
+              "invulnerableSave": "3+",
+              "duration": "end-of-phase",
+              "durationBasis": "pinned card states end of phase; signed card states none, so core 01.02.02 gives the same phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

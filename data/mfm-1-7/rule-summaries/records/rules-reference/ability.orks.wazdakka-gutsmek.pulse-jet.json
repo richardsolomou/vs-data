@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.wazdakka-gutsmek.pulse-jet",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Wazdakka Gutsmek",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), as this unit gets **selected to move**, while **[unengaged](vsdata:core-rule/engagement-range)**, it can move with a **pulse jet move** (rules page 121).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Wazdakka Gutsmek",
+          "trigger": {
+            "phase": "movement",
+            "turn": "own",
+            "event": "this-unit-selected-to-move",
+            "condition": "unengaged"
+          },
+          "effects": [
+            {
+              "mayMake": "pulse-jet-move",
+              "rulesReferencePage": 121
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

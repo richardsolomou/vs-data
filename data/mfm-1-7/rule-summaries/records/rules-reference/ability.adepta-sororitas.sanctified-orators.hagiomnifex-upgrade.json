@@ -1,0 +1,525 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.sanctified-orators.hagiomnifex-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Sanctified Orators",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.sanctified-orators"
+    },
+    "summary": "Bearer: an **ADEPTA SORORITAS CHARACTER** model, not a **PENITENT** unit.\n\nOnce per turn, as any phase begins, you can pick one of these for the bearer's unit:\n\n- **Rite of Revelation**: enemy units get +6\" **detection range** while the unit shoots.\n- **Catechism of Raging Fervour**: the unit gets +1\" M.\n- **Sermon of Intolerance**: the unit automatically passes its **[battle-shock rolls](vsdata:core-rule/battle-shock)**.\n- **Chorus of Repudiation**: attacks against the unit get -1 to [Wound](vsdata:core-rule/wound-rolls) if their S is greater than the unit's T.\n- **Psalm of Righteous Smiting**: the unit's attacks get +1 S.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 25,
+          "perRoster": 3,
+          "outsideLimit": true,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CHARACTER"
+                ],
+                "factionKeywords": [
+                  "ADEPTA SORORITAS"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "PENITENT"
+            ],
+            "nonCharacters": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "options": {
+          "offered": [
+            "abilities"
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Psalm of Righteous Smiting",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Chorus of Repudiation",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Catechism of Raging Fervour",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Psalm of Righteous Smiting",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "strength",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Chorus of Repudiation",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "condition": "stronger",
+                        "rolls": {
+                          "woundModifier": -1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Psalm of Righteous Smiting",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Chorus of Repudiation",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Catechism of Raging Fervour",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Psalm of Righteous Smiting",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "characteristic": {
+                          "name": "strength",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Chorus of Repudiation",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "condition": "stronger",
+                        "rolls": {
+                          "woundModifier": -1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Psalm of Righteous Smiting",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Chorus of Repudiation",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Catechism of Raging Fervour",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Psalm of Righteous Smiting",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "strength",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Chorus of Repudiation",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "condition": "stronger",
+                        "rolls": {
+                          "woundModifier": -1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Catechism of Raging Fervour": "The bearer's unit gets +1\" M.",
+            "Chorus of Repudiation": "Attacks against the bearer's unit whose S is greater than its T get -1 to Wound.",
+            "Psalm of Righteous Smiting": "Attacks by the bearer's unit get +1 S."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement-upgrade",
+          "detachment": "Sanctified Orators",
+          "usage": {
+            "limit": "once-per-turn-per-unit",
+            "trigger": "start-of-any-phase",
+            "choose": 1,
+            "duration": "that-phase",
+            "durationBasis": "core 01.02.02 persisting rules effects"
+          },
+          "modes": {
+            "Rite of Revelation": {
+              "while": "this-unit-shooting",
+              "recipient": "enemy-units",
+              "detectionRangeInches": 6
+            },
+            "Sermon of Intolerance": {
+              "recipient": "this-unit",
+              "battleShock": "auto-pass"
+            },
+            "Catechism of Raging Fervour": {
+              "recipient": "this-unit",
+              "moveInches": 1
+            },
+            "Psalm of Righteous Smiting": {
+              "recipient": "this-unit-attacks",
+              "strength": 1
+            },
+            "Chorus of Repudiation": {
+              "recipient": "attacks-targeting-this-unit",
+              "condition": "attack-S-greater-than-unit-T",
+              "woundRoll": -1
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-card",
+  "id": "chapter-approved-2026-2027.surveil-the-foe",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "primary",
+    "summary": "Whenever a friendly unit finishes moving, check the **[objective](vsdata:core-rule/objectives)** it ended in range of for the **opponent’s operation** markers. Remove all of their **operation markers** there from play.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "timing": "each-end-of-move",
+          "actor": "mission-player",
+          "triggerUnit": {
+            "side": "friendly"
+          },
+          "selector": {
+            "kind": "objective",
+            "withinRangeOf": "moving-unit",
+            "count": 1,
+            "requiresMarkers": {
+              "owner": "opponent",
+              "minimum": 1
+            }
+          },
+          "effect": {
+            "kind": "remove-operation-markers",
+            "source": "selected-objective",
+            "owner": "opponent",
+            "count": "all-matching",
+            "destination": "off-battlefield"
+          }
+        }
+      }
+    }
+  }
+}

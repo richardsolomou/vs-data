@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.grizzled-company.laud-hailer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "9",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=9"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Grizzled Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.grizzled-company"
+    },
+    "summary": "Bearer: an **ASTRA MILITARUM OFFICER** model.\n\nThe bearer can give [Orders](vsdata:ability/astra-militarum.voice-of-command) to units up to 12\" from it, instead of up to 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "9",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=9"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "OFFICER"
+                ],
+                "factionKeywords": [
+                  "ASTRA MILITARUM"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "candidate Order recipient",
+              "actor": "bearer OFFICER",
+              "trigger": "each Order recipient selection",
+              "fromInches": 6,
+              "toInches": 12,
+              "kind": "replace-range"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

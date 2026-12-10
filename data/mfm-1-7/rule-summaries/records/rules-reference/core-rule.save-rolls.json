@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "save-rolls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "19",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=19"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "05. Attack Sequence",
+    "ruleNumber": "05.03",
+    "order": 98,
+    "anchor": "05.03",
+    "summary": "The opposing player resolves 3 steps:\n\n1. Create Groups: split the target unit's models into groups.\n2. Allocation Order: fix the sequence in which groups take attacks.\n3. Make Save Rolls: roll 1 D6 per wounding attack, as its **save roll**.\n\nGroups are formed as often as needed:\n\n- each **CHARACTER** model is its own group\n- all other models sharing W, Sv and InSv form 1 group\n\nThe order fixed in step 2 must meet all of these:\n\n- a non-**CHARACTER** group containing a wounded model goes first\n- every non-**CHARACTER** group comes before every **CHARACTER** group\n- **CHARACTER** groups with a wounded model come before **CHARACTER** groups with none",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "19",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=19"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-step",
+          "ruleNumber": "05.03",
+          "actor": "opposing-player",
+          "steps": [
+            {
+              "order": 1,
+              "name": "Create Groups",
+              "groups": [
+                "one-per-CHARACTER-model",
+                "others-by-identical-W-Sv-InSv"
+              ]
+            },
+            {
+              "order": 2,
+              "name": "Allocation Order",
+              "applyAll": [
+                "wounded-non-CHARACTER-group-first",
+                "CHARACTER-groups-after-all-non-CHARACTER-groups",
+                "wounded-CHARACTER-groups-before-unwounded-CHARACTER-groups"
+              ]
+            },
+            {
+              "order": 3,
+              "name": "Make Save Rolls",
+              "dicePerWoundingAttack": 1,
+              "diceSides": 6
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.bondsman",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "Some of your **IMPERIAL KNIGHTS** models carry a Bondsman ability. In [your Command phase](vsdata:core-rule/command-phase), any number of them can use it. For each model using it, pick an **ARMIGER** model of yours up to 12\" from it that no Bondsman ability already affects. The ability then affects that **ARMIGER** model until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "grant-datasheet-effect",
+          "timing": {
+            "phase": "command",
+            "owner": "self"
+          },
+          "optional": true,
+          "caster": {
+            "owner": "friendly",
+            "faction": "IMPERIAL KNIGHTS",
+            "selectionLimit": "one-or-more",
+            "requiresBondsmanAbility": true
+          },
+          "recipient": {
+            "owner": "friendly",
+            "keyword": "ARMIGER",
+            "scope": "model",
+            "count": 1,
+            "distance": 12,
+            "excludesAlreadyAffected": true
+          },
+          "appliesTo": "recipient",
+          "expires": {
+            "time": "start",
+            "phase": "command",
+            "owner": "self",
+            "occurrence": "next"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

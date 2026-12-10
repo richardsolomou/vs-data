@@ -1,0 +1,150 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.hallowed-conclave.unending-fidelity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hallowed Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.hallowed-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.",
+      "target": "A **GREY KNIGHTS INFANTRY** unit of yours that any of those attacks target.",
+      "effect": "Whenever a model of the unit that is yet to shoot or fight in this phase is **destroyed**, roll a D6. On a 4+, leave the model on the battlefield; once the attacking unit has made all its attacks, the model can shoot or fight, and then you remove it. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.\n\n**Target:** A **GREY KNIGHTS INFANTRY** unit of yours that any of those attacks target.\n\n**Effect:** Whenever a model of the unit that is yet to shoot or fight in this phase is **destroyed**, roll a D6. On a 4+, leave the model on the battlefield; once the attacking unit has made all its attacks, the model can shoot or fight, and then you remove it. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hallowed Conclave",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "after": "enemy-unit-selects-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ],
+            "condition": "targeted-by-at-least-one-attack-of-triggering-unit"
+          },
+          "effects": [
+            {
+              "action": "roll-for-post-destruction-activation",
+              "recipient": "each-destroyed-model-in-chosen-unit",
+              "die": "D6",
+              "threshold": "4+",
+              "condition": "model-has-not-shot-or-fought-this-phase",
+              "duration": "through-phase-end",
+              "onPass": {
+                "keepInPlay": true,
+                "optionalChoices": [
+                  "shoot",
+                  "fight"
+                ],
+                "after": "attacking-unit-finishes-attacks",
+                "removeAfter": true
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

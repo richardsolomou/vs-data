@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpmeld-pact.deranged-ferocity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpmeld Pact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpmeld-pact"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **TZEENTCH MUTANT** units is **selected to fight**.",
+      "target": "That **TZEENTCH MUTANT** unit.",
+      "effect": "For each model in the unit, these apply for the rest of the phase: its [pile-in moves](vsdata:core-rule/pile-in-move) and [consolidation moves](vsdata:core-rule/consolidation-move) can go up to 6\" rather than up to 3\"; it is **eligible to fight** if it is up to 3\" from an enemy model; and it can target an enemy unit that is up to 3\" from it and in [Engagement Range](vsdata:core-rule/engagement-range) of its unit."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **TZEENTCH MUTANT** units is **selected to fight**.\n\n**Target:** That **TZEENTCH MUTANT** unit.\n\n**Effect:** For each model in the unit, these apply for the rest of the phase: its [pile-in moves](vsdata:core-rule/pile-in-move) and [consolidation moves](vsdata:core-rule/consolidation-move) can go up to 6\" rather than up to 3\"; it is **eligible to fight** if it is up to 3\" from an enemy model; and it can target an enemy unit that is up to 3\" from it and in [Engagement Range](vsdata:core-rule/engagement-range) of its unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "TZEENTCH",
+              "MUTANT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Warpmeld Pact",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-unit-selected-to-fight",
+            "keywordsAll": [
+              "TZEENTCH",
+              "MUTANT"
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "sameAs": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "pile-in-and-consolidation-distance",
+              "maxInches": 6,
+              "replaces": 3
+            },
+            {
+              "kind": "fight-eligibility",
+              "modelsWithinInchesOfEnemyModel": 3
+            },
+            {
+              "kind": "target-restriction",
+              "enemyWithinInchesOfModel": 3,
+              "enemyInEngagementRangeOfUnit": true
+            }
+          ],
+          "expires": "end-of-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ]
+      }
+    }
+  }
+}

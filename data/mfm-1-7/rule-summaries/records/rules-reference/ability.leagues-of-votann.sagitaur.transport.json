@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.sagitaur.transport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sagitaur",
+    "summary": "This model can carry up to 6 models, all **LEAGUES OF VOTANN INFANTRY**, but no **ARTILLERY**, **EXOARMOUR**, **EXOFRAME** or **IRONKIN STEELJACKS** models.\n\nAs the step in which you Declare Battle Formations begins, you can pick a **HEARTHKYN WARRIORS** unit of yours that has never been split, and divide it into 2 units as near equal in size as possible, noting which models form each. Then:\n\n- one of the 2 must begin the battle embarked in this **TRANSPORT**\n- the remaining one can begin embarked in another **TRANSPORT**, or be deployed on its own",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "splitsUnit": {
+            "selectors": [
+              "HEARTHKYN WARRIORS"
+            ],
+            "unsplitOnly": true
+          }
+        },
+        "detail": {
+          "transport": {
+            "capacity": {
+              "models": 6,
+              "keywordsAny": [
+                "LEAGUES OF VOTANN INFANTRY"
+              ]
+            },
+            "excludedKeywords": [
+              "ARTILLERY",
+              "EXOARMOUR",
+              "EXOFRAME",
+              "IRONKIN STEELJACKS"
+            ]
+          },
+          "splitUnit": {
+            "when": "start of the Declare Battle Formations step",
+            "optional": true,
+            "count": 1,
+            "unitsAny": [
+              "HEARTHKYN WARRIORS"
+            ],
+            "into": 2,
+            "sizes": "as equal as possible",
+            "recordModels": true,
+            "embarked": {
+              "oneMustStartEmbarkedIn": "this model",
+              "otherMay": [
+                "start embarked in another TRANSPORT",
+                "be deployed as a separate unit"
+              ]
+            },
+            "notAlreadySplit": true
+          }
+        }
+      }
+    }
+  }
+}

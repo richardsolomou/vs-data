@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.tactical-missions.dominatus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer Dominatus Event Companion, Version 1.1",
+    "page": "2",
+    "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_warhammer_dominatus_event_companion-qltehqtely-atbn2qffac.pdf#page=2"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Dominatus Event Companion",
+    "order": 160,
+    "anchor": "tactical-missions-4",
+    "summary": "If you use Tactical Missions, your Secondary Mission deck is shuffled and kept face down. Then:\n\n- As your [Command phase](vsdata:core-rule/command-phase) begins, draw 2 cards face up; they are your active missions.\n- Once per battle, as your [Command phase](vsdata:core-rule/command-phase) ends, you can spend 1 CP to discard 1 active card and draw a new one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer Dominatus Event Companion, Version 1.1",
+        "page": "2",
+        "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_warhammer_dominatus_event_companion-qltehqtely-atbn2qffac.pdf#page=2"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "requires": "Tactical Missions",
+          "actor": "player",
+          "setup": {
+            "shuffle": true,
+            "deckFaceDown": true
+          },
+          "draw": {
+            "timing": "own Command phase begins",
+            "count": 2,
+            "faceUp": true,
+            "becomeActive": true
+          },
+          "exchange": {
+            "timing": "own Command phase ends",
+            "maxUsesPerBattle": 1,
+            "cpCost": 1,
+            "discard": 1,
+            "discardFrom": "active Secondary Mission cards",
+            "draw": 1
+          }
+        }
+      }
+    }
+  }
+}

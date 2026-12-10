@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-xenos-alien-hunters.rapid-tactical-relocation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ordo Xenos, Alien Hunters",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-xenos-alien-hunters"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **INQUISITOR** or **DEATHWATCH INFANTRY** unit of yours.",
+      "effect": "Take the unit off the battlefield. In [your next Movement phase](vsdata:core-rule/movement-phase), at its Reinforcements step, set the unit up wherever you like on the battlefield, more than 8\" horizontally from every enemy model.",
+      "restrictions": "A unit in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit cannot be targeted."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **INQUISITOR** or **DEATHWATCH INFANTRY** unit of yours.\n\n**Effect:** Take the unit off the battlefield. In [your next Movement phase](vsdata:core-rule/movement-phase), at its Reinforcements step, set the unit up wherever you like on the battlefield, more than 8\" horizontally from every enemy model.\n\n**Restrictions:** A unit in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit cannot be targeted.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Ordo Xenos, Alien Hunters",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "opponent"
+              }
+            ],
+            "at": "phase-end"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [],
+            "anyOf": [
+              [
+                "INQUISITOR"
+              ],
+              [
+                "DEATHWATCH",
+                "INFANTRY"
+              ]
+            ],
+            "noneWithin": "engagement-range-of-enemy-units"
+          },
+          "effects": [
+            {
+              "action": "remove-from-battlefield",
+              "recipient": "chosen-unit"
+            },
+            {
+              "action": "set-up-on-battlefield",
+              "recipient": "chosen-unit",
+              "at": "own-next-movement-reinforcements-step",
+              "distanceFromEnemyModels": {
+                "axis": "horizontal",
+                "comparison": "greater-than",
+                "inches": 8
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

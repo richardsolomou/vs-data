@@ -1,0 +1,182 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.pantheon-of-woe.molecular-erosion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Pantheon of Woe",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.pantheon-of-woe"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **NECRONS MONSTER** unit of yours.",
+      "effect": "Pick an enemy unit that is unravelling and **visible** to the unit. That enemy unit has to make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the result, and takes D3+1 [mortal wounds](vsdata:core-rule/mortal-wounds) if it fails.",
+      "restrictions": "This Stratagem can be used only once per battle round."
+    },
+    "summary": "**When:** [Either player's Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **NECRONS MONSTER** unit of yours.\n\n**Effect:** Pick an enemy unit that is unravelling and **visible** to the unit. That enemy unit has to make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the result, and takes D3+1 [mortal wounds](vsdata:core-rule/mortal-wounds) if it fails.\n\n**Restrictions:** This Stratagem can be used only once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS",
+              "MONSTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "NECRONS MONSTER"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Pantheon of Woe",
+          "when": [
+            {
+              "phase": "command",
+              "turn": "either"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS",
+              "MONSTER"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "force-battle-shock-test",
+              "on": {
+                "side": "enemy",
+                "count": 1,
+                "condition": [
+                  "unravelling",
+                  "visible-to-your-unit"
+                ]
+              },
+              "resultModifier": -1,
+              "onFail": {
+                "mortalWounds": "D3+1"
+              },
+              "magnitude": 1
+            }
+          ],
+          "restrictions": [
+            "once-per-battle-round"
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.wreckas.grab-it",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Wreckas",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.wreckas"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **BREAKA BOYZ**, **FLASH GITZ** or **TANKBUSTAS** units has shot while unengaged.",
+      "target": "That same **BREAKA BOYZ**, **FLASH GITZ** or **TANKBUSTAS** unit.",
+      "effect": "The unit can move up to 6\" as a normal move, ending in range of an objective. It cannot declare a charge, and cannot embark within a **TRANSPORT**, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **BREAKA BOYZ**, **FLASH GITZ** or **TANKBUSTAS** units has shot while unengaged.\n\n**Target:** That same **BREAKA BOYZ**, **FLASH GITZ** or **TANKBUSTAS** unit.\n\n**Effect:** The unit can move up to 6\" as a normal move, ending in range of an objective. It cannot declare a charge, and cannot embark within a **TRANSPORT**, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BREAKA BOYZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "FLASH GITZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "TANKBUSTAS"
+                ]
+              }
+            ],
+            "conditions": [
+              "unengaged"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unengaged-unit-has-shot"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "BREAKA BOYZ",
+              "FLASH GITZ",
+              "TANKBUSTAS"
+            ],
+            "keywordMatch": "any"
+          },
+          "effects": [
+            {
+              "action": "normal-move",
+              "maxDistance": {
+                "unit": "inch",
+                "amount": 6
+              },
+              "mustEnd": "within-range-of-objective"
+            },
+            {
+              "action": "restrict",
+              "cannot": [
+                "declare-charge",
+                "embark-transport"
+              ],
+              "duration": "end-of-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

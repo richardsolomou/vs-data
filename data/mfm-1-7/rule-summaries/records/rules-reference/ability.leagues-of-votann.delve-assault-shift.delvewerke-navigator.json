@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.delve-assault-shift.delvewerke-navigator",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Dêlve Assault Shift",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.delve-assault-shift"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nIn [your Movement phase](vsdata:core-rule/movement-phase), during its Reinforcements step, the bearer can pick a **CTHONIAN BESERKS** unit of yours **visible** to it and spend as many YP as you like, to return a **destroyed** model, other than a **CHARACTER** model, to that unit, and another for every 2YP spent.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Dêlve Assault Shift",
+          "trigger": {
+            "turn": "own",
+            "phase": "movement",
+            "step": "reinforcements"
+          },
+          "target": {
+            "side": "friendly",
+            "keywordsAll": [
+              "CTHONIAN BESERKS"
+            ],
+            "visibleToBearer": true,
+            "count": 1
+          },
+          "cost": {
+            "resource": "YP",
+            "amount": "any"
+          },
+          "effect": {
+            "returnModels": {
+              "base": 1,
+              "additionalPer": {
+                "yp": 2,
+                "upTo": 1
+              },
+              "excludedKeywords": [
+                "CHARACTER"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

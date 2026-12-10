@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "epic-challenge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.03",
+    "order": 198,
+    "anchor": "15.03",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.epic-challenge"
+    },
+    "summary": "Spend 1 CP right after one of your **CHARACTER** units is picked to fight in the [Fight phase](vsdata:core-rule/fight-phase); it is the target. Pick 1 **CHARACTER** model in it: its melee weapons have **[[PRECISION]](vsdata:weapon-ability/precision)** until the phase ends. Like any Stratagem, it can be used only [once in a phase](vsdata:core-rule/using-stratagems).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "category": "Core Stratagem",
+          "when": {
+            "turn": null,
+            "phase": "fight",
+            "point": "just-after-selected-to-fight",
+            "subjectKeywords": [
+              "CHARACTER"
+            ]
+          },
+          "target": {
+            "count": 1,
+            "subject": "the-selected-unit",
+            "requiredKeywords": [
+              "CHARACTER"
+            ]
+          },
+          "effect": {
+            "select": {
+              "level": "model",
+              "count": 1,
+              "requiredKeywords": [
+                "CHARACTER"
+              ]
+            },
+            "grant": {
+              "weaponAbility": "PRECISION",
+              "rule": "24.28",
+              "weapons": "melee"
+            },
+            "duration": "end-of-phase"
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          },
+          "cost": {
+            "cp": 1
+          }
+        }
+      }
+    }
+  }
+}

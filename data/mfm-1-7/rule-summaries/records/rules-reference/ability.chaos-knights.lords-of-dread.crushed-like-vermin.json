@@ -1,0 +1,147 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.crushed-like-vermin",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **CHAOS KNIGHTS CHARACTER** units ends a **[normal move](vsdata:core-rule/normal-move)**.",
+      "target": "That same **CHAOS KNIGHTS CHARACTER** unit.",
+      "effect": "Pick an enemy unit, other than **MONSTERS** and **VEHICLES**, that the unit passed over in that move, and roll 6D6. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+. If any of its models are **destroyed** this way, it takes a [Battle-shock test](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **CHAOS KNIGHTS CHARACTER** units ends a **[normal move](vsdata:core-rule/normal-move)**.\n\n**Target:** That same **CHAOS KNIGHTS CHARACTER** unit.\n\n**Effect:** Pick an enemy unit, other than **MONSTERS** and **VEHICLES**, that the unit passed over in that move, and roll 6D6. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+. If any of its models are **destroyed** this way, it takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "immediately-after-friendly-normal-move"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "CHAOS KNIGHTS CHARACTER"
+            ],
+            "binding": "unit-that-moved"
+          },
+          "effects": [
+            {
+              "action": "inflict-mortal-wounds",
+              "recipient": "selected-enemy-unit",
+              "minimumRoll": 4,
+              "mortalWoundsPerSuccess": 1,
+              "roll": {
+                "kind": "die",
+                "sides": 6,
+                "count": 6
+              },
+              "actor": "target-unit",
+              "selectRecipient": {
+                "owner": "opponent",
+                "entity": "unit",
+                "count": 1,
+                "movedOverBy": "target-unit",
+                "excludingKeywords": [
+                  "MONSTERS",
+                  "VEHICLES"
+                ]
+              }
+            },
+            {
+              "action": "force-battle-shock-test",
+              "recipient": "selected-enemy-unit",
+              "condition": "at-least-one-model-in-that-unit-destroyed-by-these-mortal-wounds"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.paragons-of-putrescence.host-of-the-hybridised-pox",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Paragons of Putrescence",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.paragons-of-putrescence"
+    },
+    "summary": "Bearer: a **DEATH GUARD INFANTRY** model.\n\nOnce per battle, for your whole army, you can pick a **Plague** from **[Nurgle’s Gift](vsdata:ability/death-guard.nurgles-gift-aura)** in Codex: Death Guard as part of [your Command phase](vsdata:core-rule/command-phase). Enemy units in the **Contagion Range** of the bearer's unit get that Plague's effect on top of the Plague your army picked, for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "DEATH GUARD"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Paragons of Putrescence",
+            "points": 40,
+            "eligibility": {
+              "keywordsAll": [
+                "DEATH GUARD",
+                "INFANTRY"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "extra-plague",
+                "usage": "once per battle, per army",
+                "when": {
+                  "phase": "command",
+                  "turn": "own"
+                },
+                "optional": true,
+                "select": "one Plague listed in Nurgle's Gift (Codex: Death Guard)",
+                "affects": "enemy units within Contagion Range of the bearer's unit",
+                "inAdditionTo": "your army's chosen Plague",
+                "duration": "end-of-battle"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "death-guard.nurgles-gift-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.drop-pod.deployment-complete",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Drop Pod",
+    "summary": "Once this unit has been set up and every unit embarked within it has [disembarked](vsdata:core-rule/disembarking), no unit can [embark](vsdata:core-rule/embarking) within it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "allOf": [
+              "this-unit-set-up",
+              "all-units-embarked-at-setup-have-disembarked"
+            ]
+          },
+          "duration": "remainder-of-battle",
+          "effect": {
+            "subject": "any-unit",
+            "kind": "prohibit-embarking-in-source-unit"
+          }
+        }
+      }
+    }
+  }
+}

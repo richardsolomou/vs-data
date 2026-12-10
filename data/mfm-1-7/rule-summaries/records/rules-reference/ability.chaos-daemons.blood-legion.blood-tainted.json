@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.blood-legion.blood-tainted",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.0",
+    "page": "123",
+    "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_chaos_daemons-kisvudjypt-uzk9pla0dk.pdf#page=123"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Blood Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.blood-legion"
+    },
+    "summary": "As each phase ends, if one of your **LEGIONES DAEMONICA KHORNE** units destroyed an enemy unit in it that was in an [objective marker](vsdata:core-rule/objectives)'s range as the phase began, and your unit has the higher [Level of Control](vsdata:core-rule/level-of-control) at that marker, the marker stays under your control until a phase ends with your opponent ahead of you in Level of Control there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.0",
+        "page": "123",
+        "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_chaos_daemons-kisvudjypt-uzk9pla0dk.pdf#page=123"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            },
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "phase-end",
+            "destruction": {
+              "event": "destroy-unit",
+              "during": "ending-phase",
+              "recipient": {
+                "side": "enemy",
+                "type": "unit"
+              },
+              "actor": {
+                "side": "own-army",
+                "type": "unit",
+                "allKeywords": [
+                  "LEGIONES DAEMONICA",
+                  "KHORNE"
+                ]
+              }
+            }
+          },
+          "markerCondition": {
+            "relationship": "within-objective-range",
+            "reference": "destroyed-enemy-unit",
+            "at": "start-of-ending-phase"
+          },
+          "controlCondition": {
+            "subject": "destroying-friendly-unit",
+            "metric": "level-of-control",
+            "comparison": "strictly-higher",
+            "at": "ending-phase-end",
+            "objective": "qualified-marker"
+          },
+          "effect": {
+            "type": "retain-objective-control",
+            "owner": "army-of-destroying-unit",
+            "objective": "qualified-marker"
+          },
+          "expiry": {
+            "event": "phase-end",
+            "comparison": {
+              "left": "opponent-level-of-control",
+              "operator": ">",
+              "right": "own-level-of-control",
+              "objective": "same-marker"
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

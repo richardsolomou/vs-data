@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthguard-covenant.high-kahl",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hearthguard Covenant",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthguard-covenant"
+    },
+    "summary": "Bearer: a **KÂHL** model.\n\nIn [either player's Fight phase](vsdata:core-rule/fight-phase), whenever a model in the bearer's unit is **destroyed** before the unit has been **selected to fight** in the phase, roll a D6. On a 4+, leave that model on the battlefield until the unit has fought or the phase ends, whichever comes first; then remove it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KÂHL"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            },
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "enhancement": {
+            "detachment": "Hearthguard Covenant",
+            "points": 30,
+            "eligibility": {
+              "keywordsAll": [
+                "KÂHL"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "delayed-removal",
+                "phase": "fight",
+                "trigger": "model in the bearer's unit destroyed",
+                "condition": "unit not yet selected to fight this phase",
+                "roll": "D6",
+                "success": "4+",
+                "removedAt": "once this unit has fought, or when the phase ends if that is sooner"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

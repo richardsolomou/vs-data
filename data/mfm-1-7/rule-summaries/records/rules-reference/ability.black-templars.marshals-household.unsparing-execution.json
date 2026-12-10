@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.marshals-household.unsparing-execution",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Marshal's Household",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.marshals-household"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of one of your **SWORD BRETHREN SQUAD** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That **SWORD BRETHREN SQUAD**.",
+      "effect": "An enemy unit picked for a fall-back move while in Engagement Range of the unit has to fall back in **[desperate escape](vsdata:core-rule/desperate-escape-2)** mode. If it is **battle-shocked**, it gets -1 to its [hazard rolls](vsdata:core-rule/hazard-rolls) for that move."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of one of your **SWORD BRETHREN SQUAD** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **SWORD BRETHREN SQUAD**.\n\n**Effect:** An enemy unit picked for a fall-back move while in Engagement Range of the unit has to fall back in **[desperate escape](vsdata:core-rule/desperate-escape-2)** mode. If it is **battle-shocked**, it gets -1 to its [hazard rolls](vsdata:core-rule/hazard-rolls) for that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "SWORD BRETHREN SQUAD"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Marshal's Household",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-selected-to-fall-back-while-engaged-with-target"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "SWORD BRETHREN SQUAD"
+            ],
+            "engagedWith": "triggering-enemy-unit"
+          },
+          "effects": [
+            {
+              "kind": "force-fall-back-mode",
+              "subject": "each enemy unit engaged with the target that is selected to make a fall-back move",
+              "mode": "desperate-escape",
+              "expires": "end-of-phase",
+              "durationBasis": "core 01.02.02 persisting rules effects"
+            },
+            {
+              "kind": "roll-modifier",
+              "roll": "hazard",
+              "delta": -1,
+              "magnitude": 1,
+              "subject": "each such enemy unit",
+              "condition": "that enemy unit is battle-shocked",
+              "expires": "end-of-phase",
+              "durationBasis": "core 01.02.02 persisting rules effects"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

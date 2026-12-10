@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.neurotyrant.neuroloids",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Neurotyrant",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), this model can pick up to 2 **TYRANIDS** units of yours up to 18\" from its unit. Those units always count as in your army's [Synapse Range](vsdata:ability/tyranids.synapse) until [your next Command phase](vsdata:core-rule/command-phase).\n\nYou can put a Neuroloid token beside each picked unit as a reminder.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Neurotyrant",
+          "trigger": {
+            "phase": "command",
+            "turn": "own"
+          },
+          "select": {
+            "maxUnits": 2,
+            "side": "friendly",
+            "keywordsAll": [
+              "TYRANIDS"
+            ],
+            "withinInchesOfThisModelUnit": 18
+          },
+          "effects": [
+            {
+              "countAsWithin": "synapse-range",
+              "duration": "start-of-your-next-command-phase"
+            }
+          ],
+          "designerNote": "mark with a Neuroloid token"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.synapse"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

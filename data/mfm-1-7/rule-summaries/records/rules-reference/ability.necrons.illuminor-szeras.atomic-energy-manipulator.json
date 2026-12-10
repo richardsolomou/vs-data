@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.illuminor-szeras.atomic-energy-manipulator",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Illuminor Szeras",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if this model has destroyed any models in the phase, its [Mechanical Augmentation](vsdata:ability/necrons.illuminor-szeras.mechanical-augmentation) ability gets +3\" range for the rest of the battle, but never beyond 12\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "datasheet-model",
+          "trigger": {
+            "phase": "Fight",
+            "turnOwner": "either",
+            "edge": "end"
+          },
+          "condition": {
+            "modelsDestroyedBySourceModelThisPhaseAtLeast": 1
+          },
+          "effect": {
+            "recipient": "source-model Mechanical Augmentation",
+            "rangeIncreaseInches": 3,
+            "resultingRangeMaximumInches": 12,
+            "expires": "battle end"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.illuminor-szeras.mechanical-augmentation"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

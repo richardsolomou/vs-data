@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.celestian-insidiants.denuncia-oratory",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Celestian Insidiants",
+    "summary": "Whenever the quarry of the bearer's unit is **destroyed**, you can pick another enemy unit to become its quarry, as [Virtue of Intolerance](vsdata:ability/adepta-sororitas.celestian-insidiants.virtue-of-intolerance) describes.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "event": "destroyed",
+            "subject": "bearer-quarry"
+          },
+          "optional": true,
+          "effect": {
+            "select": 1,
+            "eligibleUnit": "unit-in-opponent-army",
+            "ruleId": "ability:adepta-sororitas.celestian-insidiants.virtue-of-intolerance",
+            "kind": "replace-quarry"
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "adepta-sororitas.celestian-insidiants.denuncia-oratory"
+      }
+    ]
+  }
+}

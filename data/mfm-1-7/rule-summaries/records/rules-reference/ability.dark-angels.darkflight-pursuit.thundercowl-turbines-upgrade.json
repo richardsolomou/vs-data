@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.darkflight-pursuit.thundercowl-turbines-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Darkflight Pursuit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "dark-angels.darkflight-pursuit"
+    },
+    "summary": "Bearer: a **RAVENWING FLY** or **MOUNTED** unit (Upgrade).\n\nThe bearer can make its **[ingress move](vsdata:core-rule/ingress-move)** as early as [your first Movement phase](vsdata:core-rule/movement-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 15,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "FLY",
+                  "RAVENWING"
+                ]
+              },
+              {
+                "keywords": [
+                  "MOUNTED",
+                  "RAVENWING"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own",
+              "firstRoundOnly": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Darkflight Pursuit",
+          "effects": [
+            {
+              "kind": "ingress-move",
+              "window": {
+                "phase": "movement",
+                "turn": "own",
+                "which": "first"
+              },
+              "optional": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

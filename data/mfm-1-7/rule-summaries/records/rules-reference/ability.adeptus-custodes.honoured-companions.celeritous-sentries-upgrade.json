@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.honoured-companions.celeritous-sentries-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Honoured Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.honoured-companions"
+    },
+    "summary": "Bearer: a **TRUSTED SENTINEL** unit (Upgrade).\n\nOnce per phase for each unit, you can use the [Heroic Intervention](vsdata:ability/core.heroic-intervention) Stratagem on the bearer, whatever other uses it has had in the phase. That use then:\n\n- costs 1CP less\n- does not stop the Stratagem being used on other units in the phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 15,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TRUSTED SENTINEL"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Honoured Companions",
+          "limit": "once-per-phase-per-unit",
+          "effects": [
+            {
+              "stratagem": "Heroic Intervention",
+              "target": "this-unit",
+              "ignoresEarlierUsesThisPhase": true,
+              "cpCostChange": {
+                "operation": "subtract",
+                "value": 1
+              },
+              "doesNotBlockUsesOnOtherUnitsThisPhase": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.unstable-energies",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "Each **ORKS PSYKER** unit with this ability gets its **psyker level**, 1 or more, from its abilities, and every **psychic ability** gets its **psychic level**, 1 or more, from its name.\n\nWithin a single [battle round](vsdata:core-rule/the-battle-round), an **ORKS PSYKER** unit of yours can use [psychic abilities](vsdata:core-rule/psychic-abilities) whose psychic levels add up to at most its psyker level. For example, a psyker level 3 unit could use:\n\n- 3 abilities of psychic level 1\n- an ability of psychic level 1 plus another of psychic level 2\n- an ability of psychic level 3",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          },
+          {
+            "kind": "core-rule",
+            "id": "the-battle-round"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "psychic"
+          }
+        ],
+        "detail": {
+          "kind": "per-unit-ability-budget",
+          "subject": {
+            "owner": "friendly",
+            "keywordsAll": [
+              "Orks",
+              "Psyker"
+            ]
+          },
+          "timing": "battle-round",
+          "optional": true,
+          "initialResourceAward": false,
+          "capFrom": "unit-psyker-level",
+          "chargePerUse": "ability-psychic-level",
+          "comparator": "sum-of-levels-used-at-most-cap",
+          "examples": {
+            "psykerLevel": 3,
+            "allowedCosts": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

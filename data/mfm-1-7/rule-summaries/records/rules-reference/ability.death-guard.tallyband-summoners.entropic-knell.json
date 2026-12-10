@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.tallyband-summoners.entropic-knell",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Tallyband Summoners",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.tallyband-summoners"
+    },
+    "summary": "Bearer: a **GREAT UNCLEAN ONE** model.\n\nDuring [your opponent's Command phase](vsdata:core-rule/command-phase), in its [Battle-shock step](vsdata:core-rule/battle-shock-step), enemy units below their **Starting Strength** up to 6\" from the bearer are each tested for [Battle-shock](vsdata:core-rule/battle-shock), with -1 to that test.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "GREAT UNCLEAN ONE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Tallyband Summoners",
+            "points": 15,
+            "eligibility": {
+              "keywordsAll": [
+                "GREAT UNCLEAN ONE"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "battle-shock-test",
+                "when": "Battle-shock step of your opponent's Command phase",
+                "affects": "each enemy unit within 6 inches of the bearer that is below its Starting Strength",
+                "rangeInches": 6,
+                "modifier": {
+                  "op": "subtract",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

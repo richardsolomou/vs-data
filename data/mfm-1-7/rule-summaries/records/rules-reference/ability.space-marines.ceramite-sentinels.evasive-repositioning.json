@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.ceramite-sentinels.evasive-repositioning",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ceramite Sentinels",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-fists.ceramite-sentinels"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "An **unengaged** **ADEPTUS ASTARTES INFANTRY** or **ADEPTUS ASTARTES MOUNTED** unit of yours that lost a wound to those attacks.",
+      "effect": "The unit can move up to D6\" as a [normal move](vsdata:core-rule/normal-move), or up to D3+3\" instead if it is **entrenched**. It cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** for the rest of the turn."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** An **unengaged** **ADEPTUS ASTARTES INFANTRY** or **ADEPTUS ASTARTES MOUNTED** unit of yours that lost a wound to those attacks.\n\n**Effect:** The unit can move up to D6\" as a [normal move](vsdata:core-rule/normal-move), or up to D3+3\" instead if it is **entrenched**. It cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ADEPTUS ASTARTES",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTUS ASTARTES",
+                  "MOUNTED"
+                ]
+              }
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading's numbered options carry no effects."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Ceramite Sentinels",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponents"
+              }
+            ],
+            "event": "enemy-unit-finishes-shooting",
+            "actor": "triggering-enemy"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "anyKeywords": [
+              "INFANTRY",
+              "MOUNTED"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "minimumWoundsLost": {
+              "count": 1,
+              "to": "triggering-enemy-attacks"
+            }
+          },
+          "effects": [
+            {
+              "action": "normal-move",
+              "actor": "chosen-unit",
+              "optional": true,
+              "maximumInches": "D6",
+              "alternative": {
+                "condition": "entrenched",
+                "maximumInches": "D3+3"
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "action": "prevent-embark",
+              "actor": "chosen-unit",
+              "expires": "end-of-current-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

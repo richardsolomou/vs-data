@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.goliath-rockgrinder.grinding-line-breaker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Goliath Rockgrinder",
+    "summary": "Whenever an enemy unit (other than **MONSTERS** and **VEHICLES**) makes a **[fall-back move](vsdata:core-rule/fall-back)** while in this model's [Engagement Range](vsdata:core-rule/engagement-range), every model in it takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each test if that unit is **[Battle-shocked](vsdata:core-rule/battle-shock)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Goliath Rockgrinder",
+          "trigger": {
+            "event": "enemy-unit-falls-back",
+            "fromEngagementRangeOfThisModel": true,
+            "excludeKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "allModelsTake": "desperate-escape-test"
+            },
+            {
+              "ifBattleShocked": true,
+              "testModifier": {
+                "change": 1,
+                "direction": "decrease"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

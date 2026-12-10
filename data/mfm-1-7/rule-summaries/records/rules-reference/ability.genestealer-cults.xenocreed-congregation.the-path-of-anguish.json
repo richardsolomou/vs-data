@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.xenocreed-congregation.the-path-of-anguish",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Xenocreed Congregation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.xenocreed-congregation"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "An **ACOLYTE HYBRIDS** or **NEOPHYTE HYBRIDS** unit of yours that had any of its models **destroyed** by those attacks.",
+      "effect": "The unit can move up to D6\", but must finish the move as near as it can to the nearest enemy unit (ignoring **AIRCRAFT**). During that move, its models can enter that enemy unit's [Engagement Range](vsdata:core-rule/engagement-range)."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** An **ACOLYTE HYBRIDS** or **NEOPHYTE HYBRIDS** unit of yours that had any of its models **destroyed** by those attacks.\n\n**Effect:** The unit can move up to D6\", but must finish the move as near as it can to the nearest enemy unit (ignoring **AIRCRAFT**). During that move, its models can enter that enemy unit's [Engagement Range](vsdata:core-rule/engagement-range).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ACOLYTE HYBRIDS"
+                ]
+              },
+              {
+                "keywords": [
+                  "NEOPHYTE HYBRIDS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Xenocreed Congregation",
+          "when": {
+            "phase": "shooting",
+            "turn": "opponent",
+            "event": "enemy-unit-has-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "ACOLYTE HYBRIDS",
+              "NEOPHYTE HYBRIDS"
+            ],
+            "condition": "had-models-destroyed-by-those-attacks",
+            "minModelsDestroyed": 1
+          },
+          "effects": [
+            {
+              "move": "D6",
+              "mustEnd": "as-close-as-possible-to-closest-enemy-unit",
+              "excludeKeywords": [
+                "AIRCRAFT"
+              ],
+              "mayEnterEngagementRangeOf": "that-enemy-unit"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

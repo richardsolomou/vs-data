@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.virulent-vectorium.putrid-detonation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Virulent Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.virulent-vectorium"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **DEATH GUARD VEHICLE** or **DEATH GUARD MONSTER** models with **[Deadly Demise](vsdata:core-ability/deadly-demise)** is **destroyed**.",
+      "target": "That model, despite its destruction.",
+      "effect": "The model's Deadly Demise inflicts [mortal wounds](vsdata:core-rule/mortal-wounds) with no D6 roll to see if it does. Any enemy unit this Stratagem inflicts mortal wounds on is Afflicted until your next turn."
+    },
+    "summary": "**When:** Any phase, after one of your **DEATH GUARD VEHICLE** or **DEATH GUARD MONSTER** models with **[Deadly Demise](vsdata:core-ability/deadly-demise)** is **destroyed**.\n\n**Target:** That model, despite its destruction.\n\n**Effect:** The model's Deadly Demise inflicts [mortal wounds](vsdata:core-rule/mortal-wounds) with no D6 roll to see if it does. Any enemy unit this Stratagem inflicts mortal wounds on is Afflicted until your next turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DEATH GUARD",
+                  "VEHICLE"
+                ]
+              },
+              {
+                "keywords": [
+                  "DEATH GUARD",
+                  "MONSTER"
+                ]
+              }
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Virulent Vectorium",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "after": "friendly-model-destroyed"
+          },
+          "target": {
+            "entity": "model",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "DEATH GUARD"
+            ],
+            "anyKeywords": [
+              "VEHICLE",
+              "MONSTER"
+            ],
+            "requiresAbility": "deadly-demise",
+            "eligibleImmediatelyAfterDestruction": true
+          },
+          "effects": [
+            {
+              "action": "resolve-deadly-demise-automatically",
+              "recipient": "destroyed-model",
+              "skipActivationDie": "D6"
+            },
+            {
+              "action": "mark-afflicted",
+              "recipient": "enemy-units-suffering-mortal-wounds-from-this-deadly-demise",
+              "until": "start-of-own-next-turn"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

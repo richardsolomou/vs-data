@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.explorator-maniple.reactive-safeguard",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Explorator Maniple",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.explorator-maniple"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.",
+      "target": "An **ADEPTUS MECHANICUS INFANTRY** unit of yours that the charge targets and that is in range of an Acquisition objective marker of yours, and an **ADEPTUS MECHANICUS TRANSPORT** of yours.",
+      "effect": "The unit can [embark](vsdata:core-rule/embarking) in that **TRANSPORT**.",
+      "restrictions": "Each model in the unit has to be up to 3\" from that **TRANSPORT**, and the **TRANSPORT** must have enough [transport capacity](vsdata:core-rule/transport-capacity) for the whole unit."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.\n\n**Target:** An **ADEPTUS MECHANICUS INFANTRY** unit of yours that the charge targets and that is in range of an Acquisition objective marker of yours, and an **ADEPTUS MECHANICUS TRANSPORT** of yours.\n\n**Effect:** The unit can [embark](vsdata:core-rule/embarking) in that **TRANSPORT**.\n\n**Restrictions:** Each model in the unit has to be up to 3\" from that **TRANSPORT**, and the **TRANSPORT** must have enough [transport capacity](vsdata:core-rule/transport-capacity) for the whole unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": "enemy-declared-charge"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS MECHANICUS",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "turn": "opponent",
+                "phase": "charge"
+              }
+            ],
+            "event": "enemy-unit-declares-charge",
+            "proximity": "immediate"
+          },
+          "target": {
+            "selections": [
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "ADEPTUS MECHANICUS INFANTRY"
+                ],
+                "selection": "trigger-charge-target",
+                "withinRangeOf": "your-acquisition-objective-marker"
+              },
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "ADEPTUS MECHANICUS TRANSPORT"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "embark",
+              "subject": "selected-infantry",
+              "destination": "selected-transport",
+              "optional": true
+            }
+          ],
+          "type": "strategic-ploy",
+          "restrictions": {
+            "all": [
+              {
+                "eachModelWithinInches": 3,
+                "unit": "selected-infantry",
+                "from": "selected-transport"
+              },
+              {
+                "transportCapacityFor": "entire-selected-infantry"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "transport-capacity"
+          }
+        ]
+      }
+    }
+  }
+}

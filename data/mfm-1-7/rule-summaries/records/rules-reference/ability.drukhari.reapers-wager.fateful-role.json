@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.reapers-wager.fateful-role",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Reaper’s Wager",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.reapers-wager"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **DRUKHARI** or **HARLEQUINS** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "Whenever a model in the unit is **destroyed** during the rest of the phase, if it has not fought yet this phase, roll a D6, with +1 to the roll if the unit's side is losing the [wager](vsdata:ability/drukhari.reapers-wager.callous-competition) at that point. On a 4+, the model stays on the battlefield: once the attacking unit finishes its attacks, it can fight, and is then removed."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **DRUKHARI** or **HARLEQUINS** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** Whenever a model in the unit is **destroyed** during the rest of the phase, if it has not fought yet this phase, roll a D6, with +1 to the roll if the unit's side is losing the [wager](vsdata:ability/drukhari.reapers-wager.callous-competition) at that point. On a 4+, the model stays on the battlefield: once the attacking unit finishes its attacks, it can fight, and is then removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DRUKHARI"
+                ]
+              },
+              {
+                "keywords": [
+                  "HARLEQUINS"
+                ]
+              }
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Reaper’s Wager",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "timing": "after-enemy-unit-selects-targets",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "DRUKHARI",
+              "HARLEQUINS"
+            ],
+            "targetedByThatEnemyUnit": true
+          },
+          "effects": [
+            {
+              "trigger": "model-destroyed-before-it-fought-this-phase",
+              "roll": "D6",
+              "add": {
+                "value": 1,
+                "condition": "unit-losing-the-wager"
+              },
+              "threshold": "4+",
+              "onSuccess": {
+                "remainsInPlay": true,
+                "fightsAfter": "attacking-unit-finishes-attacks",
+                "thenRemoved": true
+              }
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.reapers-wager.callous-competition"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

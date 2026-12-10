@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.repulsor.combat-embarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Repulsor",
+    "summary": "During [your opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks its **charge targets**, you can pick 1 **unengaged** **ADEPTUS ASTARTES** unit of yours among them that could embark in this **TRANSPORT**. If all of that unit's models are up to 3\" from this **TRANSPORT**, it can embark in it. The enemy unit can then pick new **charge targets** for its [charge move](vsdata:core-rule/charge-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "Charge",
+            "side": "enemy",
+            "event": "enemy unit selects charge targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keyword": "ADEPTUS ASTARTES",
+            "unengaged": true,
+            "selectedAsChargeTarget": true,
+            "eligibleToEmbarkInOwnerTransport": true
+          },
+          "effect": {
+            "mayEmbarkIfEveryModelWithinInchesOfTransport": 3,
+            "enemyCanReselectTargetsBeforeChargeMove": true
+          }
+        }
+      }
+    }
+  }
+}

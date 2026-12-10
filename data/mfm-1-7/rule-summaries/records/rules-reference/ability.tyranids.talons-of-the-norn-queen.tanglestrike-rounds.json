@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.talons-of-the-norn-queen.tanglestrike-rounds",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Tyranids Faction Pack: Version 1.3",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_tyranids-an12izciwp-np2hnkcsje.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Talons of the Norn Queen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.talons-of-the-norn-queen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **NORN ASSIMILATOR** units has shot.",
+      "target": "That **NORN ASSIMILATOR** unit.",
+      "effect": "Pick an enemy unit that those attacks hit. It is **tethered** until [your next Command phase](vsdata:core-rule/command-phase). A **tethered** unit gets -2\" M."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **NORN ASSIMILATOR** units has shot.\n\n**Target:** That **NORN ASSIMILATOR** unit.\n\n**Effect:** Pick an enemy unit that those attacks hit. It is **tethered** until [your next Command phase](vsdata:core-rule/command-phase). A **tethered** unit gets -2\" M.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Tyranids Faction Pack: Version 1.3",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_tyranids-an12izciwp-np2hnkcsje.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "NORN ASSIMILATOR"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "window": [
+            "your Shooting phase",
+            "after NORN ASSIMILATOR has shot"
+          ],
+          "target": {
+            "unit": "NORN ASSIMILATOR",
+            "binding": "triggering unit"
+          },
+          "effect": {
+            "enemy": {
+              "count": 1,
+              "hitBy": "triggering NORN ASSIMILATOR attacks"
+            },
+            "condition": "Tethered",
+            "moveModifier": {
+              "operation": "subtract",
+              "inches": 2
+            },
+            "expiry": "start of your next Command phase"
+          },
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

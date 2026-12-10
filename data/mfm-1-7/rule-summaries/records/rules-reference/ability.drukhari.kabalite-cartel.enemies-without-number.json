@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.kabalite-cartel.enemies-without-number",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kabalite Cartel",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.kabalite-cartel"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), after you have completed a Contract of [Murderous Agenda](vsdata:ability/drukhari.kabalite-cartel.murderous-agenda).",
+      "target": "An **ARCHON WARLORD** of yours.",
+      "effect": "Pick a new Contract from the [Murderous Agenda](vsdata:ability/drukhari.kabalite-cartel.murderous-agenda) list, even one you completed before. Then pick an enemy unit on the battlefield that fits the new Contract's description. Until you complete that Contract, that enemy unit counts as your Contract unit, and [Murderous Agenda](vsdata:ability/drukhari.kabalite-cartel.murderous-agenda) applies as usual."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), after you have completed a Contract of [Murderous Agenda](vsdata:ability/drukhari.kabalite-cartel.murderous-agenda).\n\n**Target:** An **ARCHON WARLORD** of yours.\n\n**Effect:** Pick a new Contract from the [Murderous Agenda](vsdata:ability/drukhari.kabalite-cartel.murderous-agenda) list, even one you completed before. Then pick an enemy unit on the battlefield that fits the new Contract's description. Until you complete that Contract, that enemy unit counts as your Contract unit, and [Murderous Agenda](vsdata:ability/drukhari.kabalite-cartel.murderous-agenda) applies as usual.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which attacks or targets get another rule's bonus, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Kabalite Cartel",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "after": "murderous-agenda-contract-completed"
+          },
+          "target": {
+            "entity": "model",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "ARCHON"
+            ],
+            "condition": "own-warlord"
+          },
+          "effects": [
+            {
+              "action": "select-contract",
+              "rule": "murderous-agenda",
+              "allowPreviouslyCompleted": true
+            },
+            {
+              "action": "select-contract-target",
+              "entity": "unit",
+              "controller": "opponent",
+              "onBattlefield": true,
+              "mustMatch": "selected-contract-description"
+            },
+            {
+              "action": "apply-detachment-rule-normally",
+              "rule": "murderous-agenda",
+              "until": "new-contract-completed"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.kabalite-cartel.murderous-agenda"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

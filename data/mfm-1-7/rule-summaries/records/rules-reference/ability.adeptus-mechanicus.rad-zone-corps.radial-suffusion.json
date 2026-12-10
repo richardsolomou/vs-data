@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.rad-zone-corps.radial-suffusion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Rad-Zone Corps",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.rad-zone-corps"
+    },
+    "summary": "Bearer: an **ADEPTUS MECHANICUS** model.\n\nFrom battle round 2 on, while the bearer is itself on the battlefield, Fallout from [Rad-Bombardment](vsdata:ability/adeptus-mechanicus.rad-zone-corps.rad-bombardment) also rolls a D6 for every enemy unit up to 6\" from the deployment zone of your opponent, on top of those inside it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS MECHANICUS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "extend-rule-targets",
+              "target": "enemy-units",
+              "rule": "Rad-Bombardment",
+              "branch": "Fallout",
+              "distanceInches": 6,
+              "comparison": "within-inclusive",
+              "distanceOrigin": "opponent-deployment-zone",
+              "requires": "bearer-on-battlefield",
+              "minimumBattleRound": 2,
+              "applyExistingFalloutRoll": true,
+              "roll": {
+                "dice": "D6",
+                "count": 1,
+                "per": "eligible-enemy-unit"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

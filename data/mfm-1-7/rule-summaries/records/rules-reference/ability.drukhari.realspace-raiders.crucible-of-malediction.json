@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.realspace-raiders.crucible-of-malediction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Realspace Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.realspace-raiders"
+    },
+    "summary": "Bearer: a **HAEMONCULUS** model.\n\nOnce per battle, during [your Shooting phase](vsdata:core-rule/shooting-phase), you can force a [Battle-shock test](vsdata:core-rule/battle-shock) on every enemy unit up to 12\" from the bearer. When you do, you can also pay a [Pain token](vsdata:ability/drukhari.power-from-pain) to give those tests -1. Each **PSYKER** unit that fails one takes 3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "HAEMONCULUS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "activation": {
+            "actor": "bearer",
+            "optional": true,
+            "phase": "shooting",
+            "turn": "own",
+            "usesPerBattle": 1
+          },
+          "optionalExpenditure": {
+            "timing": "after-activation-before-tests",
+            "actor": "enhancement-owner",
+            "resource": "Pain token",
+            "amount": 1
+          },
+          "test": {
+            "kind": "battle-shock",
+            "required": true,
+            "quantifier": "each",
+            "target": "enemy-unit",
+            "maxDistanceInches": 12,
+            "distanceFrom": "bearer",
+            "modifierIfExpenditure": -1
+          },
+          "onFailedTest": {
+            "target": "that-tested-unit",
+            "requiresUnitKeyword": "PSYKER",
+            "damage": {
+              "kind": "mortal-wounds",
+              "amount": 3
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

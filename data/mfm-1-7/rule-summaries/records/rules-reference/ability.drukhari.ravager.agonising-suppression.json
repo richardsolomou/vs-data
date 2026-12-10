@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.ravager.agonising-suppression",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ravager",
+    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase), as this model is **selected to shoot**, you can Empower it by paying a [Pain token](vsdata:ability/drukhari.power-from-pain). While it remains Empowered, after it shoots, pick an enemy unit that any of those attacks hit. That unit is suppressed until your next turn begins. Attacks by models of a suppressed unit get -1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The defence lasts while an enemy unit has a status, but the reading also requires the rule's own unit to stay in a state."
+        },
+        "detail": {
+          "type": "pain-token-suppression",
+          "activation": "selected-to-shoot-in-your-shooting-phase",
+          "optional": true,
+          "cost": {
+            "resource": "pain-token",
+            "amount": 1
+          },
+          "empower": "this-model",
+          "selection": {
+            "after": "this-model-shoots",
+            "side": "enemy",
+            "count": 1,
+            "hitBy": "this-model"
+          },
+          "effect": {
+            "roll": "hit",
+            "operation": "subtract",
+            "value": 1,
+            "target": "models-in-selected-unit"
+          },
+          "expires": "start-of-your-next-turn"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

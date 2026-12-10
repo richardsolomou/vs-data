@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.annihilation-barge.malevolent-arcing",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Annihilation Barge",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), you can pick an enemy unit that its Twin Tesla Destructor hit in the phase. Roll a D6 for that unit and a D6 for each other enemy unit up to 3\" from it; each unit rolling 5+ counts as struck by arcing energies. Once every attack this model makes against that unit is resolved, each struck unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "ability": {
+            "trigger": {
+              "phase": "shooting",
+              "turn": "own",
+              "event": "this-model-has-shot"
+            },
+            "pick": {
+              "upTo": 1,
+              "target": "enemy-unit-hit-by-twin-tesla-destructor-this-phase"
+            },
+            "rolls": {
+              "dice": "D6",
+              "for": [
+                "picked-unit",
+                "each-other-enemy-unit-within"
+              ],
+              "distance": {
+                "unit": "inch",
+                "amount": 3
+              },
+              "threshold": 5
+            },
+            "effect": {
+              "mortalWounds": "D3",
+              "timing": "after-resolving-this-models-attacks-against-picked-unit"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

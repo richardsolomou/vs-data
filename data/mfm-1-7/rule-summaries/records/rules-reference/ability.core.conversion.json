@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.conversion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "**[Conversion](vsdata:weapon-ability/conversion)**. The trigger range depends on the weapon, so use the linked version: [beyond 12″ with a successful roll](vsdata:weapon-ability/conversion) on the Hekaton Land Fortress's SP heavy conversion beamer; [beyond 12″ even when the roll is not a success](vsdata:weapon-ability/conversion-12-without-success), on the War Dog Moirax's and Armiger Moirax's Conversion beam cannon and the Brôkhyr Thunderkyn's SP conversion beamer; [beyond 18″ from the bearer with a successful roll](vsdata:weapon-ability/conversion-18) on the Knight Defender's Conversion beam obliterator; [beyond 24″ from the bearer with a successful roll](vsdata:weapon-ability/conversion-24) on the Chaos Acastus Knight Asterius's and Acastus Knight Asterius's Twin conversion beam cannon. In each, the qualifying Hit roll shows 4 or higher before modifiers and scores a Critical Hit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "profile-scoped-weapon-keyword",
+          "label": "Conversion",
+          "variants": [
+            {
+              "destination": "weapon-ability:conversion",
+              "distanceInches": 12,
+              "successfulRequired": true,
+              "profiles": [
+                {
+                  "gdcProfileSelector": "/datasheets/11/rangedWeapons/5/profiles/0",
+                  "owner": "Hekaton Land Fortress",
+                  "profileName": "SP heavy conversion beamer"
+                }
+              ]
+            },
+            {
+              "destination": "weapon-ability:conversion-12-without-success",
+              "distanceInches": 12,
+              "successfulRequired": false,
+              "profiles": [
+                {
+                  "gdcProfileSelector": "/datasheets/18/rangedWeapons/1/profiles/0",
+                  "owner": "War Dog Moirax",
+                  "profileName": "Conversion beam cannon"
+                },
+                {
+                  "gdcProfileSelector": "/datasheets/3/rangedWeapons/1/profiles/0",
+                  "owner": "Armiger Moirax",
+                  "profileName": "Conversion beam cannon"
+                },
+                {
+                  "gdcProfileSelector": "/datasheets/3/rangedWeapons/1/profiles/0",
+                  "owner": "Brôkhyr Thunderkyn",
+                  "profileName": "SP conversion beamer"
+                }
+              ]
+            },
+            {
+              "destination": "weapon-ability:conversion-18",
+              "distanceInches": 18,
+              "successfulRequired": true,
+              "profiles": [
+                {
+                  "gdcProfileSelector": "/datasheets/12/rangedWeapons/1/profiles/0",
+                  "owner": "Knight Defender",
+                  "profileName": "Conversion beam obliterator"
+                }
+              ]
+            },
+            {
+              "destination": "weapon-ability:conversion-24",
+              "distanceInches": 24,
+              "successfulRequired": true,
+              "profiles": [
+                {
+                  "gdcProfileSelector": "/datasheets/0/rangedWeapons/0/profiles/0",
+                  "owner": "Chaos Acastus Knight Asterius",
+                  "profileName": "Twin conversion beam cannon"
+                },
+                {
+                  "gdcProfileSelector": "/datasheets/0/rangedWeapons/0/profiles/0",
+                  "owner": "Acastus Knight Asterius",
+                  "profileName": "Twin conversion beam cannon"
+                }
+              ]
+            }
+          ],
+          "trigger": {
+            "roll": "hit",
+            "unmodifiedAtLeast": 4,
+            "threshold": "4+"
+          },
+          "effect": "critical-hit",
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:conversion",
+            "referenceQid": "weapon-ability:conversion"
+          }
+        }
+      }
+    }
+  }
+}

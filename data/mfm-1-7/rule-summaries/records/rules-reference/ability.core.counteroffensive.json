@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.counteroffensive",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), at its [Fight step](vsdata:core-rule/fight-step), after an enemy unit finishes its attacks.",
+      "target": "A unit of yours **[eligible to fight](vsdata:core-rule/fight-step)**.",
+      "effect": "The unit gets **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase, and it must be **selected to fight** next."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), at its [Fight step](vsdata:core-rule/fight-step), after an enemy unit finishes its attacks.\n\n**Target:** A unit of yours **[eligible to fight](vsdata:core-rule/fight-step)**.\n\n**Effect:** The unit gets **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase, and it must be **selected to fight** next.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fights-first"
+          },
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-step"
+          }
+        ],
+        "detail": {
+          "kind": "core-stratagem",
+          "when": {
+            "turn": "opponent",
+            "phase": "fight",
+            "step": "fight",
+            "stepRule": "12.04",
+            "point": "just-after-enemy-unit-resolved-attacks"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "eligibleToFight": true,
+            "eligibilityRule": "12.04"
+          },
+          "effect": {
+            "duration": "end-of-phase",
+            "grant": {
+              "ability": "Fights First",
+              "rule": "24.13"
+            },
+            "selection": {
+              "mustBeNextSelectedToFight": true,
+              "rule": "12.04"
+            }
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

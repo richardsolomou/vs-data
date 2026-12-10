@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.triumph-of-saint-katherine.censer-of-the-sacred-rose-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Triumph of Saint Katherine",
+    "summary": "**Aura (6\")**: your **ADEPTA SORORITAS** units in range can re-roll their [Battle-shock tests](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "role": "aura-option",
+          "activation": {
+            "event": "parent-option-active",
+            "parentAbility": "Relics of the Matriarchs"
+          },
+          "area": {
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 6,
+            "origin": "this-model",
+            "candidate": {
+              "entity": "unit",
+              "side": "friendly",
+              "requireAllKeywords": [
+                "ADEPTA SORORITAS"
+              ],
+              "excludeAnyKeywords": []
+            }
+          },
+          "recipient": "eligible-unit",
+          "effect": {
+            "rolls": [
+              "battle-shock"
+            ],
+            "optional": true,
+            "kind": "re-roll"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.subterranean-assault.retreat-below",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Subterranean Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.subterranean-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **TYRANIDS** unit of yours, or up to 2 **BURROWER** units of yours, not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "Take the picked units off the battlefield and put them into [Strategic Reserves](vsdata:core-rule/strategic-reserves)."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **TYRANIDS** unit of yours, or up to 2 **BURROWER** units of yours, not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** Take the picked units off the battlefield and put them into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Subterranean Assault",
+          "when": {
+            "phase": "fight",
+            "turn": "opponent",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "options": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "TYRANIDS"
+                ]
+              },
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "BURROWER"
+                ]
+              }
+            ],
+            "state": "not-within-engagement-range"
+          },
+          "effects": [
+            {
+              "removeFromBattlefield": true,
+              "placeIn": "strategic-reserves"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

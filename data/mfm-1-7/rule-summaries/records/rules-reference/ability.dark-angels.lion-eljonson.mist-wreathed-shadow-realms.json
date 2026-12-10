@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.lion-eljonson.mist-wreathed-shadow-realms",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lion El'Jonson",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), while it is **[unengaged](vsdata:core-rule/engagement-range)**, this unit can be put into **[strategic reserves](vsdata:core-rule/strategic-reserves)**. If it is, it gets to make an **[ingress move](vsdata:core-rule/ingress-move)** during [your next Movement phase](vsdata:core-rule/movement-phase), even in your first turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "trigger": "own-command-phase",
+          "condition": "owning-unit-unengaged",
+          "optional": true,
+          "effects": [
+            {
+              "kind": "place-owning-unit-in-strategic-reserves"
+            },
+            {
+              "phase": "own-movement-phase",
+              "turn": "same-turn",
+              "kind": "permit-ingress-move"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

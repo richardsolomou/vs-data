@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.captain-with-jump-pack.strategic-acumen",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Captain with Jump Pack",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), this unit can pick a [combat doctrine](vsdata:ability/space-marines.combat-doctrines) to have active until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Captain with Jump Pack",
+          "window": {
+            "phase": "command",
+            "turn": "own"
+          },
+          "optional": true,
+          "effects": [
+            {
+              "kind": "activate-combat-doctrine",
+              "choose": 1,
+              "appliesTo": "this-unit",
+              "expires": "start-of-your-next-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

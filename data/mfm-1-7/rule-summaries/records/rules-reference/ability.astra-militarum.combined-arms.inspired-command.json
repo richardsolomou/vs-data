@@ -1,0 +1,108 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.combined-arms.inspired-command",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Combined Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.combined-arms"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "opponent",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Opponent's Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **ASTRA MILITARUM OFFICER** unit of yours.",
+      "effect": "The unit's **OFFICER** can give an [Order](vsdata:ability/astra-militarum.voice-of-command), just as it could in [your Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** [Opponent's Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ASTRA MILITARUM OFFICER** unit of yours.\n\n**Effect:** The unit's **OFFICER** can give an [Order](vsdata:ability/astra-militarum.voice-of-command), just as it could in [your Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "OFFICER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Combined Arms",
+          "when": {
+            "turn": "opponent",
+            "phase": "command"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "OFFICER"
+            ]
+          },
+          "effects": [
+            {
+              "issueOrders": 1,
+              "asIf": "your-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpmeld-pact.warpmeld-dagger",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warpmeld Pact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpmeld-pact"
+    },
+    "summary": "Bearer: a **TZAANGOR SHAMAN** model.\n\nWhenever the bearer tries to manifest a [Ritual](vsdata:ability/thousand-sons.cabal-of-sorcerers), it can activate this Enhancement before the Psychic test result is worked out. It then takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), and, unless they destroy it, that Psychic test result gets +1 per mortal wound taken this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TZAANGOR SHAMAN"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Warpmeld Pact",
+          "effects": [
+            {
+              "kind": "blood-for-power",
+              "trigger": "bearer-attempts-ritual",
+              "timing": "before-psychic-test-result",
+              "optional": true,
+              "cost": {
+                "mortalWounds": "D3"
+              },
+              "ifNotDestroyed": {
+                "psychicTestModifierPerMortalWound": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

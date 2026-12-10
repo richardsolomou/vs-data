@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.saga-of-the-great-wolf.howlmaw",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Saga of the Great Wolf",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-wolves.saga-of-the-great-wolf"
+    },
+    "summary": "Bearer: a **WOLF PRIEST** model.\n\nOnce per turn, as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, you can pick an enemy unit up to 6\" from the bearer. That unit takes a **[battle-shock roll](vsdata:core-rule/battle-shock)**, and that roll gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WOLF PRIEST"
+                ]
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "space-wolves.wolf-priest"
+                }
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Saga of the Great Wolf",
+          "effects": [
+            {
+              "kind": "force-battle-shock-roll",
+              "modifier": -1,
+              "magnitude": 1,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "withinInches": 6,
+                "measuredFrom": "bearer-model"
+              }
+            }
+          ],
+          "usage": {
+            "window": {
+              "phase": "fight",
+              "turn": "either",
+              "step": "start"
+            },
+            "optional": true,
+            "limit": "once-per-turn-per-unit"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

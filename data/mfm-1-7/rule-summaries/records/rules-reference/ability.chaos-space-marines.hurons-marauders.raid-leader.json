@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.hurons-marauders.raid-leader",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Space Marines Faction Pack: Version 1.3",
+    "page": "13",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=13"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Huron’s Marauders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.hurons-marauders"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model, not a **DAMNED** model.\n\nWhenever you set up the bearer's unit after it [disembarks](vsdata:core-rule/disembarking) from a **TRANSPORT** which made a [Normal move](vsdata:core-rule/normal-move) earlier this turn, that unit can still declare a charge.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Space Marines Faction Pack: Version 1.3",
+        "page": "13",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=13"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "retain-eligibility",
+              "target": "bearer-unit",
+              "action": "declare-charge",
+              "window": "disembarkation-turn"
+            }
+          ],
+          "trigger": "bearer-unit-setup-after-disembarking-from-transport-that-made-normal-move"
+        }
+      }
+    }
+  }
+}

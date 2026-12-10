@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.soul-grinder.scuttling-walker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Soul Grinder",
+    "summary": "Whenever this model moves as part of a [Normal move](vsdata:core-rule/normal-move) or an [Advance move](vsdata:core-rule/advance-move), it can pass over **MONSTER** and **VEHICLE** models of yours, and over terrain features up to 4\" tall, as though they were absent.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "type": "move-passthrough",
+          "actor": "this-model",
+          "moves": [
+            "normal",
+            "advance"
+          ],
+          "passThrough": [
+            {
+              "kind": "models",
+              "side": "friendly",
+              "anyOf": [
+                "MONSTER",
+                "VEHICLE"
+              ]
+            },
+            {
+              "kind": "terrain",
+              "heightAtMostInches": 4
+            }
+          ],
+          "treatAsAbsentDuringMove": true
+        }
+      }
+    }
+  }
+}

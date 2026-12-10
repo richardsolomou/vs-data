@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.mercenary-oathband.new-horizons",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mercenary Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.mercenary-oathband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **LEAGUES OF VOTANN INFANTRY** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, and a **TRANSPORT** of yours it can embark within.",
+      "effect": "The **INFANTRY** unit can [embark](vsdata:core-rule/embarking) within the **TRANSPORT**, if it lies wholly within 6\" of the **TRANSPORT**."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **LEAGUES OF VOTANN INFANTRY** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, and a **TRANSPORT** of yours it can embark within.\n\n**Effect:** The **INFANTRY** unit can [embark](vsdata:core-rule/embarking) within the **TRANSPORT**, if it lies wholly within 6\" of the **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Mercenary Oathband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "opponent"
+              }
+            ],
+            "moment": "end-of-phase"
+          },
+          "target": {
+            "units": [
+              {
+                "entity": "unit",
+                "count": 1,
+                "side": "friendly",
+                "keywordsAll": [
+                  "LEAGUES OF VOTANN",
+                  "INFANTRY"
+                ],
+                "notWithinEngagementRangeOfEnemy": true
+              },
+              {
+                "entity": "unit",
+                "count": 1,
+                "side": "friendly",
+                "keywordsAll": [
+                  "TRANSPORT"
+                ],
+                "condition": "the first unit is able to embark within it"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "embark",
+              "condition": {
+                "whollyWithinInches": 6,
+                "of": "that TRANSPORT"
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

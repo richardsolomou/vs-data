@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.canoptek-spyders.canoptek-swarm",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Canoptek Spyders",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), pick a **CANOPTEK SCARAB SWARM** unit of yours up to 6\" from this unit. Return to it a destroyed model per **SPYDER** model this unit has.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "event": "phase",
+            "phase": "command",
+            "timing": "during",
+            "turn": "your-turn"
+          },
+          "optionalSelection": false,
+          "target": {
+            "origin": "this-unit",
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 6,
+            "side": "friendly",
+            "count": 1,
+            "requireAllKeywords": [
+              "CANOPTEK SCARAB SWARM"
+            ]
+          },
+          "effect": {
+            "recipient": "selected-unit",
+            "quantity": {
+              "value": 1,
+              "per": "spyder-model-in-source-unit"
+            },
+            "excludeAnyKeywords": [],
+            "kind": "return-destroyed-models"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

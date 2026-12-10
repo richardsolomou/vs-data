@@ -1,0 +1,184 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.drones",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "T’au Empire Faction Pack: Version 1.2",
+    "page": "61",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=61"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "A model you upgrade with a drone gets a Drone token beside it as a reminder. No rule treats these tokens as models. The drones are:\n\n- **Guardian Drone**: ranged attacks against the bearer's unit get -1 to [Wound](vsdata:core-rule/wound-rolls).\n- **Gun Drone**: the bearer carries a **Twin pulse carbine**, a ranged weapon with this profile: Range 20\", A 2, BS 5+, S 5, AP 0, D 1, **[[ASSAULT]](vsdata:weapon-ability/assault)** and **[[TWIN-LINKED]](vsdata:weapon-ability/twin-linked)**.\n- **Marker Drone**: a unit with this drone on one of its models gets the **MARKERLIGHT** keyword. That unit can also serve another unit as its [Observer unit](vsdata:ability/tau-empire.for-the-greater-good) even in a turn when it has made an [Advance move](vsdata:core-rule/advance-move).\n- **Missile Drone**: the bearer carries a **Missile pod**, a ranged weapon with this profile: Range 30\", A 2, BS 5+, S 7, AP -1, D 2.\n- **Shield Drone**: the bearer gets +1 W.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "T’au Empire Faction Pack: Version 1.2",
+        "page": "61",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=61"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "kind": "wargear-options",
+          "tokens": {
+            "countAsModels": false,
+            "rulesEffect": false
+          },
+          "options": [
+            {
+              "name": "Guardian Drone",
+              "target": "bearer-unit",
+              "effect": {
+                "kind": "wound-roll-modifier",
+                "attack": "incoming-ranged",
+                "mod": -1
+              }
+            },
+            {
+              "name": "Gun Drone",
+              "target": "bearer-model",
+              "effect": {
+                "kind": "equipped-ranged-weapon",
+                "weapon": {
+                  "name": "twin pulse carbine",
+                  "range": 20,
+                  "attacks": 2,
+                  "bs": 5,
+                  "strength": 5,
+                  "ap": 0,
+                  "damage": 1,
+                  "abilities": [
+                    "assault",
+                    "twin-linked"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Marker Drone",
+              "target": "bearer-unit",
+              "effect": {
+                "kind": "keyword-and-eligibility",
+                "keyword": "MARKERLIGHT",
+                "activity": "observer",
+                "allowedAfterAdvanceInSameTurn": true
+              }
+            },
+            {
+              "name": "Missile Drone",
+              "target": "bearer-model",
+              "effect": {
+                "kind": "equipped-ranged-weapon",
+                "weapon": {
+                  "name": "missile pod",
+                  "range": 30,
+                  "attacks": 2,
+                  "bs": 5,
+                  "strength": 7,
+                  "ap": -1,
+                  "damage": 2,
+                  "abilities": []
+                }
+              }
+            },
+            {
+              "name": "Shield Drone",
+              "target": "bearer-model",
+              "effect": {
+                "kind": "wounds-characteristic-modifier",
+                "mod": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tau-empire.for-the-greater-good"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "twin-linked"
+          }
+        ]
+      }
+    }
+  }
+}

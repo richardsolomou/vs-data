@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-malleus-daemon-hunters.gift-of-the-prescient",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ordo Malleus, Daemon Hunters",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-malleus-daemon-hunters"
+    },
+    "summary": "Bearer: an **INQUISITOR** model.\n\nOnce per battle, while the bearer is deployed on the battlefield, the [Rapid Ingress](vsdata:ability/core.rapid-ingress) Stratagem can cost you 0CP. That 0CP use must target one of your **GREY KNIGHTS TERMINATOR SQUAD** units, and that unit can be placed wherever you like on the battlefield more than 6\" from every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INQUISITOR"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "use-rapid-ingress",
+            "bearerLocation": "battlefield",
+            "phase": "movement",
+            "owner": "opponent",
+            "timing": "end"
+          },
+          "limit": {
+            "count": 1,
+            "per": "battle"
+          },
+          "selection": {
+            "actor": "own-player",
+            "scope": "unit",
+            "keywords": [
+              "GREY KNIGHTS TERMINATORS"
+            ],
+            "otherCoreTargetRestrictionsApply": true,
+            "sourceZone": "strategic-reserves",
+            "roundOneExcluded": true,
+            "aircraftExcluded": true
+          },
+          "effects": [
+            {
+              "type": "replace-stratagem-cost",
+              "cp": 0,
+              "recipient": "this-rapid-ingress-use"
+            },
+            {
+              "type": "replace-setup-boundary",
+              "recipient": "selected-unit",
+              "area": "battlefield",
+              "rangeOrigin": "selected-unit",
+              "rangeTarget": "every-enemy-unit",
+              "minimumDistanceInches": 6,
+              "distanceComparison": "strictly-greater",
+              "expiry": "this-setup"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

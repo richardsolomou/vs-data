@@ -1,0 +1,158 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-hereticus-purgation-force.stun-grenades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ordo Hereticus, Purgation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-hereticus-purgation-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "Any phase except [either player's Command phase](vsdata:core-rule/command-phase), as it begins.",
+      "target": "An **ADEPTUS ARBITES**, **INQUISITORIAL AGENTS** or **ORDO HERETICUS GRENADES** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "Pick an enemy unit, other than **MONSTERS** and **VEHICLES**, up to 8\" from the unit and visible to it. That enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock). Its models' attacks also get -1 to [Hit](vsdata:core-rule/hit-rolls) for the rest of the phase."
+    },
+    "summary": "**When:** Any phase except [either player's Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** An **ADEPTUS ARBITES**, **INQUISITORIAL AGENTS** or **ORDO HERETICUS GRENADES** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** Pick an enemy unit, other than **MONSTERS** and **VEHICLES**, up to 8\" from the unit and visible to it. That enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock). Its models' attacks also get -1 to [Hit](vsdata:core-rule/hit-rolls) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ADEPTUS ARBITES"
+                ]
+              },
+              {
+                "keywords": [
+                  "INQUISITORIAL AGENTS"
+                ]
+              },
+              {
+                "keywords": [
+                  "ORDO HERETICUS",
+                  "GRENADES"
+                ]
+              }
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The rule worsens a selected enemy unit's attacks on every unit, which the reading limits to the rule's own unit."
+        },
+        "detail": {
+          "detachment": "Ordo Hereticus, Purgation Force",
+          "when": {
+            "timing": "start-of-any-phase",
+            "excludingPhases": [
+              "command"
+            ]
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "ADEPTUS ARBITES",
+              "INQUISITORIAL AGENTS",
+              "ORDO HERETICUS"
+            ],
+            "keywordsAll": [
+              "GRENADES"
+            ],
+            "notWithinEngagementRange": true
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "withinInches": 8,
+                "visible": true,
+                "excludesKeywords": [
+                  "MONSTER",
+                  "VEHICLE"
+                ]
+              },
+              "battleShockTest": true,
+              "duration": "end-of-phase",
+              "selectedUnitHitRollModifier": {
+                "direction": "subtract",
+                "amount": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

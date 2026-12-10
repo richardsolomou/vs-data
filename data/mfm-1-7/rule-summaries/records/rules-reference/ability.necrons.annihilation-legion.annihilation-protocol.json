@@ -1,0 +1,207 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.annihilation-legion.annihilation-protocol",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Annihilation Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.annihilation-legion"
+    },
+    "summary": "Whenever one of your **DESTROYER CULT** or **FLAYED ONES** units declares a charge, it can re-roll its Charge roll, and it gets +1 to that roll if any target of the charge is Below Half-strength.\n\nWhenever a **DESTROYER CULT** unit of yours makes a ranged attack against the closest eligible target, that attack gets +1 AP.\n\nYour **NEKROSOR AMMENTAR** models get Strategic Commander.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "DESTROYER CULT"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-closest"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "DESTROYER CULT"
+                      ]
+                    },
+                    {
+                      "kind": "target-closest"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "DESTROYER CULT"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachmentRule": {
+            "charge": {
+              "units": {
+                "keywords": [
+                  "DESTROYER CULT",
+                  "FLAYED ONES"
+                ],
+                "keywordMatch": "any"
+              },
+              "reroll": "charge-roll",
+              "bonus": {
+                "chargeRollModifier": 1,
+                "condition": "a-charge-target-below-half-strength"
+              }
+            },
+            "rangedAp": {
+              "units": {
+                "keywords": [
+                  "DESTROYER CULT"
+                ]
+              },
+              "condition": "targets-closest-eligible-target",
+              "apModifier": 1
+            },
+            "grantsAbility": {
+              "to": {
+                "keywords": [
+                  "NEKROSOR AMMENTAR"
+                ],
+                "entity": "model"
+              },
+              "ability": "Strategic Commander"
+            }
+          }
+        }
+      }
+    }
+  }
+}

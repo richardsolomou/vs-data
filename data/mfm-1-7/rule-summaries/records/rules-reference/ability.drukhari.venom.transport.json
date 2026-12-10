@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.venom.transport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Venom",
+    "summary": "This model can carry up to 6 **DRUKHARI INFANTRY** models, but no **JUMP PACK** models.\n\nAs [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, you can pick a **KABALITE WARRIORS**, **HAND OF THE ARCHON** or **WYCHES** unit of yours that has not been split before. If you do, split it into 2 units, as equal in size as possible, and note which models form each. One of the 2 has to be embarked within this model as the battle starts; the other can begin the battle aboard another **TRANSPORT**, or be deployed on its own.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "splitsUnit": {
+            "selectors": [
+              "KABALITE WARRIORS",
+              "HAND OF THE ARCHON",
+              "WYCHES"
+            ],
+            "unsplitOnly": true
+          }
+        },
+        "detail": {
+          "transport": {
+            "capacity": {
+              "models": 6,
+              "keywordsAny": [
+                "DRUKHARI INFANTRY"
+              ]
+            },
+            "excludedKeywords": [
+              "JUMP PACK"
+            ]
+          },
+          "splitUnit": {
+            "when": "start of the Declare Battle Formations step",
+            "optional": true,
+            "count": 1,
+            "unitsAny": [
+              "KABALITE WARRIORS",
+              "HAND OF THE ARCHON",
+              "WYCHES"
+            ],
+            "into": 2,
+            "sizes": "as equal as possible",
+            "recordModels": true,
+            "embarked": {
+              "oneMustStartEmbarkedIn": "this model",
+              "otherMay": [
+                "start embarked in another TRANSPORT",
+                "be deployed as a separate unit"
+              ]
+            },
+            "notAlreadySplit": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
+  }
+}

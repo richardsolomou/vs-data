@@ -1,0 +1,141 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.inner-circle-task-force.relic-teleportarium",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Inner Circle Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "dark-angels.inner-circle-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **DEATHWING** units that has **[Deep Strike](vsdata:core-ability/deep-strike)** is picked for an **[ingress move](vsdata:core-rule/ingress-move)**.",
+      "target": "That **DEATHWING** unit.",
+      "effect": "The unit can be placed more than 6\" horizontally away from every enemy unit, rather than more than 8\". It cannot declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **DEATHWING** units that has **[Deep Strike](vsdata:core-ability/deep-strike)** is picked for an **[ingress move](vsdata:core-rule/ingress-move)**.\n\n**Target:** That **DEATHWING** unit.\n\n**Effect:** The unit can be placed more than 6\" horizontally away from every enemy unit, rather than more than 8\". It cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "DEATHWING"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "selected-to-move",
+            "actor": "target-unit",
+            "move": "ingress"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Deathwing"
+            ],
+            "ability": "Deep Strike"
+          },
+          "effects": [
+            {
+              "kind": "replace-setup-separation",
+              "recipient": "target-unit",
+              "move": "ingress",
+              "optional": true,
+              "axis": "horizontal",
+              "against": "every-enemy-unit",
+              "previous": {
+                "amount": 8,
+                "unit": "inches",
+                "comparison": "greater-than"
+              },
+              "replacement": {
+                "amount": 6,
+                "unit": "inches",
+                "comparison": "greater-than"
+              }
+            },
+            {
+              "kind": "prohibit",
+              "recipient": "target-unit",
+              "action": "declare-charge",
+              "duration": {
+                "until": "end-of-this-turn"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

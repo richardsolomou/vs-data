@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.purestrain-broodswarm.enemy-within",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Purestrain Broodswarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.purestrain-broodswarm"
+    },
+    "summary": "As [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, you can place your **[unengaged](vsdata:core-rule/engagement-range)** **PURESTRAIN GENESTEALER** units into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n\nCarrying the **PURESTRAIN** tag, this **detachment** cannot be taken alongside any other **PURESTRAIN** **detachment**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Purestrain Broodswarm",
+          "trigger": {
+            "timing": "end-of-phase",
+            "phase": "fight",
+            "turn": "opponent"
+          },
+          "selection": {
+            "side": "friendly",
+            "keywordsAll": [
+              "PURESTRAIN GENESTEALER"
+            ],
+            "state": "unengaged",
+            "count": "any",
+            "optional": true
+          },
+          "effect": {
+            "placeIn": "strategic-reserves"
+          },
+          "tag": {
+            "name": "PURESTRAIN",
+            "exclusiveWithSameTag": true
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

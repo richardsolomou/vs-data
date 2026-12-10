@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.warpstrike-champions.warp-flicker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpstrike Champions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.warpstrike-champions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **HERETIC ASTARTES TERMINATOR**, **OBLITERATORS** or **MUTILATORS** unit of yours.",
+      "effect": "The unit can shoot as well as declare a charge even after making an [advance move](vsdata:core-rule/advance-move) that turn, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **HERETIC ASTARTES TERMINATOR**, **OBLITERATORS** or **MUTILATORS** unit of yours.\n\n**Effect:** The unit can shoot as well as declare a charge even after making an [advance move](vsdata:core-rule/advance-move) that turn, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "HERETIC ASTARTES",
+                  "TERMINATOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "OBLITERATORS"
+                ]
+              },
+              {
+                "keywords": [
+                  "MUTILATORS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warpstrike Champions",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              [
+                "HERETIC ASTARTES",
+                "TERMINATOR"
+              ],
+              [
+                "OBLITERATORS"
+              ],
+              [
+                "MUTILATORS"
+              ]
+            ]
+          },
+          "effects": [
+            {
+              "canShootAfterAdvancing": true,
+              "canChargeAfterAdvancing": true
+            }
+          ],
+          "duration": "end-of-turn",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

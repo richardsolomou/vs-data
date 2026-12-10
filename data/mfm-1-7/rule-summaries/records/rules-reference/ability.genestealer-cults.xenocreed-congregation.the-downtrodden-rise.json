@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.xenocreed-congregation.the-downtrodden-rise",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Xenocreed Congregation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.xenocreed-congregation"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **ACOLYTE HYBRIDS**, **HYBRID METAMORPHS** or **NEOPHYTE HYBRIDS** unit of yours that is in [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush).",
+      "effect": "You can set the unit up on the battlefield without a [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker for the rest of the phase. If you do, set it up anywhere more than 6\" horizontally from every enemy unit."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **ACOLYTE HYBRIDS**, **HYBRID METAMORPHS** or **NEOPHYTE HYBRIDS** unit of yours that is in [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush).\n\n**Effect:** You can set the unit up on the battlefield without a [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker for the rest of the phase. If you do, set it up anywhere more than 6\" horizontally from every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ACOLYTE HYBRIDS"
+                ]
+              },
+              {
+                "keywords": [
+                  "HYBRID METAMORPHS"
+                ]
+              },
+              {
+                "keywords": [
+                  "NEOPHYTE HYBRIDS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "References Cult Ambush, whose combat effects the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Xenocreed Congregation",
+          "when": {
+            "phase": "movement",
+            "turn": "opponent",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "ACOLYTE HYBRIDS",
+              "HYBRID METAMORPHS",
+              "NEOPHYTE HYBRIDS"
+            ],
+            "location": "cult-ambush"
+          },
+          "effects": [
+            {
+              "setUpWithoutMarker": true,
+              "setUp": {
+                "anywhere": true,
+                "horizontalInchesFromAllEnemyUnitsMoreThan": 6
+              },
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "genestealer-cults.cult-ambush"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

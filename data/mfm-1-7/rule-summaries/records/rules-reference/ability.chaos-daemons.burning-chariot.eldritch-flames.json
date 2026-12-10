@@ -1,0 +1,152 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.burning-chariot.eldritch-flames",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "62",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=62"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Burning Chariot",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit that any of those attacks hit. That unit cannot get the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "62",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=62"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "recipient": {
+              "target": {}
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 1,
+            "aura.one.unknown": 1,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 1,
+            "army.one.unknown": 1,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "psychic": true,
+          "trigger": {
+            "phase": "your Shooting phase",
+            "after": "this model shoots"
+          },
+          "selection": {
+            "quantity": 1,
+            "subject": "enemy unit",
+            "minimumHitsFromThisModel": 1
+          },
+          "expiry": "end of that phase",
+          "effect": "target cannot receive Benefit of Cover"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "benefit-of-cover"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.subterranean-assault.keywords",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Subterranean Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.subterranean-assault"
+    },
+    "summary": "Your **MAWLOC** and **TRYGON** units get the **BURROWER** keyword.\n\nWhen you [muster your army](vsdata:core-rule/muster-armies), you can give the **CHARACTER** keyword to as many as 2 of your **TRYGON** models.\n\n**Designer's Note**: that lets the picked models take Enhancements, and lets you make one of them your **WARLORD**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "BURROWER",
+              "to": "unit",
+              "recipientKeywords": [
+                "MAWLOC",
+                "TRYGON"
+              ]
+            },
+            {
+              "keyword": "CHARACTER",
+              "to": "unit",
+              "conditional": true,
+              "recipientKeywords": [
+                "TRYGON"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Subterranean Assault",
+          "grants": [
+            {
+              "units": {
+                "side": "friendly",
+                "keywordsAny": [
+                  "MAWLOC",
+                  "TRYGON"
+                ]
+              },
+              "grantKeyword": "BURROWER"
+            },
+            {
+              "timing": "muster-armies-step",
+              "optional": true,
+              "select": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "TRYGON"
+                ],
+                "scope": "model",
+                "countMax": 2
+              },
+              "grantKeyword": "CHARACTER"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "muster-armies"
+          }
+        ]
+      }
+    }
+  }
+}

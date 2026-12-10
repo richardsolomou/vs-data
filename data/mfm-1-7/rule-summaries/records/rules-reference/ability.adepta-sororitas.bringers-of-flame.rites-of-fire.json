@@ -1,0 +1,251 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.bringers-of-flame.rites-of-fire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bringers of Flame",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.bringers-of-flame"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "An **ADEPTA SORORITAS** unit of yours that has [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT** earlier in the turn and has not yet been **selected to shoot** in the phase.",
+      "effect": "Whenever a model of the unit shoots at an enemy unit up to 6\" from it that is also in an [objective marker](vsdata:core-rule/objectives)'s range, the attack gets +1 to [Wound](vsdata:core-rule/wound-rolls), for the rest of the phase. If those attacks **destroy** any enemy models, pick one of the **destroyed** models: its unit takes a [Battle-shock test](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** An **ADEPTA SORORITAS** unit of yours that has [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT** earlier in the turn and has not yet been **selected to shoot** in the phase.\n\n**Effect:** Whenever a model of the unit shoots at an enemy unit up to 6\" from it that is also in an [objective marker](vsdata:core-rule/objectives)'s range, the attack gets +1 to [Wound](vsdata:core-rule/wound-rolls), for the rest of the phase. If those attacks **destroy** any enemy models, pick one of the **destroyed** models: its unit takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTA SORORITAS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Disembarked this turn"
+                    },
+                    {
+                      "kind": "target-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "in-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "ADEPTA SORORITAS"
+            ],
+            "state": "not-yet-selected-to-shoot",
+            "disembarkedFrom": {
+              "keywords": [
+                "TRANSPORT"
+              ],
+              "window": "this-turn"
+            }
+          },
+          "effects": [
+            {
+              "kind": "roll-modifier",
+              "actor": "target-unit-model",
+              "recipient": "qualifying-ranged-attacks",
+              "roll": "wound",
+              "operation": "add",
+              "amount": 1,
+              "attackTarget": {
+                "owner": "enemy",
+                "entity": "unit",
+                "distance": {
+                  "unit": "inch",
+                  "amount": 6,
+                  "comparator": "within",
+                  "from": "attacking-model"
+                },
+                "withinRangeOfObjectiveMarker": true
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            },
+            {
+              "kind": "test",
+              "test": "battle-shock",
+              "owner": "enemy",
+              "recipient": "unit-of-one-chosen-destroyed-model",
+              "condition": {
+                "event": "enemy-model-destroyed-by-qualifying-attacks",
+                "minModels": 1
+              },
+              "count": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

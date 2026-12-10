@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.siege-regiment.stalwarts-honours",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Siege Regiment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.siege-regiment"
+    },
+    "summary": "Bearer: an **OFFICER** model.\n\nWhile the bearer leads a unit, whenever an [Order](vsdata:ability/astra-militarum.voice-of-command) is given to that unit, the [Take Cover!](vsdata:ability/astra-militarum.voice-of-command) Order also affects it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "OFFICER"
+                ]
+              }
+            ]
+          }
+        },
+        "options": {
+          "allowances": [
+            {
+              "options": "Orders",
+              "also": "Take Cover!",
+              "whileLeading": true
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "trigger": {
+                "event": "unit receives any Order",
+                "issuer": "unspecified"
+              },
+              "condition": "bearer is leading recipient unit",
+              "order": "Take Cover!",
+              "keepsOriginalOrder": true,
+              "kind": "apply-additional-order"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          }
+        ]
+      }
+    }
+  }
+}

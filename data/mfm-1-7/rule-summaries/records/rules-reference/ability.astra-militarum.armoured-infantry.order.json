@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.armoured-infantry.order",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "7",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=7"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Armoured Infantry",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.armoured-infantry"
+    },
+    "summary": "**On My Signal** can be issued only to **ARMOURED SKIRMISHER** units. Whenever an enemy unit finishes a [normal move](vsdata:core-rule/normal-move) or [advance move](vsdata:core-rule/advance-move) up to 8\" from the unit with this [Order](vsdata:ability/astra-militarum.voice-of-command), that unit can move up to D6\" in a [normal move](vsdata:core-rule/normal-move). A unit can make this move only once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "7",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "order": "on-my-signal",
+          "eligibleRecipient": "friendly-armoured-skirmisher-unit",
+          "trigger": {
+            "unit": "enemy",
+            "moveEnd": [
+              "normal",
+              "advance"
+            ],
+            "withinInches": 8,
+            "from": "ordered-unit"
+          },
+          "reaction": {
+            "unit": "ordered-unit",
+            "move": "normal",
+            "maxInches": "D6",
+            "cap": {
+              "count": 1,
+              "period": "turn",
+              "scope": "per-recipient-unit"
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

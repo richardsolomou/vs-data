@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.nightmare-hunt.sadistic-display",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Nightmare Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.nightmare-hunt"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **HERETIC ASTARTES** units destroys an enemy unit.",
+      "target": "That **HERETIC ASTARTES** unit.",
+      "effect": "Each enemy unit up to 6\" from the unit and [visible](vsdata:core-rule/visibility) to it, other than **MONSTER** and **VEHICLE** units, has to make a [Battle-shock test](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **HERETIC ASTARTES** units destroys an enemy unit.\n\n**Target:** That **HERETIC ASTARTES** unit.\n\n**Effect:** Each enemy unit up to 6\" from the unit and [visible](vsdata:core-rule/visibility) to it, other than **MONSTER** and **VEHICLE** units, has to make a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "detachment": "Nightmare Hunt",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-unit-destroys-enemy-unit"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "is": "triggering-unit"
+          },
+          "effects": [
+            {
+              "affects": {
+                "side": "enemy",
+                "withinInches": 6,
+                "visibleToTarget": true,
+                "keywordsNone": [
+                  "MONSTER",
+                  "VEHICLE"
+                ]
+              },
+              "forcedTest": "Battle-shock"
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

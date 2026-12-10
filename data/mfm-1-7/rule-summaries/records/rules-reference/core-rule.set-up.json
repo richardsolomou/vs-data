@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "set-up",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "14",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=14"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "03. Moving",
+    "ruleNumber": "03.02",
+    "order": 67,
+    "anchor": "03.02",
+    "summary": "Units are placed on the battlefield before they can move or attack, most often at deployment but sometimes for other reasons. When a rule calls for setting up a unit, its models must be placed with:\n\n- the unit in **coherency** (03.03)\n- the unit **unengaged** (03.04)\n- every other requirement and restriction met\n\nIf any model cannot be placed, remove the unit and return it to where it came from, such as **strategic reserves** or inside a **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "14",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=14"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "set-up-rule",
+          "ruleNumber": "03.02",
+          "requirements": [
+            "coherency-03.03",
+            "unengaged-03.04",
+            "all-other-restrictions"
+          ],
+          "failure": {
+            "result": "return-to-original-position",
+            "moveTypeSetUp": "not-selected-to-move",
+            "remainStationaryRef": "09.04"
+          },
+          "largeModels": {
+            "deployment": {
+              "touchOwnBattlefieldEdge": true,
+              "turnRestrictions": [
+                "normal-move",
+                "advance-move",
+                "fall-back-move",
+                "charge-move",
+                "ranged-attacks"
+              ],
+              "overhangAllowedBaseWhollyInside": true
+            },
+            "strategicReserves": {
+              "touchBattlefieldEdge": true,
+              "restrictionsExcludeKeyword": "AIRCRAFT",
+              "overhangAllowed": true,
+              "minimumEnemyDistanceInches": 8
+            },
+            "disembark": {
+              "whollyWithinInches": 3,
+              "oversizeFallbackBaseWithinInches": 1,
+              "oversizeDimensionInches": 3,
+              "mustBeUnengaged": true
+            }
+          },
+          "redeploy": {
+            "remove": true,
+            "deployAgainUsingNormalRules": true,
+            "example": "Infiltrators"
+          }
+        }
+      }
+    }
+  }
+}

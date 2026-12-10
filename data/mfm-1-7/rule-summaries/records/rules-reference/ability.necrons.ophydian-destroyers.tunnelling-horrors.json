@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.ophydian-destroyers.tunnelling-horrors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ophydian Destroyers",
+    "summary": "As your opponent's turn ends, you can put this unit, if **unengaged**, into [Strategic Reserves](vsdata:core-rule/strategic-reserves). If you do, it then has to make an [ingress move](vsdata:core-rule/ingress-move) during [your next Movement phase](vsdata:core-rule/movement-phase), your first turn included.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "timing": "end-of-turn",
+            "turn": "opponent"
+          },
+          "condition": "unengaged",
+          "optional": true,
+          "effects": [
+            {
+              "kind": "place-in-strategic-reserves"
+            },
+            {
+              "kind": "mandatory-ingress-move",
+              "when": "your-next-movement-phase",
+              "includingFirstTurn": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

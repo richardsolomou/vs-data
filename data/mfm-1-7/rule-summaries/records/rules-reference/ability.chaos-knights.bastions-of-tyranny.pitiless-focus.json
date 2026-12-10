@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.bastions-of-tyranny.pitiless-focus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bastions of Tyranny",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.bastions-of-tyranny"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **KNIGHT TYRANT** units is picked to **[Fall Back](vsdata:core-rule/fall-back)**.",
+      "target": "That **KNIGHT TYRANT** unit.",
+      "effect": "The unit stays **eligible to shoot** after that move."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **KNIGHT TYRANT** units is picked to **[Fall Back](vsdata:core-rule/fall-back)**.\n\n**Target:** That **KNIGHT TYRANT** unit.\n\n**Effect:** The unit stays **eligible to shoot** after that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "KNIGHT TYRANT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Bastions of Tyranny",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "when-unit-selected-to-fall-back"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "KNIGHT TYRANT"
+            ],
+            "is": "unit-falling-back"
+          },
+          "effects": [
+            {
+              "kind": "eligible-after-fall-back",
+              "actions": [
+                "shoot"
+              ]
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

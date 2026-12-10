@@ -1,0 +1,219 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.rad-zone-corps.pre-calibrated-purge-solution",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rad-Zone Corps",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.rad-zone-corps"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "An **ADEPTUS MECHANICUS** unit of yours that has not yet been **selected to shoot** in the phase. If it is **BATTLELINE**, a second target is allowed: a **SKITARII** unit of yours, not a **BATTLELINE** unit, within 6\" of it.",
+      "effect": "Whenever a model in a targeted unit makes a ranged attack against a target in the deployment zone of your opponent, the [Hit roll](vsdata:core-rule/hit-rolls) can be re-rolled, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** An **ADEPTUS MECHANICUS** unit of yours that has not yet been **selected to shoot** in the phase. If it is **BATTLELINE**, a second target is allowed: a **SKITARII** unit of yours, not a **BATTLELINE** unit, within 6\" of it.\n\n**Effect:** Whenever a model in a targeted unit makes a ranged attack against a target in the deployment zone of your opponent, the [Hit roll](vsdata:core-rule/hit-rolls) can be re-rolled, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS MECHANICUS"
+            ],
+            "conditions": [
+              "not-selected-to-shoot"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS MECHANICUS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Target in the enemy deployment zone"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Rad-Zone Corps",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS MECHANICUS"
+            ],
+            "condition": "not-yet-selected-to-shoot-this-phase",
+            "extraTarget": {
+              "condition": {
+                "firstTargetKeywordsAll": [
+                  "BATTLELINE"
+                ]
+              },
+              "count": 1,
+              "side": "friendly",
+              "keywordsAll": [
+                "SKITARII"
+              ],
+              "excludeKeywords": [
+                "BATTLELINE"
+              ],
+              "withinInches": 6,
+              "optional": true
+            }
+          },
+          "effects": [
+            {
+              "kind": "re-roll",
+              "roll": "hit",
+              "attackType": "ranged",
+              "condition": "target-within-opponent-deployment-zone",
+              "duration": "phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

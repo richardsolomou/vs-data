@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.reapers-wager.dance-macabre",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Reaper’s Wager",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.reapers-wager"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "A **DRUKHARI INFANTRY** or **HARLEQUINS INFANTRY** unit of yours up to 8\" from that enemy unit.",
+      "effect": "The unit can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most D6\", or of at most 6\" instead if it is losing the [wager](vsdata:ability/drukhari.reapers-wager.callous-competition)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** A **DRUKHARI INFANTRY** or **HARLEQUINS INFANTRY** unit of yours up to 8\" from that enemy unit.\n\n**Effect:** The unit can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most D6\", or of at most 6\" instead if it is losing the [wager](vsdata:ability/drukhari.reapers-wager.callous-competition).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DRUKHARI",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "HARLEQUINS",
+                  "INFANTRY"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Reaper’s Wager",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement"
+            }
+          ],
+          "timing": "after-enemy-unit-ends-normal-advance-or-fall-back-move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "DRUKHARI INFANTRY",
+              "HARLEQUINS INFANTRY"
+            ],
+            "within": {
+              "inches": 8,
+              "of": "triggering-enemy-unit"
+            }
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": "D6",
+              "optional": true
+            },
+            {
+              "condition": "unit-losing-the-wager",
+              "move": "normal",
+              "maxInches": 6,
+              "optional": true,
+              "replacesPrevious": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.reapers-wager.callous-competition"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

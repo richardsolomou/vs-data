@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.cypher.guns-blazing",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cypher",
+    "summary": "Once per turn, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit that made a ranged attack against a **HERETIC ASTARTES** unit of yours up to 3\" from this model has finished shooting, this model can make its own shooting attacks as though in [your Shooting phase](vsdata:core-rule/shooting-phase). Its sole target must be that enemy unit, which has to be an [eligible target](vsdata:core-rule/select-targets).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Cypher",
+          "when": {
+            "phase": "shooting",
+            "turn": "opponent",
+            "event": "enemy-ranged-attack-targets-friendly-unit-near-this-model"
+          },
+          "triggerTarget": {
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "withinInches": 3
+          },
+          "limit": "once-per-turn",
+          "effect": {
+            "shootOutOfPhase": true,
+            "after": "that-enemy-unit-has-shot",
+            "onlyTarget": "that-enemy-unit-if-eligible"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "select-targets"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

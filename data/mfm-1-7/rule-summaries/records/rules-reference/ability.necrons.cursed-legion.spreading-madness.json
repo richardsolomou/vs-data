@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cursed-legion.spreading-madness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Necrons Faction Pack: Version 1.3",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=10"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cursed Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cursed-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **NECRONS** unit of yours, other than a **MONSTER** or **VEHICLE** unit, that has yet to declare a charge in the phase.",
+      "effect": "Whenever the unit declares a charge against any target that is in [Engagement Range](vsdata:core-rule/engagement-range) of a unit of yours, the [Charge roll](vsdata:core-rule/charge-step) gets +2, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **NECRONS** unit of yours, other than a **MONSTER** or **VEHICLE** unit, that has yet to declare a charge in the phase.\n\n**Effect:** Whenever the unit declares a charge against any target that is in [Engagement Range](vsdata:core-rule/engagement-range) of a unit of yours, the [Charge roll](vsdata:core-rule/charge-step) gets +2, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Necrons Faction Pack: Version 1.3",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=10"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "your"
+              }
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludingKeywords": [
+              "MONSTERS",
+              "VEHICLES"
+            ],
+            "eligibility": "not-yet-selected-to-charge"
+          },
+          "effects": [
+            {
+              "action": "modify-roll",
+              "roll": "charge",
+              "actor": "target-unit",
+              "operation": "add",
+              "amount": 2,
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "condition": {
+                "declaredChargeMustEndInEngagementRangeOf": "enemy-unit-already-within-engagement-range-of-friendly-unit"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

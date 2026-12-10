@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.bringers-of-flame.manual-of-saint-griselda",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Bringers of Flame",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.bringers-of-flame"
+    },
+    "summary": "Bearer: an **ADEPTA SORORITAS** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, you can discard as many as 2 Miracle dice, and then add a Miracle die to your pool whose value is the total of the 2 dice you discarded, capped at 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "interpretation": [
+      {
+        "question": "Discarding fewer than two dice?"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTA SORORITAS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Bringers of Flame",
+          "trigger": {
+            "phase": "own-command",
+            "timing": "start",
+            "optional": true
+          },
+          "effect": {
+            "discardMiracleDiceUpTo": 2,
+            "thenAdd": {
+              "miracleDice": 1,
+              "value": "sum-of-dice-actually-discarded",
+              "maximum": 6,
+              "oneDiscarded": "that-die-value",
+              "noneDiscarded": "no-effect"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

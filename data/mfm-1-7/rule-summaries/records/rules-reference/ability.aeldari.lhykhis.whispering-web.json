@@ -1,0 +1,501 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.lhykhis.whispering-web",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lhykhis",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit that any of those attacks hit. Whenever an **AELDARI** model of yours attacks that unit, the attack scores a **Critical Hit** on a [Hit roll](vsdata:core-rule/hit-rolls) of an unmodified 5+, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "AELDARI"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "AELDARI"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "AELDARI"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "AELDARI"
+                      ],
+                      "criticalHit": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "AELDARI"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "AELDARI"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 7
+              },
+              {
+                "ask": {
+                  "unitHas": "AELDARI"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 8
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 9
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "AELDARI"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 6,
+            "own.one.unknown": 1,
+            "own.many.known": 6,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 2,
+            "aura.one.unknown": 3,
+            "aura.many.known": 2,
+            "aura.many.unknown": 3,
+            "stratagem-shooting.one.known": 4,
+            "stratagem-shooting.one.unknown": 5,
+            "stratagem-shooting.many.known": 4,
+            "stratagem-shooting.many.unknown": 5,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 2,
+            "stratagem-both.one.unknown": 3,
+            "stratagem-both.many.known": 2,
+            "stratagem-both.many.unknown": 3,
+            "army.one.known": 2,
+            "army.one.unknown": 3,
+            "army.many.known": 2,
+            "army.many.unknown": 3
+          }
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "trigger": "after-this-model-has-shot",
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "hitByThoseAttacks": {
+                "minimum": 1
+              }
+            },
+            "effects": [
+              {
+                "appliesTo": {
+                  "side": "friendly",
+                  "scope": "model",
+                  "keywordsAll": [
+                    "AELDARI"
+                  ]
+                },
+                "againstSelectedUnit": true,
+                "criticalHitOn": "5+",
+                "unmodified": true
+              }
+            ],
+            "duration": "end-of-turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.ministorum-priest.holy-mission",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ministorum Priest",
+    "summary": "If this model leads a **DOMINION SQUAD** at [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), it gets [Scouts 6\"](vsdata:core-ability/scouts). If it leads a **SISTERS NOVITIATE SQUAD** then, it gets [Infiltrators](vsdata:core-ability/infiltrators).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Scouts 6\"",
+              "to": "bearer",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "DOMINION SQUAD"
+              ]
+            },
+            {
+              "ability": "Infiltrators",
+              "to": "bearer",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "SISTERS NOVITIATE SQUAD"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Ministorum Priest",
+          "trigger": {
+            "step": "declare-battle-formations"
+          },
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "condition": {
+                "attachedTo": "DOMINION SQUAD"
+              },
+              "ability": "Scouts",
+              "distanceInches": 6
+            },
+            {
+              "kind": "grant-ability",
+              "condition": {
+                "attachedTo": "SISTERS NOVITIATE SQUAD"
+              },
+              "ability": "Infiltrators"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
+  }
+}

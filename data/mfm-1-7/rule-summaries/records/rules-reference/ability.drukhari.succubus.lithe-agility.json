@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.succubus.lithe-agility",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Succubus",
+    "summary": "You can Empower this model's unit by paying a [Pain token](vsdata:ability/drukhari.power-from-pain) at either of these moments:\n\n- in [your Movement phase](vsdata:core-rule/movement-phase), as the unit is picked to make an **[advance move](vsdata:core-rule/advance-move)**\n- in [your Charge phase](vsdata:core-rule/charge-phase), ahead of the unit's [Charge roll](vsdata:core-rule/charge-step)\n\nWhile it remains Empowered, the unit can re-roll its [Advance rolls](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-model",
+          "recipient": "source-model-unit",
+          "trigger": {
+            "anyOf": [
+              {
+                "phase": "Movement",
+                "turnOwner": "self",
+                "event": "select recipient to Advance"
+              },
+              {
+                "phase": "Charge",
+                "turnOwner": "self",
+                "event": "before recipient Charge roll"
+              }
+            ]
+          },
+          "optional": true,
+          "cost": {
+            "resource": "Pain token",
+            "amount": 1
+          },
+          "designation": "Empowered",
+          "effect": {
+            "requires": "Empowered",
+            "recipient": "source-model-unit",
+            "optionalRerolls": [
+              "Advance",
+              "Charge"
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

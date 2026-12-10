@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questor-forgepact.cogbound-alliance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Imperial Knights Faction Pack: Version 1.2",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Questor Forgepact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questor-forgepact"
+    },
+    "summary": "Your **IMPERIAL KNIGHTS** models get this ability:\n\n**Assisted Targeting (Aura)**: ranged attacks by your **ADEPTUS MECHANICUS** units up to 6\" from this model get +1 BS and **[[HEAVY]](vsdata:weapon-ability/heavy)**.\n\nYour **TECH-PRIEST** models get this ability:\n\n**Sacristan Pledge**: during [your Command phase](vsdata:core-rule/command-phase), this model can pick an **IMPERIAL KNIGHTS** model of yours up to 3\" from it that this ability has not yet picked in the phase, and it **heals** D3 lost wounds.\n\n**Mechanicus Allies**: your army can contain **TECH-PRIEST DOMINUS**, **TECH-PRIEST MANIPULUS**, **MARSHAL**, **RANGERS** and **VANGUARD** units, from Codex: Adeptus Mechanicus, worth up to 500 points in total.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Imperial Knights Faction Pack: Version 1.2",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Assisted Targeting",
+              "to": "models",
+              "named": true,
+              "models": "IMPERIAL KNIGHTS"
+            },
+            {
+              "ability": "Sacristan Pledge",
+              "to": "models",
+              "named": true,
+              "models": "TECH-PRIEST"
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "heavy"
+          }
+        ],
+        "detail": {
+          "assistedTargeting": {
+            "type": "aura",
+            "source": {
+              "side": "friendly",
+              "type": "model",
+              "faction": "Imperial Knights"
+            },
+            "rangeInches": 6,
+            "recipient": {
+              "side": "friendly",
+              "type": "unit",
+              "faction": "Adeptus Mechanicus"
+            },
+            "attackMode": "ranged",
+            "effects": {
+              "ballisticSkillModifier": "+1",
+              "weaponAbility": "Heavy"
+            }
+          },
+          "sacristanPledge": {
+            "source": {
+              "side": "friendly",
+              "type": "model",
+              "keyword": "Tech Priest"
+            },
+            "trigger": {
+              "phase": "Command",
+              "turn": "own"
+            },
+            "optional": true,
+            "target": {
+              "side": "friendly",
+              "type": "model",
+              "faction": "Imperial Knights",
+              "selectionCount": 1,
+              "rangeInches": 3,
+              "previouslySelectedForThisAbilityInPhase": false
+            },
+            "healing": "D3"
+          },
+          "mechanicusAllies": {
+            "faction": "Adeptus Mechanicus",
+            "totalPointsMaximum": 500,
+            "units": [
+              "Tech Priest Dominus",
+              "Tech Priest Manipulus",
+              "Marshal",
+              "Rangers",
+              "Vanguard"
+            ]
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

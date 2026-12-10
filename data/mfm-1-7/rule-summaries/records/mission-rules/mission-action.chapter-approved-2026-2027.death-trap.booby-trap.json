@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-action",
+  "id": "chapter-approved-2026-2027.death-trap.booby-trap",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "In your [Shooting phase](vsdata:core-rule/shooting-phase), any number of your units can start this **[action](vsdata:core-rule/performing-actions)**, no 2 within the same **[terrain area](vsdata:core-rule/terrain)**. To start it, a unit must be either:\n\n- in range of an **[objective](vsdata:core-rule/objectives)** other than your **[home objective](vsdata:core-rule/objectives)**\n- within a terrain area outside your deployment zone not yet **trapped** by you\n\nIt completes at once: the terrain area is **trapped** and you set an **operation marker** of yours within it.\n\nOpen point: the rule does not say what becomes **trapped** when a unit qualifies only by being in range of an objective while outside every terrain area.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "items": [
+            {
+              "kind": "action-window",
+              "start": {
+                "turn": "own",
+                "phase": "shooting"
+              },
+              "complete": {
+                "at": "immediately"
+              }
+            },
+            {
+              "kind": "selection",
+              "owner": "friendly",
+              "countPerUse": 1,
+              "anyOf": [
+                {
+                  "kind": "within-range",
+                  "of": "objective",
+                  "exclude": "own-home-objective"
+                },
+                {
+                  "kind": "within",
+                  "of": "terrain-area",
+                  "outside": "own-deployment-zone",
+                  "status": "not-yet-trapped-by-player"
+                }
+              ]
+            },
+            {
+              "kind": "use-limit",
+              "maximum": null,
+              "targetConstraint": "starting-units-must-be-within-different-terrain-areas"
+            },
+            {
+              "kind": "designate",
+              "target": "associated-terrain-area",
+              "designation": "trapped"
+            },
+            {
+              "kind": "place-marker",
+              "owner": "friendly",
+              "marker": "operation",
+              "count": 1,
+              "within": "associated-terrain-area"
+            }
+          ],
+          "openQuestions": [
+            "It is unclear what gets trapped when a unit qualifies only by being in range of an objective while outside every terrain area."
+          ]
+        }
+      }
+    }
+  }
+}

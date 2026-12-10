@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpforged-cabal.mutate-landscape",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpforged Cabal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpforged-cabal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **THOUSAND SONS PSYKER** unit of yours in range of an [objective](vsdata:core-rule/objectives) that you control.",
+      "effect": "That objective becomes mutated, and stays under your control until a phase ends with your opponent holding a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you. While it is mutated and you control it, whenever an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)**, **[fall-back move](vsdata:core-rule/fall-back)** or **[charge move](vsdata:core-rule/charge-move)** in range of it, roll a D6: that enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) on a 4+."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **THOUSAND SONS PSYKER** unit of yours in range of an [objective](vsdata:core-rule/objectives) that you control.\n\n**Effect:** That objective becomes mutated, and stays under your control until a phase ends with your opponent holding a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you. While it is mutated and you control it, whenever an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)**, **[fall-back move](vsdata:core-rule/fall-back)** or **[charge move](vsdata:core-rule/charge-move)** in range of it, roll a D6: that enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) on a 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "THOUSAND SONS PSYKER"
+            ],
+            "eligibility": "within-range-of-controlled-objective"
+          },
+          "effects": [
+            {
+              "action": "retain-objective-control",
+              "actor": "you",
+              "recipient": "selected-objective-in-range-of-target",
+              "duration": {
+                "until": "opponent-controls-at-end-of-a-phase"
+              }
+            },
+            {
+              "action": "inflict-mortal-wounds",
+              "recipient": "each-enemy-unit-ending-qualifying-move-in-range-of-objective",
+              "qualifyingMoves": [
+                "normal",
+                "advance",
+                "fall-back",
+                "charge"
+              ],
+              "condition": "you-control-objective",
+              "roll": {
+                "kind": "die",
+                "sides": 6,
+                "count": 1
+              },
+              "minimumRoll": 4,
+              "mortalWoundsPerSuccess": {
+                "kind": "die",
+                "sides": 3,
+                "count": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

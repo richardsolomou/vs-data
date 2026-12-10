@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.brazen-engines.terror-of-khorne",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Brazen Engines",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.brazen-engines"
+    },
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) begins, you can pick an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of this unit. It takes a **[battle-shock roll](vsdata:core-rule/battle-shock)**, and that roll gets -1. You can pick each enemy unit for this only once per phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule-part",
+          "detachment": "Brazen Engines",
+          "partOf": "Rampaging Terrors",
+          "when": {
+            "phase": "fight",
+            "timing": "start-of-phase",
+            "turn": "unstated"
+          },
+          "optional": true,
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "engagedWithThisUnit": true
+          },
+          "effect": {
+            "battleShockRoll": true,
+            "rollModifier": -1,
+            "subtract": 1
+          },
+          "limit": "each enemy unit once per phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

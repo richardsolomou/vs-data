@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.servants-of-change.all-seeing-mutant-hordes",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Servants of Change",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.servants-of-change"
+    },
+    "summary": "Your **TZAANGORS** units get the **BATTLELINE** keyword.\n\nWhile a **MUTANT** unit of yours is shooting in [your Shooting phase](vsdata:core-rule/shooting-phase), enemy units get +6\" **detection range**.\n\nCarrying the **MUTANT** tag, this **detachment** cannot be taken alongside any other **MUTANT** **detachment**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "BATTLELINE",
+              "to": "unit",
+              "recipientKeywords": [
+                "TZAANGORS"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "keyword-grant",
+              "target": {
+                "owner": "friendly",
+                "anyOf": [
+                  "TZAANGORS"
+                ]
+              },
+              "keyword": "battleline"
+            },
+            {
+              "type": "stat-modifier",
+              "stat": "detection-range",
+              "operation": "add",
+              "value": 6,
+              "unit": "inches",
+              "target": {
+                "owner": "enemy",
+                "level": "unit"
+              },
+              "when": {
+                "event": "shooting",
+                "phase": "shooting",
+                "owner": "self",
+                "subject": {
+                  "owner": "friendly",
+                  "allOf": [
+                    "MUTANT"
+                  ]
+                }
+              }
+            }
+          ],
+          "roster": {
+            "detachmentKeyword": "MUTANT",
+            "prohibitedCoSelection": {
+              "detachmentKeyword": "MUTANT",
+              "otherDetachment": true
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

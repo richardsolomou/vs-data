@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.army-of-faith.divine-aspect",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Army of Faith",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.army-of-faith"
+    },
+    "summary": "Bearer: an **ADEPTA SORORITAS** model.\n\nDuring [your Movement phase](vsdata:core-rule/movement-phase), an enemy unit up to 12\" from the bearer can be picked. That unit takes a [Battle-shock test](vsdata:core-rule/battle-shock); on a failed test, you get a Miracle die.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 5,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTA SORORITAS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Army of Faith",
+          "effects": [
+            {
+              "kind": "force-battle-shock-test",
+              "timing": "own-movement-phase",
+              "optional": true,
+              "selection": {
+                "count": 1,
+                "side": "enemy",
+                "withinInches": 12,
+                "of": "bearer"
+              },
+              "onFail": {
+                "gainMiracleDice": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

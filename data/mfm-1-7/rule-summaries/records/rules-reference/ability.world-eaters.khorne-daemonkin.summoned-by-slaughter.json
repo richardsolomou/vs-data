@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.khorne-daemonkin.summoned-by-slaughter",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Khorne Daemonkin",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.khorne-daemonkin"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, as the last model of a unit is **destroyed** and before it is removed from play. If it is a **TRANSPORT**, the units embarked in it disembark first.",
+      "target": "A **BLOODLETTERS** unit of yours in Reserves.",
+      "effect": "Set the unit up wholly within 9\" of the destroyed model, at more than 6\" horizontally from every enemy unit, then take the destroyed model off the battlefield.",
+      "restrictions": "Once per battle round."
+    },
+    "summary": "**When:** Any phase, as the last model of a unit is **destroyed** and before it is removed from play. If it is a **TRANSPORT**, the units embarked in it disembark first.\n\n**Target:** A **BLOODLETTERS** unit of yours in Reserves.\n\n**Effect:** Set the unit up wholly within 9\" of the destroyed model, at more than 6\" horizontally from every enemy unit, then take the destroyed model off the battlefield.\n\n**Restrictions:** Once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "BLOODLETTERS"
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "detachment": "Khorne Daemonkin",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "last-model-of-a-unit-destroyed-before-removal"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "BLOODLETTERS"
+            ],
+            "inReserves": true
+          },
+          "effects": [
+            {
+              "preStep": "embarked-units-disembark-if-destroyed-unit-is-transport"
+            },
+            {
+              "setUp": {
+                "whollyWithinInchesOfDestroyedModel": 9,
+                "moreThanInchesHorizontallyFromEnemy": 6
+              },
+              "then": "remove-destroyed-model"
+            }
+          ],
+          "duration": "instant",
+          "restrictions": [
+            "once-per-battle-round"
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

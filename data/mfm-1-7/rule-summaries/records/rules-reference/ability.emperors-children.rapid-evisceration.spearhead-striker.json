@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.spearhead-striker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHILDREN INFANTRY** model.\n\nWhenever the bearer has [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT**, its unit gets these 2 benefits for the rest of the turn:\n\n- it can re-roll its [Charge rolls](vsdata:core-rule/charge-step)\n- it cannot be shot at by enemy units using the **[Fire Overwatch](vsdata:ability/core.fire-overwatch)** Stratagem",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "disembark-from-transport",
+            "actor": "bearer"
+          },
+          "duration": "through-end-of-turn",
+          "effects": [
+            {
+              "type": "optional-reroll",
+              "roll": "charge",
+              "recipient": "bearers-unit",
+              "results": "any"
+            },
+            {
+              "type": "prohibit-stratagem-target",
+              "actor": "enemy-units",
+              "recipient": "bearers-unit",
+              "stratagem": "Fire Overwatch"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

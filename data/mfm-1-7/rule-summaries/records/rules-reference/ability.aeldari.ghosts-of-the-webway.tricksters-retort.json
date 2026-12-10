@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.ghosts-of-the-webway.tricksters-retort",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ghosts of the Webway",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.ghosts-of-the-webway"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes an [Advance](vsdata:core-rule/advance-move), [Fall Back](vsdata:core-rule/fall-back) or [Normal move](vsdata:core-rule/normal-move).",
+      "target": "A **TROUPE** unit of yours up to 8\" from that enemy unit.",
+      "effect": "The unit can move up to 6\" as a Normal move."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes an [Advance](vsdata:core-rule/advance-move), [Fall Back](vsdata:core-rule/fall-back) or [Normal move](vsdata:core-rule/normal-move).\n\n**Target:** A **TROUPE** unit of yours up to 8\" from that enemy unit.\n\n**Effect:** The unit can move up to 6\" as a Normal move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TROUPE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Ghosts of the Webway",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement"
+            }
+          ],
+          "timing": "after-enemy-unit-ends-normal-advance-or-fall-back-move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "TROUPE"
+            ],
+            "within": {
+              "inches": 8,
+              "of": "triggering-enemy-unit"
+            }
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": 6,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

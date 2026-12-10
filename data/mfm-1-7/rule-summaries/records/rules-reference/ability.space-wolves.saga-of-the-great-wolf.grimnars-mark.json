@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.saga-of-the-great-wolf.grimnars-mark",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Saga of the Great Wolf",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-wolves.saga-of-the-great-wolf"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES TERMINATOR CAPTAIN** model.\n\nOnce per battle round for your whole army, you can use the **[Rapid Ingress](vsdata:ability/core.rapid-ingress)** or **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on the bearer's unit even if that Stratagem has already been used in the same phase. If you do so:\n\n- that use costs 1CP less\n- that use does not stop other units from being targeted by that Stratagem in the same phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CAPTAIN",
+                  "TERMINATOR"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "space-marines.captain-in-terminator-armour"
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "ability",
+            "id": "core.rapid-ingress"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "rapid-ingress"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "actor": "you",
+              "optional": true,
+              "stratagems": [
+                "Rapid Ingress",
+                "Heroic Intervention"
+              ],
+              "limit": {
+                "count": 1,
+                "period": "battle round",
+                "sharedBy": "army"
+              },
+              "phaseAllowance": {
+                "priorUsesDoNotPreventThisUse": true,
+                "thisUseDoesNotPreventOtherUnitsUsingIt": true
+              },
+              "cost": {
+                "stat": "CP",
+                "adjustment": {
+                  "operation": "subtract",
+                  "amount": 1
+                }
+              },
+              "kind": "override-stratagem-reuse"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.tools-of-torment.sacrificial-sloughskin",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tools of Torment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.tools-of-torment"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase) or [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **HAEMONCULUS COVENS** units.",
+      "target": "That same **HAEMONCULUS COVENS** unit.",
+      "effect": "Each attack against the unit gets -1 AP until the enemy unit has made its attacks."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase) or [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **HAEMONCULUS COVENS** units.\n\n**Target:** That same **HAEMONCULUS COVENS** unit.\n\n**Effect:** Each attack against the unit gets -1 AP until the enemy unit has made its attacks.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-targets-friendly-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "HAEMONCULUS COVENS"
+            ]
+          },
+          "effects": [
+            {
+              "action": "modify-incoming-attacks",
+              "characteristic": "AP",
+              "modifier": -1,
+              "until": "that-enemy-unit-has-attacked"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

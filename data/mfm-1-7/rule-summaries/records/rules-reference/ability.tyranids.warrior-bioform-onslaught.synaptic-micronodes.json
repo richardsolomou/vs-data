@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.warrior-bioform-onslaught.synaptic-micronodes",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warrior Bioform Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.warrior-bioform-onslaught"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "A **TYRANID WARRIORS** unit of yours.",
+      "effect": "Pick an **objective** the unit controls. That **objective** becomes **[secured](vsdata:core-rule/secured-objectives)**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** A **TYRANID WARRIORS** unit of yours.\n\n**Effect:** Pick an **objective** the unit controls. That **objective** becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warrior Bioform Onslaught",
+          "when": {
+            "phase": "movement",
+            "turn": "own",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "TYRANID WARRIORS"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "count": 1,
+                "objective": "controlled-by-target-unit"
+              },
+              "secure": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ]
+      }
+    }
+  }
+}

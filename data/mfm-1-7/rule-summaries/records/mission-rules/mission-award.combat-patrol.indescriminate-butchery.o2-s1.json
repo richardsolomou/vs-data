@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "combat-patrol.indescriminate-butchery.o2-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Combat Patrol",
+    "card": "primary",
+    "vp": 5,
+    "summary": "An enemy unit **destroyed** this turn or last lost a wound that turn to attacks by a friendly **CHARACTER** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "cumulative": false,
+          "mutuallyExclusive": false,
+          "rounds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "detail": {
+          "actor": "player",
+          "criterion": {
+            "kind": "destroyed-and-wounded",
+            "side": "opponent",
+            "selector": "unit",
+            "eligibleTurns": [
+              "current",
+              "immediately-previous"
+            ],
+            "woundsLost": {
+              "minimum": 1,
+              "source": "attacks by a friendly Character unit",
+              "unit": "same destroyed enemy unit",
+              "turn": "its destruction turn"
+            }
+          },
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own",
+              "rounds": {
+                "start": 1,
+                "end": 5
+              }
+            }
+          ],
+          "mode": null,
+          "exclusiveGroup": null,
+          "packCaps": {
+            "perBattleRound": 15,
+            "perBattle": 45
+          }
+        }
+      }
+    }
+  }
+}

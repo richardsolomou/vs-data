@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.centre-ground.o1-s2",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "vp": 5,
+    "summary": "A friendly unit (not **[AIRCRAFT](vsdata:core-rule/aircraft)** or **[battle-shocked](vsdata:core-rule/battle-shock)**) is within 3\" of the battlefield centre and no enemy unit within 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "scoring": "standard",
+          "cumulative": false,
+          "mutuallyExclusive": true
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own"
+            }
+          ],
+          "mode": "standard",
+          "count": "once",
+          "cardModes": [
+            "tactical"
+          ],
+          "exclusiveGroup": "7ef476fe-d708-45ea-8c56-654c1cf3dea7:standard",
+          "exclusivePolicy": "highest-qualifying-award-once",
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45,
+            "perFixedCard": 20
+          },
+          "criterion": {
+            "operator": "and",
+            "operands": [
+              {
+                "predicate": "unit-position",
+                "selector": {
+                  "kind": "unit",
+                  "side": "friendly",
+                  "minimum": 1,
+                  "exclude": [
+                    "AIRCRAFT",
+                    "battle‑shocked"
+                  ]
+                },
+                "position": {
+                  "relation": "within",
+                  "inches": 3,
+                  "of": "battlefield-centre"
+                }
+              },
+              {
+                "predicate": "unit-position",
+                "selector": {
+                  "kind": "unit",
+                  "side": "enemy",
+                  "count": 0
+                },
+                "position": {
+                  "relation": "within",
+                  "inches": 6,
+                  "of": "battlefield-centre"
+                }
+              }
+            ]
+          },
+          "exclusiveAwards": [
+            {
+              "qid": "mission-award:chapter-approved-2026-2027.centre-ground.o1-s1",
+              "vp": 3
+            },
+            {
+              "qid": "mission-award:chapter-approved-2026-2027.centre-ground.o1-s2",
+              "vp": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.peerless-bladesmen.blinding-speed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Peerless Bladesmen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.peerless-bladesmen"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHILDREN** model.\n\nOnce per battle, as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, the bearer's unit can get **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Peerless Bladesmen",
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Fights First",
+              "to": "bearer-unit-models",
+              "usage": "once-per-battle",
+              "timing": "start-of-fight-phase",
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

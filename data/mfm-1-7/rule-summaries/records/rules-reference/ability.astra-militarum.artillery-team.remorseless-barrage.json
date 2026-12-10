@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.artillery-team.remorseless-barrage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Artillery Team",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), every enemy unit that any of its **[[INDIRECT FIRE]](vsdata:weapon-ability/indirect-fire)** attacks hit takes a [Battle-shock test](vsdata:core-rule/battle-shock). An **INFANTRY** unit hit by any **multiple rocket launcher** attacks gets -1 to that test.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "turn": "own",
+            "phase": "shooting",
+            "point": "after-this-model-has-shot"
+          },
+          "appliesTo": "enemy-units-hit-by-indirect-fire-attacks",
+          "battleShockTest": true,
+          "modifier": {
+            "ifKeyword": "INFANTRY",
+            "ifHitByWeapon": "multiple rocket launcher",
+            "direction": "subtract",
+            "amount": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "indirect-fire"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.grot-tanks.scatter-once-per-phase-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Grot Tanks",
+    "summary": "Once per phase, for this unit, during [your opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from it, while this unit is **[unengaged](vsdata:core-rule/engagement-range)**, it can move up to 6\" with a **[Normal move](vsdata:core-rule/normal-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "limit": {
+            "uses": 1,
+            "period": "phase",
+            "scope": "unit"
+          },
+          "trigger": {
+            "phase": "opponent’s Movement phase",
+            "event": "enemy unit ends a move",
+            "withinInches": 8,
+            "measuredFrom": "this unit"
+          },
+          "condition": {
+            "actor": "this unit",
+            "engaged": false
+          },
+          "effect": {
+            "actor": "this unit",
+            "optional": true,
+            "move": "Normal Move",
+            "maximumInches": 6
+          }
+        }
+      }
+    }
+  }
+}

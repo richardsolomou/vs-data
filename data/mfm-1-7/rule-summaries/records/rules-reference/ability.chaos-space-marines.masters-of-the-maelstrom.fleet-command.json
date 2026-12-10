@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.masters-of-the-maelstrom.fleet-command",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Masters of the Maelstrom",
+    "summary": "Once both players have finished deploying, if this unit is set up on the battlefield, or [embarked](vsdata:core-rule/embarking) in a **TRANSPORT** set up there, pick up to 3 **HERETIC ASTARTES** units of yours and redeploy them. You can set them up in [Strategic Reserves](vsdata:core-rule/strategic-reserves), however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Masters of the Maelstrom",
+          "when": "after-both-armies-deployed",
+          "condition": "this-unit-or-its-transport-on-battlefield",
+          "select": {
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "count": {
+              "max": 3
+            }
+          },
+          "effect": "redeploy",
+          "strategicReservesAllowed": true,
+          "ignoresStrategicReservesLimit": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.main-engagement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Teams Event Companion",
+    "order": 120,
+    "anchor": "main-engagement",
+    "summary": "This part of the [team pairing system](vsdata:core-rule/event-companion.pairing-system) uses 3 secret picks, each revealed by both teams at the same time:\n\n1. Each team picks 1 member as its Defender.\n2. Each team picks 2 other members as Attackers to face the opposing Defender.\n3. Teams choose which of the 2 opposing Attackers their Defender will play. This sets 2 games.\n\nEach Defender then picks a layout. The 2 refused Attackers play each other, using Layout A in round 1, B in round 2 and C in round 3, then repeating that cycle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "mode": "teams",
+          "teamSelections": [
+            {
+              "action": "nominate own defender",
+              "countEach": 1,
+              "private": true,
+              "reveal": "simultaneous"
+            },
+            {
+              "action": "offer remaining players against opposing defender",
+              "countEach": 2,
+              "role": "attacker",
+              "private": true,
+              "reveal": "simultaneous"
+            },
+            {
+              "action": "accept offered attacker for own defender",
+              "countEach": 1,
+              "private": true,
+              "reveal": "simultaneous"
+            }
+          ],
+          "pairing": {
+            "selectedAttackerAgainst": "opposing defender",
+            "defenderMatches": 2,
+            "layoutChooser": "defender",
+            "remainingMatch": "declined attacker versus declined attacker",
+            "remainingMatchLayoutRotation": {
+              "round1": "A",
+              "round2": "B",
+              "round3": "C",
+              "repeats": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

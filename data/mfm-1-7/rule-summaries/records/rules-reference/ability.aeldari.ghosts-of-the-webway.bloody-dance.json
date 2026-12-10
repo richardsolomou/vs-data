@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.ghosts-of-the-webway.bloody-dance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ghosts of the Webway",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.ghosts-of-the-webway"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.",
+      "target": "A **HARLEQUINS INFANTRY** or **HARLEQUINS MOUNTED** unit of yours that is up to 6\" from any enemy units, and could declare a charge against at least one of them were it [your Charge phase](vsdata:core-rule/charge-phase).",
+      "effect": "The unit declares a charge whose only targets are among those enemy units. Resolve that charge. Even if the charge succeeds, the unit gets no Charge bonus for the rest of the turn."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.\n\n**Target:** A **HARLEQUINS INFANTRY** or **HARLEQUINS MOUNTED** unit of yours that is up to 6\" from any enemy units, and could declare a charge against at least one of them were it [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Effect:** The unit declares a charge whose only targets are among those enemy units. Resolve that charge. Even if the charge succeeds, the unit gets no Charge bonus for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "HARLEQUINS",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "HARLEQUINS",
+                  "MOUNTED"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Its Charge move can trigger Cegorach's Coil mortal wounds, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Ghosts of the Webway",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "charge",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "HARLEQUINS INFANTRY",
+              "HARLEQUINS MOUNTED"
+            ],
+            "within": {
+              "inches": 6,
+              "of": "one-or-more-enemy-units"
+            },
+            "wouldBeEligibleToChargeThoseUnitsInOwnChargePhase": true
+          },
+          "effects": [
+            {
+              "declareCharge": {
+                "targetsOnly": "those-enemy-units-within-6",
+                "resolve": true
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "noChargeBonusThisTurn": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

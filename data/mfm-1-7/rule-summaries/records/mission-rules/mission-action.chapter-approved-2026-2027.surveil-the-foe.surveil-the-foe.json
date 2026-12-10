@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-action",
+  "id": "chapter-approved-2026-2027.surveil-the-foe.surveil-the-foe",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "In your [Shooting phase](vsdata:core-rule/shooting-phase), any number of your units may start this [action](vsdata:core-rule/performing-actions); it completes at once. Pick an enemy unit **visible** to and within 18\" of the acting unit, not yet **surveilled** this turn; it is **surveilled** until the turn ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "starts": {
+            "player": "acting-player",
+            "phase": "shooting"
+          },
+          "eligibleUnit": {
+            "side": "friendly",
+            "countPerStart": 1
+          },
+          "useLimit": {
+            "starts": "unlimited"
+          },
+          "completes": {
+            "window": "immediately"
+          },
+          "effects": [
+            {
+              "kind": "mark-unit",
+              "target": {
+                "side": "enemy",
+                "count": 1,
+                "visibleTo": "acting-unit",
+                "within": {
+                  "inches": 18,
+                  "of": "acting-unit"
+                },
+                "excludeState": {
+                  "state": "surveilled",
+                  "window": "this-turn"
+                }
+              },
+              "state": "surveilled",
+              "until": "end-of-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

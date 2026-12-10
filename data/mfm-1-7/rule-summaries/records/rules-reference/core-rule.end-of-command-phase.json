@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "end-of-command-phase",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "08. Command Phase",
+    "ruleNumber": "08.05",
+    "order": 129,
+    "anchor": "08.05",
+    "summary": "Resolve rules that trigger as the Command phase ends, in this order:\n\n1. Rules other than mission rules.\n2. Mission aspects achieved by 1 or both players that trigger now.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "phase-boundary-step",
+          "phase": "command",
+          "boundary": "end",
+          "effect": {
+            "action": "resolve-triggered-rules",
+            "trigger": "end-of-command-phase",
+            "timing": "now"
+          },
+          "actor": null,
+          "repeatedTemplate": true,
+          "resolutionOrder": [
+            {
+              "order": 1,
+              "resolves": "triggered-rules-other-than-mission-rules"
+            },
+            {
+              "order": 2,
+              "who": "both-players",
+              "action": "consult-their-mission",
+              "resolves": "achieved-aspects-of-the-mission-triggered-at-this-point",
+              "condition": "one or both players have achieved any such aspect",
+              "missionNoun": "singular"
+            }
+          ],
+          "orderBetweenPlayers": null
+        }
+      }
+    }
+  }
+}

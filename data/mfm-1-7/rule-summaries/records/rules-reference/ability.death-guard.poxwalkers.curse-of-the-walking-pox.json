@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.poxwalkers.curse-of-the-walking-pox",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Poxwalkers",
+    "summary": "Whenever an attack by one of this unit's **POXWALKER** models destroys an enemy model, other than a **MONSTER** or **VEHICLE** model, you can add a **destroyed** **POXWALKER** model back to this unit once this unit finishes resolving its attacks.\n\nWhile **TYPHUS** leads this unit, any enemy model that the **[Eater Plague](vsdata:ability/death-guard.typhus.eater-plague)** ability of **TYPHUS** destroys counts, for this ability, as destroyed by an attack from one of this unit's **POXWALKER** models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "POXWALKERS"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "POXWALKERS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 1,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 0,
+            "aura.one.known": 1,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 1,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "ability": {
+            "trigger": "each attack by a POXWALKER model in this unit that destroys an enemy model",
+            "excludeVictimKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "effect": {
+              "optional": true,
+              "returnDestroyedModels": 1,
+              "modelKeyword": "POXWALKER",
+              "timing": "after this unit has resolved its attacks"
+            },
+            "typhus": {
+              "while": "TYPHUS is leading this unit",
+              "qualifyingKills": "enemy models destroyed by TYPHUS’ Eater Plague ability",
+              "countAs": "killed by a POXWALKER attack of this unit"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "death-guard.typhus.eater-plague"
+          }
+        ]
+      }
+    }
+  }
+}

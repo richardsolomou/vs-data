@@ -1,0 +1,187 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.the-phaerons-armoury.prelocational-optimiser",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "The Phaeron's Armoury",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.the-phaerons-armoury"
+    },
+    "summary": "Bearer: a **NECRONS** model.\n\nWhenever the bearer's unit gets **selected to shoot**, if it was set up this turn by the **[Eternity Gate](vsdata:ability/necrons.monolith.eternity-gate)** ability of a Monolith, its ranged attacks get one of these, as you pick:\n\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Lethal Hits",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Sustained Hits 1",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Lethal Hits": "Ranged attacks by the bearer's unit get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.",
+            "Sustained Hits 1": "Ranged attacks by the bearer's unit get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**."
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.monolith.eternity-gate"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit ranged attacks",
+              "actor": "bearer unit",
+              "trigger": "selected to shoot",
+              "condition": {
+                "event": "unit set up",
+                "method": "Monolith’s Eternity Gate",
+                "during": "same turn"
+              },
+              "selectCount": 1,
+              "options": [
+                {
+                  "ability": "[Lethal Hits]"
+                },
+                {
+                  "ability": "[Sustained Hits 1]",
+                  "value": 1
+                }
+              ],
+              "scope": "triggering shooting activation",
+              "kind": "choose-weapon-ability"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

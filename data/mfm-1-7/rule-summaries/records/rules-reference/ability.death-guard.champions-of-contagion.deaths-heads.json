@@ -1,0 +1,147 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.champions-of-contagion.deaths-heads",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Champions of Contagion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.champions-of-contagion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **BIOLOGUS PUTRIFIER** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units and is yet to be **selected to shoot** in the phase.",
+      "effect": "Pick an enemy unit, other than **VEHICLES**, that is [visible](vsdata:core-rule/visibility) to the unit and up to 8\" from it. That enemy unit gets the effects of every Plague in [Nurgle’s Gift](vsdata:ability/death-guard.nurgles-gift-aura) until your next turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **BIOLOGUS PUTRIFIER** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units and is yet to be **selected to shoot** in the phase.\n\n**Effect:** Pick an enemy unit, other than **VEHICLES**, that is [visible](vsdata:core-rule/visibility) to the unit and up to 8\" from it. That enemy unit gets the effects of every Plague in [Nurgle’s Gift](vsdata:ability/death-guard.nurgles-gift-aura) until your next turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "BIOLOGUS PUTRIFIER"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit use more of another rule's options at once than that rule's own record offers; withheld until the format can state it."
+        },
+        "detail": {
+          "type": "wargear",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "keywords": [
+              "BIOLOGUS PUTRIFIER"
+            ],
+            "count": 1,
+            "allStates": [
+              "unengaged",
+              "not-selected-to-shoot-this-phase"
+            ]
+          },
+          "effects": [
+            {
+              "action": "select-enemy-unit",
+              "count": 1,
+              "exclude": [
+                "VEHICLE"
+              ],
+              "visibleTo": "target-unit",
+              "distance": {
+                "unit": "inch",
+                "amount": 8,
+                "fromEntity": "target-unit",
+                "comparator": "at-most"
+              },
+              "bind": "enemy"
+            },
+            {
+              "action": "apply-all-plagues",
+              "recipient": "enemy",
+              "rule": "nurgles-gift",
+              "duration": {
+                "until": "start-of-your-next-turn"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "death-guard.nurgles-gift-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

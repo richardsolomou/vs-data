@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "hit-rolls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "05. Attack Sequence",
+    "ruleNumber": "05.01",
+    "order": 94,
+    "anchor": "05.01",
+    "summary": "Roll 1 D6 **hit roll** per attack die and check these 4 cases in order; the first that matches applies:\n\n- an unmodified 1 fails\n- an unmodified 6 is a **critical hit**\n- a roll at or above the attack's BS or WS hits\n- anything else fails",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-sequence-step",
+          "step": 1,
+          "of": "05.00",
+          "roll": {
+            "per": "attack-die",
+            "dice": "1D6"
+          },
+          "evaluation": "first-matching-row",
+          "rows": [
+            {
+              "order": 1,
+              "if": {
+                "unmodifiedRoll": 1
+              },
+              "result": "fail"
+            },
+            {
+              "order": 2,
+              "if": {
+                "unmodifiedRoll": 6
+              },
+              "result": "critical-hit"
+            },
+            {
+              "order": 3,
+              "if": {
+                "rollAtLeast": "BS-or-WS"
+              },
+              "result": "hit"
+            },
+            {
+              "order": 4,
+              "if": "any-other-result",
+              "result": "fail"
+            }
+          ],
+          "diceValuesSource": {
+            "pdf": "dice glyph images (read from rendered crops, see glyphs)",
+            "gdc": "digits"
+          },
+          "modifierCapPrinted": false,
+          "gdcOnly": {
+            "criticalPanelClause": true,
+            "abilitiesClause": true,
+            "adopted": "already summarised under 05.00 from the printed panel"
+          }
+        }
+      }
+    }
+  }
+}

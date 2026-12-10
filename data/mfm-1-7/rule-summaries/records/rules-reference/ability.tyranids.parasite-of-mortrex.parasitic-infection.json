@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.parasite-of-mortrex.parasitic-infection",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Parasite of Mortrex",
+    "summary": "Whenever an attack with the barbed ovipositor of this model destroys an **INFANTRY** model, once this model has finished all its attacks you can put a new **RIPPER SWARMS** unit of D3 models into your army, placed up to 3\" from this model. It can be placed in [Engagement Range](vsdata:core-rule/engagement-range) of the unit that lost the destroyed model, but of no other enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "addsUnits": [
+            {
+              "unit": "RIPPER SWARMS",
+              "trigger": "kill",
+              "shared": false
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Parasite of Mortrex",
+          "trigger": "barbed ovipositor attack destroys an INFANTRY model",
+          "timing": "after this model has finished making its attacks",
+          "optional": true,
+          "addUnit": {
+            "count": 1,
+            "name": "RIPPER SWARMS",
+            "models": "D3",
+            "withinInchesOfParasite": 3,
+            "maySetUpWithinEngagementRangeOf": "destroyed model’s unit",
+            "outsideEngagementRangeOf": "all other enemy units"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

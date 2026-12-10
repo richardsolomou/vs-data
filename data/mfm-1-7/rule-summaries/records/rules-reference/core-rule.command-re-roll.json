@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "command-re-roll",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.02",
+    "order": 197,
+    "anchor": "15.02",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.command-re-roll"
+    },
+    "summary": "Spend 1 CP in any phase, right after you roll any of these for one of your units or models:\n\n- an [Advance](vsdata:core-rule/advance-move), Charge, Damage, [Hazard](vsdata:core-rule/hazard-rolls), [Hit](vsdata:core-rule/hit-rolls), [Save](vsdata:core-rule/save-rolls) or **[Wound roll](vsdata:core-rule/wound-rolls)**\n- a roll for how many attacks a weapon gets\n\nPick that unit or model and roll again. When several dice were thrown, you choose a single die to reroll; **[Charge rolls](vsdata:core-rule/charge-step)** are the exception and get rerolled completely. Like any Stratagem, it can be used only [once in a phase](vsdata:core-rule/using-stratagems).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "category": "Core Stratagem",
+          "when": {
+            "turn": null,
+            "phase": "any",
+            "point": "just-after-roll",
+            "rolls": [
+              "advance",
+              "charge",
+              "damage",
+              "hazard",
+              "hit",
+              "save",
+              "wound",
+              "number-of-attacks"
+            ]
+          },
+          "target": {
+            "count": 1,
+            "subject": "the-rolling-unit-or-model",
+            "side": "friendly"
+          },
+          "effect": {
+            "action": "re-roll",
+            "multipleDice": "choose-one-die",
+            "chargeRoll": "re-roll-in-full"
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          },
+          "cost": {
+            "cp": 1
+          }
+        }
+      }
+    }
+  }
+}

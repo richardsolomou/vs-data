@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.armoured-infantry.master-manoeuvrist",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Armoured Infantry",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.armoured-infantry"
+    },
+    "summary": "Bearer: an **INFANTRY OFFICER** model.\n\nAs [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, provided no enemy unit is in [Engagement Range](vsdata:core-rule/engagement-range) of the bearer's unit and every model of that unit is up to 3\" from an **ASTRA MILITARUM TRANSPORT** of yours, the unit can [embark](vsdata:core-rule/embarking) in that **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "OFFICER"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Armoured Infantry",
+          "effects": [
+            {
+              "when": {
+                "turn": "opponent",
+                "phase": "fight",
+                "timing": "end-of-phase"
+              },
+              "conditions": [
+                {
+                  "subject": "bearer-unit",
+                  "notWithinEngagementRangeOfEnemy": true
+                },
+                {
+                  "subject": "every-model-in-bearer-unit",
+                  "withinInches": 3,
+                  "of": {
+                    "side": "friendly",
+                    "keywordsAll": [
+                      "ASTRA MILITARUM",
+                      "TRANSPORT"
+                    ]
+                  }
+                }
+              ],
+              "embark": {
+                "subject": "bearer-unit",
+                "into": "that TRANSPORT"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.combined-arms.reactive-command",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Combined Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.combined-arms"
+    },
+    "summary": "Bearer: an **OFFICER** model.\n\nWhenever your opponent sets up a unit up to 8\" from the bearer's unit, you can have the bearer issue an [Order](vsdata:ability/astra-militarum.voice-of-command), on top of its usual Orders per [battle round](vsdata:core-rule/start-of-battle-round).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "OFFICER"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "setup-unit",
+            "subject": {
+              "side": "enemy",
+              "level": "unit"
+            },
+            "repeat": "each",
+            "distance": {
+              "type": "within",
+              "inches": 8,
+              "origin": "bearer-unit"
+            }
+          },
+          "effect": {
+            "type": "permission",
+            "action": "issue-order",
+            "actor": "bearer",
+            "count": 1,
+            "optional": true,
+            "recipientEligibility": "voice-of-command-and-issuer-datasheet",
+            "countsAgainstBattleRoundAllowance": false
+          }
+        }
+      }
+    }
+  }
+}

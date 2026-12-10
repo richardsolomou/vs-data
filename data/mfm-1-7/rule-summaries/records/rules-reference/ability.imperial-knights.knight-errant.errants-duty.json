@@ -1,0 +1,191 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.knight-errant.errants-duty",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Knight Errant",
+    "summary": "While this ability affects a model, you can re-roll its [Advance rolls](vsdata:core-rule/advance-move), and its ranged weapons get **[[ASSAULT]](vsdata:weapon-ability/assault)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ARMIGER"
+                ]
+              ]
+            },
+            "selectsOther": true,
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ARMIGER"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "stated"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "stated"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "bearerOnly": true,
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 2,
+            "own.one.unknown": 2,
+            "own.many.known": 2,
+            "own.many.unknown": 2,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Knight Errant",
+          "bondsman": true,
+          "condition": "model-affected-by-this-ability",
+          "effects": [
+            {
+              "kind": "re-roll",
+              "roll": "advance"
+            },
+            {
+              "kind": "grant-weapon-ability",
+              "weaponType": "ranged",
+              "ability": "ASSAULT"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

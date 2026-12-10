@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.infernal-lance.unleash-balefire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Infernal Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.infernal-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **CHAOS KNIGHTS** unit of yours that has not yet been **selected to shoot** in the phase.",
+      "effect": "After the unit has shot, pick an enemy unit hit by any of its attacks. It takes a [Battle-shock test](vsdata:core-rule/battle-shock); on a failure, it is **aflame** until your opponent finishes their next turn. An **aflame** unit gets -2\" M and -2 to its [Charge rolls](vsdata:core-rule/charge-step)."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **CHAOS KNIGHTS** unit of yours that has not yet been **selected to shoot** in the phase.\n\n**Effect:** After the unit has shot, pick an enemy unit hit by any of its attacks. It takes a [Battle-shock test](vsdata:core-rule/battle-shock); on a failure, it is **aflame** until your opponent finishes their next turn. An **aflame** unit gets -2\" M and -2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS"
+            ],
+            "conditions": [
+              "not-selected-to-shoot"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Feeds mortal wounds or Leadership-driven combat effects through an army rule, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Infernal Lance",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "shooting"
+            ],
+            "timing": "during-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "CHAOS KNIGHTS"
+            ],
+            "notYetSelectedToShootThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "after-shooting-select-enemy",
+              "select": "one-enemy-unit-hit-by-those-attacks",
+              "test": "battle-shock",
+              "onFail": {
+                "state": "aflame",
+                "duration": "end-of-opponent-next-turn",
+                "moveReductionInches": 2,
+                "chargeRollReduction": 2
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

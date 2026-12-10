@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-coterie.webway-pathstone",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Corsair Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.corsair-coterie"
+    },
+    "summary": "Bearer: an **ANHRATHE** unit.\n\nThe bearer's models get [Deep Strike](vsdata:core-ability/deep-strike).\n\nOnce per battle, as your opponent's turn ends, if the bearer is not in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, you can take it off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "unit",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ANHRATHE"
+                ]
+              }
+            ],
+            "epicHeroes": true,
+            "nonCharacters": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Corsair Coterie",
+          "effects": [
+            {
+              "grantAbility": "Deep Strike"
+            },
+            {
+              "when": {
+                "turn": "opponent",
+                "timing": "end-of-turn"
+              },
+              "limit": "once-per-battle",
+              "condition": "not-within-engagement-range",
+              "removeFromBattlefield": true,
+              "placeInto": "strategic-reserves",
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

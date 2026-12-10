@@ -1,0 +1,103 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.spirit-conclave.light-of-clarity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Spirit Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.spirit-conclave"
+    },
+    "summary": "Bearer: a **SPIRITSEER** model.\n\nIn [your Command phase](vsdata:core-rule/command-phase), pick a **WRAITH CONSTRUCT** unit of yours up to 12\" from the bearer. Its **INFANTRY** models get +1 OC and its **MONSTER** models get +3 OC until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SPIRITSEER"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Spirit Conclave",
+          "effects": [
+            {
+              "when": {
+                "turn": "own",
+                "phase": "command"
+              },
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "WRAITH CONSTRUCT"
+                ],
+                "withinInches": 12
+              },
+              "modifiers": [
+                {
+                  "modelKeywords": [
+                    "INFANTRY"
+                  ],
+                  "characteristic": "OC",
+                  "delta": 1
+                },
+                {
+                  "modelKeywords": [
+                    "MONSTER"
+                  ],
+                  "characteristic": "OC",
+                  "delta": 3
+                }
+              ],
+              "duration": "start-of-your-next-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

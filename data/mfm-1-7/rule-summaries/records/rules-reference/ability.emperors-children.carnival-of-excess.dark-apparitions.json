@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.carnival-of-excess.dark-apparitions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Carnival of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.carnival-of-excess"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **unengaged** **DAEMONETTES** unit of yours.",
+      "effect": "Place the unit into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**. Should it come back by **[Deep Strike](vsdata:core-ability/deep-strike)** in [your next Movement phase](vsdata:core-rule/movement-phase), during its Reinforcements step, you can set it up more than 6\" horizontally from every enemy unit, rather than more than 8\", if it is also placed wholly within 8\" of an **EMPEROR’S CHILDREN** unit of yours."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **unengaged** **DAEMONETTES** unit of yours.\n\n**Effect:** Place the unit into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**. Should it come back by **[Deep Strike](vsdata:core-ability/deep-strike)** in [your next Movement phase](vsdata:core-rule/movement-phase), during its Reinforcements step, you can set it up more than 6\" horizontally from every enemy unit, rather than more than 8\", if it is also placed wholly within 8\" of an **EMPEROR’S CHILDREN** unit of yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DAEMONETTES"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Carnival of Excess",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "fight"
+            ],
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "DAEMONETTES"
+            ],
+            "notInEngagementRange": true
+          },
+          "effects": [
+            {
+              "kind": "remove-to-strategic-reserves"
+            },
+            {
+              "kind": "deep-strike-distance",
+              "when": "reinforcements-step-of-your-next-movement-phase",
+              "horizontalFromEnemyMoreThanInches": 6,
+              "replacesInches": 8,
+              "requires": {
+                "whollyWithinInchesOfFriendly": 8,
+                "keywordsAll": [
+                  "EMPEROR'S CHILDREN"
+                ]
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.lifta-wagon.da-bigger-dey-are-da-better-dey-drop",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lifta Wagon",
+    "summary": "In your [Shooting phase](vsdata:core-rule/shooting-phase), a kill with the Lifta-droppa changes an enemy **VEHICLE** or **MONSTER**’s **[Deadly Demise](vsdata:core-ability/deadly-demise)** threshold from 6 to 3+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "Shooting",
+            "side": "own",
+            "event": "destroy enemy model",
+            "weapon": "Lifta-droppa",
+            "anyTargetKeyword": [
+              "VEHICLE",
+              "MONSTER"
+            ]
+          },
+          "effect": {
+            "rule": "Deadly Demise",
+            "rollThreshold": 3,
+            "replacesThreshold": 6
+          }
+        }
+      }
+    }
+  }
+}

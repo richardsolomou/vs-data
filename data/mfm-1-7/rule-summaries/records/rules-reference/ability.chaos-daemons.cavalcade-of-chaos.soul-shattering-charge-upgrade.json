@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.cavalcade-of-chaos.soul-shattering-charge-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.0",
+    "page": "120",
+    "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_chaos_daemons-kisvudjypt-uzk9pla0dk.pdf#page=120"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Cavalcade of Chaos",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.cavalcade-of-chaos"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA MOUNTED** unit (Upgrade).\n\nWhenever the bearer gets **selected to fight** after making a [charge move](vsdata:core-rule/charge-move) earlier in the turn, you can activate this ability for it. If so, when working out which of its models can fight, your models up to 3\" from enemy units in [Engagement Range](vsdata:core-rule/engagement-range) of the bearer can pick those enemy units as targets.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.0",
+        "page": "120",
+        "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_chaos_daemons-kisvudjypt-uzk9pla0dk.pdf#page=120"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MOUNTED"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ],
+        "detail": {
+          "kind": "conditional-melee-target-permission",
+          "trigger": {
+            "phase": "fight",
+            "event": "upgraded-unit-selected-to-fight",
+            "upgradedUnitMadeChargeMoveThisTurn": true
+          },
+          "activation": {
+            "optional": true
+          },
+          "permission": {
+            "stage": "determine-models-that-can-fight",
+            "attacker": "model-in-upgraded-unit",
+            "target": "enemy-unit",
+            "maximumDistance": {
+              "amount": 3,
+              "unit": "inch",
+              "from": "attacking-model",
+              "to": "target-enemy-unit",
+              "inclusive": true
+            },
+            "requiresTargetEngagedWith": "upgraded-unit",
+            "allowance": "target-that-enemy-unit"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "snap-shooting",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "57",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.09",
+    "order": 204,
+    "anchor": "15.09",
+    "summary": "Snap Shooting is used only when another rule allows it. The unit shoots following [Making Attacks](vsdata:core-rule/making-attacks), with these limits:\n\n- It picks only one eligible enemy unit within 24″ that it can [see](vsdata:core-rule/visibility); each weapon's choice still uses the [attacking model's view](vsdata:core-rule/select-targets).\n- Only a natural 6 hits, whatever the Ballistic Skill or modifiers, and those hits never count as **Critical Hits**.\n- **Hit rolls** cannot be re-rolled.\n\nUntil the phase ends, the unit cannot **start an Action**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "57",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-behaviour",
+          "eligibility": "permission in invoking rule",
+          "attackSequence": "making-attacks",
+          "selection": {
+            "maxTargets": 1,
+            "side": "enemy",
+            "rangeInches": 24,
+            "rangeOrigin": "firing unit",
+            "requiresVisibility": true,
+            "observer": "unit using the rule",
+            "observerSource": "06.01 default"
+          },
+          "individualAttackSelection": {
+            "observer": "model attacking with the weapon",
+            "observerSource": "04.02"
+          },
+          "hit": {
+            "requiresNaturalRoll": 6,
+            "ignoresBallisticSkill": true,
+            "ignoresModifiers": true,
+            "reRollAllowed": false,
+            "canBeCritical": false,
+            "scope": "dated digital behaviour"
+          },
+          "after": {
+            "cannotBeginActionUntil": "end of phase"
+          }
+        }
+      }
+    }
+  }
+}

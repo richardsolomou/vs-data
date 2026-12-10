@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-coterie.veterans-of-the-void",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Aeldari Faction Pack: Version 1.0",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_aeldari-glkjirbhiw-9udkry7xbr.pdf#page=10"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Corsair Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.corsair-coterie"
+    },
+    "summary": "Whenever an **ANHRATHE** unit joins your army, it can take a single Corsair Enhancement. Your army cannot include the same Corsair Enhancement more than once. A unit's points cost goes up by its Enhancement's cost, as the Munitorum Field Manual lists it, and if that puts your army over the battle's [points limit](vsdata:core-rule/fill-your-army-roster), the unit cannot be included.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Aeldari Faction Pack: Version 1.0",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_aeldari-glkjirbhiw-9udkry7xbr.pdf#page=10"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "event": "add-unit-to-army-roster",
+            "eligibleUnit": {
+              "allKeywords": [
+                "ANHRATHE"
+              ]
+            },
+            "detachment": "Corsair Coterie"
+          },
+          "permission": {
+            "type": "assign-enhancement",
+            "category": "Corsair Enhancement",
+            "optional": true,
+            "maxPerUnit": 1
+          },
+          "restriction": {
+            "type": "unique-option",
+            "scope": "entire-army",
+            "maxCopiesPerOption": 1
+          },
+          "cost": {
+            "type": "add-points",
+            "recipient": "enhanced-unit",
+            "amount": "listed-enhancement-surcharge",
+            "basis": "listed-amount-for-recipient-unit"
+          },
+          "inclusionGate": {
+            "type": "army-points-ceiling",
+            "check": "after-surcharge",
+            "operator": "<=",
+            "limit": "battle-points-limit",
+            "onFailure": "exclude-enhanced-unit"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

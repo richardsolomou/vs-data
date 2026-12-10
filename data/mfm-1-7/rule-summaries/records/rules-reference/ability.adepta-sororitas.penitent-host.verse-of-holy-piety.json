@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.penitent-host.verse-of-holy-piety",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Penitent Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.penitent-host"
+    },
+    "summary": "Bearer: a **PENITENT** model.\n\nOnce per battle, as a [battle round](vsdata:core-rule/start-of-battle-round) begins, you can pick a Vow of Atonement from [Desperate For Redemption](vsdata:ability/adepta-sororitas.penitent-host.desperate-for-redemption). On top of any Vow active for your army, the bearer's unit has that Vow active until the next battle round begins. You can pick it even if it was already picked in the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "PENITENT"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Penitent Host",
+          "effects": [
+            {
+              "kind": "extra-vow-of-atonement",
+              "usage": {
+                "oncePer": "battle"
+              },
+              "timing": "start-of-battle-round",
+              "rule": "Desperate for Redemption",
+              "recipient": "bearer-unit",
+              "duration": "until-start-of-next-battle-round",
+              "stacksWithArmyVow": true,
+              "ignoresPriorSelection": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adepta-sororitas.penitent-host.desperate-for-redemption"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

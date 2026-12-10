@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.sekhetar-cohort.ectoplasmic-extrusion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Sekhetar Cohort",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.sekhetar-cohort"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **SEKHETAR ROBOTS** units that is up to 12\" from a **THOUSAND SONS PSYKER** unit of yours starts an **[action](vsdata:core-rule/actions)**.",
+      "target": "That **SEKHETAR ROBOTS** unit.",
+      "effect": "Starting that **action** does not stop the unit being **eligible to shoot**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **SEKHETAR ROBOTS** units that is up to 12\" from a **THOUSAND SONS PSYKER** unit of yours starts an **[action](vsdata:core-rule/actions)**.\n\n**Target:** That **SEKHETAR ROBOTS** unit.\n\n**Effect:** Starting that **action** does not stop the unit being **eligible to shoot**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-started-action"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "SEKHETAR ROBOTS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Sekhetar Cohort",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "shooting"
+            ],
+            "timing": "when-unit-starts-action"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "SEKHETAR ROBOTS"
+            ],
+            "withinInchesOfFriendly": {
+              "inches": 12,
+              "keywordsAll": [
+                "THOUSAND SONS",
+                "PSYKER"
+              ]
+            },
+            "is_unit": "unit-starting-action"
+          },
+          "effects": [
+            {
+              "kind": "action-does-not-block-shooting"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

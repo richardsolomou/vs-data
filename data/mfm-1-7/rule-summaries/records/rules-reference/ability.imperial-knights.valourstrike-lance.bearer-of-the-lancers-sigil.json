@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.valourstrike-lance.bearer-of-the-lancers-sigil",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Valourstrike Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.valourstrike-lance"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nAs [your Charge phase](vsdata:core-rule/charge-phase) begins, pick another **IMPERIAL KNIGHTS** model of yours that is up to 12\" from the bearer and **visible** to it. You can re-roll that model's [Charge rolls](vsdata:core-rule/charge-step) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Valourstrike Lance",
+          "effects": [
+            {
+              "kind": "re-roll",
+              "roll": "charge",
+              "timing": "start-of-own-charge-phase",
+              "selection": {
+                "count": 1,
+                "side": "friendly",
+                "entity": "model",
+                "keywordsAll": [
+                  "IMPERIAL KNIGHTS"
+                ],
+                "excludesBearer": true,
+                "withinInches": 12,
+                "visibleToBearer": true
+              },
+              "duration": "phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

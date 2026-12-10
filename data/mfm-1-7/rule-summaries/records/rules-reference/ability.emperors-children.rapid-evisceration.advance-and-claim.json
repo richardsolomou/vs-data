@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.advance-and-claim",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **EMPEROR’S CHILDREN TRANSPORT** of yours with at least one **TORMENTORS** unit embarked within it that is not [Battle-shocked](vsdata:core-rule/battle-shock).",
+      "effect": "Pick an [objective marker](vsdata:core-rule/objectives) you control, with the **TRANSPORT** in range of it. You keep control of it until a phase ends with your opponent ahead of you in [Level of Control](vsdata:core-rule/level-of-control) over it."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **EMPEROR’S CHILDREN TRANSPORT** of yours with at least one **TORMENTORS** unit embarked within it that is not [Battle-shocked](vsdata:core-rule/battle-shock).\n\n**Effect:** Pick an [objective marker](vsdata:core-rule/objectives) you control, with the **TRANSPORT** in range of it. You keep control of it until a phase ends with your opponent ahead of you in [Level of Control](vsdata:core-rule/level-of-control) over it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ],
+            "event": "in-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "EMPEROR’S CHILDREN TRANSPORT"
+            ],
+            "embarked": {
+              "count": {
+                "min": 1
+              },
+              "entity": "unit",
+              "keywords": [
+                "TORMENTORS"
+              ],
+              "state": "not-battle-shocked"
+            }
+          },
+          "effects": [
+            {
+              "kind": "select-objective",
+              "id": "held-objective",
+              "count": 1,
+              "controlledBy": "your-army",
+              "withinRangeOf": "target-transport"
+            },
+            {
+              "kind": "retain-objective-control",
+              "recipient": "held-objective",
+              "duration": {
+                "until": "opponent-has-greater-level-of-control-at-end-of-phase"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

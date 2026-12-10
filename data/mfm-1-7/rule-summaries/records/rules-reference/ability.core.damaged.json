@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.damaged",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-ability",
+    "group": "Core",
+    "summary": "**[Damaged](vsdata:core-ability/damaged)**. Take X from the number printed with this label on the datasheet. While the model has X or fewer wounds remaining, subtract 1 from the Hit rolls for its attacks.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "damaged"
+          }
+        ],
+        "detail": {
+          "kind": "datasheet-ability",
+          "label": "Damaged X",
+          "holder": "model",
+          "threshold": {
+            "characteristic": "wounds-remaining",
+            "relationship": "at-most",
+            "valueFromLabel": "X",
+            "parameterRequired": true
+          },
+          "modifier": {
+            "statistic": "hit-roll",
+            "operation": "subtract",
+            "value": 1,
+            "appliesTo": "attacks-by-this-model"
+          },
+          "duration": "while-threshold-met",
+          "observedLabelValues": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ],
+          "attachment": {
+            "kind": "core-ability",
+            "role": "abilities",
+            "sourceId": "core-ability:damaged",
+            "referenceQid": "core-ability:damaged"
+          }
+        }
+      }
+    }
+  }
+}

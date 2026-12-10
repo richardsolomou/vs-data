@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.hallowed-martyrs.chaplet-of-sacrifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hallowed Martyrs",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.hallowed-martyrs"
+    },
+    "summary": "Bearer: an **ADEPTA SORORITAS** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) ends, if the bearer is still on the battlefield, a Miracle die from your pool can be re-rolled and put back showing its new result. With the bearer's unit under its **Starting Strength**, as many as 3 Miracle dice can be re-rolled this way instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTA SORORITAS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "your Miracle dice pool",
+              "actor": "you",
+              "optional": true,
+              "timing": {
+                "phase": "Command",
+                "at": "end",
+                "side": "you"
+              },
+              "condition": "bearer on the battlefield",
+              "maximum": 1,
+              "keep": "return rerolled dice to your pool with new results",
+              "replacement": {
+                "maximum": 3,
+                "condition": "bearer unit below Starting Strength"
+              },
+              "kind": "reroll-pool-dice"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

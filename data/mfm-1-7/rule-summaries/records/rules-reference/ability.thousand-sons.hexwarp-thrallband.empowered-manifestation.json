@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.hexwarp-thrallband.empowered-manifestation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Thousand Sons Faction Pack: Version 1.0",
+    "page": "5",
+    "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_thousand_sons-qxnr1lbasx-i6ee7zitrl.pdf#page=5"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hexwarp Thrallband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.hexwarp-thrallband"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nWhile wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army, the bearer's unit gets these benefits:\n\n- the bearer's [Psychic abilities](vsdata:core-rule/psychic-abilities) that state a range, Rituals included, can get +6\" range\n- you can re-roll any [Hazardous](vsdata:core-rule/hazardous) test that one of the unit's models takes for a [Psychic weapon](vsdata:core-rule/psychic)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Thousand Sons Faction Pack: Version 1.0",
+        "page": "5",
+        "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_thousand_sons-qxnr1lbasx-i6ee7zitrl.pdf#page=5"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "condition": {
+            "quantifier": "wholly-within",
+            "subject": "bearers-unit",
+            "area": "own-army-Flow-of-Magic"
+          },
+          "range": {
+            "optional": true,
+            "deltaInches": 6,
+            "receiver": "bearer",
+            "appliesTo": "Psychic Abilities with a stated range",
+            "includesRituals": true
+          },
+          "reroll": {
+            "optional": true,
+            "frequency": "each-test",
+            "subject": "any-model-in-bearers-unit",
+            "test": "Hazardous",
+            "requiresWeaponAbility": "Psychic",
+            "target": "individual-test-result"
+          }
+        }
+      }
+    }
+  }
+}

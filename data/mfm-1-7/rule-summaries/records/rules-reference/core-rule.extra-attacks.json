@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "extra-attacks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "24. Core Abilities",
+    "ruleNumber": "24.11",
+    "order": 268,
+    "anchor": "24.11",
+    "summary": "When a unit fights, each model of it carrying an **[[EXTRA ATTACKS]](vsdata:weapon-ability/extra-attacks)** weapon attacks with it on top of its other attacks. During [Select Weapons](vsdata:core-rule/select-weapons), that model picks:\n\n- all its **[[EXTRA ATTACKS]](vsdata:weapon-ability/extra-attacks)** weapons\n- one of its other melee weapons, if it has one",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-ability",
+          "label": "[EXTRA ATTACKS]",
+          "trigger": "unit-fights",
+          "selection": {
+            "step": {
+              "ruleNumber": "04.01",
+              "kind": "core-rule",
+              "id": "43273ab6-36c1-4b2b-b927-261e2d19d648"
+            },
+            "recipient": "each-model-with-at-least-one-extra-attacks-weapon",
+            "taggedWeapons": "all-equipped",
+            "ordinaryMeleeWeapons": 1,
+            "ordinaryMeleePick": "if-available"
+          },
+          "effect": {
+            "resolveAttacksFrom": "all-selected-weapons",
+            "taggedAttacksAreAdditional": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.plasma-warhead",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "The bearer can shoot with its **[[PLASMA WARHEAD]](vsdata:weapon-ability/plasma-warhead)** weapon only in [your Shooting phase](vsdata:core-rule/shooting-phase), provided that this turn it [Remained Stationary](vsdata:core-rule/remain-stationary) and that its **[Deathstrike Missile](vsdata:ability/astra-militarum.deathstrike.deathstrike-missile)** ability was not used to **Adjust Target** or **Designate Target** in this phase.\n\nIt picks no target when it shoots with that weapon. Instead, resolve the weapon's attacks against every unit up to 6\" from the centre of the bearer's **Deathstrike Target** marker, with a separate roll for each of those units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-specific-ability",
+          "trigger": {
+            "actor": "bearer",
+            "phase": "your-shooting"
+          },
+          "requirements": {
+            "remainedStationary": "this-turn",
+            "noMarkerPlacementOrAdjustmentWith": "Deathstrike Missile"
+          },
+          "targeting": {
+            "replaces": "normal-target-selection",
+            "units": "each",
+            "side": "any",
+            "maxDistanceInches": 6,
+            "reference": "centre-of-this-weapon-deathstrike-marker"
+          },
+          "resolution": {
+            "scope": "per-target-unit",
+            "rollAttacksSeparately": true,
+            "resolveSeparately": true
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:plasma-warhead",
+            "referenceQid": "weapon-ability:plasma-warhead"
+          }
+        }
+      }
+    }
+  }
+}

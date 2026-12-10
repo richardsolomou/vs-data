@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthband.sure-of-purpose",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Leagues of Votann Faction Pack: Version 1.2",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hearthband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **LEAGUES OF VOTANN** unit of yours that has not yet been **selected to fight** in the phase.",
+      "effect": "Whenever one of the unit's models [piles in](vsdata:core-rule/pile-in-move) or [consolidates](vsdata:core-rule/consolidation-move), it can go as far as 6\", not 3\", for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **LEAGUES OF VOTANN** unit of yours that has not yet been **selected to fight** in the phase.\n\n**Effect:** Whenever one of the unit's models [piles in](vsdata:core-rule/pile-in-move) or [consolidates](vsdata:core-rule/consolidation-move), it can go as far as 6\", not 3\", for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Leagues of Votann Faction Pack: Version 1.2",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ],
+            "conditions": [
+              "not-selected-to-fight"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hearthband",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "LEAGUES OF VOTANN"
+            ],
+            "notSelectedToFightThisPhase": true
+          },
+          "effects": [
+            {
+              "moves": [
+                "pile-in",
+                "consolidate"
+              ],
+              "maxInches": 6,
+              "insteadOfInches": 3,
+              "subject": "each-target-unit-model"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ]
+      }
+    }
+  }
+}

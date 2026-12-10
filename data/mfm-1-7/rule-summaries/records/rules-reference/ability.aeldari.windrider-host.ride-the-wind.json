@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.windrider-host.ride-the-wind",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Windrider Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.windrider-host"
+    },
+    "summary": "During [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), you can place your **ASURYANI MOUNTED** and **VYPER** units into Reserves. In the battle, they can arrive on the battlefield as though from [Strategic Reserves](vsdata:core-rule/strategic-reserves). Whenever you set up one of your **ASURYANI MOUNTED** or **VYPER** units on the battlefield, count the battle round number as 1 higher than it is.\n\nAs your opponent's turn ends, you can also take some of your **ASURYANI MOUNTED** or **VYPER** units off the battlefield and into Strategic Reserves, other than units in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit. How many depends on [battle size](vsdata:core-rule/select-battle-size): up to 1 in Incursion, 2 in Strike Force or 3 in Onslaught.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "setUpInReserves": {
+            "step": "declare-battle-formations",
+            "optional": true,
+            "units": {
+              "side": "friendly",
+              "keywordsAny": [
+                "ASURYANI MOUNTED",
+                "VYPER"
+              ]
+            },
+            "arriveAs": "strategic-reserves"
+          },
+          "battleRoundForSetup": {
+            "appliesTo": "every setup of a friendly ASURYANI MOUNTED or VYPER unit on the battlefield",
+            "treatAsHigherBy": 1
+          },
+          "returnToStrategicReserves": {
+            "timing": "end of opponent's turn",
+            "optional": true,
+            "units": {
+              "side": "friendly",
+              "keywordsAny": [
+                "ASURYANI MOUNTED",
+                "VYPER"
+              ]
+            },
+            "excludeWithinEngagementRangeOfEnemy": true,
+            "maxUnits": {
+              "incursion": 1,
+              "strikeForce": 2,
+              "onslaught": 3
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

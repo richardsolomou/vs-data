@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.lady-malys.precognisant",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lady Malys",
+    "summary": "If this model is in your army, once both armies are deployed, pick up to 3 **DRUKHARI** units of yours and redeploy them. Any of them can go into [Strategic Reserves](vsdata:core-rule/strategic-reserves) as you do, however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "when": "after-both-players-deploy",
+            "condition": "this-model-in-your-army",
+            "effects": [
+              {
+                "select": {
+                  "side": "friendly",
+                  "maxUnits": 3,
+                  "keywordsAll": [
+                    "DRUKHARI"
+                  ]
+                },
+                "redeploy": true,
+                "mayGoToStrategicReserves": true,
+                "ignoresStrategicReservesLimit": true,
+                "optional": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

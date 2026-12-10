@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.caanok-var.cerebrex-logic-engine",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Caanok Var",
+    "summary": "When you declare battle formations, you can pick an **ADEPTUS ASTARTES INFANTRY** unit of yours. That unit gets [Scouts 6\"](vsdata:core-ability/scouts).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Scouts 6\"",
+              "to": "unit",
+              "named": true,
+              "picked": {
+                "count": 1
+              },
+              "conditional": true,
+              "recipientKeywords": [
+                "ADEPTUS ASTARTES INFANTRY"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Caanok Var",
+          "window": {
+            "step": "declare-battle-formations"
+          },
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Scouts",
+              "distanceInches": 6
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.lucius-the-eternal.duellists-hubris",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lucius the Eternal",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) begins, unless this model leads a unit, it gets **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "datasheet-ability",
+          "datasheet": "Lucius the Eternal",
+          "holder": "model",
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Fights First",
+              "timing": "start-of-fight-phase",
+              "condition": "not-leading-a-unit",
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.spectacle-of-spite.a-challenge-met",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spectacle of Spite",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.spectacle-of-spite"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "An **unengaged** **WYCH CULT** unit of yours up to 6\" from that enemy unit.",
+      "effect": "The unit declares a charge. As its **charge targets**, it can pick only enemy units whose **fall-back move** came in this phase and that are within its **maximum distance**."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** An **unengaged** **WYCH CULT** unit of yours up to 6\" from that enemy unit.\n\n**Effect:** The unit declares a charge. As its **charge targets**, it can pick only enemy units whose **fall-back move** came in this phase and that are within its **maximum distance**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WYCH CULT"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit charge outside its own Charge phase and keep the Charge bonus, which changes when that bonus applies; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Spectacle of Spite",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "when": "enemy-unit-ends-fall-back-move"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "WYCH CULT"
+            ],
+            "condition": "unengaged",
+            "within": {
+              "of": "triggering-enemy-unit",
+              "inches": 6
+            }
+          },
+          "effects": [
+            {
+              "action": "declare-charge",
+              "recipient": "chosen-unit",
+              "targetFilter": {
+                "controller": "enemy",
+                "fellBackThisPhase": true,
+                "within": "maximum-charge-distance"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

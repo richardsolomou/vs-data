@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "titan-legions.towering-example",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **ADEPTUS TITANICUS** as your **Army Faction**, your army:\n\n- skips **Select Detachment Rules** when mustering\n- picks 1 **ADEPTUS TITANICUS** model of yours as its **WARLORD** during **Select Warlord**, even without the **CHARACTER** keyword\n- uses **Take and Hold** as its force disposition",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "army-rule",
+          "faction": "ADEPTUS TITANICUS",
+          "condition": {
+            "armyFaction": "ADEPTUS TITANICUS"
+          },
+          "when": "mustering",
+          "effects": [
+            {
+              "skipStep": "Select Detachment Rules"
+            },
+            {
+              "step": "Select Warlord",
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "ADEPTUS TITANICUS"
+                ]
+              },
+              "becomes": "WARLORD",
+              "characterKeywordNotRequired": true
+            },
+            {
+              "forceDisposition": "Take and Hold"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

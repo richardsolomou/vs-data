@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.taktikal-brigade.while-their-backs-are-turned",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Taktikal Brigade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.taktikal-brigade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **unengaged** **BOYZ**, **KOMMANDOS** or **STORMBOYZ** unit of yours that was **engaged** as the phase began.",
+      "effect": "The unit can move up to 6\" as a [normal move](vsdata:core-rule/normal-move)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **unengaged** **BOYZ**, **KOMMANDOS** or **STORMBOYZ** unit of yours that was **engaged** as the phase began.\n\n**Effect:** The unit can move up to 6\" as a [normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BOYZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "KOMMANDOS"
+                ]
+              },
+              {
+                "keywords": [
+                  "STORMBOYZ"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Taktikal Brigade",
+          "when": {
+            "phase": "movement",
+            "turn": "opponent",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "BOYZ",
+              "KOMMANDOS",
+              "STORMBOYZ"
+            ],
+            "state": "unengaged",
+            "condition": "engaged-at-start-of-phase"
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": 6
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

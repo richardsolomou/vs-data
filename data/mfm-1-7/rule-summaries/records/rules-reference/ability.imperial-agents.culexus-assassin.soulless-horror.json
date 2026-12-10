@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.culexus-assassin.soulless-horror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Culexus Assassin",
+    "summary": "Once per battle, as [either player's Command phase](vsdata:core-rule/command-phase) begins, you can subject every enemy unit up to 9\" from this model to a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to that test, or -2 for a **PSYKER** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "role": "aura",
+          "source": "this-model",
+          "trigger": {
+            "event": "phase",
+            "phase": "command",
+            "timing": "start",
+            "turn": "either-player"
+          },
+          "limit": {
+            "period": "battle",
+            "scope": "model",
+            "count": 1
+          },
+          "activationOptional": true,
+          "area": {
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 9,
+            "origin": "this-model",
+            "candidate": {
+              "entity": "unit",
+              "side": "enemy",
+              "requireAllKeywords": [],
+              "excludeAnyKeywords": []
+            }
+          },
+          "effect": {
+            "test": "battle-shock",
+            "optional": false,
+            "rollModifier": {
+              "operation": "subtract",
+              "amount": 1,
+              "override": {
+                "requiredKeyword": "PSYKER",
+                "amount": 2
+              }
+            },
+            "kind": "take-test"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2356 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.khorne-daemonkin.blood-tithe",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Khorne Daemonkin",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.khorne-daemonkin"
+    },
+    "summary": "Whenever one of your **WORLD EATERS** or **BLOOD LEGIONS** units destroys an enemy unit, you roll a D6; a 3+ earns you 1 BTP (Blood Tithe point). As [either player's Command phase](vsdata:core-rule/command-phase) begins, you can spend BTP to activate an ability below for the rest of the battle, paying the cost it lists:\n\n- **Enraged Abjuration [2BTP]**: your **BLOOD LEGIONS** and **WORLD EATERS** models get **[Feel No Pain 5+](vsdata:core-ability/feel-no-pain)** against **[mortal wounds](vsdata:core-rule/mortal-wounds)** and [psychic attacks](vsdata:core-rule/psychic-abilities).\n- **Daemonic Rage [3BTP]**: your **BLOOD LEGIONS** units' melee weapons get **[[LANCE]](vsdata:weapon-ability/lance)**.\n- **Boon of Blood [4BTP]**: a 4+ [invulnerable save](vsdata:core-rule/save-rolls) for your **BLOOD LEGIONS** units.\n- **Might of Khorne [5BTP]**: your **BLOOD LEGIONS** units get [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "invulnerableSave": {
+          "roll": 4,
+          "keywords": [
+            "BLOOD LEGIONS"
+          ],
+          "conditional": true
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "BLOOD LEGIONS"
+                ],
+                [
+                  "WORLD EATERS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              }
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ]
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ]
+                      },
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ]
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ]
+                      },
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Enraged Abjuration [2BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ]
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "BLOOD LEGIONS",
+                        "WORLD EATERS"
+                      ],
+                      "psychicFeelNoPain": 5,
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Daemonic Rage [3BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Boon of Blood [4BTP]",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BLOOD LEGIONS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 3
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Enraged Abjuration [2BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ]
+                      },
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "modelKeywords": [
+                          "BLOOD LEGIONS",
+                          "WORLD EATERS"
+                        ],
+                        "psychicFeelNoPain": 5,
+                        "mortalFeelNoPain": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Daemonic Rage [3BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Boon of Blood [4BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BLOOD LEGIONS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 4
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Might of Khorne [5BTP]",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "everyModelHas": "BLOOD LEGIONS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "everyModelHas": "WORLD EATERS"
+                },
+                "yes": 3,
+                "no": 6
+              },
+              {
+                "ask": {
+                  "unitHas": "BLOOD LEGIONS"
+                },
+                "yes": 4,
+                "no": 5
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              },
+              {
+                "ask": {
+                  "unitHas": "BLOOD LEGIONS"
+                },
+                "yes": 7,
+                "no": 8
+              },
+              {
+                "reading": 2
+              },
+              {
+                "ask": {
+                  "unitHas": "WORLD EATERS"
+                },
+                "yes": 9,
+                "no": 10
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "reading": 5
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "BLOOD LEGIONS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 6
+              },
+              {
+                "ask": {
+                  "everyModelHas": "WORLD EATERS"
+                },
+                "yes": 3,
+                "no": 6
+              },
+              {
+                "ask": {
+                  "unitHas": "BLOOD LEGIONS"
+                },
+                "yes": 4,
+                "no": 5
+              },
+              {
+                "reading": 6
+              },
+              {
+                "reading": 7
+              },
+              {
+                "ask": {
+                  "unitHas": "BLOOD LEGIONS"
+                },
+                "yes": 7,
+                "no": 8
+              },
+              {
+                "reading": 8
+              },
+              {
+                "ask": {
+                  "unitHas": "WORLD EATERS"
+                },
+                "yes": 9,
+                "no": 10
+              },
+              {
+                "reading": 9
+              },
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "reading": 10
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "BLOOD LEGIONS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 11
+              },
+              {
+                "ask": {
+                  "everyModelHas": "WORLD EATERS"
+                },
+                "yes": 3,
+                "no": 6
+              },
+              {
+                "ask": {
+                  "unitHas": "BLOOD LEGIONS"
+                },
+                "yes": 4,
+                "no": 5
+              },
+              {
+                "reading": 11
+              },
+              {
+                "reading": 12
+              },
+              {
+                "ask": {
+                  "unitHas": "BLOOD LEGIONS"
+                },
+                "yes": 7,
+                "no": 8
+              },
+              {
+                "reading": 13
+              },
+              {
+                "ask": {
+                  "unitHas": "WORLD EATERS"
+                },
+                "yes": 9,
+                "no": 10
+              },
+              {
+                "reading": 14
+              },
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "reading": 15
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          },
+          "optionSummaries": {
+            "Boon of Blood [4BTP]": "For 4 BTP, your **BLOOD LEGIONS** units get a 4+ invulnerable save.",
+            "Daemonic Rage [3BTP]": "For 3 BTP, melee weapons of your **BLOOD LEGIONS** units get **[[LANCE]](vsdata:weapon-ability/lance)**.",
+            "Enraged Abjuration [2BTP]": "For 2 BTP, your **BLOOD LEGIONS** and **WORLD EATERS** models get [Feel No Pain 5+](vsdata:core-ability/feel-no-pain) against [mortal wounds](vsdata:core-rule/mortal-wounds) and Psychic Attacks."
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.blessings-of-khorne"
+          },
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lance"
+          }
+        ],
+        "detail": {
+          "earn": {
+            "trigger": "a friendly BLOOD LEGIONS or WORLD EATERS unit destroys an enemy unit",
+            "unitsKeywordsAny": [
+              "BLOOD LEGIONS",
+              "WORLD EATERS"
+            ],
+            "die": "D6",
+            "success": "3+",
+            "minimum": 3,
+            "gainBTP": 1
+          },
+          "spend": {
+            "when": "start of the Command phase (either player's; the text does not say 'your')",
+            "optional": true,
+            "activationsPerCommandPhase": 1,
+            "duration": "end-of-battle",
+            "abilities": [
+              {
+                "name": "Enraged Abjuration",
+                "costBTP": 2,
+                "recipients": {
+                  "models": true,
+                  "keywordsAny": [
+                    "BLOOD LEGIONS",
+                    "WORLD EATERS"
+                  ]
+                },
+                "feelNoPain": "5+",
+                "feelNoPainValue": 5,
+                "against": [
+                  "mortal wounds",
+                  "Psychic Attacks"
+                ]
+              },
+              {
+                "name": "Daemonic Rage",
+                "costBTP": 3,
+                "recipients": {
+                  "keywordsAll": [
+                    "BLOOD LEGIONS"
+                  ]
+                },
+                "weapons": "melee",
+                "grant": "[LANCE]"
+              },
+              {
+                "name": "Boon of Blood",
+                "costBTP": 4,
+                "recipients": {
+                  "keywordsAll": [
+                    "BLOOD LEGIONS"
+                  ]
+                },
+                "invulnerableSave": "4+",
+                "invulnerableSaveValue": 4
+              },
+              {
+                "name": "Might of Khorne",
+                "costBTP": 5,
+                "recipients": {
+                  "keywordsAll": [
+                    "BLOOD LEGIONS"
+                  ]
+                },
+                "grantAbility": "Blessings of Khorne"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "select-battle-size",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "25. Muster Armies",
+    "ruleNumber": "25.03",
+    "order": 305,
+    "anchor": "25.03",
+    "summary": "Agree a battle size with your opponent. Each player gets:\n\n- Incursion: 1,000 points, 2 Detachment Points (DP), 2 Enhancements and 2 units per datasheet name.\n- Strike Force: 2,000 points, 3 DP, 4 Enhancements and 3 units per datasheet name.\n\nDP unlock detachments, and unit points come from the official Warhammer 40,000 app. The per-name limit doubles for **BATTLELINE** or **DEDICATED TRANSPORT** units, and each **EPIC HERO** is limited to 1 at either size.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "battle-size-limits",
+          "selection": {
+            "actors": "players-jointly",
+            "perPlayer": true,
+            "unitPrices": "Warhammer 40,000 app",
+            "detachmentPointsUse": "unlock-detachments"
+          },
+          "unitLimitScope": "identical-datasheet-name",
+          "sizes": {
+            "incursion": {
+              "armyPoints": 1000,
+              "detachmentPoints": 2,
+              "enhancements": 2,
+              "unitsPerName": 2
+            },
+            "strike-force": {
+              "armyPoints": 2000,
+              "detachmentPoints": 3,
+              "enhancements": 4,
+              "unitsPerName": 3
+            }
+          },
+          "exceptions": [
+            {
+              "anyKeyword": [
+                "BATTLELINE",
+                "DEDICATED TRANSPORT"
+              ],
+              "multiplyUnitLimitBy": 2
+            },
+            {
+              "keyword": "EPIC HERO",
+              "setUnitLimit": 1,
+              "allSizes": true,
+              "overridesMultiplier": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

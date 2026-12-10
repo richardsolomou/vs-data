@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.renegade-raiders.despots-claim",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Renegade Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.renegade-raiders"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, with the bearer on the battlefield, roll a D6, adding 1 if the bearer stands wholly within 12\" of the deployment zone of your opponent: on a 5+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "cpGain": {
+          "unresolved": "The CP depends on a roll or a test."
+        },
+        "detail": {
+          "trigger": {
+            "event": "phase-start",
+            "phase": "command",
+            "turn": "own"
+          },
+          "condition": "bearer-on-battlefield",
+          "effect": {
+            "dice": "D6",
+            "bonus": {
+              "amount": 1,
+              "condition": {
+                "subject": "bearer",
+                "whollyWithin": {
+                  "inches": 12,
+                  "of": "opponent-deployment-zone"
+                }
+              }
+            },
+            "comparison": "at-least",
+            "threshold": 5,
+            "success": {
+              "type": "gain-resource",
+              "recipient": "own-player",
+              "pool": "CP",
+              "amount": 1
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

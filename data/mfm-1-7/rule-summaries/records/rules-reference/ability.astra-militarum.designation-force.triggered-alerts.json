@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.designation-force.triggered-alerts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Designation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.designation-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from one of your **[unengaged](vsdata:core-rule/engagement-range)** **ASTRA MILITARUM INFANTRY** units.",
+      "target": "That **unengaged** **ASTRA MILITARUM INFANTRY** unit.",
+      "effect": "The unit can move up to D3+3\" in a [normal move](vsdata:core-rule/normal-move)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from one of your **[unengaged](vsdata:core-rule/engagement-range)** **ASTRA MILITARUM INFANTRY** units.\n\n**Target:** That **unengaged** **ASTRA MILITARUM INFANTRY** unit.\n\n**Effect:** The unit can move up to D3+3\" in a [normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Designation Force",
+          "when": {
+            "turn": "opponent",
+            "phase": "movement",
+            "moment": "enemy-unit-ends-move-within-inches",
+            "withinInches": 8
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "INFANTRY"
+            ],
+            "unengaged": true,
+            "is": "the-unit-the-enemy-ended-near"
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": "D3+3",
+              "dieSides": 3,
+              "bonus": 3,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

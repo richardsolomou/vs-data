@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.assigned-agents",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "What this rule allows depends on your [Army Faction](vsdata:core-rule/select-army-faction):\n\n- With **AGENTS OF THE IMPERIUM** as your Army Faction, you can pick one of this publication's Detachments in the usual way as you pick your Detachment rules.\n- With another Army Faction, if all of your army's models have **IMPERIUM**, your army can also contain **AGENTS OF THE IMPERIUM** units, even though they lack the Faction keyword you picked, up to a cap set by [battle size](vsdata:core-rule/select-battle-size).\n\nThe caps are:\n\n- Incursion: 1 Retinue, 1 Character and 1 Requisitioned unit.\n- Strike Force: 2 Retinue, 2 Character and 2 Requisitioned units.\n- Onslaught: 3 Retinue, 3 Character and 3 Requisitioned units.\n\nSuch an army can also take **AGENTS OF THE IMPERIUM DEDICATED TRANSPORT** units as normal, but each has to begin the battle with at least one unit [embarked](vsdata:core-rule/embarking) in it. One that does not cannot be deployed, and counts as **destroyed** in the first battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "allied-composition-and-transport-gate",
+          "agentsFaction": {
+            "armyFaction": "AGENTS OF THE IMPERIUM",
+            "detachmentCount": 1,
+            "source": "same publication",
+            "normalSelection": true
+          },
+          "allied": {
+            "armyFactionExcludes": "AGENTS OF THE IMPERIUM",
+            "everyHostModelHasKeyword": "IMPERIUM",
+            "eligibleUnitsHaveKeyword": "AGENTS OF THE IMPERIUM",
+            "allowedDespiteDifferentFaction": true,
+            "slots": {
+              "incursion": {
+                "retinue": 1,
+                "character": 1,
+                "requisitioned": 1
+              },
+              "strikeForce": {
+                "retinue": 2,
+                "character": 2,
+                "requisitioned": 2
+              },
+              "onslaught": {
+                "retinue": 3,
+                "character": 3,
+                "requisitioned": 3
+              }
+            }
+          },
+          "transport": {
+            "keywordsAll": [
+              "AGENTS OF THE IMPERIUM",
+              "DEDICATED TRANSPORT"
+            ],
+            "normalInclusion": true,
+            "minEmbarkedUnitsAtBattleStart": 1,
+            "otherwise": {
+              "deploymentAllowed": false,
+              "destroyedInBattleRound": 1
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

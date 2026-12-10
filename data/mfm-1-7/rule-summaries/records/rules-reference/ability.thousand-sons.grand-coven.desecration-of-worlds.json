@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.grand-coven.desecration-of-worlds",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grand Coven",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.grand-coven"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **THOUSAND SONS PSYKER** unit of yours in range of an [objective](vsdata:core-rule/objectives) that you control.",
+      "effect": "That objective stays under your control until a phase ends with your opponent holding a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **THOUSAND SONS PSYKER** unit of yours in range of an [objective](vsdata:core-rule/objectives) that you control.\n\n**Effect:** That objective stays under your control until a phase ends with your opponent holding a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Grand Coven",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "command"
+            ],
+            "timing": "during-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ],
+            "withinRangeOfControlledObjectiveMarker": true
+          },
+          "effects": [
+            {
+              "kind": "sticky-objective",
+              "until": "opponent-level-of-control-greater-at-end-of-a-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.gauntlet-task-force.duty-is-never-done",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Gauntlet Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.gauntlet-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **unengaged** **ADEPTUS ASTARTES INFANTRY** unit of yours that can [embark](vsdata:core-rule/embarking) in a **TRANSPORT** unit of yours, sits wholly within 6\" of it, and was **eligible to fight** in the phase.",
+      "effect": "The unit embarks in that **TRANSPORT** unit."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **unengaged** **ADEPTUS ASTARTES INFANTRY** unit of yours that can [embark](vsdata:core-rule/embarking) in a **TRANSPORT** unit of yours, sits wholly within 6\" of it, and was **eligible to fight** in the phase.\n\n**Effect:** The unit embarks in that **TRANSPORT** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Gauntlet Task Force",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "end-of-phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ],
+            "mustBe": "unengaged",
+            "wasEligibleToFightThisPhase": true,
+            "whollyWithinInchesOfFriendlyTransport": 6,
+            "eligibleToEmbarkInThatTransport": true
+          },
+          "effects": [
+            {
+              "kind": "embark",
+              "into": "that TRANSPORT unit"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

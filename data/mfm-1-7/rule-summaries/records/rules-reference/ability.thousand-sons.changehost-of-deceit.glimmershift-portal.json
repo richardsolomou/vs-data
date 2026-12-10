@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.glimmershift-portal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "Up to 2 **SCINTILLATING LEGIONS** units of yours that are not **MONSTER** units, or a **SCINTILLATING LEGIONS MONSTER** unit of yours, if each of them is more than 3\" horizontally from every enemy unit.",
+      "effect": "The units leave the battlefield and go into [Strategic Reserves](vsdata:core-rule/strategic-reserves)."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** Up to 2 **SCINTILLATING LEGIONS** units of yours that are not **MONSTER** units, or a **SCINTILLATING LEGIONS MONSTER** unit of yours, if each of them is more than 3\" horizontally from every enemy unit.\n\n**Effect:** The units leave the battlefield and go into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Changehost of Deceit",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "fight"
+            ],
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "chooseOne": [
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "SCINTILLATING LEGIONS"
+                ],
+                "excludedKeywords": [
+                  "MONSTER"
+                ]
+              },
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "SCINTILLATING LEGIONS",
+                  "MONSTER"
+                ]
+              }
+            ],
+            "allMoreThanInchesHorizontallyFromEnemy": 3
+          },
+          "effects": [
+            {
+              "kind": "remove-to-strategic-reserves"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.devastating-wounds-infantry",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "**[DEVASTATING WOUNDS: INFANTRY](vsdata:weapon-ability/devastating-wounds-infantry)**. This tag applies only against an **INFANTRY** unit. A critical wound bypasses saves and converts the attack’s Damage to mortal wounds after ordinary damage. Allocate the attack’s mortal wounds to one model and discard excess once it dies. **[Feel No Pain](vsdata:core-ability/feel-no-pain)** still works.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "qualified-weapon-ability",
+          "baseRule": "weapon-ability:devastating-wounds",
+          "targetGate": {
+            "scope": "per-attack",
+            "target": "unit",
+            "anyKeywords": [
+              "INFANTRY"
+            ]
+          },
+          "trigger": "critical-wound",
+          "save": "none",
+          "effect": {
+            "mortalWounds": "attack-damage-including-applicable-damage-modifiers",
+            "modelCapPerAttack": 1,
+            "discardExcess": true
+          },
+          "sequence": "after-ordinary-damage",
+          "feelNoPainApplies": true,
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:devastating-wounds-infantry",
+            "referenceQid": "weapon-ability:devastating-wounds-infantry"
+          }
+        }
+      }
+    }
+  }
+}

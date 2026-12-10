@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.noise-marines.terrifying-crescendo",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Noise Marines",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this unit has finished shooting, pick an enemy unit that at least one of those attacks hit. That unit gets -1 to its [Battle-shock tests](vsdata:core-rule/battle-shock) and [Leadership tests](vsdata:core-rule/leadership-rolls) until [your next Shooting phase](vsdata:core-rule/shooting-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "datasheet-ability",
+          "datasheet": "Noise Marines",
+          "holder": "unit",
+          "effects": [
+            {
+              "kind": "test-modifier",
+              "turn": "own",
+              "phase": "shooting",
+              "trigger": "after-unit-has-shot",
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "hit-by-those-attacks"
+              },
+              "tests": [
+                "battle-shock",
+                "leadership"
+              ],
+              "operation": "subtract",
+              "value": 1,
+              "until": "start-of-your-next-shooting-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

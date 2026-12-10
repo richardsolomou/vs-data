@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.haruspex.grisly-spectacle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Haruspex",
+    "summary": "Whenever this model gets **selected to fight**, once its attacks are resolved, if those attacks destroyed any enemy unit, every enemy unit up to 6\" from this model takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Haruspex",
+          "trigger": {
+            "event": "this-model-selected-to-fight",
+            "after": "attacks-resolved",
+            "condition": "enemy-unit-destroyed-by-those-attacks"
+          },
+          "effects": [
+            {
+              "enemyUnitsWithinInches": 6,
+              "battleShockTest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

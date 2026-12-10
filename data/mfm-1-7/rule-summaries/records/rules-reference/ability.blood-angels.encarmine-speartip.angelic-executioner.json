@@ -1,0 +1,177 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.encarmine-speartip.angelic-executioner",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Encarmine Speartip",
+    "detachment": {
+      "kind": "detachment",
+      "id": "blood-angels.encarmine-speartip"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES JUMP PACK** model.\n\nWhenever the bearer's unit gets **selected to fight** in [either player's Fight phase](vsdata:core-rule/fight-phase), you pick whether its melee attacks get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** or **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "JUMP PACK"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "LETHAL HITS",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "SUSTAINED HITS 1",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "LETHAL HITS": "Melee attacks by the bearer's unit get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.",
+            "SUSTAINED HITS 1": "Melee attacks by the bearer's unit get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "trigger": "bearer unit selected to fight",
+          "effects": [
+            {
+              "recipient": "bearer unit melee attacks",
+              "actor": "controlling player",
+              "choices": [
+                {
+                  "ability": "LETHAL HITS"
+                },
+                {
+                  "ability": "SUSTAINED HITS",
+                  "count": 1
+                }
+              ],
+              "kind": "choose-one-ability"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

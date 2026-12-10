@@ -1,0 +1,340 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.martial-katah",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, your **ADEPTUS CUSTODES** units that have this ability become **readied**. While a unit of yours is **readied**, you can pick a ka'tah ability from the list below for it to use, and it then stops being **readied**. Every ka'tah ability states its own timing and what it does to the unit that uses it.\n\n**Designer's Note**: a token beside each **readied** unit helps; take it away once that unit stops being **readied**.\n\nThe ka'tah abilities are:\n\n- **Conversai**: in [your Command phase](vsdata:core-rule/command-phase), pick a **readied** unit of yours. It can still start an [action](vsdata:core-rule/actions) while in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit or while **battle-shocked**, and can still shoot after it starts one, for the rest of the turn.\n- **Calistus**: in [your Movement phase](vsdata:core-rule/movement-phase), as a **readied** unit of yours is **selected to move**, it can pass through models of any type while it makes a [normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back).\n- **Salvus**: in [your Shooting phase](vsdata:core-rule/shooting-phase), as a **readied** unit of yours is **selected to shoot**, it can disregard any modifier to its BS, its [Hit rolls](vsdata:core-rule/hit-rolls) and its [Wound rolls](vsdata:core-rule/wound-rolls).\n- **Dacatarai**: as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, pick a **readied** unit of yours. Its melee attacks against an enemy unit that is not a **MONSTER** or **VEHICLE** unit can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls).\n- **Kaptaris**: as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, pick a **readied** unit of yours. Melee attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls).\n- **Rendax**: in [either player's Fight phase](vsdata:core-rule/fight-phase), as a **readied** unit of yours is **selected to fight**, pick one of your **readied** units. Its melee attacks get **[[LETHAL HITS: MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits)**.\n\n**Favoured Ka'tah**: every Detachment tagged 'Unique: Shield Host' names one ka'tah ability as its Favoured Ka'tah, and with that Detachment, that ka'tah ability also gives the extra effect the Detachment lists. For example, with the Solar Watch Detachment, a **readied** unit you pick Calistus for gets +2\" M as well as the usual effect of Calistus.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Salvus",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "ignoreSkillModifiers": true,
+                      "ignoreHitModifiers": true,
+                      "ignoreWoundModifiers": true
+                    }
+                  ]
+                },
+                {
+                  "option": "Dacatarai",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "excludedTargetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Kaptaris",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Rendax",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Dacatarai": "As either player's Fight phase begins, the unit's melee attacks can re-roll each Hit roll of 1 against a unit that is not a **MONSTER** or **VEHICLE** unit.",
+            "Kaptaris": "As either player's Fight phase begins, melee attacks against the unit get -1 to Hit.",
+            "Rendax": "When the unit is picked to fight, its melee attacks get **[[LETHAL HITS: MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits-monster-vehicle)**.",
+            "Salvus": "When the unit is picked to shoot in your Shooting phase, it can ignore modifiers to its BS, its Hit rolls and its Wound rolls."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits-monster-vehicle"
+          }
+        ],
+        "detail": {
+          "kind": "per-unit-readied-options",
+          "readied": {
+            "when": "start of your Command phase",
+            "subject": {
+              "side": "friendly",
+              "keywordsAll": [
+                "ADEPTUS CUSTODES"
+              ],
+              "hasAbility": "Martial Ka'tah"
+            }
+          },
+          "usesPerReadiedState": 1,
+          "optional": true,
+          "readiedEndsOnUse": true,
+          "options": [
+            {
+              "name": "Dacatarai",
+              "when": "start of any Fight phase",
+              "target": "one friendly readied unit",
+              "effect": {
+                "reroll": "hit",
+                "face": 1,
+                "attacks": "melee",
+                "enemyTargetExcludesAny": [
+                  "MONSTER",
+                  "VEHICLE"
+                ]
+              },
+              "duration": "end-of-phase"
+            },
+            {
+              "name": "Kaptaris",
+              "when": "start of any Fight phase",
+              "target": "one friendly readied unit",
+              "effect": {
+                "incomingAttacks": "melee",
+                "roll": "hit",
+                "modifier": -1
+              },
+              "duration": "end-of-phase"
+            },
+            {
+              "name": "Rendax",
+              "when": "any Fight phase, as a friendly readied unit is selected to fight",
+              "target": "that readied unit",
+              "effect": {
+                "attacks": "melee",
+                "grant": "[LETHAL HITS: MONSTER/VEHICLE]"
+              },
+              "duration": "end-of-phase"
+            },
+            {
+              "name": "Conversai",
+              "when": "your Command phase",
+              "target": "one friendly readied unit",
+              "effect": {
+                "mayStartActionWhile": [
+                  "engaged",
+                  "battle-shocked"
+                ],
+                "mayShootAfterStartingAction": true
+              },
+              "duration": "end-of-turn"
+            },
+            {
+              "name": "Calistus",
+              "when": "your Movement phase, as a friendly readied unit is selected to move",
+              "target": "that readied unit",
+              "effect": {
+                "moveTypes": [
+                  "normal",
+                  "advance",
+                  "fall-back"
+                ],
+                "moveThrough": "all model types"
+              },
+              "duration": "end-of-phase"
+            },
+            {
+              "name": "Salvus",
+              "when": "your Shooting phase, as a friendly readied unit is selected to shoot",
+              "target": "that readied unit",
+              "effect": {
+                "mayIgnoreModifiersTo": [
+                  "BS",
+                  "hit roll",
+                  "wound roll"
+                ]
+              },
+              "duration": "end-of-phase"
+            }
+          ],
+          "favouredKatah": {
+            "detachmentTag": "Unique: Shield Host",
+            "effect": "the detachment's Favoured Ka'tah ability also applies the additional effect listed in that detachment",
+            "example": {
+              "detachment": "Solar Watch",
+              "katah": "Calistus",
+              "additionalEffect": {
+                "characteristic": "M",
+                "modifierInches": 2
+              }
+            }
+          },
+          "durationBasis": "Core Rules 01.02.02: the text gives no duration, so the effect lasts only for the phase in which it was applied."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.contorted-epitome.horrible-fascination",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Contorted Epitome",
+    "summary": "As [your opponent's Shooting phase](vsdata:core-rule/shooting-phase) begins, you can use this ability with only one of your **PSYKER** models that has it. If you do, pick an enemy unit [visible](vsdata:core-rule/visibility) to that model and up to 12\" from it, and roll a D6:\n\n- 1: that **PSYKER** model takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds)\n- 2-5: attacks by models in that enemy unit get -1 to [Hit](vsdata:core-rule/hit-rolls) for the rest of the phase\n- 6: that enemy unit cannot shoot in the phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "recipient": {
+              "target": {}
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "actor": "one PSYKER from your army",
+          "optional": true,
+          "trigger": "start of opponent Shooting phase",
+          "target": {
+            "count": 1,
+            "side": "enemy",
+            "withinInches": 12,
+            "visibleTo": "caster"
+          },
+          "roll": "one D6",
+          "branches": [
+            {
+              "result": 1,
+              "mortalWounds": "D3",
+              "recipient": "caster model"
+            },
+            {
+              "results": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "hitModifier": -1,
+              "recipient": "target unit",
+              "expires": "end of that phase"
+            },
+            {
+              "result": 6,
+              "recipient": "target unit",
+              "cannotShoot": "that phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

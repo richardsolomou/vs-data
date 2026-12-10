@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.honoured-companions.arae-shrike",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Honoured Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.honoured-companions"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES INFANTRY** model.\n\nEnemy units picked for an [ingress move](vsdata:core-rule/ingress-move) must be set up more than 12\" from the bearer's unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "type": "prohibit-setup",
+              "target": "enemy-unit",
+              "move": "Ingress Move",
+              "distanceInches": 12,
+              "comparison": "within-inclusive",
+              "origin": "bearer-unit"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

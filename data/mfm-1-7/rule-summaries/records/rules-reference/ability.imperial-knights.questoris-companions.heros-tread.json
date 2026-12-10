@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.heros-tread",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), as it ends.",
+      "target": "An **IMPERIAL KNIGHTS TITANIC** model of yours in range of one of your controlled objective markers.",
+      "effect": "You have a [Level of Control](vsdata:core-rule/level-of-control) of at least 5 over that marker, until a phase ends with your opponent ahead of you in Level of Control over it."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as it ends.\n\n**Target:** An **IMPERIAL KNIGHTS TITANIC** model of yours in range of one of your controlled objective markers.\n\n**Effect:** You have a [Level of Control](vsdata:core-rule/level-of-control) of at least 5 over that marker, until a phase ends with your opponent ahead of you in Level of Control over it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your",
+                "timing": "end-of-phase"
+              }
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "model",
+            "count": 1,
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "withinRangeOf": {
+              "entity": "objective-marker",
+              "controlledBy": "your-army",
+              "bind": "affected-marker"
+            }
+          },
+          "effects": [
+            {
+              "action": "set-minimum-level-of-control",
+              "recipient": "your-side-at-affected-marker",
+              "minimum": 5,
+              "duration": {
+                "until": "end-of-phase-when-opposing-level-of-control-exceeds-yours"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          }
+        ]
+      }
+    }
+  }
+}

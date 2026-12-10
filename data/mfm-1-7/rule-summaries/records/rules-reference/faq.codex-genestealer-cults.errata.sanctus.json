@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-genestealer-cults.errata.sanctus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Genestealer Cults Faction Pack: Version 1.0",
+    "page": "9",
+    "url": "https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_genestealer_cults-ee2tg004ty-lfbh6g1gr7.pdf#page=9"
+  },
+  "data": {
+    "publication": "Codex: Genestealer Cults",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "genestealer-cults.sanctus"
+      }
+    ],
+    "summary": "Errata to 2 Sanctus abilities:\n\n- [Creeping Shadow](vsdata:ability/genestealer-cults.sanctus.creeping-shadow): if this model has a Cult sniper rifle, then in your opponent's Movement phase, after any enemy unit finishes a move ending 8″ or less from this unit and this unit is **unengaged**, this unit may make a **Normal move** at most 6″ long.\n- [Cloaked Assassin](vsdata:ability/genestealer-cults.sanctus.cloaked-assassin): its second sentence now stops enemy units picking this unit as the target of [Snap Shooting](vsdata:core-rule/snap-shooting) attacks.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Genestealer Cults Faction Pack: Version 1.0",
+        "page": "9",
+        "url": "https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_genestealer_cults-ee2tg004ty-lfbh6g1gr7.pdf#page=9"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bd36dee6-ca32-4d97-8800-ba67cd90e669",
+            "typedMechanics": {
+              "changes": [
+                {
+                  "abilityQid": "ability:genestealer-cults.sanctus.creeping-shadow",
+                  "requiresWeapon": "Cult sniper rifle",
+                  "trigger": {
+                    "side": "opponent",
+                    "phase": "movement",
+                    "event": "enemy-unit-ends-move",
+                    "minimumEnemyUnits": 1,
+                    "withinInches": 8
+                  },
+                  "condition": {
+                    "outsideEngagementRangeOfAllEnemies": true
+                  },
+                  "effect": {
+                    "optional": true,
+                    "moveType": "normal",
+                    "maximumInches": 6
+                  },
+                  "kind": "replace-ability"
+                },
+                {
+                  "abilityQid": "ability:genestealer-cults.sanctus.cloaked-assassin",
+                  "sentence": 2,
+                  "effect": {
+                    "actor": "enemy-units",
+                    "attackMode": "snap-shooting",
+                    "thisUnitIsEligibleTarget": false
+                  },
+                  "kind": "replace-sentence"
+                }
+              ],
+              "targetQids": [],
+              "kind": "amend-two-abilities"
+            },
+            "statedValues": [
+              {
+                "kind": "trigger-distance",
+                "value": 8
+              },
+              {
+                "kind": "move-distance",
+                "value": 6
+              },
+              {
+                "kind": "sentence-position",
+                "value": 2
+              },
+              {
+                "kind": "minimum-enemy-units",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

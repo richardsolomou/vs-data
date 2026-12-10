@@ -1,0 +1,914 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.voice-of-command",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **ASTRA MILITARUM** as your [Army Faction](vsdata:core-rule/select-army-faction), **OFFICER** models that have this ability can give [Orders](vsdata:ability/astra-militarum.voice-of-command). The number of Orders each **OFFICER** can give per [battle round](vsdata:core-rule/start-of-battle-round), and the units eligible for them, are set on its datasheet. Whenever an **OFFICER** model gives an Order, pick an Order from the list below, then pick an eligible unit of yours up to 6\" from that model to receive it.\n\nIn [your Command phase](vsdata:core-rule/command-phase), **OFFICER** models can give Orders. They can also give them as a phase ends, if in that phase they were placed on the battlefield or [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT**.\n\nOrders work as follows:\n\n- An Order affects its unit until your next Command phase.\n- Unless a rule says otherwise, a unit can be affected by just one Order at once, and a newer Order replaces the one it has.\n- No Order can be given to a [battle-shocked](vsdata:core-rule/battle-shock) unit, and an Order stops affecting a unit that becomes battle-shocked.\n- Only the **ASTRA MILITARUM** models in a unit benefit from its Order.\n\nThe Orders are:\n\n- **MOVE! MOVE! MOVE!**: models in the unit get +3\" M.\n- **FIX BAYONETS!**: melee weapons of models in the unit get +1 WS.\n- **TAKE AIM!**: ranged weapons of models in the unit get +1 BS.\n- **FIRST RANK, FIRE! SECOND RANK, FIRE!**: **[[RAPID FIRE]](vsdata:weapon-ability/rapid-fire)** weapons of models in the unit get +1 A.\n- **TAKE COVER!**: models in the unit get +1 Sv, but no model's Sv can become better than 3+ this way.\n- **DUTY AND HONOUR!**: models in the unit get +1 Ld and +1 OC.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            },
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "options": {
+          "offered": [
+            "Orders"
+          ]
+        },
+        "combat": {
+          "applies": {
+            "orders": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ASTRA MILITARUM"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Fix Bayonets!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "weapon-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Take Aim!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "First Rank, Fire! Second Rank, Fire!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "RAPID FIRE",
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Take Cover!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "improveSave": {
+                        "by": 1,
+                        "best": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Move! Move! Move!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Fix Bayonets!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "weapon-skill",
+                          "add": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Take Aim!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "characteristic": {
+                          "name": "ballistic-skill",
+                          "add": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "First Rank, Fire! Second Rank, Fire!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponHas": "RAPID FIRE",
+                        "characteristic": {
+                          "name": "attacks",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Take Cover!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "improveSave": {
+                          "by": 1,
+                          "best": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Duty and Honour!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "leadership",
+                          "add": -1
+                        }
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Fix Bayonets!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "weapon-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Take Aim!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "First Rank, Fire! Second Rank, Fire!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "RAPID FIRE",
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Take Cover!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "improveSave": {
+                        "by": 1,
+                        "best": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Move! Move! Move!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Fix Bayonets!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "weapon-skill",
+                          "add": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Take Aim!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "characteristic": {
+                          "name": "ballistic-skill",
+                          "add": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "First Rank, Fire! Second Rank, Fire!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponHas": "RAPID FIRE",
+                        "characteristic": {
+                          "name": "attacks",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Take Cover!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "improveSave": {
+                          "by": 1,
+                          "best": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Duty and Honour!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "unitStat": {
+                          "kind": "leadership",
+                          "add": -1
+                        }
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Fix Bayonets!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "weapon-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Take Aim!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "First Rank, Fire! Second Rank, Fire!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "RAPID FIRE",
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Take Cover!",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "improveSave": {
+                        "by": 1,
+                        "best": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Move! Move! Move!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Fix Bayonets!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "weapon-skill",
+                          "add": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Take Aim!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "characteristic": {
+                          "name": "ballistic-skill",
+                          "add": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "First Rank, Fire! Second Rank, Fire!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponHas": "RAPID FIRE",
+                        "characteristic": {
+                          "name": "attacks",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Take Cover!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "improveSave": {
+                          "by": 1,
+                          "best": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Duty and Honour!",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "leadership",
+                          "add": -1
+                        }
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Duty and Honour!": "The Ld and OC of the unit's models improve by 1.",
+            "First Rank, Fire! Second Rank, Fire!": "The A of the unit's **[[RAPID FIRE]](vsdata:weapon-ability/rapid-fire)** weapons improves by 1.",
+            "Fix Bayonets!": "The WS of the unit's melee weapons improves by 1.",
+            "Move! Move! Move!": "The unit's models get +3\" M.",
+            "Take Aim!": "The BS of the unit's ranged weapons improves by 1.",
+            "Take Cover!": "The Sv of the unit's models improves by 1, to no better than 3+."
+          }
+        },
+        "detail": {
+          "kind": "issue-orders",
+          "armyFaction": "ASTRA MILITARUM",
+          "issuer": {
+            "scope": "model",
+            "keyword": "OFFICER",
+            "withThisAbility": true,
+            "ordersPerBattleRound": "issuer-datasheet"
+          },
+          "recipient": {
+            "side": "friendly",
+            "countPerOrder": 1,
+            "withinInchesOfIssuer": 6,
+            "eligible": "issuer-datasheet",
+            "excludeState": "battle-shocked"
+          },
+          "benefitAppliesTo": {
+            "scope": "model",
+            "keyword": "ASTRA MILITARUM"
+          },
+          "timings": [
+            {
+              "turn": "own",
+              "phase": "command"
+            },
+            {
+              "phase": "any",
+              "timing": "end-of-phase",
+              "ifIssuerThisPhase": [
+                "disembarked-from-transport",
+                "set-up-on-battlefield"
+              ]
+            }
+          ],
+          "duration": "until-start-of-next-own-command-phase",
+          "endsIf": [
+            "recipient-becomes-battle-shocked",
+            "replaced-by-later-order"
+          ],
+          "ordersAtOnce": {
+            "count": 1,
+            "unlessOtherwiseStated": true
+          },
+          "orders": [
+            {
+              "name": "MOVE! MOVE! MOVE!",
+              "characteristic": "Move",
+              "add": 3,
+              "unit": "inches"
+            },
+            {
+              "name": "FIX BAYONETS!",
+              "weapons": "melee",
+              "characteristic": "Weapon Skill",
+              "improve": 1
+            },
+            {
+              "name": "TAKE AIM!",
+              "weapons": "ranged",
+              "characteristic": "Ballistic Skill",
+              "improve": 1
+            },
+            {
+              "name": "FIRST RANK, FIRE! SECOND RANK, FIRE!",
+              "weapons": "Rapid Fire",
+              "characteristic": "Attacks",
+              "improve": 1
+            },
+            {
+              "name": "TAKE COVER!",
+              "characteristic": "Save",
+              "improve": 1,
+              "bestPossible": "3+"
+            },
+            {
+              "name": "DUTY AND HONOUR!",
+              "characteristics": [
+                "Leadership",
+                "Objective Control"
+              ],
+              "improve": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "rapid-fire"
+          }
+        ]
+      }
+    }
+  }
+}

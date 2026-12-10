@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.auric-champions.duty-unto-death",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Auric Champions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.auric-champions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit picks one of your **ADEPTUS CUSTODES** units as a target.",
+      "target": "That **ADEPTUS CUSTODES** unit.",
+      "effect": "Whenever a model in the unit is **destroyed** before the unit has been **selected to fight** in the phase, roll a D6, adding 1 when the model is a **CHARACTER**. On a 3+, the model stays on the battlefield until its unit has fought or the phase ends, whichever comes sooner, and is then removed."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit picks one of your **ADEPTUS CUSTODES** units as a target.\n\n**Target:** That **ADEPTUS CUSTODES** unit.\n\n**Effect:** Whenever a model in the unit is **destroyed** before the unit has been **selected to fight** in the phase, roll a D6, adding 1 when the model is a **CHARACTER**. On a 3+, the model stays on the battlefield until its unit has fought or the phase ends, whichever comes sooner, and is then removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "detachment": "Auric Champions",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "an enemy unit targets a friendly unit",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "is": "the targeted unit"
+          },
+          "effects": [
+            {
+              "when": "a model in the unit is destroyed and the unit has not been selected to fight this phase",
+              "roll": "D6",
+              "modifierIfModelKeyword": {
+                "keyword": "CHARACTER",
+                "delta": 1
+              },
+              "onRollOf": "3+",
+              "result": "model stays on the battlefield for now",
+              "removedAt": "earliest of: the unit finishing its fight, the phase ending"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null
+      }
+    }
+  }
+}

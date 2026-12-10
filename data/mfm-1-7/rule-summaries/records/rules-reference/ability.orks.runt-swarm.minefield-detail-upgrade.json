@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.runt-swarm.minefield-detail-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Runt Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.runt-swarm"
+    },
+    "summary": "Bearer: a **GRETCHIN** unit (Upgrade).\n\nWhile the bearer is not embarked, it gets [Scouts 6\"](vsdata:core-ability/scouts).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "orks.gretchin"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Scouts 6\"",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Runt Swarm",
+          "effects": [
+            {
+              "condition": "not-embarked",
+              "grantAbility": "Scouts",
+              "inches": 6
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          }
+        ]
+      }
+    }
+  }
+}

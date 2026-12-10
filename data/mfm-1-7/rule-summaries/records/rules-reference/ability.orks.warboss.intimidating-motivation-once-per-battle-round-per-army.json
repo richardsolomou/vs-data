@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.warboss.intimidating-motivation-once-per-battle-round-per-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Warboss",
+    "summary": "Once per battle round, for your whole army, in [your Movement phase](vsdata:core-rule/movement-phase), as this unit starts or ends its move, you can pick an **ORKS** unit of yours up to 6\" from it. That unit:\n\n- stops being **[battle-shocked](vsdata:core-rule/battle-shock)**\n- becomes **riled up** until your next turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "usage": {
+            "maximum": 1,
+            "reset": "battle round",
+            "scope": "army"
+          },
+          "trigger": {
+            "phase": "own Movement phase",
+            "actor": "owning unit",
+            "event": [
+              "start of its move",
+              "end of its move"
+            ]
+          },
+          "recipient": {
+            "count": 1,
+            "relation": "friendly Orks unit",
+            "withinInchesOfOwningUnit": 6
+          },
+          "effect": {
+            "removeStatus": "battle-shocked",
+            "assignStatus": "riled up",
+            "expiry": "start of your next turn"
+          },
+          "optional": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

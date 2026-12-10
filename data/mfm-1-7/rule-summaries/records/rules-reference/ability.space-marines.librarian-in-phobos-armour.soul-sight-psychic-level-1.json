@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.librarian-in-phobos-armour.soul-sight-psychic-level-1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Librarian in Phobos Armour",
+    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase), if it is not **[battle-shocked](vsdata:core-rule/battle-shock)**, this unit can take a **[psychic roll](vsdata:core-rule/psychic-abilities)** of a D6. If it does:\n\n- it becomes **battle-shocked** on a 1\n- pick a **[visible](vsdata:core-rule/visibility)** enemy unit, and ranged attacks against it get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "recipient": {
+              "target": {}
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "ignores-cover"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "datasheet": "Librarian in Phobos Armour",
+            "window": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "condition": "this-unit-not-battle-shocked",
+            "optional": true,
+            "roll": {
+              "kind": "psychic",
+              "dice": 1,
+              "die": "D6"
+            },
+            "effects": [
+              {
+                "onRoll": 1,
+                "applyState": "battle-shocked",
+                "subject": "this-unit"
+              },
+              {
+                "select": {
+                  "side": "enemy",
+                  "count": 1,
+                  "visible": true
+                },
+                "grant": "weapon-ability:ignores-cover",
+                "attacks": "ranged-attacks-targeting-selected-unit"
+              }
+            ],
+            "duration": "end-of-phase"
+          }
+        }
+      }
+    }
+  }
+}

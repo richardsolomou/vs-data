@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.nightmare-hunt.horrific-incursion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Nightmare Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.nightmare-hunt"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **HERETIC ASTARTES** unit of yours that came in from Reserves this turn.",
+      "effect": "Pick an enemy unit (not a **MONSTER** or **VEHICLE** unit) up to 12\" from the unit and [visible](vsdata:core-rule/visibility) to it: that enemy unit has to make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the result."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **HERETIC ASTARTES** unit of yours that came in from Reserves this turn.\n\n**Effect:** Pick an enemy unit (not a **MONSTER** or **VEHICLE** unit) up to 12\" from the unit and [visible](vsdata:core-rule/visibility) to it: that enemy unit has to make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the result.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "detachment": "Nightmare Hunt",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "arrivedFromReservesThisTurn": true
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "keywordsNone": [
+                  "MONSTER",
+                  "VEHICLE"
+                ],
+                "withinInches": 12,
+                "visibleToTarget": true
+              },
+              "forcedTest": "Battle-shock",
+              "testModifier": -1
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.assault",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "An unengaged unit that [Advanced](vsdata:core-rule/advance-move) this turn can use [Assault Shooting](vsdata:core-rule/assault-shooting) if a model carries an **[[ASSAULT]](vsdata:core-rule/assault)** weapon. Those are the only weapons it can fire that way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-ability",
+          "printedKeyword": "[ASSAULT]",
+          "grants": {
+            "shootingType": "10.05",
+            "unitQualifiesIf": "one-or-more-models-with-an-[ASSAULT]-weapon"
+          },
+          "noOtherEffect": true,
+          "mode": {
+            "ruleNumber": "10.05",
+            "eligibility": {
+              "all": [
+                "unengaged",
+                "made-an-advance-move-this-turn",
+                "has-[ASSAULT]-weapon"
+              ]
+            },
+            "weaponLimit": "[ASSAULT]-weapons-only"
+          },
+          "binding": {
+            "sibling": "keyword:assault"
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "keywordId": "assault",
+            "role": "weapons"
+          }
+        }
+      }
+    }
+  }
+}

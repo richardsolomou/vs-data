@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.null-maiden-vigil.huntress-eye",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Null Maiden Vigil",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.null-maiden-vigil"
+    },
+    "summary": "Bearer: an **ANATHEMA PSYKANA** model.\n\nIn [your Movement phase](vsdata:core-rule/movement-phase), a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from the bearer's unit can be picked. That enemy unit takes a [Battle-shock roll](vsdata:core-rule/battle-shock) at -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ANATHEMA PSYKANA"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adeptus-custodes.anathema-psykana"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Null Maiden Vigil",
+          "effects": [
+            {
+              "when": {
+                "turn": "own",
+                "phase": "movement"
+              },
+              "optional": true,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "visible": true,
+                "withinInches": 12
+              },
+              "roll": "battle-shock",
+              "modifier": "subtract",
+              "value": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

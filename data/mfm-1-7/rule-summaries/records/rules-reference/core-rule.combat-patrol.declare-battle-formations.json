@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "combat-patrol.declare-battle-formations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Combat Patrol",
+    "section": "01. Combat Patrol Mission Sequence",
+    "ruleNumber": "01.05",
+    "order": 6,
+    "anchor": "01.05",
+    "summary": "Each player secretly records:\n\n- units starting embarked, and in which **TRANSPORTS**\n- units starting in **[strategic reserves](vsdata:core-rule/strategic-reserves)**: at most half the units in their Combat Patrol, counting any the Combat Patrol requires to start there\n- optionally, which **bodyguard** unit each **[leader](vsdata:core-ability/leader)** unit starts attached to\n- the one enhancement they use, out of the two open to them\n\nThen the players reveal these choices. Each player's Combat Patrol names their **WARLORD** model, which has the **WARLORD** keyword.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "setup-step",
+          "section": [
+            1,
+            5
+          ],
+          "visibility": "secret-until-revealed",
+          "record": [
+            {
+              "what": "embarkation",
+              "transportAssignment": true
+            },
+            {
+              "what": "strategic-reserves",
+              "maxFractionOfCombatPatrolUnits": 0.5,
+              "includesRequiredReserveUnits": true
+            },
+            {
+              "what": "leader-attachments",
+              "from": "leader",
+              "to": "bodyguard",
+              "optional": true
+            },
+            {
+              "what": "enhancement",
+              "choose": 1,
+              "of": 2
+            }
+          ],
+          "warlord": {
+            "specifiedBy": "Combat Patrol",
+            "keyword": "WARLORD"
+          }
+        }
+      }
+    }
+  }
+}

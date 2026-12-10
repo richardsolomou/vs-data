@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.mercenary-oathband.grand-artifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mercenary Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.mercenary-oathband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **LEAGUES OF VOTANN** units Falls Back.",
+      "target": "That same **LEAGUES OF VOTANN** unit.",
+      "effect": "Having [Fallen Back](vsdata:core-rule/fall-back) does not stop the unit from shooting or declaring a charge, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **LEAGUES OF VOTANN** units Falls Back.\n\n**Target:** That same **LEAGUES OF VOTANN** unit.\n\n**Effect:** Having [Fallen Back](vsdata:core-rule/fall-back) does not stop the unit from shooting or declaring a charge, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Mercenary Oathband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "moment": "after-unit-falls-back"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEAGUES OF VOTANN"
+            ],
+            "justFellBack": true
+          },
+          "effects": [
+            {
+              "kind": "remains-eligible",
+              "action": "shoot",
+              "despite": "fell-back-this-turn"
+            },
+            {
+              "kind": "remains-eligible",
+              "action": "declare-charge",
+              "despite": "fell-back-this-turn"
+            }
+          ],
+          "duration": "end-of-turn",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

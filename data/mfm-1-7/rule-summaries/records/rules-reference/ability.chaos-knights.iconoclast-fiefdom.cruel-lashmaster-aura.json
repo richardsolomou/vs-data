@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.iconoclast-fiefdom.cruel-lashmaster-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Iconoclast Fiefdom",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.iconoclast-fiefdom"
+    },
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\n**Aura (6\")**: whenever one of your **DAMNED** units in range is picked to make a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, it gets +2\" M for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "CHAOS KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "friendly Damned unit",
+              "condition": {
+                "withinInches": 6,
+                "measuredFrom": "bearer"
+              },
+              "trigger": {
+                "event": "selected to move",
+                "anyModes": [
+                  "normal",
+                  "advance",
+                  "fall-back"
+                ]
+              },
+              "stat": "Move",
+              "adjustmentInches": {
+                "operation": "add",
+                "amount": 2
+              },
+              "expires": "end of phase",
+              "kind": "modify-characteristic"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.tidewall-droneport.droneport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tidewall Droneport",
+    "summary": "Whenever this **FORTIFICATION** gets **selected to shoot**, all enemy units that are [eligible targets](vsdata:core-rule/select-targets) for it become targets of its drone defenders weapon, which resolves attacks against each of them.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tau-empire.tidewall-droneport.fortification"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-targets"
+          }
+        ],
+        "detail": {
+          "actor": "owning Fortification",
+          "trigger": "each time selected to shoot",
+          "weapon": "drone defenders",
+          "targeting": {
+            "side": "enemy",
+            "selection": "every eligible unit",
+            "overrides": "normal single-target assignment for this weapon"
+          }
+        }
+      }
+    }
+  }
+}

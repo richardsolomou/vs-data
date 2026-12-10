@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "deep-strike",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "24. Core Abilities",
+    "ruleNumber": "24.09",
+    "order": 266,
+    "anchor": "24.09",
+    "summary": "Whenever it makes an **[Ingress move](vsdata:core-rule/ingress-move)**, a unit whose models all have **[Deep Strike](vsdata:core-ability/deep-strike)** may be placed at any spot on the battlefield over 8\" horizontally from every enemy unit, even inside your opponent's own deployment zone.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "condition": {
+            "everyModelHasAbility": true
+          },
+          "notInThisSection": {
+            "enemyModelsClause": false,
+            "reservesPlacement": false,
+            "turnOrRoundLimit": false
+          },
+          "placement": {
+            "from": "all enemy units",
+            "horizontalDistance": {
+              "greaterThanInches": 8
+            },
+            "opponentDeploymentZoneAllowed": true,
+            "where": "battlefield"
+          },
+          "trigger": {
+            "per": "Ingress move",
+            "rule": "20.04"
+          }
+        }
+      }
+    }
+  }
+}

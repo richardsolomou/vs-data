@@ -1,0 +1,169 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.rad-zone-corps.rad-bombardment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Rad-Zone Corps",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.rad-zone-corps"
+    },
+    "summary": "**BOMBARDMENT** (battle round 1): as the [first battle round](vsdata:core-rule/start-of-battle-round) begins, your opponent declares, for each of their units in their own deployment zone, whether it takes cover or stands firm. You then roll a D6 per such unit, with this result:\n\n- **Unit Standing Firm**: it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) if the roll is 3+.\n- **Unit Taking Cover**: it becomes [battle-shocked](vsdata:core-rule/battle-shock), and it also takes D3 mortal wounds if the roll is 5+.\n\n**FALLOUT** (battle round 2 onwards): as [your Command phase](vsdata:core-rule/command-phase) begins in battle rounds 2, 3, 4 and 5, roll a D6 per enemy unit in their own deployment zone. A 3+ means that unit takes a [mortal wound](vsdata:core-rule/mortal-wounds), then takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            },
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The rule's mortal wounds depend on a choice the opponent makes for each unit and on the battle round, which the format can't hold; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ],
+        "detail": {
+          "scope": {
+            "factionId": "60ecf26b-0c2b-4ea3-8a29-5f06bd02f6d8",
+            "faction": "Adeptus Mechanicus",
+            "detachmentId": "e00b5962-4b5a-4857-bb5d-d1372e762d2f",
+            "detachment": "Rad-Zone Corps",
+            "uniqueTags": [],
+            "sourceId": "e00b5962-4b5a-4857-bb5d-d1372e762d2f:rad-bombardment",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "phases": [
+            {
+              "name": "BOMBARDMENT",
+              "trigger": {
+                "event": "battle-round-started",
+                "round": 1
+              },
+              "forEach": {
+                "owner": "enemy",
+                "level": "unit",
+                "within": "opponent-deployment-zone"
+              },
+              "choice": {
+                "chosenBy": "opponent",
+                "count": 1,
+                "per": "eligible-unit",
+                "timing": "before-rolling",
+                "options": [
+                  {
+                    "name": "Unit Standing Firm",
+                    "roll": {
+                      "dice": "D6",
+                      "count": 1,
+                      "threshold": 3
+                    },
+                    "onSuccess": {
+                      "type": "mortal-wounds",
+                      "count": "D3"
+                    }
+                  },
+                  {
+                    "name": "Unit Taking Cover",
+                    "effect": {
+                      "type": "state-change",
+                      "state": "battle-shocked"
+                    },
+                    "roll": {
+                      "dice": "D6",
+                      "count": 1,
+                      "threshold": 5
+                    },
+                    "onSuccess": {
+                      "type": "mortal-wounds",
+                      "count": "D3"
+                    }
+                  }
+                ]
+              },
+              "target": "each-eligible-unit"
+            },
+            {
+              "name": "FALLOUT",
+              "trigger": {
+                "event": "phase-started",
+                "phase": "command",
+                "owner": "self",
+                "battleRounds": {
+                  "minimum": 2,
+                  "maximum": 5
+                }
+              },
+              "forEach": {
+                "owner": "enemy",
+                "level": "unit",
+                "within": "opponent-deployment-zone"
+              },
+              "roll": {
+                "dice": "D6",
+                "count": 1,
+                "threshold": 3
+              },
+              "onSuccess": [
+                {
+                  "type": "mortal-wounds",
+                  "count": 1
+                },
+                {
+                  "type": "test",
+                  "test": "battle-shock",
+                  "required": true
+                }
+              ],
+              "target": "each-eligible-unit"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

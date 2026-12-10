@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.archon.shadowfield",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Archon",
+    "summary": "While this model keeps an [invulnerable save](vsdata:core-rule/save-rolls), its unit can re-roll none of its **save rolls**. After it loses a wound to anything other than [mortal wounds](vsdata:core-rule/mortal-wounds), it has no invulnerable save for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "effects": [
+              {
+                "condition": "this model has an invulnerable save",
+                "subject": "this unit",
+                "prohibit": "re-roll save rolls"
+              },
+              {
+                "trigger": "this model loses a wound",
+                "excluding": "mortal wounds",
+                "effect": "this model has no invulnerable save",
+                "duration": "end-of-battle"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "drukhari.archon.shadowfield"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.hammer-of-the-emperor.iron-tread",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Hammer of the Emperor",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.hammer-of-the-emperor"
+    },
+    "summary": "Whenever a **SQUADRON** unit of yours [Advances](vsdata:core-rule/advance-move), skip its Advance roll; instead, its models get +6\" M for the rest of the phase. During that [advance move](vsdata:core-rule/advance-move), the unit can move through enemy models' [Engagement Range](vsdata:core-rule/engagement-range), but cannot end the move in it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "recipient": {
+            "side": "own-army",
+            "level": "unit",
+            "allKeywords": [
+              "SQUADRON"
+            ]
+          },
+          "trigger": {
+            "event": "unit-advances",
+            "subject": "eligible-unit",
+            "repeat": "each"
+          },
+          "effects": [
+            {
+              "type": "suppress-roll",
+              "roll": "advance",
+              "subject": "trigger-unit"
+            },
+            {
+              "type": "stat-modifier",
+              "stat": "move",
+              "operation": "add",
+              "value": 6,
+              "unit": "inches",
+              "subject": "models-in-trigger-unit",
+              "expiry": {
+                "event": "phase-end",
+                "phase": "trigger-phase"
+              }
+            },
+            {
+              "type": "permission",
+              "activity": "move-within-engagement-range",
+              "reference": "enemy-models",
+              "subject": "models-in-trigger-unit",
+              "duration": "trigger-advance-move",
+              "restriction": {
+                "type": "must-finish-outside-engagement-range",
+                "reference": "all-enemy-models"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

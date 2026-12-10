@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.peerless-bladesmen.cut-down-the-weak",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Peerless Bladesmen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.peerless-bladesmen"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit makes a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "An **EMPEROR’S CHILDREN** unit of yours up to 6\" from that enemy unit that could declare a charge against it if this were [your Charge phase](vsdata:core-rule/charge-phase). It can be a **VEHICLE** unit only when it is also a **WALKER**.",
+      "effect": "The unit can now declare a charge, with that enemy unit among its targets. It gets no Charge bonus this turn."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit makes a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** An **EMPEROR’S CHILDREN** unit of yours up to 6\" from that enemy unit that could declare a charge against it if this were [your Charge phase](vsdata:core-rule/charge-phase). It can be a **VEHICLE** unit only when it is also a **WALKER**.\n\n**Effect:** The unit can now declare a charge, with that enemy unit among its targets. It gets no Charge bonus this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Can trigger another rule's attack effects or mortal wounds, which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-falls-back"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "count": 1,
+            "vehicleRequires": "WALKER",
+            "distance": {
+              "unit": "inch",
+              "amount": 6,
+              "fromEntity": "enemy-that-fell-back",
+              "comparator": "at-most"
+            },
+            "eligibility": "could-declare-a-charge-against-that-enemy-in-your-charge-phase"
+          },
+          "effects": [
+            {
+              "action": "permit-charge-declaration",
+              "recipient": "target-unit",
+              "optional": true,
+              "requiredTarget": "enemy-that-fell-back"
+            },
+            {
+              "action": "suppress-charge-bonus",
+              "recipient": "target-unit-if-it-declares-this-charge",
+              "duration": {
+                "until": "end-of-this-turn"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

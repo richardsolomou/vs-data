@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.fractal-disjunction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit selects its targets.",
+      "target": "A **SCINTILLATING LEGIONS** unit of yours, not a **MONSTER** unit, that any of those attacks target.",
+      "effect": "Only models up to 18\" from the unit can target it with ranged attacks, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit selects its targets.\n\n**Target:** A **SCINTILLATING LEGIONS** unit of yours, not a **MONSTER** unit, that any of those attacks target.\n\n**Effect:** Only models up to 18\" from the unit can target it with ranged attacks, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "SCINTILLATING LEGIONS"
+            ],
+            "excludedKeywords": [
+              "MONSTER"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-selects-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "SCINTILLATING LEGIONS"
+            ],
+            "excludingKeywords": [
+              "MONSTERS"
+            ],
+            "eligibility": "selected-for-one-or-more-trigger-attacks"
+          },
+          "effects": [
+            {
+              "action": "restrict-ranged-attack-targeting",
+              "recipient": "target-unit",
+              "actor": "attacking-model",
+              "maximumDistance": {
+                "unit": "inch",
+                "amount": 18,
+                "from": "target-unit",
+                "comparator": "at-most"
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

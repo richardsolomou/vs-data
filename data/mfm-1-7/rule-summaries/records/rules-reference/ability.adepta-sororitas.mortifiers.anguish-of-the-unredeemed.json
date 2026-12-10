@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.mortifiers.anguish-of-the-unredeemed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mortifiers",
+    "summary": "Whenever a melee attack destroys one of this unit's models that has yet to fight this phase, roll a D6. On a 2+, the model stays on the battlefield: once the attacking unit's attacks are done, it can fight, and then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Mortifiers",
+          "trigger": {
+            "event": "model-destroyed-by-melee-attack",
+            "condition": "model-has-not-fought-this-phase"
+          },
+          "roll": {
+            "dice": "D6",
+            "diceSides": 6,
+            "success": "2+"
+          },
+          "effects": [
+            {
+              "kind": "fight-on-death",
+              "fightsAfter": "attacking-unit-finishes-attacks",
+              "thenRemoved": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

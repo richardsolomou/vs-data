@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "deathwatch.black-spear-task-force.beacon-angelis",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Black Spear Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "deathwatch.black-spear-task-force"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nIf the bearer's unit has the **KILL TEAM** keyword:\n\n- it gets **[Deep Strike](vsdata:core-ability/deep-strike)**\n- whenever you use the **[Rapid Ingress](vsdata:ability/core.rapid-ingress)** Stratagem on it, that use costs 1CP less",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.rapid-ingress"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "rapid-ingress"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "condition": "recipient has Kill Team keyword",
+              "ability": "Deep Strike",
+              "kind": "grant-ability"
+            },
+            {
+              "recipient": "that use of Rapid Ingress",
+              "actor": "you",
+              "condition": "bearer unit has Kill Team keyword",
+              "trigger": {
+                "event": "you target bearer unit with Stratagem",
+                "stratagem": "Rapid Ingress"
+              },
+              "stat": "CP",
+              "adjustment": {
+                "operation": "subtract",
+                "amount": 1
+              },
+              "kind": "modify-stratagem-cost"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

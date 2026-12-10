@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "combat-patrol.grandiose-slaughter.o3-s2",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Combat Patrol",
+    "card": "primary",
+    "vp": 10,
+    "summary": "Your opponent's **WARLORD** model was **destroyed** this turn or the turn before, and the third battle round is not over yet.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "interpretation": [
+      {
+        "question": "Does the turn end that closes battle round three count?"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "cumulative": true,
+          "mutuallyExclusive": false,
+          "rounds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "detail": {
+          "actor": "player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own"
+            }
+          ],
+          "criterion": {
+            "kind": "before-end-of-battle-round",
+            "round": 3,
+            "includesTurnEndClosingRound": true
+          },
+          "buildsOn": {
+            "qid": "mission-award:combat-patrol.grandiose-slaughter.o3-s1",
+            "vp": 10,
+            "requires": "enemy WARLORD model destroyed in this turn or the previous turn"
+          }
+        }
+      }
+    }
+  }
+}

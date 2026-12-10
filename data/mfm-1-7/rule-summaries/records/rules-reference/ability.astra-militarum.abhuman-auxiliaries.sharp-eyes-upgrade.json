@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.abhuman-auxiliaries.sharp-eyes-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Abhuman Auxiliaries",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.abhuman-auxiliaries"
+    },
+    "summary": "Bearer: a **RATLINGS** unit (Upgrade).\n\nWhenever the bearer is **selected to shoot**, every enemy unit gets +6\" **detection range** until the bearer has shot.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ASTRA MILITARUM"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "astra-militarum.ratlings"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Abhuman Auxiliaries",
+            "pointsCost": 10,
+            "eligibility": {
+              "scope": "unit",
+              "keywordsAll": [
+                "RATLINGS"
+              ],
+              "upgrade": true
+            },
+            "effects": [
+              {
+                "trigger": "this-unit-selected-to-shoot",
+                "duration": "until-this-unit-has-shot",
+                "appliesTo": "enemy-units",
+                "detectionRange": {
+                  "direction": "add",
+                  "amount": 6,
+                  "unit": "inches"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

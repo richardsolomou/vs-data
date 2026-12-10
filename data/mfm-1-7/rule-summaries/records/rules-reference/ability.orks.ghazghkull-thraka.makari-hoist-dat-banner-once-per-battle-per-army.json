@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.ghazghkull-thraka.makari-hoist-dat-banner-once-per-battle-per-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ghazghkull Thraka",
+    "summary": "Once per battle, for your whole army, during [your Movement phase](vsdata:core-rule/movement-phase), pick any number of **ORKS** units of yours, up to the number of the battle round. They become **riled up** until your next turn.\n\n**Designer's Note**: put a Makari token beside the unit, and take it away once this ability is used.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "usage": {
+            "count": 1,
+            "per": "battle",
+            "scope": "army"
+          },
+          "optional": true,
+          "trigger": {
+            "turn": "own",
+            "phase": "movement"
+          },
+          "selection": {
+            "relationship": "friendly",
+            "keyword": "Orks",
+            "maxCount": "current-battle-round-number"
+          },
+          "effect": {
+            "grantState": {
+              "state": "Riled Up",
+              "ruleQid": "ability:orks.waaagh",
+              "expires": "start-of-your-next-turn"
+            }
+          },
+          "marker": {
+            "token": "Makari",
+            "placed": "next to the unit",
+            "removed": "after the ability is used"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

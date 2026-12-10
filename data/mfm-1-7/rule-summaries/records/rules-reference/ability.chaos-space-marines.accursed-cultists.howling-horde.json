@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.accursed-cultists.howling-horde",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Accursed Cultists",
+    "summary": "During [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if those attacks **destroyed** a model of this unit, it can carry out a [surge move](vsdata:core-rule/surge-move) of at most D6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "turn": "opponent",
+            "phase": "shooting",
+            "event": "enemy-unit-finished-shooting",
+            "condition": {
+              "event": "model-destroyed",
+              "model": "member-of-this-unit",
+              "cause": "triggering-enemy-units-attacks"
+            }
+          },
+          "effect": {
+            "recipient": "this-unit",
+            "optional": true,
+            "action": "surge-move",
+            "maximum": {
+              "dice": {
+                "count": 1,
+                "sides": 6
+              },
+              "unit": "inches"
+            }
+          }
+        }
+      }
+    }
+  }
+}

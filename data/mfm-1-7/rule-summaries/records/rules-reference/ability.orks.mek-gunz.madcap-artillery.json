@@ -1,0 +1,150 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.mek-gunz.madcap-artillery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mek Gunz",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), after this unit has shot, provided every Mek Gunz model in it carries the same ranged weapons, pick an enemy unit those attacks hit. That unit gets the ability below named after that weapon, until your next turn:\n\n- **Bubblechukka**: the unit is **wobbled**, and the targets of its attacks get the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) while it attacks\n- **Kustom Mega-kannon**: the unit is **zapped**, and gets -1 Ld while it is **zapped**\n- **Smasha Gun**: the unit is **smashed**, and gets -2\" M while it is **smashed**\n- **Traktor Kannon**: the unit is **grounded**, and is unable to [take to the skies](vsdata:core-rule/flying-models) while it is **grounded**\n\n**Designer's Note**: put 5 Grot Crew tokens beside each Mek Gun model, and take one away whenever that model loses a wound; the Mek Gun model itself stands for its last wound.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "benefit-of-cover"
+          },
+          {
+            "kind": "core-rule",
+            "id": "flying-models"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "type": "post-shooting-weapon-dependent-effect",
+          "actor": "owning-unit",
+          "trigger": {
+            "event": "owning-unit-finished-shooting",
+            "during": "your-shooting-phase",
+            "requires": {
+              "models": "each-Mek-Gunz-model-in-owning-unit",
+              "loadout": "same-ranged-weapon"
+            }
+          },
+          "choose": {
+            "count": 1,
+            "subject": "enemy-unit",
+            "requires": "hit-by-at-least-one-attack-in-that-shooting"
+          },
+          "duration": "until-start-of-your-next-turn",
+          "weaponEffects": {
+            "Bubblechukka": {
+              "status": "Wobbled",
+              "givesBenefitOfCoverTo": "targets-of-any-attack-by-marked-unit"
+            },
+            "Kustom Mega-kannon": {
+              "status": "Zapped",
+              "stat": "Ld",
+              "subtract": 1
+            },
+            "Smasha Gun": {
+              "status": "Smashed",
+              "stat": "M",
+              "subtractInches": 2
+            },
+            "Traktor Kannon": {
+              "status": "Grounded",
+              "prevents": "take-to-the-skies-declaration"
+            }
+          },
+          "tracking": {
+            "per": "Mek-Gunz-model",
+            "token": "Grot Crew",
+            "initial": 5,
+            "removePerWoundLost": 1,
+            "finalWoundRepresentedBy": "Mek-Gunz-model-itself"
+          }
+        }
+      }
+    }
+  }
+}

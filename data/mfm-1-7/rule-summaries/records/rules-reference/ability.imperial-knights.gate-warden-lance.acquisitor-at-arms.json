@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.gate-warden-lance.acquisitor-at-arms",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Gate Warden Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.gate-warden-lance"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nWhile no enemy unit counts as on your defensive line, but the bearer does, every model that its [Bondsman](vsdata:ability/imperial-knights.bondsman) ability affects gets extra OC equal to the bearer's OC.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "condition": {
+            "all": [
+              {
+                "subject": "bearer",
+                "position": "on-own-defensive-line"
+              },
+              {
+                "subject": "enemy-unit",
+                "operator": "none",
+                "position": "on-own-defensive-line"
+              }
+            ]
+          },
+          "effect": {
+            "operation": "add",
+            "stat": "objective-control",
+            "recipient": "each-model-affected-by-the-bearers-Bondsman-ability",
+            "amount": "bearer-objective-control"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.leman-russ-exterminator.withering-hail",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Leman Russ Exterminator",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit hit by any of its exterminator autocannon attacks. Attacks by your **ASTRA MILITARUM** units against that unit get +1 AP for the rest of the phase.\n\nThis ability can affect each enemy unit only once per phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ASTRA MILITARUM"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ASTRA MILITARUM"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "ASTRA MILITARUM"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "ASTRA MILITARUM"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 1,
+            "aura.one.unknown": 2,
+            "aura.many.known": 1,
+            "aura.many.unknown": 2,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 2,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 2,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 2,
+            "army.one.known": 1,
+            "army.one.unknown": 2,
+            "army.many.known": 1,
+            "army.many.unknown": 2
+          }
+        },
+        "detail": {
+          "timing": {
+            "turn": "own",
+            "phase": "shooting",
+            "point": "after-this-model-has-shot"
+          },
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "hitByWeapon": "exterminator autocannon"
+          },
+          "duration": "end-of-phase",
+          "attacksBy": {
+            "side": "friendly",
+            "keywordsAll": [
+              "ASTRA MILITARUM"
+            ]
+          },
+          "characteristic": "AP",
+          "modifier": {
+            "direction": "improve",
+            "amount": 1
+          },
+          "limit": {
+            "sameEnemyUnit": 1,
+            "per": "phase"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

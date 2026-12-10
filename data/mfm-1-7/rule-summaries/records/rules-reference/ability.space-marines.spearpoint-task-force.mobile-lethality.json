@@ -1,0 +1,203 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.spearpoint-task-force.mobile-lethality",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spearpoint Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "white-scars.spearpoint-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **ADEPTUS ASTARTES** units is picked to make an [Advance move](vsdata:core-rule/advance-move) or [Fall-Back move](vsdata:core-rule/fall-back).",
+      "target": "That **ADEPTUS ASTARTES** unit.",
+      "effect": "If the move is a [Fall-Back move](vsdata:core-rule/fall-back), it does not stop the unit being **eligible to shoot**. The unit's ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **ADEPTUS ASTARTES** units is picked to make an [Advance move](vsdata:core-rule/advance-move) or [Fall-Back move](vsdata:core-rule/fall-back).\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** If the move is a [Fall-Back move](vsdata:core-rule/fall-back), it does not stop the unit being **eligible to shoot**. The unit's ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-advance-or-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS ASTARTES"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "detachment": "Spearpoint Task Force",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "unit-selected-for-move",
+            "oneOf": [
+              "advance",
+              "fall-back"
+            ]
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "condition": "triggering-unit"
+          },
+          "effects": [
+            {
+              "action": "preserve-shooting-eligibility",
+              "actor": "chosen-unit",
+              "ignoreDisqualifyingMove": "fall-back"
+            },
+            {
+              "action": "grant-weapon-ability",
+              "actor": "chosen-unit",
+              "attackType": "ranged",
+              "ability": "assault"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

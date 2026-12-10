@@ -1,0 +1,158 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.spectacle-of-spite.preternatural-agility",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spectacle of Spite",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.spectacle-of-spite"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "A **WYCH CULT** unit of yours.",
+      "effect": "These apply to the unit:\n\n- whenever it makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or [Charge move](vsdata:core-rule/charge-move), it can disregard any number of the modifiers to its M, its Advance rolls and its Charge rolls, for the rest of the phase\n- whenever a model of the unit makes one of those moves, it can pass horizontally through models and enter their [Engagement Range](vsdata:core-rule/engagement-range) on the way, but cannot end its normal or advance move there, for the rest of the turn"
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** A **WYCH CULT** unit of yours.\n\n**Effect:** These apply to the unit:\n\n- whenever it makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or [Charge move](vsdata:core-rule/charge-move), it can disregard any number of the modifiers to its M, its Advance rolls and its Charge rolls, for the rest of the phase\n- whenever a model of the unit makes one of those moves, it can pass horizontally through models and enter their [Engagement Range](vsdata:core-rule/engagement-range) on the way, but cannot end its normal or advance move there, for the rest of the turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WYCH CULT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Spectacle of Spite",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "start-of-phase"
+            },
+            {
+              "turn": "own",
+              "phase": "charge",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "WYCH CULT"
+            ]
+          },
+          "effects": [
+            {
+              "during": [
+                "normal-move",
+                "advance-move",
+                "charge-move"
+              ],
+              "ignoreModifiers": {
+                "characteristics": [
+                  "M"
+                ],
+                "rolls": [
+                  "advance",
+                  "charge"
+                ],
+                "selective": true
+              },
+              "duration": "end-of-phase"
+            },
+            {
+              "during": [
+                "normal-move",
+                "advance-move",
+                "charge-move"
+              ],
+              "moveHorizontallyThroughModels": true,
+              "mayCrossEngagementRange": true,
+              "cannotEndWithinEngagementRange": [
+                "normal-move",
+                "advance-move"
+              ],
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

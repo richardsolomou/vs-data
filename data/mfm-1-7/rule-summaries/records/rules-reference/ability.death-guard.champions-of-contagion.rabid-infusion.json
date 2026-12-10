@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.champions-of-contagion.rabid-infusion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Champions of Contagion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.champions-of-contagion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.",
+      "target": "A **DEATH GUARD** unit of yours that has 2 **CHARACTER** models in it.",
+      "effect": "The unit gets **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.\n\n**Target:** A **DEATH GUARD** unit of yours that has 2 **CHARACTER** models in it.\n\n**Effect:** The unit gets **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DEATH GUARD"
+            ],
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants Fights First, which changes the fight order the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Champions of Contagion",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "moment": "start-of-phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "DEATH GUARD"
+            ],
+            "characterModels": 2
+          },
+          "effects": [
+            {
+              "kind": "gain-ability",
+              "ability": "Fights First"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

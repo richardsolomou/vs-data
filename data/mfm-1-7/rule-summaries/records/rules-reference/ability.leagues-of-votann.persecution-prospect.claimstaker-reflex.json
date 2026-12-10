@@ -1,0 +1,178 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.persecution-prospect.claimstaker-reflex",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Persecution Prospect",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.persecution-prospect"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall Back move](vsdata:core-rule/fall-back).",
+      "target": "A **LEAGUES OF VOTANN** unit of yours, other than an **ARTILLERY** or **VEHICLE** unit, up to 8\" from that enemy unit.",
+      "effect": "The unit can move up to D6\" as a [Normal move](vsdata:core-rule/normal-move). You can spend 2YP on this use to let it move up to 6\" instead.",
+      "restrictions": "The unit cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** during this move."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall Back move](vsdata:core-rule/fall-back).\n\n**Target:** A **LEAGUES OF VOTANN** unit of yours, other than an **ARTILLERY** or **VEHICLE** unit, up to 8\" from that enemy unit.\n\n**Effect:** The unit can move up to D6\" as a [Normal move](vsdata:core-rule/normal-move). You can spend 2YP on this use to let it move up to 6\" instead.\n\n**Restrictions:** The unit cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** during this move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ],
+            "excludedKeywords": [
+              "ARTILLERY",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-move",
+            "moveTypes": [
+              "normal",
+              "advance",
+              "fall-back"
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ],
+            "excludingKeywords": [
+              "ARTILLERY",
+              "VEHICLE"
+            ],
+            "distance": {
+              "unit": "inch",
+              "amount": 8,
+              "from": "trigger-enemy-unit",
+              "comparator": "at-most"
+            }
+          },
+          "effects": [
+            {
+              "action": "spend-resource",
+              "pool": "yield-points",
+              "amount": 2,
+              "optional": true,
+              "limit": "once-per-use"
+            },
+            {
+              "action": "make-move",
+              "moveType": "normal",
+              "recipient": "target-unit",
+              "optional": true,
+              "distanceCap": {
+                "kind": "die",
+                "sides": 6,
+                "count": 1,
+                "unit": "inch"
+              },
+              "replacement": {
+                "condition": "paid-2-yp-on-this-use",
+                "distanceCap": {
+                  "unit": "inch",
+                  "amount": 6,
+                  "from": "move-start",
+                  "comparator": "at-most"
+                }
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "action": "forbid-embark",
+              "recipient": "target-unit",
+              "window": "during-this-normal-move"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.final-day.divine-imperative",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Genestealer Cults Faction Pack: Version 1.1",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_genestealer_cults-vmkwgeydbr-sh7picbeqo.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Final Day",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.final-day"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), as one of your **GENESTEALER CULTS** units **declares a charge** while it is up to 12\" from a **TYRANIDS** unit of yours that is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit.",
+      "target": "That **GENESTEALER CULTS** unit.",
+      "effect": "The unit gets +1 to its [Charge rolls](vsdata:core-rule/charge-step). You can also use this Stratagem's second part: if you do, the unit can re-roll its Charge rolls, and its [Charge move](vsdata:core-rule/charge-move) must end in Engagement Range of an enemy unit that is in Engagement Range of that **TYRANIDS** unit."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), as one of your **GENESTEALER CULTS** units **declares a charge** while it is up to 12\" from a **TYRANIDS** unit of yours that is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit.\n\n**Target:** That **GENESTEALER CULTS** unit.\n\n**Effect:** The unit gets +1 to its [Charge rolls](vsdata:core-rule/charge-step). You can also use this Stratagem's second part: if you do, the unit can re-roll its Charge rolls, and its [Charge move](vsdata:core-rule/charge-move) must end in Engagement Range of an enemy unit that is in Engagement Range of that **TYRANIDS** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Genestealer Cults Faction Pack: Version 1.1",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_genestealer_cults-vmkwgeydbr-sh7picbeqo.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-declared-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "GENESTEALER CULTS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ],
+        "detail": {
+          "window": [
+            "own Charge phase",
+            "friendly GENESTEALER CULTS declares a charge"
+          ],
+          "target": {
+            "unit": "GENESTEALER CULTS",
+            "binding": "charging unit",
+            "withinInches": 12,
+            "near": "engaged friendly TYRANIDS unit"
+          },
+          "effect": {
+            "chargeModifier": 1,
+            "optionalReroll": {
+              "rolls": "charging unit’s Charge rolls",
+              "chargeMoveMustEnd": "engaged with an enemy unit engaged with that same friendly TYRANIDS unit"
+            }
+          },
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

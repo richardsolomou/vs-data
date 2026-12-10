@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-death-guard.errata.shambling-wall-effect",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "publication": "Codex: Death Guard",
+    "amends": [
+      {
+        "kind": "publication",
+        "id": "codex-death-guard"
+      }
+    ],
+    "summary": "Shambling Wall's Effect now reads: as the Wound Rolls step ends for an enemy unit's attacks against that DEATH GUARD unit, provided the attacking unit can see your POXWALKERS unit, your opponent deals with the wounds one by one. For each, they pick a wound, its attack sequence stops, and your POXWALKERS unit loses as many models as that attack's Damage. This goes on until no wounds are left or your POXWALKERS unit is wiped out, whichever comes first; once the POXWALKERS unit is gone, any attacks still left carry on through their attack sequence.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bea998ab-1d96-4abd-8634-0916bdda4971",
+            "publisherUuid": "b20626c4-e249-4c11-a880-ceef513a9ad6",
+            "typedMechanics": {
+              "field": "effect",
+              "trigger": {
+                "step": "end-of-wound-rolls-step",
+                "attacksTarget": "that DEATH GUARD unit",
+                "condition": "POXWALKERS unit visible to attacking unit"
+              },
+              "loop": {
+                "chooser": "opponent",
+                "perWound": [
+                  "select-one-wound",
+                  "end-attack-sequence",
+                  "destroy-POXWALKERS-models-equal-to-damage"
+                ],
+                "until": [
+                  "no-wounds-remain",
+                  "POXWALKERS-unit-destroyed"
+                ]
+              },
+              "afterPoxwalkersDestroyed": "remaining-attacks-continue",
+              "kind": "replace-stratagem-field"
+            }
+          }
+        }
+      }
+    }
+  }
+}

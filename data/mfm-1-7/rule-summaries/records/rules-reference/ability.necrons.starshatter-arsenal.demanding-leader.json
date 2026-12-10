@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.starshatter-arsenal.demanding-leader",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Starshatter Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.starshatter-arsenal"
+    },
+    "summary": "Bearer: a **NECRONS** model.\n\nIn [your Command phase](vsdata:core-rule/command-phase), pick a **NECRONS VEHICLE** or **NECRONS MOUNTED** unit of yours, other than a **TITANIC** unit, up to 6\" from the bearer. Falling Back does not stop that unit from being **eligible to shoot** in the same turn, until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Starshatter Arsenal",
+          "effects": [
+            {
+              "kind": "shoot-after-fall-back",
+              "trigger": {
+                "phase": "command",
+                "turn": "own"
+              },
+              "selection": {
+                "side": "friendly",
+                "count": 1,
+                "unitKeywordsAny": [
+                  [
+                    "NECRONS",
+                    "VEHICLE"
+                  ],
+                  [
+                    "NECRONS",
+                    "MOUNTED"
+                  ]
+                ],
+                "excludeKeywords": [
+                  "TITANIC"
+                ],
+                "withinInches": 6
+              },
+              "duration": "start-of-your-next-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

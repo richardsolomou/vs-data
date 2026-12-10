@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.flyboyz.flyboss-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Flyboyz",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.flyboyz"
+    },
+    "summary": "Bearer: an **ORKS AIRCRAFT** unit (Upgrade).\n\nThe bearer gets **CHARACTER**.\n\nWhenever the bearer ends an [Ingress move](vsdata:core-rule/ingress-move), your **ORKS AIRCRAFT** and **DEFFKOPTAS** units up to 6\" from it are **riled up** until your next turn begins.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 20,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "AIRCRAFT"
+                ],
+                "factionKeywords": [
+                  "ORKS"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "CHARACTER",
+              "to": "unit"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "upgrade unit",
+              "keyword": "Character",
+              "kind": "grant-keyword"
+            },
+            {
+              "recipient": "each friendly Orks Aircraft or Deffkoptas unit in range",
+              "trigger": "upgrade unit ends ingress move",
+              "rangeInches": 6,
+              "rangeFrom": "upgrade unit",
+              "state": "riled up",
+              "expires": "start of your next turn",
+              "kind": "apply-state"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

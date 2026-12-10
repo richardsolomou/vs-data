@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.vashtorr-the-arkifane.reorder-reality",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Vashtorr the Arkifane",
+    "summary": "Whenever an enemy unit up to 18\" from this model targets it, those attacks get -1 to [Hit](vsdata:core-rule/hit-rolls), and the ranged weapons of that enemy unit get **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)** for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "hazardous"
+          }
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Vashtorr the Arkifane",
+          "when": "targeted-by-enemy-unit-within-range",
+          "rangeInches": 18,
+          "effects": [
+            {
+              "hitRollModifier": -1
+            },
+            {
+              "enemyRangedWeapons": "grant-HAZARDOUS",
+              "duration": "end-of-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

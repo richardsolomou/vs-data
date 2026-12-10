@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.creations-of-bile.diabolic-regeneration",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Creations of Bile",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.creations-of-bile"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **HERETIC ASTARTES INFANTRY** unit of yours, not a **DAMNED** unit.",
+      "effect": "You return a **destroyed** model (not a **CHARACTER** model) to the unit; for a **BATTLELINE** unit, you return D3 such models instead."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **HERETIC ASTARTES INFANTRY** unit of yours, not a **DAMNED** unit.\n\n**Effect:** You return a **destroyed** model (not a **CHARACTER** model) to the unit; for a **BATTLELINE** unit, you return D3 such models instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "INFANTRY"
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Creations of Bile",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "DAMNED"
+            ]
+          },
+          "effects": [
+            {
+              "returnDestroyedModels": 1,
+              "excludeKeywords": [
+                "CHARACTER"
+              ]
+            },
+            {
+              "condition": "unit-is-battleline",
+              "returnDestroyedModelsInstead": "D3",
+              "excludeKeywords": [
+                "CHARACTER"
+              ]
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

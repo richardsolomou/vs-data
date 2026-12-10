@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.devastator-brethren.hail-of-vengeance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Devastator Brethren",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.devastator-brethren"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if its attacks **destroyed** a model of one of your **ADEPTUS ASTARTES** units.",
+      "target": "That **ADEPTUS ASTARTES** unit.",
+      "effect": "The unit shoots as [normal shooting](vsdata:core-rule/normal-shooting), targeting only that enemy unit."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if its attacks **destroyed** a model of one of your **ADEPTUS ASTARTES** units.\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** The unit shoots as [normal shooting](vsdata:core-rule/normal-shooting), targeting only that enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-shooting"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Devastator Brethren",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "shooting"
+            }
+          ],
+          "trigger": {
+            "event": "enemy-unit-has-shot",
+            "condition": "those-attacks-destroyed-a-model-in-friendly-unit",
+            "unitKeywords": [
+              "ADEPTUS ASTARTES"
+            ]
+          },
+          "target": {
+            "unit": "the-unit-that-lost-the-model",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
+            ]
+          },
+          "effects": [
+            {
+              "action": "shoot",
+              "mode": "normal-shooting",
+              "onlyTarget": "the-enemy-unit-that-shot"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.interceptor-squad.personal-teleporters",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Interceptor Squad",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this unit has shot, while it is **[unengaged](vsdata:core-rule/engagement-range)**, it can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\", as though in [your Movement phase](vsdata:core-rule/movement-phase). Doing so means it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Interceptor Squad",
+          "trigger": {
+            "event": "this-unit-has-shot",
+            "window": {
+              "phase": "shooting",
+              "turn": "own"
+            },
+            "condition": "not within Engagement Range of any enemy unit"
+          },
+          "effects": [
+            {
+              "kind": "normal-move",
+              "maxDistanceInches": 6,
+              "optional": true,
+              "asIfMovementPhase": true
+            },
+            {
+              "kind": "forbid-charge",
+              "expires": "end-of-turn",
+              "condition": "move was made"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.soulforged-warpack.glut-of-souls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Soulforged Warpack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.soulforged-warpack"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **HERETIC ASTARTES DAEMON VEHICLE** unit of yours (not a **TITANIC** unit) that has not yet been **selected to fight** in the phase.",
+      "effect": "If the unit invokes its contract, whenever one of its attacks **destroys** an enemy model in the rest of the phase, roll a D6. On a 5+, the unit **heals** a lost wound once all its attacks are resolved, and at most 6 wounds in total."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **HERETIC ASTARTES DAEMON VEHICLE** unit of yours (not a **TITANIC** unit) that has not yet been **selected to fight** in the phase.\n\n**Effect:** If the unit invokes its contract, whenever one of its attacks **destroys** an enemy model in the rest of the phase, roll a D6. On a 5+, the unit **heals** a lost wound once all its attacks are resolved, and at most 6 wounds in total.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "DAEMON",
+              "VEHICLE"
+            ],
+            "excludedKeywords": [
+              "TITANIC"
+            ],
+            "conditions": [
+              "not-selected-to-fight"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "HERETIC ASTARTES DAEMON VEHICLE"
+            ],
+            "excludingKeywords": [
+              "TITANIC"
+            ],
+            "notYetSelectedToFight": true
+          },
+          "effects": [
+            {
+              "kind": "regain-lost-wounds",
+              "condition": "selected-unit-invokes-its-contract",
+              "roll": {
+                "dice": "D6",
+                "minimum": 5,
+                "comparison": "at-least"
+              },
+              "rollPer": "enemy-model-destroyed-by-selected-unit-attack",
+              "regainAfter": "all-selected-unit-attacks-resolved",
+              "recipient": "selected-unit",
+              "amountPerSuccess": 1,
+              "maximumRestored": 6
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

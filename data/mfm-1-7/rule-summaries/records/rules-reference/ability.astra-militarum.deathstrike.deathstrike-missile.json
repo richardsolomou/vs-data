@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.deathstrike.deathstrike-missile",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Deathstrike",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), whenever this model gets **selected to shoot** while its **Deathstrike missile** is still unfired in the battle, you can pick one of these, as well as resolving its ranged attacks as normal:\n\n- **Designate Target**: if none of this model's Deathstrike Target markers is on the battlefield, put a unique one for it at any point there.\n- **Adjust Target**: if one is, move it to any other point on the battlefield.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "per-model-marker-placement",
+          "actor": "this model",
+          "trigger": "selected-to-shoot-in-own-shooting-phase",
+          "requires": "has-not-shot-with-its-Deathstrike-missile-this-battle",
+          "mode": "optional-in-addition-to-resolving-ranged-attacks",
+          "maxChoices": 1,
+          "options": {
+            "Designate Target": {
+              "ifNoMarker": true,
+              "place": "unique Deathstrike Target marker for this model",
+              "location": "anywhere-on-battlefield"
+            },
+            "Adjust Target": {
+              "ifHasMarker": true,
+              "move": "that marker",
+              "location": "anywhere-else-on-battlefield"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "astra-militarum.deathstrike.deathstrike-missile"
+      }
+    ]
+  }
+}

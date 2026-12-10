@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "fall-back",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/core-rules#09.07"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "09. Movement Phase",
+    "ruleNumber": "09.07",
+    "order": 141,
+    "anchor": "09.07",
+    "summary": "An engaged unit can Fall Back up to its M, moving as the [Moving](vsdata:core-rule/moving) rules describe. Before it moves, pick its mode:\n\n- **Ordered Retreat:** only for a unit that is not battle-shocked.\n- **Desperate Escape:** the mode for every other case. Before moving, every model in the unit takes a [hazard roll](vsdata:core-rule/hazard-rolls); while moving, its models can pass through enemy models; afterwards, the unit makes a battle-shock roll unless it is already battle-shocked.\n\nIn either mode the unit must finish unengaged and, unless a rule says otherwise, it cannot shoot, start an action or declare a charge for the rest of the turn.\n\nA Desperate Escape test, where a rule names one, means the hazard rolls of the Desperate Escape mode: a penalty to the test applies to those rolls instead, and a re-roll of the test re-rolls them. A unit told to take the test must use Desperate Escape when it is picked to Fall Back, makes one hazard roll per model in it, and makes a battle-shock roll.\n\nA unit whose ability lets its models move through every kind of model does not need Desperate Escape to pass through enemy models when it Falls Back.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/core-rules#09.07"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "coreRule": {
+            "ruleNumber": "09.07",
+            "move": "fall-back",
+            "maximumDistance": "M",
+            "eligibleIf": "engaged",
+            "modes": {
+              "ordered-retreat": {
+                "requires": "not-battle-shocked"
+              },
+              "desperate-escape": {
+                "before": "hazard-roll-per-model",
+                "while": "move-through-enemy-models",
+                "after": "battle-shock-roll-unless-battle-shocked"
+              }
+            },
+            "after": {
+              "mustBe": "unengaged",
+              "until": "end-of-turn",
+              "cannot": [
+                "shoot",
+                "declare-charge",
+                "start-action"
+              ]
+            },
+            "desperateEscapeTest": {
+              "means": "desperate-escape-hazard-rolls",
+              "modifiersApplyToHazardRolls": true,
+              "rerollsApplyToHazardRolls": true,
+              "exampleModifier": -1,
+              "requires": [
+                "desperate-escape-mode",
+                "hazard-roll-per-model",
+                "battle-shock-roll"
+              ]
+            },
+            "moveThroughAllModels": {
+              "desperateEscapeNotNeededToMoveThroughEnemy": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

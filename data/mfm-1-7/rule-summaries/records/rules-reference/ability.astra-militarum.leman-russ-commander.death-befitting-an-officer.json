@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.leman-russ-commander.death-befitting-an-officer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Leman Russ Commander",
+    "summary": "During [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as this unit is **destroyed**, roll a D6 before its [Deadly Demise](vsdata:core-ability/deadly-demise) roll. On a 2+, leave it on the battlefield:\n\n- once the attacking unit finishes shooting, this unit can shoot with [normal shooting](vsdata:core-rule/normal-shooting), targeting only that enemy unit\n- after it shoots, or as the phase ends if that comes first, resolve its Deadly Demise roll, then remove it",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-end",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-shooting"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "actor": "Leman Russ Commander unit",
+          "trigger": "destroyed in enemy Shooting phase before resolving Deadly Demise",
+          "roll": "one D6",
+          "success": "2+",
+          "onSuccess": {
+            "keepTemporarily": true,
+            "mayShoot": true,
+            "shootingType": "normal shooting",
+            "onlyTarget": "attacking unit",
+            "shootsAfter": "attacker shoots",
+            "complete": "resolve DEADLY DEMISE and remove after this unit shoots or at phase end, whichever occurs first"
+          }
+        }
+      }
+    }
+  }
+}

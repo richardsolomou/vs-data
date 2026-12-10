@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.cohort-acquisitus.enhanced-augurs",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Cohort Acquisitus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.cohort-acquisitus"
+    },
+    "summary": "This unit can, in [your Shooting phase](vsdata:core-rule/shooting-phase), pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from it. That enemy unit becomes **analysed**, and gets +3\" **detection range** while it stays **analysed**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Enhanced Augurs",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "RECON AUGURY"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule-part",
+          "detachment": "Cohort Acquisitus",
+          "partOf": "Noospheric Recon",
+          "when": {
+            "turn": "own",
+            "phase": "shooting"
+          },
+          "optional": true,
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "visible": true,
+            "withinInches": 12
+          },
+          "status": "analysed",
+          "statusEffect": {
+            "detectionRangeDeltaInches": 3
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

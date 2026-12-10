@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.slaaneshs-chosen.refusal-to-be-outdone",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Slaanesh’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.slaaneshs-chosen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), as one of your **EMPEROR’S CHILDREN CHARACTER** units **declares a charge** while up to 12\" from an enemy unit that is **engaged**.",
+      "target": "That same **EMPEROR’S CHILDREN CHARACTER** unit.",
+      "effect": "The unit can re-roll its [Charge rolls](vsdata:core-rule/charge-step).",
+      "restrictions": "The unit's **[charge move](vsdata:core-rule/charge-move)** has to end in [Engagement Range](vsdata:core-rule/engagement-range) of at least one of those enemy units."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), as one of your **EMPEROR’S CHILDREN CHARACTER** units **declares a charge** while up to 12\" from an enemy unit that is **engaged**.\n\n**Target:** That same **EMPEROR’S CHILDREN CHARACTER** unit.\n\n**Effect:** The unit can re-roll its [Charge rolls](vsdata:core-rule/charge-step).\n\n**Restrictions:** The unit's **[charge move](vsdata:core-rule/charge-move)** has to end in [Engagement Range](vsdata:core-rule/engagement-range) of at least one of those enemy units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-declared-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Slaanesh’s Chosen",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "when": "friendly-emperors-children-character-unit-declares-charge"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "EMPEROR’S CHILDREN",
+              "CHARACTER"
+            ],
+            "condition": "triggering-unit",
+            "within": {
+              "of": "engaged-enemy-unit",
+              "inches": 12
+            }
+          },
+          "effects": [
+            {
+              "action": "allow-charge-roll-reroll",
+              "recipient": "chosen-unit"
+            },
+            {
+              "action": "require-charge-end-engagement",
+              "recipient": "chosen-unit",
+              "withAtLeast": 1,
+              "eligibleEnemies": "engaged-enemies-in-trigger-range"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

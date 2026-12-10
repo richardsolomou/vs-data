@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-card",
+  "id": "chapter-approved-2026-2027.bring-it-down",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "summary": "If every enemy model on the battlefield has a **W** below 10, you may discard this card and then draw another.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "timing": "when-drawn",
+          "actor": "drawing-player",
+          "mode": "optional",
+          "condition": {
+            "absent": {
+              "entity": "model",
+              "side": "enemy",
+              "position": "on-battlefield",
+              "characteristic": "W",
+              "minimum": 10
+            }
+          },
+          "operations": [
+            {
+              "kind": "discard",
+              "item": "drawn-secondary-card"
+            },
+            {
+              "kind": "draw",
+              "count": 1,
+              "deck": "own-secondary-mission-deck"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

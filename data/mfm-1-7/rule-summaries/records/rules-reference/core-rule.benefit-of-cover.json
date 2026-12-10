@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "benefit-of-cover",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "13. Terrain",
+    "ruleNumber": "13.08",
+    "order": 180,
+    "anchor": "13.08",
+    "summary": "For a ranged attack, check every model in the target unit. A model qualifies if:\n\n- it has **INFANTRY**, **BEASTS** or **SWARM** while within a **terrain area**, or\n- a **terrain feature** or [Obscuring](vsdata:core-rule/obscuring) terrain prevents the attacking model from seeing it in full\n\nWhen all the target's models qualify, it has **Benefit of Cover**: worsen the attack's **BS** by 1.\n\n**[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)** bypasses it. **[Stealth](vsdata:core-ability/stealth)**, **[Indirect Shooting](vsdata:core-rule/indirect-shooting)** and **[Smokescreen](vsdata:ability/core.smokescreen)** have their own ways to grant it. Under **[Hit Rolls](vsdata:core-rule/hit-rolls)**, an unmodified 6 is a **critical hit** before comparing the roll with **BS**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-modifier-state",
+          "trigger": {
+            "attack": "ranged",
+            "event": "targets a unit"
+          },
+          "scope": "that attack only",
+          "melee": false,
+          "grantedWhen": {
+            "every": "model in the target unit",
+            "meetsAtLeastOne": [
+              {
+                "keywordsAny": [
+                  "INFANTRY",
+                  "BEASTS",
+                  "SWARM"
+                ],
+                "and": "within a terrain area"
+              },
+              {
+                "notFullyVisibleTo": "the attacking model",
+                "because": [
+                  "one or more terrain features",
+                  "Obscuring terrain (13.10)"
+                ]
+              }
+            ]
+          },
+          "effect": {
+            "characteristic": "BS",
+            "change": "worsen",
+            "by": 1,
+            "of": "the attack"
+          },
+          "savesChanged": false,
+          "stackingStated": false,
+          "bsFloorPrinted": false,
+          "diagrams": {
+            "printedIn": "p51",
+            "cases": [
+              {
+                "case": "fully visible, no model in terrain",
+                "has": false
+              },
+              {
+                "case": "not every model within a terrain area",
+                "has": false
+              },
+              {
+                "case": "every model within a terrain area",
+                "has": true
+              },
+              {
+                "case": "not fully visible through an Obscuring terrain area",
+                "has": true
+              }
+            ],
+            "bsLabels": 2
+          },
+          "otherSources": [
+            {
+              "ruleNumber": "24.18",
+              "effect": "denies"
+            },
+            {
+              "ruleNumber": "24.33",
+              "effect": "grants"
+            },
+            {
+              "ruleNumber": "10.07",
+              "effect": "grants"
+            },
+            {
+              "ruleNumber": "15.10",
+              "effect": "grants"
+            }
+          ],
+          "faq": "silent",
+          "gdcOnly": {
+            "bsAnnotation": "GDC appends the p51 diagram's two '-1 BS' labels to the two captions that grant cover; consistent with the printed effect",
+            "obscuringCode": "GDC gives 13.10 where print says 'see below'",
+            "adopted": false
+          },
+          "hitRollOrder": {
+            "rule": "05.01",
+            "unmodifiedSix": "critical-hit-before-comparing-bs",
+            "bsBeyondDieRange": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.biosanctic-broodsurge.hyper-metabolic-vigour",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Biosanctic Broodsurge",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.biosanctic-broodsurge"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "An **ABERRANTS**, **BIOPHAGUS** or **PURESTRAIN GENESTEALERS** unit of yours that has not yet been **selected to fight** in the phase.",
+      "effect": "Whenever one of the unit's models carries out a [Pile-in move](vsdata:core-rule/pile-in-move) or [Consolidation move](vsdata:core-rule/consolidation-move) during the rest of the phase:\n\n- its limit is 6\" rather than 3\"\n- it does not have to finish nearer the nearest enemy model, if it finishes as near as it can to the nearest enemy unit"
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** An **ABERRANTS**, **BIOPHAGUS** or **PURESTRAIN GENESTEALERS** unit of yours that has not yet been **selected to fight** in the phase.\n\n**Effect:** Whenever one of the unit's models carries out a [Pile-in move](vsdata:core-rule/pile-in-move) or [Consolidation move](vsdata:core-rule/consolidation-move) during the rest of the phase:\n\n- its limit is 6\" rather than 3\"\n- it does not have to finish nearer the nearest enemy model, if it finishes as near as it can to the nearest enemy unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ABERRANTS"
+                ]
+              },
+              {
+                "keywords": [
+                  "BIOPHAGUS"
+                ]
+              },
+              {
+                "keywords": [
+                  "PURESTRAIN GENESTEALERS"
+                ]
+              }
+            ],
+            "conditions": [
+              "not-selected-to-fight"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "choose",
+            "anyKeyword": [
+              "ABERRANTS",
+              "BIOPHAGUS",
+              "PURESTRAIN GENESTEALERS"
+            ],
+            "fightSelection": "not-selected-this-phase"
+          },
+          "effects": [
+            {
+              "kind": "replace-move-cap",
+              "recipient": "each-target-unit-model",
+              "moves": [
+                "pile-in",
+                "consolidate"
+              ],
+              "previousMaximum": {
+                "amount": 3,
+                "unit": "inches",
+                "comparison": "at-most"
+              },
+              "maximum": {
+                "amount": 6,
+                "unit": "inches",
+                "comparison": "at-most"
+              },
+              "duration": {
+                "until": "end-of-this-fight-phase"
+              }
+            },
+            {
+              "kind": "replace-move-end-condition",
+              "recipient": "each-target-unit-model",
+              "moves": [
+                "pile-in",
+                "consolidate"
+              ],
+              "optional": true,
+              "original": {
+                "closerTo": "closest-enemy-model"
+              },
+              "replacement": {
+                "asCloseAsPossibleTo": "closest-enemy-unit"
+              },
+              "duration": {
+                "until": "end-of-this-fight-phase"
+              }
+            }
+          ],
+          "type": "battle-tactic"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ]
+      }
+    }
+  }
+}

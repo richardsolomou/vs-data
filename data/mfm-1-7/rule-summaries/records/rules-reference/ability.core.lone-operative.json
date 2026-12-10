@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.lone-operative",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-ability",
+    "group": "Core",
+    "summary": "While this unit is outside an [Attached unit](vsdata:core-rule/attached-units), enemy models more than 12\" from it cannot see it, and an **[[INDIRECT FIRE]](vsdata:weapon-ability/indirect-fire)** weapon can target it only while the attacking model is up to 12\" from it.\n\nIf the ability is **Lone Operative X\"**, X\" takes the place of 12\" in both limits.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "datasheet-ability",
+          "holder": "model",
+          "exception": "part-of-an-attached-unit",
+          "defaultLimit": {
+            "distanceInches": 12,
+            "reference": "attacking-model-to-holder",
+            "boundary": "within-inclusive"
+          },
+          "variantLimit": {
+            "label": "Lone Operative X\"",
+            "distanceInches": "X",
+            "replaces": "default-limit"
+          },
+          "outsideLimit": {
+            "visibleToAttackingModel": false,
+            "targetableByEnemyWeapons": false,
+            "includesIndirectFire": true
+          },
+          "appliesToBothLimits": true,
+          "attachment": {
+            "kind": "core-ability",
+            "role": "abilities",
+            "sourceId": "core-ability:lone-operative",
+            "referenceQid": "core-ability:lone-operative"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.cadian-recon-squad.independent-operatives",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cadian Recon Squad",
+    "summary": "A [Voice of Command](vsdata:ability/astra-militarum.voice-of-command) Order stays with the Cadian Recon Squad until it becomes **battle-shocked**, receives a replacement Order or reaches battle end, whichever happens first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": "order-issued-to-owning-unit",
+          "orderRuleId": "ability:astra-militarum.voice-of-command",
+          "recipient": "owning-unit",
+          "duration": {
+            "end": "earliest",
+            "events": [
+              "battle-end",
+              "new-order-issued-to-owning-unit",
+              "owning-unit-becomes-battle-shocked"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

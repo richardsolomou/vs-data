@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.chorus-of-condemnation.angelic-judgement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Chorus of Condemnation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.chorus-of-condemnation"
+    },
+    "summary": "Your **ADEPTA SORORITAS INFANTRY FLY** units get this ability:\n\n**Condemnatory Psalms**: during [your Shooting phase](vsdata:core-rule/shooting-phase), you can have this unit pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from it. That enemy unit becomes **condemned**, and gets +3\" **detection range** while it stays **condemned**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Condemnatory Psalms",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "ADEPTA SORORITAS INFANTRY FLY"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "scope": {
+            "factionId": "aee1b46d-3461-4d5d-a612-0efd05dd843d",
+            "faction": "Adepta Sororitas",
+            "detachmentId": "730c8f71-c997-4071-98f0-8aa377e762f3",
+            "detachment": "Chorus of Condemnation",
+            "uniqueTags": [],
+            "sourceId": "730c8f71-c997-4071-98f0-8aa377e762f3:angelic-judgement",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "grant": {
+            "type": "ability-grant",
+            "name": "Condemnatory Psalms",
+            "bearer": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "Adepta Sororitas",
+                "Infantry",
+                "Fly"
+              ]
+            },
+            "timing": {
+              "event": "during-phase",
+              "phase": "shooting",
+              "owner": "self"
+            },
+            "selection": {
+              "count": 1,
+              "optional": true,
+              "target": {
+                "owner": "enemy",
+                "level": "unit",
+                "visibleTo": "bearer-unit",
+                "distance": {
+                  "from": "bearer-unit",
+                  "maximum": 12,
+                  "unit": "inches"
+                }
+              }
+            },
+            "designation": {
+              "target": "selected-enemy-unit",
+              "tag": "condemned"
+            },
+            "effect": {
+              "type": "stat-modifier",
+              "stat": "detection-range",
+              "operation": "add",
+              "value": 3,
+              "unit": "inches",
+              "target": "designated-enemy-unit",
+              "while": {
+                "designation": "condemned"
+              }
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

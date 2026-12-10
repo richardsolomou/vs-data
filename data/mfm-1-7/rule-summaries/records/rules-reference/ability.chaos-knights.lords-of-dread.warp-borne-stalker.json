@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.warp-borne-stalker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nThe bearer gets **[Deep Strike](vsdata:core-ability/deep-strike)**.\n\nOnce per battle, as your opponent's turn ends, if the bearer is **[unengaged](vsdata:core-rule/engagement-range)**, you can take it off the battlefield and put it into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "CHAOS KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "bearer",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Lords of Dread",
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Deep Strike"
+            },
+            {
+              "kind": "remove-to-strategic-reserves",
+              "usage": "once-per-battle",
+              "timing": "end-of-opponent-turn",
+              "condition": "bearer-not-in-engagement-range",
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

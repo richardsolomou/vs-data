@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.berzerker-warband.blood-offering",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Berzerker Warband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.berzerker-warband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after a **WORLD EATERS** unit of yours is **destroyed** while in range of an [objective marker](vsdata:core-rule/objectives) or more that you controlled as the previous phase ended.",
+      "target": "That **WORLD EATERS** unit, even though it is **destroyed**.",
+      "effect": "Pick one of those markers. It stays under your control until a phase ends with the **Level of Control** your opponent has over it higher than yours."
+    },
+    "summary": "**When:** Any phase, after a **WORLD EATERS** unit of yours is **destroyed** while in range of an [objective marker](vsdata:core-rule/objectives) or more that you controlled as the previous phase ended.\n\n**Target:** That **WORLD EATERS** unit, even though it is **destroyed**.\n\n**Effect:** Pick one of those markers. It stays under your control until a phase ends with the **Level of Control** your opponent has over it higher than yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WORLD EATERS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "after-friendly-unit-is-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "WORLD EATERS"
+            ],
+            "allowDestroyed": true,
+            "state": "just-destroyed",
+            "requiredMarker": "within-range-when-destroyed-and-controlled-by-you-at-end-of-previous-phase"
+          },
+          "effects": [
+            {
+              "action": "select-objective-marker",
+              "count": 1,
+              "criteria": "a-marker-that-met-the-target-requirement",
+              "bind": "marked-objective"
+            },
+            {
+              "action": "retain-objective-control",
+              "recipient": "marked-objective",
+              "duration": {
+                "until": "opponent-level-of-control-is-greater-than-yours-at-phase-end"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.master-of-executions.forwards-for-blood",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Master of Executions",
+    "summary": "While this model leads a unit, that unit can re-roll its [Advance rolls](vsdata:core-rule/advance-move), and whenever it carries out a [Blood Surge](vsdata:ability/world-eaters.khorne-berzerkers.blood-surge) move, it can re-roll its D6 for how far its models move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "datasheet": "Master of Executions",
+            "condition": "this-model-leading-a-unit",
+            "appliesTo": "led-unit",
+            "effects": [
+              {
+                "reroll": "advance",
+                "optional": true
+              },
+              {
+                "trigger": "led-unit-makes-a-blood-surge-move",
+                "reroll": "blood-surge-distance-die",
+                "die": "D6",
+                "optional": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

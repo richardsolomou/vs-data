@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.sir-hekhtur.using-sir-hekhtur",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sir Hekhtur",
+    "summary": "If the Canis Rex model of yours is destroyed, this model counts as disembarking from a **TRANSPORT** that was destroyed and must make an Emergency Disembarkation. Only Core Stratagems among yours can target Sir Hekhtur. Your Canis Rex unit counts as destroyed only once Sir Hekhtur is too.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "datasheet": "Sir Hekhtur",
+            "effects": [
+              {
+                "trigger": "canis-rex-model-destroyed",
+                "treatAs": "disembarking-from-destroyed-transport",
+                "mustPerform": "emergency-disembarkation"
+              },
+              {
+                "restriction": "not-targetable-by-your-stratagems",
+                "except": "core-stratagems"
+              },
+              {
+                "canisRexUnitDestroyedOnlyWhen": "sir-hekhtur-destroyed"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

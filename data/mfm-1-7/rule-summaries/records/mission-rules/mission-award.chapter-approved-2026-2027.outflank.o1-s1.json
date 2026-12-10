@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.outflank.o1-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "vp": 3,
+    "summary": "A friendly unit (not **[AIRCRAFT](vsdata:core-rule/aircraft)** or **[battle-shocked](vsdata:core-rule/battle-shock)**) is outside your territory and within 6\" of a battlefield edge.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "scoring": "standard",
+          "cumulative": false,
+          "mutuallyExclusive": true
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own"
+            }
+          ],
+          "mode": "standard",
+          "count": "once",
+          "cardModes": [
+            "tactical"
+          ],
+          "exclusiveGroup": "9339a2ed-cf5c-4fd2-a8ea-d898506e4bdb:standard",
+          "exclusivePolicy": "highest-qualifying-award-once",
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45,
+            "perFixedCard": 20
+          },
+          "criterion": {
+            "predicate": "position",
+            "selector": {
+              "kind": "unit",
+              "side": "friendly",
+              "minimum": 1,
+              "exclude": [
+                "AIRCRAFT",
+                "battle‑shocked"
+              ]
+            },
+            "edgeDistance": {
+              "selector": "battlefield-edge",
+              "relation": "within",
+              "inches": 6
+            },
+            "territoryExclusion": {
+              "side": "mission-player",
+              "minimumAmongSelectedUnits": 1
+            },
+            "edgeCoverage": {
+              "minimumEdges": 1
+            }
+          },
+          "exclusiveAwards": [
+            {
+              "qid": "mission-award:chapter-approved-2026-2027.outflank.o1-s1",
+              "vp": 3
+            },
+            {
+              "qid": "mission-award:chapter-approved-2026-2027.outflank.o1-s2",
+              "vp": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

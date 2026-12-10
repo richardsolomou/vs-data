@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.phobos-shadow-force.shadow-masters",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Phobos Shadow Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.phobos-shadow-force"
+    },
+    "summary": "After a **PHOBOS** or **SCOUT SQUAD** unit of yours has shot, pick one:\n\n- the attacks it made do not stop it being **[hidden](vsdata:core-rule/hidden)**\n- it can move up to D6\" in a [normal move](vsdata:core-rule/normal-move); if you pick this, the unit cannot declare a charge for the rest of the turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Phobos Shadow Force",
+          "trigger": {
+            "event": "unit-has-shot",
+            "unit": {
+              "side": "friendly",
+              "keywordsAny": [
+                "PHOBOS",
+                "SCOUT SQUAD"
+              ]
+            },
+            "shooter": "that-unit"
+          },
+          "chooseOne": [
+            {
+              "effect": "its-attacks-do-not-prevent-hidden"
+            },
+            {
+              "effect": "normal-move",
+              "optional": true,
+              "maxInches": "D6",
+              "then": {
+                "cannotDeclareCharge": true,
+                "until": "end-of-turn"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.troupe-master.choreographer-of-war",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Troupe Master",
+    "summary": "While this model leads a unit, models in that unit can cover up to 6\" rather than 3\" on a [pile-in move](vsdata:core-rule/pile-in-move) or [consolidation move](vsdata:core-rule/consolidation-move). Such a model need not end that move nearer the nearest enemy model, if it ends it as near as possible to the nearest enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "condition": {
+            "ownerModelLeading": true
+          },
+          "recipient": "models in led unit",
+          "triggers": [
+            "Pile-In Move",
+            "Consolidation Move"
+          ],
+          "movementLimitInches": {
+            "replace": 3,
+            "with": 6
+          },
+          "endpointException": {
+            "maySkipEndingCloserTo": "closest enemy model",
+            "requiresEndingAsCloseAsPossibleTo": "closest enemy unit"
+          }
+        }
+      }
+    }
+  }
+}

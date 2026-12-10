@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.freeblade-company.noble-sacrifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Imperial Knights Faction Pack: Version 1.2",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Freeblade Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.freeblade-company"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **IMPERIAL KNIGHTS** units is **destroyed**.",
+      "target": "That **IMPERIAL KNIGHTS** unit, despite its destruction.",
+      "effect": "When rolling for the unit's [Deadly Demise](vsdata:core-ability/deadly-demise), a 4+ on the D6 is enough to inflict [mortal wounds](vsdata:core-rule/mortal-wounds), instead of a 6, and the roll gets +1 for an **ARMIGER** unit."
+    },
+    "summary": "**When:** Any phase, after one of your **IMPERIAL KNIGHTS** units is **destroyed**.\n\n**Target:** That **IMPERIAL KNIGHTS** unit, despite its destruction.\n\n**Effect:** When rolling for the unit's [Deadly Demise](vsdata:core-ability/deadly-demise), a 4+ on the D6 is enough to inflict [mortal wounds](vsdata:core-rule/mortal-wounds), instead of a 6, and the roll gets +1 for an **ARMIGER** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Imperial Knights Faction Pack: Version 1.2",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "window": {
+            "phase": "any",
+            "turn": "either"
+          },
+          "target": {
+            "keyword": "IMPERIAL KNIGHTS",
+            "count": 1,
+            "ownership": "own army",
+            "justDestroyed": true,
+            "maySelectDespiteDestruction": true
+          },
+          "effect": {
+            "ability": "Deadly Demise",
+            "triggerDie": "D6",
+            "replacementThreshold": "4+",
+            "originalThreshold": 6,
+            "ARMIGER": {
+              "modifies": "trigger roll result",
+              "bonus": 1
+            }
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.for-the-greater-good",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "T’au Empire Faction Pack: Version 1.2",
+    "page": "19",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=19"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **T'AU EMPIRE** as your [Army Faction](vsdata:core-rule/select-army-faction), as [your Shooting phase](vsdata:core-rule/shooting-phase) begins, you can pick any of your units that have this ability; they become Observer units.\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), each Observer unit of yours that is **eligible to shoot** and has yet to be **selected to shoot** in the phase, other than **FORTIFICATION** and **[Battle-shocked](vsdata:core-rule/battle-shock)** units, picks a **[visible](vsdata:core-rule/visibility)** enemy unit to mark as its Spotted unit for the rest of the phase. An enemy unit can become a Spotted unit only once per phase.\n\nYour units with this ability that are not Observer units count as Guided units while they target any Spotted unit. Whenever a model of yours in a Guided unit attacks a Spotted unit, the attack gets +1 BS, and also gets **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)** if the Observer unit that marked that Spotted unit has **MARKERLIGHT**, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "T’au Empire Faction Pack: Version 1.2",
+        "page": "19",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=19"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "ignores-cover"
+          }
+        ],
+        "detail": {
+          "kind": "observer-target-marking",
+          "armyFaction": "T'AU EMPIRE",
+          "timing": {
+            "owner": "self",
+            "phase": "shooting",
+            "at": "start"
+          },
+          "optional": true,
+          "observers": {
+            "owner": "friendly",
+            "eligibilityToMark": {
+              "mustBeEligibleToShoot": true,
+              "excludes": [
+                "FORTIFICATION",
+                "already-selected-to-shoot",
+                "battle-shocked"
+              ]
+            }
+          },
+          "mark": {
+            "owner": "enemy",
+            "requiredPerEligibleObserver": true,
+            "countPerObserver": 1,
+            "visibleTo": "assigning-observer",
+            "timesPerTargetPerPhase": 1,
+            "duration": "end-of-phase"
+          },
+          "guided": {
+            "owner": "friendly",
+            "excludeObservers": true,
+            "when": "targeting-spotted-enemy",
+            "weaponBallisticSkillImprove": 1,
+            "conditionalWeaponAbility": {
+              "ifMarkingObserverHas": "MARKERLIGHT",
+              "grant": "ignores-cover"
+            }
+          }
+        }
+      }
+    }
+  }
+}

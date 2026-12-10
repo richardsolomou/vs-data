@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.mercenary-oathband.ruthless-reinvestment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Mercenary Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.mercenary-oathband"
+    },
+    "summary": "Your **LEAGUES OF VOTANN** units get [Hostile Acquisition](vsdata:ability/leagues-of-votann.prioritised-efficiency) or [Fortify Takeover](vsdata:ability/leagues-of-votann.prioritised-efficiency) only through this rule. As the battle begins, they get Hostile Acquisition.\n\nAs [your Command phase](vsdata:core-rule/command-phase) ends, you can spend 3YP to swap them over: your **LEAGUES OF VOTANN** units lose whichever of the 2 abilities they have and get the other.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Mercenary Oathband",
+          "units": {
+            "side": "friendly",
+            "keywordsAll": [
+              "LEAGUES OF VOTANN"
+            ]
+          },
+          "suppressedExceptByThisRule": [
+            "Hostile Acquisition",
+            "Fortify Takeover"
+          ],
+          "atBattleStart": {
+            "has": "Hostile Acquisition"
+          },
+          "swap": {
+            "when": {
+              "turn": "own",
+              "phase": "command",
+              "timing": "end-of-phase"
+            },
+            "optional": true,
+            "costYP": 3,
+            "abilities": [
+              "Hostile Acquisition",
+              "Fortify Takeover"
+            ],
+            "direction": "either way"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "leagues-of-votann.prioritised-efficiency"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

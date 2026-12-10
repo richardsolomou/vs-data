@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.close-quarters",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "A unit can use [Close-Quarters Shooting](vsdata:core-rule/close-quarters-shooting) if at least one of its models carries a **[[CLOSE-QUARTERS]](vsdata:core-rule/close-quarters)** weapon.\n\nWith any other shooting type, every model of the unit other than a **MONSTER** or **VEHICLE** model can attack with only one of these groups:\n\n- Its **[CLOSE-QUARTERS]** weapons.\n- Its ranged weapons that are not **[CLOSE-QUARTERS]**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-ability",
+          "printedKeyword": "[CLOSE-QUARTERS]",
+          "printedHyphen": "U+2011 non-breaking hyphen",
+          "grants": {
+            "shootingType": "10.06",
+            "unitQualifiesIf": "one-or-more-models-with-a-[CLOSE-QUARTERS]-weapon"
+          },
+          "otherShootingTypes": {
+            "appliesTo": "each-model-except-MONSTER-and-VEHICLE",
+            "selectExactlyOneSet": [
+              "one-or-more-[CLOSE-QUARTERS]-weapons",
+              "one-or-more-other-ranged-weapons"
+            ]
+          },
+          "noEngagementOrPenaltyInAbility": true,
+          "mode": {
+            "ruleNumber": "10.06",
+            "monsterVehicle": "hit roll -1 unless a [CLOSE-QUARTERS] weapon targets a unit engaged with the firing unit",
+            "otherModels": "only [CLOSE-QUARTERS] weapons, only against units engaged with their unit"
+          },
+          "alias": {
+            "printedIn": "24.27",
+            "keyword": "[PISTOL]",
+            "relation": "identical-rules",
+            "editionNote": true
+          },
+          "binding": {
+            "sibling": "keyword:close-quarters"
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "keywordId": "close-quarters",
+            "role": "weapons"
+          }
+        }
+      }
+    }
+  }
+}

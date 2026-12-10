@@ -1,0 +1,253 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.cohort-cybernetica.auto-divinatory-targeting",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Adeptus Mechanicus Faction Pack: Version 1.4",
+    "page": "19",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adeptus-mechanicus-g0jwiuyz3x-f5itnst9j9.pdf#page=19"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cohort Cybernetica",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.cohort-cybernetica"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **LEGIO CYBERNETICA** or **ADEPTUS MECHANICUS VEHICLE** unit of yours, and an [objective marker](vsdata:core-rule/objectives).",
+      "effect": "Ranged weapons of the unit's models get these until [your next Command phase](vsdata:core-rule/command-phase):\n\n- their BS becomes 3+\n- they get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**\n- they can target only units in range of that objective marker"
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **LEGIO CYBERNETICA** or **ADEPTUS MECHANICUS VEHICLE** unit of yours, and an [objective marker](vsdata:core-rule/objectives).\n\n**Effect:** Ranged weapons of the unit's models get these until [your next Command phase](vsdata:core-rule/command-phase):\n\n- their BS becomes 3+\n- they get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**\n- they can target only units in range of that objective marker",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Adeptus Mechanicus Faction Pack: Version 1.4",
+        "page": "19",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adeptus-mechanicus-g0jwiuyz3x-f5itnst9j9.pdf#page=19"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "LEGIO CYBERNETICA"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTUS MECHANICUS",
+                  "VEHICLE"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LEGIO CYBERNETICA"
+                ],
+                [
+                  "ADEPTUS MECHANICUS VEHICLE"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "set": 3
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "ignores-cover"
+          }
+        ],
+        "detail": {
+          "detachment": "Cohort Cybernetica",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "selections": [
+              {
+                "bind": "chosen-unit",
+                "count": 1,
+                "controller": "friendly",
+                "entity": "unit",
+                "anyOf": [
+                  {
+                    "allKeywords": [
+                      "LEGIO CYBERNETICA"
+                    ]
+                  },
+                  {
+                    "allKeywords": [
+                      "ADEPTUS MECHANICUS",
+                      "VEHICLE"
+                    ]
+                  }
+                ]
+              },
+              {
+                "bind": "chosen-marker",
+                "count": 1,
+                "entity": "objective-marker"
+              }
+            ]
+          },
+          "duration": {
+            "until": "start-of-next-command-phase",
+            "player": "own"
+          },
+          "effects": [
+            {
+              "action": "set-characteristic",
+              "characteristic": "ballistic-skill",
+              "value": "3+",
+              "recipient": "ranged-weapons-of-models-in-chosen-unit"
+            },
+            {
+              "action": "grant-weapon-ability",
+              "ability": "ignores-cover",
+              "recipient": "ranged-weapons-of-models-in-chosen-unit"
+            },
+            {
+              "action": "restrict-weapon-targets",
+              "recipient": "ranged-weapons-of-models-in-chosen-unit",
+              "condition": {
+                "relation": "within-range-of",
+                "object": "chosen-marker",
+                "appliesTo": "target-unit"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

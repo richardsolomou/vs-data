@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.maugan-ra.harvester-of-souls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Maugan Ra",
+    "summary": "While this model leads a unit, after you pick the targets of the led unit's attacks in [your Shooting phase](vsdata:core-rule/shooting-phase), if all those attacks target one unit, roll a D6 for that target and a D6 for each other enemy unit up to 3\" from it. On a 5+, explosive debris strikes the unit rolled for. After the led unit has finished its attacks on the target, every unit that explosive debris struck takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "condition": "this-model-leading-a-unit",
+            "when": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "trigger": "after-led-unit-selects-targets",
+            "requires": "all-attacks-target-one-unit",
+            "effects": [
+              {
+                "roll": "D6",
+                "for": [
+                  "target-unit",
+                  {
+                    "otherEnemyUnitsWithinInchesOfTarget": 3
+                  }
+                ],
+                "threshold": "5+",
+                "onSuccess": "struck-by-explosive-debris"
+              },
+              {
+                "after": "led-unit-resolves-all-attacks-against-target",
+                "each": "struck-unit",
+                "mortalWounds": "D3"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

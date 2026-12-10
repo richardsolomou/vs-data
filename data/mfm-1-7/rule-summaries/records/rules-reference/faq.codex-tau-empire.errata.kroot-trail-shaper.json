@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-tau-empire.errata.kroot-trail-shaper",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "T’au Empire Faction Pack: Version 1.2",
+    "page": "20",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=20"
+  },
+  "data": {
+    "publication": "Codex: T’au Empire",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "tau-empire.kroot-trail-shaper"
+      }
+    ],
+    "summary": "Errata to 2 Kroot Trail Shaper abilities:\n\n- [Kroot Ambush](vsdata:ability/tau-empire.kroot-trail-shaper.kroot-ambush): after both armies have been deployed, you may redeploy the Trail Shaper's unit plus 1 other friendly **KROOT** unit, and either or both may enter **Strategic Reserves** however many units are already there.\n- [Trail Finding](vsdata:ability/tau-empire.kroot-trail-shaper.trail-finding): in your opponent's Movement phase, after any enemy unit finishes a move ending 8″ or less from this unit and this unit is **unengaged**, this unit may make a **Normal move** at most D6″ long.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "T’au Empire Faction Pack: Version 1.2",
+        "page": "20",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=20"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1e7879a0-7da5-4c68-ae93-ada19f02a2de",
+            "typedMechanics": {
+              "changes": [
+                {
+                  "abilityQid": "ability:tau-empire.kroot-trail-shaper.kroot-ambush",
+                  "trigger": "both-players-finish-deploying",
+                  "optional": true,
+                  "redeploy": [
+                    "this-models-unit",
+                    "one-other-friendly-kroot-unit"
+                  ],
+                  "strategicReserves": {
+                    "anySelectedUnit": true,
+                    "ignoreExistingUnitCount": true
+                  }
+                },
+                {
+                  "abilityQid": "ability:tau-empire.kroot-trail-shaper.trail-finding",
+                  "trigger": {
+                    "event": "enemy-unit-ends-move",
+                    "phase": "movement",
+                    "side": "opponent",
+                    "rangeInches": 8
+                  },
+                  "requires": "this-unit-outside-all-enemy-engagement-ranges",
+                  "reaction": {
+                    "optional": true,
+                    "moveType": "normal",
+                    "maximumDistanceInchesDice": "D6"
+                  }
+                }
+              ],
+              "targetQids": [],
+              "kind": "replace-two-abilities"
+            },
+            "statedValues": [
+              {
+                "kind": "distance",
+                "value": 8,
+                "unit": "inch"
+              },
+              {
+                "kind": "dice",
+                "value": 6
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.cabal-of-sorcerers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **THOUSAND SONS** as your [Army Faction](vsdata:core-rule/select-army-faction), as [your Shooting phase](vsdata:core-rule/shooting-phase) begins, models of yours with this ability can make Ritual attempts. For each attempt, pick one of those models that has made no Ritual attempt yet this turn, and a Ritual your army has not yet tried this turn. That model then takes a Psychic test:\n\n1. **Roll 2D6** to begin the test.\n2. **Channel the Warp** (optional): you can roll a third D6.\n3. If the test rolled any doubles or triples, the model's unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).\n4. Should the model survive, its Psychic test result is the total of every die rolled in the test. If that result is at least the Ritual's Warp Charge, the model manifests the Ritual, whose effects you then resolve.\n\nThe Rituals are:\n\n- **Destiny’s Ruin** (Warp Charge 5, Psychic): pick an enemy unit up to 24\" from the manifesting model and **visible** to it. Whenever one of your **THOUSAND SONS** or **SCINTILLATING LEGIONS** models attacks that unit, the attack can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) for the rest of the phase. With a Psychic test result of 10+, it can instead re-roll any Hit roll.\n- **Temporal Surge** (Warp Charge 6, Psychic): pick one of your **THOUSAND SONS** or **SCINTILLATING LEGIONS** units up to 24\" from the manifesting model and **visible** to it, that is not in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit. It can then move up to D6\" with a [Normal move](vsdata:core-rule/normal-move), or up to 6\" with a Psychic test result of 10+. Either way, it cannot declare a charge for the rest of the turn.\n- **Doombolt** (Warp Charge 7, Psychic): pick an enemy unit up to 24\" from the manifesting model and **visible** to it; a [Lone Operative](vsdata:core-ability/lone-operative) unit outside an [Attached unit](vsdata:core-rule/attached-units) must also be up to 12\" from that model. The unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), or D3+3 with a Psychic test result of 11+.\n- **Twist of Fate** (Warp Charge 9, Psychic): pick an enemy unit up to 24\" from the manifesting model and **visible** to it. Whenever one of your **THOUSAND SONS** or **SCINTILLATING LEGIONS** models attacks that unit, the attack gets +1 AP for the rest of the phase, or +2 AP with a Psychic test result of 12+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "THOUSAND SONS"
+                ],
+                [
+                  "SCINTILLATING LEGIONS"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "THOUSAND SONS"
+                  ],
+                  [
+                    "SCINTILLATING LEGIONS"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "kind": "ritual-menu-with-ordered-test",
+          "armyFaction": "THOUSAND SONS",
+          "available": {
+            "owner": "self",
+            "phase": "shooting",
+            "at": "start",
+            "multipleModels": true
+          },
+          "caster": {
+            "owner": "self",
+            "level": "model",
+            "mustHaveAbility": true,
+            "maxAttemptsPerTurn": 1
+          },
+          "ritualLimit": {
+            "perRitualAttemptsPerTurn": 1
+          },
+          "test": [
+            {
+              "step": "base-roll",
+              "diceCount": 2,
+              "die": "D6"
+            },
+            {
+              "step": "channel",
+              "optional": true,
+              "additionalDiceCount": 1,
+              "die": "D6"
+            },
+            {
+              "step": "perils",
+              "at": "after-rerolls",
+              "when": "at-least-one-double-or-triple",
+              "recipient": "casters-unit",
+              "mortalWounds": "D3"
+            },
+            {
+              "step": "resolve",
+              "requiresCasterSurvived": true,
+              "diceComparator": "sum-at-least-warp-charge"
+            }
+          ],
+          "rituals": [
+            {
+              "id": "destinys-ruin",
+              "warpCharge": 5,
+              "target": {
+                "owner": "opponent",
+                "visible": true,
+                "withinInches": 24
+              },
+              "beneficiaryKeywordsAny": [
+                "THOUSAND SONS",
+                "SCINTILLATING LEGIONS"
+              ],
+              "scope": "models-attacking-target",
+              "duration": "phase",
+              "explicitReroll": "hit-ones",
+              "enhanced": {
+                "minDiceTotal": 10,
+                "reroll": "any-hit"
+              }
+            },
+            {
+              "id": "temporal-surge",
+              "warpCharge": 6,
+              "target": {
+                "owner": "self",
+                "visible": true,
+                "withinInches": 24,
+                "notEngaged": true,
+                "keywordsAny": [
+                  "THOUSAND SONS",
+                  "SCINTILLATING LEGIONS"
+                ]
+              },
+              "move": "normal",
+              "limitInches": "D6",
+              "enhanced": {
+                "minDiceTotal": 10,
+                "limitInches": 6
+              },
+              "cannotChargeUntil": "turn-end"
+            },
+            {
+              "id": "doombolt",
+              "warpCharge": 7,
+              "target": {
+                "owner": "opponent",
+                "visible": true,
+                "withinInches": 24,
+                "loneOperative": {
+                  "allowedIfWithinInches": 12,
+                  "allowedIfPartOfAttachedUnit": true
+                }
+              },
+              "mortalWounds": "D3",
+              "enhanced": {
+                "minDiceTotal": 11,
+                "mortalWounds": "D3+3"
+              }
+            },
+            {
+              "id": "twist-of-fate",
+              "warpCharge": 9,
+              "target": {
+                "owner": "opponent",
+                "visible": true,
+                "withinInches": 24
+              },
+              "beneficiaryKeywordsAny": [
+                "THOUSAND SONS",
+                "SCINTILLATING LEGIONS"
+              ],
+              "scope": "models-attacking-target",
+              "duration": "phase",
+              "apImprove": 1,
+              "enhanced": {
+                "minDiceTotal": 12,
+                "apImprove": 2
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          },
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

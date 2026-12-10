@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.null-maiden-vigil.silent-sisterhood",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Null Maiden Vigil",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.null-maiden-vigil"
+    },
+    "summary": "This Detachment changes your army as follows:\n\n- as you [muster your army](vsdata:core-rule/muster-armies), you can pick an **ANATHEMA PSYKANA CHARACTER** model of yours as your **WARLORD**\n- your **PROSECUTOR SQUAD** units get the **BATTLELINE** keyword\n- your **ANATHEMA PSYKANA** units get this ability:\n\n**Creeping Dread (Aura)**: during [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), every enemy unit up to 12\" from this unit that is either a **PSYKER** unit or under its **Starting Strength** takes a [Battle-shock roll](vsdata:core-rule/battle-shock) at -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Creeping Dread",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "ANATHEMA PSYKANA"
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adeptus-custodes.anathema-psykana"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "muster-armies"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Null Maiden Vigil",
+          "muster": {
+            "optional": true,
+            "warlord": {
+              "side": "friendly",
+              "scope": "model",
+              "keywordsAll": [
+                "ANATHEMA PSYKANA",
+                "CHARACTER"
+              ]
+            }
+          },
+          "grantKeyword": {
+            "units": {
+              "side": "friendly",
+              "keywordsAll": [
+                "PROSECUTOR SQUAD"
+              ]
+            },
+            "keyword": "BATTLELINE"
+          },
+          "grantAbility": {
+            "units": {
+              "side": "friendly",
+              "keywordsAll": [
+                "ANATHEMA PSYKANA"
+              ]
+            },
+            "ability": "Creeping Dread (Aura)",
+            "when": {
+              "turn": "opponent",
+              "phase": "command",
+              "step": "battle-shock"
+            },
+            "affects": {
+              "side": "enemy",
+              "withinInches": 12,
+              "anyOf": [
+                {
+                  "keywordsAll": [
+                    "PSYKER"
+                  ]
+                },
+                {
+                  "belowStartingStrength": true
+                }
+              ]
+            },
+            "effect": {
+              "roll": "battle-shock",
+              "modifier": "subtract",
+              "value": 1
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

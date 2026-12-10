@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "shooting-at-engaged-monsters-and-vehicles",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "62",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=62"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "17. Monsters And Vehicles",
+    "ruleNumber": "17.03",
+    "order": 213,
+    "anchor": "17.03",
+    "summary": "In your [Shooting phase](vsdata:core-rule/shooting-phase), ranged attacks can target an **Engaged** enemy **MONSTER** or **VEHICLE** unit, but not with **[[BLAST]](vsdata:weapon-ability/blast)** weapons. Such attacks take −1 to the **Hit roll**, unless made with a **[[CLOSE-QUARTERS]](vsdata:weapon-ability/close-quarters)** weapon by a unit Engaged with that target.\n\nIn the example, the **VEHICLE** is Engaged with **INFANTRY** unit B:\n\n- **Unengaged** **INFANTRY** unit A shoots the **VEHICLE** with [normal shooting](vsdata:core-rule/normal-shooting) at −1.\n- B can shoot back at the **VEHICLE** using only its **[[CLOSE-QUARTERS]](vsdata:weapon-ability/close-quarters)** weapons.\n- The **VEHICLE** uses **[Close-Quarters Shooting](vsdata:core-rule/close-quarters-shooting)** against both **INFANTRY** units; it cannot aim **[[BLAST]](vsdata:weapon-ability/blast)** at B, but can at other unengaged units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "62",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=62"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "ranged-target-exception",
+          "window": "own-shooting-phase",
+          "target": {
+            "armies": "enemy",
+            "engaged": true,
+            "keywordsAnyOf": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "permission": {
+            "attackType": "ranged",
+            "excludedWeaponAbilities": [
+              "BLAST"
+            ]
+          },
+          "targetBasedHitModifier": {
+            "amount": -1,
+            "recipient": "each attacking model making a qualifying ranged attack",
+            "excludedIfAllOf": [
+              {
+                "weaponAbility": "CLOSE-QUARTERS"
+              },
+              {
+                "attackingModelsUnitEngagedWithSelectedTarget": true
+              }
+            ]
+          },
+          "example": {
+            "vehicleVsUnengagedInfantry": {
+              "procedure": "close-quarters-shooting",
+              "hitModifier": -1,
+              "hitModifierExceptionWeaponAbility": "CLOSE-QUARTERS"
+            },
+            "unengagedInfantryVsEngagedVehicle": {
+              "procedure": "normal-shooting",
+              "hitModifier": -1
+            },
+            "blastVsEngagedVehicle": "prohibited; may aim at other unengaged units",
+            "vehicleVsEngagedInfantry": {
+              "procedure": "close-quarters-shooting",
+              "illustratedHitModifier": -1,
+              "blastVsEngagedInfantry": false,
+              "blastVsOtherUnengagedUnits": true
+            },
+            "engagedInfantryVsVehicle": {
+              "procedure": "close-quarters-shooting",
+              "weaponsRequireAbility": "CLOSE-QUARTERS",
+              "shownTarget": "the engaged vehicle",
+              "targetMustBeEngagedWithFiringUnit": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

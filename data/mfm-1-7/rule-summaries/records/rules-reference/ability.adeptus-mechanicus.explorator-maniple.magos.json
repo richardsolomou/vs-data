@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.explorator-maniple.magos",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Explorator Maniple",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.explorator-maniple"
+    },
+    "summary": "Bearer: a **TECH-PRIEST** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) ends, if the bearer is in range of an Acquisition objective marker of yours, roll a D6, and you gain 1CP on a 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TECH-PRIEST"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "cpGain": {
+          "unresolved": "The CP depends on a roll or a test."
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Explorator Maniple",
+          "effects": [
+            {
+              "kind": "gain-cp",
+              "timing": "end-of-own-command-phase",
+              "condition": "within-range-of-your-Acquisition-objective-marker",
+              "roll": {
+                "dice": "D6",
+                "diceSides": 6,
+                "success": "4+"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

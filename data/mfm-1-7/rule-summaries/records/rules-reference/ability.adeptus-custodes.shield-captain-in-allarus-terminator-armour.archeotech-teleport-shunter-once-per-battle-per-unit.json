@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.shield-captain-in-allarus-terminator-armour.archeotech-teleport-shunter-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Shield-Captain in Allarus Terminator Armour",
+    "summary": "Once per battle, in [your Movement phase](vsdata:core-rule/movement-phase), while this unit is both **unengaged** and yet to be **selected to move** in the phase, you can place it in [strategic reserves](vsdata:core-rule/strategic-reserves). If you do, it has to make an [ingress move](vsdata:core-rule/ingress-move) in the same phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "usageLimit": {
+            "uses": 1,
+            "per": "battle",
+            "scope": "per-unit"
+          },
+          "optional": true,
+          "timing": {
+            "turn": "own",
+            "phase": "movement"
+          },
+          "conditions": [
+            "unit-unengaged",
+            "unit-not-yet-selected-to-move-this-phase"
+          ],
+          "effects": [
+            {
+              "placeIn": "strategic-reserves"
+            },
+            {
+              "mustMake": "ingress-move",
+              "deadline": "this-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

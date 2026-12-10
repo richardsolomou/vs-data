@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.champions-of-fenris.the-great-wolf-watches",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Champions of Fenris",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-wolves.champions-of-fenris"
+    },
+    "summary": "Your **ADEPTUS ASTARTES CHARACTER** units get this ability:\n\n**Countercharge**: For each unit, once per battle round, when you use the **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on it, that use costs 1CP less.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Countercharge",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "ADEPTUS ASTARTES CHARACTER"
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "behavior": "passive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "ability-grant",
+            "target": {
+              "owner": "friendly",
+              "all_of": [
+                "ADEPTUS ASTARTES",
+                "CHARACTER"
+              ]
+            },
+            "modifier": {
+              "ability": {
+                "ability_id": "the-great-wolf-watches-space-wolves",
+                "definition_id": "countercharge"
+              },
+              "definition": {
+                "type": "ability-part",
+                "name": "Countercharge",
+                "effect": {
+                  "type": "cost-modifier",
+                  "target": "this-unit",
+                  "modifier": {
+                    "of": "stratagem",
+                    "operation": "decrease",
+                    "amount": 1,
+                    "applies_to": "targeting-this-unit",
+                    "id": "heroic-intervention"
+                  }
+                },
+                "usage": {
+                  "frequency": "once-per-battle-round",
+                  "per": "unit"
+                }
+              }
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

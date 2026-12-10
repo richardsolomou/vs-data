@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.phobos-shadow-force.mortis-snares",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Phobos Shadow Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.phobos-shadow-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **unengaged** **PHOBOS** or **SCOUT SQUAD** unit of yours.",
+      "effect": "If the unit controls an [objective](vsdata:core-rule/objectives), that objective becomes **snared**. Whenever an enemy unit finishes a move in range of a **snared** objective, roll a D6: on a 2+, the enemy unit takes D6 [mortal wounds](vsdata:core-rule/mortal-wounds). Either way, the objective then stops being **snared**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **unengaged** **PHOBOS** or **SCOUT SQUAD** unit of yours.\n\n**Effect:** If the unit controls an [objective](vsdata:core-rule/objectives), that objective becomes **snared**. Whenever an enemy unit finishes a move in range of a **snared** objective, roll a D6: on a 2+, the enemy unit takes D6 [mortal wounds](vsdata:core-rule/mortal-wounds). Either way, the objective then stops being **snared**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "PHOBOS"
+                ]
+              },
+              {
+                "keywords": [
+                  "SCOUT SQUAD"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ],
+        "detail": {
+          "detachment": "Phobos Shadow Force",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "PHOBOS",
+              "SCOUT SQUAD"
+            ],
+            "unengaged": true
+          },
+          "effects": [
+            {
+              "if": "target-controls-objective",
+              "objectiveState": "snared"
+            },
+            {
+              "while": "objective-snared",
+              "trigger": "enemy-unit-ends-move-within-range-of-objective",
+              "roll": "D6",
+              "threshold": "2+",
+              "onSuccess": {
+                "mortalWounds": "D6",
+                "recipient": "that-enemy-unit"
+              },
+              "afterRoll": {
+                "objectiveState": "not-snared",
+                "regardlessOfResult": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

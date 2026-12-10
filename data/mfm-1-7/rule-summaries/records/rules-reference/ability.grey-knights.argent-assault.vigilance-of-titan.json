@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.argent-assault.vigilance-of-titan",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Argent Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.argent-assault"
+    },
+    "summary": "Bearer: a **TERMINATOR** model.\n\nAs [your Shooting phase](vsdata:core-rule/shooting-phase) begins, you can pick a **visible** enemy unit up to 12\" from the bearer's unit. That enemy unit gets +6\" detection range.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TERMINATOR"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Argent Assault",
+          "effects": [
+            {
+              "kind": "detection-range-modifier",
+              "deltaInches": 6,
+              "window": {
+                "phase": "shooting",
+                "turn": "own",
+                "step": "start"
+              },
+              "optional": true,
+              "select": {
+                "count": 1,
+                "side": "enemy",
+                "visible": true,
+                "withinInches": 12,
+                "measuredFrom": "bearer-unit"
+              },
+              "expires": "end-of-phase",
+              "durationBasis": "core 01.02.02 persisting rules effects"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

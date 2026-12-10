@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.emissaries-imperatus.auriferous-orb",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Emissaries Imperatus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.emissaries-imperatus"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES** model.\n\nThe bearer gets **Auriferous Orb**, a ranged weapon with this profile: Range 12\", A 3, BS 2+, S 1, AP 0, D 1, with **[[ANTI-NON-MONSTER/VEHICLE 2+]](vsdata:weapon-ability/anti)**, **[[BLINDING LIGHT]](vsdata:weapon-ability/blinding-light)** and **[[DEVASTATING WOUNDS]](vsdata:weapon-ability/devastating-wounds)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              }
+            ]
+          }
+        },
+        "upgradesWeapon": true,
+        "givenWeapon": {
+          "weapon": "Auriferous Orb",
+          "profiles": [
+            {
+              "range": 12,
+              "attacks": 3,
+              "skill": 2,
+              "strength": 1,
+              "armourPenetration": 0,
+              "damage": 1,
+              "keywords": [
+                "ANTI-non-MONSTER/VEHICLE 2+",
+                "BLINDING LIGHT",
+                "DEVASTATING WOUNDS"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Emissaries Imperatus",
+          "grantsWeapon": {
+            "name": "Auriferous Orb",
+            "type": "ranged",
+            "rangeInches": 12,
+            "A": 3,
+            "BS": "2+",
+            "S": 1,
+            "AP": 0,
+            "D": 1,
+            "abilities": [
+              "ANTI-non-MONSTER/VEHICLE 2+",
+              "BLINDING LIGHT",
+              "DEVASTATING WOUNDS"
+            ],
+            "antiThreshold": 2
+          },
+          "BLINDING LIGHT": {
+            "when": {
+              "turn": "own",
+              "phase": "shooting",
+              "after": "this-unit-has-shot"
+            },
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "hitByWeapon": "Auriferous Orb"
+            },
+            "effect": {
+              "attacksBySelectedUnit": true,
+              "roll": "hit",
+              "modifier": "subtract",
+              "value": 1
+            },
+            "duration": "until-start-of-your-next-turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "weapon-ability",
+            "id": "anti"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "blinding-light"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "devastating-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

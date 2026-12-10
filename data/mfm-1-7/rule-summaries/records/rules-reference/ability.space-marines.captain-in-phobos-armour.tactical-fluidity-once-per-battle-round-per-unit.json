@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.captain-in-phobos-armour.tactical-fluidity-once-per-battle-round-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Captain in Phobos Armour",
+    "summary": "Once per battle round, this unit can do one of these:\n\n- in [your Shooting phase](vsdata:core-rule/shooting-phase), after it has shot, if it is **unengaged**, it can move up to D6\" with a [Normal Move](vsdata:core-rule/normal-move)\n- as [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, if it is **engaged**, it can move up to 6\" with a [Fall-Back move](vsdata:core-rule/fall-back)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "actor": "owner unit",
+          "limit": {
+            "count": 1,
+            "period": "battle round",
+            "scope": "unit",
+            "sharedAcrossBranches": true
+          },
+          "options": [
+            {
+              "trigger": {
+                "phase": "Shooting",
+                "side": "own",
+                "event": "unit has shot"
+              },
+              "condition": "Unengaged",
+              "optional": true,
+              "effect": {
+                "move": "Normal Move",
+                "maximumInches": "D6"
+              }
+            },
+            {
+              "trigger": {
+                "phase": "Fight",
+                "side": "opponent",
+                "step": "end"
+              },
+              "condition": "Engaged",
+              "optional": true,
+              "effect": {
+                "move": "Fall-Back Move",
+                "maximumInches": 6
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

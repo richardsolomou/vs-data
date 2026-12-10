@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.warpbane-task-force.flames-of-sanctity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Grey Knights Faction Pack: Version 1.2",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_grey_knights-jnrahwb1qf-ubjtmdlivm.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpbane Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.warpbane-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **PURIFIER SQUAD** unit of yours that has been **eligible to fight** in this phase.",
+      "effect": "Roll a D6 for every enemy unit up to 6\" from the unit, adding 1 if **CASTELLAN CROWE** is in the unit. On a 4+, the enemy unit takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **PURIFIER SQUAD** unit of yours that has been **eligible to fight** in this phase.\n\n**Effect:** Roll a D6 for every enemy unit up to 6\" from the unit, adding 1 if **CASTELLAN CROWE** is in the unit. On a 4+, the enemy unit takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Grey Knights Faction Pack: Version 1.2",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_grey_knights-jnrahwb1qf-ubjtmdlivm.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PURIFIER SQUAD"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "window": {
+            "phase": "Fight",
+            "turn": "either",
+            "event": "phase ends"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywords": "PURIFIER SQUAD",
+            "wasEligibleToFightThisPhase": true
+          },
+          "effect": {
+            "type": "damage per enemy unit",
+            "withinInches": 6,
+            "relativeTo": "selected squad",
+            "roll": "D6",
+            "conditionalModifier": {
+              "amount": 1,
+              "ifIncludes": "CASTELLAN CROWE"
+            },
+            "threshold": 4,
+            "mortalWounds": "D3"
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

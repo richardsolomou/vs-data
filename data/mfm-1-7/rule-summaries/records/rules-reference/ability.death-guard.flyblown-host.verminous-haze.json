@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.flyblown-host.verminous-haze",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Flyblown Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.flyblown-host"
+    },
+    "summary": "During **Declare Battle Formations**, you can pick up to 2 **PLAGUE MARINES** units of yours. They get **[Infiltrators](vsdata:core-ability/infiltrators)**.\n\nCarrying the **FLYBLOWN** tag, this **detachment** cannot be taken alongside any other **FLYBLOWN** **detachment**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "to": "unit",
+              "named": true,
+              "picked": {
+                "count": 2
+              },
+              "conditional": true,
+              "recipientKeywords": [
+                "PLAGUE MARINES"
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-rule",
+            "id": "combat-patrol.declare-battle-formations"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Flyblown Host",
+          "step": "declare-battle-formations",
+          "selection": {
+            "side": "friendly",
+            "keywordsAll": [
+              "PLAGUE MARINES"
+            ],
+            "maxUnits": 2,
+            "optional": true
+          },
+          "grant": {
+            "ability": "Infiltrators"
+          },
+          "tag": {
+            "name": "FLYBLOWN",
+            "exclusiveWithSameTag": true
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.delve-assault-shift.multiwave-system-jammer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Dêlve Assault Shift",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.delve-assault-shift"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nOnce per battle, during [your Movement phase](vsdata:core-rule/movement-phase), with the bearer on the battlefield, you can pick a **CTHONIAN** unit of yours in Reserves. When you set that unit up on the battlefield in the phase, count the battle round as one higher than it is.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Dêlve Assault Shift",
+            "points": 10,
+            "eligibility": {
+              "keywordsAll": [
+                "LEAGUES OF VOTANN"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "reserves-timing",
+                "usage": "once per battle",
+                "when": {
+                  "phase": "movement",
+                  "turn": "own"
+                },
+                "condition": "bearer on the battlefield",
+                "select": {
+                  "side": "friendly",
+                  "count": 1,
+                  "keywordsAll": [
+                    "CTHONIAN"
+                  ],
+                  "inReserves": true
+                },
+                "battleRoundOffset": 1,
+                "appliesTo": "every purpose of setting that unit up on the battlefield",
+                "duration": "end-of-phase"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

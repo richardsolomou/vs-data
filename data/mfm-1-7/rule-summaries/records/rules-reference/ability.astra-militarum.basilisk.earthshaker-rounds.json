@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.basilisk.earthshaker-rounds",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Basilisk",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), every enemy **INFANTRY** unit that any of its **earthshaker cannon** attacks hit is shaken until [your next Shooting phase](vsdata:core-rule/shooting-phase). A shaken unit gets -2\" M and -2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-model",
+          "timing": "after-this-model-shoots-in-own-shooting-phase",
+          "targets": {
+            "entity": "unit",
+            "side": "enemy",
+            "keyword": "Infantry",
+            "quantity": "each-eligible-unit",
+            "minimumHitsFromNamedWeapon": 1,
+            "weapon": "Earthshaker cannon"
+          },
+          "status": "shaken",
+          "duration": "until-start-of-next-own-shooting-phase",
+          "effects": [
+            {
+              "recipient": "affected-unit",
+              "characteristic": "move",
+              "operation": "subtract",
+              "distanceInches": 2
+            },
+            {
+              "recipient": "affected-unit",
+              "roll": "charge",
+              "modifier": -2
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

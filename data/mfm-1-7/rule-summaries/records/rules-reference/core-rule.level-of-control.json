@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "level-of-control",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "52",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=52"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "14. Objectives",
+    "ruleNumber": "14.02",
+    "order": 189,
+    "anchor": "14.02",
+    "summary": "No player controls any **objective** when the battle begins. To control one, a player needs models with an OC of at least 1 in range of it; for a **terrain objective**, being inside its **terrain area** counts as in range.\n\nAs each phase and each turn ends, add up the OC values of all a player's models in range of each objective to get their **level of control** there:\n\n- The higher level controls it.\n- Equal levels leave it uncontrolled unless it is secured (14.03).\n\nA unit of the controlling player counts as controlling the objective while the unit is in range and has a model whose OC is at least 1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "52",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=52"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "objective-rule",
+          "ruleNumber": "14.02",
+          "initialControl": "none",
+          "minimumModelOc": 1,
+          "terrainObjectiveRange": "within-terrain-area",
+          "evaluate": {
+            "when": [
+              "end-of-each-phase",
+              "end-of-each-turn"
+            ]
+          },
+          "levelOfControl": "sum-OC-of-models-in-range",
+          "controller": "highest-level",
+          "tie": {
+            "controller": null,
+            "unless": "secured",
+            "securedRef": "14.03"
+          },
+          "controllingUnit": {
+            "requires": [
+              "within-range",
+              "player-controls-objective",
+              "model-with-OC-at-least-1"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

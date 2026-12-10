@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.ironkin-steeljacks-with-melee-weapons.merciless-eradication",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ironkin Steeljacks with Melee Weapons",
+    "summary": "Whenever an enemy unit, other than a **MONSTER** or **VEHICLE** unit, Falls Back while this unit is in [Engagement Range](vsdata:core-rule/engagement-range) of it, every model in it has to make a [Desperate Escape test](vsdata:core-rule/desperate-escape), and if it is **[Battle-shocked](vsdata:core-rule/battle-shock)**, each of those tests gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "datasheet": "Ironkin Steeljacks with Melee Weapons",
+          "trigger": {
+            "event": "enemy-unit-falls-back",
+            "enemyExcludesKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "enemyWithinEngagementRangeOf": "this unit"
+          },
+          "effect": {
+            "desperateEscapeTests": "every model in the enemy unit",
+            "modifier": {
+              "op": "subtract",
+              "value": 1,
+              "condition": "enemy unit is Battle-shocked"
+            }
+          }
+        }
+      }
+    }
+  }
+}

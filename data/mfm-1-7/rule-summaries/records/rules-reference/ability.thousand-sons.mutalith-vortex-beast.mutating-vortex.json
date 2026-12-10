@@ -1,0 +1,315 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.mutalith-vortex-beast.mutating-vortex",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mutalith Vortex Beast",
+    "summary": "As [your Movement phase](vsdata:core-rule/movement-phase) ends, roll a D6 for every enemy unit up to 6\" from this model, with these results:\n\n- 2-3: the unit takes a [mortal wound](vsdata:core-rule/mortal-wounds)\n- 4-5: it takes D3 mortal wounds\n- 6: it takes D6 mortal wounds\n\nEvery enemy unit in range of this ability then takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 2,
+                            "max": 3,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          },
+                          {
+                            "min": 4,
+                            "max": 5,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          },
+                          {
+                            "min": 6,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 6,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 2,
+                            "max": 3,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          },
+                          {
+                            "min": 4,
+                            "max": 5,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          },
+                          {
+                            "min": 6,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 6,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 2,
+                            "max": 3,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          },
+                          {
+                            "min": 4,
+                            "max": 5,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          },
+                          {
+                            "min": 6,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 6,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "source": "this-model",
+          "timing": "end-of-own-movement-phase",
+          "affected": {
+            "side": "enemy",
+            "entity": "unit",
+            "rangeInches": 6
+          },
+          "dice": {
+            "sides": 6,
+            "count": 1,
+            "scope": "per-affected-unit"
+          },
+          "outcomes": [
+            {
+              "minimum": 2,
+              "maximum": 3,
+              "mortalWounds": 1
+            },
+            {
+              "minimum": 4,
+              "maximum": 5,
+              "mortalWoundsDiceSides": 3
+            },
+            {
+              "result": 6,
+              "mortalWoundsDiceSides": 6
+            }
+          ],
+          "followUp": {
+            "recipient": "every-enemy-unit-in-range",
+            "test": "battle-shock",
+            "required": true,
+            "independentOfDamageRoll": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

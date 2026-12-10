@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.seer-council.presentiment-of-dread",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Seer Council",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.seer-council"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **ASURYANI PSYKER** model of yours.",
+      "effect": "Pick an enemy unit [visible](vsdata:core-rule/visibility) to the model and up to 18\" from it. That enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to that test."
+    },
+    "summary": "**When:** [Either player's Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ASURYANI PSYKER** model of yours.\n\n**Effect:** Pick an enemy unit [visible](vsdata:core-rule/visibility) to the model and up to 18\" from it. That enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to that test.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "ASURYANI",
+              "PSYKER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Seer Council",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "command"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "scope": "model",
+            "count": 1,
+            "keywordsAll": [
+              "ASURYANI",
+              "PSYKER"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "withinInches": 18,
+                "visible": true
+              },
+              "battleShockTest": {
+                "modifier": -1
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

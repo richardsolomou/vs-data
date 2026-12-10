@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.reclaim-biomass",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, as a **TYRANIDS** unit of yours is **destroyed**, before its last model is removed from play.",
+      "target": "A **HARVESTER** unit of yours up to 6\" from that **destroyed** unit.",
+      "effect": "Pick a **TYRANIDS** unit of yours up to 6\" from the **HARVESTER** unit. It Regenerates (see [Feed the Swarm](vsdata:ability/tyranids.assimilation-swarm.feed-the-swarm))."
+    },
+    "summary": "**When:** Any phase, as a **TYRANIDS** unit of yours is **destroyed**, before its last model is removed from play.\n\n**Target:** A **HARVESTER** unit of yours up to 6\" from that **destroyed** unit.\n\n**Effect:** Pick a **TYRANIDS** unit of yours up to 6\" from the **HARVESTER** unit. It Regenerates (see [Feed the Swarm](vsdata:ability/tyranids.assimilation-swarm.feed-the-swarm)).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HARVESTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Regenerates a unit through Feed the Swarm, restoring lost wounds or destroyed models, which changes the attacks that follow; withheld."
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-tyranids-unit-destroyed",
+            "before": "last-model-removed"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "HARVESTER"
+            ],
+            "distance": {
+              "maximumInches": 6,
+              "from": "destroyed-tyranids-unit"
+            }
+          },
+          "effects": [
+            {
+              "kind": "regenerate",
+              "owner": "your-army",
+              "count": 1,
+              "keywords": [
+                "TYRANIDS"
+              ],
+              "method": "feed-the-swarm",
+              "distance": {
+                "maximumInches": 6,
+                "from": "selected-harvester"
+              }
+            }
+          ],
+          "type": "strategic-ploy"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.assimilation-swarm.feed-the-swarm"
+          }
+        ]
+      }
+    }
+  }
+}

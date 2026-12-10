@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.path-of-the-outcast.eldritch-suppression",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Aeldari Faction Pack: Version 1.4",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Path of the Outcast",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.path-of-the-outcast"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **RANGERS** or **SHROUD RUNNERS** units has shot.",
+      "target": "That **RANGERS** or **SHROUD RUNNERS** unit.",
+      "effect": "Pick an enemy unit that those ranged attacks hit. It takes a **battle-shock roll**, at -1 if those attacks **destroyed** any of its models."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **RANGERS** or **SHROUD RUNNERS** units has shot.\n\n**Target:** That **RANGERS** or **SHROUD RUNNERS** unit.\n\n**Effect:** Pick an enemy unit that those ranged attacks hit. It takes a **battle-shock roll**, at -1 if those attacks **destroyed** any of its models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Aeldari Faction Pack: Version 1.4",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "RANGERS"
+                ]
+              },
+              {
+                "keywords": [
+                  "SHROUD RUNNERS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Path of the Outcast",
+          "type": null,
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "after-the-unit-has-shot"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "RANGERS",
+              "SHROUD RUNNERS"
+            ],
+            "sameAs": "unit-that-shot"
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "hitByThoseRangedAttacks": true
+              },
+              "forcedRoll": "battle-shock",
+              "modifier": {
+                "operation": "subtract",
+                "amount": 1,
+                "condition": "modelDestroyedByThoseAttacks"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

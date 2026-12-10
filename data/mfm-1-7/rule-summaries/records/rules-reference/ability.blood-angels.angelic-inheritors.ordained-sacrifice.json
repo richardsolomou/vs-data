@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.angelic-inheritors.ordained-sacrifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Angelic Inheritors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "blood-angels.angelic-inheritors"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nOnce per battle, for your whole army, as a phase ends, if the bearer was **destroyed** during it, roll a D6. On a 2+, put the bearer back on the battlefield **[unengaged](vsdata:core-rule/engagement-range)**, as near as it can be to the spot where it fell, with 3 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "event": "bearer destroyed",
+            "timing": "end of that phase"
+          },
+          "limit": {
+            "uses": 1,
+            "per": "battle",
+            "sharedBy": "army"
+          },
+          "effects": [
+            {
+              "recipient": "destroyed bearer",
+              "actor": "controlling player",
+              "roll": "D6",
+              "dice": 1,
+              "minimum": 2,
+              "woundsRemaining": 3,
+              "destination": "battlefield, as close as possible to destruction location",
+              "mustBeUnengaged": true,
+              "kind": "return-model"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.biosanctic-broodsurge.predatory-instincts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Biosanctic Broodsurge",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.biosanctic-broodsurge"
+    },
+    "summary": "Bearer: an **ABOMINANT**, **BIOPHAGUS** or **PATRIARCH** model.\n\nThe bearer's unit's models get **[Infiltrators](vsdata:core-ability/infiltrators)**.\n\nYou can use the **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on the bearer's unit even if the Stratagem has been used earlier in the phase. That use costs 1CP less, and does not stop other units being targeted by it in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ABOMINANT"
+                ]
+              },
+              {
+                "keywords": [
+                  "BIOPHAGUS"
+                ]
+              },
+              {
+                "keywords": [
+                  "PATRIARCH"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "models in bearer unit",
+              "ability": "Infiltrators",
+              "kind": "grant-ability"
+            },
+            {
+              "recipient": "bearer unit",
+              "actor": "you",
+              "optional": true,
+              "stratagems": [
+                "Heroic Intervention"
+              ],
+              "phaseAllowance": {
+                "priorUsesDoNotPreventThisUse": true,
+                "thisUseDoesNotPreventOtherUnitsUsingIt": true
+              },
+              "cost": {
+                "stat": "CP",
+                "adjustment": {
+                  "operation": "subtract",
+                  "amount": 1
+                }
+              },
+              "kind": "override-stratagem-reuse"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

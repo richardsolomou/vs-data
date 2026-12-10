@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.fellhammer-siege-host.siegecraft",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Fellhammer Siege-host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.fellhammer-siege-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "A **HERETIC ASTARTES** unit of yours.",
+      "effect": "Whenever an enemy unit declares a charge that targets the unit, that [Charge roll](vsdata:core-rule/charge-step) gets -2, for the rest of the phase. This does not stack with any other penalty to that roll."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** A **HERETIC ASTARTES** unit of yours.\n\n**Effect:** Whenever an enemy unit declares a charge that targets the unit, that [Charge roll](vsdata:core-rule/charge-step) gets -2, for the rest of the phase. This does not stack with any other penalty to that roll.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Fellhammer Siege-host",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "charge",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ]
+          },
+          "effects": [
+            {
+              "roll": "charge",
+              "on": "each-enemy-charge-that-selects-target-unit",
+              "operation": "subtract",
+              "amount": 2,
+              "cumulativeWithOtherNegativeModifiers": false
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

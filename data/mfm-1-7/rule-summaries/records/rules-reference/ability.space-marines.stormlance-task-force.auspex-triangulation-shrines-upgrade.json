@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.stormlance-task-force.auspex-triangulation-shrines-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Stormlance Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.stormlance-task-force"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES SPEEDER** unit (Upgrade).\n\nAs [your Shooting phase](vsdata:core-rule/shooting-phase) begins, pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from the bearer. That enemy unit becomes **spotted**, and gets +3\" **detection range** while it is **spotted**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SPEEDER"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "selected visible enemy unit",
+              "actor": "controlling player",
+              "select": 1,
+              "rangeInches": 12,
+              "rangeFrom": "upgrade unit",
+              "timing": "start of your Shooting phase",
+              "state": "spotted",
+              "whileActive": [
+                {
+                  "recipient": "spotted unit",
+                  "stat": "detection range",
+                  "deltaInches": 3,
+                  "kind": "modify-distance"
+                }
+              ],
+              "kind": "apply-state"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

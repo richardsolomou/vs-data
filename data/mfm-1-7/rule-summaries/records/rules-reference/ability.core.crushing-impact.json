@@ -1,0 +1,252 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.crushing-impact",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "56",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), after a **MONSTER** or **VEHICLE** unit of yours ends a **[charge move](vsdata:core-rule/charge-move)**.",
+      "target": "That **MONSTER** or **VEHICLE** unit.",
+      "effect": "Carry out these steps in order:\n\n1. Pick an enemy unit **[engaged](vsdata:core-rule/engagement-range)** with the unit.\n2. Pick a model of the unit that is **engaged** with the picked enemy unit.\n3. Roll as many D6 as that model's T. For each 1, the unit takes a [mortal wound](vsdata:core-rule/mortal-wounds), and for each 5+, the enemy unit takes a mortal wound. Neither of the 2 units takes more than 6 mortal wounds this way."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), after a **MONSTER** or **VEHICLE** unit of yours ends a **[charge move](vsdata:core-rule/charge-move)**.\n\n**Target:** That **MONSTER** or **VEHICLE** unit.\n\n**Effect:** Carry out these steps in order:\n\n1. Pick an enemy unit **[engaged](vsdata:core-rule/engagement-range)** with the unit.\n2. Pick a model of the unit that is **engaged** with the picked enemy unit.\n3. Roll as many D6 as that model's T. For each 1, the unit takes a [mortal wound](vsdata:core-rule/mortal-wounds), and for each 5+, the enemy unit takes a mortal wound. Neither of the 2 units takes more than 6 mortal wounds this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "56",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-ended-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MONSTER"
+                ]
+              },
+              {
+                "keywords": [
+                  "VEHICLE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "MONSTER"
+                ],
+                [
+                  "VEHICLE"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "charged"
+                    },
+                    {
+                      "kind": "selected-target-in-engagement-range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "before",
+                        "rolls": 1,
+                        "perToughness": true,
+                        "max": 6,
+                        "outcomes": [
+                          {
+                            "min": 5,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "kind": "core-stratagem",
+          "name": "Crushing Impact",
+          "ruleNumber": "15.05",
+          "when": {
+            "turn": "your",
+            "phase": "charge",
+            "point": "immediately-after-friendly-target-charge-move"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "requiresAny": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effect": {
+            "enemyTarget": {
+              "count": 1,
+              "engagedWithStratagemTarget": true
+            },
+            "sourceModel": {
+              "inStratagemTarget": true,
+              "engagedWithSelectedEnemy": true,
+              "count": 1
+            },
+            "dice": {
+              "count": "source-model-toughness",
+              "sides": 6,
+              "friendlyMortalWoundPerExactRoll": 1,
+              "enemyMortalWoundPerRollAtLeast": 5,
+              "mortalWoundsPerQualifyingRoll": 1
+            },
+            "mortalWoundCap": {
+              "value": 6,
+              "appliesSeparatelyTo": [
+                "friendly",
+                "enemy"
+              ],
+              "includesRecoil": true
+            }
+          },
+          "secondaryEffect": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.imperialis-fleet.digital-weapons",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Imperialis Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.imperialis-fleet"
+    },
+    "summary": "Bearer: an **AGENTS OF THE IMPERIUM** model.\n\nWhenever the bearer gets **selected to fight**, you roll 3 D6. For each 4+, an enemy unit that the bearer is in [Engagement Range](vsdata:core-rule/engagement-range) of takes a [mortal wound](vsdata:core-rule/mortal-wounds). Allocate these mortal wounds as though they had **[[PRECISION]](vsdata:weapon-ability/precision)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "AGENTS OF THE IMPERIUM"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "precision"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Imperialis Fleet",
+          "effects": [
+            {
+              "when": "each time the bearer is selected to fight",
+              "roll": {
+                "count": 3,
+                "die": "D6"
+              },
+              "successOn": "4+",
+              "perSuccess": {
+                "mortalWounds": 1,
+                "target": "one enemy unit within Engagement Range of the bearer"
+              },
+              "allocation": "as if [PRECISION]"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

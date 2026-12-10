@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.retaliation-cadre.starflare-ignition-system",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Retaliation Cadre",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.retaliation-cadre"
+    },
+    "summary": "Bearer: a **T'AU EMPIRE BATTLESUIT** model.\n\nAs your opponent's turn ends, if no enemy unit is in [Engagement Range](vsdata:core-rule/engagement-range) of the bearer's unit, you can take that unit off the battlefield and put it in [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BATTLESUIT"
+                ],
+                "factionKeywords": [
+                  "T’AU EMPIRE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Retaliation Cadre",
+          "effects": [
+            {
+              "kind": "remove-and-place-in-strategic-reserves",
+              "trigger": {
+                "timing": "end-of-turn",
+                "turn": "opponent"
+              },
+              "condition": "not-within-engagement-range",
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

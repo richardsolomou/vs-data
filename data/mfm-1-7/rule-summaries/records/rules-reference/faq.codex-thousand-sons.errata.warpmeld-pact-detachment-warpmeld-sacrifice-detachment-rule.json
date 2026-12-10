@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-thousand-sons.errata.warpmeld-pact-detachment-warpmeld-sacrifice-detachment-rule",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Thousand Sons Faction Pack: Version 1.3",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=10"
+  },
+  "data": {
+    "publication": "Codex: Thousand Sons",
+    "amends": [
+      {
+        "kind": "detachment",
+        "id": "thousand-sons.warpmeld-pact"
+      }
+    ],
+    "summary": "Errata rewriting [Warpmeld Sacrifice](vsdata:ability/thousand-sons.warpmeld-pact.warpmeld-sacrifice) (Warpmeld Pact). A **TZEENTCH MUTANT INFANTRY** or **TZEENTCH MUTANT MOUNTED** unit of yours may make a Warpmeld Sacrifice:\n\n- when an enemy unit **selected to shoot** or fight picks it as a target of 1 or more attacks; until the phase ends, subtract 1 from **Wound rolls** for attacks that target it\n- when it is selected to shoot or fight, ahead of picking its targets; until the phase ends, add 1 to Wound rolls for its models' attacks\n\nEach Warpmeld Sacrifice inflicts D3 **mortal wounds** on that **TZEENTCH MUTANT** unit as the phase ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Thousand Sons Faction Pack: Version 1.3",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=10"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "18d17032-1494-4e4f-b525-9dbf66974bbe",
+            "typedMechanics": {
+              "field": "rule-part-1",
+              "componentQid": "ability:thousand-sons.warpmeld-pact.warpmeld-sacrifice",
+              "change": {
+                "eligibleUnits": {
+                  "side": "own-army",
+                  "allKeywords": [
+                    "MUTANT",
+                    "TZEENTCH"
+                  ],
+                  "anyKeyword": [
+                    "INFANTRY",
+                    "MOUNTED"
+                  ]
+                },
+                "choices": [
+                  {
+                    "trigger": "enemy-selects-targets-for-shooting-or-fighting",
+                    "selection": "each-eligible-targeted-unit-may-use",
+                    "woundRollDelta": -1,
+                    "appliesTo": "incoming-attacks"
+                  },
+                  {
+                    "trigger": [
+                      "eligible-unit-selects-shooting-targets",
+                      "eligible-unit-selects-fighting-targets"
+                    ],
+                    "window": "after-target-selection",
+                    "woundRollDelta": 1,
+                    "appliesTo": "attacks-by-eligible-unit"
+                  }
+                ],
+                "duration": "phase",
+                "optional": true,
+                "afterEachUse": {
+                  "event": "phase-end",
+                  "mortalWounds": {
+                    "dice": "D3"
+                  },
+                  "recipient": "eligible-unit"
+                }
+              },
+              "kind": "replace-current-field"
+            },
+            "statedValues": [
+              {
+                "role": "wound-modifier-magnitude",
+                "value": 1
+              },
+              {
+                "role": "mortal-wounds-die-sides",
+                "value": 3
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

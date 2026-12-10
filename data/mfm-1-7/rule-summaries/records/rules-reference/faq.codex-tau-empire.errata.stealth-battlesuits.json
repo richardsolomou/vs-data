@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-tau-empire.errata.stealth-battlesuits",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "T’au Empire Faction Pack: Version 1.2",
+    "page": "20",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=20"
+  },
+  "data": {
+    "publication": "Codex: T’au Empire",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "tau-empire.stealth-battlesuits"
+      }
+    ],
+    "summary": "While the Stealth Battlesuits serve as an Observer, Guided models attacking their Spotted unit with ranged weapons can re-roll hit and wound results of 1 through phase end under [Forward Observers](vsdata:ability/tau-empire.stealth-battlesuits.forward-observers). The [Homing Beacon](vsdata:ability/tau-empire.stealth-battlesuits.homing-beacon)’s 9″ limit becomes 8″.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "T’au Empire Faction Pack: Version 1.2",
+        "page": "20",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_tau_empire-sxhzmfrlud-mpzjzuhupn.pdf#page=20"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1e7879a0-7da5-4c68-ae93-ada19f02a2de",
+            "typedMechanics": {
+              "changes": [
+                {
+                  "abilityQid": "ability:tau-empire.stealth-battlesuits.forward-observers",
+                  "trigger": {
+                    "thisUnitIsObserver": true,
+                    "actor": "model-in-guided-unit",
+                    "event": "makes-ranged-attack",
+                    "target": "their-spotted-unit"
+                  },
+                  "rerolls": {
+                    "optional": true,
+                    "rolls": [
+                      "hit",
+                      "wound"
+                    ],
+                    "onlyResult": 1
+                  },
+                  "expires": "end-of-phase",
+                  "kind": "replace-ability"
+                },
+                {
+                  "abilityQid": "ability:tau-empire.stealth-battlesuits.homing-beacon",
+                  "scope": "minimum-distance-from-every-enemy-unit-at-setup",
+                  "previousInches": 9,
+                  "distanceInches": 8,
+                  "comparison": "greater-than",
+                  "kind": "set-distance"
+                }
+              ],
+              "targetQids": [],
+              "kind": "update-two-abilities"
+            },
+            "statedValues": [
+              {
+                "kind": "reroll-result",
+                "value": 1
+              },
+              {
+                "kind": "previous-distance",
+                "value": 9,
+                "unit": "inch"
+              },
+              {
+                "kind": "distance",
+                "value": 8,
+                "unit": "inch"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

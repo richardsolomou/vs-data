@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.auxiliary-cadre.alien-expertise",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Auxiliary Cadre",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.auxiliary-cadre"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **KROOT** or **VESPID STINGWINGS** units ends an [advance move](vsdata:core-rule/advance-move).",
+      "target": "That **KROOT** or **VESPID STINGWINGS** unit.",
+      "effect": "That move does not stop the unit from declaring a charge."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **KROOT** or **VESPID STINGWINGS** units ends an [advance move](vsdata:core-rule/advance-move).\n\n**Target:** That **KROOT** or **VESPID STINGWINGS** unit.\n\n**Effect:** That move does not stop the unit from declaring a charge.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-ended-advance"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KROOT"
+                ]
+              },
+              {
+                "keywords": [
+                  "VESPID STINGWINGS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-ends-advance-move"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "KROOT",
+              "VESPID STINGWINGS"
+            ],
+            "keywordMatch": "any"
+          },
+          "effects": [
+            {
+              "action": "allow-charge-after-advance"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

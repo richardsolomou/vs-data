@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.mortal-sorcery-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "summary": "**Aura (6\")**: your **SCINTILLATING LEGIONS PSYKER** units in range that are **visible** to this unit get [Cabal of Sorcerers](vsdata:ability/thousand-sons.cabal-of-sorcerers).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Mortal Sorcery",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "THOUSAND SONS"
+              ]
+            },
+            {
+              "ability": "Cabal of Sorcerers",
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "SCINTILLATING LEGIONS PSYKER"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule-part",
+          "detachment": "Changehost of Deceit",
+          "partOf": "Infernal Pacts",
+          "aura": true,
+          "select": {
+            "side": "friendly",
+            "keywordsAll": [
+              "SCINTILLATING LEGIONS",
+              "PSYKER"
+            ],
+            "withinInches": 6,
+            "visibleToThisUnit": true
+          },
+          "effect": {
+            "grantsAbility": "Cabal of Sorcerers"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.cabal-of-sorcerers"
+          }
+        ]
+      }
+    }
+  }
+}

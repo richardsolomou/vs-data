@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.taktikal-brigade.dubious-restraint",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Taktikal Brigade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.taktikal-brigade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins or ends.",
+      "target": "A **BOYZ**, **KOMMANDOS** or **STORMBOYZ** unit of yours.",
+      "effect": "Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective is [secured](vsdata:core-rule/secured-objectives)."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins or ends.\n\n**Target:** A **BOYZ**, **KOMMANDOS** or **STORMBOYZ** unit of yours.\n\n**Effect:** Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective is [secured](vsdata:core-rule/secured-objectives).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BOYZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "KOMMANDOS"
+                ]
+              },
+              {
+                "keywords": [
+                  "STORMBOYZ"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "detachment": "Taktikal Brigade",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "start-of-phase"
+            },
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "BOYZ",
+              "KOMMANDOS",
+              "STORMBOYZ"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "objective": 1,
+                "controlledBy": "target unit"
+              },
+              "objectiveBecomes": "secured"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

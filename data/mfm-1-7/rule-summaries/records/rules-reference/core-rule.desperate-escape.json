@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "desperate-escape",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "09. Movement Phase",
+    "ruleNumber": "09.07.01",
+    "order": 142,
+    "anchor": "09.07.01",
+    "summary": "A **Desperate Escape test** is the set of **[Hazard Rolls](vsdata:core-rule/hazard-rolls)** a unit makes for a **[Fall-Back Move](vsdata:core-rule/fall-back)** in Desperate Escape mode. An ability that lowers the test lowers each of those rolls instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "test-terminology",
+          "alias": {
+            "test": "desperate-escape-test",
+            "rollType": "hazard-roll",
+            "appliesTo": "all-rolls-for-desperate-escape-fall-back-mode",
+            "moveRuleId": "f111db3a-a67c-4194-be71-69c66db5cb94",
+            "rollRuleId": "1152e46c-4e82-44f3-9c11-db4a421dda26"
+          },
+          "abilityPenalty": {
+            "input": "desperate-escape-test",
+            "operation": "subtract",
+            "appliesTo": "each-roll-in-the-set"
+          },
+          "workedExample": {
+            "abilityQid": "ability:chaos-daemons.bloodletters.bane-of-cowards",
+            "opposingUnit": "Bloodletters",
+            "fallingBackUnitState": "battle-shocked",
+            "moveMode": "desperate-escape",
+            "modifierPerHazardRoll": -1
+          }
+        }
+      }
+    }
+  }
+}

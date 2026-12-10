@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.ambush-predators.hypersensory-adaptations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ambush Predators",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.ambush-predators"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.",
+      "target": "A **DEATHLEAPER**, **LICTOR**, **NEUROLICTOR** or **VON RYAN'S LEAPERS** unit of yours.",
+      "effect": "Pick a [visible](vsdata:core-rule/visibility) enemy unit up to 12\" from the unit. That enemy unit gets +6\" **detection range**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.\n\n**Target:** A **DEATHLEAPER**, **LICTOR**, **NEUROLICTOR** or **VON RYAN'S LEAPERS** unit of yours.\n\n**Effect:** Pick a [visible](vsdata:core-rule/visibility) enemy unit up to 12\" from the unit. That enemy unit gets +6\" **detection range**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DEATHLEAPER"
+                ]
+              },
+              {
+                "keywords": [
+                  "LICTOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "NEUROLICTOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "VON RYAN’S LEAPERS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Ambush Predators",
+          "when": {
+            "phase": "shooting",
+            "turn": "own",
+            "timing": "start-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "DEATHLEAPER",
+              "LICTOR",
+              "NEUROLICTOR",
+              "VON RYAN'S LEAPERS"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "count": 1,
+                "side": "enemy",
+                "visible": true,
+                "withinInches": 12
+              }
+            },
+            {
+              "selected": {
+                "detectionRange": {
+                  "changeInches": 6,
+                  "direction": "increase"
+                }
+              },
+              "duration": "end-of-phase",
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: no stated duration, so it lasts for the phase it was applied in"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.needgaard-oathband.dead-reckoning",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Needgaârd Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.needgaard-oathband"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nAs either player's turn ends, if you spent no YP that turn and have the bearer on the battlefield, you can gain 1YP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "turn-end",
+            "turn": "either-player"
+          },
+          "condition": {
+            "allOf": [
+              "bearer-on-battlefield",
+              "own-player-spent-zero-YP-this-turn"
+            ]
+          },
+          "optional": true,
+          "effect": {
+            "type": "gain-resource",
+            "recipient": "own-player",
+            "pool": "YP",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

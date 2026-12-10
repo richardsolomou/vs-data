@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpmeld-pact.gift-of-change",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpmeld Pact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpmeld-pact"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "A **THOUSAND SONS CHARACTER** model of yours, not a **MONSTER**, that was just **destroyed**. It can be targeted even though it was destroyed.",
+      "effect": "As the phase ends, add a single-model **TZEENTCH CHAOS SPAWN** unit to your army. Set it up as near as it can be to the spot where your model fell, outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit.",
+      "restrictions": "Once per battle round."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** A **THOUSAND SONS CHARACTER** model of yours, not a **MONSTER**, that was just **destroyed**. It can be targeted even though it was destroyed.\n\n**Effect:** As the phase ends, add a single-model **TZEENTCH CHAOS SPAWN** unit to your army. Set it up as near as it can be to the spot where your model fell, outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit.\n\n**Restrictions:** Once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "THOUSAND SONS",
+              "CHARACTER"
+            ],
+            "excludedKeywords": [
+              "MONSTER"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "detachment": "Warpmeld Pact",
+          "type": "Epic Deed",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "any"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "entity": "model",
+            "keywordsAll": [
+              "THOUSAND SONS",
+              "CHARACTER"
+            ],
+            "keywordsNone": [
+              "MONSTER"
+            ],
+            "justDestroyed": true,
+            "usableDespiteDestroyed": true
+          },
+          "effects": [
+            {
+              "at": "end of the phase",
+              "addUnit": {
+                "keywordsAll": [
+                  "TZEENTCH",
+                  "CHAOS SPAWN"
+                ],
+                "models": 1
+              },
+              "setUp": {
+                "near": "where the target model was destroyed",
+                "asCloseAsPossible": true,
+                "outsideEnemyEngagementRange": true
+              }
+            }
+          ],
+          "limit": {
+            "times": 1,
+            "per": "battle round"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

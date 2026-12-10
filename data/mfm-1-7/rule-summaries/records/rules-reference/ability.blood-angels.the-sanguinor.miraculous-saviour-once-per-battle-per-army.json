@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.the-sanguinor.miraculous-saviour-once-per-battle-per-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "The Sanguinor",
+    "summary": "Once per battle, for your whole army, as [your opponent's Charge phase](vsdata:core-rule/charge-phase) ends in battle round 2 or later, you can pick 1 enemy unit that finished a **[charge move](vsdata:core-rule/charge-move)** in that phase. This unit can then make an **[ingress move](vsdata:core-rule/ingress-move)**, which must end in [Engagement Range](vsdata:core-rule/engagement-range) of that enemy unit. Making it does not stop this unit being **eligible to move**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          }
+        ],
+        "detail": {
+          "kind": "army-limited-reactive-ingress",
+          "usage": {
+            "limit": 1,
+            "per": "battle",
+            "scope": "army"
+          },
+          "trigger": {
+            "phase": "charge",
+            "phaseOwner": "opponent",
+            "window": "end",
+            "excludedRound": 1
+          },
+          "selection": {
+            "maxEnemyUnits": 1,
+            "mustHaveMadeChargeMoveThisPhase": true
+          },
+          "effect": {
+            "optionalMove": "ingress",
+            "setupMustEngage": "selected-enemy-unit",
+            "moveEligibilityRetained": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.veiled-blade-elimination-force.blind-grenades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Imperial Agents Faction Pack: Version 1.3",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_imperial_agents-5bv5lemlti-phvkqckp17.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Veiled Blade Elimination Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.veiled-blade-elimination-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.",
+      "target": "An **AGENTS OF THE IMPERIUM GRENADES** or **VINDICARE ASSASSIN** unit of yours that is one of that charge's targets and is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step), or -2 if you targeted a **VINDICARE ASSASSIN**, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.\n\n**Target:** An **AGENTS OF THE IMPERIUM GRENADES** or **VINDICARE ASSASSIN** unit of yours that is one of that charge's targets and is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step), or -2 if you targeted a **VINDICARE ASSASSIN**, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Imperial Agents Faction Pack: Version 1.3",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_imperial_agents-5bv5lemlti-phvkqckp17.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-declared-charge"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "AGENTS OF THE IMPERIUM",
+                  "GRENADES"
+                ]
+              },
+              {
+                "keywords": [
+                  "VINDICARE ASSASSIN"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-declares-charge",
+            "actor": "enemy-charging-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "alternatives": [
+              {
+                "keywords": [
+                  "AGENTS OF THE IMPERIUM",
+                  "GRENADES"
+                ],
+                "operator": "all"
+              },
+              {
+                "keywords": [
+                  "VINDICARE ASSASSIN"
+                ]
+              }
+            ],
+            "state": "not-within-engagement-range-of-any-enemy-units",
+            "triggerRelation": {
+              "event": "charge-target-of-triggering-enemy"
+            }
+          },
+          "effects": [
+            {
+              "kind": "roll-modifier",
+              "recipient": "triggering-enemy-charging-unit",
+              "roll": "charge",
+              "operation": "subtract",
+              "amount": 1,
+              "replacement": {
+                "condition": {
+                  "targetKeywords": [
+                    "VINDICARE ASSASSIN"
+                  ]
+                },
+                "amount": 2
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.rapid-ingress",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "A unit of yours in **[strategic reserves](vsdata:core-rule/strategic-reserves)**, not an **AIRCRAFT** unit.",
+      "effect": "The unit carries out an **[ingress move](vsdata:core-rule/ingress-move)**.",
+      "restrictions": "This Stratagem cannot be used in the [first battle round](vsdata:core-rule/start-of-battle-round)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** A unit of yours in **[strategic reserves](vsdata:core-rule/strategic-reserves)**, not an **AIRCRAFT** unit.\n\n**Effect:** The unit carries out an **[ingress move](vsdata:core-rule/ingress-move)**.\n\n**Restrictions:** This Stratagem cannot be used in the [first battle round](vsdata:core-rule/start-of-battle-round).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "excludedKeywords": [
+              "AIRCRAFT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "core-stratagem",
+          "when": {
+            "turn": "opponent",
+            "phase": "movement",
+            "point": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "state": "in-strategic-reserves",
+            "excludedKeywords": [
+              "AIRCRAFT"
+            ]
+          },
+          "effect": {
+            "action": "ingress-move",
+            "rule": "20.04"
+          },
+          "restrictions": {
+            "notInBattleRound": [
+              1
+            ]
+          },
+          "frequency": {
+            "printedOnRecord": "not-in-first-battle-round",
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

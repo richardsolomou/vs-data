@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.chaos-cult.amulet-of-tainted-vigour",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Chaos Cult",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.chaos-cult"
+    },
+    "summary": "Bearer: a **DARK APOSTLE** model.\n\nDuring [your Command phase](vsdata:core-rule/command-phase), as many as D3 **destroyed** **DAMNED** models (not **CHARACTER** models) can rejoin the bearer's unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DARK APOSTLE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Chaos Cult",
+          "effects": [
+            {
+              "when": {
+                "phase": "command",
+                "turn": "own"
+              },
+              "optional": true,
+              "returnDestroyedModels": "D3",
+              "upTo": true,
+              "modelKeywordsAll": [
+                "DAMNED"
+              ],
+              "excludeKeywords": [
+                "CHARACTER"
+              ],
+              "to": "bearer-unit"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

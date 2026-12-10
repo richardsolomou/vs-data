@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.inquisitor-draxus.psychic-veil",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Inquisitor Draxus",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), you can roll a D6 for this **PSYKER**:\n\n- on a 2+, only models up to 18\" from its unit can make ranged attacks against that unit until your next Command phase\n- on a 1, its unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "activation": "own-command-phase",
+          "optional": true,
+          "dice": {
+            "count": 1,
+            "sides": 6
+          },
+          "recipient": "this-psyker-unit",
+          "outcomes": [
+            {
+              "result": 1,
+              "mortalWoundsDice": {
+                "count": 1,
+                "sides": 3
+              }
+            },
+            {
+              "minimumResult": 2,
+              "effect": {
+                "rangedAttackTargetRestriction": {
+                  "measureFrom": "attacking-model",
+                  "measureTo": "target-unit",
+                  "maximumInches": 18
+                }
+              },
+              "duration": "until-start-of-next-own-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

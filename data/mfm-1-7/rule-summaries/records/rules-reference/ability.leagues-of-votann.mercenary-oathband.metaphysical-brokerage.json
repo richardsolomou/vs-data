@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.mercenary-oathband.metaphysical-brokerage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Leagues of Votann Faction Pack: Version 1.2",
+    "page": "7",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=7"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Mercenary Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.mercenary-oathband"
+    },
+    "summary": "Bearer: a **MEMNYR STRATEGIST** model.\n\nAs your turn ends, with the bearer on the battlefield, if you gained under 3YP in the turn, you get enough YP to make up the difference.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Leagues of Votann Faction Pack: Version 1.2",
+        "page": "7",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MEMNYR STRATEGIST"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "top-up-resource",
+              "target": "own-player",
+              "resource": "YP",
+              "total": 3,
+              "counts": "YP-gained-during-own-turn"
+            }
+          ],
+          "trigger": {
+            "event": "end-of-own-turn",
+            "conditions": [
+              "bearer-on-battlefield",
+              "YP-gained-this-turn-below-3"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

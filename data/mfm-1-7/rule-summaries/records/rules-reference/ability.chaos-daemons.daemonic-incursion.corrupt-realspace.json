@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.daemonic-incursion.corrupt-realspace",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Daemonic Incursion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.daemonic-incursion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Command phase](vsdata:core-rule/command-phase), as it begins.",
+      "target": "A **LEGIONES DAEMONICA** unit of yours in an [objective marker](vsdata:core-rule/objectives)'s range, where you control that marker.",
+      "effect": "That objective marker becomes Corrupted. It stays under your control, even with no models of yours in range of it, until a turn begins or ends with your opponent controlling it. While a Corrupted objective marker is under your control, every part of the battlefield up to 6\" from it is in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos)."
+    },
+    "summary": "**When:** [Either player's Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** A **LEGIONES DAEMONICA** unit of yours in an [objective marker](vsdata:core-rule/objectives)'s range, where you control that marker.\n\n**Effect:** That objective marker becomes Corrupted. It stays under your control, even with no models of yours in range of it, until a turn begins or ends with your opponent controlling it. While a Corrupted objective marker is under your control, every part of the battlefield up to 6\" from it is in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes the mortal wounds another rule inflicts outside attacks, which the format can't state for this Stratagem; withheld."
+        },
+        "detail": {
+          "window": [
+            "start of either Command phase"
+          ],
+          "target": {
+            "unit": "LEGIONES DAEMONICA",
+            "count": 1,
+            "inRangeOf": "objective marker you control"
+          },
+          "effect": {
+            "marker": "corrupted",
+            "stickyControl": true,
+            "controlEndsWhen": {
+              "owner": "opponent",
+              "checkpoint": [
+                "turn start",
+                "turn end"
+              ]
+            },
+            "shadowOfChaos": {
+              "radiusInches": 6,
+              "center": "corrupted marker",
+              "condition": "controlled by you"
+            }
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.the-shadow-of-chaos"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

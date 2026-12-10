@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.mortarion.inflamed-reprisal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mortarion",
+    "summary": "During [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an attack targets a **DEATH GUARD** unit of yours up to 6\" from this model, you can activate this ability. If you do, once the attacking unit finishes its attacks, the targeted unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but:\n\n- the **BS** of its attacks is worsened by 1\n- it can target only the attacking unit, and only while that unit is an eligible target",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Mortarion",
+          "requires": "Inflamed Reprisal active",
+          "trigger": {
+            "phase": "enemy Shooting phase",
+            "event": "attack targets friendly DEATH GUARD unit",
+            "withinInchesOfMortarion": 6
+          },
+          "optional": true,
+          "reaction": {
+            "actor": "targeted friendly DEATH GUARD unit",
+            "when": "after attacker finishes attacks",
+            "shootAs": "own Shooting phase",
+            "onlyTarget": "attacking unit if eligible",
+            "ballisticSkillWorsening": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

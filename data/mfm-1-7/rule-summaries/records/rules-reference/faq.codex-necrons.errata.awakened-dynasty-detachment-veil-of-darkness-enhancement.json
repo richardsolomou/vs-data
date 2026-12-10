@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-necrons.errata.awakened-dynasty-detachment-veil-of-darkness-enhancement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Necrons Faction Pack: Version 1.3",
+    "page": "29",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=29"
+  },
+  "data": {
+    "publication": "Codex: Necrons",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "necrons.awakened-dynasty.veil-of-darkness"
+      }
+    ],
+    "summary": "Errata rewriting [Veil of Darkness](vsdata:ability/necrons.awakened-dynasty.veil-of-darkness) (Awakened Dynasty). Your army may use it once per battle, as your opponent's turn ends, if the bearer's unit is **unengaged**:\n\n- The unit goes into **strategic reserves**.\n- It has **[Deep Strike](vsdata:core-ability/deep-strike)** until your next Shooting phase starts.\n- It has to arrive by **ingress move** during your next Movement phase, your first turn included.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Necrons Faction Pack: Version 1.3",
+        "page": "29",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=29"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "87f1c81a-f2a3-41d6-b010-d8cb53c23816",
+            "typedMechanics": {
+              "effect": {
+                "effect": {
+                  "type": "conditional",
+                  "condition": {
+                    "operator": "not",
+                    "operands": [
+                      {
+                        "type": "matches",
+                        "parameters": {
+                          "filter": {
+                            "state": "engaged"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "effect": {
+                    "type": "sequence",
+                    "steps": [
+                      {
+                        "type": "set-up",
+                        "target": "this-unit",
+                        "modifier": {
+                          "to": "strategic-reserves",
+                          "arrives": "next-movement-phase",
+                          "allow_first_round": true
+                        }
+                      },
+                      {
+                        "type": "ability-grant",
+                        "target": "this-unit",
+                        "modifier": {
+                          "ability": "deep-strike"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "scope": {
+                  "duration": "until-next-shooting-phase"
+                },
+                "trigger": {
+                  "event": "turn-ended",
+                  "condition": {
+                    "type": "player-turn-is",
+                    "parameters": {
+                      "turn": "opponent-turn"
+                    }
+                  },
+                  "optional": true
+                },
+                "usage": {
+                  "frequency": "n-per-battle",
+                  "count": 1,
+                  "per": "army"
+                },
+                "behavior": "reactive"
+              },
+              "detachmentId": "awakened-dynasty",
+              "eligibility": {
+                "scope": "model",
+                "allOf": [
+                  "Necrons"
+                ]
+              },
+              "targetQid": "ability:necrons.awakened-dynasty.veil-of-darkness",
+              "kind": "replace-enhancement"
+            },
+            "statedValues": [
+              {
+                "kind": "army-use-limit",
+                "value": 1
+              },
+              {
+                "kind": "first-battle-round",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

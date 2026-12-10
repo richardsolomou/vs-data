@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.goretrack-onslaught.aggressive-disembarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Goretrack Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.goretrack-onslaught"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **WORLD EATERS RHINO** model of yours that is yet to be picked to move in this phase.",
+      "effect": "A **WORLD EATERS** unit embarked in the **RHINO** can disembark. You can set its models up wholly within 6\" of the **RHINO**, at any point on the battlefield, even in [Engagement Range](vsdata:core-rule/engagement-range) of enemy units."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **WORLD EATERS RHINO** model of yours that is yet to be picked to move in this phase.\n\n**Effect:** A **WORLD EATERS** unit embarked in the **RHINO** can disembark. You can set its models up wholly within 6\" of the **RHINO**, at any point on the battlefield, even in [Engagement Range](vsdata:core-rule/engagement-range) of enemy units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "WORLD EATERS",
+              "RHINO"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "movement"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "WORLD EATERS RHINO"
+            ],
+            "notYetSelectedToMoveThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "disembark",
+              "subject": "one-embarked-unit",
+              "keywords": [
+                "WORLD EATERS"
+              ],
+              "optional": true,
+              "setup": {
+                "where": "battlefield",
+                "whollyWithinInches": 6,
+                "from": "selected-transport",
+                "mayBeInEnemyEngagementRange": true
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

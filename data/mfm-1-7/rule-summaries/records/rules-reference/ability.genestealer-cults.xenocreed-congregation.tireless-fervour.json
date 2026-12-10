@@ -1,0 +1,160 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.xenocreed-congregation.tireless-fervour",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Xenocreed Congregation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.xenocreed-congregation"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "An **ACOLYTE HYBRIDS**, **HYBRID METAMORPHS** or **NEOPHYTE HYBRIDS** unit of yours that has not yet **declared a charge** in the phase.",
+      "effect": "An **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** the unit made this turn does not stop it from counting as **eligible to declare a charge**. You can also use this Stratagem's second part as the unit **declares a charge**: if you do, the unit can re-roll its [Charge rolls](vsdata:core-rule/charge-step), and its **charge move** must end in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit that is in Engagement Range of a **CHARACTER** unit of yours."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** An **ACOLYTE HYBRIDS**, **HYBRID METAMORPHS** or **NEOPHYTE HYBRIDS** unit of yours that has not yet **declared a charge** in the phase.\n\n**Effect:** An **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** the unit made this turn does not stop it from counting as **eligible to declare a charge**. You can also use this Stratagem's second part as the unit **declares a charge**: if you do, the unit can re-roll its [Charge rolls](vsdata:core-rule/charge-step), and its **charge move** must end in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit that is in Engagement Range of a **CHARACTER** unit of yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ACOLYTE HYBRIDS"
+                ]
+              },
+              {
+                "keywords": [
+                  "HYBRID METAMORPHS"
+                ]
+              },
+              {
+                "keywords": [
+                  "NEOPHYTE HYBRIDS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          }
+        ],
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "phase": "charge",
+            "turn": "your"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "bind": "selected-unit",
+            "keywordsAnyOf": [
+              "ACOLYTE HYBRIDS",
+              "HYBRID METAMORPHS",
+              "NEOPHYTE HYBRIDS"
+            ],
+            "hasDeclaredChargeThisPhase": false
+          },
+          "effects": [
+            {
+              "action": "permit-charge-declaration",
+              "actor": "selected-unit",
+              "despiteThisTurn": [
+                "advance",
+                "fall-back"
+              ]
+            },
+            {
+              "action": "invoke-second-part",
+              "optional": true,
+              "event": "selected-unit-declares-charge",
+              "additionalCp": 0,
+              "grants": "reroll-charge-roll",
+              "actor": "selected-unit",
+              "requiredEndpoint": {
+                "engagedWith": {
+                  "owner": "enemy",
+                  "entity": "unit",
+                  "engagedWith": {
+                    "owner": "friendly",
+                    "entity": "unit",
+                    "keywordsAllOf": [
+                      "CHARACTER"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

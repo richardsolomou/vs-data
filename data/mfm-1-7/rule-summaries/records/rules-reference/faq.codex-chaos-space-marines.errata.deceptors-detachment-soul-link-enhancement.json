@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-chaos-space-marines.errata.deceptors-detachment-soul-link-enhancement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "publication": "Codex: Chaos Space Marines",
+    "amends": [
+      {
+        "kind": "publication",
+        "id": "codex-chaos-space-marines"
+      }
+    ],
+    "summary": "**[Soul Link](vsdata:ability/chaos-space-marines.deceptors.soul-link)** now reads: only a HERETIC ASTARTES INFANTRY model can take it. Your army can use it once per battle, as battle round 1 starts, to soul-link 1 other HERETIC ASTARTES CHARACTER model of yours for the rest of the battle. If the bearer is then destroyed while that soul-linked model is still on the battlefield, put the bearer back as the phase ends, at the nearest possible spot to the place it was destroyed, unengaged and with 3 wounds left, and the link to the other model ends.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1b005241-163d-4acc-a924-247912c8f99b",
+            "publisherUuid": "d7747686-c5aa-43a2-95d5-792825e8cff2",
+            "typedMechanics": {
+              "detachment": "Deceptors",
+              "eligibility": "HERETIC ASTARTES INFANTRY model",
+              "limit": {
+                "perBattle": 1,
+                "scope": "army"
+              },
+              "when": "start-of-battle-round-1",
+              "select": {
+                "count": 1,
+                "keywordsAll": [
+                  "HERETIC ASTARTES",
+                  "CHARACTER"
+                ],
+                "other": true
+              },
+              "state": {
+                "name": "soul-linked",
+                "duration": "end-of-battle"
+              },
+              "onBearerDestroyed": {
+                "condition": "friendly soul-linked model on the battlefield",
+                "when": "end-of-phase",
+                "setBackUp": true,
+                "unengaged": true,
+                "woundsRemaining": 3,
+                "thenRemoveSoulLink": true
+              },
+              "kind": "replace-enhancement"
+            }
+          }
+        }
+      }
+    }
+  }
+}

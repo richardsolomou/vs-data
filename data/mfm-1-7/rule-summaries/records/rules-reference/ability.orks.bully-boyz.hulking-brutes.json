@@ -1,0 +1,218 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.bully-boyz.hulking-brutes",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bully Boyz",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.bully-boyz"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **MEGANOBZ** or **NOBZ** units.",
+      "target": "That **MEGANOBZ** or **NOBZ** unit.",
+      "effect": "Pick one:\n\n- ranged attacks against the unit get -1 to [Wound](vsdata:core-rule/wound-rolls) if their S is greater than the unit's T\n- ranged attacks against the unit get -1 to Wound"
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **MEGANOBZ** or **NOBZ** units.\n\n**Target:** That **MEGANOBZ** or **NOBZ** unit.\n\n**Effect:** Pick one:\n\n- ranged attacks against the unit get -1 to [Wound](vsdata:core-rule/wound-rolls) if their S is greater than the unit's T\n- ranged attacks against the unit get -1 to Wound",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MEGANOBZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "NOBZ"
+                ]
+              }
+            ]
+          },
+          "extraCp": {
+            "cp": 1
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "MEGANOBZ"
+                ],
+                [
+                  "NOBZ"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "trigger": {
+            "phase": "shooting",
+            "turn": "opponents",
+            "event": "enemy-selects-shooting-targets",
+            "object": {
+              "owner": "friendly",
+              "keywordsAnyOf": [
+                "MEGANOBZ",
+                "NOBZ"
+              ]
+            }
+          },
+          "target": {
+            "bind": "triggering-target-unit"
+          },
+          "effects": [
+            {
+              "action": "choose-one-cost-and-effect",
+              "attackType": "ranged",
+              "defender": "triggering-target-unit",
+              "modifier": {
+                "roll": "wound",
+                "value": -1
+              },
+              "options": [
+                {
+                  "totalCp": 1,
+                  "when": "attack-strength-greater-than-defender-toughness"
+                },
+                {
+                  "totalCp": 2,
+                  "additionalCp": 1,
+                  "when": "any-matching-ranged-attack"
+                }
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

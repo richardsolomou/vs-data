@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "move-types-for-disembarking-units",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Universal Rules Updates, Version 1.1",
+    "page": "1",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf#page=1"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "Universal Rules Updates",
+    "order": 307,
+    "anchor": "move-types-for-disembarking-units",
+    "summary": "Some rules replace the usual **[disembark move](vsdata:core-rule/disembark-move)** with another move:\n\n- When a rule lets the unit **declare a charge** after leaving a **TRANSPORT** model that did a **normal move** this turn, it makes an [assault disembark move](vsdata:core-rule/assault-disembark-move).\n- When a rule lets the unit get out of a **TRANSPORT** model that did an **advance move** this turn, it makes a [shock disembark move](vsdata:core-rule/shock-disembark-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Universal Rules Updates, Version 1.1",
+        "page": "1",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf#page=1"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "disembark-move-substitution",
+          "branches": [
+            {
+              "permission": {
+                "subject": "disembarking-unit",
+                "grantedBy": "rule",
+                "action": "declare-a-charge-after-disembarking"
+              },
+              "transport": {
+                "subject": "model",
+                "keyword": "TRANSPORT",
+                "previousMove": "normal move",
+                "sameTurn": true
+              },
+              "requiredMove": {
+                "label": "assault disembark move",
+                "ruleNumber": "18.06",
+                "target": {
+                  "kind": "core-rule",
+                  "id": "c284c9ea-ddad-4aa0-a3af-d78b695cee18"
+                }
+              },
+              "replaces": {
+                "label": "disembark move",
+                "ruleNumber": "18.04",
+                "target": {
+                  "kind": "core-rule",
+                  "id": "dc0ba27c-4a12-41e4-ac26-4b1d612896d0"
+                }
+              }
+            },
+            {
+              "permission": {
+                "subject": "disembarking-unit",
+                "grantedBy": "rule",
+                "action": "disembark"
+              },
+              "transport": {
+                "subject": "model",
+                "keyword": "TRANSPORT",
+                "previousMove": "advance move",
+                "sameTurn": true
+              },
+              "requiredMove": {
+                "label": "shock disembark move",
+                "ruleNumber": "18.07",
+                "target": {
+                  "kind": "core-rule",
+                  "id": "bec2f04b-2ac7-4738-afd1-3dffcf50f901"
+                }
+              },
+              "replaces": {
+                "label": "disembark move",
+                "ruleNumber": "18.04",
+                "target": {
+                  "kind": "core-rule",
+                  "id": "dc0ba27c-4a12-41e4-ac26-4b1d612896d0"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

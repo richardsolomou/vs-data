@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.clanblade.cornered-prey",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Clanblade",
+    "summary": "Whenever an enemy unit that this unit is **engaged** with gets picked for a [fall-back move](vsdata:core-rule/fall-back), it has to use [desperate escape](vsdata:core-rule/desperate-escape-2) mode, and if it is [battle-shocked](vsdata:core-rule/battle-shock), it gets -1 to those [hazard rolls](vsdata:core-rule/hazard-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "trigger": {
+              "event": "enemy-unit-selected-to-fall-back",
+              "engagedWith": "this-unit"
+            },
+            "effects": [
+              {
+                "enemyMustUse": "desperate-escape-mode"
+              },
+              {
+                "condition": "enemy-unit-battle-shocked",
+                "roll": "hazard",
+                "penalty": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

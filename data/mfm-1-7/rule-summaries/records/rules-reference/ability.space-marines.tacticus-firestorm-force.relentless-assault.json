@@ -1,0 +1,404 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.tacticus-firestorm-force.relentless-assault",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tacticus Firestorm Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.tacticus-firestorm-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **TACTICUS** units is **selected to shoot** or **selected to fight**.",
+      "target": "That **TACTICUS** unit.",
+      "effect": "Pick one of these for the unit's attacks to get:\n\n- **[[SUSTAINED HITS 1: NON-MONSTER/VEHICLE]](vsdata:weapon-ability/sustained-hits-1-non-monster-vehicle)**\n- **[[LETHAL HITS: MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits)**"
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **TACTICUS** units is **selected to shoot** or **selected to fight**.\n\n**Target:** That **TACTICUS** unit.\n\n**Effect:** Pick one of these for the unit's attacks to get:\n\n- **[[SUSTAINED HITS 1: NON-MONSTER/VEHICLE]](vsdata:weapon-ability/sustained-hits-1-non-monster-vehicle)**\n- **[[LETHAL HITS: MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits)**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-attack"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "TACTICUS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "TACTICUS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "SUSTAINED HITS 1 vs non-MONSTER/VEHICLE",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "excludedTargetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Lethal Hits: Monster/Vehicle",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "SUSTAINED HITS 1 vs non-MONSTER/VEHICLE",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "excludedTargetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Lethal Hits: Monster/Vehicle",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "SUSTAINED HITS 1 vs non-MONSTER/VEHICLE",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "excludedTargetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Lethal Hits: Monster/Vehicle",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Lethal Hits: Monster/Vehicle": "Attacks by your unit get **[[LETHAL HITS: MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits-monster-vehicle)**.",
+            "SUSTAINED HITS 1 vs non-MONSTER/VEHICLE": "Attacks by your unit get **[[SUSTAINED HITS 1: non-MONSTER/VEHICLE]](vsdata:weapon-ability/sustained-hits-1-non-monster-vehicle)**."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-weapons.selected-to-attack"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits-monster-vehicle"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits-1-non-monster-vehicle"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "selected-to-attack",
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Tacticus"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "choose-one-mode",
+              "alternatives": [
+                {
+                  "attackTarget": {
+                    "excludesAnyKeywords": [
+                      "Monster",
+                      "Vehicle"
+                    ]
+                  },
+                  "effects": [
+                    {
+                      "kind": "weapon-ability-grant",
+                      "recipient": "target-unit-attacks",
+                      "attackType": "triggering",
+                      "abilities": [
+                        {
+                          "ability": "Sustained Hits",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attackTarget": {
+                    "anyKeyword": [
+                      "Monster",
+                      "Vehicle"
+                    ]
+                  },
+                  "effects": [
+                    {
+                      "kind": "weapon-ability-grant",
+                      "recipient": "target-unit-attacks",
+                      "attackType": "triggering",
+                      "abilities": [
+                        "Lethal Hits"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "scope": "target-unit-attacks-in-trigger"
+          }
+        }
+      }
+    }
+  }
+}

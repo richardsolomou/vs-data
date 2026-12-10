@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.horticulous-slimux.beast-handler",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "76",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=76"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Horticulous Slimux",
+    "summary": "While this model leads a unit, that unit can re-roll its [Charge rolls](vsdata:core-rule/charge-step).\n\nOnce per battle, this unit can be the target of the [Heroic Intervention](vsdata:ability/core.heroic-intervention) Stratagem even if it has been used already in the phase. Such a use costs 1CP less, and does not stop the Stratagem being used on other units in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "76",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=76"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "chargeReroll": {
+            "requiresOwnerLeading": true,
+            "recipient": "led unit",
+            "roll": "Charge roll",
+            "optional": true
+          },
+          "stratagem": {
+            "id": "ability:core.heroic-intervention",
+            "recipient": "owner unit",
+            "optional": true,
+            "limit": {
+              "count": 1,
+              "scope": "battle"
+            },
+            "cpCostModifier": -1,
+            "ignoreOtherUsesThisPhase": true,
+            "preserveUseOnOtherUnitsThisPhase": true
+          }
+        }
+      }
+    }
+  }
+}

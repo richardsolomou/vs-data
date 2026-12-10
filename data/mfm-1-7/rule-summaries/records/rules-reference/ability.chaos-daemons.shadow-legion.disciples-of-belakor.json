@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.shadow-legion.disciples-of-belakor",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Shadow Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.shadow-legion"
+    },
+    "summary": "Only **SHADOW LEGION UNDIVIDED** units have this ability: the unit gets [Dark Pacts](vsdata:ability/chaos-space-marines.dark-pacts), an army rule of Codex: Chaos Space Marines, usable as that Codex sets it out, without **HERETIC ASTARTES** as your [Army Faction](vsdata:core-rule/select-army-faction); a **BE’LAKOR** unit passes the Leadership test of Dark Pacts automatically. The unit's models that have **SHADOW LEGION HERETIC ASTARTES** get [Deep Strike](vsdata:core-ability/deep-strike).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "models",
+              "named": true,
+              "models": "SHADOW LEGION HERETIC ASTARTES",
+              "recipientKeywords": [
+                "SHADOW LEGION UNDIVIDED"
+              ]
+            },
+            {
+              "ability": "Dark Pacts",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "SHADOW LEGION UNDIVIDED"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule-part",
+          "detachment": "Shadow Legion",
+          "partOf": "First Prince of Chaos",
+          "eligibility": {
+            "scope": "unit",
+            "keywordsAll": [
+              "SHADOW LEGION",
+              "UNDIVIDED"
+            ]
+          },
+          "effects": [
+            {
+              "gainsArmyRule": "Dark Pacts",
+              "usedAsIn": "Codex: Chaos Space Marines",
+              "evenIfArmyFactionIsNot": "HERETIC ASTARTES"
+            },
+            {
+              "condition": {
+                "thisUnitIs": "BE’LAKOR"
+              },
+              "autoPassLeadershipTestFor": "Dark Pacts"
+            },
+            {
+              "models": {
+                "keywordsAll": [
+                  "SHADOW LEGION",
+                  "HERETIC ASTARTES"
+                ]
+              },
+              "grantsCoreAbility": "Deep Strike"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.dark-pacts"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          }
+        ]
+      }
+    }
+  }
+}

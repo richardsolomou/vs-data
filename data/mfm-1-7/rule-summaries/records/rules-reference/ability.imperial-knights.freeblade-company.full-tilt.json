@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.freeblade-company.full-tilt",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Imperial Knights Faction Pack: Version 1.2",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Freeblade Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.freeblade-company"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **IMPERIAL KNIGHTS** unit of yours.",
+      "effect": "If the unit makes an **[advance move](vsdata:core-rule/advance-move)** this phase, it skips its Advance roll, and its models get +6\" M instead, or +9\" M if the unit is **ARMIGER** or **DESTRIER**, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **IMPERIAL KNIGHTS** unit of yours.\n\n**Effect:** If the unit makes an **[advance move](vsdata:core-rule/advance-move)** this phase, it skips its Advance roll, and its models get +6\" M instead, or +9\" M if the unit is **ARMIGER** or **DESTRIER**, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Imperial Knights Faction Pack: Version 1.2",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "window": {
+            "phase": "Movement",
+            "turn": "active player is you",
+            "event": "during phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywords": "IMPERIAL KNIGHTS"
+          },
+          "effect": {
+            "type": "replace Advance roll",
+            "trigger": "selected unit Advances",
+            "attribute": "Move",
+            "defaultAddInches": 6,
+            "replaceWith": {
+              "ifAnyKeyword": [
+                "ARMIGER",
+                "DESTRIER"
+              ],
+              "addInches": 9
+            },
+            "until": "phase ends"
+          },
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

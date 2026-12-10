@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.scouts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-ability",
+    "group": "Core",
+    "summary": "When pre-battle abilities are resolved, a unit whose models all have **Scouts X\"** can do one of these:\n\n- If it is in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**, set it up anywhere wholly within your own deployment zone.\n- If it is wholly within your own deployment zone, the unit can carry out a **[Scout move](vsdata:core-rule/scout-move)** (rule 24.32).\n- If it is embarked in a **DEDICATED TRANSPORT** wholly within your own deployment zone and every model aboard has Scouts, the **DEDICATED TRANSPORT** carrying it can carry out a **[Scout move](vsdata:core-rule/scout-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "condition": {
+            "everyModelHasAbility": true,
+            "optionsToChoose": 1
+          },
+          "dedicatedTransport": {
+            "action": "Scout move",
+            "allEmbarkedModelsHaveAbility": true,
+            "transportWhollyWithinOwnDeploymentZone": true
+          },
+          "format": "Scouts X",
+          "noDistanceIn2431": true,
+          "options": [
+            {
+              "action": "set up",
+              "state": "in Strategic Reserves",
+              "where": "wholly within own deployment zone"
+            },
+            {
+              "action": "Scout move",
+              "rule": "24.32",
+              "state": "wholly within own deployment zone"
+            }
+          ],
+          "scoutMove": {
+            "afterMoving": {
+              "horizontalDistanceFromEachEnemyUnit": {
+                "greaterThanInches": 8
+              }
+            },
+            "effect": "move",
+            "eligibleIf": {
+              "step": "Pre-battle Abilities",
+              "whollyWithinOwnDeploymentZone": true
+            },
+            "maximumDistance": "X"
+          },
+          "timing": {
+            "step": "Pre-battle Abilities"
+          },
+          "attachment": {
+            "kind": "core-ability",
+            "role": "abilities",
+            "sourceId": "core-ability:scouts",
+            "referenceQid": "core-rule:scouts"
+          }
+        }
+      }
+    }
+  }
+}

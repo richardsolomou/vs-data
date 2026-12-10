@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.veiled-blade-elimination-force.decoy-targets",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Veiled Blade Elimination Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.veiled-blade-elimination-force"
+    },
+    "summary": "Bearer: a **CALLIDUS ASSASSIN** model.\n\n2 times per battle, and at most once per battle round, in [your Movement phase](vsdata:core-rule/movement-phase), another **INFANTRY** model of yours can be picked, provided it is on the battlefield, not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit. That model is destroyed without triggering any rules for destroyed models, and then the bearer is taken off the battlefield and placed again as near as it can be to the destroyed model's spot, not in Engagement Range of any enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "outsideLimit": true,
+          "eligibility": {
+            "basis": "rule-text",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CALLIDUS ASSASSIN"
+                ],
+                "factionKeywords": [
+                  "AGENTS OF THE IMPERIUM"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Veiled Blade Elimination Force",
+          "usage": {
+            "perBattle": 2,
+            "maxPerBattleRound": 1,
+            "phase": "own-movement"
+          },
+          "sacrifice": {
+            "side": "friendly",
+            "scope": "other-model",
+            "keywordsAll": [
+              "INFANTRY"
+            ],
+            "onBattlefield": true,
+            "engaged": false,
+            "destroyedTriggers": "ignored"
+          },
+          "relocate": {
+            "setUp": "as-close-as-possible-to-sacrificed-model",
+            "engaged": false
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

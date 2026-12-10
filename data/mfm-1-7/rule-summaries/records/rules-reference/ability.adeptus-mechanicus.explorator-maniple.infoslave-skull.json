@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.explorator-maniple.infoslave-skull",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Explorator Maniple",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.explorator-maniple"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **TECH-PRIEST** model of yours, and an [objective marker](vsdata:core-rule/objectives) up to 24\" from it, other than your Acquisition objective marker.",
+      "effect": "That objective marker counts as an Acquisition objective marker of yours as well, for every rule, until [your next Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **TECH-PRIEST** model of yours, and an [objective marker](vsdata:core-rule/objectives) up to 24\" from it, other than your Acquisition objective marker.\n\n**Effect:** That objective marker counts as an Acquisition objective marker of yours as well, for every rule, until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "TECH-PRIEST"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "wargear",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "all": [
+              {
+                "owner": "your-army",
+                "entity": "model",
+                "count": 1,
+                "keywords": [
+                  "TECH-PRIEST"
+                ],
+                "bind": "priest-model"
+              },
+              {
+                "owner": "battlefield",
+                "entity": "objective-marker",
+                "count": 1,
+                "bind": "additional-marker",
+                "distance": {
+                  "unit": "inch",
+                  "amount": 24,
+                  "fromEntity": "priest-model",
+                  "comparator": "at-most"
+                },
+                "excludedState": "current-acquisition-objective"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "designate-extra-acquisition-objective",
+              "recipient": "additional-marker",
+              "owner": "your-army",
+              "preserveExisting": true,
+              "duration": {
+                "until": "start-of-your-next-command-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

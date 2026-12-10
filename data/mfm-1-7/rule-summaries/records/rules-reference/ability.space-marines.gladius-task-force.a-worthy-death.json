@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.gladius-task-force.a-worthy-death",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Gladius Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.gladius-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **ADEPTUS ASTARTES** units.",
+      "target": "That **ADEPTUS ASTARTES** unit.",
+      "effect": "Whenever a model in the unit is **destroyed**, if the unit has not yet been **selected to fight** in the phase, roll a D6. On a 4+, leave that model on the battlefield; remove it after the unit has fought or as the phase ends, whichever comes first."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **ADEPTUS ASTARTES** units.\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** Whenever a model in the unit is **destroyed**, if the unit has not yet been **selected to fight** in the phase, roll a D6. On a 4+, leave that model on the battlefield; remove it after the unit has fought or as the phase ends, whichever comes first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-targets-friendly-unit",
+            "actor": "enemy-unit",
+            "recipient": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Adeptus Astartes"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "delay-destroyed-model-removal",
+              "recipient": "model-in-target-unit",
+              "trigger": {
+                "event": "model-destroyed",
+                "targetUnitSelection": "not-selected-to-fight-this-phase"
+              },
+              "roll": {
+                "die": "D6",
+                "sides": 6,
+                "count": 1,
+                "success": {
+                  "atLeast": 4
+                }
+              },
+              "duration": {
+                "untilFirst": [
+                  "target-unit-finishes-fighting",
+                  "current-phase-ends"
+                ]
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

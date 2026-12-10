@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.tools-of-torment.urgent-metamorphosis",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Drukhari Faction Pack: Version 1.2",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tools of Torment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.tools-of-torment"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **HAEMONCULUS COVENS** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That **HAEMONCULUS COVENS** unit.",
+      "effect": "The unit can still declare a charge after that move."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **HAEMONCULUS COVENS** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **HAEMONCULUS COVENS** unit.\n\n**Effect:** The unit can still declare a charge after that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Drukhari Faction Pack: Version 1.2",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "HAEMONCULUS COVENS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "window": {
+            "phase": "Movement",
+            "turn": "active player is you",
+            "event": "friendly unit selected to Fall Back"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "binding": "triggering unit",
+            "keywords": "HAEMONCULUS COVENS"
+          },
+          "effect": {
+            "type": "eligibility exception",
+            "action": "declare charge",
+            "eligible": true,
+            "despite": "triggering Fall-Back Move"
+          },
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

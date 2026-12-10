@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.the-swarmlord.domination-of-the-hive-mind",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "The Swarmlord",
+    "summary": "Your **TYRANIDS** units up to 9\" from this model count as in [Synapse Range](vsdata:ability/tyranids.synapse) for your army.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "origin": "this-model",
+          "aura": {
+            "emitter": {
+              "entity": "model",
+              "selector": "this-model"
+            },
+            "recipient": {
+              "side": "friendly",
+              "entity": "unit",
+              "allKeywords": [
+                "TYRANIDS"
+              ],
+              "excludedKeywords": []
+            },
+            "measurement": {
+              "from": "this-model",
+              "to": "recipient-unit",
+              "kind": "within",
+              "distanceInches": 9
+            },
+            "duration": "while-recipient-meets-range-and-filter",
+            "stacking": {
+              "sameAuraOnSameUnit": "single-application",
+              "basis": {
+                "kind": "core-rule",
+                "id": "75f704c6-b00a-4461-a01c-f1f2264eb2b0"
+              }
+            }
+          },
+          "effects": [
+            {
+              "kind": "treat-as-in-synapse-range",
+              "recipient": "recipient-unit",
+              "army": "source-controller-army"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

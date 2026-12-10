@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.grav-assault-force.combat-deployment-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Grav-Assault Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.grav-assault-force"
+    },
+    "summary": "Bearer: a **GRAV-ASSAULT TRANSPORT** model (Upgrade).\n\nWhenever an **ADEPTUS CUSTODES** unit of yours is picked to [disembark](vsdata:core-rule/disembark-move) from the bearer, these apply to that unit for the rest of the turn:\n\n- it can re-roll its [Charge rolls](vsdata:core-rule/charge-step)\n- it cannot be the target of [snap shooting](vsdata:core-rule/snap-shooting) attacks by enemy units",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 20,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "GRAV-ASSAULT",
+                  "TRANSPORT"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement-upgrade",
+          "detachment": "Grav-Assault Force",
+          "trigger": {
+            "event": "friendly-unit-selected-to-disembark-from-bearer",
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ]
+          },
+          "effects": [
+            {
+              "recipient": "disembarking-unit",
+              "reroll": "charge"
+            },
+            {
+              "recipient": "disembarking-unit",
+              "denyTargeting": "snap-shooting",
+              "by": "enemy"
+            }
+          ],
+          "duration": "end-of-turn"
+        }
+      }
+    }
+  }
+}

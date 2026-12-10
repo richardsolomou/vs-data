@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.stonesinger.elemental-ensnarement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Stonesinger",
+    "summary": "As [your Fight phase](vsdata:core-rule/fight-phase) ends, if it is not [battle-shocked](vsdata:core-rule/battle-shock), this unit can use Elemental Ensnarement. If it does:\n\n1. Roll a D6; a roll of 1 makes this unit battle-shocked.\n2. Pick a [visible](vsdata:core-rule/visibility) enemy **MONSTER** or **VEHICLE** unit up to 18\" from this unit, other than a **TITANIC** unit. It becomes **ensnared** until your next turn begins.\n\nAn **ensnared** unit cannot be **pinned**, and gets -2\" M.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "activation": {
+            "phase": "Fight",
+            "side": "own",
+            "timing": "end",
+            "optional": true,
+            "requiresThisUnitNotBattleShocked": true
+          },
+          "roll": {
+            "die": "D6",
+            "thisUnitBattleShockedOn": 1
+          },
+          "target": {
+            "count": 1,
+            "side": "enemy",
+            "visible": true,
+            "withinInchesOfThisUnit": 18,
+            "keywordsAny": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "excludedKeyword": "TITANIC"
+          },
+          "effect": {
+            "status": "ensnared",
+            "until": "start of your next turn",
+            "moveCharacteristicReductionInches": 2,
+            "cannotBePinned": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

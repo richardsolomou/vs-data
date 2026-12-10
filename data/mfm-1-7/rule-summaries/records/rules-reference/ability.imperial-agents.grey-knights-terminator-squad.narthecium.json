@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.grey-knights-terminator-squad.narthecium",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Grey Knights Terminator Squad",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), a destroyed model of the bearer's unit, other than one of its **CHARACTERS**, can return to it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "trigger": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "during"
+          },
+          "effect": {
+            "recipient": "bearer-unit",
+            "count": 1,
+            "countMode": "exact",
+            "excludedKeywords": [
+              "CHARACTER"
+            ],
+            "kind": "return-destroyed-models"
+          },
+          "optional": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "imperial-agents.grey-knights-terminator-squad.narthecium"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-tyranids.errata.surprise-assault-stratagem",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Tyranids",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "tyranids.vanguard-onslaught.surprise-assault"
+      }
+    ],
+    "summary": "Errata rewriting [Surprise Assault](vsdata:ability/tyranids.vanguard-onslaught.surprise-assault). Use it in your Shooting phase or in the Fight phase, immediately after one of your **VANGUARD INVADER** units has picked its targets:\n\n- Pick an enemy unit that is a target of 1 or more of its attacks; that enemy unit takes a Battle-shock test.\n- Until the phase ends, attacks by the **VANGUARD INVADER** unit's models against that enemy unit get +1 to their **Hit rolls**.\n- If the test was failed, those attacks also get +1 to their **Wound rolls**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "9a6eb350-d410-4199-a8a8-ea6b726e18ac",
+            "resolvedTargets": [
+              {
+                "kind": "stratagem",
+                "id": "b0649b40-f441-5e19-b425-1c10a320927d",
+                "qid": "ability:tyranids.vanguard-onslaught.surprise-assault",
+                "basis": "owner-scoped-card-identity"
+              }
+            ],
+            "typedMechanics": {
+              "when": {
+                "phases": [
+                  "own-shooting",
+                  "fight"
+                ],
+                "timing": "just-after-friendly-vanguard-invader-chooses-attack-targets"
+              },
+              "target": "triggering-vanguard-invader-unit",
+              "effect": {
+                "chooseEnemyFromAttackTargets": 1,
+                "test": "battle-shock",
+                "hitRollModifier": 1,
+                "woundRollModifierIfTestFails": 1,
+                "attackScope": "chosen-unit-models-attacking-chosen-enemy",
+                "duration": "phase-end"
+              },
+              "kind": "replace-stratagem-fields"
+            }
+          }
+        }
+      }
+    }
+  }
+}

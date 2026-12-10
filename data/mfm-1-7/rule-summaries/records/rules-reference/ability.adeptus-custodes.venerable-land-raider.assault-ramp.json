@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.venerable-land-raider.assault-ramp",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Venerable Land Raider",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), after this unit finishes a [normal move](vsdata:core-rule/normal-move), units aboard it can [disembark](vsdata:core-rule/disembarking) with an [assault disembark move](vsdata:core-rule/assault-disembark-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "assault-disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "name": "Assault Ramp",
+            "when": {
+              "turn": "own",
+              "phase": "movement",
+              "trigger": "this-model-ends-normal-move"
+            },
+            "appliesTo": "units-embarked-within-this-model",
+            "permits": "assault disembark move"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.serberys-raiders.tactica-obliqua",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Serberys Raiders",
+    "summary": "During [your opponent's Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit finishes a move up to 8\" from this unit while this unit is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, this unit can make one of these moves:\n\n- a [Normal move](vsdata:core-rule/normal-move) up to D6\"\n- a Normal move up to 6\", and every model in the unit has to end it wholly within 6\" of an **ADEPTUS MECHANICUS BATTLELINE** unit of yours",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Serberys Raiders",
+          "trigger": {
+            "phase": "movement",
+            "turn": "opponent",
+            "event": "enemy-unit-ends-move-within",
+            "withinInches": 8
+          },
+          "condition": {
+            "notWithinEngagementRange": true
+          },
+          "optional": true,
+          "chooseOne": [
+            {
+              "kind": "normal-move",
+              "maxDistance": "D6",
+              "diceSides": 6
+            },
+            {
+              "kind": "normal-move",
+              "maxInches": 6,
+              "requires": {
+                "allModelsEndWhollyWithinInches": 6,
+                "of": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "ADEPTUS MECHANICUS",
+                    "BATTLELINE"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

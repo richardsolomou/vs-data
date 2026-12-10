@@ -1,0 +1,226 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.green-tide.ferocious-show-off",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Green Tide",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.green-tide"
+    },
+    "summary": "Bearer: an **ORKS INFANTRY** model.\n\nThe bearer's melee attacks get +1 A, or +2 A instead if the bearer's unit has 11+ models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "ORKS"
+                ]
+              }
+            ]
+          }
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "+1 A",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "+2 A",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "+1 A",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "+2 A",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 1,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          },
+          "optionSummaries": {
+            "+1 A": "The bearer's melee attacks get +1 A.",
+            "+2 A": "With 11 or more models in its unit, the bearer's melee attacks get +2 A instead."
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer melee attacks",
+              "characteristic": "A",
+              "base": 1,
+              "replacement": 2,
+              "condition": {
+                "subject": "bearer unit model count",
+                "minimum": 11
+              },
+              "kind": "modify-characteristic-by-branch"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.designation-force.close-range-detection",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Designation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.designation-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.",
+      "target": "A **SCOUT SENTINEL** or **ASTRA MILITARUM INFANTRY** unit of yours.",
+      "effect": "While up to 6\" from the unit, every [visible](vsdata:core-rule/visibility) enemy unit gets +3\" **detection range**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.\n\n**Target:** A **SCOUT SENTINEL** or **ASTRA MILITARUM INFANTRY** unit of yours.\n\n**Effect:** While up to 6\" from the unit, every [visible](vsdata:core-rule/visibility) enemy unit gets +3\" **detection range**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Designation Force",
+          "type": null,
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAnyOf": [
+              [
+                "SCOUT SENTINEL"
+              ],
+              [
+                "ASTRA MILITARUM",
+                "INFANTRY"
+              ]
+            ]
+          },
+          "effects": [
+            {
+              "subject": "each-visible-enemy-unit",
+              "while": {
+                "withinInches": 6,
+                "of": "target-unit"
+              },
+              "detectionRange": {
+                "addInches": 3
+              }
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

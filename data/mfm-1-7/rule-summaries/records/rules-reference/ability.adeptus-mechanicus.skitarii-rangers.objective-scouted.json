@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.skitarii-rangers.objective-scouted",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Skitarii Rangers",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if you control an [objective marker](vsdata:core-rule/objectives) that this unit is in range of, it stays under your control until, as a phase ends, the [Level of Control](vsdata:core-rule/level-of-control) your opponent has over it exceeds yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Skitarii Rangers",
+          "trigger": {
+            "timing": "end-of-own-command-phase"
+          },
+          "condition": {
+            "withinRangeOfControlledObjective": true
+          },
+          "effects": [
+            {
+              "kind": "sticky-objective",
+              "endsWhen": "end-of-a-phase-where-opponent-level-of-control-exceeds-yours"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

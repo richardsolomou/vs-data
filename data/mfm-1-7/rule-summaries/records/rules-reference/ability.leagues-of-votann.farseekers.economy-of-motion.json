@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.farseekers.economy-of-motion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Leagues of Votann Faction Pack: Version 1.2",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Farseekers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.farseekers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit finishes a move up to 8\" from one of your **[unengaged](vsdata:core-rule/engagement-range)** **PIONEERS** units.",
+      "target": "That **PIONEERS** unit.",
+      "effect": "The unit can move up to D3+3\" as a **[normal move](vsdata:core-rule/normal-move)**."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit finishes a move up to 8\" from one of your **[unengaged](vsdata:core-rule/engagement-range)** **PIONEERS** units.\n\n**Target:** That **PIONEERS** unit.\n\n**Effect:** The unit can move up to D3+3\" as a **[normal move](vsdata:core-rule/normal-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Leagues of Votann Faction Pack: Version 1.2",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "PIONEERS"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Farseekers",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement"
+            }
+          ],
+          "trigger": {
+            "event": "enemy-unit-ends-move",
+            "withinInches": 8,
+            "of": "target"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "PIONEERS"
+            ],
+            "unengaged": true
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maximumInches": {
+                "dice": "D3",
+                "add": 3
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthguard-covenant.avatars-of-the-ancestors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Hearthguard Covenant",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthguard-covenant"
+    },
+    "summary": "Ranged attacks by your **KÂHL**, **EINHYR CHAMPION**, **EINHYR HEARTHGUARD** and **ÛTHAR THE DESTINED** units against a unit up to 9\" from them can re-roll 1s to [Wound](vsdata:core-rule/wound-rolls).\n\nCarrying the **HEARTHGUARD** tag, this **detachment** cannot be taken alongside any other **HEARTHGUARD** **detachment**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "KÂHL"
+                ],
+                [
+                  "EINHYR CHAMPION"
+                ],
+                [
+                  "EINHYR HEARTHGUARD"
+                ],
+                [
+                  "ÛTHAR THE DESTINED"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-within",
+                      "inches": 9
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "KÂHL",
+                        "EINHYR CHAMPION",
+                        "EINHYR HEARTHGUARD",
+                        "ÛTHAR THE DESTINED"
+                      ]
+                    },
+                    {
+                      "kind": "target-within",
+                      "inches": 9
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "KÂHL"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "EINHYR CHAMPION"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "EINHYR HEARTHGUARD"
+                },
+                "yes": 5,
+                "no": 6
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "ÛTHAR THE DESTINED"
+                },
+                "yes": 7,
+                "no": 8
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachment": "Hearthguard Covenant",
+          "appliesTo": {
+            "side": "friendly",
+            "keywordsAny": [
+              "KÂHL",
+              "EINHYR CHAMPION",
+              "EINHYR HEARTHGUARD",
+              "ÛTHAR THE DESTINED"
+            ]
+          },
+          "effect": {
+            "attacks": "ranged",
+            "condition": {
+              "targetWithinInches": 9
+            },
+            "reRoll": "wound",
+            "which": "value",
+            "value": 1
+          },
+          "detachmentTag": "HEARTHGUARD",
+          "exclusiveWithTag": "HEARTHGUARD"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "charge-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "11. Charge Phase",
+    "ruleNumber": "11.04",
+    "order": 158,
+    "anchor": "11.04",
+    "summary": "A unit that has **declared a charge** in this phase can move up to its **charge roll**, following the [Moving rules](vsdata:core-rule/moving) (03):\n\n1. Before moving, pick 1 or more enemy units within 12\" and within that distance; each is a charge target until the move ends.\n2. While moving, each model must end closer to at least 1 charge target and, where it can, within 1\" of one and **engaged** with one.\n3. After moving, the unit has to be [engaged](vsdata:core-rule/engagement-range) with every charge target and with no other enemy unit, and its models have **[Fights First](vsdata:core-ability/fights-first)** until the turn ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "move-type",
+          "phase": "charge",
+          "chosenIn": "11.02",
+          "eligibility": {
+            "all": [
+              "declared-charge-this-phase"
+            ]
+          },
+          "maximumDistance": "charge-roll",
+          "effect": {
+            "action": "move",
+            "procedure": "03.00"
+          },
+          "beforeMoving": {
+            "selectChargeTargets": {
+              "count": {
+                "min": 1
+              },
+              "of": "enemy-units",
+              "within": [
+                {
+                  "inches": 12,
+                  "of": "your-unit"
+                },
+                {
+                  "distance": "maximum-distance",
+                  "of": "your-unit"
+                }
+              ],
+              "lasts": "until-end-of-this-move"
+            }
+          },
+          "whileMoving": [
+            {
+              "order": 1,
+              "each": "model",
+              "must": "end-move-closer-to-at-least-one-charge-target",
+              "ifAble": false
+            },
+            {
+              "order": 2,
+              "each": "model",
+              "must": "end-move-within-1-inch-of-at-least-one-charge-target",
+              "ifAble": true
+            },
+            {
+              "order": 3,
+              "each": "model",
+              "must": "end-move-engaged-with-at-least-one-charge-target",
+              "ifAble": true
+            }
+          ],
+          "afterMoving": {
+            "mustBeEngagedWith": "all-charge-targets",
+            "mustNotBeEngagedWith": "enemy-units-that-are-not-charge-targets",
+            "grants": {
+              "ability": "Fights First",
+              "to": "each-model-in-unit",
+              "until": "end-of-turn",
+              "ruleNumber": "24.13"
+            }
+          },
+          "failureOutcomeStatedHere": false
+        }
+      }
+    }
+  }
+}

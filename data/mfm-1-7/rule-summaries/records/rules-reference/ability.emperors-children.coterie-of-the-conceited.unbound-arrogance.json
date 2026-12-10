@@ -1,0 +1,149 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.coterie-of-the-conceited.unbound-arrogance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Coterie of the Conceited",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.coterie-of-the-conceited"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **EMPEROR’S CHILDREN** units **destroys** an enemy unit.",
+      "target": "That same **EMPEROR’S CHILDREN** unit.",
+      "effect": "Your [pledge](vsdata:ability/emperors-children.coterie-of-the-conceited.pledges-to-the-dark-prince) to Slaanesh goes up by 1.",
+      "restrictions": "Once per battle round."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **EMPEROR’S CHILDREN** units **destroys** an enemy unit.\n\n**Target:** That same **EMPEROR’S CHILDREN** unit.\n\n**Effect:** Your [pledge](vsdata:ability/emperors-children.coterie-of-the-conceited.pledges-to-the-dark-prince) to Slaanesh goes up by 1.\n\n**Restrictions:** Once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-friendly-unit-destroys-enemy-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "binding": "destroying-unit"
+          },
+          "effects": [
+            {
+              "action": "modify-resource",
+              "pool": "pledge",
+              "owner": "your-army",
+              "operation": "add",
+              "amount": 1,
+              "eligibleAtZero": true
+            }
+          ],
+          "restrictions": [
+            {
+              "action": "limit-stratagem-use",
+              "uses": 1,
+              "per": "battle-round"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "emperors-children.coterie-of-the-conceited.pledges-to-the-dark-prince"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

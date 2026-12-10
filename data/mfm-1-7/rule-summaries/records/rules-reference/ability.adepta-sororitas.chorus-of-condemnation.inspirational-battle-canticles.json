@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.chorus-of-condemnation.inspirational-battle-canticles",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Chorus of Condemnation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.chorus-of-condemnation"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Command phase](vsdata:core-rule/command-phase), as it begins.",
+      "target": "An **ADEPTA SORORITAS INFANTRY FLY** or **EXORCIST** unit of yours.",
+      "effect": "Pick a **[battle-shocked](vsdata:core-rule/battle-shock)** **ADEPTA SORORITAS** unit of yours up to 6\" from the unit. It stops being battle-shocked."
+    },
+    "summary": "**When:** [Either player's Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** An **ADEPTA SORORITAS INFANTRY FLY** or **EXORCIST** unit of yours.\n\n**Effect:** Pick a **[battle-shocked](vsdata:core-rule/battle-shock)** **ADEPTA SORORITAS** unit of yours up to 6\" from the unit. It stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS",
+              "INFANTRY",
+              "FLY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Chorus of Condemnation",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "either",
+                "step": "start-of-phase"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "alternatives": [
+              {
+                "keywordsAll": [
+                  "ADEPTA SORORITAS",
+                  "INFANTRY",
+                  "FLY"
+                ]
+              },
+              {
+                "keywordsAll": [
+                  "EXORCIST"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "clear-battle-shock",
+              "selection": {
+                "count": 1,
+                "side": "friendly",
+                "keywordsAll": [
+                  "ADEPTA SORORITAS"
+                ],
+                "battleShocked": true,
+                "withinInches": 6,
+                "of": "target"
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

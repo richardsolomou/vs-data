@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.lions-of-the-emperor.fury-of-the-emperor",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lions of the Emperor",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.lions-of-the-emperor"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), as one of your **ADEPTUS CUSTODES TERMINATOR** units that arrived by an [ingress move](vsdata:core-rule/ingress-move) earlier in the turn is picked to declare a charge.",
+      "target": "That unit.",
+      "effect": "The unit gets +2 to its [Charge rolls](vsdata:core-rule/charge-step)."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), as one of your **ADEPTUS CUSTODES TERMINATOR** units that arrived by an [ingress move](vsdata:core-rule/ingress-move) earlier in the turn is picked to declare a charge.\n\n**Target:** That unit.\n\n**Effect:** The unit gets +2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES",
+              "TERMINATOR"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Lions of the Emperor",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "charge"
+            }
+          ],
+          "trigger": "a friendly unit is selected to declare a charge",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES",
+              "TERMINATOR"
+            ],
+            "madeIngressMoveThisTurn": true,
+            "is": "the unit declaring the charge"
+          },
+          "effects": [
+            {
+              "roll": "charge",
+              "delta": 2
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null
+      }
+    }
+  }
+}

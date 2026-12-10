@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-chaos-space-marines.errata.vashtorr-the-arkifane",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Chaos Space Marines",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "chaos-space-marines.vashtorr-the-arkifane"
+      }
+    ],
+    "summary": "The errata changes **Vashtorr the Arkifane** as follows:\n\n- New ability, [Indentured Daemon Engines](vsdata:ability/chaos-space-marines.vashtorr-the-arkifane.indentured-daemon-engines): this model has **[Lone Operative](vsdata:core-ability/lone-operative)** while at least 1 **DAEMON VEHICLE** unit of yours is no more than 3\" from it.\n- [Reorder Reality](vsdata:ability/chaos-space-marines.vashtorr-the-arkifane.reorder-reality): when an enemy unit no more than 18\" away targets this model, its attacks get -1 to the **Hit roll** and its ranged weapons gain **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)** until the end of the phase.\n- [Unholy Mechanisms](vsdata:ability/chaos-space-marines.vashtorr-the-arkifane.unholy-mechanisms): friendly **DAEMON VEHICLE** units no more than 6\" from this model get +2 Strength on their models' weapons.\n\nBoth profiles of Vashtorr's hammer are melee, WS 2+, with **[[ANTI-VEHICLE 4+]](vsdata:weapon-ability/anti)** and **[[DEVASTATING WOUNDS]](vsdata:weapon-ability/devastating-wounds)**:\n\n- **Vashtorr’s hammer – strike**: 6 attacks, Strength 14, AP -3, Damage 3\n- **Vashtorr’s hammer – sweep**: 12 attacks, Strength 8, AP -1, Damage 2",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1b005241-163d-4acc-a924-247912c8f99b",
+            "typedMechanics": {
+              "abilities": {
+                "indenturedDaemonEngines": {
+                  "withinInches": 3,
+                  "trigger": "friendly-daemon-vehicle-unit",
+                  "grant": "lone-operative"
+                },
+                "reorderReality": {
+                  "trigger": "enemy-unit-targets-vashtorr",
+                  "withinInches": 18,
+                  "hitRollModifier": {
+                    "operation": "subtract",
+                    "amount": 1
+                  },
+                  "enemyRangedWeaponsGain": "hazardous",
+                  "keywordExpiry": "end-of-phase"
+                },
+                "unholyMechanisms": {
+                  "recipient": "models-of-friendly-daemon-vehicle-unit",
+                  "withinInches": 6,
+                  "allEquippedWeaponsStrengthModifier": 2
+                }
+              },
+              "weaponProfiles": [
+                {
+                  "mode": "strike",
+                  "attacks": 6,
+                  "strength": 14,
+                  "ap": -3,
+                  "damage": 3
+                },
+                {
+                  "mode": "sweep",
+                  "attacks": 12,
+                  "strength": 8,
+                  "ap": -1,
+                  "damage": 2
+                }
+              ],
+              "bothWeaponProfiles": {
+                "range": "melee",
+                "skill": "2+",
+                "keywords": [
+                  {
+                    "kind": "anti-vehicle",
+                    "threshold": "4+"
+                  },
+                  {
+                    "kind": "devastating-wounds"
+                  }
+                ]
+              },
+              "kind": "replace-datasheet-fields"
+            }
+          }
+        }
+      }
+    }
+  }
+}

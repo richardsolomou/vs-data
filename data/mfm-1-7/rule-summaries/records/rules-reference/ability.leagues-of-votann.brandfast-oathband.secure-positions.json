@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brandfast-oathband.secure-positions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brandfast Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.brandfast-oathband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase of your turn, as it ends.",
+      "target": "A **LEAGUES OF VOTANN TRANSPORT** unit of yours.",
+      "effect": "A **LEAGUES OF VOTANN** unit that is embarked within the **TRANSPORT** can [disembark](vsdata:core-rule/disembarking), placing its models wholly within 6\" of the **TRANSPORT**, anywhere on the battlefield. It cannot declare a charge this turn, but is otherwise free to act as usual."
+    },
+    "summary": "**When:** Any phase of your turn, as it ends.\n\n**Target:** A **LEAGUES OF VOTANN TRANSPORT** unit of yours.\n\n**Effect:** A **LEAGUES OF VOTANN** unit that is embarked within the **TRANSPORT** can [disembark](vsdata:core-rule/disembarking), placing its models wholly within 6\" of the **TRANSPORT**, anywhere on the battlefield. It cannot declare a charge this turn, but is otherwise free to act as usual.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN",
+              "TRANSPORT"
+            ]
+          }
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "charge",
+              "command",
+              "fight",
+              "movement",
+              "shooting"
+            ],
+            "event": "phase-end"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "LEAGUES OF VOTANN TRANSPORT"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "disembark",
+              "subject": "one-embarked-unit",
+              "keywords": [
+                "LEAGUES OF VOTANN"
+              ],
+              "optional": true,
+              "setup": {
+                "where": "battlefield",
+                "whollyWithinInches": 6,
+                "from": "selected-transport"
+              }
+            },
+            {
+              "kind": "prevent-charge-declaration",
+              "subject": "disembarked-unit",
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

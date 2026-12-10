@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthguard-covenant.materialisation-matrices",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Leagues of Votann Faction Pack: Version 1.2",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hearthguard Covenant",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthguard-covenant"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **EINHYR HEARTHGUARD** units with **[Deep Strike](vsdata:core-ability/deep-strike)** is picked for an **[ingress move](vsdata:core-rule/ingress-move)**.",
+      "target": "That **EINHYR HEARTHGUARD** unit.",
+      "effect": "You can place the unit anywhere on the battlefield over 6\" horizontally from every enemy unit, even inside the deployment zone of your opponent. It cannot declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **EINHYR HEARTHGUARD** units with **[Deep Strike](vsdata:core-ability/deep-strike)** is picked for an **[ingress move](vsdata:core-rule/ingress-move)**.\n\n**Target:** That **EINHYR HEARTHGUARD** unit.\n\n**Effect:** You can place the unit anywhere on the battlefield over 6\" horizontally from every enemy unit, even inside the deployment zone of your opponent. It cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Leagues of Votann Faction Pack: Version 1.2",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_leagues_of_votann-os3nsdjlao-buac8a7pzn.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EINHYR HEARTHGUARD"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "window": [
+            "your Movement phase",
+            "when selected for a Deep Strike Ingress Move"
+          ],
+          "target": {
+            "unit": "EINHYR HEARTHGUARD",
+            "binding": "arriving unit"
+          },
+          "effect": {
+            "setup": {
+              "anywhereOnBattlefield": true,
+              "includesOpponentDeploymentZone": true,
+              "horizontalEnemyDistanceStrictlyGreaterThanInches": 6
+            },
+            "cannotDeclareCharge": true,
+            "chargeRestrictionExpiry": "turn end"
+          },
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

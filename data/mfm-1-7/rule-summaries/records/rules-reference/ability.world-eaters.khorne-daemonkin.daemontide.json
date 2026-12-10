@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.khorne-daemonkin.daemontide",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Khorne Daemonkin",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.khorne-daemonkin"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **WORLD EATERS** unit of yours.",
+      "effect": "Pick a **BLOOD LEGIONS** unit of yours up to 6\" from the unit. Return one of these sets of destroyed models to it, with full wounds:\n\n- up to D6 **INFANTRY** models\n- up to D3 **BEAST** models\n- a **MOUNTED** model",
+      "restrictions": "Destroyed **CHARACTER** models cannot come back to **Attached units** this way."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **WORLD EATERS** unit of yours.\n\n**Effect:** Pick a **BLOOD LEGIONS** unit of yours up to 6\" from the unit. Return one of these sets of destroyed models to it, with full wounds:\n\n- up to D6 **INFANTRY** models\n- up to D3 **BEAST** models\n- a **MOUNTED** model\n\n**Restrictions:** Destroyed **CHARACTER** models cannot come back to **Attached units** this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WORLD EATERS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "command"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "WORLD EATERS"
+            ],
+            "additional": {
+              "owner": "your-army",
+              "count": 1,
+              "keywords": [
+                "BLOOD LEGIONS"
+              ],
+              "rangeInches": 6,
+              "from": "selected-unit"
+            }
+          },
+          "effects": [
+            {
+              "kind": "return-destroyed-models",
+              "subject": "chosen-blood-legions-unit",
+              "fullWounds": true,
+              "options": [
+                {
+                  "keyword": "MOUNTED",
+                  "maximum": 1
+                },
+                {
+                  "keyword": "BEAST",
+                  "maximum": "D3"
+                },
+                {
+                  "keyword": "INFANTRY",
+                  "maximum": "D6"
+                }
+              ]
+            }
+          ],
+          "restrictions": {
+            "excludeDestroyedAttachedCharacterModels": true
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

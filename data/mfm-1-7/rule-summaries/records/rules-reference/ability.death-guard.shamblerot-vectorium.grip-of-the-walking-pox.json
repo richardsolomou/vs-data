@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.shamblerot-vectorium.grip-of-the-walking-pox",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Shamblerot Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.shamblerot-vectorium"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **POXWALKERS** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "Once the attacking unit finishes fighting, roll a D6 for every model of the unit that those attacks **destroyed**. The attacking unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 6. If the unit is still not destroyed once the attacking unit finishes fighting, enemy models this Stratagem destroys count, for **Curse of the Walking Pox**, as destroyed by attacks from models in the unit."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **POXWALKERS** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** Once the attacking unit finishes fighting, roll a D6 for every model of the unit that those attacks **destroyed**. The attacking unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 6. If the unit is still not destroyed once the attacking unit finishes fighting, enemy models this Stratagem destroys count, for **Curse of the Walking Pox**, as destroyed by attacks from models in the unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "POXWALKERS"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "event": "enemy-unit-selected-fight-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "POXWALKERS"
+            ],
+            "targetedBy": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "mortal-wounds",
+              "subject": "triggering-enemy-unit",
+              "after": "triggering-unit-resolves-attacks",
+              "dicePer": "selected-unit-model-destroyed-by-triggering-attacks",
+              "roll": {
+                "dice": "D6",
+                "equals": 6
+              },
+              "amountPerSuccess": 1
+            },
+            {
+              "kind": "attribute-casualties",
+              "subject": "enemy-models-destroyed-by-these-mortal-wounds",
+              "attributedTo": "selected-unit-attacks",
+              "scope": "curse-of-the-walking-pox",
+              "condition": "selected-unit-survives"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

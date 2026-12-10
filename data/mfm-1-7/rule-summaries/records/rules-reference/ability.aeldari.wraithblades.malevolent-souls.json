@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.wraithblades.malevolent-souls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Wraithblades",
+    "summary": "Whenever a melee attack **destroys** a model of this unit that has yet to fight in the phase, roll a D6. On a 3+, leave it on the battlefield: once the attacking unit finishes its attacks, the model can fight, and is then removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "trigger": "model-destroyed-by-melee-attack-before-it-fought-this-phase",
+            "effects": [
+              {
+                "roll": "D6",
+                "threshold": "3+",
+                "onSuccess": {
+                  "remainsInPlay": true,
+                  "fightsAfter": "attacking-unit-finishes-attacks",
+                  "thenRemoved": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

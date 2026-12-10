@@ -1,0 +1,229 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kauyon.a-tempting-trap",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kauyon",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kauyon"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **T'AU EMPIRE** unit of yours that has yet to be **selected to shoot** in the phase. On this Stratagem's first use, also pick an [objective marker](vsdata:core-rule/objectives) outside the deployment zone of your opponent to be your Trap objective marker for the rest of the battle.",
+      "effect": "Ranged attacks by the unit's models against an enemy unit in range of the Trap objective marker get +1 to [Wound](vsdata:core-rule/wound-rolls) for the rest of the phase.",
+      "restrictions": "This Stratagem cannot be used in battle rounds 1 and 2."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **T'AU EMPIRE** unit of yours that has yet to be **selected to shoot** in the phase. On this Stratagem's first use, also pick an [objective marker](vsdata:core-rule/objectives) outside the deployment zone of your opponent to be your Trap objective marker for the rest of the battle.\n\n**Effect:** Ranged attacks by the unit's models against an enemy unit in range of the Trap objective marker get +1 to [Wound](vsdata:core-rule/wound-rolls) for the rest of the phase.\n\n**Restrictions:** This Stratagem cannot be used in battle rounds 1 and 2.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "T’AU EMPIRE"
+            ],
+            "conditions": [
+              "not-selected-to-shoot"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "T'AU EMPIRE"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Target on the trap objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "T’AU EMPIRE"
+            ],
+            "eligibility": "not-yet-selected-to-shoot"
+          },
+          "effects": [
+            {
+              "action": "select-persistent-objective",
+              "actor": "you",
+              "recipient": "trap-objective-marker",
+              "count": 1,
+              "condition": "first-use-of-this-stratagem",
+              "exclude": "opponents-deployment-zone",
+              "duration": {
+                "until": "battle-end"
+              }
+            },
+            {
+              "action": "modify-roll",
+              "actor": "models-in-target-unit",
+              "roll": "wound",
+              "operation": "add",
+              "amount": 1,
+              "attackType": "ranged",
+              "condition": "attacked-unit-within-range-of-trap-objective",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ],
+          "restrictions": {
+            "excludedBattleRounds": [
+              1,
+              2
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

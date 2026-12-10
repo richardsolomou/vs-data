@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "lone-operative",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "24. Core Abilities",
+    "ruleNumber": "24.24",
+    "order": 282,
+    "anchor": "24.24",
+    "summary": "Outside an **[Attached unit](vsdata:core-rule/attached-units)**, this unit can't be seen by enemy models more than 12″ away, and an **[[INDIRECT FIRE]](vsdata:weapon-ability/indirect-fire)** weapon can target it only from within 12″. **[Lone Operative X″](vsdata:core-ability/lone-operative)** uses X″ instead of 12″.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "lone-operative-targeting",
+          "base": {
+            "defaultInches": 12,
+            "override": "specified-ability-value-inches",
+            "rangeMeasurement": "attacking-model-to-unit",
+            "beyondRange": {
+              "visibleToAttacker": false,
+              "indirectFireTargetAllowed": false
+            }
+          },
+          "attached": {
+            "baseRestrictionExcepted": true,
+            "protectionRequires": "all-models-have-ability",
+            "differentValues": "maximum-applied-to-whole-unit",
+            "reactivation": {
+              "condition": "below-starting-strength-and-all-remaining-models-have-ability",
+              "timing": "immediate"
+            }
+          },
+          "examples": [
+            {
+              "bodyguardRangeInches": 15,
+              "attachedUnitUsesRangeInches": 15,
+              "requiresAllModels": true
+            },
+            {
+              "leaderHasAbility": true,
+              "bodyguardHasAbility": false,
+              "reactivation": "bodyguard-destroyed-and-all-survivors-eligible"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

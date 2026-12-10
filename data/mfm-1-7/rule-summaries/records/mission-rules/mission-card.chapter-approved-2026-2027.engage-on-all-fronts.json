@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-card",
+  "id": "chapter-approved-2026-2027.engage-on-all-fronts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "summary": "A quarter counts towards your **presence** if it fully contains a friendly unit outside the battlefield centre’s 6\" radius. Ignore **[AIRCRAFT](vsdata:core-rule/aircraft)**. A **battle‑shocked** unit also fails to qualify.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "definition": {
+            "term": "presence",
+            "recipient": "acting-player",
+            "scope": "per-table-quarter",
+            "selector": {
+              "kind": "unit",
+              "side": "friendly",
+              "minimum": 1,
+              "exclude": [
+                "AIRCRAFT",
+                "battle‑shocked"
+              ],
+              "position": [
+                {
+                  "relation": "wholly-within",
+                  "area": "evaluated-table-quarter"
+                },
+                {
+                  "relation": "not-within",
+                  "inches": 6,
+                  "of": "battlefield-centre"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

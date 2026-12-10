@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.steel-hammer.assault-hatches",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Steel Hammer",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.steel-hammer"
+    },
+    "summary": "Bearer: an **ASTRA MILITARUM TITANIC CHARACTER TRANSPORT** model.\n\nAfter the bearer finishes a [normal move](vsdata:core-rule/normal-move), any unit that [disembarks](vsdata:core-rule/disembarking) from it can still [declare a charge](vsdata:core-rule/charge-move) in that turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TITANIC",
+                  "TRANSPORT"
+                ],
+                "factionKeywords": [
+                  "ASTRA MILITARUM"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Steel Hammer",
+            "pointsCost": 25,
+            "eligibility": {
+              "scope": "model",
+              "keywordsAll": [
+                "ASTRA MILITARUM",
+                "TITANIC",
+                "CHARACTER",
+                "TRANSPORT"
+              ]
+            },
+            "effects": [
+              {
+                "trigger": "unit-disembarks-from-bearer-after-bearer-made-normal-move",
+                "effect": {
+                  "stillEligibleToDeclareCharge": "this-turn"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.commander-shadowsun.command-link-drone-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Commander Shadowsun",
+    "summary": "**Aura (6\")**: whenever you target one of your **T'AU EMPIRE** units in range with a [Stratagem](vsdata:core-rule/stratagems), roll a D6, and gain 1CP on a 5+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "role": "named-aura",
+          "source": "wargear-bearer",
+          "area": {
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 6,
+            "origin": "bearer",
+            "candidate": {
+              "entity": "unit",
+              "side": "friendly",
+              "requireAllKeywords": [
+                "T’AU EMPIRE"
+              ],
+              "excludeAnyKeywords": []
+            }
+          },
+          "trigger": {
+            "event": "stratagem-target-selected",
+            "actor": "controlling-player",
+            "target": "eligible-unit"
+          },
+          "effect": {
+            "amount": 1,
+            "recipient": "controlling-player",
+            "test": {
+              "dice": {
+                "count": 1,
+                "sides": 6,
+                "additive": 0
+              },
+              "minimum": 5
+            },
+            "kind": "gain-command-points"
+          }
+        },
+        "cpGain": {
+          "unresolved": "The CP follows an event, not a moment of the battle."
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "tau-empire.commander-shadowsun.command-link-drone-aura"
+      }
+    ]
+  }
+}

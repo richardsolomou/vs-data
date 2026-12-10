@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.explorator-maniple.cached-acquisition",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Explorator Maniple",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.explorator-maniple"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "An **ADEPTUS MECHANICUS** unit of yours that has only now been **destroyed** while in range of one of the [objective markers](vsdata:core-rule/objectives) you controlled. It can be targeted although it is **destroyed**.",
+      "effect": "That objective marker stays under your control until, as a phase ends, the [Level of Control](vsdata:core-rule/level-of-control) your opponent has over it is higher than yours."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** An **ADEPTUS MECHANICUS** unit of yours that has only now been **destroyed** while in range of one of the [objective markers](vsdata:core-rule/objectives) you controlled. It can be targeted although it is **destroyed**.\n\n**Effect:** That objective marker stays under your control until, as a phase ends, the [Level of Control](vsdata:core-rule/level-of-control) your opponent has over it is higher than yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS MECHANICUS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "detachment": "Explorator Maniple",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS MECHANICUS"
+            ],
+            "condition": "just-destroyed-within-range-of-objective-you-controlled",
+            "targetableWhileDestroyed": true
+          },
+          "effects": [
+            {
+              "kind": "sticky-objective",
+              "objective": "that-objective-marker",
+              "endsWhen": "end-of-a-phase-where-opponent-level-of-control-exceeds-yours"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brokhyr-iron-master.brokhyr-guild-support",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Brôkhyr Iron-master",
+    "summary": "While this unit is up to 3\" from one or more **LEAGUES OF VOTANN VEHICLE** or **IRONKIN STEELJACKS** units of yours, it gets **[Lone Operative](vsdata:core-ability/lone-operative)**, unless it is an [Attached unit](vsdata:core-rule/attached-units).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Lone Operative",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "datasheet": "Brôkhyr Iron-master",
+          "condition": {
+            "friendlyUnitWithinInches": 3,
+            "keywordsAny": [
+              [
+                "LEAGUES OF VOTANN",
+                "VEHICLE"
+              ],
+              [
+                "IRONKIN STEELJACKS"
+              ]
+            ],
+            "unitNotAttached": true
+          },
+          "effect": {
+            "gainAbility": "Lone Operative"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          },
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          }
+        ]
+      }
+    }
+  }
+}

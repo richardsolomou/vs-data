@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "shoot-step",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "10. Shooting Phase",
+    "ruleNumber": "10.02",
+    "order": 147,
+    "anchor": "10.02",
+    "summary": "The active player resolves shooting 1 unit at a time, with whichever eligible units they choose. A unit qualifies if it has not been picked to shoot yet in this phase and is on the battlefield. For each unit:\n\n1. Pick it; it is now **selected to shoot**.\n2. Choose a shooting type it is eligible for and resolve it: [Normal](vsdata:core-rule/normal-shooting), [Assault](vsdata:core-rule/assault-shooting), [Close-Quarters](vsdata:core-rule/close-quarters-shooting), [Indirect](vsdata:core-rule/indirect-shooting) or one from another rule.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "phase-step",
+          "phase": "shooting",
+          "actor": "active-player",
+          "loop": {
+            "unitsAtATime": 1,
+            "until": "all-chosen-units-selected-and-attacks-resolved",
+            "optionalPerUnit": true
+          },
+          "eligibility": {
+            "all": [
+              "on-battlefield",
+              "not-already-selected-to-shoot-this-phase"
+            ]
+          },
+          "subSteps": [
+            {
+              "order": 1,
+              "name": "Select Unit",
+              "select": {
+                "count": 1,
+                "side": "friendly",
+                "constraint": "eligible-to-shoot"
+              },
+              "setsState": "selected-to-shoot"
+            },
+            {
+              "order": 2,
+              "name": "Select Shooting Type",
+              "choose": {
+                "count": 1,
+                "constraint": "unit-eligible"
+              },
+              "then": "resolve"
+            }
+          ],
+          "shootingTypes": {
+            "listed": [
+              "10.04",
+              "10.05",
+              "10.06",
+              "10.07"
+            ],
+            "exhaustive": false
+          },
+          "noSkip": {
+            "allUnitsSelected": false
+          }
+        }
+      }
+    }
+  }
+}

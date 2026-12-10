@@ -1,0 +1,924 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.warpbane-task-force.hallowed-ground",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Warpbane Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.warpbane-task-force"
+    },
+    "summary": "Your Hallowed Ground covers:\n\n- your deployment zone, always\n- the area up to 6\" from your **PURIFIER SQUAD** units\n- No Man's Land for a phase, if half or more of the objectives in it are under your control as that phase begins\n- the enemy deployment zone for a phase, if half or more of the objectives in it are under your control as that phase begins\n\nYour **GREY KNIGHTS** units can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) with their melee attacks and with ranged attacks against **visible** targets. A **PURIFIER SQUAD** unit, or a unit wholly inside your Hallowed Ground, can re-roll its Hit rolls instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "GREY KNIGHTS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "PURIFIER SQUAD"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "PURIFIER SQUAD"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "PURIFIER SQUAD"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "GREY KNIGHTS"
+                      ]
+                    },
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "GREY KNIGHTS"
+                },
+                "yes": 1,
+                "no": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "PURIFIER SQUAD"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "GREY KNIGHTS"
+                },
+                "yes": 1,
+                "no": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "PURIFIER SQUAD"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 4
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "GREY KNIGHTS"
+                },
+                "yes": 1,
+                "no": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "PURIFIER SQUAD"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 7
+              },
+              {
+                "reading": 8
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 9
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "behavior": "passive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "named-region-state",
+            "target": {
+              "owner": "friendly"
+            },
+            "modifier": {
+              "region_ref": {
+                "region_id": "hallowed-ground",
+                "owner_faction": "grey-knights"
+              },
+              "producer": {
+                "region_ref": {
+                  "region_id": "hallowed-ground",
+                  "owner_faction": "grey-knights"
+                },
+                "mode": "complete",
+                "parent_ref": null,
+                "baseline": [
+                  {
+                    "region": {
+                      "territory": "your-deployment-zone"
+                    },
+                    "duration": "permanent"
+                  }
+                ],
+                "phase_extensions": [
+                  {
+                    "region": {
+                      "territory": "no-mans-land"
+                    },
+                    "condition": {
+                      "type": "controls",
+                      "parameters": {
+                        "by": "friendly",
+                        "objective": {
+                          "territory": "no-mans-land"
+                        },
+                        "proportion": {
+                          "comparison": "gte",
+                          "fraction": 0.5
+                        }
+                      }
+                    },
+                    "trigger": {
+                      "event": "phase-started"
+                    },
+                    "duration": "phase",
+                    "evaluation": "snapshot-once"
+                  },
+                  {
+                    "region": {
+                      "territory": "enemy-deployment-zone"
+                    },
+                    "condition": {
+                      "type": "controls",
+                      "parameters": {
+                        "by": "friendly",
+                        "objective": {
+                          "territory": "enemy-deployment-zone"
+                        },
+                        "proportion": {
+                          "comparison": "gte",
+                          "fraction": 0.5
+                        }
+                      }
+                    },
+                    "trigger": {
+                      "event": "phase-started"
+                    },
+                    "duration": "phase",
+                    "evaluation": "snapshot-once"
+                  }
+                ],
+                "additive_extensions": [
+                  {
+                    "kind": "unit-proximity",
+                    "filter": {
+                      "owner": "friendly",
+                      "all_of": [
+                        "PURIFIER SQUAD"
+                      ]
+                    },
+                    "range": {
+                      "inches": 6
+                    }
+                  }
+                ]
+              },
+              "consumer": {
+                "state_ref": {
+                  "region_id": "hallowed-ground",
+                  "owner_faction": "grey-knights"
+                },
+                "beneficiary_filter": {
+                  "owner": "friendly",
+                  "all_of": [
+                    "GREY KNIGHTS"
+                  ]
+                },
+                "membership": {
+                  "unit_scope": "whole-unit",
+                  "relation": "wholly-within"
+                },
+                "qualified_condition": {
+                  "operator": "or",
+                  "operands": [
+                    {
+                      "type": "matches",
+                      "parameters": {
+                        "subject": "this-unit",
+                        "filter": {
+                          "all_of": [
+                            "PURIFIER SQUAD"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "in-region",
+                      "parameters": {
+                        "region": {
+                          "rule_region": {
+                            "region_id": "hallowed-ground",
+                            "owner_faction": "grey-knights"
+                          }
+                        },
+                        "wholly": true,
+                        "models": "every"
+                      }
+                    }
+                  ]
+                },
+                "default_branch": {
+                  "effect": {
+                    "type": "ability-part",
+                    "effect": {
+                      "type": "re-roll",
+                      "target": "attacker",
+                      "modifier": {
+                        "roll": "hit",
+                        "subset": "ones"
+                      }
+                    },
+                    "optional": false
+                  }
+                },
+                "qualified_branch": {
+                  "effect": {
+                    "type": "ability-part",
+                    "effect": {
+                      "type": "re-roll",
+                      "target": "attacker",
+                      "modifier": {
+                        "roll": "hit",
+                        "result_scope": "any-result"
+                      }
+                    },
+                    "optional": true
+                  }
+                },
+                "attack_condition": {
+                  "operator": "or",
+                  "operands": [
+                    {
+                      "type": "attack-is",
+                      "parameters": {
+                        "attack_type": "melee"
+                      }
+                    },
+                    {
+                      "operator": "and",
+                      "operands": [
+                        {
+                          "type": "attack-is",
+                          "parameters": {
+                            "attack_type": "ranged"
+                          }
+                        },
+                        {
+                          "type": "matches",
+                          "parameters": {
+                            "subject": "defender",
+                            "filter": {
+                              "visible": {
+                                "to": "attacker"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "branch_precedence": "qualified-replaces-default"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

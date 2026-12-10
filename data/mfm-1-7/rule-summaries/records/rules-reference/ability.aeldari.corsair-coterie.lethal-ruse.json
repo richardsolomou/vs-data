@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-coterie.lethal-ruse",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Corsair Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.corsair-coterie"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after an **AELDARI** unit of yours [Falls Back](vsdata:core-rule/fall-back).",
+      "target": "That **AELDARI** unit.",
+      "effect": "The unit can still declare a charge despite having Fallen Back, for the rest of the turn. If the unit is **ANHRATHE**, also pick an enemy unit that was in [Engagement Range](vsdata:core-rule/engagement-range) of it as the phase began, and roll 6 D6. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after an **AELDARI** unit of yours [Falls Back](vsdata:core-rule/fall-back).\n\n**Target:** That **AELDARI** unit.\n\n**Effect:** The unit can still declare a charge despite having Fallen Back, for the rest of the turn. If the unit is **ANHRATHE**, also pick an enemy unit that was in [Engagement Range](vsdata:core-rule/engagement-range) of it as the phase began, and roll 6 D6. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "AELDARI"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Corsair Coterie",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement"
+            }
+          ],
+          "timing": "after-friendly-unit-falls-back",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "sameAs": "triggering-unit",
+            "keywordsAll": [
+              "AELDARI"
+            ]
+          },
+          "effects": [
+            {
+              "chargeAfterFallBack": true,
+              "duration": "end-of-turn"
+            },
+            {
+              "condition": {
+                "unitKeywordsAll": [
+                  "ANHRATHE"
+                ]
+              },
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "wasWithinEngagementRangeAtStartOfPhase": true
+              },
+              "roll": {
+                "dice": "D6",
+                "count": 6
+              },
+              "perSuccess": {
+                "threshold": "4+",
+                "mortalWounds": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

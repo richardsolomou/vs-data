@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.spearhead-at-arms.squires-of-the-hunt",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spearhead-at-Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.spearhead-at-arms"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **ARMIGER** model of yours, or an **IMPERIAL KNIGHTS TITANIC** model of yours together with one or more **ARMIGER** models of yours that its [Bondsman](vsdata:ability/imperial-knights.bondsman) ability affects.",
+      "effect": "Each of those **ARMIGER** models that is up to 9\" from a battlefield edge and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit is taken off the battlefield and put into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **ARMIGER** model of yours, or an **IMPERIAL KNIGHTS TITANIC** model of yours together with one or more **ARMIGER** models of yours that its [Bondsman](vsdata:ability/imperial-knights.bondsman) ability affects.\n\n**Effect:** Each of those **ARMIGER** models that is up to 9\" from a battlefield edge and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit is taken off the battlefield and put into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "ARMIGER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Spearhead-at-Arms",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "opponents"
+              }
+            ],
+            "event": "phase-end"
+          },
+          "target": {
+            "choice": "exclusive",
+            "branches": [
+              {
+                "entity": "model",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "ARMIGER"
+                ]
+              },
+              {
+                "patron": {
+                  "entity": "model",
+                  "controller": "friendly",
+                  "count": 1,
+                  "allKeywords": [
+                    "IMPERIAL KNIGHTS",
+                    "TITANIC"
+                  ]
+                },
+                "dependants": {
+                  "entity": "model",
+                  "controller": "friendly",
+                  "minimumCount": 1,
+                  "allKeywords": [
+                    "ARMIGER"
+                  ],
+                  "condition": "affected-by-selected-patrons-bondsman-ability"
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "remove-from-battlefield-and-place-in-strategic-reserves",
+              "recipient": "each-selected-armiger-model",
+              "independentPerModel": true,
+              "conditions": [
+                {
+                  "distanceInches": 9,
+                  "from": "at-least-one-battlefield-edge",
+                  "boundary": "at-most"
+                },
+                {
+                  "condition": "outside-engagement-range",
+                  "against": "every-enemy-unit"
+                }
+              ]
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "imperial-knights.bondsman"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

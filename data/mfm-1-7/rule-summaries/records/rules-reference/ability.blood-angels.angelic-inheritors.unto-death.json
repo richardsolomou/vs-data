@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.angelic-inheritors.unto-death",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Angelic Inheritors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "blood-angels.angelic-inheritors"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nOnce per battle, for your whole army, during [your Command phase](vsdata:core-rule/command-phase), the bearer's unit can re-roll its [Advance rolls](vsdata:core-rule/advance-move) and Charge rolls for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "actor": "you",
+              "optional": true,
+              "timing": {
+                "phase": "Command",
+                "at": "during",
+                "side": "you"
+              },
+              "expires": "end of turn",
+              "rolls": [
+                "advance rolls",
+                "charge rolls"
+              ],
+              "limit": {
+                "count": 1,
+                "period": "battle",
+                "sharedBy": "army"
+              },
+              "kind": "allow-rerolls"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

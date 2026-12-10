@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.librarian.force-dome-psychic-level-1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Librarian",
+    "summary": "During [your Movement phase](vsdata:core-rule/movement-phase), if it is not **[battle-shocked](vsdata:core-rule/battle-shock)**, this unit can take a **[psychic roll](vsdata:core-rule/psychic-abilities)** of a D6. If it does:\n\n- it becomes **battle-shocked** on a 1\n- it gets a 4+ [invulnerable save](vsdata:core-rule/save-rolls) until your next turn begins",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "invulnerableSave": {
+          "roll": 4,
+          "conditional": true
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "psychicLevel": 1,
+            "when": {
+              "turn": "own",
+              "phase": "movement"
+            },
+            "condition": "this unit is not battle-shocked",
+            "optional": true,
+            "roll": {
+              "type": "psychic",
+              "die": "D6",
+              "count": 1
+            },
+            "effects": [
+              {
+                "on": 1,
+                "status": "battle-shocked"
+              },
+              {
+                "invulnerableSave": 4,
+                "duration": "until the start of your next turn",
+                "regardlessOfResult": true
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

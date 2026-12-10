@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.clamavus.voice-of-new-truths",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Clamavus",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), a single model of yours that has this ability can pick an enemy unit up to 18\" from it. That enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "player": "own",
+            "phase": "Command"
+          },
+          "activation": {
+            "optional": true,
+            "maximum": 1,
+            "actor": "model",
+            "army": "own",
+            "mustHaveThisAbility": true
+          },
+          "selection": {
+            "side": "enemy",
+            "kind": "unit",
+            "count": 1,
+            "distance": {
+              "maximumInches": 18,
+              "from": "selected-activating-model"
+            }
+          },
+          "effect": {
+            "type": "battle-shock-test",
+            "required": true,
+            "subject": "selected-enemy-unit"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

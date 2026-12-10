@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "fire-overwatch",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.08",
+    "order": 203,
+    "anchor": "15.08",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.fire-overwatch"
+    },
+    "summary": "Spend 1 CP as the opponent's [Movement phase](vsdata:core-rule/movement-phase) ends on one of your **[unengaged](vsdata:core-rule/engagement-range)** units that is not **TITANIC**. It shoots using [Snap Shooting](vsdata:core-rule/snap-shooting). Like any Stratagem, it can be used only [once per phase](vsdata:core-rule/using-stratagems).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "cost": {
+            "cp": 1
+          },
+          "category": "Core Stratagem",
+          "when": {
+            "turn": "opponent",
+            "phase": "movement",
+            "point": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "unitStates": {
+              "engaged": false
+            },
+            "excludedKeywords": [
+              "TITANIC"
+            ]
+          },
+          "effect": {
+            "action": "shoot",
+            "mode": "snap-shooting",
+            "modeRule": "15.09"
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

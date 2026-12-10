@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.creations-of-bile.delayed-mutations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Creations of Bile",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.creations-of-bile"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **HERETIC ASTARTES INFANTRY** unit of yours, not a **DAMNED** unit.",
+      "effect": "The unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds). Then pick an augmentation from [Experimental Augmentations](vsdata:ability/chaos-space-marines.creations-of-bile.experimental-augmentations): models in the unit get it, on top of their other augmentations, until your next Command phase."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **HERETIC ASTARTES INFANTRY** unit of yours, not a **DAMNED** unit.\n\n**Effect:** The unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds). Then pick an augmentation from [Experimental Augmentations](vsdata:ability/chaos-space-marines.creations-of-bile.experimental-augmentations): models in the unit get it, on top of their other augmentations, until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "INFANTRY"
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Creations of Bile",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "DAMNED"
+            ]
+          },
+          "effects": [
+            {
+              "mortalWoundsToOwnUnit": "D3"
+            },
+            {
+              "selectAugmentation": 1,
+              "from": "Experimental Augmentations",
+              "additive": true
+            }
+          ],
+          "duration": "until-start-of-your-next-command-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.creations-of-bile.experimental-augmentations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

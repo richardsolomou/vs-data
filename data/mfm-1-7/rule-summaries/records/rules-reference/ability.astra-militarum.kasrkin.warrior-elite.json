@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.kasrkin.warrior-elite",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kasrkin",
+    "summary": "Once per battle round, as any phase begins, you can pick an [Order](vsdata:ability/astra-militarum.voice-of-command); it affects this unit until [your next Command phase](vsdata:core-rule/command-phase), on top of any other Orders an **OFFICER** model gives it in the battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "options": {
+          "allowances": [
+            {
+              "options": "Orders",
+              "extra": 1
+            }
+          ]
+        },
+        "detail": {
+          "usageLimit": {
+            "uses": 1,
+            "per": "battle-round"
+          },
+          "timing": "start-of-any-phase",
+          "optional": true,
+          "select": {
+            "orders": 1
+          },
+          "until": "start-of-your-next-command-phase",
+          "stacksWithOfficerOrders": true
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

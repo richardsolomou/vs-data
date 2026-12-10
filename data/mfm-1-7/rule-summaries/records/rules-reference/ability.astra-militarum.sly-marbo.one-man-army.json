@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.sly-marbo.one-man-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sly Marbo",
+    "summary": "Once per turn, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), once an enemy unit that aimed a ranged attack at a **REGIMENT** unit of yours up to 3\" from this model has finished shooting, Sly Marbo can shoot back, treating the phase as [your Shooting phase](vsdata:core-rule/shooting-phase). That enemy unit is its only allowed target, and it has to be an eligible one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "usageLimit": {
+            "uses": 1,
+            "per": "turn"
+          },
+          "timing": {
+            "turn": "opponent",
+            "phase": "shooting"
+          },
+          "trigger": {
+            "event": "enemy-ranged-attack-targets-friendly-unit",
+            "victimKeywordsAll": [
+              "REGIMENT"
+            ],
+            "victimWithinInches": 3
+          },
+          "effect": {
+            "afterEnemyHasShot": true,
+            "shootAsIf": "your-shooting-phase",
+            "onlyTarget": "that-enemy-unit-if-eligible"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

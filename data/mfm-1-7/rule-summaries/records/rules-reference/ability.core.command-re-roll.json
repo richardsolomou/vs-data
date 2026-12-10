@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.command-re-roll",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, after you roll one of these for a unit or model of yours: a [Hit](vsdata:core-rule/hit-rolls), [Wound](vsdata:core-rule/wound-rolls), [Save](vsdata:core-rule/save-rolls), Damage, [Advance](vsdata:core-rule/advance-move), [Charge](vsdata:core-rule/charge-step) or [Hazard](vsdata:core-rule/hazard-rolls) roll, or the roll for how many attacks a weapon makes.",
+      "target": "That unit or model.",
+      "effect": "You re-roll the roll. If it used more than one die, pick one of them to re-roll, except for a Charge roll, where every die is re-rolled."
+    },
+    "summary": "**When:** Any phase, after you roll one of these for a unit or model of yours: a [Hit](vsdata:core-rule/hit-rolls), [Wound](vsdata:core-rule/wound-rolls), [Save](vsdata:core-rule/save-rolls), Damage, [Advance](vsdata:core-rule/advance-move), [Charge](vsdata:core-rule/charge-step) or [Hazard](vsdata:core-rule/hazard-rolls) roll, or the roll for how many attacks a weapon makes.\n\n**Target:** That unit or model.\n\n**Effect:** You re-roll the roll. If it used more than one die, pick one of them to re-roll, except for a Charge roll, where every die is re-rolled.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "more": true
+          }
+        },
+        "combat": {
+          "unresolved": "Re-rolls one roll the player picks as it is made, an attack, save or Damage roll among others, once a phase; the format's combat effects can't state a single chosen re-roll, so it is withheld."
+        },
+        "detail": {
+          "kind": "core-stratagem",
+          "when": {
+            "turn": null,
+            "phase": "any",
+            "point": "just-after-roll",
+            "rolls": [
+              "advance",
+              "charge",
+              "damage",
+              "hazard",
+              "hit",
+              "save",
+              "wound",
+              "number-of-attacks"
+            ]
+          },
+          "target": {
+            "count": 1,
+            "subject": "the-rolling-unit-or-model",
+            "side": "friendly"
+          },
+          "effect": {
+            "action": "re-roll",
+            "multipleDice": "choose-one-die",
+            "chargeRoll": "re-roll-in-full"
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

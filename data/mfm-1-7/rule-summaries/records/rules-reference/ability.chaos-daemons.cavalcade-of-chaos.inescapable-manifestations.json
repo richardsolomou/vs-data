@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.cavalcade-of-chaos.inescapable-manifestations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cavalcade of Chaos",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.cavalcade-of-chaos"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of a **LEGIONES DAEMONICA MOUNTED** unit of yours is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That same **LEGIONES DAEMONICA MOUNTED** unit.",
+      "effect": "Whenever an enemy unit in Engagement Range of the unit is picked for a fall-back move, it must use **[desperate escape mode](vsdata:core-rule/desperate-escape-2)**, and if it is **[battle-shocked](vsdata:core-rule/battle-shock)**, its [hazard rolls](vsdata:core-rule/hazard-rolls) get -1."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of a **LEGIONES DAEMONICA MOUNTED** unit of yours is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That same **LEGIONES DAEMONICA MOUNTED** unit.\n\n**Effect:** Whenever an enemy unit in Engagement Range of the unit is picked for a fall-back move, it must use **[desperate escape mode](vsdata:core-rule/desperate-escape-2)**, and if it is **[battle-shocked](vsdata:core-rule/battle-shock)**, its [hazard rolls](vsdata:core-rule/hazard-rolls) get -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "MOUNTED"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Cavalcade of Chaos",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "moment": "unit-selected-to-fall-back"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "MOUNTED"
+            ],
+            "engagedWithTriggeringUnit": true
+          },
+          "effects": [
+            {
+              "kind": "force-fall-back-mode",
+              "mode": "desperate escape",
+              "appliesTo": "enemy units engaged with the target when selected to fall back"
+            },
+            {
+              "kind": "roll-modifier",
+              "roll": "hazard",
+              "op": "subtract",
+              "value": 1,
+              "condition": "that enemy unit is battle-shocked"
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase",
+          "durationBasis": {
+            "coreRule": "01.02.02",
+            "name": "Persisting Rules Effects",
+            "reason": "the card prints no duration, so the effect lasts only for the phase in which it was applied"
+          }
+        }
+      }
+    }
+  }
+}

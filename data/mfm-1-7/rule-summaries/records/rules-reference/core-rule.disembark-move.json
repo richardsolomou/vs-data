@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "disembark-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "13",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=13"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "18. Transports",
+    "ruleNumber": "18.04",
+    "order": 220,
+    "anchor": "18.04",
+    "summary": "A unit embarked in a **TRANSPORT** model on the battlefield can make a **Disembark Move**, unless it embarked this phase or that **TRANSPORT** has Advanced or Fallen Back this phase. Before setting it up per Set Up (03.02), pick the mode:\n\n1. **Rapid Disembark**, if the **TRANSPORT** made a **normal move** or **ingress move** earlier in this phase.\n2. Otherwise **Tactical Disembark**, if the **TRANSPORT** **remained stationary** or is still unselected for movement this phase, and the unit can be set up as required.\n3. Otherwise **Combat Disembark**; each model first takes a **hazard roll**.\n\nSet up every model wholly within 3″ of the **TRANSPORT**, or 6″ for Combat Disembark. While setting up:\n\n- Rapid Disembark: if the **TRANSPORT** arrived this turn by ingress move, its models follow the rules the **TRANSPORT** followed in that move.\n- Combat Disembark: models may start **engaged** with enemy units the **TRANSPORT** is engaged with.\n\nAfterwards:\n\n- Rapid Disembark: the unit cannot declare a charge this turn.\n- Tactical Disembark: the unit is selected to make an advance or normal move.\n- Combat Disembark: the unit becomes **battle-shocked** and cannot declare a charge this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "13",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=13"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "move-type",
+          "ruleNumber": "18.04",
+          "name": "Disembark Move",
+          "effectRef": "03.02",
+          "eligibleIfAll": [
+            "embarked-in-TRANSPORT-on-battlefield",
+            "did-not-embark-this-phase",
+            "TRANSPORT-no-advance-or-fall-back-this-phase"
+          ],
+          "setupDistanceInches": {
+            "Rapid Disembark": 3,
+            "Tactical Disembark": 3,
+            "Combat Disembark": 6
+          },
+          "modes": [
+            {
+              "name": "Rapid Disembark",
+              "requiredIf": "TRANSPORT-made-normal-or-ingress-move-this-phase",
+              "whileMoving": "follow-TRANSPORT-ingress-rules-if-ingress-this-turn",
+              "after": {
+                "eligibleToDeclareCharge": false,
+                "until": "end-of-turn"
+              }
+            },
+            {
+              "name": "Tactical Disembark",
+              "requiredIf": "otherwise-TRANSPORT-stationary-or-not-yet-selected-and-setup-possible",
+              "after": {
+                "selectToMove": [
+                  "normal-move",
+                  "advance-move"
+                ]
+              }
+            },
+            {
+              "name": "Combat Disembark",
+              "requiredIf": "otherwise",
+              "before": "hazard-roll-per-model",
+              "whileMoving": "may-be-engaged-with-enemies-engaged-with-TRANSPORT",
+              "after": {
+                "battleShocked": true,
+                "eligibleToDeclareCharge": false,
+                "until": "end-of-turn"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

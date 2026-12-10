@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.the-phaerons-armoury.particle-pulse",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "The Phaeron's Armoury",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.the-phaerons-armoury"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.",
+      "target": "A **NECRONS TITANIC FLY** unit of yours.",
+      "effect": "Pick a **visible** enemy unit up to 12\" from the unit. That enemy unit gets +3\" **detection range**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.\n\n**Target:** A **NECRONS TITANIC FLY** unit of yours.\n\n**Effect:** Pick a **visible** enemy unit up to 12\" from the unit. That enemy unit gets +3\" **detection range**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS",
+              "TITANIC",
+              "FLY"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "The Phaeron's Armoury",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "own",
+              "timing": "start"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS",
+              "TITANIC",
+              "FLY"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "detection-range-modifier",
+              "inches": 3,
+              "on": {
+                "side": "enemy",
+                "count": 1,
+                "visible": true,
+                "withinInches": 12
+              }
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase",
+          "durationBasis": "core 01.02.02 persisting rules effects: no stated duration lasts for the phase it was given"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.hexwarp-thrallband.strands-of-time",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Thousand Sons Faction Pack: Version 1.3",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hexwarp Thrallband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.hexwarp-thrallband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **THOUSAND SONS PSYKER** units [Falls Back](vsdata:core-rule/fall-back).",
+      "target": "That same **THOUSAND SONS PSYKER** unit.",
+      "effect": "Having Fallen Back does not stop the unit from doing one of these for the rest of the turn: shooting, or declaring a charge. If it is wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army as it is targeted, it can instead do both for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **THOUSAND SONS PSYKER** units [Falls Back](vsdata:core-rule/fall-back).\n\n**Target:** That same **THOUSAND SONS PSYKER** unit.\n\n**Effect:** Having Fallen Back does not stop the unit from doing one of these for the rest of the turn: shooting, or declaring a charge. If it is wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army as it is targeted, it can instead do both for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Thousand Sons Faction Pack: Version 1.3",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Hexwarp Thrallband",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "just-after-the-unit-falls-back"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ],
+            "sameAs": "unit-that-fell-back"
+          },
+          "effects": [
+            {
+              "eligibleDespiteFallingBack": "shoot-or-declare-charge",
+              "subject": "target-unit"
+            },
+            {
+              "eligibleDespiteFallingBack": "shoot-and-declare-charge",
+              "subject": "target-unit",
+              "condition": "wholly-within-flow-of-magic-when-targeted"
+            }
+          ],
+          "duration": "end-of-turn"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.hexwarp-thrallband.flow-of-magic"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

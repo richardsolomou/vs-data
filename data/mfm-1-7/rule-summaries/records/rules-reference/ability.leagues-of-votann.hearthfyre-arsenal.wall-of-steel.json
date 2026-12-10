@@ -1,0 +1,252 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthfyre-arsenal.wall-of-steel",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hearthfyre Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthfyre-arsenal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), after one of your **IRONKIN STEELJACKS** units finishes a [Charge move](vsdata:core-rule/charge-move).",
+      "target": "That **IRONKIN STEELJACKS** unit.",
+      "effect": "Pick an enemy unit, other than a **MONSTER** or **VEHICLE** unit, in [Engagement Range](vsdata:core-rule/engagement-range) of the unit, and roll a D6 per model in the unit. You can spend 2YP on this use to roll 2 more D6. The enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+, up to 6 in all."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), after one of your **IRONKIN STEELJACKS** units finishes a [Charge move](vsdata:core-rule/charge-move).\n\n**Target:** That **IRONKIN STEELJACKS** unit.\n\n**Effect:** Pick an enemy unit, other than a **MONSTER** or **VEHICLE** unit, in [Engagement Range](vsdata:core-rule/engagement-range) of the unit, and roll a D6 per model in the unit. You can spend 2YP on this use to roll 2 more D6. The enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+, up to 6 in all.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-ended-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "IRONKIN STEELJACKS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "IRONKIN STEELJACKS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-in-engagement-range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "excludedTargetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "mortalWounds": {
+                        "timing": "before",
+                        "rolls": 1,
+                        "perModel": true,
+                        "max": 6,
+                        "outcomes": [
+                          {
+                            "min": 4,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "your"
+              }
+            ],
+            "event": "just-after-friendly-unit-ends-charge-move"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "IRONKIN STEELJACKS"
+            ],
+            "state": "just-ended-charge-move"
+          },
+          "effects": [
+            {
+              "action": "spend-yield-points",
+              "amount": 2,
+              "currency": "YP",
+              "optional": true,
+              "per": "each-use"
+            },
+            {
+              "action": "select-enemy-unit",
+              "count": 1,
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "condition": "within-engagement-range-of-target-unit",
+              "bind": "enemy"
+            },
+            {
+              "action": "roll-dice",
+              "dice": "D6",
+              "count": "one-per-model-in-target-unit",
+              "extraDice": {
+                "condition": "spent-yield-points-this-use",
+                "count": 2
+              },
+              "onResult": {
+                "atLeast": 4,
+                "result": {
+                  "action": "inflict-mortal-wounds",
+                  "amount": 1,
+                  "recipient": "enemy",
+                  "maximumTotal": 6
+                }
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

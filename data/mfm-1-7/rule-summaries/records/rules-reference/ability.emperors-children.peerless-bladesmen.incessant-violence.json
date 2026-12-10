@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.peerless-bladesmen.incessant-violence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Peerless Bladesmen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.peerless-bladesmen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), before one of your **EMPEROR’S CHILDREN** units makes a **[Consolidation move](vsdata:core-rule/consolidation-move)**.",
+      "target": "That same **EMPEROR’S CHILDREN** unit.",
+      "effect": "**Consolidation moves** by the unit's models can cover up to 6\", not 3\", for the rest of the phase, provided the unit ends each such move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), before one of your **EMPEROR’S CHILDREN** units makes a **[Consolidation move](vsdata:core-rule/consolidation-move)**.\n\n**Target:** That same **EMPEROR’S CHILDREN** unit.\n\n**Effect:** **Consolidation moves** by the unit's models can cover up to 6\", not 3\", for the rest of the phase, provided the unit ends each such move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "just-before-friendly-unit-consolidates"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "state": "unit-about-to-consolidate"
+          },
+          "effects": [
+            {
+              "action": "replace-maximum-move-distance",
+              "move": "consolidation",
+              "original": 3,
+              "replacement": 6,
+              "unit": "inch",
+              "recipient": "models-in-target-unit",
+              "condition": "unit-ends-move-in-engagement-range-of-at-least-one-enemy-unit"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

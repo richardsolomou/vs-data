@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "mortal-wounds",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "06. Other Concepts",
+    "ruleNumber": "06.02",
+    "order": 111,
+    "anchor": "06.02",
+    "summary": "A unit's controlling player resolves each **mortal wound** it suffers 1 at a time, until all are inflicted or the unit is **destroyed**. For each:\n\n1. Select Model: pick by the first choice below that applies.\n2. Resolve Damage: that model loses 1 wound and is destroyed if this leaves it with 0.\n\nThe choices, in order:\n\n- a non-**CHARACTER** model that has lost wounds\n- otherwise any non-**CHARACTER** model\n- otherwise a **CHARACTER** model that has lost wounds\n- otherwise any **CHARACTER** model\n\nNo save is made. If attacks inflict both normal damage and mortal wounds, resolve all the normal damage first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "mortal-wounds",
+          "ruleNumber": "06.02",
+          "actor": "controlling-player",
+          "resolve": "each-mortal-wound-separately",
+          "stopWhen": [
+            "all-inflicted",
+            "unit-destroyed"
+          ],
+          "saves": "none",
+          "steps": [
+            {
+              "order": 1,
+              "name": "Select Model",
+              "firstMatch": [
+                {
+                  "keywordsNone": [
+                    "CHARACTER"
+                  ],
+                  "lostWounds": true
+                },
+                {
+                  "keywordsNone": [
+                    "CHARACTER"
+                  ]
+                },
+                {
+                  "keywordsAll": [
+                    "CHARACTER"
+                  ],
+                  "lostWounds": true
+                },
+                {
+                  "keywordsAll": [
+                    "CHARACTER"
+                  ]
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "name": "Resolve Damage",
+              "woundsLost": 1,
+              "destroyedAtRemainingWounds": 0
+            }
+          ],
+          "withNormalDamage": {
+            "order": [
+              "normal-damage",
+              "mortal-wounds"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

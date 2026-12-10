@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.tactical-missions.doubles",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer Doubles Event Companion, Version 1.1",
+    "page": "2",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_doubles_event_companion-x8bakj0hba-chdctfbcoc.pdf#page=2"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Doubles Event Companion",
+    "order": 89,
+    "anchor": "tactical-missions-2",
+    "summary": "A team using Tactical Missions shuffles its Secondary Mission deck and keeps it face-down, then:\n\n- as its [Command phase](vsdata:core-rule/command-phase) begins, draws 2 cards face-up; these are its active Secondary Missions\n- once per battle, as its [Command phase](vsdata:core-rule/command-phase) ends, may spend 1 CP to discard 1 active Secondary Mission card and draw 1 new one",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer Doubles Event Companion, Version 1.1",
+        "page": "2",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_doubles_event_companion-x8bakj0hba-chdctfbcoc.pdf#page=2"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "requires": "Tactical Missions",
+          "actor": "team",
+          "setup": {
+            "shuffle": true,
+            "deckFaceDown": true
+          },
+          "draw": {
+            "timing": "own Command phase begins",
+            "count": 2,
+            "faceUp": true,
+            "becomeActive": true
+          },
+          "exchange": {
+            "timing": "own Command phase ends",
+            "maxUsesPerBattle": 1,
+            "cpCost": 1,
+            "discard": 1,
+            "discardFrom": "active Secondary Mission cards",
+            "draw": 1
+          }
+        }
+      }
+    }
+  }
+}

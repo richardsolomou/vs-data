@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.painboy.catch-dat-red-bit-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Painboy",
+    "summary": "Once per battle, for this unit, a use of this model's [Crude Surgery](vsdata:ability/orks.painboy.crude-surgery) ability can **heal** D3 more wounds.\n\n**Designer's Note**: put a Grot Orderly token beside the unit, and take it away once this ability is used.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "orks.painboy.crude-surgery"
+          }
+        ],
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-model",
+          "trigger": {
+            "event": "source model uses Crude Surgery"
+          },
+          "limit": {
+            "count": 1,
+            "scope": "unit",
+            "period": "battle"
+          },
+          "effect": {
+            "optional": true,
+            "recipient": "Crude Surgery healing",
+            "additionalWoundsHealed": "D3"
+          },
+          "token": {
+            "count": 1,
+            "name": "Grot Orderly",
+            "placement": "beside source unit",
+            "remove": "on ability use"
+          }
+        }
+      }
+    }
+  }
+}

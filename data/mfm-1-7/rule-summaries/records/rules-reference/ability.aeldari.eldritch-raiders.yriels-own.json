@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.eldritch-raiders.yriels-own",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Eldritch Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.eldritch-raiders"
+    },
+    "summary": "Your **AELDARI** units can still declare charges after Advancing in the same turn. The [Advance roll](vsdata:core-rule/advance-move) of any **RANGERS**, **SHROUD RUNNERS** or **ANHRATHE** unit of yours can be re-rolled whenever it Advances.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "movement": [
+          {
+            "kind": "allows",
+            "to": "friendly",
+            "recipientKeywords": [
+              "AELDARI"
+            ],
+            "move": "advance",
+            "then": [
+              "charge"
+            ]
+          },
+          {
+            "kind": "roll",
+            "to": "friendly",
+            "recipientKeywords": [
+              "RANGERS",
+              "SHROUD RUNNERS",
+              "ANHRATHE"
+            ],
+            "roll": "advance",
+            "reroll": true
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Eldritch Raiders",
+          "effects": [
+            {
+              "applies": {
+                "side": "friendly",
+                "scope": "unit",
+                "keywordsAll": [
+                  "AELDARI"
+                ]
+              },
+              "chargeAfterAdvance": true
+            },
+            {
+              "applies": {
+                "side": "friendly",
+                "scope": "unit",
+                "keywordsAny": [
+                  "ANHRATHE",
+                  "RANGERS",
+                  "SHROUD RUNNERS"
+                ]
+              },
+              "trigger": "unit-advances",
+              "reroll": "advance",
+              "optional": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          }
+        ]
+      }
+    }
+  }
+}

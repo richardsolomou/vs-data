@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthfyre-arsenal.first-concern",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hearthfyre Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthfyre-arsenal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **BRÔKHYR** or **IRONKIN STEELJACKS** units has shot.",
+      "target": "That same **BRÔKHYR** or **IRONKIN STEELJACKS** unit.",
+      "effect": "The unit, if unengaged, can move up to 5\" as a normal move, ending in range of an objective. It cannot declare a charge, and cannot embark within a **TRANSPORT**, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **BRÔKHYR** or **IRONKIN STEELJACKS** units has shot.\n\n**Target:** That same **BRÔKHYR** or **IRONKIN STEELJACKS** unit.\n\n**Effect:** The unit, if unengaged, can move up to 5\" as a normal move, ending in range of an objective. It cannot declare a charge, and cannot embark within a **TRANSPORT**, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BRÔKHYR"
+                ]
+              },
+              {
+                "keywords": [
+                  "IRONKIN STEELJACKS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-has-shot"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "BRÔKHYR",
+              "IRONKIN STEELJACKS"
+            ],
+            "keywordMatch": "any"
+          },
+          "effects": [
+            {
+              "action": "normal-move",
+              "condition": "unit-unengaged",
+              "maxDistance": {
+                "unit": "inch",
+                "amount": 5
+              },
+              "mustEnd": "within-range-of-objective"
+            },
+            {
+              "action": "restrict",
+              "cannot": [
+                "declare-charge",
+                "embark-transport"
+              ],
+              "duration": "end-of-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

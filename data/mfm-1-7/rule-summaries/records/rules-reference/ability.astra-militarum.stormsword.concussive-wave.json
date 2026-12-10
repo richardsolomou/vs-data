@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.stormsword.concussive-wave",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Stormsword",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), after a target is picked for the Stormsword siege cannon of this model, roll a D6 for that target and for every other unit up to 3\" from it. Every unit whose roll is 5+ is hit by a concussive wave.\n\nOnce this model's attacks against that target are done in the phase, each unit hit by a concussive wave takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "turn": "own",
+            "phase": "shooting",
+            "point": "just-after-selecting-target",
+            "weapon": "Stormsword siege cannon"
+          },
+          "rollFor": [
+            "target-unit",
+            {
+              "anyOtherUnitWithinInchesOfTarget": 3
+            }
+          ],
+          "roll": {
+            "dice": "D6",
+            "successOn": "5+"
+          },
+          "onSuccess": {
+            "status": "struck-by-concussive-wave"
+          },
+          "after": "this-model-finishes-attacks-against-target",
+          "eachStruckUnit": {
+            "mortalWounds": "D3",
+            "dieSides": 3
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.seer-council.strands-of-fate",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Seer Council",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.seer-council"
+    },
+    "summary": "As the [first battle round](vsdata:core-rule/start-of-battle-round) begins, roll D6s by [battle size](vsdata:core-rule/select-battle-size) to make your Fate dice: 3 in Incursion, 6 in Strike Force or 9 in Onslaught. Set them aside as your Fate dice pool.\n\nWhenever you use a Stratagem from the list below, if your pool has a Fate die showing that Stratagem's value, you can discard a die showing it to make that use cost 1CP less. The values are:\n\n- 1: [Presentiment of Dread](vsdata:ability/aeldari.seer-council.presentiment-of-dread)\n- 2: [Forewarned](vsdata:ability/aeldari.seer-council.forewarned)\n- 3: [Unshrouded Truth](vsdata:ability/aeldari.seer-council.unshrouded-truth)\n- 4: [Fate Inescapable](vsdata:ability/aeldari.seer-council.fate-inescapable)\n- 5: [Isha’s Fury](vsdata:ability/aeldari.seer-council.ishas-fury)\n- 6: [Psychic Shield](vsdata:ability/aeldari.seer-council.psychic-shield)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            }
+          ]
+        },
+        "detail": {
+          "generation": {
+            "trigger": "first-battle-round-start",
+            "dice": "D6",
+            "countBySize": {
+              "incursion": 3,
+              "strike-force": 6,
+              "onslaught": 9
+            },
+            "keepIndividualFaces": true
+          },
+          "spending": {
+            "trigger": "use-listed-stratagem",
+            "optional": true,
+            "matchingDiceSpent": 1,
+            "cpDiscount": 1,
+            "faceToStratagem": {
+              "1": "presentiment-of-dread",
+              "2": "forewarned",
+              "3": "unshrouded-truth",
+              "4": "fate-inescapable",
+              "5": "ishas-fury",
+              "6": "psychic-shield"
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.seer-council.fate-inescapable"
+          },
+          {
+            "kind": "ability",
+            "id": "aeldari.seer-council.forewarned"
+          },
+          {
+            "kind": "ability",
+            "id": "aeldari.seer-council.ishas-fury"
+          },
+          {
+            "kind": "ability",
+            "id": "aeldari.seer-council.presentiment-of-dread"
+          },
+          {
+            "kind": "ability",
+            "id": "aeldari.seer-council.psychic-shield"
+          },
+          {
+            "kind": "ability",
+            "id": "aeldari.seer-council.unshrouded-truth"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

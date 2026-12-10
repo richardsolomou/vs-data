@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.covenite-coterie.postmortality",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Covenite Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.covenite-coterie"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after a **HAEMONCULUS** model of yours is **destroyed**.",
+      "target": "That **HAEMONCULUS** model, despite its destruction.",
+      "effect": "Pay 1-3 [Pain tokens](vsdata:ability/drukhari.power-from-pain). As the phase ends, put the model back, **unengaged**, on the battlefield, as near as it can be to the spot where it was **destroyed**. It does not belong to any **attached** unit, its unit's **starting strength** is 1, and it has 1 wound left for each Pain token you paid.",
+      "restrictions": "This Stratagem cannot be used while your Pain token pool holds 0 tokens, and no **HAEMONCULUS** model can be its target a second time in the battle."
+    },
+    "summary": "**When:** Any phase, after a **HAEMONCULUS** model of yours is **destroyed**.\n\n**Target:** That **HAEMONCULUS** model, despite its destruction.\n\n**Effect:** Pay 1-3 [Pain tokens](vsdata:ability/drukhari.power-from-pain). As the phase ends, put the model back, **unengaged**, on the battlefield, as near as it can be to the spot where it was **destroyed**. It does not belong to any **attached** unit, its unit's **starting strength** is 1, and it has 1 wound left for each Pain token you paid.\n\n**Restrictions:** This Stratagem cannot be used while your Pain token pool holds 0 tokens, and no **HAEMONCULUS** model can be its target a second time in the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "perTarget": "battle",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "HAEMONCULUS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "detachment": "Covenite Coterie",
+          "type": "Epic Deed",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "any"
+            }
+          ],
+          "timing": "after-friendly-model-destroyed",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "model": true,
+            "keywordsAll": [
+              "HAEMONCULUS"
+            ],
+            "justDestroyed": true,
+            "usableAlthoughJustDestroyed": true
+          },
+          "effects": [
+            {
+              "spendPainTokens": {
+                "min": 1,
+                "max": 3
+              }
+            },
+            {
+              "when": "end-of-phase",
+              "setUpDestroyedModel": true,
+              "unengaged": true,
+              "placement": "as-close-as-possible-to-where-destroyed",
+              "notPartOfAttachedUnit": true,
+              "unitStartingStrength": 1,
+              "woundsRemaining": "pain-tokens-spent"
+            }
+          ],
+          "restrictions": {
+            "notUsableWithPainTokens": 0,
+            "sameModelPerBattle": 1
+          }
+        }
+      }
+    }
+  }
+}

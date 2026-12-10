@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.armoured-infantry.grand-strategist",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Armoured Infantry",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.armoured-infantry"
+    },
+    "summary": "Bearer: an **OFFICER** model.\n\nAfter both armies are deployed, provided the bearer's unit is on the battlefield, or is [embarked](vsdata:core-rule/embarking) in a **TRANSPORT** that is on it, pick up to 2 **REGIMENT** or **SQUADRON** units of yours and redeploy them. They can be set up in [Strategic Reserves](vsdata:core-rule/strategic-reserves) while doing so, however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "OFFICER"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Armoured Infantry",
+            "pointsCost": 25,
+            "eligibility": {
+              "scope": "model",
+              "keywordsAll": [
+                "OFFICER"
+              ]
+            },
+            "effects": [
+              {
+                "timing": "after-both-players-deploy",
+                "condition": "bearer-unit-or-its-transport-on-battlefield",
+                "select": {
+                  "side": "friendly",
+                  "upTo": 2,
+                  "keywordsAny": [
+                    "REGIMENT",
+                    "SQUADRON"
+                  ]
+                },
+                "redeploy": true,
+                "mayPlaceInStrategicReserves": true,
+                "ignoresStrategicReservesCount": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

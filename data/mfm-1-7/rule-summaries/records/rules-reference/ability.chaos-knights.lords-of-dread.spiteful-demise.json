@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.spiteful-demise",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **CHAOS KNIGHTS CHARACTER** units is **destroyed**.",
+      "target": "That same **CHAOS KNIGHTS CHARACTER** unit, despite its destruction.",
+      "effect": "When rolling for the model's **[Deadly Demise](vsdata:core-ability/deadly-demise)**, a 4+ on the D6 is enough to inflict [mortal wounds](vsdata:core-rule/mortal-wounds), instead of a 6."
+    },
+    "summary": "**When:** Any phase, after one of your **CHAOS KNIGHTS CHARACTER** units is **destroyed**.\n\n**Target:** That same **CHAOS KNIGHTS CHARACTER** unit, despite its destruction.\n\n**Effect:** When rolling for the model's **[Deadly Demise](vsdata:core-ability/deadly-demise)**, a 4+ on the D6 is enough to inflict [mortal wounds](vsdata:core-rule/mortal-wounds), instead of a 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-destruction",
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "CHAOS KNIGHTS CHARACTER"
+            ],
+            "destroyedTargetAllowed": true
+          },
+          "effects": [
+            {
+              "kind": "replace-roll-threshold",
+              "recipient": "destroyed-model",
+              "ability": "Deadly Demise",
+              "consequence": "inflict-mortal-wounds",
+              "roll": {
+                "die": "D6",
+                "sides": 6
+              },
+              "previous": {
+                "exact": 6
+              },
+              "replacement": {
+                "atLeast": 4
+              }
+            }
+          ],
+          "type": "epic-deed",
+          "duration": {
+            "scope": "triggering-deadly-demise-roll"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

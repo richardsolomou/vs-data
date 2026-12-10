@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.spirit-conclave.soul-bridge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spirit Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.spirit-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **WRAITHBLADES**, **WRAITHGUARD** or **WRAITHLORD** unit of yours, and an **ASURYANI PSYKER** model of yours.",
+      "effect": "For the Spirit Guides and Psychic Guidance abilities, the unit counts as up to 12\" from the **PSYKER** model until [your next Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **WRAITHBLADES**, **WRAITHGUARD** or **WRAITHLORD** unit of yours, and an **ASURYANI PSYKER** model of yours.\n\n**Effect:** For the Spirit Guides and Psychic Guidance abilities, the unit counts as up to 12\" from the **PSYKER** model until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WRAITHBLADES"
+                ]
+              },
+              {
+                "keywords": [
+                  "WRAITHGUARD"
+                ]
+              },
+              {
+                "keywords": [
+                  "WRAITHLORD"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends or shares combat effects with more units or over a wider range, which changes the attacks they apply to; the format can't state that coverage, so it is withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "command"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "anyKeyword": [
+              "WRAITHBLADES",
+              "WRAITHGUARD",
+              "WRAITHLORD"
+            ],
+            "additional": {
+              "subject": "model",
+              "keywords": [
+                "ASURYANI PSYKER"
+              ],
+              "count": 1
+            }
+          },
+          "effects": [
+            {
+              "kind": "treat-as-within-range",
+              "subject": "selected-unit",
+              "from": "selected-psyker-model",
+              "rangeInches": 12,
+              "scope": [
+                "spirit-guides",
+                "psychic-guidance"
+              ]
+            }
+          ],
+          "duration": "start-of-your-next-command-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

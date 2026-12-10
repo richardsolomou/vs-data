@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.mozrog-skragbad.one-last-kill",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mozrog Skragbad",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), whenever this model is **destroyed** before its unit has been **selected to fight** in the phase, roll a D6. On a 2+, leave the model on the battlefield; it is removed once its unit has fought or as the phase ends, whichever comes first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            },
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "type": "delayed-removal-on-death",
+          "trigger": "this-model-destroyed",
+          "phase": "fight",
+          "requires": "this-unit-not-selected-to-fight-yet",
+          "roll": {
+            "sides": 6,
+            "count": 1,
+            "threshold": {
+              "comparison": "at-least",
+              "value": 2
+            }
+          },
+          "removal": {
+            "recipient": "this-model",
+            "onFirstOf": [
+              "this-unit-has-fought",
+              "fight-phase-ends"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

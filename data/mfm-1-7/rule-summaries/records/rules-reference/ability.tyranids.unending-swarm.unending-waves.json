@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.unending-swarm.unending-waves",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Unending Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.unending-swarm"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "An **ENDLESS MULTITUDE** unit of yours that was just **destroyed**. The Stratagem can target it even so.",
+      "effect": "Add to your army a new unit, identical to the **destroyed** one and at its full [Starting Strength](vsdata:core-rule/units-and-models), placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+      "restrictions": "Any **CHARACTER** units that had been attached to the unit, and were **destroyed**, do not come back. This Stratagem can be used only once per battle."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** An **ENDLESS MULTITUDE** unit of yours that was just **destroyed**. The Stratagem can target it even so.\n\n**Effect:** Add to your army a new unit, identical to the **destroyed** one and at its full [Starting Strength](vsdata:core-rule/units-and-models), placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves).\n\n**Restrictions:** Any **CHARACTER** units that had been attached to the unit, and were **destroyed**, do not come back. This Stratagem can be used only once per battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ENDLESS MULTITUDE"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "friendly-unit-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "ENDLESS MULTITUDE"
+            ],
+            "destroyed": true
+          },
+          "effects": [
+            {
+              "kind": "add-identical-unit-to-army",
+              "from": "selected-destroyed-unit",
+              "where": "strategic-reserves",
+              "startingStrength": true
+            }
+          ],
+          "restrictions": {
+            "usesPerBattle": 1,
+            "excludeDestroyedAttachedCharacterUnits": true
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          }
+        ]
+      }
+    }
+  }
+}

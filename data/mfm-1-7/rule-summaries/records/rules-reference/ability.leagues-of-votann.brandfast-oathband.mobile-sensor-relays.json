@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brandfast-oathband.mobile-sensor-relays",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Brandfast Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.brandfast-oathband"
+    },
+    "summary": "Your **LEAGUES OF VOTANN TRANSPORT** units get this ability:\n\n**Firebase Control (Aura)**: ranged weapons of models in your **LEAGUES OF VOTANN INFANTRY** units wholly within 6\" of the model get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Firebase Control",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "LEAGUES OF VOTANN TRANSPORT"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "behavior": "passive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "ability-grant",
+            "target": {
+              "owner": "friendly",
+              "all_of": [
+                "LEAGUES OF VOTANN",
+                "TRANSPORT"
+              ]
+            },
+            "modifier": {
+              "ability": {
+                "ability_id": "mobile-sensor-relays-leagues-of-votann",
+                "definition_id": "firebase-control"
+              },
+              "definition": {
+                "type": "ability-part",
+                "name": "Firebase Control",
+                "effect": {
+                  "type": "aura",
+                  "target": "friendly-within-aura",
+                  "modifier": {
+                    "range": {
+                      "inches": 6
+                    },
+                    "effect": {
+                      "type": "weapon-ability-grant",
+                      "target": "recipient",
+                      "modifier": {
+                        "keywords": [
+                          {
+                            "keyword_id": "sustained-hits",
+                            "parameters": {
+                              "value": 1
+                            }
+                          }
+                        ],
+                        "weapons": {
+                          "type": "ranged"
+                        }
+                      }
+                    },
+                    "wholly": true,
+                    "eligible": {
+                      "owner": "friendly",
+                      "all_of": [
+                        "INFANTRY",
+                        "LEAGUES OF VOTANN"
+                      ]
+                    },
+                    "of": "this-unit"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.emperors-chosen.impenetrable-bastion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Emperor’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.emperors-chosen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **ADEPTUS CUSTODES** unit of yours, other than a **MONSTER** or **VEHICLE** unit.",
+      "effect": "Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective becomes **[secured](vsdata:core-rule/secured-objectives)**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **ADEPTUS CUSTODES** unit of yours, other than a **MONSTER** or **VEHICLE** unit.\n\n**Effect:** Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Emperor’s Chosen",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "keywordsNone": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "objective": 1,
+                "controlledByTarget": true
+              },
+              "objectiveBecomes": "secured"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ]
+      }
+    }
+  }
+}

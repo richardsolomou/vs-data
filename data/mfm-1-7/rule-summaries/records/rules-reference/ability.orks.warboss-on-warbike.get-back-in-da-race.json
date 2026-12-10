@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.warboss-on-warbike.get-back-in-da-race",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Warboss on Warbike",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), as this unit starts or ends its move, you can pick a **SPEED FREEKS** unit of yours up to 6\" from it. That unit, and every unit [embarked](vsdata:core-rule/embarking) in it:\n\n- stop being **[battle-shocked](vsdata:core-rule/battle-shock)**\n- become **riled up** until your next turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "turn": "own",
+            "phase": "movement",
+            "actor": "owning-unit",
+            "eventAlternatives": [
+              "move-start",
+              "move-end"
+            ]
+          },
+          "selection": {
+            "optional": true,
+            "count": 1,
+            "relationship": "friendly",
+            "keyword": "Speed Freeks",
+            "rangeInches": 6,
+            "measuredFrom": "owning-unit"
+          },
+          "effect": {
+            "recipients": [
+              "selected-unit",
+              "all-units-embarked-in-selected-unit"
+            ],
+            "clearBattleShock": "at-resolution",
+            "grantState": {
+              "state": "Riled Up",
+              "ruleQid": "ability:orks.waaagh",
+              "expires": "start-of-your-next-turn"
+            }
+          },
+          "authorityBoundary": {
+            "explicitUseCap": null,
+            "repeatActivationRuling": "unspecified"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

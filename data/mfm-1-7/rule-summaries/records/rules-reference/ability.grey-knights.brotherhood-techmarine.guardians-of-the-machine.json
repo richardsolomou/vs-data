@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.brotherhood-techmarine.guardians-of-the-machine",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Brotherhood Techmarine",
+    "summary": "Whenever an enemy unit finishes a **[charge move](vsdata:core-rule/charge-move)** in [Engagement Range](vsdata:core-rule/engagement-range) of a **GREY KNIGHTS VEHICLE** unit of yours and up to 6\" from this unit, you can use the **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on this unit even if that Stratagem has already been used in this phase. Doing so:\n\n- costs 1CP less\n- does not stop other units from being targeted by that Stratagem in this phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "actor": "controlling-player",
+          "trigger": {
+            "event": "enemy unit ends charge move",
+            "perEvent": true,
+            "enemyUnitWithinInchesOfSourceUnit": 6,
+            "enemyUnitEngagedWith": {
+              "side": "friendly",
+              "minimumUnits": 1,
+              "requiresAllKeywords": [
+                "GREY KNIGHTS",
+                "VEHICLE"
+              ]
+            }
+          },
+          "effect": {
+            "optional": true,
+            "kind": "stratagem-use",
+            "target": "datasheet-unit",
+            "stratagem": "Heroic Intervention",
+            "cpCostModifier": -1,
+            "priorUsesThisPhaseAllowed": true,
+            "doesNotPreventOtherUnitUsesThisPhase": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.data-psalm-conclave.mechanicus-locum",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Data-psalm Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.data-psalm-conclave"
+    },
+    "summary": "Bearer: a **TECH-PRIEST** model.\n\nThe bearer's Ld becomes 6+.\n\nOnce per battle, as any phase begins, you can pick a [battle-shocked](vsdata:core-rule/battle-shock) **CULT MECHANICUS** unit of yours up to 12\" from the bearer. That unit stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 5,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TECH-PRIEST"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Data-psalm Conclave",
+          "effects": [
+            {
+              "kind": "set-characteristic",
+              "characteristic": "Ld",
+              "value": "6+"
+            },
+            {
+              "kind": "clear-battle-shock",
+              "usage": {
+                "oncePer": "battle"
+              },
+              "timing": "start-of-any-phase",
+              "optional": true,
+              "selection": {
+                "count": 1,
+                "side": "friendly",
+                "keywordsAll": [
+                  "CULT MECHANICUS"
+                ],
+                "battleShocked": true,
+                "withinInches": 12,
+                "of": "bearer"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    }
+  }
+}

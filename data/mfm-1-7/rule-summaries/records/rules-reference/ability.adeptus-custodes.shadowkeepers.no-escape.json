@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.shadowkeepers.no-escape",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Shadowkeepers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.shadowkeepers"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [fall-back move](vsdata:core-rule/fall-back).",
+      "target": "An **unengaged** **ADEPTUS CUSTODES INFANTRY** unit of yours up to 6\" from that enemy unit.",
+      "effect": "The unit declares a charge. As its **charge targets**, it can pick only enemy units within its **maximum distance** that [fell back](vsdata:core-rule/fall-back) this phase."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** An **unengaged** **ADEPTUS CUSTODES INFANTRY** unit of yours up to 6\" from that enemy unit.\n\n**Effect:** The unit declares a charge. As its **charge targets**, it can pick only enemy units within its **maximum distance** that [fell back](vsdata:core-rule/fall-back) this phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit charge outside its own Charge phase and keep the Charge bonus, which changes when that bonus applies; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Shadowkeepers",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement"
+            }
+          ],
+          "trigger": "an enemy unit ends a fall-back move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES",
+              "INFANTRY"
+            ],
+            "unengaged": true,
+            "withinInchesOfTriggeringUnit": 6
+          },
+          "effects": [
+            {
+              "declareCharge": true,
+              "chargeTargetsLimitedTo": "enemy units that fell back in this phase, inside maximum charge distance"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

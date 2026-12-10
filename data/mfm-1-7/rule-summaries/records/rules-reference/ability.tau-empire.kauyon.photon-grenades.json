@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kauyon.photon-grenades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kauyon",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kauyon"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks its charge target.",
+      "target": "A **T’AU EMPIRE GRENADES** unit of yours that is one of that charge's targets.",
+      "effect": "The charging unit takes a Battle-shock test at once, and gets -1 to its Charge rolls for the rest of the phase.",
+      "restrictions": "A unit in Engagement Range of any enemy unit cannot be targeted."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks its charge target.\n\n**Target:** A **T’AU EMPIRE GRENADES** unit of yours that is one of that charge's targets.\n\n**Effect:** The charging unit takes a Battle-shock test at once, and gets -1 to its Charge rolls for the rest of the phase.\n\n**Restrictions:** A unit in Engagement Range of any enemy unit cannot be targeted.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "T’AU EMPIRE",
+              "GRENADES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-selected-charge-target"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "T’AU EMPIRE",
+              "GRENADES"
+            ],
+            "condition": "selected-as-charge-target"
+          },
+          "effects": [
+            {
+              "action": "battle-shock-test",
+              "recipient": "charging-enemy-unit"
+            },
+            {
+              "action": "modify-roll",
+              "roll": "charge",
+              "modifier": -1,
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": [
+            {
+              "cannotTarget": "unit-within-engagement-range-of-enemy"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brandfast-oathband.opportunistic-escalation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brandfast Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.brandfast-oathband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots, if your units have [Hostile Acquisition](vsdata:ability/leagues-of-votann.prioritised-efficiency).",
+      "target": "A **LEAGUES OF VOTANN VEHICLE** unit of yours, other than a **HEKATON LAND FORTRESS** unit, that was hit by any of those attacks.",
+      "effect": "The unit can move up to D6\" as a [Normal move](vsdata:core-rule/normal-move)."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots, if your units have [Hostile Acquisition](vsdata:ability/leagues-of-votann.prioritised-efficiency).\n\n**Target:** A **LEAGUES OF VOTANN VEHICLE** unit of yours, other than a **HEKATON LAND FORTRESS** unit, that was hit by any of those attacks.\n\n**Effect:** The unit can move up to D6\" as a [Normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN",
+              "VEHICLE"
+            ],
+            "excludedKeywords": [
+              "HEKATON LAND FORTRESS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Brandfast Oathband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "moment": "after-enemy-unit-has-shot"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEAGUES OF VOTANN",
+              "VEHICLE"
+            ],
+            "keywordsNone": [
+              "HEKATON LAND FORTRESS"
+            ],
+            "hitByTriggeringUnit": true
+          },
+          "effects": [
+            {
+              "kind": "normal-move",
+              "maxInches": "D6"
+            }
+          ],
+          "restrictions": [
+            "units from your army have Hostile Acquisition"
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "leagues-of-votann.prioritised-efficiency"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

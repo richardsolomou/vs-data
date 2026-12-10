@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.honoured-companions.emperors-domain",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Honoured Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.honoured-companions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **TRUSTED SENTINEL** units is picked to [consolidate](vsdata:core-rule/consolidation-move).",
+      "target": "That **TRUSTED SENTINEL** unit.",
+      "effect": "The unit can make that move in **objective consolidation mode**, whatever its Before Moving restrictions. This lets the unit leave [Engagement Range](vsdata:core-rule/engagement-range) of enemy units if it satisfies what that mode requires."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **TRUSTED SENTINEL** units is picked to [consolidate](vsdata:core-rule/consolidation-move).\n\n**Target:** That **TRUSTED SENTINEL** unit.\n\n**Effect:** The unit can make that move in **objective consolidation mode**, whatever its Before Moving restrictions. This lets the unit leave [Engagement Range](vsdata:core-rule/engagement-range) of enemy units if it satisfies what that mode requires.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-consolidate"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "TRUSTED SENTINEL"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Honoured Companions",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "a friendly unit is picked to make a consolidation move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "TRUSTED SENTINEL"
+            ],
+            "is": "the unit making that consolidation move"
+          },
+          "effects": [
+            {
+              "consolidationMode": "objective",
+              "ignoresBeforeMovingRestrictions": true,
+              "mayLeaveEngagementRange": true,
+              "provided": "the unit meets the objective consolidation mode's conditions"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

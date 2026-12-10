@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.valourstrike-lance.bearer-of-the-iron-chalice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Valourstrike Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.valourstrike-lance"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nAs [your Movement phase](vsdata:core-rule/movement-phase) ends, pick another **IMPERIAL KNIGHTS** model of yours that is up to 12\" from the bearer and **visible** to it. That model heals up to D3 of its lost wounds (up to 3 instead if your army has become [Honoured](vsdata:ability/imperial-knights.code-chivalric)).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Valourstrike Lance",
+          "effects": [
+            {
+              "kind": "regain-wounds",
+              "timing": "end-of-own-movement-phase",
+              "selection": {
+                "count": 1,
+                "side": "friendly",
+                "entity": "model",
+                "keywordsAll": [
+                  "IMPERIAL KNIGHTS"
+                ],
+                "excludesBearer": true,
+                "withinInches": 12,
+                "visibleToBearer": true
+              },
+              "upTo": "D3",
+              "diceSides": 3,
+              "ifArmyHonoured": {
+                "upTo": 3
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "imperial-knights.code-chivalric"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.designation-force.designated-targets",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Designation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.designation-force"
+    },
+    "summary": "Your **SCOUT SENTINEL** and **ASTRA MILITARUM INFANTRY SMOKE** units get this ability:\n\n**Signal Flares**: during [your Shooting phase](vsdata:core-rule/shooting-phase), the unit can pick a [visible](vsdata:core-rule/visibility) enemy unit up to 12\" from it. That enemy unit becomes **designated**, which gives it +3\" **detection range**.\n\nCarrying the **RECON** tag, this Detachment cannot be taken alongside another **RECON** Detachment.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Signal Flares",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "SCOUT SENTINELS",
+                "ASTRA MILITARUM INFANTRY SMOKE"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Designation Force",
+          "ability": {
+            "name": "Signal Flares",
+            "bearer": {
+              "side": "friendly",
+              "anyOf": [
+                {
+                  "keywordsAll": [
+                    "SCOUT SENTINEL"
+                  ]
+                },
+                {
+                  "keywordsAll": [
+                    "ASTRA MILITARUM",
+                    "INFANTRY",
+                    "SMOKE"
+                  ]
+                }
+              ]
+            },
+            "when": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "visibleToBearer": true,
+              "withinInches": 12,
+              "optional": true
+            },
+            "state": "designated",
+            "whileState": {
+              "detectionRangeBonusInches": 3
+            }
+          },
+          "detachmentTag": {
+            "tag": "RECON",
+            "cannotCombineWithAnotherDetachmentWithTag": true
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

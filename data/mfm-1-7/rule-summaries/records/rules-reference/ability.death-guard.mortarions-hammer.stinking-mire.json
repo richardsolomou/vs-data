@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.mortarions-hammer.stinking-mire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mortarion’s Hammer",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.mortarions-hammer"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "An **[unengaged](vsdata:core-rule/engagement-range)** **DEATH GUARD VEHICLE** unit of yours.",
+      "effect": "Pick a **visible** enemy unit up to 12\" from the unit. That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) whenever it **declares a charge**."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** An **[unengaged](vsdata:core-rule/engagement-range)** **DEATH GUARD VEHICLE** unit of yours.\n\n**Effect:** Pick a **visible** enemy unit up to 12\" from the unit. That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) whenever it **declares a charge**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "start-of-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "DEATH GUARD VEHICLE"
+            ],
+            "state": "unengaged"
+          },
+          "effects": [
+            {
+              "kind": "select-unit",
+              "id": "affected-enemy",
+              "owner": "enemy",
+              "count": 1,
+              "visibleFrom": "target-unit",
+              "distance": {
+                "unit": "inch",
+                "amount": 12,
+                "comparator": "at-most",
+                "from": "target-unit"
+              }
+            },
+            {
+              "kind": "roll-modifier",
+              "recipient": "affected-enemy",
+              "trigger": "that-unit-declares-a-charge",
+              "roll": "charge",
+              "operation": "subtract",
+              "amount": 1,
+              "duration": {
+                "until": "resolution-of-affected-charge-rolls"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

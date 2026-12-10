@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.wyches.acrobatic-gladiators",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Wyches",
+    "summary": "As [your Charge phase](vsdata:core-rule/charge-phase) begins, you can Empower this unit by paying a [Pain token](vsdata:ability/drukhari.power-from-pain). While it remains Empowered, it can declare a charge even though it made an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "pain-token-charge-permission",
+          "activation": "start-of-your-charge-phase",
+          "optional": true,
+          "cost": {
+            "resource": "pain-token",
+            "amount": 1
+          },
+          "empower": "this-unit",
+          "recipient": "this-unit",
+          "permission": "declare-charge",
+          "despiteMoves": [
+            "advance",
+            "fall-back"
+          ],
+          "moveWindow": "this-turn",
+          "expires": "while-empowered"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          }
+        ]
+      }
+    }
+  }
+}

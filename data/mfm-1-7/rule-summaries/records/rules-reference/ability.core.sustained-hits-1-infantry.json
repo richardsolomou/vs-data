@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.sustained-hits-1-infantry",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "**[SUSTAINED HITS 1: INFANTRY](vsdata:weapon-ability/sustained-hits-1-infantry)**. Only against an **INFANTRY** unit, each critical hit adds one ordinary hit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "qualified-weapon-ability",
+          "baseRule": "weapon-ability:sustained-hits",
+          "targetGate": {
+            "scope": "per-attack",
+            "target": "unit",
+            "anyKeywords": [
+              "INFANTRY"
+            ]
+          },
+          "trigger": "critical-hit",
+          "effect": {
+            "addedHitsPerCriticalHit": 1,
+            "addedHitsCountAsCritical": false
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:sustained-hits-1-infantry",
+            "referenceQid": "weapon-ability:sustained-hits-1-infantry"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.veiled-blade-elimination-force.extremis-sanction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Veiled Blade Elimination Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.veiled-blade-elimination-force"
+    },
+    "summary": "Your **OFFICIO ASSASSINORUM** units can use their **Shieldbreaker**, **Soulless Horror** and **Overkill** abilities 2 times per battle rather than once, but never 2 times in one battle round.\n\nAs you [muster your army](vsdata:core-rule/muster-armies), each of your **OFFICIO ASSASSINORUM** units gets its Extremis ability below, and you must raise that unit's points cost by the amount listed for it. A unit that would take your army over the battle's [points limit](vsdata:core-rule/fill-your-army-roster) cannot be included. The Extremis abilities are:\n\n- **[Decoy Targets](vsdata:ability/imperial-agents.veiled-blade-elimination-force.decoy-targets)** (**CALLIDUS ASSASSIN** only, +15 points): 2 times per battle, and at most once per battle round, in [your Movement phase](vsdata:core-rule/movement-phase), another **INFANTRY** model of yours can be picked, provided it is on the battlefield, not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit. That model is destroyed without triggering any rules for destroyed models, and then this model is taken off the battlefield and placed again as near as it can be to the destroyed model's spot, not in Engagement Range of any enemy unit.\n- **[Esoteric Explosives](vsdata:ability/imperial-agents.veiled-blade-elimination-force.esoteric-explosives)** (**CULEXUS ASSASSIN** only, +10 points): whenever you use the [Grenades](vsdata:ability/core.explosives) Stratagem on this model, each D6 of 3+, rather than 4+, inflicts a [mortal wound](vsdata:core-rule/mortal-wounds).\n- **[Intraneural Biotech](vsdata:ability/imperial-agents.veiled-blade-elimination-force.intraneural-biotech)** (**EVERSOR ASSASSIN** only, +15 points): you can use the [Heroic Intervention](vsdata:ability/core.heroic-intervention) Stratagem on this unit however many times that Stratagem has been used in the phase. That use then costs 1CP less, and does not stop that Stratagem from being used on other units in the same phase.\n- **[Micromelta Rounds](vsdata:ability/imperial-agents.veiled-blade-elimination-force.micromelta-rounds)** (**VINDICARE ASSASSIN** only, +20 points): the exitus rifle of this model gets **[[ANTI-MONSTER 4+]](vsdata:weapon-ability/anti)** and **[[ANTI-VEHICLE 4+]](vsdata:weapon-ability/anti)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.explosives"
+          },
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "ability",
+            "id": "imperial-agents.veiled-blade-elimination-force.decoy-targets"
+          },
+          {
+            "kind": "ability",
+            "id": "imperial-agents.veiled-blade-elimination-force.esoteric-explosives"
+          },
+          {
+            "kind": "ability",
+            "id": "imperial-agents.veiled-blade-elimination-force.intraneural-biotech"
+          },
+          {
+            "kind": "ability",
+            "id": "imperial-agents.veiled-blade-elimination-force.micromelta-rounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fill-your-army-roster"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "muster-armies"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "anti"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Veiled Blade Elimination Force",
+          "abilityUses": {
+            "abilities": [
+              "Overkill",
+              "Soulless Horror",
+              "Shieldbreaker"
+            ],
+            "keywordsAll": [
+              "OFFICIO ASSASSINORUM"
+            ],
+            "perBattle": 2,
+            "maxPerBattleRound": 1
+          },
+          "muster": {
+            "grant": "matching-extremis-ability",
+            "pointsIncrease": "listed",
+            "overLimit": "unit-excluded"
+          },
+          "extremis": {
+            "Decoy Targets": {
+              "bearer": "CALLIDUS ASSASSIN",
+              "points": 15,
+              "usesPerBattle": 2,
+              "maxPerBattleRound": 1,
+              "phase": "own-movement",
+              "sacrifice": {
+                "side": "friendly",
+                "scope": "other-model",
+                "keywordsAll": [
+                  "INFANTRY"
+                ],
+                "onBattlefield": true,
+                "engaged": false,
+                "destroyedTriggers": "ignored"
+              },
+              "relocate": {
+                "setUp": "as-close-as-possible-to-sacrificed-model",
+                "engaged": false
+              }
+            },
+            "Esoteric Explosives": {
+              "bearer": "CULEXUS ASSASSIN",
+              "points": 10,
+              "stratagem": "Grenades",
+              "dice": "D6",
+              "mortalWoundThreshold": "3+",
+              "replaces": "4+",
+              "mortalWoundsPerSuccess": 1
+            },
+            "Intraneural Biotech": {
+              "bearer": "EVERSOR ASSASSIN",
+              "points": 15,
+              "stratagem": "Heroic Intervention",
+              "ignoresPriorUseThisPhase": true,
+              "cpModifier": -1,
+              "blocksOtherUnits": false
+            },
+            "Micromelta Rounds": {
+              "bearer": "VINDICARE ASSASSIN",
+              "points": 20,
+              "weapon": "exitus rifle",
+              "grants": [
+                {
+                  "anti": "MONSTER",
+                  "threshold": "4+"
+                },
+                {
+                  "anti": "VEHICLE",
+                  "threshold": "4+"
+                }
+              ]
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

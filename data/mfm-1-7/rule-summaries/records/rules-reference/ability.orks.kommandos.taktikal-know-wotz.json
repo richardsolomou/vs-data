@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.kommandos.taktikal-know-wotz",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kommandos",
+    "summary": "During [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), this unit can be divided into 2 units, each of them with 5 as its [Starting Strength](vsdata:core-rule/units-and-models). If it is, pick which of the 2 gets **Found ’Em!** and which gets **Bomb Squig**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "orks.kommandos.found-em"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          }
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Kommandos",
+          "trigger": "declare-battle-formations-step",
+          "effects": [
+            {
+              "optional": true,
+              "splitInto": 2,
+              "startingStrengthEach": 5,
+              "assignAbilities": [
+                "Bomb Squig",
+                "Found 'Em!"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

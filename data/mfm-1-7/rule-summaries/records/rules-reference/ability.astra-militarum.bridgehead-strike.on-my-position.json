@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.bridgehead-strike.on-my-position",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bridgehead Strike",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.bridgehead-strike"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.",
+      "target": "An **[engaged](vsdata:core-rule/engagement-range)** **REGIMENT** unit of yours.",
+      "effect": "Roll a D6 for every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit. Each enemy unit whose roll is 2+ takes D6 [mortal wounds](vsdata:core-rule/mortal-wounds). Then the unit takes 3D3 mortal wounds."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.\n\n**Target:** An **[engaged](vsdata:core-rule/engagement-range)** **REGIMENT** unit of yours.\n\n**Effect:** Roll a D6 for every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit. Each enemy unit whose roll is 2+ takes D6 [mortal wounds](vsdata:core-rule/mortal-wounds). Then the unit takes 3D3 mortal wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "detachment": "Bridgehead Strike",
+          "type": null,
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "charge",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "REGIMENT"
+            ],
+            "engaged": true
+          },
+          "effects": [
+            {
+              "per": "enemy-unit-engaged-with-target",
+              "roll": "D6",
+              "success": "2+",
+              "mortalWounds": "D6"
+            },
+            {
+              "then": true,
+              "subject": "target-unit",
+              "mortalWounds": "3D3",
+              "diceCount": 3,
+              "dieSides": 3
+            }
+          ]
+        }
+      }
+    }
+  }
+}

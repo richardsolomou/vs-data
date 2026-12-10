@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.guardian-battlehost.protector-of-the-paths",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Guardian Battlehost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.guardian-battlehost"
+    },
+    "summary": "Bearer: an **ASURYANI** model.\n\nOnce per battle round, while the bearer leads a **GUARDIANS** or **DIRE AVENGERS** unit, you can use the [Fire Overwatch](vsdata:ability/core.fire-overwatch) Stratagem on that unit for 0CP. Its attacks then hit on an unmodified [Hit roll](vsdata:core-rule/hit-rolls) of 5+, or of 4+ if you control an [objective marker](vsdata:core-rule/objectives) in whose range the bearer's unit stands.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ASURYANI"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "actor": "you",
+              "optional": true,
+              "stratagem": "Fire Overwatch",
+              "condition": {
+                "event": "bearer leads unit",
+                "anyKeywords": [
+                  "DIRE AVENGERS",
+                  "GUARDIANS"
+                ]
+              },
+              "limit": {
+                "count": 1,
+                "period": "battle round",
+                "sharedBy": "bearer"
+              },
+              "costCP": 0,
+              "resolution": {
+                "roll": "Hit",
+                "unmodified": true,
+                "minimum": 5,
+                "replacement": {
+                  "minimum": 4,
+                  "condition": "bearer unit within range of objective marker you control"
+                }
+              },
+              "kind": "modify-stratagem-use"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.mercenary-oathband.asset-manipulator",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Mercenary Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.mercenary-oathband"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nAs [either player's Command phase](vsdata:core-rule/command-phase) begins, you can spend 3YP to give -1 OC to the models of every enemy unit while it is up to 3\" from the bearer, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Mercenary Oathband",
+            "points": 25,
+            "eligibility": {
+              "keywordsAll": [
+                "LEAGUES OF VOTANN"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "optional-boost",
+                "when": "start of the Command phase",
+                "spendYP": 3,
+                "duration": "end-of-turn",
+                "effect": {
+                  "affects": "enemy units within 3 inches of the bearer",
+                  "rangeInches": 3,
+                  "characteristic": "OC",
+                  "op": "subtract",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

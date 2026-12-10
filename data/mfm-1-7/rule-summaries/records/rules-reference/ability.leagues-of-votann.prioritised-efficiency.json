@@ -1,0 +1,1092 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.prioritised-efficiency",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **LEAGUES OF VOTANN** as your [Army Faction](vsdata:core-rule/select-army-faction), your **LEAGUES OF VOTANN** units get either **Hostile Acquisition** or **Fortify Takeover**, never both, according to your Yield points (YP):\n\n- as the battle begins, they get Hostile Acquisition until [your next Command phase](vsdata:core-rule/command-phase)\n- as [your Command phase](vsdata:core-rule/command-phase) ends, they get Hostile Acquisition if you hold under 7YP, or Fortify Takeover if you hold 7YP or more, until your next Command phase\n\n**Hostile Acquisition**:\n\n- attacks by the unit's models against an enemy unit in range of an [objective marker](vsdata:core-rule/objectives) get +1 to [Hit](vsdata:core-rule/hit-rolls)\n- you can re-roll the unit's [Advance rolls](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step)\n\n**Fortify Takeover**:\n\n- while the unit is in range of an [objective marker](vsdata:core-rule/objectives) you control, attacks by its models against enemy units get +1 to [Hit](vsdata:core-rule/hit-rolls)\n- unless the unit is a **VEHICLE**, attacks against it whose S is greater than its T get -1 to [Wound](vsdata:core-rule/wound-rolls)\n\n**Yield Points**: as [either player's Command phase](vsdata:core-rule/command-phase) ends, controlling an objective marker in your deployment zone earns you 1YP. From battle round 2, you also gain 1YP for each of these that is true:\n\n- an objective marker outside your deployment zone is under your control\n- 2 or more objective markers outside your deployment zone are under your control\n- your opponent controls fewer objective markers than you\n\nIn your turn, these YP come in before you check which ability your units get. A rule that costs YP can be used only if you can pay all of it; paying lowers your YP, which never falls below 0.\n\n**Designer's Note**: rules that earn or spend YP let you steer which of the 2 abilities your units get. Your army switches ability only as your Command phase ends, so keeping or changing it can take planning.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            },
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LEAGUES OF VOTANN"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Hostile Acquisition",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-on-objective"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Fortify Takeover",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "On an objective you control"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not VEHICLE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "condition": "stronger",
+                      "rolls": {
+                        "woundModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "VEHICLE"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "VEHICLE"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "reading": 5
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "VEHICLE"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 6
+              },
+              {
+                "reading": 7
+              }
+            ],
+            [
+              {
+                "reading": 8
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          },
+          "optionSummaries": {
+            "Fortify Takeover": "While the unit is in range of an objective marker you control, its models' attacks get +1 to Hit. Unless the unit is a **VEHICLE**, attacks against it whose S is greater than its T get -1 to Wound.",
+            "Hostile Acquisition": "Attacks by the unit's models against an enemy unit in range of an objective marker get +1 to Hit, and the unit can re-roll its Advance and Charge rolls."
+          }
+        },
+        "detail": {
+          "kind": "army-rule-alternating-abilities",
+          "armyFaction": "LEAGUES OF VOTANN",
+          "recipients": {
+            "side": "friendly",
+            "keywordsAll": [
+              "LEAGUES OF VOTANN"
+            ]
+          },
+          "resource": "YP",
+          "abilities": [
+            "Hostile Acquisition",
+            "Fortify Takeover"
+          ],
+          "battleStart": {
+            "ability": "Hostile Acquisition",
+            "until": "start-of-next-own-command-phase"
+          },
+          "selection": {
+            "when": {
+              "turn": "own",
+              "phase": "command",
+              "timing": "end-of-phase"
+            },
+            "threshold": 7,
+            "belowThreshold": "Hostile Acquisition",
+            "atOrAboveThreshold": "Fortify Takeover",
+            "until": "start-of-next-own-command-phase",
+            "changesOnlyAtSelection": true
+          },
+          "hostileAcquisition": [
+            {
+              "attacker": "model-in-unit",
+              "condition": {
+                "target": "enemy-unit",
+                "targetWithinRangeOfObjectiveMarkersMin": 1
+              },
+              "roll": "hit",
+              "delta": 1
+            },
+            {
+              "reroll": [
+                "advance",
+                "charge"
+              ],
+              "optional": true
+            }
+          ],
+          "fortifyTakeover": [
+            {
+              "attacker": "model-in-unit",
+              "condition": {
+                "thisUnitWithinRangeOfControlledObjectiveMarkersMin": 1
+              },
+              "target": "enemy-unit",
+              "roll": "hit",
+              "delta": 1
+            },
+            {
+              "incomingAttacks": true,
+              "condition": {
+                "attackStrengthGreaterThanUnitToughness": true,
+                "unitExcludesKeyword": "VEHICLE"
+              },
+              "roll": "wound",
+              "delta": -1
+            }
+          ],
+          "yieldPoints": {
+            "gainWhen": {
+              "turn": "either",
+              "phase": "command",
+              "timing": "end-of-phase"
+            },
+            "base": {
+              "amount": 1,
+              "condition": {
+                "controlledMarkersInOwnDeploymentZoneMin": 1
+              }
+            },
+            "additional": {
+              "fromBattleRound": 2,
+              "amountEach": 1,
+              "conditions": [
+                {
+                  "controlledMarkersOutsideOwnDeploymentZoneMin": 1
+                },
+                {
+                  "controlledMarkersOutsideOwnDeploymentZoneMin": 2
+                },
+                {
+                  "controlMoreMarkersThanOpponent": true
+                }
+              ]
+            },
+            "ownTurnGainBeforeAbilityCheck": true,
+            "spend": {
+              "reduceByAmount": true,
+              "minimumBalance": 0,
+              "cannotUseRuleIfInsufficient": true
+            }
+          },
+          "example": {
+            "turnThreeYP": 6,
+            "turnFourGain": 2,
+            "turnFourTotal": 8,
+            "spent": 2,
+            "afterSpend": 6,
+            "threshold": 7,
+            "result": "Fortify Takeover kept until the next own Command phase end"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.skysplinter-assault.wraithlike-retreat",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Skysplinter Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.skysplinter-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **DRUKHARI INFANTRY** unit of yours that fought this phase.",
+      "effect": "The unit can carry out a **[normal move](vsdata:core-rule/normal-move)** or **[fall-back move](vsdata:core-rule/fall-back)**. A unit other than **WYCHES** can make it only if the move ends with the unit wholly within 5\" vertically and 3\" horizontally of a **DRUKHARI TRANSPORT** of yours, and the unit then [embarks](vsdata:core-rule/embarking) within that **TRANSPORT** as the move ends. It can do so even if its [disembarkation](vsdata:core-rule/disembarking) from that **TRANSPORT** came earlier in the turn."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **DRUKHARI INFANTRY** unit of yours that fought this phase.\n\n**Effect:** The unit can carry out a **[normal move](vsdata:core-rule/normal-move)** or **[fall-back move](vsdata:core-rule/fall-back)**. A unit other than **WYCHES** can make it only if the move ends with the unit wholly within 5\" vertically and 3\" horizontally of a **DRUKHARI TRANSPORT** of yours, and the unit then [embarks](vsdata:core-rule/embarking) within that **TRANSPORT** as the move ends. It can do so even if its [disembarkation](vsdata:core-rule/disembarking) from that **TRANSPORT** came earlier in the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DRUKHARI",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Skysplinter Assault",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "at": "phase-end"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "DRUKHARI",
+              "INFANTRY"
+            ],
+            "condition": "fought-this-phase"
+          },
+          "effects": [
+            {
+              "action": "allow-move",
+              "recipient": "chosen-unit",
+              "choices": [
+                "normal",
+                "fall-back"
+              ],
+              "optional": true,
+              "condition": {
+                "exceptKeyword": "WYCHES",
+                "endWhollyWithin": {
+                  "of": "friendly-drukhari-transport",
+                  "horizontalInches": 3,
+                  "verticalInches": 5
+                },
+                "mustEmbarkAt": "move-end",
+                "disallowMoveIfConditionsUnmet": true
+              }
+            },
+            {
+              "action": "allow-embarking",
+              "recipient": "chosen-unit",
+              "allowTransportDisembarkedFromThisTurn": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

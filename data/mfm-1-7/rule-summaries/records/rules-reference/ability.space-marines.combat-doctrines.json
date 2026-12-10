@@ -1,0 +1,212 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.combat-doctrines",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, you can pick one of the 3 combat doctrines below. Your **ADEPTUS ASTARTES** units that have this ability then benefit from it until your next Command phase. The doctrines are:\n\n- **Assault Doctrine**: the unit can still declare a charge after making an **[advance move](vsdata:core-rule/advance-move)**.\n- **Devastator Doctrine**: the unit's ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)**.\n- **Tactical Doctrine**: the unit can still shoot and declare a charge after making a **[fall-back move](vsdata:core-rule/fall-back)**.\n\nUnless a rule says otherwise:\n\n- You can pick each combat doctrine only once per battle.\n- A unit can have just one combat doctrine active at a time. If a rule makes another one active for it, the doctrine it had before stops being active.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS ASTARTES"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Assault Doctrine",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Devastator Doctrine",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Tactical Doctrine",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Assault Doctrine": "The unit can Advance and still declare a charge.",
+            "Devastator Doctrine": "The unit's ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)**.",
+            "Tactical Doctrine": "The unit can Fall Back and still shoot and declare a charge."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "kind": "army-rule-choice",
+          "trigger": {
+            "turn": "own",
+            "phase": "command",
+            "timing": "start-of-phase"
+          },
+          "optional": true,
+          "choose": 1,
+          "recipients": {
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
+            ],
+            "withThisAbility": true
+          },
+          "duration": "until-start-of-next-own-command-phase",
+          "limits": {
+            "unlessOtherwiseStated": true,
+            "selectionsPerDoctrinePerBattle": 1,
+            "limitScope": "army-selection",
+            "activeDoctrinesPerUnit": 1,
+            "newDoctrineEndsPrevious": true
+          },
+          "doctrines": [
+            {
+              "name": "Assault Doctrine",
+              "whenSelectedFor": "advance-move",
+              "stillEligible": [
+                "declare-charge"
+              ]
+            },
+            {
+              "name": "Devastator Doctrine",
+              "attackType": "ranged",
+              "grant": "ASSAULT"
+            },
+            {
+              "name": "Tactical Doctrine",
+              "whenSelectedFor": "fall-back-move",
+              "stillEligible": [
+                "shoot",
+                "declare-charge"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

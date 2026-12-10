@@ -1,0 +1,173 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.tyranid-warriors-with-melee-bio-weapons.adaptive-instincts-once-per-turn-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tyranid Warriors with Melee Bio-weapons",
+    "summary": "Once per turn, in [either player's Fight phase](vsdata:core-rule/fight-phase), as this unit gets **selected to fight** or an enemy unit targets it, you can pick one of these for it:\n\n- its melee attacks get +1 S\n- it gets +1 T",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Option 1",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Option 2",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "toughness": 1
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Option 1": "Melee attacks by the unit get +1 S.",
+            "Option 2": "The unit gets +1 T."
+          }
+        },
+        "detail": {
+          "limit": {
+            "count": 1,
+            "period": "turn",
+            "scope": "unit"
+          },
+          "trigger": {
+            "phase": "fight",
+            "optional": true,
+            "alternatives": [
+              "owning-unit-selected-to-fight",
+              "enemy-unit-targets-owning-unit"
+            ]
+          },
+          "choice": {
+            "count": 1,
+            "alternatives": [
+              {
+                "recipient": "melee-attacks-of-owning-unit",
+                "characteristic": "strength",
+                "modifier": 1
+              },
+              {
+                "recipient": "owning-unit",
+                "characteristic": "toughness",
+                "modifier": 1
+              }
+            ]
+          },
+          "expiry": "end-of-triggering-fight-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

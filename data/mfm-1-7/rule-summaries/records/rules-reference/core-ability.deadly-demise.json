@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "core-ability",
+  "id": "deadly-demise",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "parameterized": true,
+    "summary": "Whenever a model with **Deadly Demise X** is destroyed, roll a D6 after any units embarked in it finish their emergency disembark moves. On a 6, the model has a deadly demise: every unit up to 6\" from it takes X [mortal wounds](vsdata:core-rule/mortal-wounds), and if X is a random number, it is rolled separately for each of those units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "kind": "deadly-demise",
+          "trigger": {
+            "event": "model-destroyed",
+            "subject": "ability-bearer"
+          },
+          "sequence": {
+            "rollAfter": "emergency-disembark-moves",
+            "when": "if-bearer-had-embarked-units"
+          },
+          "check": {
+            "diceCount": 1,
+            "diceSides": 6,
+            "successFace": 6
+          },
+          "effect": {
+            "kind": "mortal-wounds",
+            "targets": "all-units",
+            "center": "destroyed-bearer",
+            "rangeInches": 6,
+            "rangeInclusive": true,
+            "amount": {
+              "parameter": "X",
+              "source": "ability-rating"
+            },
+            "independentRollPerUnitWhenRandom": true
+          }
+        }
+      }
+    }
+  }
+}

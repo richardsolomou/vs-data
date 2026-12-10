@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.ahriman.scryer-of-fates",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ahriman",
+    "summary": "If this model is in your army, then after both armies are deployed, you can redeploy as many as 3 of your **THOUSAND SONS** units. Any of them can be set up in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**, however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "condition": "your-army-includes-this-model",
+            "timing": "after-both-players-deploy",
+            "optional": true,
+            "select": {
+              "side": "friendly",
+              "keywordsAll": [
+                "THOUSAND SONS"
+              ],
+              "maxCount": 3
+            },
+            "effect": {
+              "redeploy": true,
+              "mayUseStrategicReserves": true,
+              "ignoreStrategicReservesCount": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.renegade-warband.weaponised-hatred",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Space Marines Faction Pack: Version 1.3",
+    "page": "15",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=15"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Renegade Warband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.renegade-warband"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model.\n\nOnce per [battle round](vsdata:core-rule/the-battle-round), when your [Vendetta](vsdata:ability/chaos-space-marines.renegade-warband.slaves-to-none) target has been **destroyed**, you can pick an enemy unit the bearer can [see](vsdata:core-rule/visibility) while on the battlefield. That unit is your new Vendetta target until you pick another.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Space Marines Faction Pack: Version 1.3",
+        "page": "15",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=15"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "replace-rule-target",
+              "target": "enemy-unit",
+              "rule": "Slaves to None",
+              "designation": "Vendetta target",
+              "selection": {
+                "count": 1,
+                "optional": true,
+                "visibleTo": "bearer"
+              },
+              "duration": "until-own-player-selects-a-new-vendetta-target"
+            }
+          ],
+          "trigger": {
+            "event": "own-vendetta-target-destroyed",
+            "requires": "bearer-on-battlefield"
+          },
+          "usage": {
+            "limit": "once-per-battle-round"
+          }
+        }
+      }
+    }
+  }
+}

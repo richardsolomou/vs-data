@@ -1,0 +1,1043 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.synaptic-nexus.synaptic-imperatives",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Synaptic Nexus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.synaptic-nexus"
+    },
+    "summary": "As each [battle round](vsdata:core-rule/start-of-battle-round) begins, you can pick a Synaptic Imperative from the list below; no Synaptic Imperative can be picked more than once per battle. Your army has it active, and it benefits each **TYRANIDS** unit of yours that is in your army's [Synapse Range](vsdata:ability/tyranids.synapse), for the rest of the battle round. The Synaptic Imperatives are:\n\n- **Synaptic Augmentation**: the unit's models get an [invulnerable save](vsdata:core-rule/save-rolls) of 5+.\n- **Surging Vitality**: the unit gets +1 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).\n- **Goaded to Slaughter**: melee attacks by the unit's models get +1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "invulnerableSave": {
+          "roll": 5,
+          "conditional": true
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "TYRANIDS"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Synaptic Augmentation",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Goaded to Slaughter",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Synaptic Augmentation",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Surging Vitality",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Goaded to Slaughter",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "option": "Synaptic Augmentation",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TYRANIDS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Goaded to Slaughter",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TYRANIDS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Synaptic Augmentation",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Surging Vitality",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Goaded to Slaughter",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Synaptic Augmentation",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Goaded to Slaughter",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Synaptic Augmentation",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Surging Vitality",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Goaded to Slaughter",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Synaptic Augmentation",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TYRANIDS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Goaded to Slaughter",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TYRANIDS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Synaptic Augmentation",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Surging Vitality",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Goaded to Slaughter",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Synaptic Augmentation",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Goaded to Slaughter",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Synaptic Augmentation",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Surging Vitality",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Goaded to Slaughter",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Synaptic Augmentation",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TYRANIDS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Goaded to Slaughter",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within Synapse Range"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TYRANIDS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Synaptic Augmentation",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Surging Vitality",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Goaded to Slaughter",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Within Synapse Range"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "TYRANIDS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "TYRANIDS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "TYRANIDS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "TYRANIDS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          },
+          "optionSummaries": {
+            "Goaded to Slaughter": "Melee attacks by the unit's models get +1 to Hit.",
+            "Surging Vitality": "The unit gets +1 to its Advance and Charge rolls.",
+            "Synaptic Augmentation": "Models of the unit get a 5+ invulnerable save."
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "round-start"
+          },
+          "selection": {
+            "count": 1,
+            "optional": true,
+            "usesPerOptionPerBattle": 1
+          },
+          "scope": {
+            "owner": "friendly",
+            "allOf": [
+              "TYRANIDS"
+            ],
+            "range": {
+              "type": "synapse-range",
+              "origin": {
+                "owner": "friendly",
+                "allOf": [
+                  "SYNAPSE"
+                ]
+              },
+              "quantifier": "any"
+            }
+          },
+          "expires": {
+            "event": "round-end"
+          },
+          "options": [
+            {
+              "name": "Synaptic Augmentation",
+              "effect": {
+                "type": "invulnerable-save-grant",
+                "threshold": 5,
+                "recipientLevel": "model"
+              }
+            },
+            {
+              "name": "Surging Vitality",
+              "effect": {
+                "type": "roll-modifier",
+                "rolls": [
+                  "advance",
+                  "charge"
+                ],
+                "recipientLevel": "unit",
+                "operation": "add",
+                "value": 1
+              }
+            },
+            {
+              "name": "Goaded to Slaughter",
+              "effect": {
+                "type": "roll-modifier",
+                "roll": "hit",
+                "attackType": "melee",
+                "recipientLevel": "model",
+                "operation": "add",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.synapse"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

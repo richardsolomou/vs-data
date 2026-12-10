@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.montka.strategic-conqueror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Mont’ka",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.montka"
+    },
+    "summary": "Bearer: a **T'AU EMPIRE** model.\n\nAs the [first battle round](vsdata:core-rule/start-of-battle-round) begins, before the first turn, pick one of the battlefield's [objective markers](vsdata:core-rule/objectives). While the bearer is deployed on the battlefield, your **T'AU EMPIRE** models in range of that marker get +1 OC.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "T’AU EMPIRE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "select-objective-marker",
+              "target": "own-player",
+              "count": 1,
+              "location": "battlefield"
+            },
+            {
+              "type": "modify-characteristic",
+              "target": "friendly-models",
+              "keyword": "T’AU EMPIRE",
+              "characteristic": "Objective Control",
+              "delta": 1,
+              "requires": {
+                "bearer": "on-battlefield",
+                "position": "within-range-of-chosen-objective-marker"
+              }
+            }
+          ],
+          "trigger": {
+            "event": "battle-round-start",
+            "round": 1,
+            "before": "first-turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

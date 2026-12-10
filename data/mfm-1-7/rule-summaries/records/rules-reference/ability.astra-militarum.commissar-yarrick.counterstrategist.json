@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.commissar-yarrick.counterstrategist",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Commissar Yarrick",
+    "summary": "During [your opponent's Movement phase](vsdata:core-rule/movement-phase), while this unit is unengaged, whenever an enemy unit finishes a move up to 8\" from it, this unit can respond with one of these:\n\n- a normal move, up to D3+3\"\n- a [surge move](vsdata:core-rule/surge-move), up to D6\"\n- snap shooting, with that enemy unit as its only target",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "window": {
+              "phase": "movement",
+              "turn": "opponent"
+            },
+            "condition": "this-unit-unengaged",
+            "optional": true,
+            "trigger": {
+              "event": "enemy-unit-ended-move",
+              "withinInchesOfThisUnit": 8
+            },
+            "chooseOne": [
+              {
+                "move": "normal",
+                "maxDistance": "D3+3"
+              },
+              {
+                "move": "surge",
+                "maxDistance": "D6"
+              },
+              {
+                "shoot": "snap-shooting",
+                "onlyTarget": "triggering-enemy-unit"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

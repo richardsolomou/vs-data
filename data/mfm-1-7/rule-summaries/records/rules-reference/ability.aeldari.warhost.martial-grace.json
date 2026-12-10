@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.warhost.martial-grace",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Warhost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.warhost"
+    },
+    "summary": "As each [battle round](vsdata:core-rule/start-of-battle-round) begins, you get 1 extra [Battle Focus](vsdata:ability/aeldari.battle-focus) token.\n\nWhenever a unit of yours performs Swift as the Wind, its models get +1\" M for the rest of the phase.\n\nWhenever an Agile Manoeuvre that a unit of yours performs has you roll a D6, that roll gets +1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "scope": {
+            "factionId": "2cb72f92-bfc7-4d2c-a183-b2bff6b26bfc",
+            "faction": "Asuryani",
+            "detachmentId": "df808d6f-3013-4a9b-8a6f-0b68785891d0",
+            "detachment": "Warhost",
+            "uniqueTags": [],
+            "sourceId": "df808d6f-3013-4a9b-8a6f-0b68785891d0:martial-grace",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "effects": [
+            {
+              "type": "resource-gain",
+              "trigger": {
+                "event": "battle-round-started"
+              },
+              "recipient": "friendly-army",
+              "resource": "battle-focus-token",
+              "count": 1
+            },
+            {
+              "type": "stat-modifier",
+              "stat": "move",
+              "operation": "add",
+              "value": 1,
+              "unit": "inches",
+              "trigger": {
+                "event": "manoeuvre-performed",
+                "name": "Swift as the Wind",
+                "actor": {
+                  "owner": "friendly",
+                  "level": "unit",
+                  "allOf": []
+                }
+              },
+              "target": "models-in-triggering-unit",
+              "expires": {
+                "event": "phase-ended",
+                "phase": "triggering"
+              }
+            },
+            {
+              "type": "roll-modifier",
+              "roll": "manoeuvre",
+              "operation": "add",
+              "value": 1,
+              "trigger": {
+                "event": "manoeuvre-performed",
+                "actor": {
+                  "owner": "friendly",
+                  "level": "unit",
+                  "allOf": []
+                },
+                "requires": {
+                  "dice": "D6"
+                }
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.battle-focus"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

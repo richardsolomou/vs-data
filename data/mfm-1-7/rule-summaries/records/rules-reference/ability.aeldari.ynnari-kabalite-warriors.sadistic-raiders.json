@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.ynnari-kabalite-warriors.sadistic-raiders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ynnari Kabalite Warriors",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if an [objective marker](vsdata:core-rule/objectives) you control is in range of this unit, or of a **TRANSPORT** carrying it, you keep control of that marker until, as a phase ends, your opponent has a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "sticky-objective",
+          "trigger": "end-of-your-command-phase",
+          "objective": "controlled-by-you",
+          "withinControlRange": {
+            "anyOf": [
+              "this-unit",
+              "transport-with-this-unit-embarked"
+            ]
+          },
+          "release": {
+            "timing": "end-of-a-phase",
+            "condition": "opponent-level-of-control-over-this-marker-greater-than-yours"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

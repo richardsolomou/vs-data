@@ -1,0 +1,143 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.augurium-task-force.necessary-end",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Augurium Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.augurium-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.",
+      "target": "A **GREY KNIGHTS INFANTRY** unit of yours that any of those attacks target.",
+      "effect": "Whenever a model of the unit is **destroyed** before it has fought in this phase, roll a D6. If the roll beats the [battle round](vsdata:core-rule/the-battle-round) number, leave the model on the battlefield; once the attacking unit has made all its attacks, the model can fight, and then you remove it. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.\n\n**Target:** A **GREY KNIGHTS INFANTRY** unit of yours that any of those attacks target.\n\n**Effect:** Whenever a model of the unit is **destroyed** before it has fought in this phase, roll a D6. If the roll beats the [battle round](vsdata:core-rule/the-battle-round) number, leave the model on the battlefield; once the attacking unit has made all its attacks, the model can fight, and then you remove it. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-enemy-selects-attack-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ],
+            "count": 1,
+            "state": "targeted-by-triggering-enemy-attacks"
+          },
+          "effects": [
+            {
+              "action": "roll",
+              "dice": "D6",
+              "quantity": 1,
+              "event": "each-target-unit-model-destroyed-before-fighting-this-phase",
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "bind": "retaliation-roll"
+            },
+            {
+              "action": "defer-removal",
+              "recipient": "destroyed-model",
+              "condition": {
+                "roll": "retaliation-roll",
+                "comparator": "greater-than",
+                "value": "current-battle-round-number"
+              }
+            },
+            {
+              "action": "permit-fight",
+              "recipient": "destroyed-model-with-passing-roll",
+              "optional": true,
+              "when": "after-attacking-unit-finishes-attacks"
+            },
+            {
+              "action": "remove-model",
+              "recipient": "destroyed-model-with-passing-roll",
+              "when": "after-fight-permission-resolves"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "the-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

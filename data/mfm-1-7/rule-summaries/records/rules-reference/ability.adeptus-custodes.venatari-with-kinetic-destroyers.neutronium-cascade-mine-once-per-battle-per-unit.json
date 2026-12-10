@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.venatari-with-kinetic-destroyers.neutronium-cascade-mine-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Venatari with Kinetic Destroyers",
+    "summary": "Once per battle, as any phase begins, you can pick an enemy unit up to 3\" from this unit and roll a D6: on a 2+, the enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), or 2D3 [mortal wounds](vsdata:core-rule/mortal-wounds) if it is a **VEHICLE** or **MONSTER** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading's numbered options carry no effects."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "usageLimit": {
+            "uses": 1,
+            "per": "battle",
+            "scope": "per-unit"
+          },
+          "timing": "start-of-any-phase",
+          "optional": true,
+          "target": {
+            "side": "enemy",
+            "count": 1,
+            "withinInches": 3
+          },
+          "roll": {
+            "dice": "D6",
+            "successOn": "2+"
+          },
+          "onSuccess": {
+            "mortalWounds": "D3",
+            "ifTargetKeywordAny": [
+              "VEHICLE",
+              "MONSTER"
+            ],
+            "mortalWoundsInstead": "2D3",
+            "diceCount": 2,
+            "dieSides": 3
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.surveil-the-foe.o1-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer Event Companion, Version 1.3",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_event_companion-rdwnqprl4c-nj8oqogadv.pdf#page=4"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "primary",
+    "vp": 4,
+    "summary": "An enemy unit was surveilled this turn, but not if each surveilled unit is on an **objective** with an operation marker in range of it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer Event Companion, Version 1.3",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_event_companion-rdwnqprl4c-nj8oqogadv.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "cumulative": false,
+          "mutuallyExclusive": false,
+          "rounds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own",
+              "rounds": {
+                "from": 1,
+                "to": 5
+              }
+            }
+          ],
+          "mode": null,
+          "count": "once",
+          "exclusiveGroup": null,
+          "exclusivePolicy": null,
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45
+          },
+          "criterion": {
+            "type": "designated",
+            "parameters": {
+              "subject": {
+                "owner": "enemy",
+                "kind": "unit"
+              },
+              "tag": "surveilled",
+              "window": "current-own-turn",
+              "count": {
+                "min": 1
+              },
+              "designationSource": {
+                "kind": "same-card-action",
+                "name": "SURVEIL THE FOE"
+              },
+              "unless": {
+                "quantifier": "every-designated-unit",
+                "evaluatedAt": "scoring",
+                "unitPosition": {
+                  "relation": "within-range",
+                  "selector": "objective",
+                  "objectiveHas": {
+                    "operationMarkers": {
+                      "owner": "any",
+                      "relation": "within-range-of-objective",
+                      "count": {
+                        "min": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.steel-hammer.keywords",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Steel Hammer",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.steel-hammer"
+    },
+    "summary": "During the [Muster Armies](vsdata:core-rule/muster-armies) step, any number of your **ASTRA MILITARUM TITANIC** units can be picked to get **CHARACTER** as a keyword.\n\n**Designer's Note**: those units can therefore take Enhancements, and you can make one of them your **WARLORD**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "CHARACTER",
+              "to": "unit",
+              "conditional": true,
+              "recipientKeywords": [
+                "ASTRA MILITARUM TITANIC"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Steel Hammer",
+          "timing": "muster-armies-step",
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "TITANIC"
+            ],
+            "countMin": 1
+          },
+          "grantKeyword": "CHARACTER"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "muster-armies"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.noxious-blightbringer.tocsin-of-misery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Noxious Blightbringer",
+    "summary": "During [your opponent's Command phase](vsdata:core-rule/command-phase), in its [Battle-shock step](vsdata:core-rule/battle-shock-step), enemy units below their **Starting Strength** up to 9\" from this model are each tested for [Battle-shock](vsdata:core-rule/battle-shock), with -1 to the test for a **PSYKER** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "origin": "this-model",
+          "area": {
+            "side": "enemy",
+            "entity": "unit",
+            "measure": "within",
+            "origin": "this-model",
+            "rangeInches": 9
+          },
+          "forcedTest": {
+            "trigger": {
+              "phase": "command",
+              "turn": "opponent",
+              "step": "battle-shock"
+            },
+            "condition": "below-starting-strength",
+            "roll": "battle-shock",
+            "optional": false
+          },
+          "testModifier": {
+            "condition": {
+              "targetKeyword": "PSYKER"
+            },
+            "roll": "battle-shock",
+            "modifier": -1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

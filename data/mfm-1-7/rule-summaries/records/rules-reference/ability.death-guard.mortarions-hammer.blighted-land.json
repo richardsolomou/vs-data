@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.mortarions-hammer.blighted-land",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mortarion’s Hammer",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.mortarions-hammer"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "A **DEATH GUARD VEHICLE** unit of yours.",
+      "effect": "Pick a terrain feature that is [visible](vsdata:core-rule/visibility) to the unit and up to 24\" from it. Enemy units up to 3\" from that terrain feature are Afflicted until your next turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** A **DEATH GUARD VEHICLE** unit of yours.\n\n**Effect:** Pick a terrain feature that is [visible](vsdata:core-rule/visibility) to the unit and up to 24\" from it. Enemy units up to 3\" from that terrain feature are Afflicted until your next turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DEATH GUARD",
+              "VEHICLE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends the Afflicted status to more units or over a wider range, which changes the attacks its effects apply to; withheld."
+        },
+        "detail": {
+          "detachment": "Mortarion’s Hammer",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "DEATH GUARD",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "entity": "terrain-feature",
+                "count": 1,
+                "withinInches": 24,
+                "visibleToTarget": true
+              }
+            },
+            {
+              "applyState": "afflicted",
+              "subject": "enemy-units-within-range-of-selected-terrain-feature",
+              "withinInches": 3
+            }
+          ],
+          "duration": "until-start-of-your-next-turn"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

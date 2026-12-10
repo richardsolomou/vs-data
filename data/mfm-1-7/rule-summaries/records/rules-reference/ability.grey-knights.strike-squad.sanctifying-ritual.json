@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.strike-squad.sanctifying-ritual",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Strike Squad",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if this unit is in range of an [objective](vsdata:core-rule/objectives) you control, you keep control of it until your opponent has a higher Level of Control over it than you as a phase ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-unit",
+          "actor": "controlling-player",
+          "trigger": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "end"
+          },
+          "subject": {
+            "entity": "objective-marker",
+            "proximity": "unit-within-objective-range",
+            "controller": "actor"
+          },
+          "effect": {
+            "endsWhen": {
+              "timing": "end-of-phase",
+              "otherPlayerControl": "strictly-greater"
+            },
+            "kind": "retain-objective-control"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.trazyn-the-infinite.surrogate-hosts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Trazyn the Infinite",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, if this model is itself on the battlefield, then you can pick another **NECRONS INFANTRY CHARACTER** model of yours there, other than a **SKORPEKH LORD** or **EPIC HERO** model.\n\nThe picked model is **destroyed**, and no rules triggered by its destruction are resolved. This model takes its place with full wounds, and if the picked model led a unit, this model becomes that unit's [Leader](vsdata:core-ability/leader).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Trazyn the Infinite",
+          "trigger": "start of own Command phase",
+          "condition": "this model is on the battlefield",
+          "optional": true,
+          "target": {
+            "count": 1,
+            "otherThan": "this model",
+            "side": "friendly",
+            "keywords": [
+              "NECRONS",
+              "INFANTRY",
+              "CHARACTER"
+            ],
+            "where": "battlefield",
+            "exclude": [
+              "EPIC HERO",
+              "SKORPEKH LORD"
+            ]
+          },
+          "effect": {
+            "destroySelectedModel": true,
+            "doNotTriggerRulesForItsDestruction": true,
+            "putThisModelInItsPlace": true,
+            "wounds": "full",
+            "ifTargetWasLeading": "this model attaches to that unit as its Leader"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "leader"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

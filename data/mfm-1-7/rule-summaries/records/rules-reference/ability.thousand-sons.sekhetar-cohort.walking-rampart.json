@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.sekhetar-cohort.walking-rampart",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Thousand Sons Faction Pack: Version 1.3",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Sekhetar Cohort",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.sekhetar-cohort"
+    },
+    "summary": "Bearer: a **SORCERER** or **EXALTED SORCERER** model.\n\nThe bearer gets these abilities:\n\n- **Soul Bound**: as the bearer's unit starts or ends its move in [your Movement phase](vsdata:core-rule/movement-phase), you can pick a **SEKHETAR ROBOTS** unit of yours up to 3\" from the bearer. It **heals** D3+1 of its wounds.\n- **Kine‑shielded Guardians**: the bearer gets **[Lone Operative](vsdata:core-ability/lone-operative)** while it is up to 3\" from a **SEKHETAR ROBOTS** unit of yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Thousand Sons Faction Pack: Version 1.3",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "EXALTED SORCERER"
+                ]
+              },
+              {
+                "keywords": [
+                  "SORCERER"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Lone Operative",
+              "to": "bearer",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "chosen friendly SEKHETAR ROBOTS unit",
+              "ability": "Soul Bound",
+              "actor": "controlling player",
+              "optional": true,
+              "select": 1,
+              "rangeInches": 3,
+              "rangeFrom": "bearer",
+              "wounds": "D3+1",
+              "timing": {
+                "phase": "your Movement phase",
+                "event": "bearer unit moves",
+                "at": [
+                  "start",
+                  "end"
+                ]
+              },
+              "kind": "heal"
+            },
+            {
+              "recipient": "bearer",
+              "ability": "Lone Operative",
+              "sourceAbility": "Kine‑shielded Guardians",
+              "whileWithin": {
+                "inches": 3,
+                "of": "friendly SEKHETAR ROBOTS unit"
+              },
+              "kind": "grant-ability"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.grizzled-company.no-retreat",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=10"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grizzled Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.grizzled-company"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **ASTRA MILITARUM** unit of yours that is affected by the Order [Duty and Honour!](vsdata:ability/astra-militarum.voice-of-command).",
+      "effect": "If the unit is in range of any [objective marker](vsdata:core-rule/objectives) under your control, that marker stays under your control until your opponent has control of it as a phase begins or ends, even if none of your models are in range of it."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ASTRA MILITARUM** unit of yours that is affected by the Order [Duty and Honour!](vsdata:ability/astra-militarum.voice-of-command).\n\n**Effect:** If the unit is in range of any [objective marker](vsdata:core-rule/objectives) under your control, that marker stays under your control until your opponent has control of it as a phase begins or ends, even if none of your models are in range of it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=10"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ],
+            "event": "in-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "ASTRA MILITARUM"
+            ],
+            "order": "Duty and Honour!"
+          },
+          "effects": [
+            {
+              "kind": "retain-objective-control",
+              "recipient": "qualifying-objective-marker",
+              "condition": {
+                "timing": [
+                  "start-of-a-phase",
+                  "end-of-a-phase"
+                ],
+                "controller": "your-army",
+                "withinRangeOf": "target-unit"
+              },
+              "persistsWithoutYourModels": true,
+              "duration": {
+                "until": "opponent-controls-marker"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

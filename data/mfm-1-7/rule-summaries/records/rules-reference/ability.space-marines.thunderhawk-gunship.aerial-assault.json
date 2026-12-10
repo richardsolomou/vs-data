@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.thunderhawk-gunship.aerial-assault",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Thunderhawk Gunship",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), after this model finishes a **[normal move](vsdata:core-rule/normal-move)**, each unit embarked in it whose models all have [Deep Strike](vsdata:core-ability/deep-strike) can disembark with an **[assault disembark move](vsdata:core-rule/assault-disembark-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "assault-disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "your-movement",
+            "actor": "this-transport-unit",
+            "movement": "normal",
+            "event": "made-move"
+          },
+          "eligibility": {
+            "unit": "embarked-in-this-transport",
+            "requiredAbility": "deep-strike",
+            "quantifier": "every-model-in-unit"
+          },
+          "effect": {
+            "kind": "permit-move",
+            "moveType": "assault-disembark",
+            "recipient": "qualifying-embarked-unit",
+            "ruleQid": "core-rule:assault-disembark-move"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.sublime-prescience",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHILDREN INFANTRY** model.\n\nOnce per turn, during [your Movement phase](vsdata:core-rule/movement-phase), you can pick an **EMPEROR’S CHILDREN TRANSPORT** of yours in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**. For setting that **TRANSPORT** up on the battlefield, count the current battle round as the next one for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Rapid Evisceration",
+          "effects": [
+            {
+              "kind": "reserve-arrival-round-offset",
+              "usage": "once-per-turn",
+              "turn": "own",
+              "phase": "movement",
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "EMPEROR'S CHILDREN",
+                  "TRANSPORT"
+                ],
+                "location": "strategic-reserves"
+              },
+              "battleRoundOffset": 1,
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

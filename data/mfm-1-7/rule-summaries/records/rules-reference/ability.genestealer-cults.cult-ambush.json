@@ -1,0 +1,189 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.cult-ambush",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **GENESTEALER CULTS** as your [Army Faction](vsdata:core-rule/select-army-faction), you begin the battle with Resurgence points set by [battle size](vsdata:core-rule/select-battle-size):\n\n- **Incursion**: 6\n- **Strike Force**: 10\n- **Onslaught**: 14\n\nWhenever a unit of yours is **destroyed**, if all its models other than **CHARACTER** models have this ability, you can pay Resurgence points by its [Starting Strength](vsdata:core-rule/units-and-models), not counting attached **CHARACTER** models:\n\n- **Aberrants**: 4 for 5 models, 8 for 10.\n- **Acolyte Hybrids with Autopistols**, **Acolyte Hybrids with Hand Flamers** and **Hybrid Metamorphs**: 2 for 5 models, 4 for 10.\n- **Atalan Jackals**: 2 for 5 models, 6 for 10.\n- **Neophyte Hybrids**: 3 for 10 models, 6 for 20.\n- **Purestrain Genestealers**: 2 for 5 models, 6 for 10.\n\nIf you do:\n\n- add to your army, in Cult Ambush, a copy of the destroyed unit without its **CHARACTER** models, at its Starting Strength and with every wound left; its **[[ONE SHOT]](vsdata:weapon-ability/one-shot)** weapons count as not yet shot\n- place a Cult Ambush marker anywhere on the battlefield more than 9\" horizontally from every enemy unit; if there is no such spot, place none\n\n**Units in Cult Ambush**: these units are in a form of [Strategic Reserves](vsdata:core-rule/strategic-reserves). The [Rapid Ingress](vsdata:ability/core.rapid-ingress) Stratagem cannot target them. They can arrive through the markers described below, or by the Strategic Reserves rules in a later turn. They are not destroyed automatically as the third battle round ends.\n\n**Cult Ambush Markers**: these are round 32mm markers. Whenever an enemy model, other than an **AIRCRAFT** model, ends any move up to 8\" from one of your markers, remove that marker. As [your opponent's next Movement phase](vsdata:core-rule/movement-phase) ends, each of your markers that remains on the battlefield lets you bring in a unit of yours from Cult Ambush with an [ingress move](vsdata:core-rule/ingress-move), even during the first battle round. Set the unit up with one or more of its models in base contact with the marker and every other model wholly within 3\" of it, then remove the marker.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.rapid-ingress"
+          },
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "one-shot"
+          }
+        ],
+        "detail": {
+          "kind": "replacement-unit-and-marker-sequence",
+          "armyFaction": "GENESTEALER CULTS",
+          "initialResurgence": {
+            "incursion": 6,
+            "strikeForce": 10,
+            "onslaught": 14
+          },
+          "purchase": {
+            "optional": true,
+            "on": "friendly-unit-destroyed",
+            "requiresEveryNonCharacterModelHasRule": true,
+            "costByStartingStrengthExcludingAttachedCharacters": [
+              {
+                "units": [
+                  "aberrants"
+                ],
+                "prices": {
+                  "5": 4,
+                  "10": 8
+                }
+              },
+              {
+                "units": [
+                  "acolyte-hybrids-with-autopistols",
+                  "acolyte-hybrids-with-hand-flamers",
+                  "hybrid-metamorphs"
+                ],
+                "prices": {
+                  "5": 2,
+                  "10": 4
+                }
+              },
+              {
+                "units": [
+                  "atalan-jackals"
+                ],
+                "prices": {
+                  "5": 2,
+                  "10": 6
+                }
+              },
+              {
+                "units": [
+                  "neophyte-hybrids"
+                ],
+                "prices": {
+                  "10": 3,
+                  "20": 6
+                }
+              },
+              {
+                "units": [
+                  "purestrain-genestealers"
+                ],
+                "prices": {
+                  "5": 2,
+                  "10": 6
+                }
+              }
+            ]
+          },
+          "replacement": {
+            "source": "destroyed-unit",
+            "count": 1,
+            "excludeCharacterModels": true,
+            "startingStrength": true,
+            "fullWounds": true,
+            "oneShotWeaponsReset": true,
+            "destination": "cult-ambush"
+          },
+          "marker": {
+            "placeCount": 1,
+            "ifPossible": true,
+            "shape": "circle",
+            "diameterMm": 32,
+            "enemySeparation": {
+              "strictlyMoreThanInches": 9,
+              "measurement": "horizontal",
+              "fromUnits": "all-enemy-units"
+            },
+            "removedWhen": {
+              "event": "move-end",
+              "moveType": "any",
+              "subject": "enemy-model",
+              "excludeKeyword": "AIRCRAFT",
+              "withinInches": 8
+            }
+          },
+          "ambushState": {
+            "isStrategicReserves": true,
+            "rapidIngressEligible": false,
+            "usesAmbushMarkerSetup": true,
+            "followsNormalStrategicReserveSetup": true,
+            "notDestroyedAtRound3End": true,
+            "normalStrategicReservesSetup": "in a subsequent turn"
+          },
+          "arrival": {
+            "owner": "opponent",
+            "phase": "movement",
+            "occurrence": "next",
+            "at": "end",
+            "optional": true,
+            "unitSelection": "any-friendly-unit-in-cult-ambush",
+            "maxUnitsPerRemainingMarker": 1,
+            "method": "ingress",
+            "setup": {
+              "atLeastOneModelInBaseContact": true,
+              "otherModelsWhollyWithinInches": 3
+            },
+            "removeMarkerAfterPlacement": true,
+            "firstBattleRoundAllowed": true
+          },
+          "roundThree": {
+            "battleRound": 3,
+            "autoDestroyedAtEnd": false
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

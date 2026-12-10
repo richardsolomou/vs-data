@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.dragon-knights.drakolithe-once-per-battle-per-token",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Dragon Knights",
+    "summary": "Once per battle per Drakolithe token, whenever an enemy unit finishes a move up to 8\" from this unit, provided the enemy unit finished the move **engaged** with it, or this unit is **[unengaged](vsdata:core-rule/engagement-range)**, you can roll a D6: on a 3+, the enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds).\n\nKeep a Drakolithe token beside this unit per Drakolithe it carries, and take one away whenever this ability is used.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "usage": {
+            "uses": 1,
+            "period": "battle",
+            "scope": "token"
+          },
+          "timing": "enemy move end",
+          "rangeInches": 8,
+          "engagementGate": [
+            "owning unit is unengaged",
+            "moving enemy ended engaged with owning unit"
+          ],
+          "dice": "D6",
+          "threshold": 3,
+          "mortalWounds": 1,
+          "marker": {
+            "token": "Drakolithe",
+            "placed": "next to the unit",
+            "tokensPerDrakolithe": 1,
+            "removePerUse": 1
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "aeldari.dragon-knights.drakolithe-once-per-battle-per-token"
+      }
+    ]
+  }
+}

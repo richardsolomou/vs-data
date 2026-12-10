@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.fabius-bile.chirurgeon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Fabius Bile",
+    "summary": "When the **FABIUS BILE** model of this unit is **destroyed** for the first time, roll a D6 as the phase ends. On a 2+, place it back on the battlefield with its full wounds, as near as it can be to the spot where it fell, and not in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy model.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Fabius Bile",
+          "when": "first-time-FABIUS BILE-destroyed",
+          "timing": "end-of-phase",
+          "roll": "D6",
+          "success": "2+",
+          "onSuccess": {
+            "setBackUp": "as-close-as-possible-to-where-destroyed",
+            "notInEngagementRange": true,
+            "wounds": "full"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "chaos-space-marines.fabius-bile.chirurgeon"
+      }
+    ]
+  }
+}

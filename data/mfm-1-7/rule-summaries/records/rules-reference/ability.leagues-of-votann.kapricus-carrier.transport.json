@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.kapricus-carrier.transport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kapricus Carrier",
+    "summary": "This model can carry 5 **HERNKYN YAEGIR** models.\n\nAs the step in which you Declare Battle Formations begins, you can pick a **HERNKYN YAEGIR** unit of yours that has never been split, and split it into 2 units:\n\n- make the 2 halves as equal in size as possible, and note which models form each\n- one half must begin the battle embarked in this **TRANSPORT**\n- the second half can begin embarked in another **TRANSPORT**, or be deployed on its own",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "splitsUnit": {
+            "selectors": [
+              "HERNKYN YAEGIRS"
+            ],
+            "unsplitOnly": true
+          }
+        },
+        "detail": {
+          "transport": {
+            "capacity": {
+              "models": 5,
+              "keywordsAny": [
+                "HERNKYN YAEGIR"
+              ]
+            }
+          },
+          "splitUnit": {
+            "when": "start of the Declare Battle Formations step",
+            "optional": true,
+            "count": 1,
+            "unitsAny": [
+              "HERNKYN YAEGIR"
+            ],
+            "into": 2,
+            "sizes": "as equal as possible",
+            "recordModels": true,
+            "embarked": {
+              "oneMustStartEmbarkedIn": "this model",
+              "otherMay": [
+                "start embarked in another TRANSPORT",
+                "be deployed as a separate unit"
+              ]
+            },
+            "notAlreadySplit": true
+          }
+        }
+      }
+    }
+  }
+}

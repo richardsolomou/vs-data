@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.brotherhood-strike.tome-of-forbidden-ways",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Brotherhood Strike",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.brotherhood-strike"
+    },
+    "summary": "Bearer: a **GREY KNIGHTS** model.\n\nWhile the bearer is in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)** or on the battlefield, you can pick an extra unit of yours with [Gate of Infinity](vsdata:ability/grey-knights.gate-of-infinity).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "GREY KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "your units eligible for Gate of Infinity",
+              "actor": "you",
+              "adjustment": {
+                "operation": "add",
+                "amount": 1
+              },
+              "rule": "Gate of Infinity",
+              "condition": {
+                "bearerAnyLocation": [
+                  "battlefield",
+                  "Strategic Reserves"
+                ]
+              },
+              "kind": "increase-selection-cap"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.war-horde.mow-em-down",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "War Horde",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.war-horde"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ORKS VEHICLE** units, other than a **WALKER** unit, is **selected to fight** after making a [Charge move](vsdata:core-rule/charge-move) in the turn.",
+      "target": "That **ORKS VEHICLE** unit.",
+      "effect": "The unit's melee attacks get **[[CLEAVE 1]](vsdata:weapon-ability/cleave)**; an attack that already has **[CLEAVE]** instead adds 1 to its **[CLEAVE]** value, turning **[CLEAVE 1]** into **[CLEAVE 2]**, for example."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ORKS VEHICLE** units, other than a **WALKER** unit, is **selected to fight** after making a [Charge move](vsdata:core-rule/charge-move) in the turn.\n\n**Target:** That **ORKS VEHICLE** unit.\n\n**Effect:** The unit's melee attacks get **[[CLEAVE 1]](vsdata:weapon-ability/cleave)**; an attack that already has **[CLEAVE]** instead adds 1 to its **[CLEAVE]** value, turning **[CLEAVE 1]** into **[CLEAVE 2]**, for example.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fight"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ORKS",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "An Or: bullet that changes what an effect gives is read as a numbered option with no effect."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "cleave"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "selected-to-fight",
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Orks Vehicle"
+            ],
+            "excludingKeywords": [
+              "Walker"
+            ],
+            "requiresMove": {
+              "move": "charge",
+              "time": "this-turn"
+            }
+          },
+          "effects": [
+            {
+              "kind": "choose-one-mode",
+              "alternatives": [
+                {
+                  "effects": [
+                    {
+                      "kind": "weapon-ability-grant",
+                      "recipient": "target-unit-attacks",
+                      "attackType": "melee",
+                      "abilities": [
+                        {
+                          "ability": "Cleave",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "condition": {
+                    "attackingWeaponAbility": "Cleave"
+                  },
+                  "effects": [
+                    {
+                      "kind": "modify",
+                      "recipient": "target-unit-melee-attacks",
+                      "subject": "cleave-value",
+                      "operation": "add",
+                      "amount": 1,
+                      "example": {
+                        "before": 1,
+                        "after": 2
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "scope": "target-unit-attacks-in-trigger"
+          }
+        }
+      }
+    }
+  }
+}

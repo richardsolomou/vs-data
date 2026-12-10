@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.trophy-hunter",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **CHAOS KNIGHTS CHARACTER** units is about to make a [Consolidation move](vsdata:core-rule/consolidation-move).",
+      "target": "That same **CHAOS KNIGHTS CHARACTER** unit.",
+      "effect": "Whenever the unit makes a Consolidation move, its models can move an extra 3\" if the unit is able to finish that move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **CHAOS KNIGHTS CHARACTER** units is about to make a [Consolidation move](vsdata:core-rule/consolidation-move).\n\n**Target:** That same **CHAOS KNIGHTS CHARACTER** unit.\n\n**Effect:** Whenever the unit makes a Consolidation move, its models can move an extra 3\" if the unit is able to finish that move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Lords of Dread",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "timing": "just-before-unit-consolidates"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ],
+            "is": "consolidating-unit"
+          },
+          "effects": [
+            {
+              "kind": "consolidate-extra-distance",
+              "inches": 3,
+              "condition": "unit-can-end-within-engagement-range-of-enemy",
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

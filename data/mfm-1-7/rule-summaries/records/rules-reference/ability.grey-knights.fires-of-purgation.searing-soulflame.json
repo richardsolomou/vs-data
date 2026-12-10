@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.fires-of-purgation.searing-soulflame",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Fires of Purgation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.fires-of-purgation"
+    },
+    "summary": "Whenever you pick an enemy unit to become **pinned** through the **Righteous Persecution** ability of a **PURGATION SQUAD** unit of yours, that unit takes a [battle-shock roll](vsdata:core-rule/battle-shock), and the roll gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Fires of Purgation",
+          "trigger": {
+            "event": "enemy-unit-selected-to-be-pinned",
+            "by": {
+              "ability": "Righteous Persecution",
+              "side": "friendly",
+              "keywordsAll": [
+                "PURGATION SQUAD"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "kind": "force-battle-shock-roll",
+              "subject": "pinned-enemy-unit",
+              "modifier": -1,
+              "magnitude": 1
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

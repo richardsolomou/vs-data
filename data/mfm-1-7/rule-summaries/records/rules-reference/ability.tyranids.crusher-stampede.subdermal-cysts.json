@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.crusher-stampede.subdermal-cysts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Crusher Stampede",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.crusher-stampede"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase) or [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **TYRANIDS MONSTER** units.",
+      "target": "That same **TYRANIDS MONSTER** unit.",
+      "effect": "Each attack against the unit gets -1 D until the enemy unit has made its attacks."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase) or [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **TYRANIDS MONSTER** units.\n\n**Target:** That same **TYRANIDS MONSTER** unit.\n\n**Effect:** Each attack against the unit gets -1 D until the enemy unit has made its attacks.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-targets-friendly-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "TYRANIDS",
+              "MONSTER"
+            ],
+            "keywordMatch": "all"
+          },
+          "effects": [
+            {
+              "action": "modify-incoming-attacks",
+              "characteristic": "D",
+              "modifier": -1,
+              "until": "that-enemy-unit-has-attacked"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

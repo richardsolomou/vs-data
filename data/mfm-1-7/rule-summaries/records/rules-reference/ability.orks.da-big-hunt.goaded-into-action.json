@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.da-big-hunt.goaded-into-action",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Da Big Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.da-big-hunt"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "An **unengaged** **BEAST SNAGGA** unit of yours that lost a wound to those attacks.",
+      "effect": "The unit can move up to D6\" as a [Surge move](vsdata:core-rule/surge-move), and can re-roll the D6 if it is **riled up**."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** An **unengaged** **BEAST SNAGGA** unit of yours that lost a wound to those attacks.\n\n**Effect:** The unit can move up to D6\" as a [Surge move](vsdata:core-rule/surge-move), and can re-roll the D6 if it is **riled up**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "BEAST SNAGGA"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Da Big Hunt",
+          "when": {
+            "phase": "shooting",
+            "turn": "opponent",
+            "event": "enemy-unit-has-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "BEAST SNAGGA"
+            ],
+            "state": "unengaged",
+            "condition": "lost-a-wound-to-those-attacks"
+          },
+          "effects": [
+            {
+              "move": "surge",
+              "maxInches": "D6"
+            },
+            {
+              "ifRiledUp": true,
+              "rerollMoveDice": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

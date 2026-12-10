@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.biosanctic-broodsurge.saintly-paroxysm",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Biosanctic Broodsurge",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.biosanctic-broodsurge"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **GENESTEALER CULTS CHARACTER** models is **destroyed** by an enemy unit.",
+      "target": "That **destroyed** **CHARACTER** model. It can be targeted despite being destroyed.",
+      "effect": "Roll a D6: on a 2+, the enemy unit that destroyed it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), or 2D3 mortal wounds instead if the destroyed model is a **PATRIARCH** or **ABOMINANT**."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **GENESTEALER CULTS CHARACTER** models is **destroyed** by an enemy unit.\n\n**Target:** That **destroyed** **CHARACTER** model. It can be targeted despite being destroyed.\n\n**Effect:** Roll a D6: on a 2+, the enemy unit that destroyed it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), or 2D3 mortal wounds instead if the destroyed model is a **PATRIARCH** or **ABOMINANT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Biosanctic Broodsurge",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "event": "enemy-unit-destroyed-friendly-model",
+            "modelKeywordsAll": [
+              "GENESTEALER CULTS",
+              "CHARACTER"
+            ]
+          },
+          "target": {
+            "model": "that-destroyed-character",
+            "usableAfterDestruction": true
+          },
+          "effects": [
+            {
+              "roll": "D6",
+              "success": "2+",
+              "mortalWounds": "D3",
+              "recipient": "that-enemy-unit"
+            },
+            {
+              "ifTargetKeywordsAny": [
+                "ABOMINANT",
+                "PATRIARCH"
+              ],
+              "mortalWoundsInstead": {
+                "dice": "D3",
+                "count": 2
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

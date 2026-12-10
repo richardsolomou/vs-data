@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "battle-shock-step",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "08. Command Phase",
+    "ruleNumber": "08.03",
+    "order": 126,
+    "anchor": "08.03",
+    "summary": "The active player makes 1 **Battle-shock roll** for each of their units that meets 1 or both of these conditions:\n\n- already **Battle-shocked**\n- down to **half-strength** or less\n\nA unit that was Battle-shocked when the step began stops being Battle-shocked if its roll here succeeds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "battle-shock-step",
+          "actor": "active-player",
+          "scope": "each-unit-in-actor-army",
+          "ordinaryRollIfAny": [
+            "currently-battle-shocked",
+            "at-or-below-half-strength"
+          ],
+          "successClears": {
+            "condition": "battle-shocked",
+            "ifPresentAt": "step-start"
+          }
+        }
+      }
+    }
+  }
+}

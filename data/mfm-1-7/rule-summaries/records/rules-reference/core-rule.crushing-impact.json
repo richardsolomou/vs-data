@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "crushing-impact",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "56",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.05",
+    "order": 200,
+    "anchor": "15.05",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.crushing-impact"
+    },
+    "summary": "Spend 1 CP in your Charge phase right after a friendly **MONSTER** or **VEHICLE** unit finishes a **[Charge Move](vsdata:core-rule/charge-move)**; that unit is the target.\n\n1. Pick an enemy unit it is **engaged** with.\n2. Pick one of its models that is engaged with that enemy.\n3. Roll D6s equal to that model's Toughness: each 1 inflicts 1 **[Mortal Wound](vsdata:core-rule/mortal-wounds)** on your unit, and each 5+ inflicts 1 on the enemy.\n\nNeither of the 2 units can take more than 6 mortal wounds this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "56",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "numbered-core-stratagem",
+          "name": "Crushing Impact",
+          "ruleNumber": "15.05",
+          "cost": {
+            "cp": 1
+          },
+          "when": {
+            "turn": "your",
+            "phase": "charge",
+            "point": "immediately-after-friendly-target-charge-move"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "requiresAny": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effect": {
+            "enemyTarget": {
+              "count": 1,
+              "engagedWithStratagemTarget": true
+            },
+            "sourceModel": {
+              "inStratagemTarget": true,
+              "engagedWithSelectedEnemy": true,
+              "count": 1
+            },
+            "dice": {
+              "count": "source-model-toughness",
+              "sides": 6,
+              "friendlyMortalWoundPerExactRoll": 1,
+              "enemyMortalWoundPerRollAtLeast": 5,
+              "mortalWoundsPerQualifyingRoll": 1
+            },
+            "mortalWoundCap": {
+              "value": 6,
+              "appliesSeparatelyTo": [
+                "friendly",
+                "enemy"
+              ],
+              "includesRecoil": true
+            }
+          },
+          "secondaryEffect": null
+        }
+      }
+    }
+  }
+}

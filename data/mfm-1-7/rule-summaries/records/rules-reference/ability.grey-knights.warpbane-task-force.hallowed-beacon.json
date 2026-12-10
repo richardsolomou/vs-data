@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.warpbane-task-force.hallowed-beacon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpbane Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.warpbane-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step.",
+      "target": "A **GREY KNIGHTS INFANTRY** unit (not a **TERMINATOR** unit) arriving with **[Deep Strike](vsdata:core-ability/deep-strike)** this phase.",
+      "effect": "Set up the unit wholly inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground), more than 6\" horizontally from every enemy unit."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step.\n\n**Target:** A **GREY KNIGHTS INFANTRY** unit (not a **TERMINATOR** unit) arriving with **[Deep Strike](vsdata:core-ability/deep-strike)** this phase.\n\n**Effect:** Set up the unit wholly inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground), more than 6\" horizontally from every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "reinforcements-step"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ],
+            "excludedKeywords": [
+              "TERMINATOR"
+            ],
+            "conditions": [
+              "arriving-by-deep-strike"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Warpbane Task Force",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "step": "reinforcements"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "TERMINATOR"
+            ],
+            "arrivingViaDeepStrikeThisPhase": true
+          },
+          "effects": [
+            {
+              "setUp": {
+                "whollyWithin": "own-hallowed-ground",
+                "moreThanHorizontalInchesFromEnemyUnits": 6
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "grey-knights.warpbane-task-force.hallowed-ground"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

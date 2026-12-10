@@ -1,0 +1,216 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.darkflight-pursuit.black-winged-vigilance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Darkflight Pursuit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "dark-angels.darkflight-pursuit"
+    },
+    "summary": "Ranged attacks by your **RAVENWING FLY** units get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**.\n\nYour **OUTRIDER SQUAD** units get **BATTLELINE**.\n\nYour army can contain **DARK ANGELS** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "BATTLELINE",
+              "to": "unit",
+              "recipientKeywords": [
+                "OUTRIDER SQUAD"
+              ]
+            }
+          ]
+        },
+        "weaponAbilities": [
+          {
+            "ability": "IGNORES COVER",
+            "attacks": [
+              "ranged"
+            ],
+            "to": "army",
+            "keywords": [
+              "RAVENWING FLY"
+            ]
+          }
+        ],
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "RAVENWING FLY"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "RAVENWING FLY"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "RAVENWING FLY"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "weapon-ability",
+            "id": "ignores-cover"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Darkflight Pursuit",
+          "effects": [
+            {
+              "kind": "grant-weapon-ability",
+              "attackType": "ranged",
+              "ability": "IGNORES COVER",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "RAVENWING",
+                  "FLY"
+                ]
+              }
+            },
+            {
+              "kind": "grant-keyword",
+              "keyword": "BATTLELINE",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "OUTRIDER SQUAD"
+                ]
+              }
+            }
+          ],
+          "restrictions": {
+            "army": {
+              "mayInclude": "Dark Angels",
+              "forbids": "ADEPTUS ASTARTES units from any other Chapter"
+            }
+          }
+        }
+      }
+    }
+  }
+}

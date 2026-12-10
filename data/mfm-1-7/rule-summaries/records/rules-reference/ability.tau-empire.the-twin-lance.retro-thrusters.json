@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.the-twin-lance.retro-thrusters",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "The Twin Lance",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if it was **eligible to fight** in that phase, this unit can make a [fall-back move](vsdata:core-rule/fall-back) or a [Normal move](vsdata:core-rule/normal-move) up to 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "fight",
+            "turn": "either",
+            "timing": "end"
+          },
+          "condition": "was-eligible-to-fight-this-phase",
+          "optional": true,
+          "effects": [
+            {
+              "kind": "choose-one",
+              "options": [
+                {
+                  "kind": "normal-move",
+                  "maxInches": 6
+                },
+                {
+                  "kind": "fall-back-move"
+                }
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

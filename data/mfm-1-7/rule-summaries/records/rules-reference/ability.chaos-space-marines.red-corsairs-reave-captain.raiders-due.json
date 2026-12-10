@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.red-corsairs-reave-captain.raiders-due",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Red Corsairs Reave-Captain",
+    "summary": "Whenever a charge is **declared** by this unit while an enemy unit in range of an [objective marker](vsdata:core-rule/objectives) is up to 12\" from it, you can commit its [charge move](vsdata:core-rule/charge-move) to ending in [Engagement Range](vsdata:core-rule/engagement-range) of at least one of those enemy units. If you do, it can re-roll the [Charge roll](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "charge-reroll-with-conditional-engagement",
+          "trigger": {
+            "event": "own-unit-declares-charge"
+          },
+          "optional": true,
+          "eligibility": {
+            "enemyUnitsAtLeast": 1,
+            "maxDistanceFromOwnUnitInches": 12,
+            "enemyWithinRangeOfAnObjective": true
+          },
+          "reroll": {
+            "roll": "own-unit-charge-roll",
+            "optional": true
+          },
+          "requireChargeMoveEnd": {
+            "when": "ability-used-and-charge-move-made",
+            "engagedWithQualifyingEnemyUnitsAtLeast": 1
+          }
+        }
+      }
+    }
+  }
+}

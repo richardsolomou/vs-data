@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cursed-legion.driven-to-butchery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cursed Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cursed-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **DESTROYER CULT** unit of yours.",
+      "effect": "The unit can still shoot, and can still declare a charge, after it Advances, for the rest of the turn.",
+      "restrictions": "This Stratagem can be used only once per turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **DESTROYER CULT** unit of yours.\n\n**Effect:** The unit can still shoot, and can still declare a charge, after it Advances, for the rest of the turn.\n\n**Restrictions:** This Stratagem can be used only once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "turn",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DESTROYER CULT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Cursed Legion",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "phase": "charge",
+              "turn": "own"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "DESTROYER CULT"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "eligibility-after-advance",
+              "shoot": true,
+              "declareCharge": true
+            }
+          ],
+          "restrictions": [
+            "once-per-turn"
+          ],
+          "duration": "end-of-turn"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

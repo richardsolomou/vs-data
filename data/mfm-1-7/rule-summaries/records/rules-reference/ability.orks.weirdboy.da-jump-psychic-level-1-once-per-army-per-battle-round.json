@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.weirdboy.da-jump-psychic-level-1-once-per-army-per-battle-round",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Weirdboy",
+    "summary": "Once per battle round across your army, Da Jump lets a non-**battle-shocked** Weirdboy unit attempt a D6 psychic roll in your [Movement phase](vsdata:core-rule/movement-phase). A 1 battle-shocks the unit. Send the unit into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)** and give it **[Deep Strike](vsdata:core-ability/deep-strike)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "psychicLevel": 1,
+          "trigger": "own-movement-phase",
+          "actor": "owning-unit",
+          "optional": true,
+          "requires": {
+            "battleShocked": false
+          },
+          "psychicRoll": {
+            "dice": "D6",
+            "onNatural": {
+              "value": 1,
+              "effect": "owning-unit-becomes-battle-shocked"
+            }
+          },
+          "effect": {
+            "effects": [
+              {
+                "kind": "place-owning-unit-in-strategic-reserves"
+              },
+              {
+                "abilityId": "deep-strike",
+                "recipient": "owning-unit",
+                "kind": "grant-core-ability"
+              }
+            ]
+          },
+          "usage": {
+            "count": 1,
+            "period": "battle-round",
+            "scope": "army"
+          }
+        }
+      }
+    }
+  }
+}

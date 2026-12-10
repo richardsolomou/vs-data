@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.hypercrypt-legion.hyperphasic-recall",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hypercrypt Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.hypercrypt-legion"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes shooting or fighting.",
+      "target": "A **NECRONS INFANTRY** unit of yours that had a model **destroyed** by that enemy unit's attacks, and a **MONOLITH** model of yours.",
+      "effect": "Take the **INFANTRY** unit off the battlefield, then set it up again anywhere wholly within 6\" of the **MONOLITH** model and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes shooting or fighting.\n\n**Target:** A **NECRONS INFANTRY** unit of yours that had a model **destroyed** by that enemy unit's attacks, and a **MONOLITH** model of yours.\n\n**Effect:** Take the **INFANTRY** unit off the battlefield, then set it up again anywhere wholly within 6\" of the **MONOLITH** model and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot-or-fought"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-shoots-or-fights"
+          },
+          "target": {
+            "selection": [
+              {
+                "owner": "your-army",
+                "entity": "unit",
+                "count": 1,
+                "keywords": [
+                  "NECRONS INFANTRY"
+                ],
+                "eligibility": "lost-at-least-one-model-to-trigger-attacks"
+              },
+              {
+                "owner": "friendly",
+                "entity": "model",
+                "count": 1,
+                "keywords": [
+                  "MONOLITH"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "reposition",
+              "actor": "you",
+              "recipient": "selected-infantry-unit",
+              "removeFrom": "battlefield",
+              "setup": {
+                "distance": {
+                  "unit": "inch",
+                  "amount": 6,
+                  "from": "selected-monolith",
+                  "comparator": "at-most",
+                  "wholly": true
+                },
+                "outsideEngagementRangeOf": "every-enemy-unit"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

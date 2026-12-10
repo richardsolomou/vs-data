@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.krootox-riders.kroot-packmates",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Krootox Riders",
+    "summary": "Once per turn, for your whole army, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit picks a **KROOT INFANTRY** unit of yours up to 6\" from this unit as an attack's target, this unit can use this ability. If it does, once that enemy unit has resolved its attacks, this unit can shoot as though it is [your Shooting phase](vsdata:core-rule/shooting-phase). Those attacks can target only that enemy unit, provided that enemy unit is an [eligible target](vsdata:core-rule/select-targets).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Krootox Riders unit",
+          "trigger": {
+            "phase": "enemy Shooting phase",
+            "event": "friendly KROOT INFANTRY unit targeted by an attack",
+            "withinInchesOfRiders": 6
+          },
+          "limit": {
+            "count": 1,
+            "per": "turn",
+            "scope": "army"
+          },
+          "reaction": {
+            "optional": true,
+            "when": "after attacker has shot",
+            "shootAs": "own Shooting phase",
+            "onlyTarget": "attacking enemy unit",
+            "requiresEligibleTarget": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "select-targets"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "core-rules.faq.fight-step-and-shoot-step",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Core Rules",
+    "amends": [
+      {
+        "kind": "core-rule",
+        "id": "fight-step"
+      },
+      {
+        "kind": "core-rule",
+        "id": "shoot-step"
+      }
+    ],
+    "summary": "In the [Shoot Step](vsdata:core-rule/shoot-step), a unit can be picked even without a ranged weapon if it otherwise qualifies. It attacks zero times and still resolves its shooting type. A unit without melee weapons can likewise be picked in the [Fight Step](vsdata:core-rule/fight-step) and resolves its fight type without attacking.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "qa",
+            "publicationId": "4cdf7a87-0914-49e8-b5df-b9f8be4d13c6",
+            "orderedRuleRelationships": [
+              {
+                "role": "rangedSelectionAndResolution",
+                "ruleNumber": "10.02",
+                "qid": "core-rule:shoot-step",
+                "declaredByFaq": true
+              },
+              {
+                "role": "meleeSelectionAndResolution",
+                "ruleNumber": "12.04",
+                "qid": "core-rule:fight-step",
+                "declaredByFaq": true
+              }
+            ],
+            "typedMechanics": {
+              "branches": [
+                {
+                  "mode": "shoot",
+                  "absentWeapons": "ranged",
+                  "otherwiseEligible": true,
+                  "selectionAllowed": true,
+                  "attacks": 0,
+                  "stillResolves": "shooting-type"
+                },
+                {
+                  "mode": "fight",
+                  "absentWeapons": "melee",
+                  "otherwiseEligible": true,
+                  "selectionAllowed": true,
+                  "attacks": 0,
+                  "stillResolves": "fight-type"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

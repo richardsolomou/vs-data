@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.chaos-spawn.scuttling-horrors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chaos Spawn",
+    "summary": "During [your opponent's Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit finishes a move up to 8\" from this unit while this unit is **[unengaged](vsdata:core-rule/engagement-range)**, it can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "datasheet-ability",
+          "datasheet": "Chaos Spawn",
+          "holder": "unit",
+          "effects": [
+            {
+              "kind": "reactive-normal-move",
+              "turn": "opponent",
+              "phase": "movement",
+              "trigger": {
+                "enemyUnitEndsMoveWithinInches": 8
+              },
+              "condition": "not-in-engagement-range",
+              "maxInches": 6,
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

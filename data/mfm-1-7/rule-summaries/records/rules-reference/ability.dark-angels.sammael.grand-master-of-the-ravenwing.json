@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.sammael.grand-master-of-the-ravenwing",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sammael",
+    "summary": "This unit gets **MOBILE**, and in [your Command phase](vsdata:core-rule/command-phase) it can pick 1 [combat doctrine](vsdata:ability/space-marines.combat-doctrines) to have active until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "MOBILE",
+              "to": "unit"
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "datasheet": "Sammael",
+            "effects": [
+              {
+                "grant": "MOBILE",
+                "subject": "this-unit"
+              },
+              {
+                "window": {
+                  "turn": "own",
+                  "phase": "command"
+                },
+                "optional": true,
+                "select": {
+                  "combatDoctrine": 1
+                },
+                "activeFor": "this-unit",
+                "duration": "until-start-of-your-next-command-phase"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

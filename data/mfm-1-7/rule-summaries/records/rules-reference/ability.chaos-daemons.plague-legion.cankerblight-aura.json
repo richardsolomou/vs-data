@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.plague-legion.cankerblight-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "127",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=127"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Plague Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.plague-legion"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA NURGLE** model.\n\n**Aura (6\")**: whenever an enemy unit in range, other than a **MONSTER** or **VEHICLE** unit, fails its [Battle-shock test](vsdata:core-rule/battle-shock), you can have the bearer use this Enhancement. If so, one model of that unit, picked by its controlling player, is destroyed. Whenever the bearer uses it, the [Daemonic Terror](vsdata:ability/chaos-daemons.the-shadow-of-chaos) rule of your army deals no [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "127",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=127"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "NURGLE"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "failed-battle-shock-test",
+            "quantifier": "each",
+            "target": "enemy-unit",
+            "maxDistanceInches": 6,
+            "distanceFrom": "bearer",
+            "excludedUnitKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "activation": {
+            "actor": "bearer",
+            "optional": true,
+            "type": "aura"
+          },
+          "effectsOnActivation": [
+            {
+              "action": "destroy-model",
+              "quantity": 1,
+              "unit": "tested-unit",
+              "modelChosenBy": "tested-unit-controller"
+            },
+            {
+              "action": "suppress-mortal-wounds",
+              "rule": "ability:chaos-daemons.the-shadow-of-chaos",
+              "clause": "Daemonic Terror",
+              "ruleOwner": "enhancement-owner"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

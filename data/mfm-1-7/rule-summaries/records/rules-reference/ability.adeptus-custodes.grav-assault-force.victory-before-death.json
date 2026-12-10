@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.grav-assault-force.victory-before-death",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grav-Assault Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.grav-assault-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, as a **GRAV-ASSAULT** unit of yours is **destroyed** while in range of an [objective](vsdata:core-rule/objectives).",
+      "target": "That **GRAV-ASSAULT** unit, which can be targeted although it is **destroyed**.",
+      "effect": "Pick an objective that:\n\n- has no enemy units in range, not counting **AIRCRAFT** units\n- the unit controlled when it was **destroyed**\n\nThat objective becomes **[secured](vsdata:core-rule/secured-objectives)**."
+    },
+    "summary": "**When:** Any phase, as a **GRAV-ASSAULT** unit of yours is **destroyed** while in range of an [objective](vsdata:core-rule/objectives).\n\n**Target:** That **GRAV-ASSAULT** unit, which can be targeted although it is **destroyed**.\n\n**Effect:** Pick an objective that:\n\n- has no enemy units in range, not counting **AIRCRAFT** units\n- the unit controlled when it was **destroyed**\n\nThat objective becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "GRAV-ASSAULT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ],
+        "detail": {
+          "detachment": "Grav-Assault Force",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-unit-destroyed-within-objective-range",
+            "keywordsAll": [
+              "GRAV-ASSAULT"
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "sameAs": "destroyed-unit",
+            "targetableWhileDestroyed": true
+          },
+          "effects": [
+            {
+              "kind": "secure-objective",
+              "select": 1,
+              "conditions": [
+                "controlled-by-target-when-destroyed",
+                "no-enemy-units-within-range"
+              ],
+              "excludedEnemyKeywords": [
+                "AIRCRAFT"
+              ]
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

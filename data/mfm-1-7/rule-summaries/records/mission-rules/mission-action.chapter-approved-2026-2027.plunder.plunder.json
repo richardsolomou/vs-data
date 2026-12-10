@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-action",
+  "id": "chapter-approved-2026-2027.plunder.plunder",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "During your [Shooting phase](vsdata:core-rule/shooting-phase), one friendly unit inside a **terrain area** that isn’t within your territory may start this [action](vsdata:core-rule/performing-actions), once per turn. It completes immediately and marks the chosen terrain area as **plundered**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "starts": {
+            "player": "acting-player",
+            "phase": "shooting"
+          },
+          "eligibleUnit": {
+            "side": "friendly",
+            "countPerStart": 1,
+            "position": {
+              "relation": "within",
+              "selector": "terrain-area",
+              "excludeWithinTerritory": "acting-player"
+            }
+          },
+          "useLimit": {
+            "maxStartsPerOwnTurn": 1
+          },
+          "completes": {
+            "window": "immediately"
+          },
+          "effects": [
+            {
+              "kind": "mark-terrain-area",
+              "terrainArea": "selected-terrain-area",
+              "state": "plundered"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

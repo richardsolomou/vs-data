@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-war-shaper.root-of-honour",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kroot War Shaper",
+    "summary": "Once per battle, as any phase begins, you can pick a [battle-shocked](vsdata:core-rule/battle-shock) **KROOT** unit of yours up to 12\" from this model. That unit stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "timing": "start-of-any-phase"
+          },
+          "usage": {
+            "limit": "once-per-battle"
+          },
+          "optional": true,
+          "selection": {
+            "side": "friendly",
+            "count": 1,
+            "unitKeywords": [
+              "KROOT"
+            ],
+            "condition": "battle-shocked",
+            "withinInches": 12
+          },
+          "effects": [
+            {
+              "kind": "clear-battle-shock"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    }
+  }
+}

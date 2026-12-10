@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "chapter-approved.achieving-secondary-missions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Chapter Approved",
+    "section": "Mission Sequence",
+    "order": 11,
+    "anchor": "achieving-secondary-missions",
+    "summary": "At the end of every turn, each player checks their Secondary Missions, the active player first:\n\n1. You may take the VP on each card whose conditions you met. If you take it while using [Tactical](vsdata:core-rule/chapter-approved.tactical-secondary-missions) missions, discard that card as achieved; a Tactical card you don't score stays active.\n2. On your own turn, if you use Tactical missions, you can drop one or more active cards to gain 1CP in total.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "timing": "end-of-each-turn",
+          "order": [
+            "active-player",
+            "opponent"
+          ],
+          "scoring": {
+            "requirement": "card-conditions-met",
+            "award": "vp-on-card"
+          },
+          "tacticalAfterAchievement": "discard-achieved-card",
+          "ownTurnTacticalDiscard": {
+            "optional": true,
+            "minimumCards": 1,
+            "from": "active",
+            "totalCp": 1
+          },
+          "references": [
+            {
+              "target": {
+                "kind": "core-section",
+                "id": "0f10beea-e594-4a21-9c0a-67d59f07ccce.c400e711-c361-4e2c-b20f-560909390854"
+              },
+              "relationship": "conditional-mission-mode"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

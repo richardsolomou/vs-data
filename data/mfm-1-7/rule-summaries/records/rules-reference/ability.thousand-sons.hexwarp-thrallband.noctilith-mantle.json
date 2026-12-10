@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.hexwarp-thrallband.noctilith-mantle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hexwarp Thrallband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.hexwarp-thrallband"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nThe bearer's unit counts as wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army whenever it is on the battlefield. No model in that unit can be picked to use a [Ritual](vsdata:ability/thousand-sons.cabal-of-sorcerers).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Hexwarp Thrallband",
+          "effects": [
+            {
+              "kind": "flow-of-magic",
+              "while": "bearer-unit-on-battlefield",
+              "whollyWithin": true
+            },
+            {
+              "kind": "ritual-restriction",
+              "models": "bearer-unit",
+              "cannotBeSelectedToUseRituals": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

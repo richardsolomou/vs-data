@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.adrax-agatone.unto-the-anvil",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Adrax Agatone",
+    "summary": "Melee attacks by this unit can re-roll 1s to [Wound](vsdata:core-rule/wound-rolls). While this unit has the [assault doctrine](vsdata:ability/space-marines.combat-doctrines) active, they can re-roll all their [Wound rolls](vsdata:core-rule/wound-rolls) instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "unresolved": "The rule names only melee or only ranged attacks, but the reading's attacks cover both."
+        },
+        "detail": {
+          "actor": "datasheet-unit",
+          "effect": {
+            "attackKind": "melee",
+            "roll": "wound",
+            "default": {
+              "optionalRerollOn": 1
+            },
+            "alternative": {
+              "requiresActiveDoctrineForThisUnit": "assault doctrine",
+              "optionalReroll": "any"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

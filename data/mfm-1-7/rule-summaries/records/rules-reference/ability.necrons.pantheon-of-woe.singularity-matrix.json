@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.pantheon-of-woe.singularity-matrix",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Pantheon of Woe",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.pantheon-of-woe"
+    },
+    "summary": "Bearer: a **C’TAN SHARD OF THE DECEIVER** model.\n\nThe bearer gets the ability below.\n\n**Lord of Deceit (Aura)**: you can, once per turn, make your opponent pay 1CP more for a use of a [Stratagem](vsdata:core-rule/stratagems) that targets a unit of their army up to 12\" from this model.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 45,
+          "outsideLimit": true,
+          "eligibility": {
+            "basis": "rule-text",
+            "anyOf": [
+              {
+                "keywords": [
+                  "C’TAN SHARD OF THE DECEIVER"
+                ],
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Lord of Deceit",
+              "to": "models",
+              "named": true,
+              "models": "C'TAN SHARD OF THE DECEIVER"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.pantheon-of-woe.lord-of-deceit-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "stratagems"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Pantheon of Woe",
+          "grantsAbility": {
+            "name": "Lord of Deceit (Aura)",
+            "usage": {
+              "limit": 1,
+              "period": "turn"
+            },
+            "trigger": {
+              "event": "opponent-targets-own-unit-with-stratagem",
+              "withinInchesOfBearer": 12
+            },
+            "optional": true,
+            "effect": {
+              "stratagemCpCostDelta": 1,
+              "appliesTo": "that-use"
+            }
+          }
+        }
+      }
+    }
+  }
+}

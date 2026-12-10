@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.hammer-of-the-emperor.calm-under-fire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hammer of the Emperor",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.hammer-of-the-emperor"
+    },
+    "summary": "Bearer: a **VEHICLE OFFICER** model.\n\nOnce per turn, after you have the bearer give a **SQUADRON** unit of yours an [Order](vsdata:ability/astra-militarum.voice-of-command), it can give that Order to a second **SQUADRON** unit of yours as well.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "OFFICER",
+                  "VEHICLE"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "issue-same-order",
+              "target": "another-squadron-unit"
+            }
+          ],
+          "trigger": "bearer-issues-order-to-squadron-unit",
+          "usage": {
+            "optional": true,
+            "limit": "once-per-turn"
+          }
+        }
+      }
+    }
+  }
+}

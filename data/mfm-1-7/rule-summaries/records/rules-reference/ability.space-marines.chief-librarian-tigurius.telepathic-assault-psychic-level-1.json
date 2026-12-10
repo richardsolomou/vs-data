@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.chief-librarian-tigurius.telepathic-assault-psychic-level-1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chief Librarian Tigurius",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), while not **[battle-shocked](vsdata:core-rule/battle-shock)**, this unit can take a **psychic roll** by rolling a D6. If it does:\n\n- a 1 makes this unit **battle-shocked**\n- pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 24\" from this unit; that unit takes 2D3 [mortal wounds](vsdata:core-rule/mortal-wounds)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "role": "psychic-spell",
+          "psychicLevel": 1,
+          "trigger": {
+            "event": "phase",
+            "phase": "shooting",
+            "timing": "during",
+            "turn": "your-turn"
+          },
+          "condition": {
+            "recipient": "this-unit",
+            "not": "battle-shocked"
+          },
+          "optional": true,
+          "effect": {
+            "dice": {
+              "count": 1,
+              "sides": 6,
+              "additive": 0
+            },
+            "sequence": [
+              {
+                "condition": "battle-shocked",
+                "recipient": "this-unit",
+                "onResult": 1,
+                "kind": "apply-condition"
+              },
+              {
+                "target": {
+                  "origin": "this-unit",
+                  "comparison": "within",
+                  "inclusive": true,
+                  "distanceInches": 24,
+                  "side": "enemy",
+                  "scope": "unit",
+                  "visibleTo": "this-unit",
+                  "count": 1
+                },
+                "quantity": {
+                  "count": 2,
+                  "sides": 3,
+                  "additive": 0
+                },
+                "kind": "select-and-inflict-mortal-wounds"
+              }
+            ],
+            "kind": "psychic-roll"
+          }
+        }
+      }
+    }
+  }
+}

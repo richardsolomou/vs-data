@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.butchers-of-khorne.adamantine-avalanche",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Butchers of Khorne",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.butchers-of-khorne"
+    },
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) begins, if a **TERMINATOR SQUAD** unit of yours is **engaged**, roll for [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) and activate a Blessing of Khorne from that roll. Your **TERMINATOR SQUAD** units have that Blessing active, on top of the [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) already active, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Butchers of Khorne",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "timing": "start-of-phase"
+          },
+          "condition": "friendly-TERMINATOR SQUAD-unit-engaged",
+          "effect": "extra-blessings-of-khorne-roll-activate-one",
+          "appliesTo": {
+            "side": "friendly",
+            "keywordsAll": [
+              "TERMINATOR SQUAD"
+            ]
+          },
+          "additive": true,
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.blessings-of-khorne"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

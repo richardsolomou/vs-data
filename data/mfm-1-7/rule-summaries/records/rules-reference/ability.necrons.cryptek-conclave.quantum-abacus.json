@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cryptek-conclave.quantum-abacus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Cryptek Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cryptek-conclave"
+    },
+    "summary": "Bearer: a **NECRONS** model.\n\nWhenever the bearer's unit is targeted by a [Stratagem](vsdata:core-rule/stratagems) you use, roll a D6, with +1 to the roll if the unit is in range of an [objective](vsdata:core-rule/objectives). A result of 4+ gives you 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "select-as-stratagem-target",
+            "actor": "own-player",
+            "recipient": "bearers-unit",
+            "frequency": "each-selection"
+          },
+          "effect": {
+            "dice": "D6",
+            "bonus": {
+              "amount": 1,
+              "condition": {
+                "subject": "stratagem-target",
+                "withinRangeOf": "one-or-more-objectives"
+              }
+            },
+            "comparison": "at-least",
+            "threshold": 4,
+            "success": {
+              "type": "gain-resource",
+              "recipient": "own-player",
+              "pool": "CP",
+              "amount": 1
+            }
+          }
+        },
+        "cpGain": {
+          "unresolved": "The CP follows an event, not a moment of the battle."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.chaos-cerastus-knight-acheron.unrestrained-terror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chaos Cerastus Knight Acheron",
+    "summary": "**Aura (6\")**: as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of a **WAR DOG** unit of yours with a model in range takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "origin": "this-model",
+          "aura": {
+            "side": "friendly",
+            "entity": "model",
+            "keyword": "War Dog",
+            "rangeInches": 6
+          },
+          "trigger": "start-of-fight-phase-either-turn",
+          "effect": {
+            "side": "enemy",
+            "recipient": "enemy-units-engaged-with-an-affected-war-dog-unit",
+            "test": "battle-shock",
+            "required": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

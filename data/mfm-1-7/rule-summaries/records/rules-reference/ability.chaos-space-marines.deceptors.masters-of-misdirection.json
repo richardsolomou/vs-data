@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.deceptors.masters-of-misdirection",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Deceptors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.deceptors"
+    },
+    "summary": "During [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), you can pick **LEGIONARIES** and **CULTIST MOB** units of yours, by [battle size](vsdata:core-rule/select-battle-size): up to 2 of each in Incursion, 3 of each in Strike Force or 4 of each in Onslaught. The picked units, along with each **CHARACTER** unit attached to one of them, except **EPIC HEROES**, get [Infiltrators](vsdata:core-ability/infiltrators) for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "to": "unit",
+              "named": true,
+              "picked": {},
+              "conditional": true,
+              "recipientKeywords": [
+                "LEGIONARIES",
+                "CULTIST MOB"
+              ]
+            },
+            {
+              "ability": "Infiltrators",
+              "to": "leader",
+              "named": true,
+              "counterpart": [
+                "LEGIONARIES",
+                "CULTIST MOB"
+              ],
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "trigger": "declare-battle-formations",
+          "select": {
+            "unitTypes": [
+              "friendly-legionaries",
+              "friendly-cultist-mob"
+            ],
+            "maxEachTypeBySize": {
+              "incursion": 2,
+              "strike-force": 3,
+              "onslaught": 4
+            }
+          },
+          "grant": {
+            "ability": "infiltrators",
+            "recipients": [
+              "selected-unit",
+              "character-unit-attached-to-selected-unit"
+            ],
+            "exclude": "epic-heroes",
+            "expires": "battle-end"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.subterranean-assault.synaptic-strategy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Subterranean Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.subterranean-assault"
+    },
+    "summary": "Bearer: a **TYRANIDS** model.\n\nOnce per battle, the bearer's unit can have the [Rapid Ingress](vsdata:ability/core.rapid-ingress) Stratagem used on it at a cost of 0CP, even when another unit has already been its target in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "usage": {
+            "limit": 1,
+            "per": "battle",
+            "scope": "bearer"
+          },
+          "optional": true,
+          "effect": {
+            "type": "permit-stratagem",
+            "stratagem": "Rapid Ingress",
+            "recipient": "bearers-unit",
+            "cpCost": 0,
+            "exception": "another-unit-already-targeted-with-this-stratagem-this-phase"
+          }
+        }
+      }
+    }
+  }
+}

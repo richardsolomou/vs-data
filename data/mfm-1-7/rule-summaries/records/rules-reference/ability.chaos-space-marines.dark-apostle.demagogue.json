@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.dark-apostle.demagogue",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Dark Apostle",
+    "summary": "Once per battle, as any phase begins, you can pick a [battle-shocked](vsdata:core-rule/battle-shock) **HERETIC ASTARTES** unit of yours up to 12\" from the **DARK APOSTLE** model of this unit. It stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Dark Apostle",
+          "when": {
+            "phase": "any",
+            "timing": "start"
+          },
+          "limit": "once-per-battle",
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "battleShocked": true,
+            "withinInchesOf": {
+              "model": "DARK APOSTLE",
+              "inches": 12
+            }
+          },
+          "effect": "clear-battle-shock"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    }
+  }
+}

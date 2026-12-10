@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.tactical-missions.teams",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer Teams Event Companion, Version 1.0",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_teams_event_companion-7ow8c92xdm-dyf3i4qpst.pdf#page=3"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Teams Event Companion",
+    "order": 126,
+    "anchor": "tactical-missions-3",
+    "summary": "If you use Tactical Missions, your Secondary Mission deck is shuffled and kept face-down. Then:\n\n- As your [Command phase](vsdata:core-rule/command-phase) starts, draw 2 Secondary Missions face-up; they become your active missions.\n- Once per battle, as your [Command phase](vsdata:core-rule/command-phase) ends, you can pay 1 CP to swap 1 active Secondary Mission card for a newly drawn one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer Teams Event Companion, Version 1.0",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_teams_event_companion-7ow8c92xdm-dyf3i4qpst.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "requires": "Tactical Missions",
+          "actor": "player",
+          "setup": {
+            "shuffle": true,
+            "deckFaceDown": true
+          },
+          "draw": {
+            "timing": "own Command phase begins",
+            "count": 2,
+            "faceUp": true,
+            "becomeActive": true
+          },
+          "exchange": {
+            "timing": "own Command phase ends",
+            "maxUsesPerBattle": 1,
+            "cpCost": 1,
+            "discard": 1,
+            "discardFrom": "active Secondary Mission cards",
+            "draw": 1
+          }
+        }
+      }
+    }
+  }
+}

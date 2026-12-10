@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kinband-champion.fire-and-fade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Crucible of Champions",
+    "page": "n/a"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "summary": "Only a **KINBAND CHAMPION** can take this. In [your Shooting phase](vsdata:core-rule/shooting-phase), once this unit has shot, while no enemy unit is in [Engagement Range](vsdata:core-rule/engagement-range) of it, it can move up to 6\" with a [Normal move](vsdata:core-rule/normal-move). After such a move, it cannot declare a charge for the rest of the turn.",
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": null,
+        "movement": [
+          {
+            "kind": "extra-move",
+            "to": "unit",
+            "conditional": true,
+            "move": "normal",
+            "distance": 6,
+            "when": "after-shooting",
+            "turn": "own",
+            "noChargeAfter": true
+          }
+        ],
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "tau-empire.kinband-champion.fire-and-fade"
+      }
+    ],
+    "citations": [],
+    "provisional": true
+  }
+}

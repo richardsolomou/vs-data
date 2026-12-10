@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.on-to-the-next",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **EMPEROR'S CHILDREN** unit of yours that has **destroyed** at least one enemy unit in this phase, and a **TRANSPORT** of yours it can embark within.",
+      "effect": "If the **EMPEROR’S CHILDREN** unit sits wholly within 6\" of the **TRANSPORT**, it can [embark](vsdata:core-rule/embarking) in it, even in a turn in which it has already [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT**."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **EMPEROR'S CHILDREN** unit of yours that has **destroyed** at least one enemy unit in this phase, and a **TRANSPORT** of yours it can embark within.\n\n**Effect:** If the **EMPEROR’S CHILDREN** unit sits wholly within 6\" of the **TRANSPORT**, it can [embark](vsdata:core-rule/embarking) in it, even in a turn in which it has already [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "event": "phase-end"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "destroyedEnemyUnitThisPhase": true,
+            "additional": {
+              "owner": "your-army",
+              "count": 1,
+              "keywords": [
+                "TRANSPORT"
+              ],
+              "canEmbarkSelectedUnit": true
+            }
+          },
+          "effects": [
+            {
+              "kind": "embark",
+              "optional": true,
+              "unit": "selected-emperors-children-unit",
+              "transport": "selected-transport",
+              "range": {
+                "inches": 6,
+                "whollyWithin": true
+              },
+              "priorDisembarkThisTurnAllowed": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

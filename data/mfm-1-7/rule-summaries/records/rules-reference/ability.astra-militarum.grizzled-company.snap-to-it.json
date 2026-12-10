@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.grizzled-company.snap-to-it",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=10"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grizzled Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.grizzled-company"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, as it begins.",
+      "target": "An **ASTRA MILITARUM OFFICER** unit of yours.",
+      "effect": "The **OFFICER** model in the unit can give an [Order](vsdata:ability/astra-militarum.voice-of-command), just as it could in [your Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** Any phase, as it begins.\n\n**Target:** An **ASTRA MILITARUM OFFICER** unit of yours.\n\n**Effect:** The **OFFICER** model in the unit can give an [Order](vsdata:ability/astra-militarum.voice-of-command), just as it could in [your Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=10"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "OFFICER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "window": {
+            "phase": "any",
+            "turn": "either",
+            "event": "phase opens"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywords": "ASTRA MILITARUM OFFICER"
+          },
+          "effect": {
+            "type": "optional order",
+            "count": 1,
+            "issuer": "selected OFFICER",
+            "treatAs": "your Command phase"
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.spirit-conclave.crushing-strides",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spirit Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.spirit-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), after one of your **WRAITHKNIGHT**, **WRAITHLORD** or **WRAITHBLADES** units ends a [Charge move](vsdata:core-rule/charge-move).",
+      "target": "That **WRAITHKNIGHT**, **WRAITHLORD** or **WRAITHBLADES** unit.",
+      "effect": "Pick an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit and roll:\n\n- a D6 per **WRAITHBLADES** model in the unit\n- 4D6 for a **WRAITHLORD** unit\n- 6D6 for a **WRAITHKNIGHT** unit\n\nThat enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 3+."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), after one of your **WRAITHKNIGHT**, **WRAITHLORD** or **WRAITHBLADES** units ends a [Charge move](vsdata:core-rule/charge-move).\n\n**Target:** That **WRAITHKNIGHT**, **WRAITHLORD** or **WRAITHBLADES** unit.\n\n**Effect:** Pick an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit and roll:\n\n- a D6 per **WRAITHBLADES** model in the unit\n- 4D6 for a **WRAITHLORD** unit\n- 6D6 for a **WRAITHKNIGHT** unit\n\nThat enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 3+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-ended-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WRAITHBLADES"
+                ]
+              },
+              {
+                "keywords": [
+                  "WRAITHLORD"
+                ]
+              },
+              {
+                "keywords": [
+                  "WRAITHKNIGHT"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Spirit Conclave",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "charge"
+            }
+          ],
+          "timing": "after-friendly-unit-ends-charge-move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "sameAs": "triggering-unit",
+            "keywordsAny": [
+              "WRAITHBLADES",
+              "WRAITHLORD",
+              "WRAITHKNIGHT"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "withinEngagementRange": true
+              },
+              "dice": "D6",
+              "count": {
+                "WRAITHBLADES": "1-per-WRAITHBLADES-model",
+                "WRAITHLORD": 4,
+                "WRAITHKNIGHT": 6
+              },
+              "perSuccess": {
+                "threshold": "3+",
+                "mortalWounds": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

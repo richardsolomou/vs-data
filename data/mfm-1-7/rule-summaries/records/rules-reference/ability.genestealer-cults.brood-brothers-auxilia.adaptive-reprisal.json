@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.brood-brothers-auxilia.adaptive-reprisal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Brood Brothers Auxilia",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.brood-brothers-auxilia"
+    },
+    "summary": "Bearer: a **GENESTEALER CULTS INFANTRY** model.\n\nEach use of the **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on the bearer's unit costs 1CP less.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "GENESTEALER CULTS"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "event": "use-stratagem-to-target",
+            "actor": "own-player",
+            "recipient": "this-unit",
+            "stratagems": [
+              "Heroic Intervention"
+            ]
+          },
+          "effect": {
+            "type": "modify-cp-cost",
+            "operation": "subtract",
+            "amount": 1,
+            "use": "triggering-use"
+          }
+        }
+      }
+    }
+  }
+}

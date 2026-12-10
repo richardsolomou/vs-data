@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.lieutenant-with-combi-weapon.priority-target-identified-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lieutenant with Combi-weapon",
+    "summary": "Once per battle, for this unit, during [your Command phase](vsdata:core-rule/command-phase), this unit can pick a **[visible](vsdata:core-rule/visibility)** **terrain feature**. It is **identified** for the rest of the turn, and enemy units inside it get +3\" **[detection range](vsdata:core-rule/hidden)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "terrain-designation-detection-bonus",
+          "trigger": "during-your-command-phase",
+          "usage": {
+            "count": 1,
+            "per": "unit",
+            "period": "battle"
+          },
+          "selection": {
+            "count": 1,
+            "optional": true,
+            "entity": "terrain-feature",
+            "visible": true,
+            "tag": "identified"
+          },
+          "modifier": {
+            "stat": "detection-range",
+            "operation": "add",
+            "inches": 3,
+            "appliesTo": "detecting-enemy-units-within-identified-feature"
+          },
+          "duration": "until-end-of-your-turn"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

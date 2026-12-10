@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.court-of-the-phoenician.euphoric-inspiration",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Court of the Phoenician",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.court-of-the-phoenician"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "An **EMPEROR’S CHILDREN DAEMON** unit of yours.",
+      "effect": "Your **EMPEROR’S CHILDREN** units up to 6\" from the unit can re-roll their [Charge rolls](vsdata:core-rule/charge-step) for the rest of the phase."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** An **EMPEROR’S CHILDREN DAEMON** unit of yours.\n\n**Effect:** Your **EMPEROR’S CHILDREN** units up to 6\" from the unit can re-roll their [Charge rolls](vsdata:core-rule/charge-step) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN",
+              "DAEMON"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Court of the Phoenician",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "charge"
+            ],
+            "timing": "during-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR'S CHILDREN",
+              "DAEMON"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "re-roll",
+              "roll": "charge",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "EMPEROR'S CHILDREN"
+                ],
+                "withinInches": 6
+              },
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

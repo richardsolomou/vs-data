@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "super-heavy-walker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/core-rules#24.35"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "24. Core Abilities",
+    "ruleNumber": "24.35",
+    "order": 296,
+    "anchor": "24.35",
+    "summary": "This ability applies whenever its unit makes a **[Normal Move](vsdata:core-rule/normal-move)**, **[Advance Move](vsdata:core-rule/advance-move)** or **[Fall-Back Move](vsdata:core-rule/fall-back)**:\n\n- its models can pass through enemy models, **MONSTER** and **VEHICLE** models included but not **TITANIC** ones, and horizontally through terrain feature sections 4\" high or less;\n- before the unit moves, you can give all its models **MOBILE** for the duration of that move. In that case, roll a D6 at its end: on a 1, the unit takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/core-rules#24.35"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "super-heavy-walker-movement",
+          "ruleNumber": "24.35",
+          "eligibleMoves": [
+            "normal",
+            "advance",
+            "fall-back"
+          ],
+          "traversal": {
+            "models": "enemy-except-titanic",
+            "includesMonsterVehicle": true,
+            "terrainDirection": "horizontal",
+            "terrainSectionMaximumHeightInches": 4,
+            "heightLimitInclusive": true
+          },
+          "optionalMobile": {
+            "selection": "before-move",
+            "appliesTo": "all-models-in-unit",
+            "expires": "end-of-move",
+            "afterMoveIfSelected": {
+              "dice": "D6",
+              "triggerFace": 1,
+              "mortalWounds": "D3",
+              "subject": "moving-unit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

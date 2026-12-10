@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.warpbane-task-force.paragon-of-sanctity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warpbane Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.warpbane-task-force"
+    },
+    "summary": "Bearer: a **GREY KNIGHTS** model.\n\nOnce per battle, as any phase begins, the bearer can pick a **GREY KNIGHTS** unit of yours up to 18\" from it and **visible** to it. That unit counts as inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "GREY KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Warpbane Task Force",
+          "effects": [
+            {
+              "usage": "once-per-battle",
+              "timing": "start-of-any-phase",
+              "optional": true,
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "GREY KNIGHTS"
+                ],
+                "withinInches": 18,
+                "visibleToBearer": true
+              },
+              "effect": "counts-as-within-own-army-hallowed-ground",
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "grey-knights.warpbane-task-force.hallowed-ground"
+          }
+        ]
+      }
+    }
+  }
+}

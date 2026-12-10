@@ -1,0 +1,169 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.seer-council.unshrouded-truth",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Seer Council",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.seer-council"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **ASURYANI INFANTRY** unit of yours, not a **WRAITH CONSTRUCT** unit, that has not yet been **selected to move** in the phase, has not been [set up](vsdata:core-rule/set-up) in the phase, and is up to 9\" from any **ASURYANI PSYKER** model of yours.",
+      "effect": "The unit:\n\n- goes into **strategic reserves**\n- gets [Deep Strike](vsdata:core-ability/deep-strike)\n- has to make an **[ingress move](vsdata:core-rule/ingress-move)** in the phase, even in your first turn",
+      "restrictions": "The unit cannot be **selected to move** for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **ASURYANI INFANTRY** unit of yours, not a **WRAITH CONSTRUCT** unit, that has not yet been **selected to move** in the phase, has not been [set up](vsdata:core-rule/set-up) in the phase, and is up to 9\" from any **ASURYANI PSYKER** model of yours.\n\n**Effect:** The unit:\n\n- goes into **strategic reserves**\n- gets [Deep Strike](vsdata:core-ability/deep-strike)\n- has to make an **[ingress move](vsdata:core-rule/ingress-move)** in the phase, even in your first turn\n\n**Restrictions:** The unit cannot be **selected to move** for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASURYANI",
+              "INFANTRY"
+            ],
+            "excludedKeywords": [
+              "WRAITH CONSTRUCT"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ],
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "set-up"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "detachment": "Seer Council",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASURYANI",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "WRAITH CONSTRUCT"
+            ],
+            "notSelectedToMoveThisPhase": true,
+            "notSetUpThisPhase": true,
+            "within": {
+              "inches": 9,
+              "of": {
+                "side": "friendly",
+                "scope": "model",
+                "keywordsAll": [
+                  "ASURYANI",
+                  "PSYKER"
+                ],
+                "minimum": 1
+              }
+            }
+          },
+          "effects": [
+            {
+              "placeInto": "strategic-reserves"
+            },
+            {
+              "grantAbility": "Deep Strike"
+            },
+            {
+              "mustMake": "ingress-move",
+              "when": "this-phase",
+              "includingFirstTurn": true
+            }
+          ],
+          "restrictions": [
+            {
+              "notEligibleToBeSelectedToMove": true,
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

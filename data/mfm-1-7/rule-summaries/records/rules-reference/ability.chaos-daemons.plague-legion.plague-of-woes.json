@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.plague-legion.plague-of-woes",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "128",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=128"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Plague Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.plague-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Command phase](vsdata:core-rule/command-phase), ahead of picking targets with [Melancholic Miasma](vsdata:ability/chaos-daemons.plague-legion.melancholic-miasma).",
+      "target": "A **LEGIONES DAEMONICA NURGLE** unit of yours.",
+      "effect": "Whenever an enemy unit has tested for [Battle-shock](vsdata:core-rule/battle-shock) because of Melancholic Miasma, pick another enemy unit up to 9\" from the unit, which then has to test for Battle-shock too, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Command phase](vsdata:core-rule/command-phase), ahead of picking targets with [Melancholic Miasma](vsdata:ability/chaos-daemons.plague-legion.melancholic-miasma).\n\n**Target:** A **LEGIONES DAEMONICA NURGLE** unit of yours.\n\n**Effect:** Whenever an enemy unit has tested for [Battle-shock](vsdata:core-rule/battle-shock) because of Melancholic Miasma, pick another enemy unit up to 9\" from the unit, which then has to test for Battle-shock too, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "128",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=128"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "NURGLE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Plague Legion",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "command",
+              "timing": "before-selecting-melancholic-miasma-targets"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "NURGLE"
+            ]
+          },
+          "effects": [
+            {
+              "trigger": "after-an-enemy-unit-takes-a-battle-shock-test-from-melancholic-miasma",
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "otherThan": "the-unit-that-just-tested",
+                "withinInches": 9,
+                "of": "target-unit"
+              },
+              "forcedTest": "battle-shock"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.plague-legion.melancholic-miasma"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

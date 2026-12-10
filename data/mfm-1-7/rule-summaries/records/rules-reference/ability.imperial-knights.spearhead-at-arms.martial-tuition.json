@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.spearhead-at-arms.martial-tuition",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Spearhead-at-Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.spearhead-at-arms"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nOnce per turn, while the [Bondsman](vsdata:ability/imperial-knights.bondsman) ability of the bearer affects 2 or more **ARMIGER** models, you can use the [Counter-offensive](vsdata:ability/core.counteroffensive) Stratagem on one of them for 0CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Spearhead-at-Arms",
+          "usage": "once per turn",
+          "effects": [
+            {
+              "condition": {
+                "armigerModelsUnderBearersBondsmanAtLeast": 2
+              },
+              "stratagem": "Counter-offensive",
+              "target": "1 of those ARMIGER models",
+              "cpCost": 0,
+              "optional": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

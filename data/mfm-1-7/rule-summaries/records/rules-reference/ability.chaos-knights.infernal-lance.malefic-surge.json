@@ -1,0 +1,1620 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.infernal-lance.malefic-surge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Infernal Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.infernal-lance"
+    },
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), any number of your **CHAOS KNIGHTS** units can attempt a Malefic Surge. Each of them first takes a [Leadership test](vsdata:core-rule/leadership-rolls), and takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) if it fails. It is then **Empowered** until your next Command phase.\n\nAn **Empowered** unit can use one Malefic Surge ability from the list below, and then stops being **Empowered**:\n\n- **Unholy Hunger**: as a model of the unit makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, it gets +3\" M for the rest of the phase.\n- **Diabolic Power**: as the unit gets **selected to shoot** or **selected to fight**, pick **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** or **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**; weapons of its models get it for the rest of the phase.\n- **Unnatural Fortitude**: as an attack targets the unit, pick a 5+ invulnerable save or **[Feel No Pain 6+](vsdata:core-ability/feel-no-pain)**; its models get it for the rest of the phase.\n\n**Designer's Note**: a token beside each **Empowered** model helps. Take it away once the model has used its Malefic Surge ability, and clear any tokens left as your Command phase begins.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 6+",
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "CHAOS KNIGHTS"
+              ]
+            }
+          ]
+        },
+        "invulnerableSave": {
+          "roll": 5,
+          "keywords": [
+            "CHAOS KNIGHTS"
+          ],
+          "conditional": true
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "CHAOS KNIGHTS"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "LETHAL HITS"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "SUSTAINED HITS 1"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "5+ invulnerable save"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Feel No Pain 6+"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unholy Hunger",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "LETHAL HITS"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "SUSTAINED HITS 1"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "5+ invulnerable save"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Feel No Pain 6+"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "feelNoPain": 6
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "LETHAL HITS"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "SUSTAINED HITS 1"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "5+ invulnerable save"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Feel No Pain 6+"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unholy Hunger",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "LETHAL HITS"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "SUSTAINED HITS 1"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "5+ invulnerable save"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Feel No Pain 6+"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "feelNoPain": 6
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "LETHAL HITS"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "SUSTAINED HITS 1"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "5+ invulnerable save"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Feel No Pain 6+"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unholy Hunger",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "LETHAL HITS"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "SUSTAINED HITS 1"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "5+ invulnerable save"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Feel No Pain 6+"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "feelNoPain": 6
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "LETHAL HITS"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "SUSTAINED HITS 1"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "5+ invulnerable save"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Feel No Pain 6+"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unholy Hunger",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "LETHAL HITS"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "SUSTAINED HITS 1"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "5+ invulnerable save"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Feel No Pain 6+"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "feelNoPain": 6
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "LETHAL HITS"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "SUSTAINED HITS 1"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "5+ invulnerable save"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Feel No Pain 6+"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unholy Hunger",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "LETHAL HITS"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "SUSTAINED HITS 1"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "5+ invulnerable save"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Feel No Pain 6+"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "feelNoPain": 6
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "LETHAL HITS"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Diabolic Power",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "SUSTAINED HITS 1"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "5+ invulnerable save"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "option": "Unnatural Fortitude",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Feel No Pain 6+"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unholy Hunger",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "LETHAL HITS"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Diabolic Power",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "SUSTAINED HITS 1"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "5+ invulnerable save"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Unnatural Fortitude",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Feel No Pain 6+"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "feelNoPain": 6
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "CHAOS KNIGHTS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "CHAOS KNIGHTS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "CHAOS KNIGHTS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          },
+          "optionSummaries": {
+            "Diabolic Power": "When the unit is picked to shoot or fight, its models' weapons get your pick of **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** or **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** until the phase ends.",
+            "Unholy Hunger": "Whenever one of the unit's models makes a Normal move, an Advance or a Fall Back, it gets +3\" M until the phase ends.",
+            "Unnatural Fortitude": "When an attack picks the unit as its target, its models get either a 5+ invulnerable save or [Feel No Pain 6+](vsdata:core-ability/feel-no-pain), your pick, until the phase ends."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Infernal Lance",
+          "activation": {
+            "turn": "own",
+            "phase": "command",
+            "units": {
+              "side": "friendly",
+              "keywordsAll": [
+                "CHAOS KNIGHTS"
+              ],
+              "count": "any"
+            }
+          },
+          "test": {
+            "kind": "leadership",
+            "onFail": {
+              "mortalWounds": "D3"
+            }
+          },
+          "state": {
+            "name": "Empowered",
+            "until": "start-of-your-next-command-phase",
+            "abilityUsesWhileEmpowered": 1,
+            "endsWhenAbilityUsed": true
+          },
+          "abilities": {
+            "Unholy Hunger": {
+              "trigger": "model-makes-normal-advance-or-fall-back-move",
+              "moveBonusInches": 3,
+              "duration": "end-of-phase"
+            },
+            "Diabolic Power": {
+              "trigger": "unit-selected-to-shoot-or-fight",
+              "chooseOne": [
+                {
+                  "ability": "LETHAL HITS"
+                },
+                {
+                  "ability": "SUSTAINED HITS",
+                  "value": 1
+                }
+              ],
+              "appliesTo": "weapons-equipped-by-unit-models",
+              "duration": "end-of-phase"
+            },
+            "Unnatural Fortitude": {
+              "trigger": "unit-selected-as-attack-target",
+              "chooseOne": [
+                {
+                  "invulnerableSave": "5+"
+                },
+                {
+                  "feelNoPain": "6+"
+                }
+              ],
+              "duration": "end-of-phase"
+            }
+          },
+          "designerNote": "track Empowered units with tokens; remove unused tokens at the start of your Command phase"
+        }
+      }
+    }
+  }
+}

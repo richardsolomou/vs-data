@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.lord-on-juggernaut.crush-all-who-stand-before-us",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lord on Juggernaut",
+    "summary": "Whenever the unit containing this model is **selected to fight**, any of its models up to 3\" from an enemy model can become **eligible to fight**. If they do, each such model can target an enemy unit up to 3\" from it that is in [Engagement Range](vsdata:core-rule/engagement-range) of its unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": "each-time-owning-models-unit-selected-to-fight",
+          "optional": true,
+          "fightEligibility": {
+            "subject": "model-in-owning-unit",
+            "maximumDistanceInches": 3,
+            "origin": "that-model",
+            "reference": "enemy-model",
+            "minimumEnemyModels": 1
+          },
+          "attackTarget": {
+            "attacker": "model-fighting-with-this-ability",
+            "targetKind": "enemy-unit",
+            "distanceFromAttackerInches": 3,
+            "mustBeInEngagementRangeOf": "owning-models-unit"
+          }
+        }
+      }
+    }
+  }
+}

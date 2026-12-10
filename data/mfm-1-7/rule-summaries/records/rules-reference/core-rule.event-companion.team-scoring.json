@@ -1,0 +1,154 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.team-scoring",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Teams Event Companion",
+    "order": 136,
+    "anchor": "14-team-scoring",
+    "summary": "After [determining the victor](vsdata:core-rule/event-companion.determine-victor.teams), each player earns **Battle Points** (BP) for their team from their VP margin (own VP minus the opponent's). The 2 players' BP always total 20:\n\n- Margin 0–5: 10 BP each.\n- Each further 5 VP of margin (6–10, 11–15 and so on) moves 1 more BP from the lower scorer to the higher.\n- Margin 51 or more: 20 BP to 0.\n\nWhen the round ends, add up each team's BP. A team wins the match if it leads by at least the margin for its size; any smaller lead is a draw:\n\n- 3 players: 4 BP.\n- 4 or 5 players: 6 BP.\n- 6 players: 8 BP.\n- 7 players: 10 BP.\n- 8 players: 12 BP.\n\nThe match winner gets 3 **Team Points** (TP) and the loser 1 TP; a draw gives each team 2 TP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "mode": "teams",
+          "individualBattlePoints": {
+            "from": "VP margin",
+            "lowerEndpointInclusive": true,
+            "upperEndpointInclusive": true,
+            "combinedPerGame": 20,
+            "bands": [
+              {
+                "minVP": 0,
+                "maxVP": 5,
+                "highScorerBP": 10,
+                "lowScorerBP": 10
+              },
+              {
+                "minVP": 6,
+                "maxVP": 10,
+                "highScorerBP": 11,
+                "lowScorerBP": 9
+              },
+              {
+                "minVP": 11,
+                "maxVP": 15,
+                "highScorerBP": 12,
+                "lowScorerBP": 8
+              },
+              {
+                "minVP": 16,
+                "maxVP": 20,
+                "highScorerBP": 13,
+                "lowScorerBP": 7
+              },
+              {
+                "minVP": 21,
+                "maxVP": 25,
+                "highScorerBP": 14,
+                "lowScorerBP": 6
+              },
+              {
+                "minVP": 26,
+                "maxVP": 30,
+                "highScorerBP": 15,
+                "lowScorerBP": 5
+              },
+              {
+                "minVP": 31,
+                "maxVP": 35,
+                "highScorerBP": 16,
+                "lowScorerBP": 4
+              },
+              {
+                "minVP": 36,
+                "maxVP": 40,
+                "highScorerBP": 17,
+                "lowScorerBP": 3
+              },
+              {
+                "minVP": 41,
+                "maxVP": 45,
+                "highScorerBP": 18,
+                "lowScorerBP": 2
+              },
+              {
+                "minVP": 46,
+                "maxVP": 50,
+                "highScorerBP": 19,
+                "lowScorerBP": 1
+              },
+              {
+                "minVP": 51,
+                "maxVP": null,
+                "highScorerBP": 20,
+                "lowScorerBP": 0
+              }
+            ],
+            "example": {
+              "highVP": 86,
+              "lowVP": 54,
+              "marginVP": 32,
+              "highBP": 16,
+              "lowBP": 4
+            }
+          },
+          "teamRound": {
+            "aggregate": "sum own players’ BP",
+            "minimumLeadBPByTeamSize": [
+              {
+                "players": 3,
+                "minLeadBP": 4
+              },
+              {
+                "players": 4,
+                "minLeadBP": 6
+              },
+              {
+                "players": 5,
+                "minLeadBP": 6
+              },
+              {
+                "players": 6,
+                "minLeadBP": 8
+              },
+              {
+                "players": 7,
+                "minLeadBP": 10
+              },
+              {
+                "players": 8,
+                "minLeadBP": 12
+              }
+            ],
+            "belowThreshold": "draw",
+            "teamPoints": {
+              "winner": 3,
+              "loser": 1,
+              "eachOnDraw": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

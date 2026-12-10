@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.hallowed-martyrs.sanctified-immolation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hallowed Martyrs",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.hallowed-martyrs"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "An **ADEPTA SORORITAS VEHICLE** model of yours that has [Deadly Demise](vsdata:core-ability/deadly-demise) and was just **destroyed**. The Stratagem can target it even though it was destroyed.",
+      "effect": "Skip the D6 roll for the model's Deadly Demise: its [mortal wounds](vsdata:core-rule/mortal-wounds) are inflicted without one."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** An **ADEPTA SORORITAS VEHICLE** model of yours that has [Deadly Demise](vsdata:core-ability/deadly-demise) and was just **destroyed**. The Stratagem can target it even though it was destroyed.\n\n**Effect:** Skip the D6 roll for the model's Deadly Demise: its [mortal wounds](vsdata:core-rule/mortal-wounds) are inflicted without one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "ADEPTA SORORITAS",
+              "VEHICLE"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "target-model-just-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "model",
+            "count": 1,
+            "mode": "destroyed-trigger-model",
+            "keywords": [
+              "ADEPTA SORORITAS VEHICLE"
+            ],
+            "requiresAbility": "Deadly Demise",
+            "allowDestroyed": true
+          },
+          "effects": [
+            {
+              "kind": "automatic-deadly-demise",
+              "recipient": "target-model",
+              "replace": {
+                "kind": "deadly-demise-activation-test",
+                "roll": {
+                  "kind": "die",
+                  "sides": 6,
+                  "count": 1
+                }
+              },
+              "resolve": "normal-mortal-wound-effect"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

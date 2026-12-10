@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.slaaneshs-chosen.repulsed-by-weakness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Slaanesh’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.slaaneshs-chosen"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHILDREN** model.\n\nWhenever an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of any model in the bearer's unit makes a **[fall-back move](vsdata:core-rule/fall-back)**, each of its models takes a **[Desperate Escape test](vsdata:core-rule/desperate-escape)**; **MONSTERS** and **VEHICLES** are exempt. While your Favoured Champions unit includes the bearer, each of those tests gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Slaanesh's Chosen",
+          "effects": [
+            {
+              "kind": "force-desperate-escape",
+              "trigger": "enemy-unit-in-engagement-range-of-bearer-unit-falls-back",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "testModifier": {
+                "operation": "subtract",
+                "value": 1,
+                "if": "bearer-unit-is-favoured-champions"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.forgefathers-seekers.burning-vengeance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Forgefather's Seekers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "salamanders.forgefathers-seekers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting at one of your **ADEPTUS ASTARTES TRANSPORT** units.",
+      "target": "An **ADEPTUS ASTARTES** unit of yours [embarked](vsdata:core-rule/embarking) in that **TRANSPORT**.",
+      "effect": "The unit can carry out a [disembark move](vsdata:core-rule/disembark-move), and can shoot as [normal shooting](vsdata:core-rule/normal-shooting), targeting only that enemy unit."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting at one of your **ADEPTUS ASTARTES TRANSPORT** units.\n\n**Target:** An **ADEPTUS ASTARTES** unit of yours [embarked](vsdata:core-rule/embarking) in that **TRANSPORT**.\n\n**Effect:** The unit can carry out a [disembark move](vsdata:core-rule/disembark-move), and can shoot as [normal shooting](vsdata:core-rule/normal-shooting), targeting only that enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-shooting"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Forgefather's Seekers",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-has-shot-friendly-transport",
+            "transportKeywords": [
+              "ADEPTUS ASTARTES",
+              "TRANSPORT"
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
+            ],
+            "embarkedIn": "that-transport"
+          },
+          "effects": [
+            {
+              "kind": "disembark-move",
+              "optional": true
+            },
+            {
+              "kind": "normal-shooting",
+              "optional": true,
+              "onlyTarget": "triggering-enemy-unit"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

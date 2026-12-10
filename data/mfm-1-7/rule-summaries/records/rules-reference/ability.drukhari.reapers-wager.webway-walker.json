@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.reapers-wager.webway-walker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Reaper’s Wager",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.reapers-wager"
+    },
+    "summary": "Bearer: a **HARLEQUINS** or **DRUKHARI** model.\n\nEvery model of the bearer's unit gets [Deep Strike](vsdata:core-ability/deep-strike). Whenever the bearer's unit arrives on the battlefield through [Deep Strike](vsdata:core-ability/deep-strike), if it is losing the [wager](vsdata:ability/drukhari.reapers-wager.callous-competition), you can re-roll its [Charge rolls](vsdata:core-rule/charge-step) for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "DRUKHARI"
+                ]
+              },
+              {
+                "factionKeywords": [
+                  "HARLEQUINS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Reaper’s Wager",
+          "effects": [
+            {
+              "grantAbility": "Deep Strike",
+              "to": "bearer-unit-models"
+            },
+            {
+              "trigger": "bearer-unit-set-up-with-deep-strike",
+              "condition": "unit-losing-the-wager",
+              "reroll": "charge",
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.reapers-wager.callous-competition"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

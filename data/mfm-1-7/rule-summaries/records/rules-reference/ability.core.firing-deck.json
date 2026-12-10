@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.firing-deck",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-ability",
+    "group": "Core",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), whenever this **[TRANSPORT](vsdata:core-rule/transports)** gets **selected to shoot** while it carries [embarked](vsdata:core-rule/embarking) units, resolve these steps in order:\n\n1. Pick at most X of the models embarked in it, other than models of units already **selected to shoot** in this phase.\n2. For each picked model, pick a ranged weapon it has, other than a **[[ONE SHOT]](vsdata:core-rule/one-shot)** weapon.\n3. The **TRANSPORT** has the picked weapons as well as its own until it has resolved all its attacks.\n4. Units embarked in it cannot shoot for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "datasheet-ability",
+          "parameter": "X",
+          "holderKeywords": [
+            "TRANSPORT"
+          ],
+          "trigger": {
+            "turn": "yours",
+            "phase": "shooting",
+            "event": "holderSelectedToShoot",
+            "condition": "holderHasEmbarkedUnits",
+            "rule": "10.02"
+          },
+          "steps": [
+            {
+              "step": 1,
+              "select": {
+                "level": "model",
+                "upTo": "X",
+                "pool": "embarkedModels",
+                "excludeIfUnitAlreadySelectedToShootThisPhase": true
+              }
+            },
+            {
+              "step": 2,
+              "select": {
+                "perSelectedModel": 1,
+                "weapons": "ranged",
+                "excludingWeaponAbilities": [
+                  "ONE SHOT"
+                ],
+                "rule": "24.26"
+              }
+            },
+            {
+              "step": 3,
+              "grant": {
+                "to": "holder",
+                "weapons": "step2Selections",
+                "inAdditionToOwn": true,
+                "until": "holderAttacksResolved"
+              }
+            },
+            {
+              "step": 4,
+              "restrict": {
+                "units": "allEmbarkedUnits",
+                "eligibleToShoot": false,
+                "until": "endOfTurn"
+              }
+            }
+          ],
+          "attachment": {
+            "kind": "core-ability",
+            "role": "abilities",
+            "sourceId": "core-ability:firing-deck",
+            "referenceQid": "core-rule:firing-deck"
+          }
+        }
+      }
+    }
+  }
+}

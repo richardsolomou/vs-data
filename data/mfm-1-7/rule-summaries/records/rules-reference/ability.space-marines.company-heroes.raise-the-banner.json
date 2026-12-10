@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.company-heroes.raise-the-banner",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Company Heroes",
+    "summary": "As [your Movement phase](vsdata:core-rule/movement-phase) ends, if this unit controls an **objective**, that **objective** becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Company Heroes",
+          "window": {
+            "phase": "movement",
+            "turn": "own",
+            "step": "end"
+          },
+          "condition": "this unit controls an objective",
+          "effects": [
+            {
+              "kind": "secure-objective",
+              "select": "the objective this unit controls"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ]
+      }
+    }
+  }
+}

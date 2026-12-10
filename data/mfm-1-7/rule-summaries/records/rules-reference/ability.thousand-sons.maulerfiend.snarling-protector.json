@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.maulerfiend.snarling-protector",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Maulerfiend",
+    "summary": "The **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem can target this unit even after being used on other units in the same phase. When it does:\n\n- that use costs 1CP less\n- that use does not stop other units from being targeted by that Stratagem in the same phase\n- whenever the unit **declares a charge** while an **engaged** **PSYKER** unit of yours is up to 12\" from it, you can let it re-roll its [Charge roll](vsdata:core-rule/charge-step); if you do, its **charge move** has to end in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit that is in Engagement Range of that **PSYKER** unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "datasheet": "Maulerfiend",
+            "stratagem": {
+              "ref": "ability:gdc.core.stratagem.e1005013.5751.54dd.a97c.fa38b5aea8cd",
+              "targetable": "regardless-of-other-uses-this-phase",
+              "cpDelta": -1,
+              "doesNotBlockUsesOnOtherUnits": true,
+              "cpReduction": 1
+            },
+            "chargePart": {
+              "trigger": "this-unit-declares-a-charge",
+              "condition": {
+                "friendlyEngagedUnit": {
+                  "keywordsAll": [
+                    "PSYKER"
+                  ],
+                  "withinInches": 12,
+                  "of": "this-unit"
+                }
+              },
+              "optional": true,
+              "effects": [
+                {
+                  "reroll": "charge"
+                },
+                {
+                  "mustEndChargeMoveEngagedWith": "an-enemy-unit-engaged-with-that-psyker-unit"
+                }
+              ]
+            }
+          },
+          "openQuestions": [
+            "The charge part is printed as an item of the list that follows the Heroic Intervention use, but it is worded as any charge this unit declares; the text does not settle whether it is limited to the charge that use allows."
+          ]
+        }
+      }
+    }
+  }
+}

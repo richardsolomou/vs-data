@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.runt-swarm.infested-war-zone",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Runt Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.runt-swarm"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, after an enemy unit finishes attacking.",
+      "target": "A **GRETCHIN** unit of yours that was just **destroyed**. This Stratagem can target it despite its destruction.",
+      "effect": "Add to your army, in [Strategic Reserves](vsdata:core-rule/strategic-reserves), a new **GRETCHIN** unit identical to the destroyed one, at full **Starting Strength** and with all its wounds."
+    },
+    "summary": "**When:** Any phase, after an enemy unit finishes attacking.\n\n**Target:** A **GRETCHIN** unit of yours that was just **destroyed**. This Stratagem can target it despite its destruction.\n\n**Effect:** Add to your army, in [Strategic Reserves](vsdata:core-rule/strategic-reserves), a new **GRETCHIN** unit identical to the destroyed one, at full **Starting Strength** and with all its wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GRETCHIN"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "after-unit-attacks",
+            "actingUnitOwner": "enemy"
+          },
+          "target": {
+            "owner": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "GRETCHIN"
+            ],
+            "state": "just-destroyed",
+            "allowDestroyedTarget": true
+          },
+          "effects": [
+            {
+              "action": "add-new-unit",
+              "owner": "your-army",
+              "copyOf": "destroyed-target-unit",
+              "location": "strategic-reserves",
+              "unitStrength": "starting-strength",
+              "remainingWounds": "full"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

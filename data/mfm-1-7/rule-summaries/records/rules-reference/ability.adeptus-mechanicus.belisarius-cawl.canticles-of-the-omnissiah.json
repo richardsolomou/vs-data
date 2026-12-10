@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.belisarius-cawl.canticles-of-the-omnissiah",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Belisarius Cawl",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, pick one of [Invocation of Machine Vengeance (Aura)](vsdata:ability/adeptus-mechanicus.belisarius-cawl.invocation-of-machine-vengeance-aura), [Mantra of Discipline](vsdata:ability/adeptus-mechanicus.belisarius-cawl.mantra-of-discipline) or [Shroudpsalm (Aura)](vsdata:ability/adeptus-mechanicus.belisarius-cawl.shroudpsalm-aura). This model gets that ability until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "recipient": "datasheet-model",
+          "trigger": {
+            "phase": "Command",
+            "turnOwner": "self",
+            "edge": "start"
+          },
+          "effect": {
+            "chooseCount": 1,
+            "optional": false,
+            "options": [
+              "Invocation of Machine Vengeance (Aura)",
+              "Mantra of Discipline",
+              "Shroudpsalm (Aura)"
+            ],
+            "expiry": {
+              "phase": "Command",
+              "turnOwner": "self",
+              "edge": "start",
+              "next": true
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adeptus-mechanicus.belisarius-cawl.invocation-of-machine-vengeance-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "adeptus-mechanicus.belisarius-cawl.mantra-of-discipline"
+          },
+          {
+            "kind": "ability",
+            "id": "adeptus-mechanicus.belisarius-cawl.shroudpsalm-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

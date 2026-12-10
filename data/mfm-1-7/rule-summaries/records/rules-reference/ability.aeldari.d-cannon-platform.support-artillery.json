@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.d-cannon-platform.support-artillery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "D-cannon Platform",
+    "summary": "As the battle's Declare Battle Formations step begins, this model can join a **GUARDIAN DEFENDERS** unit of yours, and each unit can take only one **SUPPORT WEAPON** model this way. This model then belongs to the **GUARDIANS** unit it joined until the battle ends, and the Starting Strength of that unit goes up to match.\n\nNeither this model nor any unit it has joined can [embark](vsdata:core-rule/embarking) in a **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.d-cannon-platform.support-weapon"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "timing": {
+              "step": "Declare Battle Formations",
+              "at": "start-of-step"
+            },
+            "optional": true,
+            "join": {
+              "count": 1,
+              "unit": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "GUARDIAN DEFENDERS"
+                ]
+              },
+              "maxSupportWeaponModelsPerUnit": 1
+            },
+            "effect": {
+              "countsAsPartOf": "GUARDIANS unit",
+              "duration": "rest-of-battle",
+              "startingStrengthIncreases": true
+            },
+            "restriction": {
+              "cannotEmbark": "TRANSPORT",
+              "appliesTo": [
+                "this-model",
+                "unit-it-joined"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

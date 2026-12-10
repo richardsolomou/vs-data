@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.auric-champions.superior-creation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Adeptus Custodes Printed Product Updates: Version 1.0",
+    "page": "1",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_printed_product_updates_adeptus_custodes_updates-fmj4bdwwhh-0qshh8eauk.pdf#page=1"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Auric Champions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.auric-champions"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES INFANTRY** model.\n\nOnce per battle for your whole army, as a phase ends, if the bearer was **destroyed** in it, roll a D6. On a 2+, return the bearer to the battlefield **unengaged**, as near as it can be to the spot where it fell, with 3 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Adeptus Custodes Printed Product Updates: Version 1.0",
+        "page": "1",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_printed_product_updates_adeptus_custodes_updates-fmj4bdwwhh-0qshh8eauk.pdf#page=1"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "type": "return-model-on-roll",
+              "target": "bearer",
+              "dice": "D6",
+              "threshold": "2+",
+              "remainingWounds": 3,
+              "placement": "closest-possible-to-destruction-location",
+              "requiresUnengaged": true
+            }
+          ],
+          "trigger": {
+            "event": "phase-ended",
+            "condition": "bearer-destroyed-during-that-phase"
+          },
+          "usage": {
+            "limit": "once-per-battle"
+          }
+        }
+      }
+    }
+  }
+}

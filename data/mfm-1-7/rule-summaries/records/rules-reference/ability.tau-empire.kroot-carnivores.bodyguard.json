@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-carnivores.bodyguard",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kroot Carnivores",
+    "summary": "If this unit's Starting Strength is 20, it can take as many as 2 [Leader](vsdata:core-ability/leader) units, not just one, provided those 2 Leaders are not duplicates (for example, not 2 **WAR SHAPERS**). In that case, if this unit is **destroyed**, each Leader unit attached to it becomes a separate unit with its original Starting Strength.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "condition": {
+              "startingStrength": 20
+            },
+            "attachment": {
+              "maximumLeaders": 2,
+              "insteadOf": 1,
+              "noDuplicateLeaders": true,
+              "example": "2 WAR SHAPERS"
+            },
+            "onDestroyed": {
+              "leadersBecomeSeparateUnits": true,
+              "restoreStartingStrength": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

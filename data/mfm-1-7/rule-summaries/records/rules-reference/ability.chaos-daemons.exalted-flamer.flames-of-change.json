@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.exalted-flamer.flames-of-change",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Exalted Flamer",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit that any of those attacks hit, other than a **MONSTER** or **VEHICLE** unit, and roll a D6. On a 4+, the unit becomes aflame until your opponent's following turn ends. An aflame unit's models get -2\" M, and it gets -2 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "timing": "after-this-model-shoots-in-own-shooting-phase",
+          "selection": {
+            "side": "enemy",
+            "entity": "unit",
+            "count": 1,
+            "minimumHitsFromThisModel": 1,
+            "excludeAnyKeywords": [
+              "Monster",
+              "Vehicle"
+            ],
+            "optional": false
+          },
+          "dice": {
+            "count": 1,
+            "sides": 6
+          },
+          "minimumResult": 4,
+          "status": "aflame",
+          "duration": "through-end-of-next-opponent-turn",
+          "effects": [
+            {
+              "characteristic": "move",
+              "operation": "subtract",
+              "distanceInches": 2
+            },
+            {
+              "roll": "advance",
+              "modifier": -2
+            },
+            {
+              "roll": "charge",
+              "modifier": -2
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

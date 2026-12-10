@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kauyon.combat-embarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kauyon",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kauyon"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.",
+      "target": "A **T'AU EMPIRE INFANTRY** unit of yours that is one of that charge's targets, and a **TRANSPORT** of yours.",
+      "effect": "The **INFANTRY** unit [embarks](vsdata:core-rule/embarking) in that **TRANSPORT**.",
+      "restrictions": "Every model in the **INFANTRY** unit has to be up to 3\" from that **TRANSPORT**, and the **TRANSPORT** needs enough [transport capacity](vsdata:core-rule/transport-capacity) for the whole unit."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.\n\n**Target:** A **T'AU EMPIRE INFANTRY** unit of yours that is one of that charge's targets, and a **TRANSPORT** of yours.\n\n**Effect:** The **INFANTRY** unit [embarks](vsdata:core-rule/embarking) in that **TRANSPORT**.\n\n**Restrictions:** Every model in the **INFANTRY** unit has to be up to 3\" from that **TRANSPORT**, and the **TRANSPORT** needs enough [transport capacity](vsdata:core-rule/transport-capacity) for the whole unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": "enemy-declared-charge"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "T’AU EMPIRE",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-declares-charge",
+            "proximity": "immediate"
+          },
+          "target": {
+            "selections": [
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "T’AU EMPIRE INFANTRY"
+                ],
+                "selection": "one-of-trigger-charge-targets"
+              },
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "TRANSPORT"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "embark",
+              "subject": "selected-infantry-unit",
+              "destination": "selected-transport"
+            }
+          ],
+          "type": "wargear",
+          "restrictions": {
+            "all": [
+              {
+                "eachModelWithinInches": 3,
+                "unit": "selected-infantry-unit",
+                "from": "selected-transport"
+              },
+              {
+                "requiresSufficientTransportCapacityFor": "whole-selected-infantry-unit"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "transport-capacity"
+          }
+        ]
+      }
+    }
+  }
+}

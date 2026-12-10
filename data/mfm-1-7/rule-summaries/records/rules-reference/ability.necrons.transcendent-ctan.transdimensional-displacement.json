@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.transcendent-ctan.transdimensional-displacement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Transcendent C’tan",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), you can have these apply to this unit as it is picked for an **[advance move](vsdata:core-rule/advance-move)**:\n\n- there is no **maximum distance** for that move\n- the unit can pass through models of every kind, enemy models and **MONSTER** or **VEHICLE** models included\n- after moving, the unit must end over 8\" away, measured horizontally, from every enemy unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "Movement",
+            "side": "own",
+            "event": "owner unit selected to Advance",
+            "optional": true
+          },
+          "effect": {
+            "advanceMoveMaximumDistance": null,
+            "moveThroughEnemyModels": true,
+            "mustEndMoreThanInchesFromEnemyUnits": 8,
+            "mayPassThroughAllModelTypes": true,
+            "distanceMeasuredHorizontally": true
+          }
+        }
+      }
+    }
+  }
+}

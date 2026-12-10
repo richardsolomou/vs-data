@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.leader",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-ability",
+    "group": "Core",
+    "summary": "Before the battle, at [Muster Armies](vsdata:core-rule/muster-armies), each **LEADER** or **SUPPORT** unit of yours can pick a **BODYGUARD** unit of yours that it [can lead](vsdata:core-rule/forming-attached-units). It then leads that unit, and together they form an [Attached unit](vsdata:core-rule/attached-units) for the battle.\n\nUnless a rule says otherwise, a **BODYGUARD** unit can have at most one attached **LEADER** unit and at most one attached **SUPPORT** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "datasheet-ability",
+          "holderKeyword": "LEADER",
+          "printedSection24": "pointer to section 19",
+          "mechanicsPrinted": {
+            "page": 66,
+            "inside": "19.01",
+            "panelCodes": [
+              "24.22",
+              "24.34"
+            ]
+          },
+          "timing": {
+            "before": "the battle",
+            "step": "Muster Armies"
+          },
+          "choice": {
+            "optional": true,
+            "perHolderUnit": true,
+            "select": {
+              "count": 1,
+              "side": "friendly",
+              "requiredKeywords": [
+                "BODYGUARD"
+              ],
+              "eligibility": "a BODYGUARD unit the holder can lead",
+              "eligibilitySource": "Warhammer 40,000 app"
+            }
+          },
+          "result": {
+            "leads": "the selected BODYGUARD unit",
+            "duration": "the battle",
+            "forms": "Attached unit",
+            "rule": "19.00"
+          },
+          "limit": {
+            "perBodyguardUnit": {
+              "LEADER": 1,
+              "SUPPORT": 1
+            },
+            "unlessOtherwiseStated": true
+          },
+          "sharedParagraph": "24.34",
+          "attachment": {
+            "kind": "core-ability",
+            "keywordId": "leader",
+            "role": "abilities"
+          }
+        }
+      }
+    }
+  }
+}

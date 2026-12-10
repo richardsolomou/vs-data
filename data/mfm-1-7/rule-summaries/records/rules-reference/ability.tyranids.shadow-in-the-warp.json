@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.shadow-in-the-warp",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Tyranids Faction Pack: Version 1.3",
+    "page": "19",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_tyranids-an12izciwp-np2hnkcsje.pdf#page=19"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **TYRANIDS** as your [Army Faction](vsdata:core-rule/select-army-faction), once per battle, during [either player's Command phase](vsdata:core-rule/command-phase), while the battlefield holds any unit of yours with this ability, you can use Shadow in the Warp: every enemy unit that is on the battlefield then takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the test for a unit up to 6\" from any **SYNAPSE** unit of yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Tyranids Faction Pack: Version 1.3",
+        "page": "19",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_tyranids-an12izciwp-np2hnkcsje.pdf#page=19"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.synapse"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          }
+        ],
+        "detail": {
+          "kind": "forced-tests",
+          "armyFaction": "TYRANIDS",
+          "optional": true,
+          "maxUsesPerBattle": 1,
+          "trigger": {
+            "phase": "command",
+            "player": "either"
+          },
+          "gate": {
+            "min": 1,
+            "owner": "friendly",
+            "hasAbility": true,
+            "onBattlefield": true
+          },
+          "targets": "all-enemy-units",
+          "test": "battle-shock",
+          "conditionalModifier": {
+            "amount": -1,
+            "within": 6,
+            "emitterOwner": "friendly",
+            "emitterKeyword": "SYNAPSE",
+            "minEmitters": 1
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

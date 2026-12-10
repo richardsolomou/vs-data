@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.veterans-of-the-long-war.endless-ire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Veterans of the Long War",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.veterans-of-the-long-war"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after the destruction of your [focus of hatred](vsdata:ability/chaos-space-marines.veterans-of-the-long-war.focus-of-hatred).",
+      "target": "A **HERETIC ASTARTES CHARACTER** unit of yours (not a **DAMNED** unit).",
+      "effect": "Pick an enemy unit up to 12\" from the unit and **[visible](vsdata:core-rule/visibility)** to it. That enemy unit is your focus of hatred until [your next Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** Any phase, after the destruction of your [focus of hatred](vsdata:ability/chaos-space-marines.veterans-of-the-long-war.focus-of-hatred).\n\n**Target:** A **HERETIC ASTARTES CHARACTER** unit of yours (not a **DAMNED** unit).\n\n**Effect:** Pick an enemy unit up to 12\" from the unit and **[visible](vsdata:core-rule/visibility)** to it. That enemy unit is your focus of hatred until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "CHARACTER"
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "Changes which attacks or targets get another rule's bonus, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Veterans of the Long War",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "just-after-focus-of-hatred-destroyed"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "CHARACTER"
+            ],
+            "keywordsNone": [
+              "DAMNED"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "withinInches": 12,
+                "visibleToTarget": true
+              },
+              "becomes": "focus of hatred"
+            }
+          ],
+          "duration": "until-start-of-your-next-command-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.veterans-of-the-long-war.focus-of-hatred"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

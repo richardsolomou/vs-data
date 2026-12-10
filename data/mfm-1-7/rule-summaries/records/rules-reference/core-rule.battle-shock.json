@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "battle-shock",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "01. Core Concepts",
+    "ruleNumber": "01.07",
+    "order": 38,
+    "anchor": "01.07",
+    "summary": "For a **Battle-shock roll**, the unit’s controller takes a **[Leadership roll](vsdata:core-rule/leadership-rolls)** for that unit; on a fail, the unit and each of its models become **Battle-shocked**.\n\nA Battle-shocked unit:\n\n- has its models’ [Objective Control](vsdata:core-rule/profiles) modified to ‘-’\n- can’t be targeted by its controller’s [Stratagems](vsdata:core-rule/stratagems)\n- can’t start an **[Action](vsdata:core-rule/actions)**, or complete one it already started",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "test-and-state",
+          "printedMechanics": {
+            "roll": {
+              "is": "Leadership roll",
+              "rule": "01.06",
+              "takenBy": "controlling player"
+            },
+            "onPass": {
+              "appliesBattleShock": false
+            },
+            "onFail": {
+              "becomes": "Battle-shocked",
+              "scope": [
+                "unit",
+                "each model"
+              ]
+            },
+            "whileBattleShocked": [
+              {
+                "effect": "objective-control",
+                "value": "-",
+                "verb": "modified",
+                "rule": "02.02",
+                "scope": "each model"
+              },
+              {
+                "effect": "stratagem-target-bar",
+                "by": "controlling player"
+              },
+              {
+                "effect": "action-bar",
+                "start": false,
+                "completeOngoing": false
+              }
+            ],
+            "duration": null
+          },
+          "faq": "silent"
+        }
+      }
+    }
+  }
+}

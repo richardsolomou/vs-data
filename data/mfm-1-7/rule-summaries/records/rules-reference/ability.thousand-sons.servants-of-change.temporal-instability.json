@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.servants-of-change.temporal-instability",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Servants of Change",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.servants-of-change"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **INFANTRY MUTANT** or **MOUNTED MUTANT** units is picked to make an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That **INFANTRY MUTANT** or **MOUNTED MUTANT** unit.",
+      "effect": "In a turn in which the unit made an **advance move** or **fall-back move**, it stays **eligible to start an action** despite that move."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **INFANTRY MUTANT** or **MOUNTED MUTANT** units is picked to make an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **INFANTRY MUTANT** or **MOUNTED MUTANT** unit.\n\n**Effect:** In a turn in which the unit made an **advance move** or **fall-back move**, it stays **eligible to start an action** despite that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-advance-or-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "MUTANT"
+                ]
+              },
+              {
+                "keywords": [
+                  "MOUNTED",
+                  "MUTANT"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Servants of Change",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "when-unit-selected-to-advance-or-fall-back"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "MUTANT"
+            ],
+            "keywordsAny": [
+              "INFANTRY",
+              "MOUNTED"
+            ],
+            "is_unit": "unit-selected-to-move"
+          },
+          "effects": [
+            {
+              "kind": "move-does-not-block-action",
+              "moves": [
+                "advance",
+                "fall-back"
+              ]
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

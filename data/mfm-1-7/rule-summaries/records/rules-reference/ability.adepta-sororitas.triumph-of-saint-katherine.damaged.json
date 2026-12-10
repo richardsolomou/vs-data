@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.triumph-of-saint-katherine.damaged",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Triumph of Saint Katherine",
+    "summary": "With 1-6 wounds left, the A of each of this model's weapons is halved, and only one ability can be picked when this model uses [Relics of the Matriarchs](vsdata:ability/adepta-sororitas.triumph-of-saint-katherine.relics-of-the-matriarchs), not up to 2.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "wounds-remaining",
+                      "min": 1,
+                      "max": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "divide": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "wounds-remaining",
+                      "min": 1,
+                      "max": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "divide": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "wounds-remaining",
+                      "min": 1,
+                      "max": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "divide": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adepta-sororitas.triumph-of-saint-katherine.relics-of-the-matriarchs"
+          },
+          {
+            "kind": "core-ability",
+            "id": "damaged"
+          }
+        ],
+        "detail": {
+          "condition": {
+            "subject": "owning-model",
+            "woundsRemaining": {
+              "min": 1,
+              "max": 6,
+              "inclusive": true
+            }
+          },
+          "effects": [
+            {
+              "kind": "characteristic-modifier",
+              "characteristic": "A",
+              "actor": "owning-model",
+              "subject": "all equipped weapons",
+              "multiplier": {
+                "numerator": 1,
+                "denominator": 2
+              }
+            },
+            {
+              "kind": "selection-cap",
+              "actor": "controlling-player",
+              "ability": "Relics of the Matriarchs",
+              "select": "ability option",
+              "maximum": 1,
+              "usualMaximum": 2,
+              "usualCountKind": "maximum"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

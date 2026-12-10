@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.traitoris-lance.paragons-of-terror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Traitoris Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.traitoris-lance"
+    },
+    "summary": "As the first [battle round](vsdata:core-rule/start-of-battle-round) begins, once your army has its [Dread abilities](vsdata:ability/chaos-knights.harbingers-of-dread) active, you can also pick another Dread ability and make it active. That extra one cannot be a random pick.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "battleRound": 1,
+            "at": "start",
+            "after": "initial active Dread abilities selected"
+          },
+          "grant": {
+            "optional": true,
+            "additionalAbilities": 1,
+            "pool": "Dread abilities",
+            "method": "deliberate selection",
+            "randomSelectionAllowed": false,
+            "recipient": "your army"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-knights.harbingers-of-dread"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

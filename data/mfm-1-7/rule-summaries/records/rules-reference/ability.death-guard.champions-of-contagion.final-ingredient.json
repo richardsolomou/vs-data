@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.champions-of-contagion.final-ingredient",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Champions of Contagion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.champions-of-contagion"
+    },
+    "summary": "Bearer: a **BIOLOGUS PUTRIFIER** model.\n\nOnce per battle, when the bearer's unit finishes fighting, if any **CHARACTER** models were **destroyed** by its attacks, pick a Plague. Afflicted enemy units get that Plague's effect on top of any others, for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BIOLOGUS PUTRIFIER"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "limit": {
+            "count": 1,
+            "period": "battle"
+          },
+          "trigger": {
+            "timing": "after",
+            "action": "fight",
+            "actor": "bearers-unit",
+            "gate": {
+              "event": "model-destroyed",
+              "modelKeyword": "CHARACTER",
+              "minimum": 1,
+              "cause": "attacks-made-in-that-fight"
+            }
+          },
+          "choice": {
+            "count": 1,
+            "from": "Manifold Maladies"
+          },
+          "effect": {
+            "recipient": "each-enemy-unit-while-Afflicted",
+            "plague": "selected",
+            "cumulativeWithOtherPlagues": true,
+            "ends": "battle-end"
+          }
+        }
+      }
+    }
+  }
+}

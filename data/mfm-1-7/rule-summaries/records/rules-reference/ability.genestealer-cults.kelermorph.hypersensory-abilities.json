@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.kelermorph.hypersensory-abilities",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kelermorph",
+    "summary": "Once per turn, after an enemy unit finishes a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall Back move](vsdata:core-rule/fall-back) up to 8\" from this model during [your opponent's Movement phase](vsdata:core-rule/movement-phase), if it is **[unengaged](vsdata:core-rule/engagement-range)**, this model can shoot that unit as though in [your Shooting phase](vsdata:core-rule/shooting-phase), then carry out a [Normal move](vsdata:core-rule/normal-move) of at most D6\", without embarking in a **[TRANSPORT](vsdata:core-rule/transports)** in that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Kelermorph model",
+          "limit": {
+            "uses": 1,
+            "per": "turn"
+          },
+          "trigger": {
+            "phase": "opponent Movement phase",
+            "enemyUnitEndsMove": [
+              "Normal",
+              "Advance",
+              "Fall Back"
+            ],
+            "withinInchesOfKelermorph": 8
+          },
+          "requires": "Kelermorph outside enemy Engagement Range",
+          "optional": true,
+          "shoot": {
+            "onlyTarget": "moving enemy unit",
+            "asIf": "own Shooting phase",
+            "subjectToEligibility": true
+          },
+          "afterShooting": {
+            "move": "Normal",
+            "upToInches": "D6",
+            "mayEmbarkDuringMove": false
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "transports"
+          }
+        ]
+      }
+    }
+  }
+}

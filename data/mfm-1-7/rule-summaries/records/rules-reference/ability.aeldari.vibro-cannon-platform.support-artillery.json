@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.vibro-cannon-platform.support-artillery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Vibro Cannon Platform",
+    "summary": "As [Declare Battle Formations](vsdata:core-rule/combat-patrol.declare-battle-formations) begins, this model can join a **GUARDIAN DEFENDERS** unit of yours, unless a **SUPPORT WEAPON** model has already joined that unit. It then counts as one of that **GUARDIANS** unit's models until the battle ends, and the **Starting Strength** of that unit rises to include it.\n\nThis model cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT**, and no unit it has joined can either.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.vibro-cannon-platform.support-weapon"
+          },
+          {
+            "kind": "core-rule",
+            "id": "combat-patrol.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "timing": "start of the Declare Battle Formations step",
+            "optional": true,
+            "join": {
+              "count": 1,
+              "unitKeywordsAll": [
+                "GUARDIAN DEFENDERS"
+              ],
+              "side": "friendly"
+            },
+            "limit": {
+              "supportWeaponModelsPerUnit": 1
+            },
+            "duration": "end-of-battle",
+            "startingStrengthIncreased": true,
+            "cannotEmbark": {
+              "who": "this model and any unit it is joined to",
+              "transportKeyword": "TRANSPORT"
+            }
+          }
+        }
+      }
+    }
+  }
+}

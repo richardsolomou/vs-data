@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.devotees-of-destruction.pact-of-destruction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Devotees of Destruction",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.devotees-of-destruction"
+    },
+    "summary": "Bearer: a **WARPSMITH** model.\n\nWhenever the bearer's unit makes a [Dark Pact](vsdata:ability/chaos-space-marines.dark-pacts), it can re-roll its [Leadership rolls](vsdata:core-rule/leadership-rolls).\n\nAfter the bearer's unit has shot in [your Shooting phase](vsdata:core-rule/shooting-phase), if it made a Dark Pact and its attacks **destroyed** at least one enemy model, the unit **heals** 3 wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WARPSMITH"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.dark-pacts"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer unit",
+              "trigger": "unit uses Dark Pacts",
+              "rolls": [
+                "Leadership rolls"
+              ],
+              "optional": true,
+              "kind": "allow-rerolls"
+            },
+            {
+              "recipient": "bearer unit",
+              "trigger": {
+                "phase": "Shooting",
+                "at": "after bearer unit shoots",
+                "side": "you",
+                "used": "Dark Pacts",
+                "minimumEnemyModelsDestroyed": 1,
+                "by": "those shooting attacks"
+              },
+              "wounds": 3,
+              "kind": "heal-wounds"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

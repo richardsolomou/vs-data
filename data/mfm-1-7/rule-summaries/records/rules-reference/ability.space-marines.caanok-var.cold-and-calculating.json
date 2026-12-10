@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.caanok-var.cold-and-calculating",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Caanok Var",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase) or [your Shooting phase](vsdata:core-rule/shooting-phase), whenever this unit gets **selected to fight** or **selected to shoot**, you can pick one of these for its attacks to get:\n\n- **[[LETHAL HITS: MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1: NON-MONSTER/VEHICLE]](vsdata:weapon-ability/sustained-hits-1-non-monster-vehicle)**\n- while this unit has the [tactical doctrine](vsdata:ability/space-marines.combat-doctrines) active, both of them",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-weapons.selected-to-attack"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits-monster-vehicle"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits-1-non-monster-vehicle"
+          }
+        ],
+        "detail": {
+          "triggers": [
+            {
+              "phase": "Shooting",
+              "side": "own",
+              "event": "selected to shoot"
+            },
+            {
+              "phase": "Fight",
+              "event": "selected to fight"
+            }
+          ],
+          "attackActor": "owner unit",
+          "selectCount": 1,
+          "effects": [
+            {
+              "grant": "LETHAL HITS",
+              "targetAnyKeyword": [
+                "MONSTER",
+                "VEHICLE"
+              ]
+            },
+            {
+              "grant": "SUSTAINED HITS",
+              "value": 1,
+              "targetNoneOfKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ]
+            }
+          ],
+          "override": {
+            "activeDoctrine": "Tactical",
+            "recipient": "owner unit",
+            "grantBoth": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.the-silent-king.triarch-abilities",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "The Silent King",
+    "summary": "As each [battle round](vsdata:core-rule/the-battle-round) begins, pick one of the Triarch abilities, [Phaeron of the Stars (Aura)](vsdata:ability/necrons.the-silent-king.phaeron-of-the-stars-aura), [Phaeron of the Blades (Aura)](vsdata:ability/necrons.the-silent-king.phaeron-of-the-blades-aura) or [Relentless March (Aura)](vsdata:ability/necrons.the-silent-king.relentless-march-aura). This unit gets it until the next battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "trigger": {
+            "edge": "start",
+            "period": "battle round"
+          },
+          "selection": {
+            "count": 1,
+            "required": true
+          },
+          "effect": {
+            "recipient": "datasheet-unit",
+            "options": [
+              "Phaeron of the Stars (Aura)",
+              "Phaeron of the Blades (Aura)",
+              "Relentless March (Aura)"
+            ],
+            "grant": "selected ability",
+            "expires": {
+              "edge": "start",
+              "period": "next battle round"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.the-silent-king.phaeron-of-the-blades-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "necrons.the-silent-king.phaeron-of-the-stars-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "necrons.the-silent-king.relentless-march-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "the-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

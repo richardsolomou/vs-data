@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.awakened-dynasty.protocol-of-the-vengeful-stars",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Awakened Dynasty",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.awakened-dynasty"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after a **NECRONS** unit of yours is **destroyed** by an enemy unit.",
+      "target": "A **NECRONS CHARACTER** unit of yours that was up to 6\" from that **NECRONS** unit at the moment it was **destroyed**.",
+      "effect": "Once the enemy unit finishes its attacks, the unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), if it can target that enemy unit, and only at that enemy unit."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after a **NECRONS** unit of yours is **destroyed** by an enemy unit.\n\n**Target:** A **NECRONS CHARACTER** unit of yours that was up to 6\" from that **NECRONS** unit at the moment it was **destroyed**.\n\n**Effect:** Once the enemy unit finishes its attacks, the unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), if it can target that enemy unit, and only at that enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Awakened Dynasty",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS",
+              "CHARACTER"
+            ],
+            "withinInchesOfDestroyedUnit": 6
+          },
+          "effects": [
+            {
+              "kind": "shoot-out-of-phase",
+              "timing": "after-attacking-unit-resolves-attacks",
+              "onlyTarget": "attacking-unit",
+              "requires": "attacking-unit-is-eligible-target"
+            }
+          ],
+          "restrictions": [],
+          "trigger": "after-enemy-unit-destroys-friendly-necrons-unit"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

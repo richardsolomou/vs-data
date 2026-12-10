@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.devoted-of-ynnead.death-answers-death",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Devoted of Ynnead",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.devoted-of-ynnead"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as it ends.",
+      "target": "A **YNNARI** unit of yours, other than a **WRAITH CONSTRUCT** unit, that had one or more models **destroyed** in the phase.",
+      "effect": "The unit can shoot as though this were [your Shooting phase](vsdata:core-rule/shooting-phase)."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as it ends.\n\n**Target:** A **YNNARI** unit of yours, other than a **WRAITH CONSTRUCT** unit, that had one or more models **destroyed** in the phase.\n\n**Effect:** The unit can shoot as though this were [your Shooting phase](vsdata:core-rule/shooting-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "YNNARI"
+            ],
+            "excludedKeywords": [
+              "WRAITH CONSTRUCT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Devoted of Ynnead",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "shooting",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "YNNARI"
+            ],
+            "keywordsNone": [
+              "WRAITH CONSTRUCT"
+            ],
+            "modelsDestroyedThisPhase": {
+              "minimum": 1
+            }
+          },
+          "effects": [
+            {
+              "shoot": "as-if-your-shooting-phase"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

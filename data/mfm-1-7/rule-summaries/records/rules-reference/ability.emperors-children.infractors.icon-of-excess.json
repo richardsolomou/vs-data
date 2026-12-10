@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.infractors.icon-of-excess",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Infractors",
+    "summary": "As [your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if at least one enemy unit was **destroyed** by the bearer's unit in that phase, make a [Leadership test](vsdata:core-rule/leadership-rolls) for the bearer's unit. On a pass, you gain 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "cpGain": {
+          "unresolved": "The CP depends on a roll or a test."
+        },
+        "detail": {
+          "trigger": {
+            "moment": "phase end",
+            "phases": [
+              "own Shooting",
+              "Fight"
+            ]
+          },
+          "condition": {
+            "actor": "bearer’s unit",
+            "destroyedEnemyUnits": "one or more in that phase"
+          },
+          "test": {
+            "type": "Leadership",
+            "actor": "bearer’s unit"
+          },
+          "onPass": {
+            "gainCp": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "emperors-children.infractors.icon-of-excess"
+      }
+    ]
+  }
+}

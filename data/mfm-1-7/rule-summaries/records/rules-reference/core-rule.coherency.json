@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "coherency",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "03. Moving",
+    "ruleNumber": "03.03",
+    "order": 71,
+    "anchor": "03.03",
+    "summary": "A unit with 2 or more models must be in **coherency** when set up and whenever it ends a move. That means each of its models is:\n\n- within 2\" horizontally of 1 or more other models in the unit, and within 5\" vertically of them\n- no more than 9\" away horizontally (5\" vertically) from every other model in the unit\n\nMeasure per [Measuring Distances](vsdata:core-rule/measuring-distances). At each turn's End of Turn step, the controlling player removes models 1 at a time from any unit on the battlefield that is out of coherency until it is back in. Removed models are **destroyed** but trigger no rules for destroyed models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-concept",
+          "appliesTo": "units with more than one model",
+          "requiredWhen": [
+            "set up",
+            "end of any move"
+          ],
+          "test": {
+            "every": "model in the unit",
+            "allMustHold": true,
+            "conditions": [
+              {
+                "of": "at least one other model in the unit",
+                "horizontalInches": 2,
+                "verticalInches": 5
+              },
+              {
+                "of": "every other model in the unit",
+                "horizontalInches": 9,
+                "verticalInches": 5
+              }
+            ],
+            "unitSizeVariant": false
+          },
+          "measuredFrom": {
+            "rule": "01.04",
+            "standardModel": "closest point of the base",
+            "frameModel": {
+              "rule": "17.02",
+              "point": "closest point of the model itself",
+              "unlessStatedOtherwise": true
+            }
+          },
+          "outOfCoherency": {
+            "checkedAt": "End of Turn step of each turn",
+            "scope": "units on the battlefield",
+            "who": "the unit's controlling player",
+            "action": "remove models one at a time",
+            "until": "the unit is in coherency",
+            "removedModels": {
+              "destroyed": true,
+              "triggersDestroyedRules": false,
+              "scoringStated": false
+            }
+          },
+          "sidePanel": {
+            "printedIn": "p14",
+            "subject": "what coherency is",
+            "numbers": false
+          },
+          "diagram": {
+            "printedIn": "p15",
+            "shows": [
+              "2\" to at least one other model",
+              "9\" to every other model"
+            ],
+            "verticalShown": false,
+            "unitShownInCoherency": true
+          }
+        }
+      }
+    }
+  }
+}

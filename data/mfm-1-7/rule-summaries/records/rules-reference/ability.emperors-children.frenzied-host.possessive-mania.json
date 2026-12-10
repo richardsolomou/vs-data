@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.frenzied-host.possessive-mania",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Frenzied Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.frenzied-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **EMPEROR’S CHILDREN BATTLELINE** units that is in range of an **[objective](vsdata:core-rule/objectives)**.",
+      "target": "That same **EMPEROR’S CHILDREN BATTLELINE** unit.",
+      "effect": "Attacks against the unit get -1 AP until the enemy unit finishes attacking."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **EMPEROR’S CHILDREN BATTLELINE** units that is in range of an **[objective](vsdata:core-rule/objectives)**.\n\n**Target:** That same **EMPEROR’S CHILDREN BATTLELINE** unit.\n\n**Effect:** Attacks against the unit get -1 AP until the enemy unit finishes attacking.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN",
+              "BATTLELINE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "An independent review against the official text found this reading wrong or incomplete; it stays withheld until a fix is reviewed again."
+        },
+        "detail": {
+          "detachment": "Frenzied Host",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "shooting",
+              "fight"
+            ],
+            "timing": "when-enemy-unit-targets-unit"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR’S CHILDREN",
+              "BATTLELINE"
+            ],
+            "is_unit": "targeted-unit",
+            "withinRangeOfObjective": true
+          },
+          "effects": [
+            {
+              "kind": "ap-modifier",
+              "modifier": "-1",
+              "value": 1,
+              "duration": "until-that-enemy-unit-has-attacked"
+            }
+          ],
+          "restrictions": [],
+          "shootingPhaseTurn": "opponent"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

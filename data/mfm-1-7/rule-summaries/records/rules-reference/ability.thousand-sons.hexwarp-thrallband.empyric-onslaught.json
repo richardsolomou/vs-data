@@ -1,0 +1,186 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.hexwarp-thrallband.empyric-onslaught",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hexwarp Thrallband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.hexwarp-thrallband"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nThe bearer's ranged [Psychic weapons](vsdata:core-rule/psychic) get +3 A while its unit is wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "PSYCHIC",
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "PSYCHIC",
+                      "bearerOnly": true,
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 1,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "condition": {
+            "subject": "bearers-unit",
+            "region": "Flow of Magic",
+            "owner": "own-army",
+            "wholly": true
+          },
+          "effect": {
+            "type": "modify-weapon-characteristic",
+            "recipient": "bearer",
+            "weapons": {
+              "type": "ranged",
+              "keyword": "Psychic"
+            },
+            "characteristic": "Attacks",
+            "operation": "add",
+            "amount": 3
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.hexwarp-thrallband.flow-of-magic"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic"
+          }
+        ]
+      }
+    }
+  }
+}

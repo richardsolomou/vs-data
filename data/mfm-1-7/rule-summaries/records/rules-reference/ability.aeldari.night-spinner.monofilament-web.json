@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.night-spinner.monofilament-web",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Night Spinner",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), if any of its doomweaver attacks hit an enemy unit, that unit is pinned until your next turn begins. A pinned unit gets -2 M and -2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "trigger": "after-this-model-has-shot",
+            "weapon": "doomweaver",
+            "effects": [
+              {
+                "appliesTo": "each-enemy-unit-hit-by-doomweaver",
+                "state": "pinned",
+                "duration": "start-of-your-next-turn"
+              }
+            ],
+            "pinned": [
+              {
+                "characteristic": "M",
+                "subtract": 2
+              },
+              {
+                "roll": "charge",
+                "subtract": 2
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

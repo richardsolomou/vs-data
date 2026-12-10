@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "command-abilities",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "08. Command Phase",
+    "ruleNumber": "08.04",
+    "order": 128,
+    "anchor": "08.04",
+    "summary": "Resolve every other rule that triggers in the Command phase, except rules triggered at its start or end, by **Battle-shock rolls**, or on gaining Core CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "phase-step",
+          "phase": "command",
+          "actor": null,
+          "effect": {
+            "action": "resolve-triggered-rules",
+            "trigger": "during-command-phase",
+            "timing": "now",
+            "excludes": [
+              "start-of-phase-triggers",
+              "end-of-phase-triggers",
+              "core-cp-gain-triggers",
+              "battle-shock-roll-triggers"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

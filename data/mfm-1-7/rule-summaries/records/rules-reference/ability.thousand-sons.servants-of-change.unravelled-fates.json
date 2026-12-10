@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.servants-of-change.unravelled-fates",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Servants of Change",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.servants-of-change"
+    },
+    "summary": "Bearer: a **TZAANGOR SHAMAN** model.\n\nIn [your Movement phase](vsdata:core-rule/movement-phase), as the bearer's unit starts or ends its move, you can pick a **[battle-shocked](vsdata:core-rule/battle-shock)** **MUTANT** unit of yours up to 6\" from the bearer. That unit stops being **battle-shocked**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "thousand-sons.tzaangor-shaman"
+                }
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Servants of Change",
+          "effects": [
+            {
+              "kind": "clear-battle-shock",
+              "turn": "own",
+              "phase": "movement",
+              "timing": "start-or-end-of-unit-move",
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "MUTANT"
+                ],
+                "state": "battle-shocked",
+                "withinInchesOfBearer": 6,
+                "optional": true
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

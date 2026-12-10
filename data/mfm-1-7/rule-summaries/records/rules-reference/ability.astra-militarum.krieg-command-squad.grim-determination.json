@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.krieg-command-squad.grim-determination",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Krieg Command Squad",
+    "summary": "While an **OFFICER** is part of this unit, your [Stratagems](vsdata:core-rule/using-stratagems) can target it despite it being [Battle-shocked](vsdata:core-rule/battle-shock), and [Orders](vsdata:ability/astra-militarum.voice-of-command) given to it do not stop affecting it when it becomes Battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "recipient": "owning-unit",
+          "condition": {
+            "containsKeyword": "OFFICER"
+          },
+          "effects": [
+            {
+              "permission": "select-as-stratagem-target",
+              "despite": "battle-shocked"
+            },
+            {
+              "orderRuleId": "ability:astra-militarum.voice-of-command",
+              "against": "battle-shock-ending-order",
+              "kind": "preserve-order"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.khorne-lord-of-skulls.plough-through-the-enemy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Khorne Lord of Skulls",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), once this model finishes its attacks, if it has **destroyed** any enemy units in the phase, enemy units up to 6\" from it are each tested for [Battle-shock](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Khorne Lord of Skulls",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "after": "this-model-finished-attacks"
+          },
+          "condition": "destroyed-enemy-unit-this-phase",
+          "affects": {
+            "side": "enemy",
+            "withinInches": 6
+          },
+          "forcedTest": "Battle-shock"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

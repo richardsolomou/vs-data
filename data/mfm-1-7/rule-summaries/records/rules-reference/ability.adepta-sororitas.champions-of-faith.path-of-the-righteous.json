@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.champions-of-faith.path-of-the-righteous",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Adepta Sororitas Faction Pack: Version 1.4",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adepta_sororitas-kby0nywexj-dg7kvr3iiy.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Champions of Faith",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.champions-of-faith"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "An **ADEPTA SORORITAS** unit of yours that has not yet been **selected to fight** in the phase.",
+      "effect": "Whenever a [pile-in move](vsdata:core-rule/pile-in-move) or [consolidation move](vsdata:core-rule/consolidation-move) is made by a model in the unit, it can cover up to 6\" rather than 3\", for the rest of the turn. If the unit is [Righteous](vsdata:ability/adepta-sororitas.champions-of-faith.righteous-purpose), the model need not end the move nearer the nearest enemy model, if it ends it as near as possible to the nearest enemy unit."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** An **ADEPTA SORORITAS** unit of yours that has not yet been **selected to fight** in the phase.\n\n**Effect:** Whenever a [pile-in move](vsdata:core-rule/pile-in-move) or [consolidation move](vsdata:core-rule/consolidation-move) is made by a model in the unit, it can cover up to 6\" rather than 3\", for the rest of the turn. If the unit is [Righteous](vsdata:ability/adepta-sororitas.champions-of-faith.righteous-purpose), the model need not end the move nearer the nearest enemy model, if it ends it as near as possible to the nearest enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Adepta Sororitas Faction Pack: Version 1.4",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adepta_sororitas-kby0nywexj-dg7kvr3iiy.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS"
+            ],
+            "conditions": [
+              "not-selected-to-fight"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "window": [
+            "either Fight phase"
+          ],
+          "target": {
+            "unit": "ADEPTA SORORITAS",
+            "count": 1,
+            "selectedToFight": false
+          },
+          "effect": {
+            "expiry": "turn end",
+            "moves": [
+              "Pile-In Move",
+              "Consolidation Move"
+            ],
+            "maxDistanceInches": 6,
+            "replacesInches": 3,
+            "righteousException": {
+              "waives": "finish closer to the closest enemy model",
+              "requires": "finish as close as possible to the closest enemy unit"
+            }
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adepta-sororitas.champions-of-faith.righteous-purpose"
+          },
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ]
+      }
+    }
+  }
+}

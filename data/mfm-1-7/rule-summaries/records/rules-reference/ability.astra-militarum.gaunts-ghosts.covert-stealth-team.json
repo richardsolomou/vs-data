@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.gaunts-ghosts.covert-stealth-team",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Gaunt’s Ghosts",
+    "summary": "As your opponent's turn ends, this unit can use this ability, provided it is **unengaged**. When it does:\n\n- place the unit in **[strategic reserves](vsdata:core-rule/strategic-reserves)**\n- it gets [Deep Strike](vsdata:core-ability/deep-strike) until [your next Shooting phase](vsdata:core-rule/shooting-phase)\n- it has to make an **[ingress move](vsdata:core-rule/ingress-move)** during [your next Movement phase](vsdata:core-rule/movement-phase), even if that falls in your first turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "timing": {
+            "turn": "opponent",
+            "point": "end-of-turn"
+          },
+          "condition": "unit-unengaged",
+          "optional": true,
+          "effects": [
+            {
+              "placeIn": "strategic-reserves"
+            },
+            {
+              "grantsAbility": "Deep Strike",
+              "until": "start-of-your-next-shooting-phase"
+            },
+            {
+              "mustMake": "ingress-move",
+              "deadline": "your-next-movement-phase",
+              "includingFirstTurn": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

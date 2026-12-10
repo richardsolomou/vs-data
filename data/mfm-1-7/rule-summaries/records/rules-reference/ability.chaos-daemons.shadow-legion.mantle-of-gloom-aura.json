@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.shadow-legion.mantle-of-gloom-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Shadow Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.shadow-legion"
+    },
+    "summary": "Bearer: a **SHADOW LEGION** model.\n\n**Aura**: models of each enemy unit that the bearer's unit is in [Engagement Range](vsdata:core-rule/engagement-range) of get -1 OC.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SHADOW LEGION"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Shadow Legion",
+            "points": 20,
+            "eligibility": {
+              "keywordsAll": [
+                "SHADOW LEGION"
+              ],
+              "type": "aura"
+            },
+            "effects": [
+              {
+                "kind": "aura",
+                "range": "engagement-range-of-bearers-unit",
+                "affects": {
+                  "side": "enemy"
+                },
+                "grant": {
+                  "kind": "characteristic-modifier",
+                  "characteristic": "OC",
+                  "op": "subtract",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

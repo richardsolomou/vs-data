@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.kharn-the-betrayer.the-betrayer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Khârn the Betrayer",
+    "summary": "As [your Charge phase](vsdata:core-rule/charge-phase) ends, if this unit is **unengaged**, still has a **bodyguard** model, and is on the battlefield, it makes a **[Leadership roll](vsdata:core-rule/leadership-rolls)**, and if that roll fails, a **bodyguard** model of this unit is **destroyed**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          }
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Khârn the Betrayer",
+          "when": {
+            "phase": "charge",
+            "turn": "own",
+            "timing": "end"
+          },
+          "condition": [
+            "on-battlefield",
+            "unengaged",
+            "contains-bodyguard-model"
+          ],
+          "roll": "leadership",
+          "onFail": {
+            "destroyBodyguardModels": 1
+          }
+        }
+      }
+    }
+  }
+}

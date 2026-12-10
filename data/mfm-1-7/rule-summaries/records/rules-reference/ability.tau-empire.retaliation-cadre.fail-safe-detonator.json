@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.retaliation-cadre.fail-safe-detonator",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Retaliation Cadre",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.retaliation-cadre"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **T'AU EMPIRE BATTLESUIT** models is **destroyed**.",
+      "target": "That model's unit, which the Stratagem can target even if the unit was just **destroyed**.",
+      "effect": "Before the model is removed:\n\n- if the model has [Deadly Demise](vsdata:core-ability/deadly-demise), you can pick 1 or 6 as that ability's result, in place of rolling\n- otherwise, roll a D6 for each unit up to 6\" from the model; each unit whose roll is 4+ takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds)"
+    },
+    "summary": "**When:** Any phase, after one of your **T'AU EMPIRE BATTLESUIT** models is **destroyed**.\n\n**Target:** That model's unit, which the Stratagem can target even if the unit was just **destroyed**.\n\n**Effect:** Before the model is removed:\n\n- if the model has [Deadly Demise](vsdata:core-ability/deadly-demise), you can pick 1 or 6 as that ability's result, in place of rolling\n- otherwise, roll a D6 for each unit up to 6\" from the model; each unit whose roll is 4+ takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-friendly-model-destroyed",
+            "destroyed": {
+              "keywords": [
+                "T’AU EMPIRE BATTLESUIT"
+              ]
+            }
+          },
+          "target": {
+            "fromTrigger": "destroyed-model",
+            "entity": "unit-of-destroyed-model",
+            "usableEvenIfUnitJustDestroyed": true
+          },
+          "effects": [
+            {
+              "action": "replace-deadly-demise-roll-with-chosen-result",
+              "actor": "you",
+              "recipient": "destroyed-model",
+              "resultOptions": [
+                1,
+                6
+              ],
+              "condition": "destroyed-model-has-deadly-demise",
+              "optional": true
+            },
+            {
+              "action": "inflict-mortal-wounds",
+              "actor": "destroyed-model",
+              "recipient": "every-unit-in-range",
+              "distance": {
+                "unit": "inch",
+                "amount": 6,
+                "from": "destroyed-model",
+                "comparator": "at-most"
+              },
+              "roll": {
+                "kind": "die",
+                "sides": 6,
+                "count": 1
+              },
+              "rollPer": "unit-in-range",
+              "minimumRoll": 4,
+              "mortalWoundsPerSuccess": {
+                "kind": "die",
+                "sides": 3,
+                "count": 1
+              },
+              "condition": "destroyed-model-lacks-deadly-demise",
+              "timing": "before-model-removal"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

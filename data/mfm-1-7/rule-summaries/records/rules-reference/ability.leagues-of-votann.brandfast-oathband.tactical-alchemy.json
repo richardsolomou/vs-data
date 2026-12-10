@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brandfast-oathband.tactical-alchemy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Brandfast Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.brandfast-oathband"
+    },
+    "summary": "Bearer: a **KÂHL** model.\n\nDuring [your Command phase](vsdata:core-rule/command-phase), while the bearer's unit stands in range of an [objective marker](vsdata:core-rule/objectives) under your control outside your own deployment zone, you can roll a D6 by spending 1YP: on a 4+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KÂHL"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "cpGain": {
+          "unresolved": "The CP depends on a choice or a cost."
+        },
+        "detail": {
+          "trigger": {
+            "phase": "command",
+            "owner": "own-player",
+            "timing": "during"
+          },
+          "conditions": [
+            {
+              "type": "in-range-of-objective-marker",
+              "subject": "bearer-unit",
+              "objective": {
+                "controlledBy": "own-player",
+                "position": "not-within-own-deployment-zone"
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "spend-resource",
+              "actor": "own-player",
+              "resource": "yield-point",
+              "amount": 1,
+              "optional": true,
+              "ruleQid": "ability:leagues-of-votann.prioritised-efficiency"
+            },
+            {
+              "type": "roll-for-resource",
+              "requires": "paid-yield-point",
+              "target": "own-player",
+              "roll": {
+                "dice": "D6",
+                "count": 1
+              },
+              "minimum": 4,
+              "resource": "command-point",
+              "amount": 1,
+              "kind": "gain"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.canoptek-court.suboptimal-facade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Canoptek Court",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.canoptek-court"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.",
+      "target": "A **CANOPTEK** unit of yours that is wholly within your [Power Matrix](vsdata:ability/necrons.canoptek-court.power-matrix) and that the charge targets.",
+      "effect": "Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols)."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit declares a charge.\n\n**Target:** A **CANOPTEK** unit of yours that is wholly within your [Power Matrix](vsdata:ability/necrons.canoptek-court.power-matrix) and that the charge targets.\n\n**Effect:** Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-declared-charge"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CANOPTEK"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-declares-charge"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "CANOPTEK"
+            ],
+            "binding": "target-of-triggering-charge",
+            "area": {
+              "region": "power-matrix",
+              "relation": "wholly-within"
+            }
+          },
+          "effects": [
+            {
+              "action": "activate-reanimation-protocols",
+              "recipient": "target-unit",
+              "timing": "after-charge-declared-before-charge-roll"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.canoptek-court.power-matrix"
+          },
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

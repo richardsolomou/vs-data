@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.guardian-battlehost.ethereal-pathway",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Guardian Battlehost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.guardian-battlehost"
+    },
+    "summary": "Bearer: an **ASURYANI** model.\n\nDuring the Deploy Armies step, pick up to 2 **GUARDIANS** units of yours. Models in those units get [Infiltrators](vsdata:core-ability/infiltrators).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ASURYANI"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "to": "unit",
+              "named": true,
+              "picked": {
+                "count": 2
+              },
+              "conditional": true,
+              "recipientKeywords": [
+                "GUARDIANS"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "grant-ability",
+              "target": "each-model-in-selected-friendly-guardians-units",
+              "ability": "Infiltrators",
+              "timing": "deploy-armies",
+              "maxUnits": 2,
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          }
+        ]
+      }
+    }
+  }
+}

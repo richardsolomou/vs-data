@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.tyrannocyte.aerial-seeding",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tyrannocyte",
+    "summary": "This model begins the battle in Reserves, and neither it nor any unit embarked in it counts toward any limit on how many units can start in Reserves.\n\nIt can arrive during the Reinforcements step of any of your first 3 Movement phases, whatever the mission rules say. When it does:\n\n- Every unit embarked in it must disembark at once, placed more than 8\" from all enemy models.\n- No unit can embark in it for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "start": {
+            "ownerAndPassengersIn": "Reserves",
+            "excludedFromReservesLimit": true
+          },
+          "arrival": {
+            "side": "own",
+            "phase": "Movement",
+            "step": "Reinforcements",
+            "eligibleOwnMovementPhases": [
+              1,
+              2,
+              3
+            ],
+            "overridesMissionRules": true
+          },
+          "afterArrival": {
+            "allPassengersMustDisembarkImmediately": true,
+            "mustSetUpMoreThanInchesFromEnemyModels": 8,
+            "cannotEmbarkInOwnerAfterArrival": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-drukhari.errata.covenite-coterie-detachment-connoisseurs-of-pain-stratagem-effect",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Drukhari Faction Pack: Version 1.2",
+    "page": "7",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=7"
+  },
+  "data": {
+    "publication": "Codex: Drukhari",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "drukhari.covenite-coterie.connoisseurs-of-pain"
+      }
+    ],
+    "summary": "[Connoisseurs of Pain](vsdata:ability/drukhari.covenite-coterie.connoisseurs-of-pain) spends a Pain token. Against your pick, the attacker’s remaining attacks worsen AP by 1 until its sequence ends. Gain one token at phase end if your pick has **HAEMONCULUS COVENS** and survives.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Drukhari Faction Pack: Version 1.2",
+        "page": "7",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "ac31baaa-cd6b-40c0-9667-ad13cb87d2c4",
+            "typedMechanics": {
+              "field": "effect",
+              "componentQid": "ability:drukhari.covenite-coterie.connoisseurs-of-pain",
+              "change": {
+                "sequence": [
+                  {
+                    "resource": "pain-token",
+                    "spend": 1
+                  },
+                  {
+                    "attacksAgainst": "selected-unit",
+                    "armourPenetrationWorsensBy": 1,
+                    "until": "triggering-enemy-finishes-attacks"
+                  },
+                  {
+                    "event": "phase-end",
+                    "gainPainTokens": 1,
+                    "requires": {
+                      "recipient": "selected-unit",
+                      "keyword": "HAEMONCULUS COVENS",
+                      "survives": true
+                    }
+                  }
+                ]
+              },
+              "kind": "replace-current-field"
+            },
+            "statedValues": [
+              {
+                "role": "tokens-gained-or-spent",
+                "value": 1
+              },
+              {
+                "role": "ap-worsen",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.tyrannoformed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **HARVESTER** unit of yours that is in range of one of the [objective markers](vsdata:core-rule/objectives) you control.",
+      "effect": "That objective marker stays yours until a phase ends with your opponent having more [Level of Control](vsdata:core-rule/level-of-control) over it than you."
+    },
+    "summary": "**When:** [Either player's Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **HARVESTER** unit of yours that is in range of one of the [objective markers](vsdata:core-rule/objectives) you control.\n\n**Effect:** That objective marker stays yours until a phase ends with your opponent having more [Level of Control](vsdata:core-rule/level-of-control) over it than you.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HARVESTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Assimilation Swarm",
+          "when": {
+            "phase": "command",
+            "turn": "either"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HARVESTER"
+            ],
+            "condition": "within-range-of-controlled-objective-marker"
+          },
+          "effects": [
+            {
+              "objectiveStaysControlled": true,
+              "until": "opponent-level-of-control-greater-at-end-of-a-phase"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

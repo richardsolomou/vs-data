@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "hidden",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "13. Terrain",
+    "ruleNumber": "13.09",
+    "order": 181,
+    "anchor": "13.09",
+    "summary": "Hidden is checked model by model. An **INFANTRY**, **BEASTS** or **SWARM** model is hidden while:\n\n- it is in a **terrain area** containing a light or dense feature\n- its unit has fired no ranged attacks this turn or the turn before\n\nWhile hidden, it can be seen only by enemy models inside its **detection range**, ordinarily 15\". Resolve distance and sight using the general rules.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "hidden",
+          "evaluation": "per-model",
+          "eligibleModelKeywordsAny": [
+            "INFANTRY",
+            "BEASTS",
+            "SWARM"
+          ],
+          "terrain": {
+            "modelWithin": "terrain-area",
+            "areaContainsAtLeast": 1,
+            "featureCategoriesAny": [
+              "light",
+              "dense"
+            ]
+          },
+          "rangedAttacksByUnit": {
+            "maximum": 0,
+            "windows": [
+              "current-player-turn",
+              "immediately-previous-player-turn"
+            ]
+          },
+          "detection": {
+            "visibleToEnemyModelRequires": "enemy-model-within-hidden-model-detection-range",
+            "defaultInches": 15,
+            "boundaryInclusive": true,
+            "generalDistanceRule": "01.04",
+            "ordinaryVisibilityStillRequired": true,
+            "generalVisibilityRule": "06.01"
+          }
+        }
+      }
+    }
+  }
+}

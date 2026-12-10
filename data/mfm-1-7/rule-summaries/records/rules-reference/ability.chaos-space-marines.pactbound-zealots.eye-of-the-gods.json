@@ -1,0 +1,453 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.pactbound-zealots.eye-of-the-gods",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Pactbound Zealots",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.pactbound-zealots"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **HERETIC ASTARTES CHARACTER** units, other than a **DAMNED**, **DAEMON** or **EPIC HERO** unit, **destroys** an enemy unit.",
+      "target": "A **HERETIC ASTARTES CHARACTER** model from that unit.",
+      "effect": "The model gets +1 M, +1 T and +1 W, and its melee weapons get +1 A, +1 S and +1 D, for the rest of the battle."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **HERETIC ASTARTES CHARACTER** units, other than a **DAMNED**, **DAEMON** or **EPIC HERO** unit, **destroys** an enemy unit.\n\n**Target:** A **HERETIC ASTARTES CHARACTER** model from that unit.\n\n**Effect:** The model gets +1 M, +1 T and +1 W, and its melee weapons get +1 A, +1 S and +1 D, for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "HERETIC ASTARTES CHARACTER"
+                ]
+              ],
+              "excluded": [
+                "DAMNED",
+                "DAEMON",
+                "EPIC HERO"
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "toughness": 1
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "wounds": 1
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "damage",
+                        "add": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 1
+                        }
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "toughness": 1
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "wounds": 1
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "attacks",
+                          "add": 1
+                        }
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "strength",
+                          "add": 1
+                        }
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "characteristic": {
+                          "name": "damage",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "toughness": 1
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "wounds": 1
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "bearerOnly": true,
+                      "characteristic": {
+                        "name": "damage",
+                        "add": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "bearerOnly": true,
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 1
+                        }
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "bearerOnly": true,
+                        "toughness": 1
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "bearerOnly": true,
+                        "wounds": 1
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "bearerOnly": true,
+                        "characteristic": {
+                          "name": "attacks",
+                          "add": 1
+                        }
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "bearerOnly": true,
+                        "characteristic": {
+                          "name": "strength",
+                          "add": 1
+                        }
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "bearerOnly": true,
+                        "characteristic": {
+                          "name": "damage",
+                          "add": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 1,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachment": "Pactbound Zealots",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-character-unit-destroys-enemy-unit"
+          },
+          "target": {
+            "entity": "model",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "CHARACTER"
+            ],
+            "inTriggeringUnit": true,
+            "triggeringUnitKeywordsNone": [
+              "DAMNED",
+              "DAEMON",
+              "EPIC HERO"
+            ]
+          },
+          "effects": [
+            {
+              "characteristics": {
+                "M": 1,
+                "T": 1,
+                "W": 1
+              }
+            },
+            {
+              "weapons": "melee",
+              "characteristics": {
+                "A": 1,
+                "S": 1,
+                "D": 1
+              }
+            }
+          ],
+          "duration": "end-of-battle",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

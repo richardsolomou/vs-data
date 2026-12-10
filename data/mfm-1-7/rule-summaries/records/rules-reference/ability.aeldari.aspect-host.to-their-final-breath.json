@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.aspect-host.to-their-final-breath",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Aspect Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.aspect-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "An **ASPECT WARRIORS** or **AVATAR OF KHAINE** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "You can remove an Aspect Shrine token from the unit. Then, whenever a model in the unit is **destroyed** later in the phase, if it has not fought in the phase, roll a D6, with +1 to the roll if you removed a token. On a 4+, leave it in play: once the attacking unit finishes its attacks, the model can fight, then it is removed."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** An **ASPECT WARRIORS** or **AVATAR OF KHAINE** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** You can remove an Aspect Shrine token from the unit. Then, whenever a model in the unit is **destroyed** later in the phase, if it has not fought in the phase, roll a D6, with +1 to the roll if you removed a token. On a 4+, leave it in play: once the attacking unit finishes its attacks, the model can fight, then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ASPECT WARRIORS"
+                ]
+              },
+              {
+                "keywords": [
+                  "AVATAR OF KHAINE"
+                ]
+              }
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "just-after-enemy-selects-attack-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "ASPECT WARRIORS",
+              "AVATAR OF KHAINE"
+            ],
+            "keywordMatch": "any",
+            "state": "selected-as-target-of-attacking-enemy-unit"
+          },
+          "effects": [
+            {
+              "action": "remove-token",
+              "resource": "aspect-shrine",
+              "quantity": 1,
+              "fromEntity": "target-unit",
+              "optional": true
+            },
+            {
+              "action": "roll-per-model",
+              "dice": "D6",
+              "recipient": "target-unit-model-destroyed-before-it-has-fought",
+              "modifier": {
+                "add": 1,
+                "condition": "aspect-shrine-token-removed-for-this-use"
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "threshold": {
+                "atLeast": 4,
+                "modified": true
+              },
+              "onSuccess": [
+                {
+                  "action": "delay-removal"
+                },
+                {
+                  "action": "can-fight",
+                  "timing": "after-attacking-unit-finishes-its-attacks"
+                },
+                {
+                  "action": "remove-model",
+                  "timing": "after-its-fight"
+                }
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

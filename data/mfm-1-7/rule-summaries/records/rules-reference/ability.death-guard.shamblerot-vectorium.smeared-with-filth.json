@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.shamblerot-vectorium.smeared-with-filth",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Shamblerot Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.shamblerot-vectorium"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **POXWALKERS** units is **destroyed**.",
+      "target": "That **POXWALKERS** unit, despite its destruction.",
+      "effect": "Pick an enemy unit that targeted the unit with any attacks in the phase. It is Afflicted for the rest of the battle."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **POXWALKERS** units is **destroyed**.\n\n**Target:** That **POXWALKERS** unit, despite its destruction.\n\n**Effect:** Pick an enemy unit that targeted the unit with any attacks in the phase. It is Afflicted for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "POXWALKERS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends the Afflicted status to more units or over a wider range, which changes the attacks its effects apply to; withheld."
+        },
+        "detail": {
+          "detachment": "Shamblerot Vectorium",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "moment": "unit-just-destroyed"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "POXWALKERS"
+            ],
+            "justDestroyed": true,
+            "targetableWhileDestroyed": true
+          },
+          "effects": [
+            {
+              "kind": "afflict",
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "made one or more attacks targeting your unit this phase"
+              },
+              "duration": "end-of-battle"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

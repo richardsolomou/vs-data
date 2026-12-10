@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.inquisitorial-agents.tome-skull",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Inquisitorial Agents",
+    "summary": "Once per battle per Tome‐skull this unit carries, as any phase begins, you can pick one of these up to 6\" from this unit:\n\n- an enemy unit, which then takes a [Battle-shock test](vsdata:core-rule/battle-shock)\n- a **[battle-shocked](vsdata:core-rule/battle-shock)** **AGENTS OF THE IMPERIUM** unit of yours, which stops being battle-shocked\n\n**Designer's Note**: set a Tome‐skull token beside the unit for each one as the battle begins, and take one away whenever the unit uses it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "usage": {
+              "perBattle": 1,
+              "per": "Tome‐skull equipped"
+            },
+            "when": {
+              "turn": "either",
+              "phase": "any",
+              "timing": "start-of-phase"
+            },
+            "optional": true,
+            "choose": {
+              "count": 1,
+              "withinInchesOfThisUnit": 6,
+              "options": [
+                {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "AGENTS OF THE IMPERIUM"
+                  ],
+                  "state": "battle-shocked",
+                  "effect": "no-longer-battle-shocked"
+                },
+                {
+                  "side": "enemy",
+                  "effect": "take-battle-shock-test"
+                }
+              ]
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "imperial-agents.inquisitorial-agents.tome-skull"
+      }
+    ]
+  }
+}
