@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "astra-militarum.combined-arms"
     },
-    "summary": "Bearer: an **OFFICER** model.\n\nWhile the bearer leads a unit that has [Remained Stationary](vsdata:core-rule/remain-stationary) this turn, ranged attacks by models in that unit score Critical Hits on successful unmodified [Hit rolls](vsdata:core-rule/hit-rolls) of 5+.",
+    "summary": "Bearer: an **OFFICER** model.\n\nThe bearer can give an extra [Order](vsdata:ability/astra-militarum.voice-of-command). It can also give [Orders](vsdata:ability/astra-militarum.voice-of-command) to **REGIMENT**, **SQUADRON** and **TITANIC** units.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -45,91 +45,30 @@
             ]
           }
         },
-        "combat": {
-          "applies": {
-            "leading": true,
-            "reachesAttached": true
-          },
-          "readings": [
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Combined Arms",
+          "effects": [
             {
-              "roles": [
-                "attacker"
+              "kind": "orders-issued",
+              "delta": 1
+            },
+            {
+              "kind": "orders-eligible-units",
+              "add": [
+                [
+                  "REGIMENT"
+                ],
+                [
+                  "SQUADRON"
+                ],
+                [
+                  "TITANIC"
+                ]
               ]
             }
-          ],
-          "trees": [
-            [
-              {
-                "reading": 0
-              }
-            ]
-          ],
-          "contexts": {
-            "own.one.known": 0,
-            "own.one.unknown": 0,
-            "own.many.known": 0,
-            "own.many.unknown": 0,
-            "leading.one.known": 0,
-            "leading.one.unknown": 0,
-            "leading.many.known": 0,
-            "leading.many.unknown": 0,
-            "aura.one.known": 0,
-            "aura.one.unknown": 0,
-            "aura.many.known": 0,
-            "aura.many.unknown": 0,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 0,
-            "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 0,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 0,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 0,
-            "stratagem-both.one.known": 0,
-            "stratagem-both.one.unknown": 0,
-            "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 0,
-            "army.one.known": 0,
-            "army.one.unknown": 0,
-            "army.many.known": 0,
-            "army.many.unknown": 0
-          }
-        },
-        "detail": {
-          "enhancement": {
-            "detachment": "Combined Arms",
-            "pointsCost": 20,
-            "eligibility": {
-              "scope": "model",
-              "keywordsAll": [
-                "OFFICER"
-              ]
-            },
-            "effects": [
-              {
-                "condition": [
-                  "bearer-leading-unit",
-                  "unit-remained-stationary-this-turn"
-                ],
-                "attacks": "ranged",
-                "criticalHitOn": {
-                  "unmodifiedHitRoll": "5+",
-                  "mustSucceed": true
-                }
-              }
-            ]
-          }
-        },
-        "references": [
-          {
-            "kind": "core-rule",
-            "id": "hit-rolls"
-          },
-          {
-            "kind": "core-rule",
-            "id": "remain-stationary"
-          }
-        ]
+          ]
+        }
       }
     }
   }

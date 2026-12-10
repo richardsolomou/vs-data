@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Chaos Rhino",
-    "summary": "During [your opponent's Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit gets set up, or finishes a **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)** or **[Fall Back move](vsdata:core-rule/fall-back)**, up to 8\" from this model, the units embarked in it can disembark.",
+    "summary": "During [your opponent's Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit finishes a move up to 8\" from this model, units [embarked](vsdata:core-rule/embarking) in it can disembark with a [disembark move](vsdata:core-rule/disembark-move) in [rapid disembark](vsdata:core-rule/rapid-disembark-and-limitations) mode.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -39,22 +39,30 @@
         "detail": {
           "kind": "unit-ability",
           "datasheet": "Chaos Rhino",
-          "when": {
-            "phase": "movement",
-            "turn": "opponent",
-            "event": "enemy-unit-set-up-or-ends-normal-advance-or-fall-back-move"
-          },
-          "rangeInches": 8,
-          "effect": "embarked-units-may-disembark"
+          "effects": [
+            {
+              "kind": "extra-move",
+              "move": "disembark",
+              "mode": "rapid",
+              "recipients": "units embarked within this model",
+              "trigger": {
+                "turn": "opponent",
+                "phase": "movement",
+                "event": "enemy unit ends a move",
+                "withinInches": 8
+              },
+              "optional": true
+            }
+          ]
         },
         "references": [
           {
             "kind": "core-rule",
-            "id": "advance-move"
+            "id": "disembark-move"
           },
           {
             "kind": "core-rule",
-            "id": "fall-back"
+            "id": "embarking"
           },
           {
             "kind": "core-rule",
@@ -62,7 +70,7 @@
           },
           {
             "kind": "core-rule",
-            "id": "normal-move"
+            "id": "rapid-disembark-and-limitations"
           }
         ]
       }

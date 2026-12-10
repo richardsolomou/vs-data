@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,29 +17,26 @@
       "kind": "detachment",
       "id": "chaos-daemons.shadow-legion"
     },
-    "summary": "Only **SHADOW LEGION TZEENTCH** units have this ability: this unit gets [Stealth](vsdata:core-ability/stealth), and melee attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "summary": "Only **SHADOW LEGION TZEENTCH** units have this ability:\n\n- during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), whenever an enemy unit gets **selected to shoot**, your **SHADOW LEGION TZEENTCH** units that are more than 12\" away from it get [Stealth](vsdata:core-ability/stealth) until it has shot\n- melee attacks against this unit get -1 to [Hit](vsdata:core-rule/hit-rolls)",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "abilities": [
+        "reminder": {
+          "timings": [
             {
-              "ability": "Stealth",
-              "to": "unit",
-              "named": true,
-              "recipientKeywords": [
-                "SHADOW LEGION TZEENTCH"
-              ]
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
             }
           ]
         },
@@ -49,76 +46,6 @@
           },
           "readings": [
             {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [],
-              "default": 0
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
               "roles": [
                 "defender"
               ]
@@ -129,26 +56,6 @@
               {
                 "reading": 0
               }
-            ],
-            [
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION TZEENTCH"
-                },
-                "yes": 1,
-                "no": 2
-              },
-              {
-                "reading": 0
-              },
-              {
-                "reading": 1
-              }
-            ],
-            [
-              {
-                "reading": 2
-              }
             ]
           ],
           "contexts": {
@@ -156,30 +63,30 @@
             "own.one.unknown": 0,
             "own.many.known": 0,
             "own.many.unknown": 0,
-            "leading.one.known": 1,
-            "leading.one.unknown": 2,
-            "leading.many.known": 1,
-            "leading.many.unknown": 2,
-            "aura.one.known": 1,
-            "aura.one.unknown": 2,
-            "aura.many.known": 1,
-            "aura.many.unknown": 2,
-            "stratagem-shooting.one.known": 1,
-            "stratagem-shooting.one.unknown": 2,
-            "stratagem-shooting.many.known": 1,
-            "stratagem-shooting.many.unknown": 2,
-            "stratagem-fight.one.known": 1,
-            "stratagem-fight.one.unknown": 2,
-            "stratagem-fight.many.known": 1,
-            "stratagem-fight.many.unknown": 2,
-            "stratagem-both.one.known": 1,
-            "stratagem-both.one.unknown": 2,
-            "stratagem-both.many.known": 1,
-            "stratagem-both.many.unknown": 2,
-            "army.one.known": 1,
-            "army.one.unknown": 2,
-            "army.many.known": 1,
-            "army.many.unknown": 2
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
           }
         },
         "references": [
@@ -190,14 +97,17 @@
           {
             "kind": "core-rule",
             "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
           }
         ],
         "detail": {
-          "kind": "detachment-rule-part",
+          "kind": "detachment-rule",
           "detachment": "Shadow Legion",
-          "partOf": "First Prince of Chaos",
-          "eligibility": {
-            "scope": "unit",
+          "units": {
+            "side": "friendly",
             "keywordsAll": [
               "SHADOW LEGION",
               "TZEENTCH"
@@ -205,16 +115,27 @@
           },
           "effects": [
             {
-              "grantsCoreAbility": "Stealth"
+              "kind": "grant-ability",
+              "ability": "Stealth",
+              "window": {
+                "turn": "opponent",
+                "phase": "shooting"
+              },
+              "trigger": "an enemy unit is selected to shoot",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "SHADOW LEGION",
+                  "TZEENTCH"
+                ],
+                "moreThanInchesFromShooter": 12
+              },
+              "duration": "until that enemy unit has shot"
             },
             {
-              "when": {
-                "attackTargetsThisUnit": true
-              },
-              "attackType": "melee",
+              "incomingAttacks": "melee",
               "roll": "hit",
-              "delta": -1,
-              "subtract": 1
+              "modifier": -1
             }
           ]
         }

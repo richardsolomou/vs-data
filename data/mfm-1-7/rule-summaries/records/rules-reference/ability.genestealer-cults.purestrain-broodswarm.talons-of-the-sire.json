@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "genestealer-cults.purestrain-broodswarm"
     },
-    "summary": "Bearer: a **PATRIARCH** model.\n\nAttacks by the bearer's unit can re-roll 1s to [Wound](vsdata:core-rule/wound-rolls).",
+    "summary": "Bearer: a **PATRIARCH** model.\n\nAttacks by the bearer's unit can:\n\n- re-roll 1s to [Hit](vsdata:core-rule/hit-rolls)\n- re-roll 1s to [Wound](vsdata:core-rule/wound-rolls)",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -66,6 +66,16 @@
                         "melee"
                       ],
                       "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
                         "woundReroll": "ones"
                       }
                     }
@@ -88,6 +98,15 @@
                         "ranged"
                       ],
                       "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
                         "woundReroll": "ones"
                       }
                     }
@@ -104,6 +123,15 @@
                 {
                   "conditions": [],
                   "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    },
                     {
                       "role": "attacker",
                       "attacks": [
@@ -175,15 +203,19 @@
           "detachment": "Purestrain Broodswarm",
           "effects": [
             {
-              "appliesTo": "bearer-unit",
-              "reroll": "wound",
-              "results": [
-                1
+              "appliesTo": "bearers-unit",
+              "reroll": [
+                "hit-ones",
+                "wound-ones"
               ]
             }
           ]
         },
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
           {
             "kind": "core-rule",
             "id": "wound-rolls"

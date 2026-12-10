@@ -14,14 +14,14 @@
   "data": {
     "ruleType": "unit-ability",
     "group": "Daemon Prince of Chaos",
-    "summary": "While a **LEGIONES DAEMONICA** unit of yours is up to 6\" from this model, that unit's models get [Stealth](vsdata:core-ability/stealth).",
+    "summary": "**Aura (6\")**: your **LEGIONES DAEMONICA** units up to 6\" from this unit are **shrouded**. Whenever an enemy unit gets **selected to shoot**, your **shrouded** units that are more than 12\" away from it get [Stealth](vsdata:core-ability/stealth) until it has shot.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       },
       {
         "type": "publisher",
@@ -34,266 +34,46 @@
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "abilities": [
-            {
-              "ability": "Stealth",
-              "to": "unit",
-              "named": true,
-              "conditional": true,
-              "recipientKeywords": [
-                "LEGIONES DAEMONICA"
-              ]
-            }
-          ]
-        },
         "combat": {
-          "applies": {
-            "target": {
-              "anyOf": [
-                [
-                  "LEGIONES DAEMONICA"
-                ]
-              ]
-            },
-            "reachesAttached": true,
-            "recipient": {
-              "target": {
-                "anyOf": [
-                  [
-                    "LEGIONES DAEMONICA"
-                  ]
-                ]
-              }
-            }
-          },
-          "readings": [
-            {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [],
-              "default": 0
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "LEGIONES DAEMONICA"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "within",
-                      "inches": 6
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "LEGIONES DAEMONICA"
-                      ]
-                    },
-                    {
-                      "kind": "within",
-                      "inches": 6
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "defender"
-              ]
-            }
-          ],
-          "trees": [
-            [
-              {
-                "ask": {
-                  "unitHas": "LEGIONES DAEMONICA"
-                },
-                "yes": 1,
-                "no": 2
-              },
-              {
-                "reading": 0
-              },
-              {
-                "reading": 1
-              }
-            ],
-            [
-              {
-                "reading": 2
-              }
-            ],
-            [
-              {
-                "ask": {
-                  "unitHas": "LEGIONES DAEMONICA"
-                },
-                "yes": 1,
-                "no": 2
-              },
-              {
-                "reading": 3
-              },
-              {
-                "reading": 1
-              }
-            ],
-            [
-              {
-                "reading": 4
-              }
-            ],
-            [
-              {
-                "reading": 0
-              }
-            ]
-          ],
-          "contexts": {
-            "own.one.known": 4,
-            "own.one.unknown": 4,
-            "own.many.known": 4,
-            "own.many.unknown": 4,
-            "leading.one.known": 0,
-            "leading.one.unknown": 1,
-            "leading.many.known": 0,
-            "leading.many.unknown": 1,
-            "aura.one.known": 2,
-            "aura.one.unknown": 3,
-            "aura.many.known": 2,
-            "aura.many.unknown": 3,
-            "stratagem-shooting.one.known": 2,
-            "stratagem-shooting.one.unknown": 3,
-            "stratagem-shooting.many.known": 2,
-            "stratagem-shooting.many.unknown": 3,
-            "stratagem-fight.one.known": 2,
-            "stratagem-fight.one.unknown": 3,
-            "stratagem-fight.many.known": 2,
-            "stratagem-fight.many.unknown": 3,
-            "stratagem-both.one.known": 2,
-            "stratagem-both.one.unknown": 3,
-            "stratagem-both.many.known": 2,
-            "stratagem-both.many.unknown": 3,
-            "army.one.known": 2,
-            "army.one.unknown": 3,
-            "army.many.known": 2,
-            "army.many.unknown": 3
-          }
-        },
-        "detail": {
-          "aura": {
-            "source": "this model",
-            "measuredTo": {
-              "side": "friendly",
-              "scope": "unit",
-              "requiresAll": [
-                "LEGIONES DAEMONICA"
-              ]
-            },
-            "rangeInches": 6,
-            "inclusive": true,
-            "duration": "while eligible and in range"
-          },
-          "effects": [
-            {
-              "action": "grant",
-              "subject": "each model in the qualifying unit",
-              "ability": "Stealth"
-            }
-          ]
+          "unresolved": "A selector in the reading is a phrase of the rule, not a keyword."
         },
         "references": [
           {
             "kind": "core-ability",
             "id": "stealth"
           }
-        ]
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Daemon Prince of Chaos",
+          "effects": [
+            {
+              "kind": "apply-status",
+              "status": "shrouded",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "LEGIONES DAEMONICA"
+                ]
+              },
+              "aura": {
+                "rangeInches": 6,
+                "measuredFrom": "this unit"
+              }
+            },
+            {
+              "kind": "grant-ability",
+              "ability": "Stealth",
+              "trigger": "an enemy unit is selected to shoot",
+              "recipients": {
+                "side": "friendly",
+                "status": "shrouded",
+                "moreThanInchesFromShooter": 12
+              },
+              "duration": "until that enemy unit has shot"
+            }
+          ]
+        }
       }
     }
   }

@@ -7,19 +7,21 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "pack": "Chapter Approved 2026-2027",
     "card": "primary",
     "vp": 3,
-    "summary": "Per **[objective](vsdata:core-rule/objectives)** you hold, other than your **[home objective](vsdata:core-rule/objectives)**.",
+    "summary": "Per **[objective](vsdata:core-rule/objectives)** you control, except your **[home objective](vsdata:core-rule/objectives)**.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -38,42 +40,37 @@
           ]
         },
         "detail": {
-          "actor": "mission-player",
+          "actor": "player",
+          "criterion": {
+            "kind": "control",
+            "side": "player",
+            "selector": "objective",
+            "count": "each",
+            "excludeOwnHome": true
+          },
           "windows": [
             {
               "at": "phase-end",
-              "phase": "command",
               "turn": "own",
               "rounds": {
-                "from": 2,
-                "to": 4
-              }
+                "start": 2,
+                "end": 4
+              },
+              "phase": "command"
             },
             {
               "at": "turn-end",
               "turn": "own",
               "rounds": {
-                "from": 5,
-                "to": 5
+                "start": 5,
+                "end": 5
               }
             }
           ],
           "mode": null,
-          "count": "each",
           "exclusiveGroup": null,
-          "exclusivePolicy": null,
-          "criterion": {
-            "condition": "control-objective",
-            "parameters": {
-              "actor": "mission-player",
-              "at": "scoring",
-              "objective": {
-                "excludeHomeOf": "mission-player"
-              }
-            }
-          },
-          "packScoringLimits": {
-            "perRound": 15,
+          "packCaps": {
+            "perBattleRound": 15,
             "perBattle": 45
           }
         }

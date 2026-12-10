@@ -40,16 +40,16 @@
     "parts": {
       "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.",
       "target": "A **TITANIC CHAOS KNIGHTS** unit of yours and up to 2 **WAR DOG** units of yours, none of them yet **selected to shoot** or **selected to fight** in the phase.",
-      "effect": "Pick an enemy unit that every one of those units could target. Whenever one of them gets **selected to shoot** or **selected to fight** while it can still target that enemy unit, all its attacks must target that enemy unit, and they get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, for the rest of the phase."
+      "effect": "Pick an enemy unit eligible as a target for all of those units. Whenever one of those units gets **selected to shoot** or **selected to fight**, its attacks against that enemy unit get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, for the rest of the phase."
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.\n\n**Target:** A **TITANIC CHAOS KNIGHTS** unit of yours and up to 2 **WAR DOG** units of yours, none of them yet **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** Pick an enemy unit that every one of those units could target. Whenever one of them gets **selected to shoot** or **selected to fight** while it can still target that enemy unit, all its attacks must target that enemy unit, and they get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, for the rest of the phase.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.\n\n**Target:** A **TITANIC CHAOS KNIGHTS** unit of yours and up to 2 **WAR DOG** units of yours, none of them yet **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** Pick an enemy unit eligible as a target for all of those units. Whenever one of those units gets **selected to shoot** or **selected to fight**, its attacks against that enemy unit get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, for the rest of the phase.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       },
       {
         "type": "publisher",
@@ -96,17 +96,17 @@
           "unresolved": "The Stratagem's weapon ability holds only while its units may target the one enemy unit it selected, a lock on targeting the format can't state; withheld until it has a kind for it."
         },
         "detail": {
-          "type": "battle-tactic",
+          "detachment": "Helhunt Lance",
           "windows": [
             {
               "turn": "own",
               "phase": "shooting",
-              "timing": "start-of-phase"
+              "timing": "start"
             },
             {
               "turn": "either",
               "phase": "fight",
-              "timing": "start-of-phase"
+              "timing": "start"
             }
           ],
           "target": {
@@ -120,7 +120,7 @@
                 ]
               },
               {
-                "maxCount": 2,
+                "upTo": 2,
                 "keywordsAll": [
                   "WAR DOG"
                 ]
@@ -130,22 +130,19 @@
           },
           "effects": [
             {
-              "selectEnemy": {
+              "select": {
+                "side": "enemy",
                 "count": 1,
-                "eligibleTargetFor": "each selected CHAOS KNIGHTS unit"
+                "eligibleTargetForEveryTargetUnit": true
               }
             },
             {
-              "duration": "end-of-phase",
-              "whenSelectedToShootOrFight": true,
-              "condition": "that enemy unit is an eligible target",
-              "onlyTarget": "that enemy unit",
-              "grantWeaponAbility": {
-                "name": "SUSTAINED HITS",
-                "value": 1
-              }
+              "trigger": "a target unit is selected to shoot or fight",
+              "attacksAgainst": "selected enemy unit",
+              "grantWeaponAbility": "SUSTAINED HITS 1"
             }
-          ]
+          ],
+          "duration": "end-of-phase"
         },
         "references": [
           {

@@ -7,9 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Core Rules",
-    "page": "19",
-    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=19"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "document": "Core Rules",
@@ -17,20 +16,14 @@
     "ruleNumber": "05.03",
     "order": 98,
     "anchor": "05.03",
-    "summary": "The opposing player resolves 3 steps:\n\n1. Create Groups: split the target unit's models into groups.\n2. Allocation Order: fix the sequence in which groups take attacks.\n3. Make Save Rolls: roll 1 D6 per wounding attack, as its **save roll**.\n\nGroups are formed as often as needed:\n\n- each **CHARACTER** model is its own group\n- all other models sharing W, Sv and InSv form 1 group\n\nThe order fixed in step 2 must meet all of these:\n\n- a non-**CHARACTER** group containing a wounded model goes first\n- every non-**CHARACTER** group comes before every **CHARACTER** group\n- **CHARACTER** groups with a wounded model come before **CHARACTER** groups with none",
+    "summary": "The opposing player goes through 3 steps:\n\n1. Create Groups: sort the target unit's models into groups, as often as needed. Each **CHARACTER** model is a group on its own, and all other models form groups by matching W, Sv and InSv.\n2. Allocation Order: state the order in which the groups will be allocated attacks. The order has to satisfy all of these: a non-**CHARACTER** group holding a wounded model comes first; no **CHARACTER** group comes ahead of a non-**CHARACTER** group; and **CHARACTER** groups holding a wounded model come ahead of **CHARACTER** groups with none.\n3. Make Save Rolls: for every wounding attack, the opposing player rolls a D6 as its save roll.\n\n**Attacks changed by their hit or wound rolls:** when the results of the hit or wound rolls change some attacks, group those attacks into pools whose new attack profiles match. The active player then picks which pool goes through the save and damage steps first (5.3, 5.4), and once that pool is done, picks the next, until every new pool is resolved.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Core Rules",
-        "page": "19",
-        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=19"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -55,7 +48,7 @@
               "name": "Allocation Order",
               "applyAll": [
                 "wounded-non-CHARACTER-group-first",
-                "CHARACTER-groups-after-all-non-CHARACTER-groups",
+                "no-CHARACTER-group-before-non-CHARACTER-group",
                 "wounded-CHARACTER-groups-before-unwounded-CHARACTER-groups"
               ]
             },
@@ -63,8 +56,22 @@
               "order": 3,
               "name": "Make Save Rolls",
               "dicePerWoundingAttack": 1,
-              "diceSides": 6
+              "dice": "D6"
             }
+          ],
+          "modifiedAttacks": {
+            "ruleNumber": "05.03.02",
+            "cause": "hit-or-wound-roll-values",
+            "split": "pools-by-identical-attack-profile",
+            "chooser": "active-player",
+            "steps": [
+              "5.3",
+              "5.4"
+            ],
+            "order": "one-pool-at-a-time"
+          },
+          "clarificationRows": [
+            "05.03.01"
           ]
         }
       }

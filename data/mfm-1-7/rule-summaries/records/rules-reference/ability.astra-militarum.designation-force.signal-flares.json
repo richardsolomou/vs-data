@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,33 +17,20 @@
       "kind": "detachment",
       "id": "astra-militarum.designation-force"
     },
-    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase), the unit can pick a [visible](vsdata:core-rule/visibility) enemy unit up to 12\" from it. That enemy unit becomes **designated**, which gives it +3\" **detection range**.",
+    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase), you can have this unit pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 24\" from it. That enemy unit becomes **designated**. A **designated** unit's [detection range](vsdata:core-rule/hidden) gets +3\".",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "abilities": [
-            {
-              "ability": "Signal Flares",
-              "to": "unit",
-              "named": true,
-              "recipientKeywords": [
-                "SCOUT SENTINELS",
-                "ASTRA MILITARUM INFANTRY SMOKE"
-              ]
-            }
-          ]
-        },
         "reminder": {
           "timings": [
             {
@@ -54,27 +41,38 @@
           ]
         },
         "detail": {
-          "kind": "detachment-rule-part",
+          "kind": "detachment-rule",
           "detachment": "Designation Force",
-          "partOf": "Designated Targets",
-          "when": {
-            "turn": "own",
-            "phase": "shooting"
+          "window": {
+            "phase": "shooting",
+            "turn": "own"
           },
           "optional": true,
           "select": {
             "side": "enemy",
             "count": 1,
             "visible": true,
-            "withinInches": 12
+            "withinInches": 24,
+            "measuredFrom": "this-unit"
           },
-          "status": "designated",
-          "statusEffect": {
-            "detectionRangeDeltaInches": 3
-          }
+          "effects": [
+            {
+              "kind": "status",
+              "status": "designated"
+            },
+            {
+              "kind": "detection-range",
+              "while": "designated",
+              "deltaInches": 3
+            }
+          ]
         },
         "combat": null,
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
           {
             "kind": "core-rule",
             "id": "shooting-phase"

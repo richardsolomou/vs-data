@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -37,18 +37,18 @@
       ]
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase).",
-      "target": "A **GENESTEALER CULTS** unit of yours not yet **selected to shoot** or **selected to fight** in the phase.",
-      "effect": "Attacks by the unit's models score a **Critical Hit** on any unmodified [Hit roll](vsdata:core-rule/hit-rolls) that is 5+, not only on a 6, for the rest of the phase."
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as a **GENESTEALER CULTS** unit of yours is picked to [make attacks](vsdata:core-rule/making-attacks).",
+      "target": "That **GENESTEALER CULTS** unit.",
+      "effect": "The unit's attacks get +1 S."
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **GENESTEALER CULTS** unit of yours not yet **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** Attacks by the unit's models score a **Critical Hit** on any unmodified [Hit roll](vsdata:core-rule/hit-rolls) that is 5+, not only on a 6, for the rest of the phase.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as a **GENESTEALER CULTS** unit of yours is picked to [make attacks](vsdata:core-rule/making-attacks).\n\n**Target:** That **GENESTEALER CULTS** unit.\n\n**Effect:** The unit's attacks get +1 S.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -58,17 +58,14 @@
         "stratagem": {
           "limit": "phase",
           "when": {
-            "at": "phase"
+            "at": "phase",
+            "after": "friendly-selected-to-attack"
           },
           "target": {
-            "count": 1,
-            "side": "friendly",
+            "triggering": true,
             "entity": "unit",
             "keywords": [
               "GENESTEALER CULTS"
-            ],
-            "conditions": [
-              "not-selected-to-shoot-or-fight"
             ]
           }
         },
@@ -108,7 +105,10 @@
                         "ranged",
                         "melee"
                       ],
-                      "criticalHit": 5
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
                     }
                   ]
                 }
@@ -128,7 +128,10 @@
                       "attacks": [
                         "ranged"
                       ],
-                      "criticalHit": 5
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
                     }
                   ]
                 }
@@ -148,7 +151,10 @@
                       "attacks": [
                         "melee"
                       ],
-                      "criticalHit": 5
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
                     }
                   ]
                 }
@@ -207,10 +213,28 @@
             "army.many.unknown": 0
           }
         },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "making-attacks"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-weapons.selected-to-attack"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
         "detail": {
           "detachment": "Host of Ascension",
-          "when": {
-            "phases": [
+          "trigger": {
+            "windows": [
               {
                 "phase": "shooting",
                 "turn": "own"
@@ -219,38 +243,27 @@
                 "phase": "fight",
                 "turn": "either"
               }
-            ]
+            ],
+            "event": "friendly-unit-selected-to-attack"
           },
           "target": {
+            "entity": "unit",
             "count": 1,
             "side": "friendly",
-            "keywordsAll": [
+            "keywords": [
               "GENESTEALER CULTS"
             ],
-            "notYet": "selected-to-shoot-or-fight"
+            "is": "that-unit"
           },
           "effects": [
             {
-              "criticalHitOn": "5+",
-              "insteadOf": 6,
-              "duration": "end-of-phase"
+              "attacks": "all",
+              "characteristic": "S",
+              "delta": 1
             }
-          ]
-        },
-        "references": [
-          {
-            "kind": "core-rule",
-            "id": "fight-phase"
-          },
-          {
-            "kind": "core-rule",
-            "id": "hit-rolls"
-          },
-          {
-            "kind": "core-rule",
-            "id": "shooting-phase"
-          }
-        ]
+          ],
+          "restrictions": []
+        }
       }
     }
   }

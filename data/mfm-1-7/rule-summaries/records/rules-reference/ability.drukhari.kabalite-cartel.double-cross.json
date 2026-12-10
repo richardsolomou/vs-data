@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -26,18 +26,18 @@
       "type": "strategic-ploy"
     },
     "parts": {
-      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit [picks its targets](vsdata:core-rule/select-targets).",
       "target": "A **KABAL** or **BLADES FOR HIRE** unit of yours that is a target of any of that enemy unit's attacks, and a **DRUKHARI** unit of yours that is not a **VEHICLE**.",
-      "effect": "Whenever an attack would be allocated to a model in the **KABAL** or **BLADES FOR HIRE** unit while the attacking model is in [Engagement Range](vsdata:core-rule/engagement-range) of the **DRUKHARI** unit, the attack skips its saving throw, and the **DRUKHARI** unit instead takes as many [mortal wounds](vsdata:core-rule/mortal-wounds) as the attack's D, for the rest of the phase."
+      "effect": "As the [Wound Rolls](vsdata:core-rule/wound-rolls) step of that enemy unit's attacks ends, if those attacks target the **KABAL** or **BLADES FOR HIRE** unit while your **DRUKHARI** unit is in [Engagement Range](vsdata:core-rule/engagement-range) of the attacking unit, these steps happen:\n\n1. Your opponent picks a wound.\n2. That wound's [attack sequence](vsdata:core-rule/attack-sequence) stops.\n3. Your **DRUKHARI** unit takes as many [mortal wounds](vsdata:core-rule/mortal-wounds) as that attack's D.\n\nThe steps repeat until no wounds remain to resolve or until the **DRUKHARI** unit has been destroyed, whichever is sooner. Once the **DRUKHARI** unit has been destroyed, any attacks left resolve as normal."
     },
-    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **KABAL** or **BLADES FOR HIRE** unit of yours that is a target of any of that enemy unit's attacks, and a **DRUKHARI** unit of yours that is not a **VEHICLE**.\n\n**Effect:** Whenever an attack would be allocated to a model in the **KABAL** or **BLADES FOR HIRE** unit while the attacking model is in [Engagement Range](vsdata:core-rule/engagement-range) of the **DRUKHARI** unit, the attack skips its saving throw, and the **DRUKHARI** unit instead takes as many [mortal wounds](vsdata:core-rule/mortal-wounds) as the attack's D, for the rest of the phase.",
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit [picks its targets](vsdata:core-rule/select-targets).\n\n**Target:** A **KABAL** or **BLADES FOR HIRE** unit of yours that is a target of any of that enemy unit's attacks, and a **DRUKHARI** unit of yours that is not a **VEHICLE**.\n\n**Effect:** As the [Wound Rolls](vsdata:core-rule/wound-rolls) step of that enemy unit's attacks ends, if those attacks target the **KABAL** or **BLADES FOR HIRE** unit while your **DRUKHARI** unit is in [Engagement Range](vsdata:core-rule/engagement-range) of the attacking unit, these steps happen:\n\n1. Your opponent picks a wound.\n2. That wound's [attack sequence](vsdata:core-rule/attack-sequence) stops.\n3. Your **DRUKHARI** unit takes as many [mortal wounds](vsdata:core-rule/mortal-wounds) as that attack's D.\n\nThe steps repeat until no wounds remain to resolve or until the **DRUKHARI** unit has been destroyed, whichever is sooner. Once the **DRUKHARI** unit has been destroyed, any attacks left resolve as normal.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -84,136 +84,11 @@
             }
           ]
         },
-        "combat": {
-          "applies": {
-            "target": {
-              "anyOf": [
-                [
-                  "KABAL"
-                ],
-                [
-                  "BLADES FOR HIRE"
-                ]
-              ]
-            }
-          },
-          "readings": [
-            {
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [],
-              "default": 0
-            }
-          ],
-          "trees": [
-            [
-              {
-                "reading": 0
-              }
-            ],
-            [
-              {
-                "reading": 1
-              }
-            ]
-          ],
-          "contexts": {
-            "own.one.known": 0,
-            "own.one.unknown": 0,
-            "own.many.known": 0,
-            "own.many.unknown": 0,
-            "leading.one.known": 0,
-            "leading.one.unknown": 0,
-            "leading.many.known": 0,
-            "leading.many.unknown": 0,
-            "aura.one.known": 0,
-            "aura.one.unknown": 0,
-            "aura.many.known": 0,
-            "aura.many.unknown": 0,
-            "stratagem-shooting.one.known": 1,
-            "stratagem-shooting.one.unknown": 1,
-            "stratagem-shooting.many.known": 1,
-            "stratagem-shooting.many.unknown": 1,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 0,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 0,
-            "stratagem-both.one.known": 0,
-            "stratagem-both.one.unknown": 0,
-            "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 0,
-            "army.one.known": 0,
-            "army.one.unknown": 0,
-            "army.many.known": 0,
-            "army.many.unknown": 0
-          }
-        },
-        "detail": {
-          "type": "strategic-ploy",
-          "trigger": {
-            "windows": [
-              {
-                "phase": "fight",
-                "turn": "either"
-              }
-            ],
-            "event": "immediately-after-enemy-selects-attack-targets"
-          },
-          "target": {
-            "all": [
-              {
-                "owner": "your-army",
-                "entity": "unit",
-                "keywords": [],
-                "count": 1,
-                "binding": "protected-unit",
-                "keywordsAny": [
-                  "KABAL",
-                  "BLADES FOR HIRE"
-                ],
-                "state": "targeted-by-triggering-enemy-attacks"
-              },
-              {
-                "owner": "your-army",
-                "entity": "unit",
-                "keywords": [
-                  "DRUKHARI"
-                ],
-                "count": 1,
-                "binding": "receiver",
-                "exclude": [
-                  "VEHICLE"
-                ]
-              }
-            ]
-          },
-          "effects": [
-            {
-              "action": "skip-saving-throw",
-              "event": "would-allocate-attack-to-protected-unit-model",
-              "condition": {
-                "entity": "receiver",
-                "withinEngagementRangeOf": "attacking-model"
-              },
-              "duration": {
-                "until": "end-of-this-phase"
-              }
-            },
-            {
-              "action": "inflict-mortal-wounds-instead-of-save",
-              "recipient": "receiver",
-              "amountFrom": "damage-characteristic-of-that-attack",
-              "condition": "skip-saving-throw-via-this-stratagem",
-              "duration": {
-                "until": "end-of-this-phase"
-              }
-            }
-          ]
-        },
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "attack-sequence"
+          },
           {
             "kind": "core-rule",
             "id": "engagement-range"
@@ -224,9 +99,92 @@
           },
           {
             "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
             "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-targets"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
           }
-        ]
+        ],
+        "detail": {
+          "detachment": "Kabalite Cartel",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-has-selected-targets"
+          },
+          "target": [
+            {
+              "entity": "unit",
+              "count": 1,
+              "side": "friendly",
+              "anyOf": [
+                {
+                  "keywords": [
+                    "KABAL"
+                  ]
+                },
+                {
+                  "keywords": [
+                    "BLADES FOR HIRE"
+                  ]
+                }
+              ],
+              "condition": "targeted-by-that-enemy-unit"
+            },
+            {
+              "entity": "unit",
+              "count": 1,
+              "side": "friendly",
+              "keywords": [
+                "DRUKHARI"
+              ],
+              "excludedKeywords": [
+                "VEHICLE"
+              ]
+            }
+          ],
+          "effects": [
+            {
+              "kind": "redirect-wounds",
+              "at": "end-of-wound-rolls-step",
+              "condition": [
+                "attacks-target-the-kabal-or-blades-for-hire-unit",
+                "drukhari-unit-in-engagement-range-of-attacking-unit"
+              ],
+              "steps": [
+                {
+                  "opponentSelects": "wound",
+                  "count": 1
+                },
+                {
+                  "endAttackSequenceFor": "that-wound"
+                },
+                {
+                  "drukhariUnitTakesMortalWounds": "attack-damage-characteristic"
+                }
+              ],
+              "repeatUntil": [
+                "no-wounds-left",
+                "drukhari-unit-destroyed"
+              ],
+              "afterDestroyed": "remaining-attacks-continue"
+            }
+          ],
+          "restrictions": []
+        }
       }
     }
   }

@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Logan Grimnar",
-    "summary": "Once per battle round, during [your Movement phase](vsdata:core-rule/movement-phase), you can pick a **SPACE WOLVES** unit of yours in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**. For that unit's **[ingress move](vsdata:core-rule/ingress-move)**, count the current battle round as the next one.",
+    "summary": "Once per battle round for this unit, during [your Movement phase](vsdata:core-rule/movement-phase), you can pick a single **ADEPTUS ASTARTES** unit of yours from [Strategic Reserves](vsdata:core-rule/strategic-reserves). For that unit's [ingress move](vsdata:core-rule/ingress-move), count the battle round number as 1 more than it is.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -51,25 +51,33 @@
           }
         ],
         "detail": {
-          "actor": "controlling player",
-          "trigger": "own Movement phase",
-          "limit": {
-            "maximum": 1,
-            "per": "battle round",
-            "scope": "owning unit"
+          "kind": "unit-ability",
+          "datasheet": "Logan Grimnar",
+          "usage": {
+            "oncePer": "battle-round",
+            "scope": "unit"
           },
-          "recipient": {
-            "count": 1,
+          "trigger": {
+            "phase": "movement",
+            "turn": "own"
+          },
+          "optional": true,
+          "target": {
             "side": "friendly",
-            "keyword": "Space Wolves",
-            "location": "Strategic Reserves"
+            "entity": "unit",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
+            ],
+            "in": "strategic-reserves"
           },
-          "effect": {
-            "type": "Ingress move",
-            "treatBattleRoundAs": {
-              "actualRoundPlus": 1
+          "effects": [
+            {
+              "kind": "reserves-battle-round-offset",
+              "offset": 1,
+              "appliesTo": "ingress-move"
             }
-          }
+          ]
         }
       }
     }

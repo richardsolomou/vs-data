@@ -17,14 +17,14 @@
     "ruleNumber": "07.01",
     "order": 116,
     "anchor": "07.01",
-    "summary": "Apply the round-opening triggers before [either player takes a turn](vsdata:core-rule/player-turns).",
+    "summary": "As a [battle round](vsdata:core-rule/the-battle-round) begins, the players resolve every rule that triggers at that moment, and only then move on to the [player turns](vsdata:core-rule/player-turns).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       },
       {
         "type": "publisher",
@@ -38,9 +38,18 @@
       "version": "1",
       "fields": {
         "detail": {
+          "kind": "battle-round-step",
+          "ruleNumber": "07.01",
           "timing": "round-start",
-          "before": "core-rule:player-turns",
-          "applies": "rules with the matching trigger"
+          "applies": "rules-triggered-at-start-of-battle-round",
+          "before": "player-turns",
+          "clarificationRows": [
+            "07.01.01"
+          ],
+          "clarificationValues": {
+            "warlordCpGain": 1,
+            "notWhileWarlordDestroyed": true
+          }
         }
       }
     }

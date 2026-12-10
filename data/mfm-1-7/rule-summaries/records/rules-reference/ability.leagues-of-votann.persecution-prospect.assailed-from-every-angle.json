@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "detachment-rule",
@@ -17,12 +17,14 @@
       "kind": "detachment",
       "id": "leagues-of-votann.persecution-prospect"
     },
-    "summary": "Your **HERNKYN** units get this ability:\n\n**Guerrilla Adepts:** after this unit has shot in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit that those attacks hit. That unit is assailed, and ranged attacks by your **LEAGUES OF VOTANN** units against an assailed unit get **[IGNORES COVER]**.",
+    "summary": "Your **HERNKYN** units get the ability below:\n\n**Guerrilla Adepts**: during [your Shooting phase](vsdata:core-rule/shooting-phase), after this unit has shot, pick an enemy unit that those attacks hit. That enemy unit becomes **assailed**. Ranged attacks by your **LEAGUES OF VOTANN** units against an **assailed** enemy unit get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -37,7 +39,8 @@
               "named": true,
               "recipientKeywords": [
                 "HERNKYN"
-              ]
+              ],
+              "record": "leagues-of-votann.persecution-prospect.guerrilla-adepts"
             }
           ]
         },
@@ -64,41 +67,47 @@
           }
         ],
         "detail": {
-          "detachmentRule": {
-            "grantsAbility": {
-              "to": {
-                "keywords": [
+          "kind": "detachment-rule",
+          "detachment": "Persecution Prospect",
+          "grants": [
+            {
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
                   "HERNKYN"
                 ]
               },
-              "ability": "Guerrilla Adepts"
-            },
-            "abilities": {
-              "Guerrilla Adepts": {
+              "ability": {
+                "name": "Guerrilla Adepts",
                 "trigger": {
                   "phase": "shooting",
                   "turn": "own",
                   "event": "this-unit-has-shot"
                 },
-                "effects": [
-                  {
-                    "action": "apply-condition",
-                    "condition": "assailed",
-                    "target": "enemy-unit-hit-by-those-attacks",
-                    "until": null
-                  }
-                ],
-                "conditionEffect": {
-                  "assailed": {
-                    "friendlyKeywords": [
-                      "LEAGUES OF VOTANN"
-                    ],
-                    "attacks": "ranged",
-                    "grantWeaponAbility": "ignores-cover"
-                  }
-                }
+                "select": {
+                  "side": "enemy",
+                  "count": 1,
+                  "condition": "hit by those attacks"
+                },
+                "status": "assailed"
               }
             }
+          ],
+          "statusEffects": {
+            "assailed": [
+              {
+                "attacksBy": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "LEAGUES OF VOTANN"
+                  ]
+                },
+                "attacks": "ranged",
+                "weaponAbilities": [
+                  "IGNORES COVER"
+                ]
+              }
+            ]
           }
         }
       }

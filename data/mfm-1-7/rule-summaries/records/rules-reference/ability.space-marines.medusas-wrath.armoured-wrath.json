@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "iron-hands.medusas-wrath"
     },
-    "summary": "Whenever an **ADEPTUS ASTARTES** unit of yours gets **selected to shoot** or **selected to fight**, you can re-roll for those attacks:\n\n- a single [Hit roll](vsdata:core-rule/hit-rolls), a single [Wound roll](vsdata:core-rule/wound-rolls) and a single [Damage roll](vsdata:core-rule/inflict-damage), if the unit is up to 6\" from a **CANNOK VAR** or **IRON FATHER FEIRROS** unit of yours\n- otherwise, a single one of those 3 rolls",
+    "summary": "Whenever an **ADEPTUS ASTARTES** unit of yours gets **selected to shoot** or **selected to fight**, one of these applies to the attacks it then resolves:\n\n- if the unit is up to 6\" from a **CANNOK VAR** or **IRON FATHER FEIRROS** unit of yours, you can re-roll a single [Hit roll](vsdata:core-rule/hit-rolls), a single [Wound roll](vsdata:core-rule/wound-rolls) and a single [Damage roll](vsdata:core-rule/inflict-damage)\n- if not, you can re-roll a single [Hit roll](vsdata:core-rule/hit-rolls), [Wound roll](vsdata:core-rule/wound-rolls) or [Damage roll](vsdata:core-rule/inflict-damage)\n\nYour army can contain **IRON HANDS** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -35,36 +35,75 @@
           "unresolved": "The reading's numbered options carry no effects."
         },
         "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Medusa's Wrath",
           "trigger": {
-            "recipientAllOf": [
-              "friendly",
-              "Adeptus Astartes"
-            ],
-            "selectedTo": [
-              "shoot",
-              "fight"
-            ],
-            "during": "resolution of that unit’s attacks"
-          },
-          "near": {
-            "anyFriendlyAnchor": [
-              "Cannok Var unit",
-              "Iron Father Feirros unit"
-            ],
-            "maxInches": 6,
-            "rerollsEach": {
-              "hit": 1,
-              "wound": 1,
-              "damage": 1
+            "event": "unit-selected-to-shoot-or-fight",
+            "unit": {
+              "side": "friendly",
+              "entity": "unit",
+              "keywordsAll": [
+                "ADEPTUS ASTARTES"
+              ]
             }
           },
-          "outside": {
-            "rerollsTotal": 1,
-            "chooseRollType": [
-              "hit",
-              "wound",
-              "damage"
-            ]
+          "effects": [
+            {
+              "condition": {
+                "withinInches": 6,
+                "of": {
+                  "side": "friendly",
+                  "entity": "unit",
+                  "anyOf": [
+                    [
+                      "CANNOK VAR"
+                    ],
+                    [
+                      "IRON FATHER FEIRROS"
+                    ]
+                  ]
+                }
+              },
+              "rerolls": [
+                {
+                  "roll": "hit",
+                  "count": 1
+                },
+                {
+                  "roll": "wound",
+                  "count": 1
+                },
+                {
+                  "roll": "damage",
+                  "count": 1
+                }
+              ],
+              "combine": "all",
+              "optional": true
+            },
+            {
+              "condition": "otherwise",
+              "rerolls": [
+                {
+                  "roll": "hit",
+                  "count": 1
+                },
+                {
+                  "roll": "wound",
+                  "count": 1
+                },
+                {
+                  "roll": "damage",
+                  "count": 1
+                }
+              ],
+              "combine": "one-of",
+              "optional": true
+            }
+          ],
+          "chapterLimit": {
+            "allowed": "IRON HANDS",
+            "excludesOtherChapters": true
           }
         },
         "references": [

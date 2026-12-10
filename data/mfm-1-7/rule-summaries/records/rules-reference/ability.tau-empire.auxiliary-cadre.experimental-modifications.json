@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -36,23 +36,18 @@
       ]
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **KROOT** or **VESPID STINGWINGS** units is picked to make attacks.",
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as a **KROOT** or **VESPID STINGWINGS** unit of yours is picked to [make attacks](vsdata:core-rule/making-attacks).",
       "target": "That **KROOT** or **VESPID STINGWINGS** unit.",
-      "effect": "The unit's attacks get +1 AP and +1 S."
+      "effect": "The unit's attacks get:\n\n- +1 AP\n- +1 S"
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **KROOT** or **VESPID STINGWINGS** units is picked to make attacks.\n\n**Target:** That **KROOT** or **VESPID STINGWINGS** unit.\n\n**Effect:** The unit's attacks get +1 AP and +1 S.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as a **KROOT** or **VESPID STINGWINGS** unit of yours is picked to [make attacks](vsdata:core-rule/making-attacks).\n\n**Target:** That **KROOT** or **VESPID STINGWINGS** unit.\n\n**Effect:** The unit's attacks get:\n\n- +1 AP\n- +1 S",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -267,6 +262,10 @@
           },
           {
             "kind": "core-rule",
+            "id": "making-attacks"
+          },
+          {
+            "kind": "core-rule",
             "id": "select-weapons.selected-to-attack"
           },
           {
@@ -275,6 +274,7 @@
           }
         ],
         "detail": {
+          "detachment": "Auxiliary Cadre",
           "trigger": {
             "windows": [
               {
@@ -289,22 +289,33 @@
             "event": "friendly-unit-selected-to-attack"
           },
           "target": {
-            "owner": "your-army",
             "entity": "unit",
             "count": 1,
-            "keywords": [
-              "KROOT",
-              "VESPID STINGWINGS"
+            "side": "friendly",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KROOT"
+                ]
+              },
+              {
+                "keywords": [
+                  "VESPID STINGWINGS"
+                ]
+              }
             ],
-            "keywordMatch": "any"
+            "is": "that-unit"
           },
           "effects": [
             {
-              "action": "modify-attacks",
-              "apModifier": 1,
-              "strengthModifier": 1
+              "attacks": "all",
+              "modifiers": {
+                "AP": 1,
+                "S": 1
+              }
             }
-          ]
+          ],
+          "restrictions": []
         }
       }
     }

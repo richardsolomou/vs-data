@@ -7,29 +7,22 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer Event Companion, Version 1.3",
-    "page": "4",
-    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_event_companion-rdwnqprl4c-nj8oqogadv.pdf#page=4"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "document": "Event Companion",
     "section": "Event Companion",
     "order": 26,
     "anchor": "chapter-approved-mission-deck",
-    "summary": "Warhammer Event Missions use the Chapter Approved Mission Deck with no card amendments. Its FAQ rulings:\n\n- VP gained as the battle ends ignore the 15VP-per-round limit; that moment is separate from the end of round 5.\n- Removing an operation marker a mission action placed also removes the status that action gave (such as decoyed).\n- Operation markers come off the battlefield only as your Primary Mission card allows; if it says nothing, they stay.\n- Death Trap: the **terrain area** need not be trapped yet when the enemy unit is **destroyed**.\n- Surveil the Foe: an enemy unit surveilled while in range of an **objective** holding an operation marker still counts if you remove that marker later the same turn.\n- Vital Link: with more than 1 central objective, cumulative VP count for your operation markers in any central objective you control.\n- Plunder: ‘not within your territory’ refers to the terrain area.\n- Beacon: if the chosen Beacon unit is destroyed before the card is achieved, you cannot pick another and the card cannot be achieved; discarding it in your turn gains 1 CP.",
+    "summary": "Errata and FAQs for Chapter Approved Mission Deck cards.\n\nThe list of card amendments for Warhammer Event Missions prints none. A separate entry changes the Determined Acquisition Primary Mission card:\n\n- Any Battle Round: leaving out your home objective, you control at least one objective that was not yours as the turn began.\n- Second Battle Round Onwards: for every objective under your control, leaving out your home objective.\n\nRulings:\n\n- VP gained as the battle ends do not count towards the 15VP limit per battle round; the battle ending is a different moment from battle round 5 ending.\n- Removing an operation marker that a mission action placed also removes the status that action applied, such as decoyed.\n- Your Primary Mission card says how and when its operation markers can come off the battlefield; if it says nothing, you cannot remove them.\n- Death Trap: the terrain area does not need to be trapped at the moment the enemy unit is destroyed.\n- Surveil the Foe: if you surveil an enemy unit in range of an objective holding an operation marker and then take that marker away later in the same turn, the objective can still be achieved. It is achieved only if, when it is scored, at least one surveilled enemy unit is outside the range of every objective that has an operation marker in its range.\n- Vital Link: with 2 or more central objectives, the cumulative VP for your operation markers count whichever central objectives they are in, provided you control those objectives.\n- Plunder: \"not within your territory\" describes the terrain area, not the unit.\n- Beacon: if the unit you picked as your Beacon unit is destroyed before you achieve the mission, you cannot pick another, so the mission cannot be achieved; discarding it during your turn for 1CP is recommended.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Warhammer Event Companion, Version 1.3",
-        "page": "4",
-        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_event_companion-rdwnqprl4c-nj8oqogadv.pdf#page=4"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -39,17 +32,34 @@
         "detail": {
           "kind": "event-errata-and-faq",
           "publicationScope": "Chapter Approved Mission Deck",
-          "cardAmendments": 0,
+          "eventMissionCardAmendmentsListed": 0,
+          "cardChanges": [
+            {
+              "card": "Determined Acquisition",
+              "type": "Primary Mission",
+              "anyBattleRound": {
+                "control": "objective-not-controlled-at-start-of-turn",
+                "minimum": 1,
+                "excludes": "home-objective"
+              },
+              "secondBattleRoundOnwards": {
+                "per": "objective-you-control",
+                "excludes": "home-objective"
+              }
+            }
+          ],
           "rulings": [
             {
               "topic": "end-of-battle-vp",
               "subjectToPerRoundCap": false,
               "perRoundCapVp": 15,
-              "roundCompared": 5
+              "sameAsEndOfBattleRound": 5,
+              "same": false
             },
             {
               "topic": "operation-marker-status",
-              "removingMarkerRemovesStatus": true
+              "removingMarkerRemovesStatus": true,
+              "example": "decoyed"
             },
             {
               "topic": "operation-marker-removal",
@@ -62,12 +72,14 @@
             },
             {
               "topic": "Surveil the Foe",
-              "unitWithinRangeOfObjectiveWithMarker": true,
-              "achievableAfterSameTurnMarkerRemoval": true
+              "achievableAfterSameTurnMarkerRemoval": true,
+              "minimumSurveilledUnitsOutsideMarkedObjectiveRangeWhenScored": 1,
+              "checkedWhen": "scored"
             },
             {
               "topic": "Vital Link",
-              "cumulativeAcrossControlledCentralObjectives": true
+              "cumulativeAcrossControlledCentralObjectives": true,
+              "requiresControl": true
             },
             {
               "topic": "Plunder",
@@ -75,13 +87,15 @@
             },
             {
               "topic": "Beacon",
-              "replacementBeaconUnit": false,
-              "missionAchievable": false,
-              "suggestedDiscardOnYourTurn": true,
+              "condition": "original-Beacon-unit-destroyed-before-mission-achieved",
+              "then": {
+                "replacementBeaconUnit": false,
+                "missionAchievable": false
+              },
+              "recommendedDiscardOnYourTurn": true,
               "discardGainsCp": 1
             }
-          ],
-          "faqCount": 8
+          ]
         }
       }
     }

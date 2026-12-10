@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,33 +17,20 @@
       "kind": "detachment",
       "id": "astra-militarum.designation-force"
     },
-    "summary": "Your **SCOUT SENTINEL** and **ASTRA MILITARUM INFANTRY SMOKE** units get this ability:\n\n**Signal Flares**: during [your Shooting phase](vsdata:core-rule/shooting-phase), the unit can pick a [visible](vsdata:core-rule/visibility) enemy unit up to 12\" from it. That enemy unit becomes **designated**, which gives it +3\" **detection range**.\n\nCarrying the **RECON** tag, this Detachment cannot be taken alongside another **RECON** Detachment.",
+    "summary": "Your **SCOUT SENTINEL** and **ASTRA MILITARUM INFANTRY SMOKE** units get the abilities below:\n\n**Signal Flares**: while [your Shooting phase](vsdata:core-rule/shooting-phase) is underway, this unit can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 24\" from it. That enemy unit becomes **designated**. A **designated** unit's [detection range](vsdata:core-rule/hidden) gets +3\".\n\n**Enemy Position Identified**: across your army, once per phase, while [your Shooting phase](vsdata:core-rule/shooting-phase) is underway, you can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 18\" from this unit. Ranged attacks by your **ASTRA MILITARUM** units against that enemy unit get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "abilities": [
-            {
-              "ability": "Signal Flares",
-              "to": "unit",
-              "named": true,
-              "recipientKeywords": [
-                "SCOUT SENTINELS",
-                "ASTRA MILITARUM INFANTRY SMOKE"
-              ]
-            }
-          ]
-        },
         "reminder": {
           "timings": [
             {
@@ -53,50 +40,14 @@
             }
           ]
         },
-        "detail": {
-          "detachment": "Designation Force",
-          "ability": {
-            "name": "Signal Flares",
-            "bearer": {
-              "side": "friendly",
-              "anyOf": [
-                {
-                  "keywordsAll": [
-                    "SCOUT SENTINEL"
-                  ]
-                },
-                {
-                  "keywordsAll": [
-                    "ASTRA MILITARUM",
-                    "INFANTRY",
-                    "SMOKE"
-                  ]
-                }
-              ]
-            },
-            "when": {
-              "turn": "own",
-              "phase": "shooting"
-            },
-            "select": {
-              "side": "enemy",
-              "count": 1,
-              "visibleToBearer": true,
-              "withinInches": 12,
-              "optional": true
-            },
-            "state": "designated",
-            "whileState": {
-              "detectionRangeBonusInches": 3
-            }
-          },
-          "detachmentTag": {
-            "tag": "RECON",
-            "cannotCombineWithAnotherDetachmentWithTag": true
-          }
+        "combat": {
+          "unresolved": "A condition of the reading joins pieces of several sentences."
         },
-        "combat": null,
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
           {
             "kind": "core-rule",
             "id": "shooting-phase"
@@ -104,8 +55,113 @@
           {
             "kind": "core-rule",
             "id": "visibility"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "ignores-cover"
           }
-        ]
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Designation Force",
+          "grants": [
+            {
+              "kind": "grant-ability",
+              "ability": "Signal Flares",
+              "recipients": {
+                "side": "friendly",
+                "anyOf": [
+                  [
+                    "SCOUT SENTINEL"
+                  ],
+                  [
+                    "ASTRA MILITARUM",
+                    "INFANTRY",
+                    "SMOKE"
+                  ]
+                ]
+              }
+            },
+            {
+              "kind": "grant-ability",
+              "ability": "Enemy Position Identified",
+              "recipients": {
+                "side": "friendly",
+                "anyOf": [
+                  [
+                    "SCOUT SENTINEL"
+                  ],
+                  [
+                    "ASTRA MILITARUM",
+                    "INFANTRY",
+                    "SMOKE"
+                  ]
+                ]
+              }
+            }
+          ],
+          "abilities": [
+            {
+              "name": "Signal Flares",
+              "window": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "optional": true,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "visible": true,
+                "withinInches": 24,
+                "measuredFrom": "this-unit"
+              },
+              "effects": [
+                {
+                  "kind": "status",
+                  "status": "designated"
+                },
+                {
+                  "kind": "detection-range",
+                  "while": "designated",
+                  "deltaInches": 3
+                }
+              ]
+            },
+            {
+              "name": "Enemy Position Identified",
+              "limit": {
+                "per": "phase",
+                "armyWide": true
+              },
+              "window": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "optional": true,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "visible": true,
+                "withinInches": 18,
+                "measuredFrom": "this-unit"
+              },
+              "effects": [
+                {
+                  "kind": "weapon-ability",
+                  "ability": "IGNORES COVER",
+                  "attacks": "ranged",
+                  "attackers": {
+                    "side": "friendly",
+                    "keywordsAll": [
+                      "ASTRA MILITARUM"
+                    ]
+                  },
+                  "against": "selected-unit"
+                }
+              ]
+            }
+          ]
+        }
       }
     }
   }

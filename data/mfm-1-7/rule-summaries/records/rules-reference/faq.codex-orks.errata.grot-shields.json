@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-orks.errata.grot-shields",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Orks",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "orks.runt-swarm.grot-shields"
+      }
+    ],
+    "summary": "Orks errata to the Effect of [Grot Shields](vsdata:ability/orks.runt-swarm.grot-shields): if an enemy unit's attacks aim at the **ORKS INFANTRY** unit whose targeting by the enemy set off the Stratagem, then as the [Hit Rolls](vsdata:core-rule/hit-rolls) step of those attacks ends, your opponent:\n\n- picks a hit\n- stops that hit's attack sequence\n- has your **GRETCHIN** unit take a [mortal wound](vsdata:core-rule/mortal-wounds)\n\nThis repeats until no hits are left to resolve, or until the **GRETCHIN** unit of yours is destroyed, if that comes first. Once it is destroyed, the remaining hits carry on through the attack sequence.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "d5b4294c-d5ff-4829-b88e-8b4adda6e0c4",
+            "typedMechanics": {
+              "sections": [
+                "effect"
+              ],
+              "stratagem": "Grot Shields",
+              "timing": "end-of-hit-rolls-step",
+              "condition": {
+                "attacksTarget": "the-ORKS-INFANTRY-unit-whose-targeting-by-the-enemy-triggered-this-Stratagem"
+              },
+              "stratagemTarget": "GRETCHIN-unit",
+              "perHit": [
+                "opponent-picks-hit",
+                "end-attack-sequence-for-it",
+                "GRETCHIN-unit-takes-mortal-wound"
+              ],
+              "mortalWoundsPerHit": 1,
+              "repeatUntil": [
+                "no-hits-left",
+                "GRETCHIN-unit-destroyed"
+              ],
+              "afterDestroyed": "remaining-hits-continue",
+              "kind": "replace-stratagem-fields"
+            }
+          }
+        }
+      }
+    }
+  }
+}

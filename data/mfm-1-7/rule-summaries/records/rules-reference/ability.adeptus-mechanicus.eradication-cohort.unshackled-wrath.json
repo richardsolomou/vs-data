@@ -7,9 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Adeptus Mechanicus Faction Pack: Version 1.4",
-    "page": "6",
-    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adeptus-mechanicus-g0jwiuyz3x-f5itnst9j9.pdf#page=6"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "stratagem",
@@ -28,23 +27,17 @@
     },
     "parts": {
       "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
-      "target": "A **SKITARII** unit of yours that has not yet been **selected to shoot** in the phase.",
-      "effect": "Pick **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** or **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**: ranged weapons of the unit's models get it for the rest of the phase. You can instead pick all of **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)**, and those weapons get all of them for the rest of the phase."
+      "target": "A **SKITARII** unit of yours not yet **selected to shoot** in the phase.",
+      "effect": "Pick one of these, which the ranged weapons of the unit's models get for the rest of the phase:\n\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)** together"
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **SKITARII** unit of yours that has not yet been **selected to shoot** in the phase.\n\n**Effect:** Pick **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** or **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**: ranged weapons of the unit's models get it for the rest of the phase. You can instead pick all of **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)**, and those weapons get all of them for the rest of the phase.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **SKITARII** unit of yours not yet **selected to shoot** in the phase.\n\n**Effect:** Pick one of these, which the ranged weapons of the unit's models get for the rest of the phase:\n\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)** together",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Adeptus Mechanicus Faction Pack: Version 1.4",
-        "page": "6",
-        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adeptus-mechanicus-g0jwiuyz3x-f5itnst9j9.pdf#page=6"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -57,7 +50,15 @@
             "at": "phase"
           },
           "target": {
-            "unresolved": "not typed yet; see the summary"
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "SKITARII"
+            ],
+            "conditions": [
+              "not-selected-to-shoot"
+            ]
           }
         },
         "reminder": {
@@ -294,11 +295,6 @@
             "army.one.unknown": 0,
             "army.many.known": 0,
             "army.many.unknown": 0
-          },
-          "optionSummaries": {
-            "[LETHAL HITS]": "Your unit's ranged weapons get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.",
-            "[SUSTAINED HITS 1]": "Your unit's ranged weapons get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.",
-            "[SUSTAINED HITS 1] and [LETHAL HITS] with [HAZARDOUS]": "Your unit's ranged weapons get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)**."
           }
         },
         "references": [
@@ -331,33 +327,42 @@
           },
           "target": {
             "entity": "unit",
-            "controller": "friendly",
             "count": 1,
-            "allKeywords": [
+            "side": "friendly",
+            "keywordsAll": [
               "SKITARII"
             ],
-            "condition": "not-already-selected-to-shoot-this-phase"
+            "condition": "not-selected-to-shoot"
           },
           "effects": [
             {
-              "action": "choose-weapon-ability-package",
-              "recipient": "ranged-weapons-of-chosen-unit",
-              "duration": "through-phase-end",
-              "choices": [
-                [
-                  "lethal-hits"
-                ],
-                [
-                  "sustained-hits-1"
-                ],
-                [
-                  "lethal-hits",
-                  "sustained-hits-1",
-                  "hazardous"
-                ]
+              "kind": "choice",
+              "duration": "phase",
+              "options": [
+                {
+                  "weaponAbilities": [
+                    "SUSTAINED HITS 1"
+                  ],
+                  "attacks": "ranged"
+                },
+                {
+                  "weaponAbilities": [
+                    "LETHAL HITS"
+                  ],
+                  "attacks": "ranged"
+                },
+                {
+                  "weaponAbilities": [
+                    "SUSTAINED HITS 1",
+                    "LETHAL HITS",
+                    "HAZARDOUS"
+                  ],
+                  "attacks": "ranged"
+                }
               ]
             }
-          ]
+          ],
+          "restrictions": []
         }
       }
     }

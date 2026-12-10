@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -20,24 +20,24 @@
     "cp": 1,
     "stratagem": {
       "phases": [
-        "command"
+        "movement"
       ],
       "turn": "own",
       "type": "epic-deed"
     },
     "parts": {
-      "when": "[Your Command phase](vsdata:core-rule/command-phase), as it begins.",
-      "target": "A **CHAOS KNIGHTS CHARACTER** unit of yours in range of any objective marker you control.",
-      "effect": "Pick an objective marker among those. You keep control of it, at a [Level of Control](vsdata:core-rule/level-of-control) no lower than 5, until a phase ends with your Level of Control over it lower than your opponent's."
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "A **CHAOS KNIGHTS CHARACTER** unit of yours in range of at least one [objective marker](vsdata:core-rule/objectives) you control.",
+      "effect": "Pick an objective marker you control that the unit is in range of. It stays yours, and your [Level of Control](vsdata:core-rule/level-of-control) over it is at least 5, until a phase ends with your opponent ahead of you in Level of Control over it."
     },
-    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** A **CHAOS KNIGHTS CHARACTER** unit of yours in range of any objective marker you control.\n\n**Effect:** Pick an objective marker among those. You keep control of it, at a [Level of Control](vsdata:core-rule/level-of-control) no lower than 5, until a phase ends with your Level of Control over it lower than your opponent's.",
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** A **CHAOS KNIGHTS CHARACTER** unit of yours in range of at least one [objective marker](vsdata:core-rule/objectives) you control.\n\n**Effect:** Pick an objective marker you control that the unit is in range of. It stays yours, and your [Level of Control](vsdata:core-rule/level-of-control) over it is at least 5, until a phase ends with your opponent ahead of you in Level of Control over it.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -47,7 +47,7 @@
         "stratagem": {
           "limit": "phase",
           "when": {
-            "at": "phase-start"
+            "at": "phase-end"
           },
           "target": {
             "count": 1,
@@ -63,54 +63,43 @@
         "reminder": {
           "timings": [
             {
-              "at": "phase-start",
-              "phase": "command",
+              "at": "phase-end",
+              "phase": "movement",
               "turn": "own"
             }
           ]
         },
         "detail": {
           "detachment": "Lords of Dread",
-          "trigger": {
-            "windows": [
-              {
-                "phase": "command",
-                "turn": "own"
-              }
-            ],
-            "at": "phase-start"
-          },
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "end"
+            }
+          ],
           "target": {
-            "selections": [
-              {
-                "entity": "unit",
-                "controller": "friendly",
-                "count": 1,
-                "allKeywords": [
-                  "CHAOS KNIGHTS",
-                  "CHARACTER"
-                ],
-                "bind": "chosen-unit",
-                "condition": "within-range-of-one-or-more-controlled-objectives"
-              },
-              {
-                "entity": "objective-marker",
-                "count": 1,
-                "bind": "chosen-objective",
-                "controller": "friendly",
-                "withinRangeOf": "chosen-unit"
-              }
-            ]
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ],
+            "inRangeOfControlledObjective": true
           },
           "effects": [
             {
-              "action": "retain-objective-control",
-              "recipient": "chosen-objective",
-              "controlLevelFloor": 5,
-              "until": {
-                "at": "phase-end",
-                "condition": "opponent-control-level-greater-than-own"
-              }
+              "kind": "sticky-objective",
+              "select": {
+                "entity": "objective-marker",
+                "count": 1,
+                "controlledBy": "you",
+                "inRangeOf": "target unit"
+              },
+              "levelOfControl": {
+                "minimum": 5
+              },
+              "until": "a phase ends with the opponent's Level of Control over it greater than yours"
             }
           ]
         },
@@ -118,11 +107,15 @@
         "references": [
           {
             "kind": "core-rule",
-            "id": "command-phase"
+            "id": "level-of-control"
           },
           {
             "kind": "core-rule",
-            "id": "level-of-control"
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
           }
         ]
       }

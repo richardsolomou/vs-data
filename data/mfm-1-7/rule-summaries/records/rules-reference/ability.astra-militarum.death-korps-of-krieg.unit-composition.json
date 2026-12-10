@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Death Korps of Krieg",
-    "summary": "As many as 2 [Leader](vsdata:core-ability/leader) units can join this unit, but at most one of them can be a **COMMAND SQUAD** unit. Should this Bodyguard unit be **destroyed** while they are attached, each of those Leader units becomes a separate unit again, with its original **Starting Strength**.",
+    "summary": "This unit is either:\n\n- a **Death Korps Watchmaster** with 9 **Death Korps Troopers**\n- 2 **Death Korps Watchmasters** with 18 **Death Korps Troopers**\n\nEach **Death Korps Watchmaster** carries a **laspistol** and a **chainsword**, and each **Death Korps Trooper** a **lasgun** and a **close combat weapon**.\n\nUp to 2 [Leader](vsdata:core-ability/leader) units can join this unit, including at most 1 **COMMAND SQUAD** unit.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -28,28 +28,46 @@
       "version": "1",
       "fields": {
         "detail": {
-          "ability": {
-            "composition": {
-              "options": [
+          "kind": "unit-ability",
+          "datasheet": "Death Korps of Krieg",
+          "composition": {
+            "options": [
+              [
                 {
-                  "Death Korps Watchmaster": 1,
-                  "Death Korps Trooper": 9
+                  "model": "Death Korps Watchmaster",
+                  "count": 1
                 },
                 {
-                  "Death Korps Watchmaster": 2,
-                  "Death Korps Trooper": 18
+                  "model": "Death Korps Trooper",
+                  "count": 9
+                }
+              ],
+              [
+                {
+                  "model": "Death Korps Watchmaster",
+                  "count": 2
+                },
+                {
+                  "model": "Death Korps Trooper",
+                  "count": 18
                 }
               ]
-            },
-            "leaders": {
-              "maxAttached": 2,
-              "maxWithKeyword": {
-                "COMMAND SQUAD": 1
-              }
-            },
-            "onBodyguardDestroyed": {
-              "attachedLeaders": "become-separate-units",
-              "startingStrength": "original"
+            ]
+          },
+          "wargear": {
+            "Death Korps Watchmaster": [
+              "laspistol",
+              "chainsword"
+            ],
+            "Death Korps Trooper": [
+              "lasgun",
+              "close combat weapon"
+            ]
+          },
+          "attachment": {
+            "maxLeaders": 2,
+            "maxLeadersWithKeyword": {
+              "COMMAND SQUAD": 1
             }
           }
         }

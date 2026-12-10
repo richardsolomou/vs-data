@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Tempestus Scions",
-    "summary": "Up to 2 [Leader](vsdata:core-ability/leader) units can be attached to this unit, but at most one of them can be a **COMMAND SQUAD** unit. When this unit is **destroyed** while Leaders are attached to it, each of them becomes a separate unit with its original [Starting Strength](vsdata:core-rule/units-and-models).",
+    "summary": "This unit has a **Tempestor** and 4-9 **Tempestus Scions**.\n\nIts **Tempestor** carries a **hot-shot laspistol** and a **chainsword**, and each **Tempestus Scion** a **hot-shot lasgun** and a **close combat weapon**.\n\nUp to 2 [Leader](vsdata:core-ability/leader) units can join this unit, including at most 1 **COMMAND SQUAD** unit.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -28,25 +28,35 @@
       "version": "1",
       "fields": {
         "detail": {
-          "ability": {
-            "composition": {
-              "models": {
-                "Tempestor": 1,
-                "Tempestus Scion": {
-                  "min": 4,
-                  "max": 9
-                }
+          "kind": "unit-ability",
+          "datasheet": "Tempestus Scions",
+          "composition": {
+            "models": [
+              {
+                "model": "Tempestor",
+                "count": 1
+              },
+              {
+                "model": "Tempestus Scion",
+                "min": 4,
+                "max": 9
               }
-            },
-            "leaders": {
-              "maxAttached": 2,
-              "maxWithKeyword": {
-                "COMMAND SQUAD": 1
-              }
-            },
-            "onBodyguardDestroyed": {
-              "attachedLeaders": "become-separate-units",
-              "startingStrength": "original"
+            ]
+          },
+          "wargear": {
+            "Tempestor": [
+              "hot-shot laspistol",
+              "chainsword"
+            ],
+            "Tempestus Scion": [
+              "hot-shot lasgun",
+              "close combat weapon"
+            ]
+          },
+          "attachment": {
+            "maxLeaders": 2,
+            "maxLeadersWithKeyword": {
+              "COMMAND SQUAD": 1
             }
           }
         }

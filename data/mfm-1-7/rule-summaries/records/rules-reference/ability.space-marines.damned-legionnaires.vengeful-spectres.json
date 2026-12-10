@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.damned-legionnaires.vengeful-spectres",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Damned Legionnaires",
+    "summary": "After this unit has made its attacks during [your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), pick an enemy unit those attacks hit that is not a **MONSTER** or **VEHICLE** unit. That enemy unit has to take a [Battle-shock roll](vsdata:core-rule/battle-shock), and the roll gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Damned Legionnaires",
+          "trigger": {
+            "event": "this-unit-has-attacked",
+            "windows": [
+              {
+                "turn": "own",
+                "phase": "shooting"
+              },
+              {
+                "turn": "either",
+                "phase": "fight"
+              }
+            ]
+          },
+          "target": {
+            "side": "enemy",
+            "entity": "unit",
+            "count": 1,
+            "hitByThoseAttacks": true,
+            "keywordsNone": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "battle-shock-roll",
+              "modifier": -1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

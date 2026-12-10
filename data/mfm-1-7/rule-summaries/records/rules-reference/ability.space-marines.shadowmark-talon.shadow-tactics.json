@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "raven-guard.shadowmark-talon"
     },
-    "summary": "Your **ADEPTUS ASTARTES** units get [Stealth](vsdata:core-ability/stealth).\n\nYour **PHOBOS** and **SCOUT SQUAD** units get -3\" **detection range**.\n\nYour **AETHON SHAAN** units get this ability:\n\n**Unparalleled Tactician**: for your whole army, once per battle round, a use of the **[Into Darkness](vsdata:ability/space-marines.shadowmark-talon.into-darkness)** Stratagem costs you 1CP less.",
+    "summary": "During [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), whenever an enemy unit gets **selected to shoot**, your **ADEPTUS ASTARTES** units that are over 12\" away from it get [Stealth](vsdata:core-ability/stealth) until that enemy unit finishes shooting.\n\nYour **PHOBOS** units and your **SCOUT SQUAD** units get -3\" [detection range](vsdata:core-rule/hidden).\n\nYour **AETHON SHAAN** units get this ability:\n\n**Unparalleled Tactician**: it lowers the cost of the [Into Darkness](vsdata:ability/space-marines.shadowmark-talon.into-darkness) Stratagem. Once per battle round for your army, a use of that Stratagem costs 1CP less.\n\nYour army can contain **RAVEN GUARD** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -33,14 +33,6 @@
       "fields": {
         "grants": {
           "abilities": [
-            {
-              "ability": "Stealth",
-              "to": "unit",
-              "named": true,
-              "recipientKeywords": [
-                "ADEPTUS ASTARTES"
-              ]
-            },
             {
               "ability": "Unparalleled Tactician",
               "to": "unit",
@@ -51,70 +43,18 @@
             }
           ]
         },
-        "combat": {
-          "applies": {
-            "target": {
-              "anyOf": [
-                [
-                  "ADEPTUS ASTARTES"
-                ]
-              ]
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
             }
-          },
+          ]
+        },
+        "combat": {
           "readings": [
             {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [],
-              "default": 0
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "ADEPTUS ASTARTES"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
               "roles": [
                 "defender"
               ]
@@ -123,54 +63,39 @@
           "trees": [
             [
               {
-                "ask": {
-                  "unitHas": "ADEPTUS ASTARTES"
-                },
-                "yes": 1,
-                "no": 2
-              },
-              {
                 "reading": 0
-              },
-              {
-                "reading": 1
-              }
-            ],
-            [
-              {
-                "reading": 2
               }
             ]
           ],
           "contexts": {
             "own.one.known": 0,
-            "own.one.unknown": 1,
+            "own.one.unknown": 0,
             "own.many.known": 0,
-            "own.many.unknown": 1,
+            "own.many.unknown": 0,
             "leading.one.known": 0,
-            "leading.one.unknown": 1,
+            "leading.one.unknown": 0,
             "leading.many.known": 0,
-            "leading.many.unknown": 1,
+            "leading.many.unknown": 0,
             "aura.one.known": 0,
-            "aura.one.unknown": 1,
+            "aura.one.unknown": 0,
             "aura.many.known": 0,
-            "aura.many.unknown": 1,
+            "aura.many.unknown": 0,
             "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.one.unknown": 0,
             "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 1,
+            "stratagem-shooting.many.unknown": 0,
             "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.one.unknown": 0,
             "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 1,
+            "stratagem-fight.many.unknown": 0,
             "stratagem-both.one.known": 0,
-            "stratagem-both.one.unknown": 1,
+            "stratagem-both.one.unknown": 0,
             "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 1,
+            "stratagem-both.many.unknown": 0,
             "army.one.known": 0,
-            "army.one.unknown": 1,
+            "army.one.unknown": 0,
             "army.many.known": 0,
-            "army.many.unknown": 1
+            "army.many.unknown": 0
           }
         },
         "references": [
@@ -181,36 +106,83 @@
           {
             "kind": "core-ability",
             "id": "stealth"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
           }
         ],
         "detail": {
-          "grants": [
+          "kind": "detachment-rule",
+          "detachment": "Shadowmark Talon",
+          "effects": [
             {
-              "friendly": true,
-              "recipient": "Adeptus Astartes",
-              "ability": "stealth"
+              "kind": "grant-ability",
+              "ability": "Stealth",
+              "when": {
+                "turn": "opponent",
+                "phase": "shooting",
+                "trigger": "enemy unit selected to shoot"
+              },
+              "recipients": {
+                "side": "friendly",
+                "entity": "unit",
+                "keywordsAll": [
+                  "ADEPTUS ASTARTES"
+                ],
+                "moreThanInches": 12,
+                "from": "that enemy unit"
+              },
+              "duration": "until-that-enemy-unit-has-shot"
             },
             {
-              "friendly": true,
-              "recipientsAnyOf": [
-                "Phobos",
-                "Scout Squad"
-              ],
-              "detectionRangeReductionInches": 3
-            },
-            {
-              "friendly": true,
-              "recipient": "Aethon Shaan unit",
-              "ability": "Unparalleled Tactician",
-              "stratagem": "Into Darkness",
-              "costReductionCP": 1,
-              "limit": {
-                "uses": 1,
-                "per": "battle round",
-                "scope": "army"
+              "kind": "detection-range",
+              "delta": -3,
+              "unit": "inches",
+              "recipients": {
+                "side": "friendly",
+                "entity": "unit",
+                "anyOf": [
+                  [
+                    "PHOBOS"
+                  ],
+                  [
+                    "SCOUT SQUAD"
+                  ]
+                ]
               }
+            },
+            {
+              "kind": "grant-ability",
+              "name": "Unparalleled Tactician",
+              "recipients": {
+                "side": "friendly",
+                "entity": "unit",
+                "keywordsAll": [
+                  "AETHON SHAAN"
+                ]
+              },
+              "usage": {
+                "oncePer": "battle-round",
+                "scope": "army"
+              },
+              "effects": [
+                {
+                  "kind": "stratagem-cost",
+                  "stratagem": "Into Darkness",
+                  "cpDelta": -1
+                }
+              ]
             }
-          ]
+          ],
+          "chapterLimit": {
+            "allowed": "RAVEN GUARD",
+            "excludesOtherChapters": true
+          }
         }
       }
     }

@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -36,18 +36,18 @@
       ]
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS ASTARTES** units is **selected to attack**.",
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS ASTARTES** units is **selected to shoot** or **selected to fight**.",
       "target": "That **ADEPTUS ASTARTES** unit.",
-      "effect": "The unit's attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, and also +1 to [Wound](vsdata:core-rule/wound-rolls) if it is a **VEHICLE** unit."
+      "effect": "The unit's attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**."
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS ASTARTES** units is **selected to attack**.\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** The unit's attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**, and also +1 to [Wound](vsdata:core-rule/wound-rolls) if it is a **VEHICLE** unit.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS ASTARTES** units is **selected to shoot** or **selected to fight**.\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** The unit's attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -205,53 +205,33 @@
         },
         "detail": {
           "detachment": "Medusa's Wrath",
-          "trigger": {
-            "windows": [
-              {
-                "phase": "shooting",
-                "turn": "own"
-              },
-              {
-                "phase": "fight",
-                "turn": "either"
-              }
-            ],
-            "event": "friendly-unit-selected-to-attack",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "trigger": "a friendly unit is selected to shoot"
+            },
+            {
+              "turn": "either",
+              "phase": "fight",
+              "trigger": "a friendly unit is selected to fight"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
             "keywordsAll": [
               "ADEPTUS ASTARTES"
-            ]
-          },
-          "target": {
-            "entity": "unit",
-            "count": 1,
-            "side": "friendly",
-            "sameAs": "triggering-unit"
+            ],
+            "triggering": true
           },
           "effects": [
             {
               "kind": "grant-weapon-ability",
-              "ability": "SUSTAINED HITS",
-              "value": 1
+              "attacks": "all",
+              "ability": "SUSTAINED HITS 1"
             }
-          ],
-          "secondaryEffect": {
-            "condition": {
-              "subject": "stratagem-target-unit",
-              "selfKeywordsAll": [
-                "VEHICLE"
-              ]
-            },
-            "effects": [
-              {
-                "kind": "roll-modifier",
-                "roll": "wound",
-                "delta": 1
-              }
-            ],
-            "additionalCp": 0,
-            "mutuallyExclusive": false
-          },
-          "restrictions": []
+          ]
         },
         "references": [
           {
@@ -261,10 +241,6 @@
           {
             "kind": "core-rule",
             "id": "shooting-phase"
-          },
-          {
-            "kind": "core-rule",
-            "id": "wound-rolls"
           },
           {
             "kind": "weapon-ability",

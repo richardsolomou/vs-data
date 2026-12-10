@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "ultramarines.blade-of-ultramar"
     },
-    "summary": "Should your army contain a **MARNEUS CALGAR** unit, each of the assault doctrine, the devastator doctrine and the tactical doctrine can be picked one extra time per battle.",
+    "summary": "If a **MARNEUS CALGAR** unit is part of your army, you can pick each of the assault doctrine, the devastator doctrine and the tactical doctrine of [Combat Doctrines](vsdata:ability/space-marines.combat-doctrines) an extra time per battle.\n\nYour army can contain **ULTRAMARINES** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -32,20 +32,31 @@
       "version": "1",
       "fields": {
         "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Blade of Ultramar",
           "condition": {
-            "armyIncludesUnitKeyword": "MARNEUS CALGAR"
+            "armyIncludes": {
+              "entity": "unit",
+              "keywordsAll": [
+                "MARNEUS CALGAR"
+              ]
+            }
           },
-          "effect": {
-            "extraSelections": {
-              "options": [
+          "effects": [
+            {
+              "kind": "extra-doctrine-selection",
+              "doctrines": [
                 "assault doctrine",
                 "devastator doctrine",
                 "tactical doctrine"
               ],
-              "extraPerOption": 1,
-              "period": "battle"
-            },
-            "optional": true
+              "extraTimesEach": 1,
+              "per": "battle"
+            }
+          ],
+          "chapterLimit": {
+            "allowed": "ULTRAMARINES",
+            "excludesOtherChapters": true
           }
         },
         "combat": null

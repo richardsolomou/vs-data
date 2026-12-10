@@ -7,52 +7,56 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Wave Serpent",
-    "summary": "This model's [transport capacity](vsdata:core-rule/transport-capacity) is 12 **ASURYANI INFANTRY** models, and each **WRAITH CONSTRUCT** model counts as 2 models toward it. It cannot carry **JUMP PACK** models. Nor can it carry **YNNARI** models, other than **ASURYANI**, **YVRAINE** and **THE VISARCH** models.",
+    "summary": "This model's [transport capacity](vsdata:core-rule/transport-capacity) is 12, for **AELDARI INFANTRY** models only. Each **WRAITH CONSTRUCT** model counts as 2 models. It cannot carry **JUMP PACK** models, nor **YNNARI** models other than **ASURYANI**, **YVRAINE** or **THE VISARCH** models.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "transport-capacity"
+          }
+        ],
         "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Wave Serpent",
           "transport": {
-            "capacity": {
-              "models": 12,
-              "keywordsAny": [
-                "ASURYANI INFANTRY"
-              ]
-            },
-            "spaceCosts": [
-              {
-                "keywordsAny": [
-                  "WRAITH CONSTRUCT"
-                ],
-                "spaces": 2
-              }
+            "capacity": 12,
+            "passengerKeywords": [
+              "AELDARI",
+              "INFANTRY"
             ],
-            "excludedKeywords": [
-              "JUMP PACK",
-              "YNNARI"
+            "excluded": [
+              "JUMP PACK"
             ],
-            "exclusionExceptions": {
-              "YNNARI": [
+            "excludedUnless": {
+              "keywords": [
+                "YNNARI"
+              ],
+              "unlessAnyOf": [
                 "ASURYANI",
                 "YVRAINE",
                 "THE VISARCH"
               ]
+            },
+            "spaceCosts": {
+              "WRAITH CONSTRUCT": 2
             }
           }
         }

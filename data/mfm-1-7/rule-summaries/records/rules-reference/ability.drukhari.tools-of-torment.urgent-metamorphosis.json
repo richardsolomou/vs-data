@@ -26,18 +26,18 @@
       "turn": "own"
     },
     "parts": {
-      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **HAEMONCULUS COVENS** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as a **HAEMONCULUS COVENS** unit of yours is picked for a [Fall Back move](vsdata:core-rule/fall-back).",
       "target": "That **HAEMONCULUS COVENS** unit.",
-      "effect": "The unit can still declare a charge after that move."
+      "effect": "That move does not stop the unit from shooting, nor from [declaring a charge](vsdata:core-rule/charge-move)."
     },
-    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **HAEMONCULUS COVENS** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **HAEMONCULUS COVENS** unit.\n\n**Effect:** The unit can still declare a charge after that move.",
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as a **HAEMONCULUS COVENS** unit of yours is picked for a [Fall Back move](vsdata:core-rule/fall-back).\n\n**Target:** That **HAEMONCULUS COVENS** unit.\n\n**Effect:** That move does not stop the unit from shooting, nor from [declaring a charge](vsdata:core-rule/charge-move).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       },
       {
         "type": "publisher",
@@ -76,6 +76,10 @@
         "references": [
           {
             "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
             "id": "fall-back"
           },
           {
@@ -84,23 +88,35 @@
           }
         ],
         "detail": {
-          "window": {
-            "phase": "Movement",
-            "turn": "active player is you",
-            "event": "friendly unit selected to Fall Back"
+          "detachment": "Tools of Torment",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-selected-to-fall-back"
           },
           "target": {
-            "side": "friendly",
+            "entity": "unit",
             "count": 1,
-            "binding": "triggering unit",
-            "keywords": "HAEMONCULUS COVENS"
+            "side": "friendly",
+            "keywords": [
+              "HAEMONCULUS COVENS"
+            ],
+            "is": "that-unit"
           },
-          "effect": {
-            "type": "eligibility exception",
-            "action": "declare charge",
-            "eligible": true,
-            "despite": "triggering Fall-Back Move"
-          },
+          "effects": [
+            {
+              "kind": "movement-allows",
+              "move": "fall-back",
+              "then": [
+                "shoot",
+                "charge"
+              ]
+            }
+          ],
           "restrictions": []
         },
         "combat": null

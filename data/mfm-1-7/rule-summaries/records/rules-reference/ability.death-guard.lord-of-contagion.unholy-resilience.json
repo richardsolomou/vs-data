@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Lord of Contagion",
-    "summary": "As a phase ends, if this model was **destroyed** in it for the first time in that battle round, roll a D6. On a 2+, return it to the battlefield:\n\n- with 3 wounds left\n- as near as it can be to the spot where it fell\n- outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit\n\nIt can come back this way only once per battle.",
+    "summary": "Once per battle for this unit, whenever a model of yours that has this ability gets **destroyed**, roll a D6 as the phase ends. On a 2+, that model returns to the battlefield, **[unengaged](vsdata:core-rule/engagement-range)**, as near as it can be to the spot where it fell, with 3 wounds left.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -34,32 +34,40 @@
               "phase": "any",
               "turn": "any"
             }
-          ],
-          "whileDestroyed": true
-        },
-        "detail": {
-          "datasheet": "Lord of Contagion",
-          "trigger": {
-            "event": "model-destroyed",
-            "occurrence": "first time in a battle round"
-          },
-          "effect": {
-            "when": "end-of-phase",
-            "roll": "D6",
-            "success": "2+",
-            "setBackUp": {
-              "woundsRemaining": 3,
-              "placement": "as close as possible to where destroyed, not within Engagement Range of enemy units"
-            }
-          },
-          "limit": "each model once per battle"
+          ]
         },
         "references": [
           {
             "kind": "core-rule",
             "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
           }
-        ]
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Lord of Contagion",
+          "usageLimit": {
+            "per": "battle",
+            "scope": "unit"
+          },
+          "effects": [
+            {
+              "kind": "revive",
+              "trigger": "a friendly model with this ability is destroyed",
+              "timing": "end-of-phase",
+              "roll": {
+                "dice": "D6",
+                "min": 2
+              },
+              "placement": "as close as possible to where it was destroyed",
+              "unengaged": true,
+              "woundsRemaining": 3
+            }
+          ]
+        }
       }
     }
   }

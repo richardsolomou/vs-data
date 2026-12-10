@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "chaos-space-marines.deceptors"
     },
-    "summary": "Bearer: a **HERETIC ASTARTES INFANTRY** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, you can pick another **HERETIC ASTARTES INFANTRY CHARACTER** model of yours (not an **EPIC HERO**). The bearer gets the **PSYKER** keyword, and the picked **CHARACTER**'s datasheet abilities take the place of its own, until your next Command phase.",
+    "summary": "Bearer: a **HERETIC ASTARTES INFANTRY** model.\n\nOnce per battle, for your whole army, as the first battle round begins, you can pick another **HERETIC ASTARTES CHARACTER** model of yours. That model becomes **soul-linked** for the rest of the battle.\n\nIf the bearer is **destroyed** while a **soul-linked** model of yours is on the battlefield, then as the phase ends, the bearer returns to the battlefield, **[unengaged](vsdata:core-rule/engagement-range)**, as near as it can be to the spot where it fell, with 3 wounds left. The other model then stops being **soul-linked**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -51,41 +51,68 @@
         "reminder": {
           "timings": [
             {
-              "at": "phase-start",
-              "phase": "command",
-              "turn": "own"
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            },
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
             }
-          ]
-        },
-        "detail": {
-          "trigger": "start of your Command phase",
-          "optional": true,
-          "target": {
-            "allegiance": "your army",
-            "allKeywords": [
-              "HERETIC ASTARTES",
-              "INFANTRY",
-              "CHARACTER"
-            ],
-            "excludes": [
-              "EPIC HEROES"
-            ],
-            "otherThanBearer": true
-          },
-          "effect": {
-            "recipient": "bearer",
-            "replace": "own datasheet abilities",
-            "replacement": "chosen model’s datasheet abilities",
-            "gainsKeyword": "PSYKER"
-          },
-          "until": "start of your next Command phase"
+          ],
+          "whileDestroyed": true
         },
         "references": [
           {
             "kind": "core-rule",
-            "id": "command-phase"
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
           }
-        ]
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Deceptors",
+          "usageLimit": {
+            "per": "battle",
+            "scope": "army"
+          },
+          "effects": [
+            {
+              "kind": "apply-status",
+              "status": "soul-linked",
+              "when": {
+                "battleRound": 1,
+                "point": "start"
+              },
+              "optional": true,
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "other": true,
+                "entity": "model",
+                "keywordsAll": [
+                  "HERETIC ASTARTES",
+                  "CHARACTER"
+                ]
+              },
+              "duration": "rest-of-battle"
+            },
+            {
+              "kind": "revive",
+              "trigger": "bearer destroyed",
+              "condition": "a friendly soul-linked model is on the battlefield",
+              "timing": "end-of-phase",
+              "placement": "as close as possible to where it was destroyed",
+              "unengaged": true,
+              "woundsRemaining": 3,
+              "then": "that model is no longer soul-linked"
+            }
+          ]
+        }
       }
     }
   }

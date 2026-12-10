@@ -7,23 +7,23 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "document": "Core Rules",
     "section": "09. Movement Phase",
-    "ruleNumber": "09.07.01",
+    "ruleNumber": "09.07.02",
     "order": 143,
     "anchor": "09.07.01-2",
-    "summary": "When a Stratagem or ability makes a unit take a **Desperate Escape** test, the unit makes:\n\n- 1 **Hazard roll** per model\n- 1 **Battle-shock roll**",
+    "summary": "A unit making a [fall-back move](vsdata:core-rule/fall-back) whose ability lets its models move through models of every type can take them through enemy models without using desperate escape mode.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -31,24 +31,14 @@
       "version": "1",
       "fields": {
         "detail": {
-          "kind": "forced-desperate-escape-test",
-          "trigger": {
-            "source": [
-              "stratagem",
-              "ability"
-            ],
-            "condition": "forces-this-unit-to-test"
-          },
-          "rolls": [
-            {
-              "kind": "hazard",
-              "countPerModel": 1
-            },
-            {
-              "kind": "battle-shock",
-              "countPerUnit": 1
-            }
-          ]
+          "kind": "clarification",
+          "ruleNumber": "09.07.02",
+          "title": "Desperate Escape and Moving Through Models",
+          "move": "fall-back-move",
+          "condition": "unit-ability-allows-moving-through-all-model-types",
+          "effect": {
+            "throughEnemyModelsWithoutDesperateEscapeMode": true
+          }
         }
       }
     }

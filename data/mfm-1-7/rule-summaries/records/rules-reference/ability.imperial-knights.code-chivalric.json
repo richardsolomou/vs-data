@@ -7,19 +7,19 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "army-rule",
-    "summary": "With **IMPERIAL KNIGHTS** as your [Army Faction](vsdata:core-rule/select-army-faction), once Read Mission Objectives is over, you have to set the Oath your army takes into the battle. An Oath has 2 parts, a Deed and a Quality, with 3 options for each, listed below. For each part, pick an option, or roll a D6 on its table to pick one at random. Your Deed says what has to be achieved to complete it. Your Quality's ability applies to every model of yours with this ability for the rest of the battle.\n\nYour Oath is fulfilled the first time you complete its Deed: your army is Honoured for the rest of the battle, and you gain 3CP if you picked your Deed or Quality, or both, at random, or 2CP if not. These CP are an exception to the Core Rules limit of 1CP gained per battle round.\n\n**Deeds**:\n\n- **We vow to lay low the tyrant...** (1-2): as the battle begins, pick a **CHARACTER** model from your opponent's army. The Deed is completed as a turn ends if that model has been **destroyed**.\n- **We swear to reclaim the realm...** (3-4): the Deed is completed as your opponent's turn ends if your opponent controls fewer [objective markers](vsdata:core-rule/objectives) than you.\n- **We pledge to reap a great tally...** (5-6): the Deed is completed as a battle round ends if more enemy units were destroyed in that battle round than its number, even ones that later return to the battlefield; in battle round 1, for example, 2 are enough.\n\n**Qualities**:\n\n- **...with all our martial valour risen over all.** (1-2): whenever this model gets **selected to shoot** or **selected to fight**, you get to re-roll a [Hit roll](vsdata:core-rule/hit-rolls) and a [Wound roll](vsdata:core-rule/wound-rolls) for it.\n- **...and we are eager for the challenge.** (3-4): this model gets +2\" M and +1 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).\n- **...yet shall our legacy be unsullied.** (5-6): this model gets +2 OC and +1 Ld.",
+    "summary": "With **IMPERIAL KNIGHTS** as your Army Faction, as Read Mission Objectives ends, you have to set the Oath your army takes into the battle. An Oath has 2 parts, a Deed and a Quality, each with 3 options, listed below.\n\nTo set your Deed, pick one, or pick one at random by rolling a D6 on its table below. The Deed says what has to be achieved to complete it.\n\nTo set your Quality, pick one, or pick one at random by rolling a D6 on its table below. The ability of that Quality applies to every model of yours that has this ability for the rest of the battle.\n\nYour Oath is fulfilled once your Deed is completed for the first time. Then:\n\n- your army becomes Honoured for the rest of the battle\n- you gain 2CP if you rolled for either part of the Oath, or 1CP otherwise; these CP are exempt from the Core Rules' limit of 1CP gained per battle round\n\n**Deed**:\n\n- **We vow to lay low the tyrant...** (1-2): as the battle begins, pick a **CHARACTER** model from your opponent's army. As a turn ends, check the picked model: if it is destroyed, the Deed is completed.\n- **We swear to reclaim the realm...** (3-4): the Deed is completed as your opponent's turn ends if your opponent controls fewer [objective markers](vsdata:core-rule/objectives) than you.\n- **We pledge to reap a great tally...** (5-6): the Deed is completed as a battle round ends if more enemy units were destroyed in that battle round than its number, counting units that later return to the battlefield (in battle round 1, 2 destroyed enemy units are enough).\n\n**Quality**:\n\n- **...with all our martial valour risen over all.** (1-2): whenever this model gets **selected to shoot** or **selected to fight**, you can then re-roll a [Hit roll](vsdata:core-rule/hit-rolls); separately, you can also re-roll a [Wound roll](vsdata:core-rule/wound-rolls).\n- **...and we are eager for the challenge.** (3-4): this model gets +2\" M and +1 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).\n- **...yet shall our legacy be unsullied.** (5-6): this model gets +2 OC and +1 Ld.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -88,97 +88,153 @@
           }
         },
         "detail": {
-          "kind": "oath-and-permanent-quality",
+          "kind": "army-rule",
           "armyFaction": "IMPERIAL KNIGHTS",
-          "selection": {
-            "timing": "read-mission-objectives-step-end",
-            "required": true,
-            "deedCount": 1,
-            "qualityCount": 1,
-            "methods": [
-              "choose",
-              "independent-table-roll"
-            ],
-            "die": "D6"
-          },
           "oath": {
-            "fulfilment": "first-completed-selected-deed",
-            "honouredUntil": "battle-end",
-            "award": {
-              "cp": 2,
-              "cpIfEitherRandom": 3,
-              "exemptFromExtraCpLimit": 1
+            "when": {
+              "step": "read-mission-objectives",
+              "point": "end"
+            },
+            "mandatory": true,
+            "parts": {
+              "deed": {
+                "options": 3,
+                "pick": "choose-or-roll",
+                "dice": "D6"
+              },
+              "quality": {
+                "options": 3,
+                "pick": "choose-or-roll",
+                "dice": "D6",
+                "appliesTo": "models-with-this-ability",
+                "duration": "battle"
+              }
+            },
+            "fulfilled": {
+              "when": "deed-first-completed",
+              "rewards": [
+                {
+                  "kind": "honoured",
+                  "duration": "battle"
+                },
+                {
+                  "kind": "cp-gain",
+                  "cp": 1,
+                  "cpIfEitherPartRolled": 2,
+                  "exemptFromCoreLimit": {
+                    "maxPerBattleRound": 1
+                  }
+                }
+              ]
             }
           },
           "deeds": [
             {
-              "id": "lay-low-the-tyrant",
-              "d6Results": [
+              "name": "We vow to lay low the tyrant...",
+              "roll": [
                 1,
                 2
               ],
-              "chooseAt": "battle-start",
-              "object": "enemy-character-model",
-              "count": 1,
-              "fulfilledAt": "end-of-either-turn",
-              "condition": "chosen-model-destroyed"
+              "setup": {
+                "when": "battle-start",
+                "select": {
+                  "side": "enemy",
+                  "entity": "model",
+                  "count": 1,
+                  "keywordsAll": [
+                    "CHARACTER"
+                  ]
+                }
+              },
+              "completed": {
+                "checkedAt": "turn-end",
+                "condition": "selected-character-is-destroyed"
+              }
             },
             {
-              "id": "reclaim-the-realm",
-              "d6Results": [
+              "name": "We swear to reclaim the realm...",
+              "roll": [
                 3,
                 4
               ],
-              "fulfilledAt": "end-of-opponents-turn",
-              "condition": "control-more-objectives-than-opponent"
+              "completed": {
+                "at": "opponent-turn-end",
+                "condition": "you-control-more-objective-markers"
+              }
             },
             {
-              "id": "reap-a-great-tally",
-              "d6Results": [
+              "name": "We pledge to reap a great tally...",
+              "roll": [
                 5,
                 6
               ],
-              "fulfilledAt": "end-of-battle-round",
-              "measure": "enemy-units-destroyed-this-round",
-              "comparison": "greater-than-battle-round-number",
-              "countsUnitsSubsequentlyReturned": true,
-              "firstRoundMinimum": 2
+              "completed": {
+                "at": "battle-round-end",
+                "condition": "enemy-units-destroyed-this-round-greater-than-round-number",
+                "countsReturnedUnits": true,
+                "example": {
+                  "battleRound": 1,
+                  "destroyedUnits": 2
+                }
+              }
             }
           ],
-          "qualityDuration": "battle",
-          "qualityRecipient": "models-in-army-with-this-ability",
           "qualities": [
             {
-              "id": "martial-valour",
-              "d6Results": [
+              "name": "...with all our martial valour risen over all.",
+              "roll": [
                 1,
                 2
               ],
-              "owner": "model",
-              "trigger": "selected-to-shoot-or-fight",
-              "rerolls": [
-                "one-hit-roll",
-                "one-wound-roll"
+              "effects": [
+                {
+                  "trigger": [
+                    "selected-to-shoot",
+                    "selected-to-fight"
+                  ],
+                  "singleRerolls": [
+                    "hit",
+                    "wound"
+                  ]
+                }
               ]
             },
             {
-              "id": "eager-for-the-challenge",
-              "d6Results": [
+              "name": "...and we are eager for the challenge.",
+              "roll": [
                 3,
                 4
               ],
-              "moveInchesAdd": 2,
-              "advanceAdd": 1,
-              "chargeAdd": 1
+              "effects": [
+                {
+                  "characteristic": "M",
+                  "deltaInches": 2
+                },
+                {
+                  "roll": [
+                    "advance",
+                    "charge"
+                  ],
+                  "delta": 1
+                }
+              ]
             },
             {
-              "id": "legacy-unsullied",
-              "d6Results": [
+              "name": "...yet shall our legacy be unsullied.",
+              "roll": [
                 5,
                 6
               ],
-              "objectiveControlImprove": 2,
-              "leadershipImprove": 1
+              "effects": [
+                {
+                  "characteristic": "OC",
+                  "delta": 2
+                },
+                {
+                  "characteristic": "Ld",
+                  "improve": 1
+                }
+              ]
             }
           ]
         },
@@ -198,10 +254,6 @@
           {
             "kind": "core-rule",
             "id": "objectives"
-          },
-          {
-            "kind": "core-rule",
-            "id": "select-army-faction"
           },
           {
             "kind": "core-rule",

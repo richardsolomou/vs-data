@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "enhancement",
@@ -17,12 +17,14 @@
       "kind": "detachment",
       "id": "leagues-of-votann.persecution-prospect"
     },
-    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nWhile your army is under Hostile Acquisition, ranged attacks by the bearer's unit get **[ASSAULT]**.",
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nWhile your army is under Hostile Acquisition, ranged attacks by the bearer's unit get **[[ASSAULT]](vsdata:weapon-ability/assault)**.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -33,7 +35,7 @@
           "type": "model",
           "points": 20,
           "eligibility": {
-            "basis": "rule-text",
+            "basis": "app-eligibility-rows",
             "anyOf": [
               {
                 "factionKeywords": [
@@ -122,25 +124,16 @@
           }
         ],
         "detail": {
-          "enhancement": {
-            "eligibility": {
-              "keywords": [
-                "LEAGUES OF VOTANN"
-              ],
-              "entity": "model"
-            },
-            "condition": {
-              "armyState": "Hostile Acquisition"
-            },
-            "effects": [
-              {
-                "action": "grant-weapon-ability",
-                "ability": "assault",
-                "attacks": "ranged",
-                "scope": "bearer-unit"
-              }
-            ]
-          }
+          "kind": "enhancement",
+          "detachment": "Persecution Prospect",
+          "effects": [
+            {
+              "condition": "your army is in Hostile Acquisition",
+              "appliesTo": "bearers-unit",
+              "attacks": "ranged",
+              "weaponAbility": "ASSAULT"
+            }
+          ]
         }
       }
     }

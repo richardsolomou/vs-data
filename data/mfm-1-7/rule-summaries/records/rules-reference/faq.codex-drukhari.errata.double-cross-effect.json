@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-drukhari.errata.double-cross-effect",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Drukhari",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "drukhari.kabalite-cartel.double-cross"
+      }
+    ],
+    "summary": "Drukhari errata to the Effect of Double-cross: if an enemy unit's attacks aim at that **BLADES FOR HIRE** or **KABAL** unit while the attacker is engaged with your **DRUKHARI** unit, then as the [Wound Rolls](vsdata:core-rule/wound-rolls) step of those attacks ends, your opponent:\n\n- picks a wound\n- stops that wound's attack sequence\n- has your **DRUKHARI** unit take as many [mortal wounds](vsdata:core-rule/mortal-wounds) as that attack's D\n\nThis repeats until no wounds are left to resolve, or until the **DRUKHARI** unit of yours is destroyed, if that comes first. Once it is destroyed, the remaining attacks carry on through the attack sequence.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "ac31baaa-cd6b-40c0-9667-ad13cb87d2c4",
+            "typedMechanics": {
+              "sections": [
+                "effect"
+              ],
+              "stratagem": "Double-cross",
+              "timing": "end-of-wound-rolls-step",
+              "condition": {
+                "attacksTarget": [
+                  "KABAL",
+                  "BLADES FOR HIRE"
+                ],
+                "friendlyDRUKHARIEngagedWithAttacker": true
+              },
+              "perWound": [
+                "opponent-picks-wound",
+                "end-attack-sequence-for-it",
+                "DRUKHARI-unit-takes-mortal-wounds-equal-to-attack-D"
+              ],
+              "repeatUntil": [
+                "no-wounds-left",
+                "DRUKHARI-unit-destroyed"
+              ],
+              "afterDestroyed": "remaining-attacks-continue",
+              "kind": "replace-stratagem-fields"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -26,18 +26,18 @@
       "type": "battle-tactic"
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
-      "target": "A **GENESTEALER CULTS MOUNTED** or **GENESTEALER CULTS VEHICLE** unit of yours that has not yet been **selected to shoot** in the phase.",
-      "effect": "Ranged weapons of the unit's models get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** against an enemy unit up to 18\" from them, for the rest of the phase."
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as a **GENESTEALER CULTS MOUNTED** or **GENESTEALER CULTS VEHICLE** unit of yours is **selected to shoot**.",
+      "target": "That **GENESTEALER CULTS** unit.",
+      "effect": "The unit's ranged attacks against enemy units up to 18\" from it get:\n\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**"
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **GENESTEALER CULTS MOUNTED** or **GENESTEALER CULTS VEHICLE** unit of yours that has not yet been **selected to shoot** in the phase.\n\n**Effect:** Ranged weapons of the unit's models get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** against an enemy unit up to 18\" from them, for the rest of the phase.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as a **GENESTEALER CULTS MOUNTED** or **GENESTEALER CULTS VEHICLE** unit of yours is **selected to shoot**.\n\n**Target:** That **GENESTEALER CULTS** unit.\n\n**Effect:** The unit's ranged attacks against enemy units up to 18\" from it get:\n\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -47,11 +47,11 @@
         "stratagem": {
           "limit": "phase",
           "when": {
-            "at": "phase"
+            "at": "phase",
+            "after": "friendly-selected-to-shoot"
           },
           "target": {
-            "count": 1,
-            "side": "friendly",
+            "triggering": true,
             "entity": "unit",
             "anyOf": [
               {
@@ -66,9 +66,6 @@
                   "VEHICLE"
                 ]
               }
-            ],
-            "conditions": [
-              "not-selected-to-shoot"
             ]
           }
         },
@@ -96,26 +93,6 @@
           },
           "readings": [
             {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "target-within",
-                      "inches": 18
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "weaponAbility": "LETHAL HITS"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
               "roles": [
                 "attacker"
               ]
@@ -176,39 +153,54 @@
           {
             "kind": "weapon-ability",
             "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
           }
         ],
         "detail": {
           "detachment": "Outlander Claw",
-          "when": {
-            "phase": "shooting",
-            "turn": "own"
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-selected-to-shoot"
           },
           "target": {
+            "entity": "unit",
             "count": 1,
             "side": "friendly",
-            "keywordsAnyGroup": [
-              [
-                "GENESTEALER CULTS",
-                "MOUNTED"
-              ],
-              [
-                "GENESTEALER CULTS",
-                "VEHICLE"
-              ]
-            ],
-            "notYet": "selected-to-shoot"
+            "is": "that-unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "GENESTEALER CULTS",
+                  "MOUNTED"
+                ]
+              },
+              {
+                "keywords": [
+                  "GENESTEALER CULTS",
+                  "VEHICLE"
+                ]
+              }
+            ]
           },
           "effects": [
             {
-              "weaponType": "ranged",
-              "grantAbility": "LETHAL HITS",
-              "condition": {
-                "targetWithinInches": 18
-              },
-              "duration": "end-of-phase"
+              "attacks": "ranged",
+              "targetWithinInches": 18,
+              "weaponAbilities": [
+                "LETHAL HITS",
+                "SUSTAINED HITS 1"
+              ]
             }
-          ]
+          ],
+          "restrictions": []
         }
       }
     }

@@ -7,19 +7,19 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "army-rule",
-    "summary": "With **ASTRA MILITARUM** as your [Army Faction](vsdata:core-rule/select-army-faction), **OFFICER** models that have this ability can give [Orders](vsdata:ability/astra-militarum.voice-of-command). The number of Orders each **OFFICER** can give per [battle round](vsdata:core-rule/start-of-battle-round), and the units eligible for them, are set on its datasheet. Whenever an **OFFICER** model gives an Order, pick an Order from the list below, then pick an eligible unit of yours up to 6\" from that model to receive it.\n\nIn [your Command phase](vsdata:core-rule/command-phase), **OFFICER** models can give Orders. They can also give them as a phase ends, if in that phase they were placed on the battlefield or [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT**.\n\nOrders work as follows:\n\n- An Order affects its unit until your next Command phase.\n- Unless a rule says otherwise, a unit can be affected by just one Order at once, and a newer Order replaces the one it has.\n- No Order can be given to a [battle-shocked](vsdata:core-rule/battle-shock) unit, and an Order stops affecting a unit that becomes battle-shocked.\n- Only the **ASTRA MILITARUM** models in a unit benefit from its Order.\n\nThe Orders are:\n\n- **MOVE! MOVE! MOVE!**: models in the unit get +3\" M.\n- **FIX BAYONETS!**: melee weapons of models in the unit get +1 WS.\n- **TAKE AIM!**: ranged weapons of models in the unit get +1 BS.\n- **FIRST RANK, FIRE! SECOND RANK, FIRE!**: **[[RAPID FIRE]](vsdata:weapon-ability/rapid-fire)** weapons of models in the unit get +1 A.\n- **TAKE COVER!**: models in the unit get +1 Sv, but no model's Sv can become better than 3+ this way.\n- **DUTY AND HONOUR!**: models in the unit get +1 Ld and +1 OC.",
+    "summary": "With **ASTRA MILITARUM** as your Army Faction, **OFFICER** models with this ability can give Orders. Each **OFFICER** datasheet sets which units can receive its Orders and how many it can give in a battle round. Whenever an **OFFICER** model gives an Order, pick an Order from the list below, then pick an eligible unit of yours up to 6\" from that model to receive it.\n\n**OFFICER** models can give Orders during [your Command phase](vsdata:core-rule/command-phase), and as a phase ends if, during that phase, they were [set up](vsdata:core-rule/set-up) somewhere on the battlefield or [disembarked](vsdata:core-rule/disembarking) from a **TRANSPORT**.\n\nThe unit you picked is affected by the Order until [your next Command phase](vsdata:core-rule/command-phase). Unless a rule says otherwise, a unit can be affected by just one Order at once, and an Order given to it later replaces the current one. [Battle-shocked](vsdata:core-rule/battle-shock) units can't be given Orders.\n\nOnly the **ASTRA MILITARUM** models of a unit benefit from an Order given to it.\n\nThe Orders are:\n\n- **MOVE! MOVE! MOVE!**: models in the unit get +3\" M.\n- **FIX BAYONETS!**: melee weapons carried by models in the unit get +1 WS.\n- **TAKE AIM!**: ranged weapons carried by models in the unit get +1 BS.\n- **FIRST RANK, FIRE! SECOND RANK, FIRE!**: **[[RAPID FIRE]](vsdata:weapon-ability/rapid-fire)** weapons carried by models in the unit get +1 A.\n- **TAKE COVER!**: models in the unit get +1 Sv, to 3+ at best.\n- **DUTY AND HONOUR!**: models in the unit get +1 OC and +1 Ld.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -788,97 +788,110 @@
             "army.one.unknown": 0,
             "army.many.known": 0,
             "army.many.unknown": 0
-          },
-          "optionSummaries": {
-            "Duty and Honour!": "The Ld and OC of the unit's models improve by 1.",
-            "First Rank, Fire! Second Rank, Fire!": "The A of the unit's **[[RAPID FIRE]](vsdata:weapon-ability/rapid-fire)** weapons improves by 1.",
-            "Fix Bayonets!": "The WS of the unit's melee weapons improves by 1.",
-            "Move! Move! Move!": "The unit's models get +3\" M.",
-            "Take Aim!": "The BS of the unit's ranged weapons improves by 1.",
-            "Take Cover!": "The Sv of the unit's models improves by 1, to no better than 3+."
           }
         },
         "detail": {
-          "kind": "issue-orders",
+          "kind": "army-rule",
           "armyFaction": "ASTRA MILITARUM",
-          "issuer": {
-            "scope": "model",
-            "keyword": "OFFICER",
-            "withThisAbility": true,
-            "ordersPerBattleRound": "issuer-datasheet"
-          },
-          "recipient": {
-            "side": "friendly",
-            "countPerOrder": 1,
-            "withinInchesOfIssuer": 6,
-            "eligible": "issuer-datasheet",
-            "excludeState": "battle-shocked"
-          },
-          "benefitAppliesTo": {
-            "scope": "model",
-            "keyword": "ASTRA MILITARUM"
-          },
-          "timings": [
-            {
-              "turn": "own",
-              "phase": "command"
+          "orders": {
+            "issuers": {
+              "keywordsAll": [
+                "OFFICER"
+              ],
+              "withThisAbility": true
             },
-            {
-              "phase": "any",
-              "timing": "end-of-phase",
-              "ifIssuerThisPhase": [
-                "disembarked-from-transport",
-                "set-up-on-battlefield"
-              ]
-            }
-          ],
-          "duration": "until-start-of-next-own-command-phase",
-          "endsIf": [
-            "recipient-becomes-battle-shocked",
-            "replaced-by-later-order"
-          ],
-          "ordersAtOnce": {
-            "count": 1,
-            "unlessOtherwiseStated": true
+            "perBattleRound": "per-datasheet",
+            "eligibleUnits": "per-datasheet",
+            "range": {
+              "withinInches": 6,
+              "measuredFrom": "issuing-officer",
+              "side": "friendly",
+              "eligible": true
+            },
+            "when": [
+              {
+                "phase": "command",
+                "turn": "own"
+              },
+              {
+                "point": "phase-end",
+                "condition": "issuing-officer-disembarked-from-transport-or-set-up-on-battlefield-during-that-phase"
+              }
+            ],
+            "duration": "until-your-next-command-phase",
+            "maxActive": {
+              "count": 1,
+              "unlessOtherwiseStated": true
+            },
+            "newReplacesOld": true,
+            "notToBattleShocked": true,
+            "benefitsModelKeywords": [
+              "ASTRA MILITARUM"
+            ],
+            "recipientsPerOrder": 1
           },
-          "orders": [
+          "options": [
             {
               "name": "MOVE! MOVE! MOVE!",
-              "characteristic": "Move",
-              "add": 3,
-              "unit": "inches"
+              "effects": [
+                {
+                  "characteristic": "M",
+                  "deltaInches": 3
+                }
+              ]
             },
             {
               "name": "FIX BAYONETS!",
-              "weapons": "melee",
-              "characteristic": "Weapon Skill",
-              "improve": 1
+              "effects": [
+                {
+                  "characteristic": "WS",
+                  "improve": 1,
+                  "weapons": "melee"
+                }
+              ]
             },
             {
               "name": "TAKE AIM!",
-              "weapons": "ranged",
-              "characteristic": "Ballistic Skill",
-              "improve": 1
+              "effects": [
+                {
+                  "characteristic": "BS",
+                  "improve": 1,
+                  "weapons": "ranged"
+                }
+              ]
             },
             {
               "name": "FIRST RANK, FIRE! SECOND RANK, FIRE!",
-              "weapons": "Rapid Fire",
-              "characteristic": "Attacks",
-              "improve": 1
+              "effects": [
+                {
+                  "characteristic": "A",
+                  "delta": 1,
+                  "weaponHas": "RAPID FIRE"
+                }
+              ]
             },
             {
               "name": "TAKE COVER!",
-              "characteristic": "Save",
-              "improve": 1,
-              "bestPossible": "3+"
+              "effects": [
+                {
+                  "characteristic": "Sv",
+                  "improve": 1,
+                  "best": "3+"
+                }
+              ]
             },
             {
               "name": "DUTY AND HONOUR!",
-              "characteristics": [
-                "Leadership",
-                "Objective Control"
-              ],
-              "improve": 1
+              "effects": [
+                {
+                  "characteristic": "Ld",
+                  "improve": 1
+                },
+                {
+                  "characteristic": "OC",
+                  "delta": 1
+                }
+              ]
             }
           ]
         },
@@ -897,11 +910,7 @@
           },
           {
             "kind": "core-rule",
-            "id": "select-army-faction"
-          },
-          {
-            "kind": "core-rule",
-            "id": "start-of-battle-round"
+            "id": "set-up"
           },
           {
             "kind": "weapon-ability",

@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "enhancement",
@@ -17,12 +17,14 @@
       "kind": "detachment",
       "id": "leagues-of-votann.hearthfyre-arsenal"
     },
-    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nIn any phase, after the bearer's unit attacks, you can pick an enemy unit that those attacks hit. That unit is suppressed until [your next Command phase](vsdata:core-rule/command-phase): a suppressed unit gets -1 to Hit.",
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nIn any phase, after the bearer's unit attacks, you can pick an enemy unit that those attacks hit. That unit becomes **suppressed** until your next [Command phase](vsdata:core-rule/command-phase). A **suppressed** unit gets -1 to [Hit](vsdata:core-rule/hit-rolls).",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -33,7 +35,7 @@
           "type": "model",
           "points": 10,
           "eligibility": {
-            "basis": "rule-text",
+            "basis": "app-eligibility-rows",
             "anyOf": [
               {
                 "factionKeywords": [
@@ -96,35 +98,40 @@
           }
         },
         "detail": {
-          "enhancement": {
-            "eligibility": {
-              "keywords": [
-                "LEAGUES OF VOTANN"
-              ],
-              "entity": "model"
-            },
-            "trigger": {
-              "phase": "any",
-              "event": "bearer-unit-has-attacked"
-            },
-            "effects": [
-              {
-                "action": "apply-condition",
-                "condition": "suppressed",
-                "target": "enemy-unit-hit-by-those-attacks",
-                "optional": true,
-                "until": "start-of-your-next-command-phase",
-                "conditionEffect": {
-                  "hitRollModifier": -1
+          "kind": "enhancement",
+          "detachment": "Hearthfyre Arsenal",
+          "effects": [
+            {
+              "kind": "apply-status",
+              "trigger": {
+                "phase": "any",
+                "event": "bearers-unit-has-attacked"
+              },
+              "optional": true,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "hit by those attacks"
+              },
+              "status": "suppressed",
+              "until": "start of your next Command phase",
+              "statusEffects": [
+                {
+                  "roll": "hit",
+                  "modifier": -1
                 }
-              }
-            ]
-          }
+              ]
+            }
+          ]
         },
         "references": [
           {
             "kind": "core-rule",
             "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
           }
         ]
       }

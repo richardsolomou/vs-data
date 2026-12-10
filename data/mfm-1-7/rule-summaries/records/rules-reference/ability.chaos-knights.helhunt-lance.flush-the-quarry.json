@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -27,17 +27,17 @@
     },
     "parts": {
       "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins.",
-      "target": "A **TITANIC CHAOS KNIGHTS** unit of yours and up to 3 **WAR DOG** units of yours up to 6\" from it.",
-      "effect": "Whenever a **WAR DOG** unit picked this way makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, models in it can pass over models and terrain features, for the rest of the phase. While doing so, they can cross the [Engagement Range](vsdata:core-rule/engagement-range) of those models but must end the move outside it, and they pass any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically."
+      "target": "A **TITANIC CHAOS KNIGHTS** unit of yours and up to 3 **WAR DOG** units of yours up to 9\" from it.",
+      "effect": "Those **WAR DOG** units get **MOBILE**."
     },
-    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **TITANIC CHAOS KNIGHTS** unit of yours and up to 3 **WAR DOG** units of yours up to 6\" from it.\n\n**Effect:** Whenever a **WAR DOG** unit picked this way makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, models in it can pass over models and terrain features, for the rest of the phase. While doing so, they can cross the [Engagement Range](vsdata:core-rule/engagement-range) of those models but must end the move outside it, and they pass any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically.",
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **TITANIC CHAOS KNIGHTS** unit of yours and up to 3 **WAR DOG** units of yours up to 9\" from it.\n\n**Effect:** Those **WAR DOG** units get **MOBILE**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -74,13 +74,13 @@
         },
         "detail": {
           "detachment": "Helhunt Lance",
-          "trigger": {
-            "turn": "own",
-            "phases": [
-              "movement"
-            ],
-            "timing": "start-of-phase"
-          },
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "start"
+            }
+          ],
           "target": {
             "side": "friendly",
             "units": [
@@ -92,55 +92,27 @@
                 ]
               },
               {
-                "maxCount": 3,
+                "upTo": 3,
                 "keywordsAll": [
                   "WAR DOG"
                 ],
-                "withinInchesOfFirst": 6
+                "withinInches": 9,
+                "measuredFrom": "the TITANIC CHAOS KNIGHTS unit"
               }
             ]
           },
           "effects": [
             {
-              "kind": "move-through-models-and-terrain",
-              "appliesTo": "selected-war-dog-units",
-              "moves": [
-                "normal",
-                "advance",
-                "fall-back"
-              ],
-              "mayEnterEngagementRange": true,
-              "mayEndInEngagementRange": false,
-              "desperateEscapeTests": "auto-pass",
-              "duration": "end-of-phase"
+              "kind": "grant-keyword",
+              "keyword": "MOBILE",
+              "recipients": "the targeted WAR DOG units"
             }
-          ],
-          "restrictions": []
+          ]
         },
         "references": [
           {
             "kind": "core-rule",
-            "id": "advance-move"
-          },
-          {
-            "kind": "core-rule",
-            "id": "desperate-escape"
-          },
-          {
-            "kind": "core-rule",
-            "id": "engagement-range"
-          },
-          {
-            "kind": "core-rule",
-            "id": "fall-back"
-          },
-          {
-            "kind": "core-rule",
             "id": "movement-phase"
-          },
-          {
-            "kind": "core-rule",
-            "id": "normal-move"
           }
         ]
       }

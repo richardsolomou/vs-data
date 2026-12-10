@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "stratagem",
@@ -26,16 +26,18 @@
       "type": "battle-tactic"
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **BRÔKHYR** or **IRONKIN STEELJACKS** units is picked to shoot.",
-      "target": "That same **BRÔKHYR** or **IRONKIN STEELJACKS** unit.",
-      "effect": "Attacks by the unit can ignore any modifiers to BS and to Hit rolls. Spending 1YP lets them ignore modifiers to Wound rolls as well."
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as a **BRÔKHYR** or **IRONKIN STEELJACKS** unit of yours is **selected to shoot**.",
+      "target": "That **BRÔKHYR** or **IRONKIN STEELJACKS** unit.",
+      "effect": "For the unit's attacks, you can ignore any modifiers to its BS and to [Hit rolls](vsdata:core-rule/hit-rolls). Spending 1YP lets you also ignore any modifiers to [Wound rolls](vsdata:core-rule/wound-rolls) for those attacks."
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **BRÔKHYR** or **IRONKIN STEELJACKS** units is picked to shoot.\n\n**Target:** That same **BRÔKHYR** or **IRONKIN STEELJACKS** unit.\n\n**Effect:** Attacks by the unit can ignore any modifiers to BS and to Hit rolls. Spending 1YP lets them ignore modifiers to Wound rolls as well.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as a **BRÔKHYR** or **IRONKIN STEELJACKS** unit of yours is **selected to shoot**.\n\n**Target:** That **BRÔKHYR** or **IRONKIN STEELJACKS** unit.\n\n**Effect:** For the unit's attacks, you can ignore any modifiers to its BS and to [Hit rolls](vsdata:core-rule/hit-rolls). Spending 1YP lets you also ignore any modifiers to [Wound rolls](vsdata:core-rule/wound-rolls) for those attacks.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -142,6 +144,7 @@
           }
         },
         "detail": {
+          "detachment": "Hearthfyre Arsenal",
           "trigger": {
             "windows": [
               {
@@ -152,39 +155,55 @@
             "event": "friendly-unit-selected-to-shoot"
           },
           "target": {
-            "owner": "your-army",
             "entity": "unit",
             "count": 1,
-            "keywords": [
-              "BRÔKHYR",
-              "IRONKIN STEELJACKS"
+            "side": "friendly",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BRÔKHYR"
+                ]
+              },
+              {
+                "keywords": [
+                  "IRONKIN STEELJACKS"
+                ]
+              }
             ],
-            "keywordMatch": "any"
+            "is": "that-unit"
           },
           "effects": [
             {
-              "action": "ignore-modifiers",
+              "kind": "ignore-modifiers",
               "to": [
-                "ballistic-skill",
+                "BS",
                 "hit-roll"
               ]
             },
             {
-              "action": "ignore-modifiers",
+              "kind": "ignore-modifiers",
               "to": [
                 "wound-roll"
               ],
               "cost": {
-                "resource": "YP",
-                "amount": 1
+                "YP": 1
               }
             }
-          ]
+          ],
+          "restrictions": []
         },
         "references": [
           {
             "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
             "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
           }
         ]
       }

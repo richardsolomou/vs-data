@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "blood-angels.angelic-inheritors"
     },
-    "summary": "Your **BLOOD ANGELS CHARACTER** units' attacks can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) and 1s to [Wound](vsdata:core-rule/wound-rolls).\n\nYour army can contain **BLOOD ANGELS** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
+    "summary": "For your **ADEPTUS ASTARTES CHARACTER** units, you can:\n\n- re-roll 1s to [Hit](vsdata:core-rule/hit-rolls)\n- re-roll 1s to [Wound](vsdata:core-rule/wound-rolls)\n\nYour army can contain **BLOOD ANGELS** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -36,7 +36,7 @@
             "target": {
               "anyOf": [
                 [
-                  "BLOOD ANGELS CHARACTER"
+                  "ADEPTUS ASTARTES CHARACTER"
                 ]
               ]
             }
@@ -86,7 +86,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "BLOOD ANGELS CHARACTER"
+                        "ADEPTUS ASTARTES CHARACTER"
                       ]
                     }
                   ],
@@ -157,7 +157,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "BLOOD ANGELS CHARACTER"
+                        "ADEPTUS ASTARTES CHARACTER"
                       ]
                     }
                   ],
@@ -226,7 +226,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "BLOOD ANGELS CHARACTER"
+                        "ADEPTUS ASTARTES CHARACTER"
                       ]
                     }
                   ],
@@ -262,7 +262,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "BLOOD ANGELS CHARACTER"
+                  "unitHas": "ADEPTUS ASTARTES CHARACTER"
                 },
                 "yes": 1,
                 "no": 2
@@ -282,7 +282,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "BLOOD ANGELS CHARACTER"
+                  "unitHas": "ADEPTUS ASTARTES CHARACTER"
                 },
                 "yes": 1,
                 "no": 2
@@ -302,7 +302,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "BLOOD ANGELS CHARACTER"
+                  "unitHas": "ADEPTUS ASTARTES CHARACTER"
                 },
                 "yes": 1,
                 "no": 2
@@ -352,57 +352,35 @@
           }
         },
         "detail": {
-          "scope": {
-            "factionId": "864734c9-d6c7-4486-92de-9b8271a6a1e5",
-            "faction": "Blood Angels",
-            "detachmentId": "a8e82e32-5105-4997-b035-32b590145109",
-            "detachment": "Angelic Inheritors",
-            "uniqueTags": [],
-            "sourceId": "a8e82e32-5105-4997-b035-32b590145109:legacy-of-the-angel",
-            "cardType": "detachmentRule",
-            "cardEdition": "40k-11e"
-          },
-          "target": {
-            "owner": "friendly",
-            "level": "unit",
-            "allOf": [
-              "Blood Angels",
-              "Character"
+          "kind": "detachment-rule",
+          "detachment": "Angelic Inheritors",
+          "appliesTo": {
+            "side": "friendly",
+            "entity": "unit",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
+              "CHARACTER"
             ]
           },
           "effects": [
             {
-              "type": "re-roll",
+              "kind": "re-roll",
               "roll": "hit",
-              "optional": true,
-              "naturalValue": 1
-            },
-            {
-              "type": "re-roll",
-              "roll": "wound",
-              "optional": true,
-              "naturalValue": 1
-            }
-          ],
-          "roster": {
-            "type": "roster-restriction",
-            "permits": {
-              "owner": "friendly",
-              "level": "unit",
-              "allOf": [
-                "Blood Angels"
+              "results": [
+                1
               ]
             },
-            "excludes": {
-              "owner": "friendly",
-              "level": "unit",
-              "allOf": [
-                "Adeptus Astartes"
-              ],
-              "chapter": {
-                "otherThan": "Blood Angels"
-              }
+            {
+              "kind": "re-roll",
+              "roll": "wound",
+              "results": [
+                1
+              ]
             }
+          ],
+          "chapterLimit": {
+            "allowed": "BLOOD ANGELS",
+            "excludesOtherChapters": true
           }
         },
         "references": [

@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Knight Desecrator",
-    "summary": "Ranged attacks by this unit against **MONSTER** or **VEHICLE** units can disregard any modifiers to its BS and to their [Hit rolls](vsdata:core-rule/hit-rolls) and [Wound rolls](vsdata:core-rule/wound-rolls).",
+    "summary": "Ranged attacks by this unit that target a **MONSTER** or **VEHICLE** unit can ignore any modifiers to:\n\n- the BS and WS of this unit\n- the [Hit](vsdata:core-rule/hit-rolls) and [Wound](vsdata:core-rule/wound-rolls) rolls of this unit",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -33,27 +33,6 @@
           },
           "readings": [
             {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "targetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ],
-                      "ignoreSkillModifiers": true,
-                      "ignoreHitModifiers": true,
-                      "ignoreWoundModifiers": true
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
               "roles": [
                 "attacker"
               ]
@@ -98,25 +77,22 @@
           }
         },
         "detail": {
-          "kind": "datasheet-ability",
+          "kind": "unit-ability",
           "datasheet": "Knight Desecrator",
-          "holder": "unit",
           "effects": [
             {
-              "kind": "ignore-modifiers",
-              "attackType": "ranged",
-              "condition": {
-                "targetKeywordsAny": [
-                  "MONSTER",
-                  "VEHICLE"
-                ]
-              },
-              "to": [
-                "ballistic-skill",
-                "hit-roll",
-                "wound-roll"
+              "attacks": "ranged",
+              "targetKeywordsAny": [
+                "MONSTER",
+                "VEHICLE"
               ],
-              "optional": true
+              "optional": true,
+              "ignoreModifiers": [
+                "BS",
+                "WS",
+                "hit",
+                "wound"
+              ]
             }
           ]
         },

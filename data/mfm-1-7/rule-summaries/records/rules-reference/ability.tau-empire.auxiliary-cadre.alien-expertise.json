@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -25,23 +25,18 @@
       "turn": "own"
     },
     "parts": {
-      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **KROOT** or **VESPID STINGWINGS** units ends an [advance move](vsdata:core-rule/advance-move).",
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after a **KROOT** or **VESPID STINGWINGS** unit of yours ends an [Advance move](vsdata:core-rule/advance-move).",
       "target": "That **KROOT** or **VESPID STINGWINGS** unit.",
-      "effect": "That move does not stop the unit from declaring a charge."
+      "effect": "That move does not stop the unit from [declaring a charge](vsdata:core-rule/charge-move)."
     },
-    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **KROOT** or **VESPID STINGWINGS** units ends an [advance move](vsdata:core-rule/advance-move).\n\n**Target:** That **KROOT** or **VESPID STINGWINGS** unit.\n\n**Effect:** That move does not stop the unit from declaring a charge.",
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after a **KROOT** or **VESPID STINGWINGS** unit of yours ends an [Advance move](vsdata:core-rule/advance-move).\n\n**Target:** That **KROOT** or **VESPID STINGWINGS** unit.\n\n**Effect:** That move does not stop the unit from [declaring a charge](vsdata:core-rule/charge-move).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -87,10 +82,15 @@
           },
           {
             "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
             "id": "movement-phase"
           }
         ],
         "detail": {
+          "detachment": "Auxiliary Cadre",
           "trigger": {
             "windows": [
               {
@@ -101,21 +101,35 @@
             "event": "friendly-unit-ends-advance-move"
           },
           "target": {
-            "owner": "your-army",
             "entity": "unit",
             "count": 1,
-            "keywords": [
-              "KROOT",
-              "VESPID STINGWINGS"
+            "side": "friendly",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KROOT"
+                ]
+              },
+              {
+                "keywords": [
+                  "VESPID STINGWINGS"
+                ]
+              }
             ],
-            "keywordMatch": "any"
+            "is": "that-unit"
           },
           "effects": [
             {
-              "action": "allow-charge-after-advance"
+              "kind": "movement-allows",
+              "move": "advance",
+              "then": [
+                "charge"
+              ]
             }
-          ]
-        }
+          ],
+          "restrictions": []
+        },
+        "combat": null
       }
     }
   }

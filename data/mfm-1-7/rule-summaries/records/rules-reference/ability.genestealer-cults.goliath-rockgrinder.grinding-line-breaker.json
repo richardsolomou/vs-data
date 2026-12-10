@@ -7,47 +7,58 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Goliath Rockgrinder",
-    "summary": "Whenever an enemy unit (other than **MONSTERS** and **VEHICLES**) makes a **[fall-back move](vsdata:core-rule/fall-back)** while in this model's [Engagement Range](vsdata:core-rule/engagement-range), every model in it takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each test if that unit is **[Battle-shocked](vsdata:core-rule/battle-shock)**.",
+    "summary": "You can use the **Crushing Impact** [Stratagem](vsdata:core-rule/stratagems) on this unit whatever other uses it has had in the phase. Used on this unit this way:\n\n- it costs 1CP less\n- the use leaves other units eligible to be its target in the phase",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "crushing-impact"
+          },
+          {
+            "kind": "core-rule",
+            "id": "stratagems"
+          }
+        ],
         "detail": {
           "kind": "unit-ability",
           "datasheet": "Goliath Rockgrinder",
-          "trigger": {
-            "event": "enemy-unit-falls-back",
-            "fromEngagementRangeOfThisModel": true,
-            "excludeKeywords": [
-              "MONSTER",
-              "VEHICLE"
-            ]
-          },
-          "effects": [
-            {
-              "allModelsTake": "desperate-escape-test"
+          "stratagemUse": {
+            "stratagem": "Crushing Impact",
+            "target": "this-unit",
+            "cp": {
+              "add": -1
             },
+            "otherUses": "uncounted",
+            "ignoresEarlierUsesThisPhase": true,
+            "doesNotPreventUsesOnOtherUnitsThisPhase": true
+          },
+          "coreStratagems": [
             {
-              "ifBattleShocked": true,
-              "testModifier": {
-                "change": 1,
-                "direction": "decrease"
-              }
+              "stratagem": "crushing-impact",
+              "target": "unit",
+              "cp": {
+                "add": -1
+              },
+              "otherUses": "uncounted",
+              "optional": true
             }
           ]
         }

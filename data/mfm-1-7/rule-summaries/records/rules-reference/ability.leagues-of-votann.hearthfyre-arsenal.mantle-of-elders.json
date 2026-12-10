@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "enhancement",
@@ -17,12 +17,14 @@
       "kind": "detachment",
       "id": "leagues-of-votann.hearthfyre-arsenal"
     },
-    "summary": "Bearer: an **IRON-MASTER** or **MEMNYR STRATEGIST** model.\n\nRanged attacks by the bearer's unit get **[IGNORES COVER]**.",
+    "summary": "Bearer: an **IRON-MASTER** or **MEMNYR STRATEGIST** model.\n\nRanged attacks by the bearer's unit get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -33,23 +35,18 @@
           "type": "model",
           "points": 15,
           "eligibility": {
-            "basis": "rule-text",
+            "basis": "app-eligibility-rows",
             "anyOf": [
               {
                 "keywords": [
-                  "IRON-MASTER"
-                ],
-                "factionKeywords": [
-                  "LEAGUES OF VOTANN"
+                  "MEMNYR STRATEGIST"
                 ]
               },
               {
-                "keywords": [
-                  "MEMNYR STRATEGIST"
-                ],
-                "factionKeywords": [
-                  "LEAGUES OF VOTANN"
-                ]
+                "unit": {
+                  "kind": "unit",
+                  "id": "leagues-of-votann.brokhyr-iron-master"
+                }
               }
             ]
           }
@@ -134,24 +131,15 @@
           }
         ],
         "detail": {
-          "enhancement": {
-            "eligibility": {
-              "keywords": [
-                "IRON-MASTER",
-                "MEMNYR STRATEGIST"
-              ],
-              "keywordMatch": "any",
-              "entity": "model"
-            },
-            "effects": [
-              {
-                "action": "grant-weapon-ability",
-                "ability": "ignores-cover",
-                "attacks": "ranged",
-                "scope": "bearer-unit"
-              }
-            ]
-          }
+          "kind": "enhancement",
+          "detachment": "Hearthfyre Arsenal",
+          "effects": [
+            {
+              "appliesTo": "bearers-unit",
+              "attacks": "ranged",
+              "weaponAbility": "IGNORES COVER"
+            }
+          ]
         }
       }
     }

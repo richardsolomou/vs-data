@@ -7,26 +7,39 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Knight Tyrant",
-    "summary": "**Aura (6\")**: models in your **WAR DOG** units in range get the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) whenever an attack targets their unit.",
+    "summary": "**Aura (6\")**: your **WAR DOG** units up to 6\" from this unit get [Feel No Pain 6+](vsdata:core-ability/feel-no-pain).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 6+",
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "WAR DOG"
+              ]
+            }
+          ]
+        },
         "combat": {
           "applies": {
             "target": {
@@ -35,19 +48,26 @@
                   "WAR DOG"
                 ]
               ]
-            },
-            "recipient": {
-              "target": {
-                "anyOf": [
-                  [
-                    "WAR DOG"
-                  ]
-                ]
-              }
             }
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
               "roles": [
                 "defender"
               ]
@@ -55,6 +75,204 @@
             {
               "choices": [],
               "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WAR DOG"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WAR DOG"
+                      ]
+                    },
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WAR DOG"
+                      ]
+                    },
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WAR DOG"
+                      ]
+                    },
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
             }
           ],
           "trees": [
@@ -75,7 +293,67 @@
             ],
             [
               {
-                "reading": 0
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "WAR DOG"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "WAR DOG"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "WAR DOG"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 7
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 8
               }
             ]
           ],
@@ -88,72 +366,52 @@
             "leading.one.unknown": 1,
             "leading.many.known": 0,
             "leading.many.unknown": 1,
-            "aura.one.known": 0,
-            "aura.one.unknown": 1,
-            "aura.many.known": 0,
-            "aura.many.unknown": 1,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 1,
-            "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 1,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 1,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 1,
-            "stratagem-both.one.known": 0,
-            "stratagem-both.one.unknown": 1,
-            "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 1,
-            "army.one.known": 0,
-            "army.one.unknown": 1,
-            "army.many.known": 0,
-            "army.many.unknown": 1
+            "aura.one.known": 2,
+            "aura.one.unknown": 3,
+            "aura.many.known": 2,
+            "aura.many.unknown": 3,
+            "stratagem-shooting.one.known": 4,
+            "stratagem-shooting.one.unknown": 5,
+            "stratagem-shooting.many.known": 4,
+            "stratagem-shooting.many.unknown": 5,
+            "stratagem-fight.one.known": 6,
+            "stratagem-fight.one.unknown": 7,
+            "stratagem-fight.many.known": 6,
+            "stratagem-fight.many.unknown": 7,
+            "stratagem-both.one.known": 2,
+            "stratagem-both.one.unknown": 3,
+            "stratagem-both.many.known": 2,
+            "stratagem-both.many.unknown": 3,
+            "army.one.known": 2,
+            "army.one.unknown": 3,
+            "army.many.known": 2,
+            "army.many.unknown": 3
           }
         },
         "detail": {
-          "origin": "this-model",
-          "aura": {
-            "emitter": {
-              "entity": "model",
-              "selector": "this-model"
-            },
-            "recipient": {
-              "side": "friendly",
-              "entity": "unit",
-              "allKeywords": [
-                "WAR DOG"
-              ],
-              "excludedKeywords": []
-            },
-            "measurement": {
-              "from": "this-model",
-              "to": "recipient-unit",
-              "kind": "within",
-              "distanceInches": 6
-            },
-            "duration": "while-recipient-meets-range-and-filter",
-            "stacking": {
-              "sameAuraOnSameUnit": "single-application",
-              "basis": {
-                "kind": "core-rule",
-                "id": "75f704c6-b00a-4461-a01c-f1f2264eb2b0"
-              }
-            }
-          },
+          "kind": "unit-ability",
+          "datasheet": "Knight Tyrant",
           "effects": [
             {
-              "kind": "benefit-of-cover",
-              "recipient": "recipient-unit",
-              "trigger": "attack-targets-recipient-unit",
-              "attackType": "any",
-              "duration": "triggering-attack"
+              "kind": "grant-ability",
+              "ability": "Feel No Pain 6+",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "WAR DOG"
+                ]
+              },
+              "aura": {
+                "rangeInches": 6,
+                "measuredFrom": "this unit"
+              }
             }
           ]
         },
         "references": [
           {
-            "kind": "core-rule",
-            "id": "benefit-of-cover"
+            "kind": "core-ability",
+            "id": "feel-no-pain"
           }
         ]
       }

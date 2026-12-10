@@ -7,9 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Core Rules",
-    "page": "14",
-    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=14"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "document": "Core Rules",
@@ -17,20 +16,14 @@
     "ruleNumber": "03.02",
     "order": 67,
     "anchor": "03.02",
-    "summary": "Units are placed on the battlefield before they can move or attack, most often at deployment but sometimes for other reasons. When a rule calls for setting up a unit, its models must be placed with:\n\n- the unit in **coherency** (03.03)\n- the unit **unengaged** (03.04)\n- every other requirement and restriction met\n\nIf any model cannot be placed, remove the unit and return it to where it came from, such as **strategic reserves** or inside a **TRANSPORT**.",
+    "summary": "Units have to be placed on the battlefield before they can move or attack. Deploying your army is the usual occasion, but other rules can call for it too.\n\nWhen a rule calls for a unit to be set up, place its models where the unit will have [coherency](vsdata:core-rule/coherency) (03.03) and be unengaged (03.04), with every other requirement and restriction satisfied.\n\nIf not every model of the unit can be placed, take the unit off the battlefield and put it back where it came from, such as [strategic reserves](vsdata:core-rule/strategic-reserves) or embarked inside a **TRANSPORT**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Core Rules",
-        "page": "14",
-        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=14"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -45,40 +38,26 @@
             "unengaged-03.04",
             "all-other-restrictions"
           ],
-          "failure": {
-            "result": "return-to-original-position",
-            "moveTypeSetUp": "not-selected-to-move",
-            "remainStationaryRef": "09.04"
-          },
-          "largeModels": {
-            "deployment": {
-              "touchOwnBattlefieldEdge": true,
-              "turnRestrictions": [
-                "normal-move",
-                "advance-move",
-                "fall-back-move",
-                "charge-move",
-                "ranged-attacks"
-              ],
-              "overhangAllowedBaseWhollyInside": true
-            },
-            "strategicReserves": {
-              "touchBattlefieldEdge": true,
-              "restrictionsExcludeKeyword": "AIRCRAFT",
-              "overhangAllowed": true,
-              "minimumEnemyDistanceInches": 8
-            },
+          "failure": "remove-and-return-to-original-position",
+          "failureExamples": [
+            "strategic-reserves",
+            "embarked-in-TRANSPORT"
+          ],
+          "clarificationRows": [
+            "03.02.01",
+            "03.02.02",
+            "03.02.03"
+          ],
+          "clarificationValues": {
+            "strategicReservesOverhangEnemyMoreThanInches": 8,
             "disembark": {
               "whollyWithinInches": 3,
-              "oversizeFallbackBaseWithinInches": 1,
-              "oversizeDimensionInches": 3,
-              "mustBeUnengaged": true
+              "fallbackTrigger": "model-size-prevents-setting-up-wholly-within-3-inches",
+              "typicalExample": {
+                "modelLargerThanInchesInAllDirections": 3
+              },
+              "fallbackBaseWithinInches": 1
             }
-          },
-          "redeploy": {
-            "remove": true,
-            "deployAgainUsingNormalRules": true,
-            "example": "Infiltrators"
           }
         }
       }
