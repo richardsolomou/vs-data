@@ -22,7 +22,7 @@
       "phases": [
         "shooting"
       ],
-      "turn": "opponent",
+      "turn": "own",
       "type": "strategic-ploy"
     },
     "parts": {
@@ -46,30 +46,24 @@
           "limit": "phase",
           "when": {
             "at": "phase",
-            "after": "enemy-selected-targets"
+            "after": "friendly-shot"
           },
           "target": {
-            "count": 1,
-            "side": "friendly",
+            "triggering": true,
             "entity": "unit",
-            "anyOf": [
-              {
-                "keywords": [
-                  "LEAGUES OF VOTANN",
-                  "INFANTRY"
-                ]
-              },
-              {
-                "keywords": [
-                  "LEAGUES OF VOTANN",
-                  "MOUNTED"
-                ]
-              }
-            ],
-            "conditions": [
-              "targeted-by-the-attacking-unit"
+            "keywords": [
+              "LEAGUES OF VOTANN"
             ]
           }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
         },
         "detail": {
           "trigger": {
@@ -94,7 +88,13 @@
               "action": "allow-start-action-after-shooting"
             }
           ]
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
       }
     }
   }

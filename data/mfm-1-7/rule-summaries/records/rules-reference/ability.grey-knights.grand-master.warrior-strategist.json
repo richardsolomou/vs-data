@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "kind": "ability",
-  "id": "aeldari.wraithknight.point-blank-devastation",
+  "id": "grey-knights.grand-master.warrior-strategist",
   "rulesVersion": {
     "edition": "11th",
     "update": "MFM 1.7"
@@ -12,8 +12,8 @@
   },
   "data": {
     "ruleType": "unit-ability",
-    "group": "Wraithknight",
-    "summary": "Whenever the heavy wraithcannon or suncannon of this model targets a unit at half range or less, you can re-roll its dice for the number of attacks.",
+    "group": "Grand Master",
+    "summary": "Once per battle round for your whole army, when you use a [Stratagem](vsdata:core-rule/stratagems) on a unit that includes a model with this ability, you can make that use cost 1CP less.",
     "citations": [
       {
         "type": "app",
@@ -28,24 +28,15 @@
       "version": "1",
       "fields": {
         "detail": {
-          "source": "this-model",
-          "trigger": {
-            "event": "source-model-weapon-targets-unit",
-            "anyWeapon": [
-              "Heavy wraithcannon",
-              "Suncannon"
-            ],
-            "target": {
-              "maximumFractionOfWeaponRange": {
-                "numerator": 1,
-                "denominator": 2
-              }
-            }
+          "scope": "army",
+          "limit": {
+            "uses": 1,
+            "period": "battle round"
           },
+          "trigger": "a Stratagem targets an army unit with this ability",
           "effect": {
-            "recipient": "triggering-weapon-attack-count-dice",
             "optional": true,
-            "kind": "re-roll"
+            "cpCostReduction": 1
           }
         }
       }
