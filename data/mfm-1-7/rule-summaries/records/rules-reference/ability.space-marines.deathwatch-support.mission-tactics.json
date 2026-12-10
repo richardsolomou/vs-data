@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "deathwatch.deathwatch-support"
     },
-    "summary": "Your **KILL TEAM** units that have this ability get these 3 abilities:\n\n- **Furor Tactics**: while the unit has the **devastator doctrine** active, its attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.\n- **Malleus Tactics**: while the unit has the **tactical doctrine** active, its attacks get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.\n- **Purgatus Tactics**: while the unit has the **assault doctrine** active, its attacks against enemy units up to 9\" from it get **[[PRECISION]](vsdata:weapon-ability/precision)**.\n\nYour army can include **DEATHWATCH** units worth up to 500 points in total, even though their Chapter faction keyword differs from that of your other units. Unless a rule says otherwise, you cannot pick a **DEATHWATCH** model as your **WARLORD** when you [muster your army](vsdata:core-rule/muster-armies), and **KILL TEAM** units can take Enhancements only from this Detachment.\n\nThese are exceptions to the army rules for Space Marine Chapters.",
+    "summary": "Your **KILL TEAM** units that have this ability get these abilities:\n\n**Furor Tactics**: while the unit has the [devastator doctrine](vsdata:ability/space-marines.combat-doctrines) active, its attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.\n\n**Malleus Tactics**: while the unit has the [tactical doctrine](vsdata:ability/space-marines.combat-doctrines) active, its attacks get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.\n\n**Purgatus Tactics**: while the unit has the [assault doctrine](vsdata:ability/space-marines.combat-doctrines) active, its attacks against enemy units up to 9\" from it get **[[PRECISION]](vsdata:weapon-ability/precision)**.\n\n**DEATHWATCH ALLIES**: your army can include a single **DEATHWATCH KILL TEAM** unit at most and a single **DEATHWATCH CHARACTER** unit at most, although they do not share a Chapter faction keyword with your army's other units. Unless a rule says otherwise, a **DEATHWATCH** model cannot be your **WARLORD** as you [muster your army](vsdata:core-rule/muster-armies). **DEATHWATCH** units can take only Enhancements from this Detachment. Including those allied **DEATHWATCH** units overrides the army rule Space Marine Chapters and the Chapter limits that Detachments set.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -684,6 +684,10 @@
         },
         "references": [
           {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
             "kind": "core-rule",
             "id": "muster-armies"
           },
@@ -701,53 +705,96 @@
           }
         ],
         "detail": {
-          "grantedAbilities": {
+          "kind": "detachment-rule",
+          "detachment": "Deathwatch Support",
+          "grant": {
             "recipients": {
               "side": "friendly",
+              "entity": "unit",
               "keywordsAll": [
                 "KILL TEAM"
               ],
-              "hasAbility": "Mission Tactics"
+              "hasThisAbility": true
             },
             "abilities": [
               {
                 "name": "Furor Tactics",
-                "whileDoctrineActive": "devastator doctrine",
-                "attacks": "all",
-                "grant": "[SUSTAINED HITS 1]",
-                "value": 1
+                "condition": {
+                  "doctrineActive": "devastator doctrine"
+                },
+                "effects": [
+                  {
+                    "kind": "grant-weapon-ability",
+                    "attacks": "all",
+                    "ability": "SUSTAINED HITS 1"
+                  }
+                ]
               },
               {
                 "name": "Malleus Tactics",
-                "whileDoctrineActive": "tactical doctrine",
-                "attacks": "all",
-                "grant": "[LETHAL HITS]"
+                "condition": {
+                  "doctrineActive": "tactical doctrine"
+                },
+                "effects": [
+                  {
+                    "kind": "grant-weapon-ability",
+                    "attacks": "all",
+                    "ability": "LETHAL HITS"
+                  }
+                ]
               },
               {
                 "name": "Purgatus Tactics",
-                "whileDoctrineActive": "assault doctrine",
-                "attacks": "against an enemy unit within range",
-                "rangeInches": 9,
-                "grant": "[PRECISION]"
+                "condition": {
+                  "doctrineActive": "assault doctrine"
+                },
+                "effects": [
+                  {
+                    "kind": "grant-weapon-ability",
+                    "attacks": "all",
+                    "ability": "PRECISION",
+                    "targetWithinInches": 9,
+                    "of": "this-unit"
+                  }
+                ]
               }
             ]
           },
           "deathwatchAllies": {
-            "unitsKeyword": "DEATHWATCH",
-            "ignoresChapterFactionKeywordMatch": true,
-            "maxCombinedPoints": 500,
-            "warlordBan": {
-              "keyword": "DEATHWATCH",
+            "maxUnits": [
+              {
+                "keywordsAll": [
+                  "DEATHWATCH",
+                  "KILL TEAM"
+                ],
+                "max": 1
+              },
+              {
+                "keywordsAll": [
+                  "DEATHWATCH",
+                  "CHARACTER"
+                ],
+                "max": 1
+              }
+            ],
+            "ignoresChapterKeyword": true,
+            "warlord": {
+              "allowed": false,
+              "keywordsAll": [
+                "DEATHWATCH"
+              ],
               "unlessOtherwiseStated": true
             },
-            "enhancementRestriction": {
-              "unitsKeyword": "KILL TEAM",
-              "onlyFromThisDetachment": true
-            }
-          },
-          "exceptionTo": {
-            "rule": "Space Marine Chapters Army Rules",
-            "page": 156
+            "enhancements": {
+              "keywordsAll": [
+                "DEATHWATCH"
+              ],
+              "onlyFrom": "this-detachment"
+            },
+            "exceptionTo": [
+              "Space Marine Chapters army rule",
+              "detachment Chapter restrictions"
+            ]
           }
         }
       }

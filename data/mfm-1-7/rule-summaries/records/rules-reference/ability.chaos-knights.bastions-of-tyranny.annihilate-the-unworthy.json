@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "chaos-knights.bastions-of-tyranny"
     },
-    "summary": "Attacks by your **KNIGHT TYRANT** units against a **[battle-shocked](vsdata:core-rule/battle-shock)** unit get +1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "summary": "Attacks by your **KNIGHT TYRANT** units against a unit below its [Starting Strength](vsdata:core-rule/units-and-models) get +1 to [Hit](vsdata:core-rule/hit-rolls).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -47,7 +47,7 @@
                 {
                   "conditions": [
                     {
-                      "kind": "target-battle-shocked"
+                      "kind": "target-below-starting-strength"
                     }
                   ],
                   "effects": [
@@ -84,7 +84,7 @@
                       ]
                     },
                     {
-                      "kind": "target-battle-shocked"
+                      "kind": "target-below-starting-strength"
                     }
                   ],
                   "effects": [
@@ -111,7 +111,7 @@
                 {
                   "conditions": [
                     {
-                      "kind": "target-battle-shocked"
+                      "kind": "target-below-starting-strength"
                     }
                   ],
                   "effects": [
@@ -143,7 +143,7 @@
                       ]
                     },
                     {
-                      "kind": "target-battle-shocked"
+                      "kind": "target-below-starting-strength"
                     }
                   ],
                   "effects": [
@@ -169,7 +169,7 @@
                 {
                   "conditions": [
                     {
-                      "kind": "target-battle-shocked"
+                      "kind": "target-below-starting-strength"
                     }
                   ],
                   "effects": [
@@ -201,7 +201,7 @@
                       ]
                     },
                     {
-                      "kind": "target-battle-shocked"
+                      "kind": "target-below-starting-strength"
                     }
                   ],
                   "effects": [
@@ -319,28 +319,28 @@
         "detail": {
           "kind": "detachment-rule",
           "detachment": "Bastions of Tyranny",
-          "attackers": {
-            "side": "friendly",
-            "keywordsAll": [
-              "KNIGHT TYRANT"
-            ]
-          },
-          "condition": {
-            "targetState": "battle-shocked"
-          },
-          "modifier": {
-            "roll": "hit",
-            "delta": 1
-          }
+          "effects": [
+            {
+              "attackers": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "KNIGHT TYRANT"
+                ]
+              },
+              "targetCondition": "below-starting-strength",
+              "roll": "hit",
+              "modifier": 1
+            }
+          ]
         },
         "references": [
           {
             "kind": "core-rule",
-            "id": "battle-shock"
+            "id": "hit-rolls"
           },
           {
             "kind": "core-rule",
-            "id": "hit-rolls"
+            "id": "units-and-models"
           }
         ]
       }

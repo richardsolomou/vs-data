@@ -7,26 +7,35 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Achilles Ridgerunners",
-    "summary": "Whenever the bearer's unit finishes shooting, pick an enemy unit hit by any attacks the bearer made in the phase. Attacks by your **GENESTEALER CULTS** models against that unit get **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)** for the rest of the phase.",
+    "summary": "After this unit shoots in your **[Shooting phase](vsdata:core-rule/shooting-phase)**, pick one enemy unit that any of the bearer's ranged weapons targeted. Until the phase ends, attacks by your **GENESTEALER CULTS** models against it have **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
         "combat": {
           "applies": {
             "target": {
@@ -49,92 +58,13 @@
           },
           "readings": [
             {
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
               "choices": [],
               "default": 0
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "selected-target"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "weaponAbility": "IGNORES COVER"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "attacker"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "selected-target"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "modelKeywords": [
-                        "GENESTEALER CULTS"
-                      ],
-                      "weaponAbility": "IGNORES COVER"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "attacker"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "GENESTEALER CULTS"
-                      ]
-                    },
-                    {
-                      "kind": "selected-target"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "modelKeywords": [
-                        "GENESTEALER CULTS"
-                      ],
-                      "weaponAbility": "IGNORES COVER"
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "attacker"
-              ]
             }
           ],
           "trees": [
@@ -145,32 +75,7 @@
             ],
             [
               {
-                "ask": {
-                  "everyModelHas": "GENESTEALER CULTS"
-                },
-                "yes": 1,
-                "no": 2
-              },
-              {
                 "reading": 1
-              },
-              {
-                "ask": {
-                  "unitHas": "GENESTEALER CULTS"
-                },
-                "yes": 3,
-                "no": 4
-              },
-              {
-                "reading": 2
-              },
-              {
-                "reading": 0
-              }
-            ],
-            [
-              {
-                "reading": 3
               }
             ]
           ],
@@ -183,29 +88,33 @@
             "leading.one.unknown": 0,
             "leading.many.known": 0,
             "leading.many.unknown": 0,
-            "aura.one.known": 1,
-            "aura.one.unknown": 2,
-            "aura.many.known": 1,
-            "aura.many.unknown": 2,
-            "stratagem-shooting.one.known": 1,
-            "stratagem-shooting.one.unknown": 2,
-            "stratagem-shooting.many.known": 1,
-            "stratagem-shooting.many.unknown": 2,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
             "stratagem-fight.one.known": 1,
-            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.one.unknown": 1,
             "stratagem-fight.many.known": 1,
-            "stratagem-fight.many.unknown": 2,
-            "stratagem-both.one.known": 1,
-            "stratagem-both.one.unknown": 2,
-            "stratagem-both.many.known": 1,
-            "stratagem-both.many.unknown": 2,
-            "army.one.known": 1,
-            "army.one.unknown": 2,
-            "army.many.known": 1,
-            "army.many.unknown": 2
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
           }
         },
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
           {
             "kind": "weapon-ability",
             "id": "ignores-cover"
@@ -213,12 +122,12 @@
         ],
         "detail": {
           "source": "wargear-bearer",
-          "timing": "each-time-bearer-shoots",
+          "timing": "after-this-unit-shoots-in-own-shooting-phase",
           "selection": {
             "side": "enemy",
             "entity": "unit",
             "count": 1,
-            "minimumHitsFromBearer": 1,
+            "condition": "targeted-by-bearers-ranged-weapons",
             "optional": false
           },
           "duration": "through-end-of-that-phase",

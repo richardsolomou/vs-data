@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -26,24 +26,19 @@
       "type": "wargear"
     },
     "parts": {
-      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks its charge target.",
-      "target": "A **T’AU EMPIRE GRENADES** unit of yours that is one of that charge's targets.",
-      "effect": "The charging unit takes a Battle-shock test at once, and gets -1 to its Charge rolls for the rest of the phase.",
-      "restrictions": "A unit in Engagement Range of any enemy unit cannot be targeted."
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks the targets of its charge.",
+      "target": "A **T’AU EMPIRE GRENADES** unit of yours that is a target of that charge.",
+      "effect": "The charging unit:\n\n- takes a [Battle-shock test](vsdata:core-rule/battle-shock) at once\n- gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) for the rest of the phase",
+      "restrictions": "A unit in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit cannot be the target."
     },
-    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks its charge target.\n\n**Target:** A **T’AU EMPIRE GRENADES** unit of yours that is one of that charge's targets.\n\n**Effect:** The charging unit takes a Battle-shock test at once, and gets -1 to its Charge rolls for the rest of the phase.\n\n**Restrictions:** A unit in Engagement Range of any enemy unit cannot be targeted.",
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit picks the targets of its charge.\n\n**Target:** A **T’AU EMPIRE GRENADES** unit of yours that is a target of that charge.\n\n**Effect:** The charging unit:\n\n- takes a [Battle-shock test](vsdata:core-rule/battle-shock) at once\n- gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) for the rest of the phase\n\n**Restrictions:** A unit in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit cannot be the target.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -80,6 +75,7 @@
           ]
         },
         "detail": {
+          "detachment": "Kauyon",
           "trigger": {
             "windows": [
               {
@@ -87,40 +83,53 @@
                 "turn": "opponent"
               }
             ],
-            "event": "enemy-unit-selected-charge-target"
+            "event": "enemy-unit-selected-charge-targets"
           },
           "target": {
-            "owner": "your-army",
             "entity": "unit",
             "count": 1,
+            "side": "friendly",
             "keywords": [
               "T’AU EMPIRE",
               "GRENADES"
             ],
-            "condition": "selected-as-charge-target"
+            "condition": "target-of-that-charge",
+            "excludedCondition": "in-engagement-range-of-enemy-unit"
           },
           "effects": [
             {
-              "action": "battle-shock-test",
-              "recipient": "charging-enemy-unit"
+              "kind": "battle-shock-test",
+              "recipient": "charging-enemy-unit",
+              "immediate": true
             },
             {
-              "action": "modify-roll",
               "roll": "charge",
+              "recipient": "charging-enemy-unit",
               "modifier": -1,
-              "duration": "end-of-phase"
+              "duration": "phase"
             }
           ],
           "restrictions": [
-            {
-              "cannotTarget": "unit-within-engagement-range-of-enemy"
-            }
+            "target-not-in-engagement-range"
           ]
         },
+        "combat": null,
         "references": [
           {
             "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
             "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
           }
         ]
       }

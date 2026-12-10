@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Sir Hekhtur",
-    "summary": "If the Canis Rex model of yours is destroyed, this model counts as disembarking from a **TRANSPORT** that was destroyed and must make an Emergency Disembarkation. Only Core Stratagems among yours can target Sir Hekhtur. Your Canis Rex unit counts as destroyed only once Sir Hekhtur is too.",
+    "summary": "When the **Canis Rex** model in your army is destroyed, this model counts as [disembarking](vsdata:core-rule/disembarking) from a [Transport](vsdata:core-rule/transports) that was destroyed, and has to make an [Emergency Disembarkation](vsdata:core-rule/emergency-disembark-move). Of your [Stratagems](vsdata:core-rule/stratagems), only Core Stratagems can target Sir Hekhtur. Your **Canis Rex** model or unit counts as neither destroyed nor having left the battlefield before Sir Hekhtur is destroyed too.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -28,23 +28,25 @@
       "version": "1",
       "fields": {
         "detail": {
-          "ability": {
-            "datasheet": "Sir Hekhtur",
-            "effects": [
-              {
-                "trigger": "canis-rex-model-destroyed",
-                "treatAs": "disembarking-from-destroyed-transport",
-                "mustPerform": "emergency-disembarkation"
-              },
-              {
-                "restriction": "not-targetable-by-your-stratagems",
-                "except": "core-stratagems"
-              },
-              {
-                "canisRexUnitDestroyedOnlyWhen": "sir-hekhtur-destroyed"
-              }
-            ]
-          }
+          "kind": "unit-ability",
+          "datasheet": "Sir Hekhtur",
+          "effects": [
+            {
+              "trigger": "canis-rex-model-destroyed",
+              "kind": "treated-as-disembarking-from-destroyed-transport",
+              "emergencyDisembarkation": true
+            },
+            {
+              "kind": "stratagem-targeting",
+              "allowed": "core-stratagems-only",
+              "side": "friendly"
+            },
+            {
+              "kind": "linked-destruction",
+              "unit": "Canis Rex",
+              "notDestroyedOrLeftUntil": "sir-hekhtur-destroyed"
+            }
+          ]
         }
       }
     }

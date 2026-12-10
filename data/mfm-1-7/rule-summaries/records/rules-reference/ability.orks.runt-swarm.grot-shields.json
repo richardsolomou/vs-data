@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -25,18 +25,18 @@
       "turn": "opponent"
     },
     "parts": {
-      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **ORKS INFANTRY** units, other than a **GRETCHIN** unit.",
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets an **ORKS INFANTRY** unit of yours, other than a **GRETCHIN** unit.",
       "target": "A **GRETCHIN** unit of yours up to 3\" from that **ORKS INFANTRY** unit.",
-      "effect": "Whenever a [Hit roll](vsdata:core-rule/hit-rolls) for a ranged attack by that enemy unit against that **ORKS** unit scores a hit, while your **GRETCHIN** unit still has a model on the battlefield, that attack's sequence ends and your **GRETCHIN** unit takes a [mortal wound](vsdata:core-rule/mortal-wounds)."
+      "effect": "As the [Hit Rolls](vsdata:core-rule/hit-rolls) step of that enemy unit's attacks ends, if those attacks target the **ORKS INFANTRY** unit, these steps happen:\n\n1. Your opponent picks a hit.\n2. That hit's [attack sequence](vsdata:core-rule/attack-sequence) stops.\n3. Your **GRETCHIN** unit takes a [mortal wound](vsdata:core-rule/mortal-wounds).\n\nThe steps repeat until no hits remain to resolve or until the **GRETCHIN** unit has been destroyed, whichever is sooner. Once the **GRETCHIN** unit has been destroyed, any hits left resolve as normal."
     },
-    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets one of your **ORKS INFANTRY** units, other than a **GRETCHIN** unit.\n\n**Target:** A **GRETCHIN** unit of yours up to 3\" from that **ORKS INFANTRY** unit.\n\n**Effect:** Whenever a [Hit roll](vsdata:core-rule/hit-rolls) for a ranged attack by that enemy unit against that **ORKS** unit scores a hit, while your **GRETCHIN** unit still has a model on the battlefield, that attack's sequence ends and your **GRETCHIN** unit takes a [mortal wound](vsdata:core-rule/mortal-wounds).",
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy unit targets an **ORKS INFANTRY** unit of yours, other than a **GRETCHIN** unit.\n\n**Target:** A **GRETCHIN** unit of yours up to 3\" from that **ORKS INFANTRY** unit.\n\n**Effect:** As the [Hit Rolls](vsdata:core-rule/hit-rolls) step of that enemy unit's attacks ends, if those attacks target the **ORKS INFANTRY** unit, these steps happen:\n\n1. Your opponent picks a hit.\n2. That hit's [attack sequence](vsdata:core-rule/attack-sequence) stops.\n3. Your **GRETCHIN** unit takes a [mortal wound](vsdata:core-rule/mortal-wounds).\n\nThe steps repeat until no hits remain to resolve or until the **GRETCHIN** unit has been destroyed, whichever is sooner. Once the **GRETCHIN** unit has been destroyed, any hits left resolve as normal.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -69,126 +69,20 @@
           ]
         },
         "combat": {
-          "applies": {
-            "target": {
-              "anyOf": [
-                [
-                  "ORKS INFANTRY"
-                ]
-              ],
-              "excluded": [
-                "GRETCHIN"
-              ]
-            }
-          },
-          "readings": [
-            {
-              "roles": [
-                "attacker"
-              ]
-            },
-            {
-              "choices": [],
-              "default": 0
-            }
-          ],
-          "trees": [
-            [
-              {
-                "reading": 0
-              }
-            ],
-            [
-              {
-                "reading": 1
-              }
-            ]
-          ],
-          "contexts": {
-            "own.one.known": 0,
-            "own.one.unknown": 0,
-            "own.many.known": 0,
-            "own.many.unknown": 0,
-            "leading.one.known": 0,
-            "leading.one.unknown": 0,
-            "leading.many.known": 0,
-            "leading.many.unknown": 0,
-            "aura.one.known": 0,
-            "aura.one.unknown": 0,
-            "aura.many.known": 0,
-            "aura.many.unknown": 0,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 0,
-            "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 0,
-            "stratagem-fight.one.known": 1,
-            "stratagem-fight.one.unknown": 1,
-            "stratagem-fight.many.known": 1,
-            "stratagem-fight.many.unknown": 1,
-            "stratagem-both.one.known": 0,
-            "stratagem-both.one.unknown": 0,
-            "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 0,
-            "army.one.known": 0,
-            "army.one.unknown": 0,
-            "army.many.known": 0,
-            "army.many.unknown": 0
-          }
-        },
-        "detail": {
-          "trigger": {
-            "windows": [
-              {
-                "phase": "shooting",
-                "turn": "opponent"
-              }
-            ],
-            "event": "enemy-unit-selected-ranged-attack-targets"
-          },
-          "target": {
-            "owner": "your-army",
-            "entity": "unit",
-            "count": 1,
-            "keywords": [
-              "Gretchin"
-            ],
-            "distance": {
-              "unit": "inch",
-              "amount": 3,
-              "from": "friendly-orks-infantry-unit-chosen-for-trigger-attacks",
-              "comparator": "at-most"
-            },
-            "protectedUnit": {
-              "keywords": [
-                "Orks Infantry"
-              ],
-              "excludingKeywords": [
-                "Gretchin"
-              ]
-            }
-          },
-          "effects": [
-            {
-              "action": "end-attack-sequence",
-              "actor": "triggering-enemy-unit",
-              "attackTarget": "protected-orks-infantry-unit",
-              "attackType": "ranged",
-              "event": "hit-roll-scores-hit",
-              "condition": "selected-gretchin-unit-still-on-battlefield",
-              "exclude": "automatic-hit-without-roll"
-            },
-            {
-              "action": "inflict-mortal-wounds",
-              "recipient": "selected-gretchin-unit",
-              "amount": 1,
-              "timing": "after-ending-that-attack-sequence"
-            }
-          ]
+          "unresolved": "The Stratagem protects the targeted unit from enemy shooting, but the reading types it as the attacker's effect; withheld until the reader reads its defending role."
         },
         "references": [
           {
             "kind": "core-rule",
+            "id": "attack-sequence"
+          },
+          {
+            "kind": "core-rule",
             "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
           },
           {
             "kind": "core-rule",
@@ -198,7 +92,62 @@
             "kind": "core-rule",
             "id": "shooting-phase"
           }
-        ]
+        ],
+        "detail": {
+          "detachment": "Runt Swarm",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-targets-friendly-unit",
+            "targetedUnit": {
+              "keywords": [
+                "ORKS",
+                "INFANTRY"
+              ],
+              "excludedKeywords": [
+                "GRETCHIN"
+              ]
+            }
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywords": [
+              "GRETCHIN"
+            ],
+            "withinInchesOfTargetedUnit": 3
+          },
+          "effects": [
+            {
+              "kind": "redirect-hits",
+              "at": "end-of-hit-rolls-step",
+              "condition": "attacks-target-the-orks-infantry-unit",
+              "steps": [
+                {
+                  "opponentSelects": "hit",
+                  "count": 1
+                },
+                {
+                  "endAttackSequenceFor": "that-hit"
+                },
+                {
+                  "gretchinUnitTakesMortalWounds": 1
+                }
+              ],
+              "repeatUntil": [
+                "no-hits-left",
+                "gretchin-unit-destroyed"
+              ],
+              "afterDestroyed": "remaining-hits-continue"
+            }
+          ],
+          "restrictions": []
+        }
       }
     }
   }

@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Commissar Graves",
-    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), whenever an **ASTRA MILITARUM REGIMENT** unit of yours [disembarks](vsdata:core-rule/disembarking) from a **TRANSPORT** up to 6\" from this model, this model can give that unit an [Order](vsdata:ability/astra-militarum.voice-of-command) once it is set up, no matter how many Orders it has already issued in the turn.",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), whenever an **ASTRA MILITARUM REGIMENT** unit of yours [disembarks](vsdata:core-rule/disembarking) from a **TRANSPORT** up to 12\" from this model, after it is [set up](vsdata:core-rule/set-up), the model with this ability can give it an [Order](vsdata:ability/astra-militarum.voice-of-command), no matter how many Orders that model has given already in the turn.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -37,24 +37,28 @@
           ]
         },
         "detail": {
-          "timing": {
-            "turn": "own",
-            "phase": "movement"
-          },
+          "kind": "unit-ability",
+          "datasheet": "Commissar Graves",
           "trigger": {
+            "phase": "movement",
+            "turn": "own",
             "event": "friendly-unit-disembarks",
             "unitKeywordsAll": [
               "ASTRA MILITARUM",
               "REGIMENT"
             ],
-            "transportWithinInches": 6
+            "transportWithinInches": 12
           },
-          "effect": {
-            "afterSetUp": true,
-            "issueOrders": 1,
-            "to": "that-unit",
-            "ignoresOrdersAlreadyIssued": true
-          }
+          "effects": [
+            {
+              "kind": "issue-order",
+              "count": 1,
+              "to": "disembarked-unit",
+              "after": "set-up",
+              "ignoresOrdersAlreadyIssued": true,
+              "issuer": "this-model"
+            }
+          ]
         },
         "references": [
           {
@@ -68,6 +72,10 @@
           {
             "kind": "core-rule",
             "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "set-up"
           }
         ]
       }

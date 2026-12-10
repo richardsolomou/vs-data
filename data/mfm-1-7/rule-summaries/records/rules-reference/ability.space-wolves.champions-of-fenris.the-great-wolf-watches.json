@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "space-wolves.champions-of-fenris"
     },
-    "summary": "Your **ADEPTUS ASTARTES CHARACTER** units get this ability:\n\n**Countercharge**: For each unit, once per battle round, when you use the **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem on it, that use costs 1CP less.",
+    "summary": "Your **ADEPTUS ASTARTES CHARACTER** units get this ability:\n\n**Countercharge**: it lowers the cost of the [Heroic Intervention](vsdata:ability/core.heroic-intervention) Stratagem for this unit. Once per battle round for this unit, a use of that Stratagem on it costs 1CP less.\n\nYour army can contain **SPACE WOLVES** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -54,44 +54,34 @@
           }
         ],
         "detail": {
-          "behavior": "passive",
-          "scope": {
-            "duration": "permanent"
-          },
-          "effect": {
-            "type": "ability-grant",
-            "target": {
-              "owner": "friendly",
-              "all_of": [
+          "kind": "detachment-rule",
+          "detachment": "Champions of Fenris",
+          "grant": {
+            "name": "Countercharge",
+            "recipients": {
+              "side": "friendly",
+              "entity": "unit",
+              "keywordsAll": [
                 "ADEPTUS ASTARTES",
                 "CHARACTER"
               ]
             },
-            "modifier": {
-              "ability": {
-                "ability_id": "the-great-wolf-watches-space-wolves",
-                "definition_id": "countercharge"
-              },
-              "definition": {
-                "type": "ability-part",
-                "name": "Countercharge",
-                "effect": {
-                  "type": "cost-modifier",
-                  "target": "this-unit",
-                  "modifier": {
-                    "of": "stratagem",
-                    "operation": "decrease",
-                    "amount": 1,
-                    "applies_to": "targeting-this-unit",
-                    "id": "heroic-intervention"
-                  }
-                },
-                "usage": {
-                  "frequency": "once-per-battle-round",
-                  "per": "unit"
-                }
+            "usage": {
+              "oncePer": "battle-round",
+              "scope": "unit"
+            },
+            "effects": [
+              {
+                "kind": "stratagem-cost",
+                "stratagem": "Heroic Intervention",
+                "target": "this-unit",
+                "cpDelta": -1
               }
-            }
+            ]
+          },
+          "chapterLimit": {
+            "allowed": "SPACE WOLVES",
+            "excludesOtherChapters": true
           }
         },
         "combat": null

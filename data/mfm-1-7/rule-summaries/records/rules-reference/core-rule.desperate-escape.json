@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -16,14 +16,14 @@
     "ruleNumber": "09.07.01",
     "order": 142,
     "anchor": "09.07.01",
-    "summary": "A **Desperate Escape test** is the set of **[Hazard Rolls](vsdata:core-rule/hazard-rolls)** a unit makes for a **[Fall-Back Move](vsdata:core-rule/fall-back)** in Desperate Escape mode. An ability that lowers the test lowers each of those rolls instead.",
+    "summary": "Wherever a rule mentions a Desperate Escape test, it means the [hazard rolls](vsdata:core-rule/hazard-rolls) a unit makes when it falls back using desperate escape mode. An ability that subtracts from a Desperate Escape test subtracts from those hazard rolls instead.\n\nWhen a Stratagem or ability tells a unit to take a Desperate Escape test, the unit:\n\n- has to go with desperate escape mode whenever it is picked for a [fall-back move](vsdata:core-rule/fall-back)\n- has to make a hazard roll for every model in it\n- has to take a [battle-shock roll](vsdata:core-rule/battle-shock)\n\nSo a battle-shocked unit falling back from Bloodletters with Bane of Cowards makes those hazard rolls at -1, and an ability letting a unit re-roll its Desperate Escape tests lets it re-roll those hazard rolls.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -32,25 +32,33 @@
       "fields": {
         "detail": {
           "kind": "test-terminology",
+          "ruleNumber": "09.07.01",
           "alias": {
             "test": "desperate-escape-test",
             "rollType": "hazard-roll",
-            "appliesTo": "all-rolls-for-desperate-escape-fall-back-mode",
-            "moveRuleId": "f111db3a-a67c-4194-be71-69c66db5cb94",
-            "rollRuleId": "1152e46c-4e82-44f3-9c11-db4a421dda26"
+            "appliesTo": "desperate-escape-mode-of-fall-back-move"
           },
-          "abilityPenalty": {
-            "input": "desperate-escape-test",
-            "operation": "subtract",
-            "appliesTo": "each-roll-in-the-set"
+          "subtractFromTest": "subtract-from-those-hazard-rolls",
+          "forcedTest": {
+            "source": [
+              "stratagem",
+              "ability"
+            ],
+            "mustUseDesperateEscapeMode": true,
+            "hazardRollsPerModel": 1,
+            "battleShockRoll": true
           },
-          "workedExample": {
-            "abilityQid": "ability:chaos-daemons.bloodletters.bane-of-cowards",
-            "opposingUnit": "Bloodletters",
-            "fallingBackUnitState": "battle-shocked",
-            "moveMode": "desperate-escape",
-            "modifierPerHazardRoll": -1
-          }
+          "examples": [
+            {
+              "ability": "Bane of Cowards",
+              "unit": "Bloodletters",
+              "fallingBackUnitState": "battle-shocked",
+              "hazardRollModifier": -1
+            },
+            {
+              "rerollDesperateEscapeTests": "reroll-those-hazard-rolls"
+            }
+          ]
         }
       }
     }

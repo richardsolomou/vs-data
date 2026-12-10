@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "detachment-rule",
@@ -17,12 +17,14 @@
       "kind": "detachment",
       "id": "leagues-of-votann.hearthfyre-arsenal"
     },
-    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, you get 1YP per objective marker you control outside your deployment zone.\n\nAttacks by your **BRÔKHYR**, **IRONKIN STEELJACKS** and **ARKANYST EVALUATOR** units can re-roll 1s to Hit.\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), you can spend 1YP as a **LEAGUES OF VOTANN** unit of yours is selected to shoot, and its attacks can then re-roll 1s to Hit.",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, you get 1YP per [objective marker](vsdata:core-rule/objectives) you control outside your deployment zone.\n\nAttacks by your **BRÔKHYR**, **IRONKIN STEELJACKS** and **ARKANYST EVALUATOR** units can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls).\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), whenever a **LEAGUES OF VOTANN** unit of yours is **selected to shoot**, its attacks can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) if you spend 1YP.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -47,62 +49,88 @@
           "unresolved": "The reading gives one unit the same effect twice, which the rule does not."
         },
         "detail": {
-          "detachmentRule": {
-            "resource": "YP",
-            "gain": {
+          "kind": "detachment-rule",
+          "detachment": "Hearthfyre Arsenal",
+          "parts": [
+            {
               "when": {
                 "phase": "command",
                 "turn": "own",
-                "timing": "end-of-phase"
+                "point": "end"
               },
-              "perObjectiveControlledOutsideDeploymentZone": 1,
-              "cap": null
+              "gain": {
+                "resource": "YP",
+                "amount": 1,
+                "per": "objective marker you control",
+                "excluding": "objective markers within your deployment zone"
+              }
             },
-            "always": [
-              {
-                "units": {
-                  "keywords": [
-                    "BRÔKHYR",
-                    "IRONKIN STEELJACKS",
-                    "ARKANYST EVALUATOR"
+            {
+              "recipients": {
+                "side": "friendly",
+                "anyOf": [
+                  [
+                    "BRÔKHYR"
                   ],
-                  "keywordMatch": "any"
-                },
-                "reroll": {
+                  [
+                    "IRONKIN STEELJACKS"
+                  ],
+                  [
+                    "ARKANYST EVALUATOR"
+                  ]
+                ]
+              },
+              "effects": [
+                {
+                  "kind": "re-roll",
                   "roll": "hit",
                   "values": [
                     1
                   ]
                 }
-              }
-            ],
-            "spend": [
-              {
-                "when": {
-                  "phase": "shooting",
-                  "turn": "own",
-                  "event": "unit-selected-to-shoot"
-                },
+              ]
+            },
+            {
+              "trigger": {
+                "phase": "shooting",
+                "turn": "own",
+                "event": "friendly-unit-selected-to-shoot",
                 "units": {
-                  "keywords": [
+                  "side": "friendly",
+                  "keywordsAll": [
                     "LEAGUES OF VOTANN"
                   ]
-                },
-                "cost": 1,
-                "reroll": {
+                }
+              },
+              "optional": true,
+              "cost": {
+                "YP": 1
+              },
+              "effects": [
+                {
+                  "kind": "re-roll",
                   "roll": "hit",
                   "values": [
                     1
-                  ]
+                  ],
+                  "appliesTo": "that-unit"
                 }
-              }
-            ]
-          }
+              ]
+            }
+          ]
         },
         "references": [
           {
             "kind": "core-rule",
             "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
           },
           {
             "kind": "core-rule",

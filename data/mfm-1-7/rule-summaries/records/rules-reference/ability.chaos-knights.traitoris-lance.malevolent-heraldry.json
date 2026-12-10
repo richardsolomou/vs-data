@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "chaos-knights.traitoris-lance"
     },
-    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nWhenever you roll dice to decide at random which of your army's [Dread abilities](vsdata:ability/chaos-knights.harbingers-of-dread) become active, and the bearer is present on the battlefield, either or both of those dice can be re-rolled.",
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nEnemy units up to 9\" from the bearer's unit get -1 Ld.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -50,10 +50,13 @@
           "detachment": "Traitoris Lance",
           "effects": [
             {
-              "trigger": "you roll dice to randomly select active Dread abilities",
-              "condition": "bearer on the battlefield",
-              "reroll": "one or both results",
-              "optional": true
+              "units": {
+                "side": "enemy",
+                "withinInches": 9,
+                "measuredFrom": "bearer's unit"
+              },
+              "characteristic": "Ld",
+              "worsenBy": 1
             }
           ]
         }

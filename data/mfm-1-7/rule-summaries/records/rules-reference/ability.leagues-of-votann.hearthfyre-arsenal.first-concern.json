@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "stratagem",
@@ -26,16 +26,18 @@
       "type": "strategic-ploy"
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **BRÔKHYR** or **IRONKIN STEELJACKS** units has shot.",
-      "target": "That same **BRÔKHYR** or **IRONKIN STEELJACKS** unit.",
-      "effect": "The unit, if unengaged, can move up to 5\" as a normal move, ending in range of an objective. It cannot declare a charge, and cannot embark within a **TRANSPORT**, for the rest of the turn."
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after a **BRÔKHYR** or **IRONKIN STEELJACKS** unit of yours has shot.",
+      "target": "That **BRÔKHYR** or **IRONKIN STEELJACKS** unit.",
+      "effect": "If the unit is **[unengaged](vsdata:core-rule/engagement-range)**, it can move up to 5\" with a [Normal move](vsdata:core-rule/normal-move), and that move has to end in range of an [objective](vsdata:core-rule/objectives). The unit cannot [declare a charge](vsdata:core-rule/charge-move), nor [embark](vsdata:core-rule/embarking) within a **TRANSPORT**, for the rest of the turn."
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **BRÔKHYR** or **IRONKIN STEELJACKS** units has shot.\n\n**Target:** That same **BRÔKHYR** or **IRONKIN STEELJACKS** unit.\n\n**Effect:** The unit, if unengaged, can move up to 5\" as a normal move, ending in range of an objective. It cannot declare a charge, and cannot embark within a **TRANSPORT**, for the rest of the turn.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after a **BRÔKHYR** or **IRONKIN STEELJACKS** unit of yours has shot.\n\n**Target:** That **BRÔKHYR** or **IRONKIN STEELJACKS** unit.\n\n**Effect:** If the unit is **[unengaged](vsdata:core-rule/engagement-range)**, it can move up to 5\" with a [Normal move](vsdata:core-rule/normal-move), and that move has to end in range of an [objective](vsdata:core-rule/objectives). The unit cannot [declare a charge](vsdata:core-rule/charge-move), nor [embark](vsdata:core-rule/embarking) within a **TRANSPORT**, for the rest of the turn.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -77,7 +79,23 @@
         "references": [
           {
             "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
             "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
           },
           {
             "kind": "core-rule",
@@ -85,6 +103,7 @@
           }
         ],
         "detail": {
+          "detachment": "Hearthfyre Arsenal",
           "trigger": {
             "windows": [
               {
@@ -95,35 +114,44 @@
             "event": "friendly-unit-has-shot"
           },
           "target": {
-            "owner": "your-army",
             "entity": "unit",
             "count": 1,
-            "keywords": [
-              "BRÔKHYR",
-              "IRONKIN STEELJACKS"
+            "side": "friendly",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BRÔKHYR"
+                ]
+              },
+              {
+                "keywords": [
+                  "IRONKIN STEELJACKS"
+                ]
+              }
             ],
-            "keywordMatch": "any"
+            "is": "that-unit"
           },
           "effects": [
             {
-              "action": "normal-move",
-              "condition": "unit-unengaged",
-              "maxDistance": {
-                "unit": "inch",
-                "amount": 5
-              },
-              "mustEnd": "within-range-of-objective"
+              "kind": "move",
+              "move": "normal",
+              "maxInches": 5,
+              "optional": true,
+              "condition": "unengaged",
+              "mustEnd": "within range of an objective"
             },
             {
-              "action": "restrict",
-              "cannot": [
+              "kind": "ineligible",
+              "actions": [
                 "declare-charge",
-                "embark-transport"
+                "embark-within-transport"
               ],
-              "duration": "end-of-turn"
+              "duration": "turn"
             }
-          ]
-        }
+          ],
+          "restrictions": []
+        },
+        "combat": null
       }
     }
   }

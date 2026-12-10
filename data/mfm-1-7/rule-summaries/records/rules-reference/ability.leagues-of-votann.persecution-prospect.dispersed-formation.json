@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "stratagem",
@@ -26,16 +26,18 @@
       "type": "strategic-ploy"
     },
     "parts": {
-      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **LEAGUES OF VOTANN** units has shot.",
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after a **LEAGUES OF VOTANN** unit of yours has shot.",
       "target": "That same **LEAGUES OF VOTANN** unit.",
-      "effect": "The unit can still start an action, despite having made those attacks."
+      "effect": "Those attacks do not make the unit ineligible to [start an action](vsdata:core-rule/performing-actions)."
     },
-    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **LEAGUES OF VOTANN** units has shot.\n\n**Target:** That same **LEAGUES OF VOTANN** unit.\n\n**Effect:** The unit can still start an action, despite having made those attacks.",
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after a **LEAGUES OF VOTANN** unit of yours has shot.\n\n**Target:** That same **LEAGUES OF VOTANN** unit.\n\n**Effect:** Those attacks do not make the unit ineligible to [start an action](vsdata:core-rule/performing-actions).",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -66,6 +68,7 @@
           ]
         },
         "detail": {
+          "detachment": "Persecution Prospect",
           "trigger": {
             "windows": [
               {
@@ -76,20 +79,29 @@
             "event": "friendly-unit-has-shot"
           },
           "target": {
-            "owner": "your-army",
             "entity": "unit",
             "count": 1,
+            "side": "friendly",
             "keywords": [
               "LEAGUES OF VOTANN"
-            ]
+            ],
+            "is": "that-unit"
           },
           "effects": [
             {
-              "action": "allow-start-action-after-shooting"
+              "kind": "shooting-does-not-prevent",
+              "then": [
+                "start-action"
+              ]
             }
-          ]
+          ],
+          "restrictions": []
         },
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "performing-actions"
+          },
           {
             "kind": "core-rule",
             "id": "shooting-phase"

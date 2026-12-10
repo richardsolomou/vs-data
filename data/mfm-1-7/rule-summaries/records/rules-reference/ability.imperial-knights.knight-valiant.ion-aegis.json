@@ -7,26 +7,39 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Knight Valiant",
-    "summary": "While an **ARMIGER** model of yours is up to 6\" from this model, it gets the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) whenever a ranged attack targets it.",
+    "summary": "**Aura (6\")**: your **ARMIGER** units in range get [Feel No Pain 6+](vsdata:core-ability/feel-no-pain).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 6+",
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "ARMIGER"
+              ]
+            }
+          ]
+        },
         "combat": {
           "applies": {
             "target": {
@@ -35,15 +48,6 @@
                   "ARMIGER"
                 ]
               ]
-            },
-            "recipient": {
-              "target": {
-                "anyOf": [
-                  [
-                    "ARMIGER"
-                  ]
-                ]
-              }
             }
           },
           "readings": [
@@ -55,11 +59,10 @@
                     {
                       "role": "defender",
                       "attacks": [
-                        "ranged"
+                        "ranged",
+                        "melee"
                       ],
-                      "rolls": {
-                        "cover": true
-                      }
+                      "feelNoPain": 6
                     }
                   ]
                 }
@@ -88,11 +91,68 @@
                     {
                       "role": "defender",
                       "attacks": [
-                        "ranged"
+                        "ranged",
+                        "melee"
                       ],
-                      "rolls": {
-                        "cover": true
-                      }
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "ARMIGER"
+                      ]
+                    },
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
                     }
                   ]
                 }
@@ -117,9 +177,7 @@
                       "attacks": [
                         "ranged"
                       ],
-                      "rolls": {
-                        "cover": true
-                      }
+                      "feelNoPain": 6
                     }
                   ]
                 }
@@ -150,9 +208,63 @@
                       "attacks": [
                         "ranged"
                       ],
-                      "rolls": {
-                        "cover": true
-                      }
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "ARMIGER"
+                      ]
+                    },
+                    {
+                      "kind": "within",
+                      "inches": 6
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
                     }
                   ]
                 }
@@ -203,6 +315,46 @@
               {
                 "reading": 4
               }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "ARMIGER"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "ARMIGER"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 7
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 8
+              }
             ]
           ],
           "contexts": {
@@ -218,14 +370,14 @@
             "aura.one.unknown": 3,
             "aura.many.known": 2,
             "aura.many.unknown": 3,
-            "stratagem-shooting.one.known": 2,
-            "stratagem-shooting.one.unknown": 3,
-            "stratagem-shooting.many.known": 2,
-            "stratagem-shooting.many.unknown": 3,
-            "stratagem-fight.one.known": 2,
-            "stratagem-fight.one.unknown": 3,
-            "stratagem-fight.many.known": 2,
-            "stratagem-fight.many.unknown": 3,
+            "stratagem-shooting.one.known": 4,
+            "stratagem-shooting.one.unknown": 5,
+            "stratagem-shooting.many.known": 4,
+            "stratagem-shooting.many.unknown": 5,
+            "stratagem-fight.one.known": 6,
+            "stratagem-fight.one.unknown": 7,
+            "stratagem-fight.many.known": 6,
+            "stratagem-fight.many.unknown": 7,
             "stratagem-both.one.known": 2,
             "stratagem-both.one.unknown": 3,
             "stratagem-both.many.known": 2,
@@ -237,18 +389,30 @@
           }
         },
         "detail": {
-          "aura": true,
-          "recipient": {
-            "friendly": true,
-            "modelKeyword": "ARMIGER",
-            "distanceInches": 6
-          },
-          "effect": "Benefit of Cover when targeted by ranged attacks"
+          "kind": "unit-ability",
+          "datasheet": "Knight Valiant",
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Feel No Pain",
+              "value": "6+",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "ARMIGER"
+                ]
+              },
+              "aura": {
+                "rangeInches": 6,
+                "measuredFrom": "this-unit"
+              }
+            }
+          ]
         },
         "references": [
           {
-            "kind": "core-rule",
-            "id": "benefit-of-cover"
+            "kind": "core-ability",
+            "id": "feel-no-pain"
           }
         ]
       }

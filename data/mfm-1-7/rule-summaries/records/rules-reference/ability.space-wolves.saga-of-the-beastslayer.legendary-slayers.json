@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "space-wolves.saga-of-the-beastslayer"
     },
-    "summary": "Attacks by your **BLOOD CLAWS**, **THUNDERWOLF CAVALRY** and **WULFEN** units get **[[LETHAL HITS: CHARACTER/MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits)**.",
+    "summary": "Attacks by your **BLOOD CLAWS**, **THUNDERWOLF CAVALRY** and **WULFEN** units get **[[LETHAL HITS: CHARACTER/MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits)**.\n\nYour army can contain **SPACE WOLVES** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -388,21 +388,37 @@
         "detail": {
           "kind": "detachment-rule",
           "detachment": "Saga of the Beastslayer",
-          "recipients": {
+          "appliesTo": {
             "side": "friendly",
-            "keywordsAny": [
-              "BLOOD CLAWS",
-              "THUNDERWOLF CAVALRY",
-              "WULFEN"
+            "entity": "unit",
+            "anyOf": [
+              [
+                "BLOOD CLAWS"
+              ],
+              [
+                "THUNDERWOLF CAVALRY"
+              ],
+              [
+                "WULFEN"
+              ]
             ]
           },
           "effects": [
             {
               "kind": "grant-weapon-ability",
+              "attacks": "all",
               "ability": "LETHAL HITS",
-              "qualifier": "CHARACTER/MONSTER/VEHICLE"
+              "targetKeywordsAny": [
+                "CHARACTER",
+                "MONSTER",
+                "VEHICLE"
+              ]
             }
-          ]
+          ],
+          "chapterLimit": {
+            "allowed": "SPACE WOLVES",
+            "excludesOtherChapters": true
+          }
         },
         "references": [
           {

@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "thousand-sons.grand-coven"
     },
-    "summary": "Bearer: a **THOUSAND SONS** model.\n\nOnce per battle, for your whole army, while the bearer's unit is **[unengaged](vsdata:core-rule/engagement-range)** during [your Command phase](vsdata:core-rule/command-phase), you can trigger this ability. That unit then:\n\n- goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**\n- gets **[Deep Strike](vsdata:core-ability/deep-strike)** until [your next Shooting phase](vsdata:core-rule/shooting-phase)\n- has to arrive with an **[ingress move](vsdata:core-rule/ingress-move)** during [your next Movement phase](vsdata:core-rule/movement-phase), even in your first turn",
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nOnce per battle for your army, during [your Command phase](vsdata:core-rule/command-phase), the bearer's unit can do all of these, provided it is **[unengaged](vsdata:core-rule/engagement-range)**:\n\n- if it is on the battlefield, it goes into [Strategic Reserves](vsdata:core-rule/strategic-reserves)\n- it gets [Deep Strike](vsdata:core-ability/deep-strike) until [your next Shooting phase](vsdata:core-rule/shooting-phase)\n- it has to make an [ingress move](vsdata:core-rule/ingress-move) during [your next Movement phase](vsdata:core-rule/movement-phase), even on your first turn",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -51,7 +51,8 @@
               "ability": "Deep Strike",
               "to": "unit",
               "named": true,
-              "conditional": true
+              "conditional": true,
+              "record": "core.deep-strike"
             }
           ]
         },
@@ -66,6 +67,41 @@
               "at": "phase-start",
               "phase": "movement",
               "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Grand Coven",
+          "usageLimit": {
+            "per": "battle",
+            "scope": "army"
+          },
+          "effects": [
+            {
+              "kind": "redeploy",
+              "window": {
+                "turn": "own",
+                "phase": "command"
+              },
+              "condition": "bearer's unit is unengaged",
+              "optional": true,
+              "steps": [
+                {
+                  "ifOnBattlefield": true,
+                  "placeIn": "Strategic Reserves"
+                },
+                {
+                  "kind": "grant-ability",
+                  "ability": "Deep Strike",
+                  "until": "start of your next Shooting phase"
+                },
+                {
+                  "kind": "must-make-ingress-move",
+                  "window": "your next Movement phase",
+                  "includingFirstTurn": true
+                }
+              ]
             }
           ]
         },
@@ -98,40 +134,7 @@
             "kind": "core-rule",
             "id": "strategic-reserves"
           }
-        ],
-        "detail": {
-          "effects": [
-            {
-              "type": "place-in-strategic-reserves",
-              "target": "bearer-unit",
-              "requires": "unengaged",
-              "optional": true
-            },
-            {
-              "type": "grant-ability",
-              "target": "bearer-unit",
-              "ability": "Deep Strike",
-              "duration": "until-start-of-next-own-shooting-phase",
-              "requires": "enhancement-used"
-            },
-            {
-              "type": "require-move",
-              "target": "bearer-unit",
-              "move": "Ingress Move",
-              "timing": "next-own-movement-phase",
-              "allowOwnFirstTurn": true,
-              "requires": "enhancement-used"
-            }
-          ],
-          "trigger": {
-            "phase": "command",
-            "owner": "self"
-          },
-          "usage": {
-            "limit": "once-per-battle-per-army",
-            "optional": true
-          }
-        }
+        ]
       }
     }
   }

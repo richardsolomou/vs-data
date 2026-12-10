@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "tyranids.crusher-stampede"
     },
-    "summary": "Bearer: a **TYRANIDS MONSTER** model.\n\nIf a melee attack **destroys** the bearer before it has fought in the phase, roll a D6. On a 3+, leave it on the battlefield: once the attacking unit has finished its attacks, the bearer can fight, and it is then removed.",
+    "summary": "Bearer: a **TYRANIDS MONSTER** model.\n\nIf a melee attack destroys the bearer before it has fought in the phase, roll a D6. On a 2+, leave it in play: once the unit of the attacking model is done attacking, the bearer can fight, and it is then removed, whether it fought or not.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -53,27 +53,19 @@
           "whileDestroyed": true
         },
         "detail": {
+          "kind": "enhancement",
+          "detachment": "Crusher Stampede",
           "effects": [
             {
-              "recipient": "bearer",
-              "trigger": {
-                "event": "bearer destroyed",
-                "cause": "melee attack",
-                "condition": "bearer has not fought this phase"
-              },
-              "roll": {
-                "count": 1,
-                "sides": 6,
-                "minimum": 3
-              },
-              "onSuccess": {
-                "deferRemoval": true,
-                "fightAfter": "attacking model’s unit finishes its attacks",
-                "canFight": true,
-                "removeAfter": "bearer fights"
-              },
-              "onFailure": "normal removal",
-              "kind": "fight-on-destruction"
+              "kind": "fight-on-death",
+              "trigger": "bearer-destroyed-by-melee-attack",
+              "condition": "bearer-has-not-fought-this-phase",
+              "roll": "D6",
+              "success": "2+",
+              "fightsAfter": "attacking-models-unit-finishes-attacks",
+              "thenRemoved": true,
+              "fightOptional": true,
+              "removedWhetherOrNotFought": true
             }
           ]
         }

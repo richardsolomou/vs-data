@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Defiler",
-    "summary": "As [your opponent's Movement phase](vsdata:core-rule/movement-phase) ends, you can pick an enemy unit that was placed on the battlefield up to 12\" from this model, and then have this model either:\n\n- shoot the picked unit, provided it is eligible as a target\n- declare a charge; its **[charge move](vsdata:core-rule/charge-move)** must finish in [Engagement Range](vsdata:core-rule/engagement-range) of the picked unit, and it gets no Charge bonus this turn, even if the charge succeeds",
+    "summary": "As [your opponent's Movement phase](vsdata:core-rule/movement-phase) ends, you can pick an enemy unit placed on the battlefield up to 12\" from this model during that phase. If you do, this model can either:\n\n- shoot at the picked unit, provided it is eligible as a target\n- declare a charge, whose [charge move](vsdata:core-rule/charge-move) has to end with this unit [engaged](vsdata:core-rule/engagement-range) with the picked unit",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -37,27 +37,35 @@
           ]
         },
         "detail": {
-          "trigger": {
-            "phase": "Movement",
-            "side": "opponent",
-            "timing": "end"
-          },
-          "target": {
-            "count": 1,
-            "side": "enemy",
-            "enteredBattlefieldThisPhase": true,
-            "withinInches": 12
-          },
-          "options": [
+          "kind": "unit-ability",
+          "datasheet": "Defiler",
+          "effects": [
             {
-              "shoot": true,
-              "target": "selected unit",
-              "onlyIfEligibleTarget": true
-            },
-            {
-              "charge": true,
-              "mustEndChargeMoveEngagedWithSelectedUnit": true,
-              "noChargeBonusThisTurn": true
+              "kind": "reactive-action",
+              "when": {
+                "turn": "opponent",
+                "phase": "movement",
+                "point": "end"
+              },
+              "optional": true,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "setUpThisPhase": true,
+                "withinInches": 12,
+                "measuredFrom": "this model"
+              },
+              "choices": [
+                {
+                  "kind": "shoot",
+                  "target": "selected unit",
+                  "requiresEligibleTarget": true
+                },
+                {
+                  "kind": "charge",
+                  "mustEndEngagedWith": "selected unit"
+                }
+              ]
             }
           ]
         },

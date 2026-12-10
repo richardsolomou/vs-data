@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Warlock",
-    "summary": "Whenever a charge declared by an enemy unit targets any unit with this ability, the charging unit gets -2 to its [Charge roll](vsdata:core-rule/charge-step).",
+    "summary": "This is a [Psychic](vsdata:core-rule/psychic-abilities) ability. Whenever a charge declared by an enemy unit targets any unit with this ability, that enemy unit gets -1 to its [Charge roll](vsdata:core-rule/charge-step).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -28,20 +28,20 @@
       "version": "1",
       "fields": {
         "detail": {
-          "source": "unit-with-this-ability",
+          "kind": "unit-ability",
+          "datasheet": "Warlock",
+          "psychic": true,
           "trigger": {
             "event": "enemy-unit-declares-charge",
-            "targetCondition": {
-              "hasAbility": "Runes of Fortune",
-              "minimum": 1
-            }
+            "condition": "a-unit-with-this-ability-is-a-charge-target"
           },
-          "effect": {
-            "recipient": "declaring-enemy-unit",
-            "applicationsPerCharge": 1,
-            "roll": "charge",
-            "modifier": -2
-          }
+          "effects": [
+            {
+              "roll": "charge",
+              "appliesTo": "charging-enemy-unit",
+              "modifier": -1
+            }
+          ]
         }
       }
     }

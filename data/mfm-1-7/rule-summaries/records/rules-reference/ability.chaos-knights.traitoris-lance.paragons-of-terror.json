@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "chaos-knights.traitoris-lance"
     },
-    "summary": "As the first [battle round](vsdata:core-rule/start-of-battle-round) begins, once your army has its [Dread abilities](vsdata:ability/chaos-knights.harbingers-of-dread) active, you can also pick another Dread ability and make it active. That extra one cannot be a random pick.",
+    "summary": "As battle round 1 begins, your army has every Dread ability active, and you skip the picks and rolls of [Harbingers of Dread](vsdata:ability/chaos-knights.harbingers-of-dread).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -41,29 +41,28 @@
           ]
         },
         "detail": {
-          "timing": {
-            "battleRound": 1,
-            "at": "start",
-            "after": "initial active Dread abilities selected"
-          },
-          "grant": {
-            "optional": true,
-            "additionalAbilities": 1,
-            "pool": "Dread abilities",
-            "method": "deliberate selection",
-            "randomSelectionAllowed": false,
-            "recipient": "your army"
-          }
+          "kind": "detachment-rule",
+          "detachment": "Traitoris Lance",
+          "effects": [
+            {
+              "kind": "activate-all-options",
+              "rule": "Harbingers of Dread",
+              "when": {
+                "battleRound": 1,
+                "point": "start"
+              },
+              "replaces": [
+                "picking a Dread ability",
+                "rolling for Dread abilities"
+              ]
+            }
+          ]
         },
         "combat": null,
         "references": [
           {
             "kind": "ability",
             "id": "chaos-knights.harbingers-of-dread"
-          },
-          {
-            "kind": "core-rule",
-            "id": "start-of-battle-round"
           }
         ]
       }

@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "drukhari.kabalite-agonysts"
     },
-    "summary": "Ranged attacks by your **BLADES FOR HIRE** and **KABAL** units get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** against targets that are not **MONSTER** or **VEHICLE** units.\n\nCarrying the **KABAL** tag, this **detachment** cannot be taken alongside any other **KABAL** **detachment**.",
+    "summary": "Ranged attacks by your **BLADES FOR HIRE** or **KABAL** units get **[[SUSTAINED HITS 1: non-MONSTER/VEHICLE]](vsdata:weapon-ability/sustained-hits-1-non-monster-vehicle)**.\n\nMelee attacks by your **BLADES FOR HIRE** or **KABAL** units that made a [Charge move](vsdata:core-rule/charge-move) in the same turn get +1 S.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -46,25 +46,6 @@
           },
           "readings": [
             {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "weaponAbility": "SUSTAINED HITS 1",
-                      "excludedTargetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
               "roles": [
                 "attacker"
               ]
@@ -72,38 +53,6 @@
             {
               "choices": [],
               "default": 0
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "BLADES FOR HIRE",
-                        "KABAL"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "weaponAbility": "SUSTAINED HITS 1",
-                      "excludedTargetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "attacker"
-              ]
             }
           ],
           "trees": [
@@ -134,7 +83,7 @@
             ],
             [
               {
-                "reading": 2
+                "reading": 0
               }
             ]
           ],
@@ -169,41 +118,47 @@
             "army.many.unknown": 1
           }
         },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits-1-non-monster-vehicle"
+          }
+        ],
         "detail": {
           "kind": "detachment-rule",
           "detachment": "Kabalite Agonysts",
-          "applies": {
+          "units": {
             "side": "friendly",
-            "scope": "unit",
-            "keywordsAny": [
-              "BLADES FOR HIRE",
-              "KABAL"
-            ]
-          },
-          "attackType": "ranged",
-          "effects": [
-            {
-              "grantWeaponAbility": {
-                "ability": "SUSTAINED HITS",
-                "value": 1,
-                "againstTargetsKeywordsNone": [
-                  "MONSTER",
-                  "VEHICLE"
+            "anyOf": [
+              {
+                "keywords": [
+                  "BLADES FOR HIRE"
+                ]
+              },
+              {
+                "keywords": [
+                  "KABAL"
                 ]
               }
+            ]
+          },
+          "effects": [
+            {
+              "attacks": "ranged",
+              "weaponAbility": "SUSTAINED HITS 1: non-MONSTER/VEHICLE"
+            },
+            {
+              "attacks": "melee",
+              "condition": "made-charge-move-this-turn",
+              "characteristic": "S",
+              "delta": 1
             }
-          ],
-          "tag": {
-            "name": "KABAL",
-            "exclusiveWithSameTag": true
-          }
-        },
-        "references": [
-          {
-            "kind": "weapon-ability",
-            "id": "sustained-hits"
-          }
-        ]
+          ]
+        }
       }
     }
   }

@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Cadian Shock Troops",
-    "summary": "As many as 2 [Leader](vsdata:core-ability/leader) units can join this unit, but at most one of them can be a **COMMAND SQUAD** unit. Should this Bodyguard unit be **destroyed** while they are attached, each of those Leader units becomes a separate unit again, with its original **Starting Strength**.",
+    "summary": "This unit is either:\n\n- a **Shock Trooper Sergeant** with 9 **Shock Troopers**\n- 2 **Shock Trooper Sergeants** with 18 **Shock Troopers**\n\nEach **Shock Trooper Sergeant** carries a **laspistol** and a **chainsword**, and each **Shock Trooper** a **lasgun** and a **close combat weapon**.\n\nUp to 2 [Leader](vsdata:core-ability/leader) units can join this unit, including at most 1 **COMMAND SQUAD** unit.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -28,28 +28,46 @@
       "version": "1",
       "fields": {
         "detail": {
-          "ability": {
-            "composition": {
-              "options": [
+          "kind": "unit-ability",
+          "datasheet": "Cadian Shock Troops",
+          "composition": {
+            "options": [
+              [
                 {
-                  "Shock Trooper Sergeant": 1,
-                  "Shock Trooper": 9
+                  "model": "Shock Trooper Sergeant",
+                  "count": 1
                 },
                 {
-                  "Shock Trooper Sergeant": 2,
-                  "Shock Trooper": 18
+                  "model": "Shock Trooper",
+                  "count": 9
+                }
+              ],
+              [
+                {
+                  "model": "Shock Trooper Sergeant",
+                  "count": 2
+                },
+                {
+                  "model": "Shock Trooper",
+                  "count": 18
                 }
               ]
-            },
-            "leaders": {
-              "maxAttached": 2,
-              "maxWithKeyword": {
-                "COMMAND SQUAD": 1
-              }
-            },
-            "onBodyguardDestroyed": {
-              "attachedLeaders": "become-separate-units",
-              "startingStrength": "original"
+            ]
+          },
+          "wargear": {
+            "Shock Trooper Sergeant": [
+              "laspistol",
+              "chainsword"
+            ],
+            "Shock Trooper": [
+              "lasgun",
+              "close combat weapon"
+            ]
+          },
+          "attachment": {
+            "maxLeaders": 2,
+            "maxLeadersWithKeyword": {
+              "COMMAND SQUAD": 1
             }
           }
         }

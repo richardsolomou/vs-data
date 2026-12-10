@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Iron Priest",
-    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), as this unit starts or ends its move, you can pick 1 **SPACE WOLVES VEHICLE** model of yours up to 3\" from this model:\n\n- that model **heals** D3 wounds\n- it can ignore modifiers to the [Hit](vsdata:core-rule/hit-rolls) and [Wound](vsdata:core-rule/wound-rolls) rolls of its attacks until your next Movement phase\n\nEach **VEHICLE** model can be picked only once per phase.",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), as this unit begins or ends a move, you can pick an **ADEPTUS ASTARTES VEHICLE** model of yours up to 3\" from this model:\n\n- the picked model heals D3 wounds\n- you can ignore any modifier to the [Hit rolls](vsdata:core-rule/hit-rolls) and [Wound rolls](vsdata:core-rule/wound-rolls) of its attacks until your next Movement phase\n\nA **VEHICLE** model can be picked for this ability only once per phase.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -41,7 +41,7 @@
             "target": {
               "anyOf": [
                 [
-                  "SPACE WOLVES VEHICLE"
+                  "ADEPTUS ASTARTES VEHICLE"
                 ]
               ]
             },
@@ -99,7 +99,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SPACE WOLVES VEHICLE"
+                        "ADEPTUS ASTARTES VEHICLE"
                       ]
                     },
                     {
@@ -183,7 +183,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SPACE WOLVES VEHICLE"
+                        "ADEPTUS ASTARTES VEHICLE"
                       ]
                     },
                     {
@@ -265,7 +265,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SPACE WOLVES VEHICLE"
+                        "ADEPTUS ASTARTES VEHICLE"
                       ]
                     },
                     {
@@ -311,7 +311,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "SPACE WOLVES VEHICLE"
+                  "unitHas": "ADEPTUS ASTARTES VEHICLE"
                 },
                 "yes": 1,
                 "no": 2
@@ -331,7 +331,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "SPACE WOLVES VEHICLE"
+                  "unitHas": "ADEPTUS ASTARTES VEHICLE"
                 },
                 "yes": 1,
                 "no": 2
@@ -351,7 +351,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "SPACE WOLVES VEHICLE"
+                  "unitHas": "ADEPTUS ASTARTES VEHICLE"
                 },
                 "yes": 1,
                 "no": 2
@@ -406,65 +406,46 @@
           }
         },
         "detail": {
-          "source": "this-unit",
+          "kind": "unit-ability",
+          "datasheet": "Iron Priest",
           "trigger": {
-            "event": "move",
-            "actor": "this-unit",
-            "timings": [
-              "start",
-              "end"
-            ],
             "phase": "movement",
-            "turn": "your-turn"
+            "turn": "own",
+            "timing": [
+              "start-of-this-unit-move",
+              "end-of-this-unit-move"
+            ]
           },
+          "optional": true,
           "target": {
-            "origin": "this-model",
-            "comparison": "within",
-            "inclusive": true,
-            "distanceInches": 3,
             "side": "friendly",
-            "scope": "vehicle",
-            "count": {
-              "max": 1
-            },
-            "requireAllKeywords": [
-              "SPACE WOLVES",
+            "entity": "model",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
               "VEHICLE"
             ],
-            "optional": true
+            "withinInches": 3,
+            "of": "this-model"
+          },
+          "limit": {
+            "sameModel": "once-per-phase"
           },
           "effects": [
             {
-              "recipient": "selected-vehicle",
-              "quantity": {
-                "count": 1,
-                "sides": 3,
-                "additive": 0
-              },
-              "kind": "heal"
+              "kind": "heal",
+              "amount": "D3"
             },
             {
-              "recipient": "selected-vehicle-model",
+              "kind": "ignore-modifiers",
               "rolls": [
                 "hit",
                 "wound"
               ],
-              "optional": true,
-              "expiry": {
-                "event": "phase",
-                "phase": "movement",
-                "timing": "start",
-                "turn": "next-your-turn"
-              },
-              "kind": "ignore-modifiers"
+              "attacks": "all",
+              "duration": "until-start-of-your-next-movement-phase"
             }
-          ],
-          "usage": {
-            "limit": 1,
-            "period": "phase",
-            "per": "vehicle-model",
-            "sharedBy": "this-ability"
-          }
+          ]
         },
         "references": [
           {

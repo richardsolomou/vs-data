@@ -7,47 +7,90 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "army-rule",
-    "summary": "Whenever a model that has this ability makes any of these 3 moves, a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, the model can pass over models (except **TITANIC** models) and over terrain up to 4\" tall. While doing so:\n\n- it can pass within enemy models' [Engagement Range](vsdata:core-rule/engagement-range), but must end the move clear of it\n- it can also cross terrain taller than 4\"; if it does, roll a D6 after the move, and on a 1 the model becomes **[battle-shocked](vsdata:core-rule/battle-shock)**",
+    "summary": "Whenever a unit that has this ability carries out a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall Back move](vsdata:core-rule/fall-back):\n\n- its models can pass through enemy models, **MONSTER** and **VEHICLE** models among them but not **TITANIC** models, and can pass horizontally through parts of terrain features up to 4\" high\n- before the unit moves, you can give every model in it the **MOBILE** keyword for the duration of that move; in that case, roll a D6 as that move ends, and on a 1 the unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds)",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "detail": {
-          "kind": "movement-exception",
-          "subject": "ability-model",
-          "moveTypes": [
-            "normal",
-            "advance",
-            "fall-back"
-          ],
-          "terrainFreeHeightMax": 4,
-          "overModels": {
-            "exceptKeyword": "TITANIC"
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
           },
-          "mayPassWithinEnemyEngagement": true,
-          "mayFinishInEnemyEngagement": false,
-          "tallTerrain": {
-            "heightGreaterThan": 4,
-            "afterMove": true,
-            "die": "D6",
-            "result": 1,
-            "outcome": "battle-shocked",
-            "target": "ability-model"
+          {
+            "kind": "core-rule",
+            "id": "event-companion.terrain-features"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
           }
+        ],
+        "detail": {
+          "kind": "army-rule",
+          "trigger": {
+            "mover": "unit-with-this-ability",
+            "moves": [
+              "normal",
+              "advance",
+              "fall-back"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "move-through",
+              "models": {
+                "side": "enemy",
+                "includes": [
+                  "MONSTER",
+                  "VEHICLE"
+                ],
+                "excludes": [
+                  "TITANIC"
+                ]
+              }
+            },
+            {
+              "kind": "move-through-terrain",
+              "direction": "horizontal",
+              "maxHeightInches": 4
+            },
+            {
+              "kind": "optional-keyword",
+              "keyword": "MOBILE",
+              "to": "all-models-in-unit",
+              "until": "move-ends",
+              "cost": {
+                "roll": "D6",
+                "on": 1,
+                "mortalWounds": "D3",
+                "when": "as-the-move-ends"
+              },
+              "chosen": "before-the-move"
+            }
+          ]
         },
         "combat": null
       }

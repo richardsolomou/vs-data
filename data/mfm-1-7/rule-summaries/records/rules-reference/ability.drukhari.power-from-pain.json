@@ -7,19 +7,19 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "army-rule",
-    "summary": "With **DRUKHARI** as your [Army Faction](vsdata:core-rule/select-army-faction), you can Empower your units that carry Pain abilities by paying Pain tokens. Every **DRUKHARI** unit has a Pain ability, which applies to it only while it is Empowered.\n\nYou gain 1 Pain token:\n\n- as [your Command phase](vsdata:core-rule/command-phase) begins\n- whenever one of your opponent's units is **destroyed**\n- whenever one of your opponent's units fails its [Battle-shock test](vsdata:core-rule/battle-shock)\n\nThe tokens you collect form your Pain token pool, and each token you pay leaves it. Each Pain ability says when you can pay tokens to Empower its unit. That unit is then Empowered, and every Pain ability it has applies, for the rest of the phase. An Empowered **Attached unit** applies the Pain abilities of every Leader and Bodyguard unit in it, with no extra tokens to pay for them.\n\nEnhancements, Stratagems and some other rules can also use Pain tokens for extra effects.",
+    "summary": "**Pain Abilities**: every **DRUKHARI** unit has a Pain ability, labelled Pain, which works for its unit only while that unit is Empowered. With **DRUKHARI** as your [Army Faction](vsdata:core-rule/select-army-faction), you can Empower your units that have Pain abilities by paying Pain tokens.\n\n**Designer's Note**: Pain tokens can also pay for extra effects in some Enhancements, Stratagems and other rules.\n\n**Gaining Pain Tokens**: with **DRUKHARI** as your Army Faction, you get:\n\n- 2 Pain tokens as the battle begins\n- a Pain token as [your Command phase](vsdata:core-rule/command-phase) begins\n- a Pain token whenever one of your opponent's units is destroyed\n- a Pain token whenever one of your opponent's units fails its [Battle-shock test](vsdata:core-rule/battle-shock)\n\n**Empowered Through Pain**: you can pay Pain tokens to Empower a unit at the moment that its Pain ability states. Once you do, that unit becomes Empowered, and all its Pain abilities apply, for the rest of the phase. For an Empowered [Attached unit](vsdata:core-rule/attached-units), the Pain abilities of each of its Leader and Bodyguard units apply, with no extra tokens to pay for each one.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -36,56 +36,52 @@
           ]
         },
         "detail": {
-          "kind": "shared-resource-with-per-unit-empowerment",
+          "kind": "army-rule",
           "armyFaction": "DRUKHARI",
-          "unitAbility": {
-            "allFactionUnits": true,
-            "effectScope": "bearer-unit"
-          },
-          "pool": {
+          "tokens": {
             "name": "Pain",
-            "owner": "army",
             "gain": [
               {
-                "event": "phase-start",
-                "phase": "command",
-                "phaseOwner": "self",
-                "amount": 1
+                "count": 2,
+                "at": "battle-start"
               },
               {
-                "event": "unit-destroyed",
-                "unitOwner": "opponent",
-                "amount": 1
+                "count": 1,
+                "at": {
+                  "phase": "command",
+                  "turn": "own",
+                  "point": "start"
+                }
               },
               {
-                "event": "battle-shock-test-failed",
-                "unitOwner": "opponent",
-                "amount": 1
+                "count": 1,
+                "event": "enemy-unit-destroyed"
+              },
+              {
+                "count": 1,
+                "event": "enemy-unit-fails-battle-shock-test"
               }
-            ],
-            "gainCreditsPool": true,
-            "spendDebitsSamePool": true,
-            "additionalUseCanBeGrantedBy": [
-              "enhancement",
-              "stratagem"
             ]
           },
-          "spend": {
-            "timing": "unit-pain-ability",
-            "recipient": "selected-unit",
-            "duration": "through-phase-end",
-            "grants": "all-applicable-pain-abilities",
-            "whenAttached": {
-              "beneficiaries": [
-                "leader",
-                "bodyguard"
-              ],
-              "additionalPayment": false
-            }
+          "empower": {
+            "cost": "as-each-pain-ability-states",
+            "duration": "phase",
+            "effect": "unit-pain-abilities-take-effect",
+            "attachedUnit": "all-leader-and-bodyguard-pain-abilities-take-effect-without-extra-tokens"
+          },
+          "painAbilities": {
+            "units": [
+              "DRUKHARI"
+            ],
+            "activeOnlyWhileEmpowered": true
           }
         },
         "combat": null,
         "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
           {
             "kind": "core-rule",
             "id": "battle-shock"

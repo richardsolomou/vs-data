@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "aeldari.devoted-of-ynnead"
     },
-    "summary": "You can use these rules:\n\n- **Lethal Intent**: as [your opponent's Shooting phase](vsdata:core-rule/shooting-phase) ends, if any **YNNARI** units of yours were **destroyed** in the phase, pick a **YNNARI INFANTRY** or **YNNARI MOUNTED** unit of yours that was up to 6\" from one of those destroyed units. That unit can move up to D6+1\" as a [Normal move](vsdata:core-rule/normal-move).\n- **Lethal Surge**: up to once per turn, if a **YNNARI** unit of yours performs Fade Back, then in place of the Normal move, it can move up to D6+1\" as a [surge move](vsdata:core-rule/surge-move).\n- **Lethal Reprisal**: as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, pick a **YNNARI** unit of yours, other than a **TITANIC** unit, that is under its [Starting Strength](vsdata:core-rule/units-and-models). That unit gets [Fights First](vsdata:core-ability/fights-first) for the rest of the phase.",
+    "summary": "You can use these rules:\n\n**Lethal Intent**: as [your opponent's Shooting phase](vsdata:core-rule/shooting-phase) ends, if any **YNNARI** units of yours were destroyed in that phase, pick a **YNNARI INFANTRY** or **YNNARI MOUNTED** unit of yours that was up to 6\" from one of those destroyed units. The picked unit can move up to 7\" with a [Normal move](vsdata:core-rule/normal-move).\n\n**Lethal Surge** ([Battle Focus](vsdata:ability/aeldari.battle-focus)): Once per turn, as a **YNNARI** unit of yours uses the Fade Back Agile Manoeuvre, it can move up to D6+1\" with a [Surge move](vsdata:core-rule/surge-move) in place of that Normal move.\n\n**Lethal Reprisal**: as [either player's Fight phase](vsdata:core-rule/fight-phase) begins, pick a **YNNARI** unit of yours, not a **TITANIC** unit, that is under its [Starting Strength](vsdata:core-rule/units-and-models). That unit gets [Fights First](vsdata:core-ability/fights-first) for the rest of the phase.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -40,7 +40,8 @@
               "conditional": true,
               "recipientKeywords": [
                 "YNNARI"
-              ]
+              ],
+              "record": "core.fights-first"
             }
           ]
         },
@@ -59,6 +60,10 @@
           ]
         },
         "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.battle-focus"
+          },
           {
             "kind": "core-ability",
             "id": "fights-first"
@@ -85,39 +90,92 @@
           }
         ],
         "detail": {
-          "lethalIntent": {
-            "trigger": "opponent-shooting-phase-end",
-            "requires": "friendly-ynnari-destroyed-during-phase",
-            "selection": {
-              "count": 1,
-              "unit": "friendly-ynnari-infantry-or-mounted",
-              "distanceInches": 6,
-              "from": "friendly-ynnari-destroyed-that-phase"
+          "kind": "detachment-rule",
+          "detachment": "Devoted of Ynnead",
+          "rules": [
+            {
+              "name": "Lethal Intent",
+              "trigger": {
+                "phase": "shooting",
+                "turn": "opponent",
+                "point": "end"
+              },
+              "condition": {
+                "friendlyKeywordsDestroyedThisPhase": [
+                  "YNNARI"
+                ]
+              },
+              "select": {
+                "count": 1,
+                "side": "friendly",
+                "anyOf": [
+                  {
+                    "keywords": [
+                      "YNNARI",
+                      "INFANTRY"
+                    ]
+                  },
+                  {
+                    "keywords": [
+                      "YNNARI",
+                      "MOUNTED"
+                    ]
+                  }
+                ],
+                "withinInchesOfDestroyedUnit": 6
+              },
+              "effect": {
+                "kind": "extra-move",
+                "move": "normal",
+                "distance": 7
+              }
             },
-            "optionalMove": {
-              "type": "normal",
-              "maxInches": "D6+1"
+            {
+              "name": "Lethal Surge",
+              "limit": "once-per-turn",
+              "trigger": {
+                "event": "friendly-unit-performs-agile-manoeuvre",
+                "manoeuvre": "Fade Back",
+                "unitKeywords": [
+                  "YNNARI"
+                ]
+              },
+              "effect": {
+                "kind": "replace-move",
+                "move": "surge",
+                "insteadOf": "normal",
+                "distance": {
+                  "dice": 1,
+                  "sides": 6,
+                  "bonus": 1
+                }
+              }
+            },
+            {
+              "name": "Lethal Reprisal",
+              "trigger": {
+                "phase": "fight",
+                "turn": "any",
+                "point": "start"
+              },
+              "select": {
+                "count": 1,
+                "side": "friendly",
+                "keywords": [
+                  "YNNARI"
+                ],
+                "excludedKeywords": [
+                  "TITANIC"
+                ],
+                "condition": "below-starting-strength"
+              },
+              "effect": {
+                "kind": "grant-ability",
+                "ability": "Fights First",
+                "duration": "phase"
+              }
             }
-          },
-          "lethalSurge": {
-            "cap": {
-              "count": 1,
-              "per": "turn"
-            },
-            "unit": "friendly-ynnari",
-            "when": "performing-fade-back-agile-manoeuvre",
-            "replace": "normal-move",
-            "with": "surge-move",
-            "maxInches": "D6+1"
-          },
-          "lethalReprisal": {
-            "trigger": "fight-phase-start",
-            "choose": 1,
-            "unit": "friendly-ynnari-below-starting-strength",
-            "exclude": "titanic",
-            "grant": "fights-first",
-            "expires": "fight-phase-end"
-          }
+          ]
         },
         "combat": null
       }

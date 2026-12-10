@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -27,16 +27,16 @@
     "parts": {
       "when": "[Your Command phase](vsdata:core-rule/command-phase).",
       "target": "An **ADEPTUS CUSTODES TERMINATOR** unit of yours with 2 or more models.",
-      "effect": "The unit splits into separate units of a single model each, and each new unit's **Starting Strength** is 1."
+      "effect": "A single model stays in the unit, and it has to be a **CHARACTER** model when the unit is [Attached](vsdata:core-rule/attached-units). Every other model of the unit becomes a new unit of its own, of just that model. The [Starting Strength](vsdata:core-rule/units-and-models) of each of these units, the original one included, is 1. The new units can't use a once-per-battle ability that the original unit has used already. The new units don't carry over any lasting effect on the original unit: if it was picked as the **mark** of a **Blade Champion** in the enemy army, for example, only the original unit stays that **mark**. Models that had lost wounds don't get them back, models with **Enhancements** keep them, and a model that was your **WARLORD** stays your **WARLORD**."
     },
-    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ADEPTUS CUSTODES TERMINATOR** unit of yours with 2 or more models.\n\n**Effect:** The unit splits into separate units of a single model each, and each new unit's **Starting Strength** is 1.",
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ADEPTUS CUSTODES TERMINATOR** unit of yours with 2 or more models.\n\n**Effect:** A single model stays in the unit, and it has to be a **CHARACTER** model when the unit is [Attached](vsdata:core-rule/attached-units). Every other model of the unit becomes a new unit of its own, of just that model. The [Starting Strength](vsdata:core-rule/units-and-models) of each of these units, the original one included, is 1. The new units can't use a once-per-battle ability that the original unit has used already. The new units don't carry over any lasting effect on the original unit: if it was picked as the **mark** of a **Blade Champion** in the enemy army, for example, only the original unit stays that **mark**. Models that had lost wounds don't get them back, models with **Enhancements** keep them, and a model that was your **WARLORD** stays your **WARLORD**.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -72,16 +72,18 @@
           "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
         },
         "detail": {
-          "detachment": "Lions of the Emperor",
-          "windows": [
-            {
-              "turn": "own",
-              "phase": "command"
-            }
-          ],
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ]
+          },
           "target": {
-            "side": "friendly",
+            "entity": "unit",
             "count": 1,
+            "side": "friendly",
             "keywordsAll": [
               "ADEPTUS CUSTODES",
               "TERMINATOR"
@@ -90,15 +92,36 @@
           },
           "effects": [
             {
-              "splitIntoUnitsOfModels": 1,
-              "newUnitsStartingStrength": 1
+              "kind": "split-unit",
+              "remaining": {
+                "models": 1,
+                "mustBe": "CHARACTER",
+                "if": "attached-unit"
+              },
+              "others": "one-unit-per-model",
+              "startingStrength": 1,
+              "includesOriginal": true,
+              "onceperBattleAbilitiesUsed": "not-usable-by-new-units",
+              "persistingEffects": "original-unit-only",
+              "lostWounds": "not-regained",
+              "enhancements": "kept",
+              "warlord": "kept"
             }
-          ]
+          ],
+          "restrictions": []
         },
         "references": [
           {
             "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
             "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
           }
         ]
       }

@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Defiler",
-    "summary": "Once per phase, you can use the [Counteroffensive](vsdata:ability/core.counteroffensive) Stratagem on this unit even if it was already used on another unit this phase. That use costs 1CP less and still leaves you free to use it on other units in this phase.",
+    "summary": "Once per phase for this unit, whenever this unit is the target of your [Fire Overwatch](vsdata:ability/core.fire-overwatch) or [Counteroffensive](vsdata:ability/core.counteroffensive) Stratagem, that use costs 1CP less.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -33,23 +33,36 @@
             "id": "core.counteroffensive"
           },
           {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
             "kind": "core-rule",
             "id": "counteroffensive"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fire-overwatch"
           }
         ],
         "detail": {
-          "ability": {
-            "usageLimit": {
-              "count": 1,
-              "period": "phase",
-              "scope": "unit"
-            },
-            "stratagem": "Counteroffensive",
-            "target": "this unit",
-            "ignoresOtherUsesThisPhase": true,
-            "cpModifier": -1,
-            "doesNotBlockUsesOnOtherUnitsThisPhase": true
-          }
+          "kind": "unit-ability",
+          "datasheet": "Defiler",
+          "usageLimit": {
+            "per": "phase",
+            "scope": "unit"
+          },
+          "effects": [
+            {
+              "kind": "core-stratagem-discount",
+              "stratagems": [
+                "Fire Overwatch",
+                "Counteroffensive"
+              ],
+              "target": "this unit",
+              "cpDelta": -1
+            }
+          ]
         }
       }
     }

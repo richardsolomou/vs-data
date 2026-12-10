@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "drukhari.exhibition-of-slaughter"
     },
-    "summary": "Melee attacks by your **WYCH CULT** units get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** against targets that are not **MONSTER** or **VEHICLE** units.\n\nCarrying the **WYCH CULT** tag, this **detachment** cannot be taken alongside any other **WYCH CULT** **detachment**.",
+    "summary": "Melee attacks by your **WYCH CULT** units get **[[LETHAL HITS: non-MONSTER/VEHICLE]](vsdata:weapon-ability/lethal-hits-non-monster-vehicle)**.\n\nMelee attacks by your **WYCH CULT** units that made a [Charge move](vsdata:core-rule/charge-move) in the same turn get +1 S.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -43,25 +43,6 @@
           },
           "readings": [
             {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "weaponAbility": "LETHAL HITS",
-                      "excludedTargetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
               "roles": [
                 "attacker"
               ]
@@ -69,37 +50,6 @@
             {
               "choices": [],
               "default": 0
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "WYCH CULT"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "weaponAbility": "LETHAL HITS",
-                      "excludedTargetKeywords": [
-                        "MONSTER",
-                        "VEHICLE"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "attacker"
-              ]
             }
           ],
           "trees": [
@@ -120,7 +70,7 @@
             ],
             [
               {
-                "reading": 2
+                "reading": 0
               }
             ]
           ],
@@ -155,39 +105,38 @@
             "army.many.unknown": 1
           }
         },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits-non-monster-vehicle"
+          }
+        ],
         "detail": {
           "kind": "detachment-rule",
           "detachment": "Exhibition of Slaughter",
-          "applies": {
+          "units": {
             "side": "friendly",
-            "scope": "unit",
-            "keywordsAll": [
+            "keywords": [
               "WYCH CULT"
             ]
           },
-          "attackType": "melee",
           "effects": [
             {
-              "grantWeaponAbility": {
-                "ability": "LETHAL HITS",
-                "againstTargetsKeywordsNone": [
-                  "MONSTER",
-                  "VEHICLE"
-                ]
-              }
+              "attacks": "melee",
+              "weaponAbility": "LETHAL HITS: non-MONSTER/VEHICLE"
+            },
+            {
+              "attacks": "melee",
+              "condition": "made-charge-move-this-turn",
+              "characteristic": "S",
+              "delta": 1
             }
-          ],
-          "tag": {
-            "name": "WYCH CULT",
-            "exclusiveWithSameTag": true
-          }
-        },
-        "references": [
-          {
-            "kind": "weapon-ability",
-            "id": "lethal-hits"
-          }
-        ]
+          ]
+        }
       }
     }
   }

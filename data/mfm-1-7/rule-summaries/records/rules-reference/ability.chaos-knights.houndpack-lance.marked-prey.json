@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "detachment-rule",
@@ -17,30 +17,20 @@
       "kind": "detachment",
       "id": "chaos-knights.houndpack-lance"
     },
-    "summary": "In your [Command phase](vsdata:core-rule/command-phase), you can pick an enemy unit to be marked prey for the rest of the turn. Whenever a **WAR DOGS** unit of yours is picked to attack, pick **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** or **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** for it: its attacks against a marked prey unit get the one you picked.\n\nWhile your army uses the Houndpack Lance Detachment:\n\n- it must contain at least 3 **WAR DOG** units;\n- your **WAR DOG** units get the **BATTLELINE** keyword;\n- as you muster it, pick 3 **WAR DOG** units. They get **CHARACTER** and the army rule Strategic Commander for the rest of the battle, so each of them can take an Enhancement and you can make one of them your **WARLORD**.",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), you can pick an enemy unit. That unit is **marked prey** for the rest of the turn.\n\nWhenever a **WAR DOGS** unit of yours is picked to [make attacks](vsdata:core-rule/making-attacks), its attacks against a **marked prey** unit get one of these, which you pick:\n\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "keywords": [
-            {
-              "keyword": "BATTLELINE",
-              "to": "unit",
-              "conditional": true,
-              "recipientKeywords": [
-                "WAR DOG"
-              ]
-            }
-          ]
-        },
         "reminder": {
           "timings": [
             {
@@ -60,6 +50,10 @@
           },
           {
             "kind": "core-rule",
+            "id": "making-attacks"
+          },
+          {
+            "kind": "core-rule",
             "id": "select-weapons.selected-to-attack"
           },
           {
@@ -72,56 +66,49 @@
           }
         ],
         "detail": {
-          "detachmentRule": {
-            "trigger": {
-              "phase": "command",
-              "turn": "own"
-            },
-            "pick": {
-              "entity": "enemy-unit",
-              "upTo": 1
-            },
-            "condition": "marked-prey",
-            "until": "end-of-turn",
-            "conditionEffect": {
-              "attackers": {
-                "keywords": [
-                  "WAR DOG"
-                ],
-                "owner": "your-army"
-              },
-              "chooseOne": [
-                "LETHAL HITS",
-                "SUSTAINED HITS 1"
-              ],
-              "choiceTiming": "when-unit-selected-to-attack",
-              "choiceScope": "all-of-that-units-attacks-against-marked-prey",
-              "sustainedHits": 1
-            }
+          "kind": "detachment-rule",
+          "detachment": "Houndpack Lance",
+          "trigger": {
+            "phase": "command",
+            "turn": "own"
           },
-          "detachment": {
-            "name": "Houndpack Lance",
-            "requires": {
-              "keyword": "WAR DOG",
-              "minUnits": 3
-            },
-            "grantKeywords": {
-              "WAR DOG": [
-                "BATTLELINE"
-              ]
-            },
-            "muster": {
-              "pick": 3,
-              "keyword": "WAR DOG",
-              "gain": {
-                "keywords": [
-                  "CHARACTER"
-                ],
-                "armyRule": "Strategic Commander"
+          "select": {
+            "side": "enemy",
+            "upTo": 1
+          },
+          "status": {
+            "name": "marked prey",
+            "duration": "turn"
+          },
+          "effects": [
+            {
+              "trigger": {
+                "event": "friendly-unit-selected-to-attack",
+                "units": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "WAR DOGS"
+                  ]
+                }
               },
-              "until": "end-of-battle"
+              "attacksAgainst": "marked-prey-unit",
+              "choice": {
+                "pick": 1,
+                "options": [
+                  {
+                    "weaponAbilities": [
+                      "LETHAL HITS"
+                    ]
+                  },
+                  {
+                    "weaponAbilities": [
+                      "SUSTAINED HITS 1"
+                    ]
+                  }
+                ]
+              }
             }
-          }
+          ]
         }
       }
     }

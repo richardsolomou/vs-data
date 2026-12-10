@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -20,14 +20,14 @@
       "kind": "core-rule",
       "id": "set-up"
     },
-    "summary": "When a model is too large to meet its set-up restrictions:\n\n- During deployment: if its base can’t physically fit entirely inside your deployment zone, place it touching your battlefield edge.\n- From **strategic reserves**: if its base can’t fit wholly within the set distance of the edge, place it touching any battlefield edge.\n- Disembarking: if it can’t be placed wholly within 3\" of the **TRANSPORT** (usually because it measures over 3\" in every direction), place it so its base is within 1\" of the base or hull of the **TRANSPORT**, while **engaged** with no enemy unit.\n\nIn the turn a model is placed touching an edge this way, its unit can’t make a **Normal move**, **Advance move**, **Fall Back move** or **Charge move**, or make ranged attacks; from strategic reserves, this does not apply to **AIRCRAFT** models.\n\nModels such as **AIRCRAFT** whose wings or other parts reach well past their base may overhang the deployment zone or a battlefield edge if they can’t be set up otherwise, but:\n\n- in deployment, the base has to stay entirely inside the deployment zone\n- from strategic reserves, they have to be over 8\" from every enemy unit",
+    "summary": "When a model is too big to satisfy every restriction on where it is set up, use the case that fits:\n\n**During deployment:** if its base physically cannot fit wholly inside your deployment zone, place it touching your battlefield edge. In the turn such a model is set up, its unit cannot make normal, advance, fall-back or charge moves, and cannot make ranged attacks. A model whose wings or other parts reach well past its base (usually an **AIRCRAFT**) can hang over the deployment zone where nothing else works, but its base still has to be wholly inside the zone.\n\n**From strategic reserves:** when its base physically cannot fit wholly within the required distance of the battlefield edge, place it touching a battlefield edge. In the turn such a model is set up, its unit cannot make normal, advance, fall-back or charge moves, and cannot make ranged attacks; this does not apply to **AIRCRAFT** models. A model whose wings or other parts reach well past its base can hang over a battlefield edge where nothing else works, but it has to stay more than 8\" from every enemy unit.\n\n**Disembarking from a TRANSPORT:** a disembarking unit goes wholly within 3\" of the **TRANSPORT**. If one of its models is too large to be placed wholly within 3\" of it (typically because the model measures more than 3\" in every direction), place it so that its base is within 1\" of the hull or base of the **TRANSPORT**, engaged with no enemy unit.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -46,7 +46,16 @@
           "deployment": {
             "ifBaseCannotFit": "wholly-within-own-deployment-zone",
             "place": "touching-own-battlefield-edge",
+            "setUpTurnCannot": [
+              "normal-move",
+              "advance-move",
+              "fall-back-move",
+              "charge-move",
+              "ranged-attacks"
+            ],
             "overhang": {
+              "requires": "wings-or-other-parts-extending-significantly-beyond-base",
+              "typically": "AIRCRAFT",
               "allowedIfNoOtherWay": true,
               "baseWhollyWithinZone": true
             }
@@ -54,24 +63,27 @@
           "strategicReserves": {
             "ifBaseCannotFit": "wholly-within-required-edge-distance",
             "place": "touching-any-battlefield-edge",
-            "overhang": {
-              "allowedIfNoOtherWay": true,
-              "enemyDistanceMoreThanInches": 8
-            }
-          },
-          "setUpTurnRestrictions": {
-            "cannot": [
+            "setUpTurnCannot": [
               "normal-move",
               "advance-move",
               "fall-back-move",
               "charge-move",
               "ranged-attacks"
             ],
-            "strategicReservesExcludes": "AIRCRAFT"
+            "setUpTurnRestrictionsExclude": "AIRCRAFT",
+            "overhang": {
+              "requires": "wings-or-other-parts-extending-significantly-beyond-base",
+              "typically": "AIRCRAFT",
+              "allowedIfNoOtherWay": true,
+              "enemyDistanceMoreThanInches": 8
+            }
           },
           "disembark": {
-            "normalWhollyWithinInches": 3,
-            "oversizeLargerThanInches": 3,
+            "whollyWithinInches": 3,
+            "fallbackTrigger": "model-size-prevents-setting-up-wholly-within-3-inches",
+            "typicalExample": {
+              "modelLargerThanInchesInAllDirections": 3
+            },
             "fallbackBaseWithinInches": 1,
             "of": "TRANSPORT-base-or-hull",
             "unengaged": true

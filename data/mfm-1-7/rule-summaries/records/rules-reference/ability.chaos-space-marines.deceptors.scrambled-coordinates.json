@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -26,18 +26,18 @@
       "type": "strategic-ploy"
     },
     "parts": {
-      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as its Reinforcements step begins.",
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it begins.",
       "target": "A **HERETIC ASTARTES** unit of yours.",
-      "effect": "Enemy units arriving from Reserves must be set up more than 12\" horizontally from the unit, for the rest of the phase."
+      "effect": "Enemy units arriving from Reserves must be set up more than 12\" horizontally away from the unit, for the rest of the phase."
     },
-    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as its Reinforcements step begins.\n\n**Target:** A **HERETIC ASTARTES** unit of yours.\n\n**Effect:** Enemy units arriving from Reserves must be set up more than 12\" horizontally from the unit, for the rest of the phase.",
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **HERETIC ASTARTES** unit of yours.\n\n**Effect:** Enemy units arriving from Reserves must be set up more than 12\" horizontally away from the unit, for the rest of the phase.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -47,7 +47,7 @@
         "stratagem": {
           "limit": "phase",
           "when": {
-            "at": "reinforcements-step"
+            "at": "phase-start"
           },
           "target": {
             "count": 1,
@@ -69,30 +69,32 @@
         },
         "detail": {
           "detachment": "Deceptors",
-          "trigger": {
-            "windows": [
-              {
-                "phase": "movement",
-                "turn": "opponent"
-              }
-            ],
-            "event": "start-of-reinforcements-step"
-          },
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement",
+              "timing": "start"
+            }
+          ],
           "target": {
-            "entity": "unit",
-            "count": 1,
             "side": "friendly",
+            "count": 1,
             "keywordsAll": [
               "HERETIC ASTARTES"
             ]
           },
           "effects": [
             {
-              "denyReserveSetupWithinInchesHorizontally": 12
+              "kind": "deny-reserves-setup",
+              "units": {
+                "side": "enemy",
+                "from": "Reserves"
+              },
+              "withinInchesHorizontally": 12,
+              "measuredFrom": "target unit"
             }
           ],
-          "duration": "end-of-phase",
-          "restrictions": []
+          "duration": "end-of-phase"
         },
         "combat": null,
         "references": [

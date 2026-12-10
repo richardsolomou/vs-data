@@ -7,40 +7,35 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "army-rule",
-    "summary": "With **CHAOS KNIGHTS** as your [Army Faction](vsdata:core-rule/select-army-faction), your units with this ability get whichever [Dread abilities](vsdata:ability/chaos-knights.harbingers-of-dread) your army has active. **Deathly Terror (Aura)** is active as the battle begins.\n\nAs battle rounds 1, 3 and 5 begin, you can either:\n\n- pick another Dread ability that is not yet active\n- roll 2 D6 and make active the abilities, numbered 1-6 below, whose numbers they show\n\nOnce active, a Dread ability stays active for the rest of the battle. No Dread ability can be picked a second time, and a repeated result from the dice adds nothing. The Dread abilities are:\n\n- **Deathly Terror (Aura)**: enemy units up to 9\" from this model get -1 Ld.\n- **Despair (Aura)** (1): the same again, on top of **Deathly Terror (Aura)**.\n- **Doom** (2): this model's attacks against a **[battle-shocked](vsdata:core-rule/battle-shock)** target get +1 to [Wound](vsdata:core-rule/wound-rolls).\n- **Darkness** (3): this model gets **[Stealth](vsdata:core-ability/stealth)**.\n- **Dismay (Aura)** (4): in [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), every enemy unit under its **Starting Strength** up to 9\" from this model takes a [Battle-shock test](vsdata:core-rule/battle-shock).\n- **Delirium (Aura)** (5): whenever an enemy unit up to 9\" from this model fails its Battle-shock test while **Below Half-strength**, that unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).\n- **Dominion** (6): Aura abilities of this model get +3\" range.",
+    "summary": "With **CHAOS KNIGHTS** as your [Army Faction](vsdata:core-rule/select-army-faction), each unit of yours with this ability gets the [Dread abilities](vsdata:ability/chaos-knights.harbingers-of-dread) your army has active. **Deathly Terror (Aura)** is active as the battle begins.\n\nAs battle rounds 1, 2 and 4 begin, you can either:\n\n- pick another Dread ability and make it active for your army\n- roll 2D6, re-rolling a duplicate, and make active the 2 Dread abilities, numbered 1-6 below, that the dice show\n\nA Dread ability made active stays active for the rest of the battle. Each Dread ability can be taken only once per battle, counting both picks and kept dice results. The Dread abilities are:\n\n- **Deathly Terror (Aura)**, **Aura (9\")**: models in enemy units up to 9\" from this unit get -1 Ld.\n- **Despair (Aura)** (1), **Aura (12\")**: during [your Command phase](vsdata:core-rule/command-phase), this ability lets you pick an enemy unit up to 12\" from a **CHARACTER** unit of yours that has it, to make a [Battle-shock roll](vsdata:core-rule/battle-shock).\n- **Doom** (2): attacks made by this unit's models against a **Battle-shocked** unit get +1 to [Wound](vsdata:core-rule/wound-rolls).\n- **Darkness** (3): during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), whenever an enemy unit gets **selected to shoot**, your **CHAOS KNIGHTS** units that are more than 12\" away from it get [Stealth](vsdata:core-ability/stealth) until it has shot.\n- **Dismay (Aura)** (4), **Aura (9\")**: in [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), every enemy unit under its [Starting Strength](vsdata:core-rule/units-and-models) and up to 9\" from this model takes a [Battle-shock test](vsdata:core-rule/battle-shock).\n- **Delirium (Aura)** (5), **Aura (9\")**: whenever an enemy unit up to 9\" from this model fails its Battle-shock test, it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).\n- **Dominion** (6): [Aura abilities](vsdata:core-rule/aura-abilities) of this model get +3\" range.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "abilities": [
-            {
-              "ability": "Stealth",
-              "to": "bearer",
-              "named": true,
-              "conditional": true
-            }
-          ]
-        },
         "reminder": {
           "timings": [
             {
               "at": "phase-start",
               "phase": "command",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "shooting",
               "turn": "opponent"
             }
           ]
@@ -75,27 +70,6 @@
                       }
                     }
                   ]
-                },
-                {
-                  "option": "3 - Darkness",
-                  "armyWide": true,
-                  "conditions": [
-                    {
-                      "kind": "option"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
                 }
               ],
               "default": 0,
@@ -139,141 +113,6 @@
                           "ranged",
                           "melee"
                         ],
-                        "rolls": {
-                          "woundModifier": 1
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "option": "3 - Darkness",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": [
-                      {
-                        "role": "defender",
-                        "attacks": [
-                          "ranged"
-                        ],
-                        "rolls": {
-                          "cover": true
-                        },
-                        "ability": "Stealth"
-                      }
-                    ]
-                  },
-                  {
-                    "option": "4 - Dismay (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "5 - Delirium (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "6 - Dominion",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  }
-                ],
-                "default": 0
-              },
-              "roles": [
-                "attacker",
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "option": "2 - Doom",
-                  "armyWide": true,
-                  "conditions": [
-                    {
-                      "kind": "option"
-                    },
-                    {
-                      "kind": "target-battle-shocked"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged",
-                        "melee"
-                      ],
-                      "bearerOnly": true,
-                      "rolls": {
-                        "woundModifier": 1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "shown": {
-                "choices": [
-                  {
-                    "option": "N/A - Deathly Terror (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "1 - Despair (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "2 - Doom",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      },
-                      {
-                        "kind": "target-battle-shocked"
-                      }
-                    ],
-                    "effects": [
-                      {
-                        "role": "attacker",
-                        "attacks": [
-                          "ranged",
-                          "melee"
-                        ],
-                        "bearerOnly": true,
                         "rolls": {
                           "woundModifier": 1
                         }
@@ -351,27 +190,6 @@
                       }
                     }
                   ]
-                },
-                {
-                  "option": "3 - Darkness",
-                  "armyWide": true,
-                  "conditions": [
-                    {
-                      "kind": "option"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
                 }
               ],
               "default": 0,
@@ -414,139 +232,6 @@
                         "attacks": [
                           "ranged"
                         ],
-                        "rolls": {
-                          "woundModifier": 1
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "option": "3 - Darkness",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": [
-                      {
-                        "role": "defender",
-                        "attacks": [
-                          "ranged"
-                        ],
-                        "rolls": {
-                          "cover": true
-                        },
-                        "ability": "Stealth"
-                      }
-                    ]
-                  },
-                  {
-                    "option": "4 - Dismay (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "5 - Delirium (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "6 - Dominion",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  }
-                ],
-                "default": 0
-              },
-              "roles": [
-                "attacker",
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "option": "2 - Doom",
-                  "armyWide": true,
-                  "conditions": [
-                    {
-                      "kind": "option"
-                    },
-                    {
-                      "kind": "target-battle-shocked"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "bearerOnly": true,
-                      "rolls": {
-                        "woundModifier": 1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "shown": {
-                "choices": [
-                  {
-                    "option": "N/A - Deathly Terror (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "1 - Despair (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "2 - Doom",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      },
-                      {
-                        "kind": "target-battle-shocked"
-                      }
-                    ],
-                    "effects": [
-                      {
-                        "role": "attacker",
-                        "attacks": [
-                          "ranged"
-                        ],
-                        "bearerOnly": true,
                         "rolls": {
                           "woundModifier": 1
                         }
@@ -624,27 +309,6 @@
                       }
                     }
                   ]
-                },
-                {
-                  "option": "3 - Darkness",
-                  "armyWide": true,
-                  "conditions": [
-                    {
-                      "kind": "option"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    }
-                  ]
                 }
               ],
               "default": 0,
@@ -687,139 +351,6 @@
                         "attacks": [
                           "melee"
                         ],
-                        "rolls": {
-                          "woundModifier": 1
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "option": "3 - Darkness",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": [
-                      {
-                        "role": "defender",
-                        "attacks": [
-                          "ranged"
-                        ],
-                        "rolls": {
-                          "cover": true
-                        },
-                        "ability": "Stealth"
-                      }
-                    ]
-                  },
-                  {
-                    "option": "4 - Dismay (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "5 - Delirium (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "6 - Dominion",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  }
-                ],
-                "default": 0
-              },
-              "roles": [
-                "attacker",
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "option": "2 - Doom",
-                  "armyWide": true,
-                  "conditions": [
-                    {
-                      "kind": "option"
-                    },
-                    {
-                      "kind": "target-battle-shocked"
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "bearerOnly": true,
-                      "rolls": {
-                        "woundModifier": 1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "shown": {
-                "choices": [
-                  {
-                    "option": "N/A - Deathly Terror (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "1 - Despair (Aura)",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      }
-                    ],
-                    "effects": []
-                  },
-                  {
-                    "option": "2 - Doom",
-                    "armyWide": true,
-                    "conditions": [
-                      {
-                        "kind": "option"
-                      },
-                      {
-                        "kind": "target-battle-shocked"
-                      }
-                    ],
-                    "effects": [
-                      {
-                        "role": "attacker",
-                        "attacks": [
-                          "melee"
-                        ],
-                        "bearerOnly": true,
                         "rolls": {
                           "woundModifier": 1
                         }
@@ -889,67 +420,47 @@
               {
                 "reading": 2
               }
-            ],
-            [
-              {
-                "reading": 3
-              }
-            ],
-            [
-              {
-                "reading": 4
-              }
-            ],
-            [
-              {
-                "reading": 5
-              }
             ]
           ],
           "contexts": {
             "own.one.known": 0,
             "own.one.unknown": 0,
-            "own.many.known": 1,
-            "own.many.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
             "leading.one.known": 0,
             "leading.one.unknown": 0,
-            "leading.many.known": 1,
-            "leading.many.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
             "aura.one.known": 0,
             "aura.one.unknown": 0,
-            "aura.many.known": 1,
-            "aura.many.unknown": 1,
-            "stratagem-shooting.one.known": 2,
-            "stratagem-shooting.one.unknown": 2,
-            "stratagem-shooting.many.known": 3,
-            "stratagem-shooting.many.unknown": 3,
-            "stratagem-fight.one.known": 4,
-            "stratagem-fight.one.unknown": 4,
-            "stratagem-fight.many.known": 5,
-            "stratagem-fight.many.unknown": 5,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 0,
-            "stratagem-both.many.known": 1,
-            "stratagem-both.many.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
             "army.one.known": 0,
             "army.one.unknown": 0,
-            "army.many.known": 1,
-            "army.many.unknown": 1
-          },
-          "optionSummaries": {
-            "1 - Despair (Aura)": "Enemy units up to 9\" from this model get a further -1 Ld, on top of Deathly Terror.",
-            "2 - Doom": "This model's attacks against a battle-shocked target get +1 to Wound.",
-            "3 - Darkness": "This model gets [Stealth](vsdata:core-ability/stealth).",
-            "4 - Dismay (Aura)": "As the Battle-shock step comes in [your opponent's Command phase](vsdata:core-rule/command-phase), every enemy unit below its Starting Strength up to 9\" from this model has to test for Battle-shock.",
-            "5 - Delirium (Aura)": "An enemy unit Below Half-strength up to 9\" from this model takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) whenever its Battle-shock test fails.",
-            "6 - Dominion": "Aura abilities of this model reach 3\" further.",
-            "N/A - Deathly Terror (Aura)": "Enemy units up to 9\" from this model get -1 Ld."
+            "army.many.known": 0,
+            "army.many.unknown": 0
           }
         },
         "references": [
           {
             "kind": "core-ability",
             "id": "stealth"
+          },
+          {
+            "kind": "core-rule",
+            "id": "aura-abilities"
           },
           {
             "kind": "core-rule",
@@ -973,96 +484,177 @@
           },
           {
             "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          },
+          {
+            "kind": "core-rule",
             "id": "wound-rolls"
           }
         ],
         "detail": {
-          "kind": "cumulative-ability-unlocks",
-          "armyFaction": "CHAOS KNIGHTS",
-          "recipients": "friendly-units",
-          "baseline": "Deathly Terror",
-          "at": "battle-start",
-          "unlock": {
-            "optional": true,
-            "at": "battle-round-start",
+          "kind": "army-rule",
+          "armyFactionRequired": "CHAOS KNIGHTS",
+          "grantsActiveOptionsTo": "units with this ability",
+          "alwaysActive": "Deathly Terror",
+          "activation": {
             "rounds": [
               1,
-              3,
-              5
+              2,
+              4
             ],
-            "choose": {
-              "count": 1,
-              "cannotRepeat": true
-            },
-            "orRoll": {
-              "dice": "D6",
-              "count": 2,
-              "retainBoth": true,
-              "duplicateAdditionalEffect": false
-            }
+            "point": "start",
+            "optional": true,
+            "choices": [
+              {
+                "kind": "pick",
+                "count": 1,
+                "from": "other Dread abilities"
+              },
+              {
+                "kind": "random",
+                "count": 2,
+                "dice": "2D6",
+                "rerollDuplicates": true,
+                "table": "1-6"
+              }
+            ],
+            "duration": "rest-of-battle",
+            "samePickLimit": "each Dread ability can be taken at most once per battle, counting both picks and kept dice results"
           },
-          "duration": "battle",
-          "cumulative": true,
           "options": [
             {
-              "name": "Deathly Terror",
-              "face": null,
-              "emitter": "model",
-              "recipient": "enemy-unit",
-              "withinInches": 9,
-              "leadershipWorsen": 1
+              "number": null,
+              "name": "Deathly Terror (Aura)",
+              "effects": [
+                {
+                  "aura": {
+                    "rangeInches": 9,
+                    "measuredFrom": "this unit",
+                    "recipients": {
+                      "side": "enemy"
+                    }
+                  },
+                  "characteristic": "Ld",
+                  "worsenBy": 1
+                }
+              ],
+              "aura": {
+                "rangeInches": 9,
+                "measuredFrom": "this unit"
+              }
             },
             {
-              "name": "Despair",
-              "face": 1,
-              "emitter": "model",
-              "recipient": "enemy-unit",
-              "withinInches": 9,
-              "leadershipWorsen": 1,
-              "cumulativeWith": "Deathly Terror"
+              "number": 1,
+              "name": "Despair (Aura)",
+              "effects": [
+                {
+                  "kind": "force-roll",
+                  "roll": "battle-shock",
+                  "window": {
+                    "turn": "own",
+                    "phase": "command"
+                  },
+                  "optional": true,
+                  "select": {
+                    "side": "enemy",
+                    "count": 1,
+                    "withinInches": 12,
+                    "measuredFrom": "a friendly CHARACTER unit with this ability"
+                  }
+                }
+              ],
+              "aura": {
+                "rangeInches": 12,
+                "measuredFrom": "a friendly CHARACTER unit with this ability"
+              }
             },
             {
+              "number": 2,
               "name": "Doom",
-              "face": 2,
-              "subject": "model-attack",
-              "ifTargetBattleShocked": true,
-              "woundRollAdd": 1
+              "effects": [
+                {
+                  "targetCondition": "battle-shocked",
+                  "roll": "wound",
+                  "modifier": 1
+                }
+              ]
             },
             {
+              "number": 3,
               "name": "Darkness",
-              "face": 3,
-              "subject": "model",
-              "grant": "stealth"
+              "effects": [
+                {
+                  "kind": "grant-ability",
+                  "ability": "Stealth",
+                  "window": {
+                    "turn": "opponent",
+                    "phase": "shooting"
+                  },
+                  "trigger": "an enemy unit is selected to shoot",
+                  "recipients": {
+                    "side": "friendly",
+                    "keywordsAll": [
+                      "CHAOS KNIGHTS"
+                    ],
+                    "moreThanInchesFromShooter": 12
+                  },
+                  "duration": "until that enemy unit has shot"
+                }
+              ]
             },
             {
-              "name": "Dismay",
-              "face": 4,
-              "emitter": "model",
-              "recipient": "enemy-unit",
-              "withinInches": 9,
-              "belowStartingStrength": true,
-              "during": {
-                "owner": "opponent",
-                "phase": "command",
-                "step": "battle-shock"
-              },
-              "effect": "mandatory-battle-shock-test"
+              "number": 4,
+              "name": "Dismay (Aura)",
+              "effects": [
+                {
+                  "kind": "force-test",
+                  "test": "battle-shock",
+                  "window": {
+                    "turn": "opponent",
+                    "phase": "command",
+                    "step": "battle-shock"
+                  },
+                  "units": {
+                    "side": "enemy",
+                    "belowStartingStrength": true,
+                    "withinInches": 9,
+                    "measuredFrom": "this model"
+                  }
+                }
+              ],
+              "aura": {
+                "rangeInches": 9,
+                "measuredFrom": "this model"
+              }
             },
             {
-              "name": "Delirium",
-              "face": 5,
-              "emitter": "model",
-              "recipient": "enemy-unit",
-              "withinInches": 9,
-              "belowHalfStrength": true,
-              "trigger": "failed-battle-shock-test",
-              "mortalWounds": "D3"
+              "number": 5,
+              "name": "Delirium (Aura)",
+              "effects": [
+                {
+                  "trigger": "enemy unit within 9 inches of this model fails a Battle-shock test",
+                  "withinInches": 9,
+                  "mortalWounds": "D3"
+                }
+              ],
+              "aura": {
+                "rangeInches": 9,
+                "measuredFrom": "this model"
+              }
             },
             {
+              "number": 6,
               "name": "Dominion",
-              "face": 6,
-              "subject": "model",
-              "auraRangeAddInches": 3
+              "effects": [
+                {
+                  "kind": "aura-range",
+                  "addInches": 3
+                }
+              ]
             }
           ]
         }

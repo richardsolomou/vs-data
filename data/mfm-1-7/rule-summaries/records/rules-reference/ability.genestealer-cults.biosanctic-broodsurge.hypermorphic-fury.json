@@ -7,7 +7,7 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
@@ -17,14 +17,14 @@
       "kind": "detachment",
       "id": "genestealer-cults.biosanctic-broodsurge"
     },
-    "summary": "Your **ABERRANTS**, **BIOPHAGUS** and **PURESTRAIN GENESTEALERS** units get +1 to their [Charge rolls](vsdata:core-rule/charge-step).\n\nWhenever one of those units is **selected to fight** after making a [Charge move](vsdata:core-rule/charge-move) earlier in the turn, its models' melee weapons get +1 A for the rest of the phase.",
+    "summary": "Your **ABERRANTS**, **BIOPHAGUS** and **PURESTRAIN GENESTEALERS** units get +1 to their [Charge rolls](vsdata:core-rule/charge-step). Whenever one of those units that made a [Charge move](vsdata:core-rule/charge-move) in the same turn is **selected to fight**, its melee attacks get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** for the rest of the phase.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -45,8 +45,7 @@
                   "PURESTRAIN GENESTEALERS"
                 ]
               ]
-            },
-            "reachesAttached": true
+            }
           },
           "readings": [
             {
@@ -63,10 +62,7 @@
                       "attacks": [
                         "melee"
                       ],
-                      "characteristic": {
-                        "name": "attacks",
-                        "add": 1
-                      }
+                      "weaponAbility": "SUSTAINED HITS 1"
                     }
                   ]
                 }
@@ -102,10 +98,7 @@
                       "attacks": [
                         "melee"
                       ],
-                      "characteristic": {
-                        "name": "attacks",
-                        "add": 1
-                      }
+                      "weaponAbility": "SUSTAINED HITS 1"
                     }
                   ]
                 }
@@ -194,10 +187,22 @@
           "detachment": "Biosanctic Broodsurge",
           "units": {
             "side": "friendly",
-            "keywordsAny": [
-              "ABERRANTS",
-              "BIOPHAGUS",
-              "PURESTRAIN GENESTEALERS"
+            "anyOf": [
+              {
+                "keywords": [
+                  "ABERRANTS"
+                ]
+              },
+              {
+                "keywords": [
+                  "BIOPHAGUS"
+                ]
+              },
+              {
+                "keywords": [
+                  "PURESTRAIN GENESTEALERS"
+                ]
+              }
             ]
           },
           "effects": [
@@ -206,12 +211,11 @@
               "modifier": 1
             },
             {
-              "when": "selected-to-fight",
+              "trigger": "selected-to-fight",
               "condition": "made-charge-move-this-turn",
-              "weaponType": "melee",
-              "characteristic": "A",
-              "modifier": 1,
-              "duration": "end-of-phase"
+              "attacks": "melee",
+              "weaponAbility": "SUSTAINED HITS 1",
+              "duration": "phase"
             }
           ]
         },
@@ -223,6 +227,10 @@
           {
             "kind": "core-rule",
             "id": "charge-step"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
           }
         ]
       }

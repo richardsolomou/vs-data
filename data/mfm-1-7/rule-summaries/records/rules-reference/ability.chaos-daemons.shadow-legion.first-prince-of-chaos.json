@@ -7,9 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Chaos Daemons Faction Pack: Version 1.0",
-    "page": "5",
-    "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_chaos_daemons-kisvudjypt-uzk9pla0dk.pdf#page=5"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "detachment-rule",
@@ -18,20 +17,14 @@
       "kind": "detachment",
       "id": "chaos-daemons.shadow-legion"
     },
-    "summary": "With **LEGIONES DAEMONICA** as your [Army Faction](vsdata:core-rule/select-army-faction), you can use this Detachment rule of the Shadow Legion. Your units get whichever of these abilities fit them:\n\n- **Murderer’s Cowl**, for **SHADOW LEGION KHORNE** units: after this unit makes an [advance move](vsdata:core-rule/advance-move), it can still shoot and can still declare a charge that turn.\n- **Penumbral Puppetry**, for **SHADOW LEGION TZEENTCH** units: this unit gets [Stealth](vsdata:core-ability/stealth), and melee attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls).\n- **Gloam Rot**, for **SHADOW LEGION NURGLE** units: attacks against this unit whose S exceeds this unit's T get -1 to [Wound](vsdata:core-rule/wound-rolls).\n- **Shadow’s Caress**, for **SHADOW LEGION SLAANESH** units: this unit cannot be the target of [snap shooting](vsdata:core-rule/snap-shooting) attacks by enemy units.\n- **Disciples of Be’lakor**, for **SHADOW LEGION UNDIVIDED** units: this unit gets [Dark Pacts](vsdata:ability/chaos-space-marines.dark-pacts) as an army rule, usable as Codex: Chaos Space Marines describes, although **HERETIC ASTARTES** is not your Army Faction. A **BE’LAKOR** unit passes the [Leadership test](vsdata:core-rule/leadership-rolls) for Dark Pacts automatically. This unit's **SHADOW LEGION HERETIC ASTARTES** models get [Deep Strike](vsdata:core-ability/deep-strike).",
+    "summary": "With **LEGIONES DAEMONICA** as your [Army Faction](vsdata:core-rule/select-army-faction), you can use this Detachment rule of the Shadow Legion. Each of your units gets those of the abilities below that match its keywords.\n\n**Murderer’s Cowl:** only for **SHADOW LEGION KHORNE** units, after this unit makes an [Advance move](vsdata:core-rule/advance-move), it can still shoot and can still declare a charge that turn.\n\n**Penumbral Puppetry:** this ability is only for **SHADOW LEGION TZEENTCH** units:\n\n- during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), whenever an enemy unit gets **selected to shoot**, your **SHADOW LEGION TZEENTCH** units that are more than 12\" away from it get [Stealth](vsdata:core-ability/stealth) until it has shot\n- melee attacks against this unit get -1 to [Hit](vsdata:core-rule/hit-rolls)\n\n**Gloam Rot:** only for **SHADOW LEGION NURGLE** units, an attack against this unit gets -1 to [Wound](vsdata:core-rule/wound-rolls) if the attack's S exceeds the T of this unit.\n\n**Shadow’s Caress:** only for **SHADOW LEGION SLAANESH** units, enemy units cannot make [snap shooting](vsdata:core-rule/snap-shooting) attacks against this unit.\n\n**Disciples of Be’lakor:** this ability is only for **SHADOW LEGION UNDIVIDED** units:\n\n- this unit gets [Dark Pacts](vsdata:ability/chaos-space-marines.dark-pacts) as an army rule, usable as Codex: Chaos Space Marines describes, though **HERETIC ASTARTES** is not your Army Faction, and a **BE’LAKOR** unit passes the [Leadership test](vsdata:core-rule/leadership-rolls) for Dark Pacts automatically\n- the **SHADOW LEGION HERETIC ASTARTES** models of this unit get [Deep Strike](vsdata:core-ability/deep-strike)",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
-      },
-      {
-        "type": "publisher",
-        "title": "Chaos Daemons Faction Pack: Version 1.0",
-        "page": "5",
-        "url": "https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_chaos_daemons-kisvudjypt-uzk9pla0dk.pdf#page=5"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -41,21 +34,14 @@
         "grants": {
           "abilities": [
             {
-              "ability": "Stealth",
-              "to": "unit",
-              "named": true,
-              "recipientKeywords": [
-                "SHADOW LEGION TZEENTCH"
-              ]
-            },
-            {
               "ability": "Deep Strike",
               "to": "models",
               "named": true,
               "models": "SHADOW LEGION HERETIC ASTARTES",
               "recipientKeywords": [
                 "SHADOW LEGION UNDIVIDED"
-              ]
+              ],
+              "record": "core.deep-strike"
             },
             {
               "ability": "Dark Pacts",
@@ -63,7 +49,17 @@
               "named": true,
               "recipientKeywords": [
                 "SHADOW LEGION UNDIVIDED"
-              ]
+              ],
+              "record": "chaos-space-marines.dark-pacts"
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
             }
           ]
         },
@@ -72,9 +68,6 @@
             "target": {
               "anyOf": [
                 [
-                  "SHADOW LEGION TZEENTCH"
-                ],
-                [
                   "SHADOW LEGION NURGLE"
                 ]
               ]
@@ -82,81 +75,6 @@
             "reachesAttached": true
           },
           "readings": [
-            {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged",
-                        "melee"
-                      ],
-                      "condition": "stronger",
-                      "rolls": {
-                        "woundModifier": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
             {
               "choices": [
                 {
@@ -192,90 +110,11 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
                         "SHADOW LEGION NURGLE"
                       ]
                     }
                   ],
                   "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged",
-                        "melee"
-                      ],
-                      "condition": "stronger",
-                      "rolls": {
-                        "woundModifier": -1
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    },
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION NURGLE"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    },
                     {
                       "role": "defender",
                       "attacks": [
@@ -305,48 +144,6 @@
                       "attacks": [
                         "ranged"
                       ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "condition": "stronger",
-                      "rolls": {
-                        "woundModifier": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
                       "condition": "stronger",
                       "rolls": {
                         "woundModifier": -1
@@ -367,89 +164,11 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
                         "SHADOW LEGION NURGLE"
                       ]
                     }
                   ],
                   "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "condition": "stronger",
-                      "rolls": {
-                        "woundModifier": -1
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    },
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION NURGLE"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    },
                     {
                       "role": "defender",
                       "attacks": [
@@ -476,48 +195,6 @@
                     {
                       "role": "defender",
                       "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "condition": "stronger",
-                      "rolls": {
-                        "woundModifier": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 1,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
                         "melee"
                       ],
                       "condition": "stronger",
@@ -540,89 +217,11 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
                         "SHADOW LEGION NURGLE"
                       ]
                     }
                   ],
                   "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "condition": "stronger",
-                      "rolls": {
-                        "woundModifier": -1
-                      }
-                    }
-                  ]
-                },
-                {
-                  "conditions": [
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION TZEENTCH"
-                      ]
-                    },
-                    {
-                      "kind": "for-units",
-                      "keywords": [
-                        "SHADOW LEGION NURGLE"
-                      ]
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
-                      ],
-                      "rolls": {
-                        "cover": true
-                      },
-                      "ability": "Stealth"
-                    },
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "rolls": {
-                        "hitModifier": -1
-                      }
-                    },
                     {
                       "role": "defender",
                       "attacks": [
@@ -645,122 +244,62 @@
           "trees": [
             [
               {
+                "reading": 2
+              }
+            ],
+            [
+              {
                 "reading": 4
               }
             ],
             [
               {
-                "reading": 7
+                "reading": 6
               }
             ],
             [
-              {
-                "reading": 10
-              }
-            ],
-            [
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION TZEENTCH"
-                },
-                "yes": 1,
-                "no": 4
-              },
               {
                 "ask": {
                   "unitHas": "SHADOW LEGION NURGLE"
                 },
-                "yes": 2,
-                "no": 3
+                "yes": 1,
+                "no": 2
               },
               {
                 "reading": 0
               },
               {
                 "reading": 1
-              },
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION NURGLE"
-                },
-                "yes": 5,
-                "no": 6
-              },
-              {
-                "reading": 2
-              },
-              {
-                "reading": 3
               }
             ],
             [
               {
                 "ask": {
-                  "unitHas": "SHADOW LEGION TZEENTCH"
+                  "unitHas": "SHADOW LEGION NURGLE"
                 },
                 "yes": 1,
-                "no": 4
+                "no": 2
               },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
               {
                 "ask": {
                   "unitHas": "SHADOW LEGION NURGLE"
                 },
-                "yes": 2,
-                "no": 3
+                "yes": 1,
+                "no": 2
               },
               {
                 "reading": 5
               },
               {
                 "reading": 1
-              },
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION NURGLE"
-                },
-                "yes": 5,
-                "no": 6
-              },
-              {
-                "reading": 6
-              },
-              {
-                "reading": 3
-              }
-            ],
-            [
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION TZEENTCH"
-                },
-                "yes": 1,
-                "no": 4
-              },
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION NURGLE"
-                },
-                "yes": 2,
-                "no": 3
-              },
-              {
-                "reading": 8
-              },
-              {
-                "reading": 1
-              },
-              {
-                "ask": {
-                  "unitHas": "SHADOW LEGION NURGLE"
-                },
-                "yes": 5,
-                "no": 6
-              },
-              {
-                "reading": 9
-              },
-              {
-                "reading": 3
               }
             ]
           ],
@@ -826,6 +365,10 @@
           },
           {
             "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
             "id": "snap-shooting"
           },
           {
@@ -834,74 +377,135 @@
           }
         ],
         "detail": {
+          "kind": "detachment-rule",
           "detachment": "Shadow Legion",
-          "useRequires": {
-            "armyFaction": "LEGIONES DAEMONICA"
-          },
-          "abilities": [
+          "armyFactionRequired": "LEGIONES DAEMONICA",
+          "parts": [
             {
               "name": "Murderer’s Cowl",
               "units": {
+                "side": "friendly",
                 "keywordsAll": [
                   "SHADOW LEGION",
                   "KHORNE"
                 ]
               },
-              "afterAdvanceSameTurn": {
-                "eligibleToShoot": true,
-                "eligibleToDeclareCharge": true
-              }
+              "effects": [
+                {
+                  "kind": "allows-after-move",
+                  "move": "advance",
+                  "then": [
+                    "shoot",
+                    "charge"
+                  ]
+                }
+              ]
             },
             {
               "name": "Penumbral Puppetry",
               "units": {
+                "side": "friendly",
                 "keywordsAll": [
                   "SHADOW LEGION",
                   "TZEENTCH"
                 ]
               },
-              "grants": "Stealth",
-              "incomingMeleeHitRollSubtract": 1
+              "effects": [
+                {
+                  "kind": "grant-ability",
+                  "ability": "Stealth",
+                  "window": {
+                    "turn": "opponent",
+                    "phase": "shooting"
+                  },
+                  "trigger": "an enemy unit is selected to shoot",
+                  "recipients": {
+                    "side": "friendly",
+                    "keywordsAll": [
+                      "SHADOW LEGION",
+                      "TZEENTCH"
+                    ],
+                    "moreThanInchesFromShooter": 12
+                  },
+                  "duration": "until that enemy unit has shot"
+                },
+                {
+                  "incomingAttacks": "melee",
+                  "roll": "hit",
+                  "modifier": -1
+                }
+              ]
             },
             {
               "name": "Gloam Rot",
               "units": {
+                "side": "friendly",
                 "keywordsAll": [
                   "SHADOW LEGION",
                   "NURGLE"
                 ]
               },
-              "incomingWoundRollSubtract": 1,
-              "if": "attack Strength greater than this unit's Toughness"
+              "effects": [
+                {
+                  "incomingAttacks": "all",
+                  "condition": {
+                    "compare": "attack Strength",
+                    "greaterThan": "this unit's Toughness"
+                  },
+                  "roll": "wound",
+                  "modifier": -1
+                }
+              ]
             },
             {
               "name": "Shadow’s Caress",
               "units": {
+                "side": "friendly",
                 "keywordsAll": [
                   "SHADOW LEGION",
                   "SLAANESH"
                 ]
               },
-              "cannotBeTargetedBy": "enemy snap shooting attacks"
+              "effects": [
+                {
+                  "kind": "deny-targeting",
+                  "attacks": "snap shooting",
+                  "by": "enemy units"
+                }
+              ]
             },
             {
               "name": "Disciples of Be’lakor",
               "units": {
+                "side": "friendly",
                 "keywordsAll": [
                   "SHADOW LEGION",
                   "UNDIVIDED"
                 ]
               },
-              "hasArmyRule": "Dark Pacts",
-              "asDescribedIn": "Codex: Chaos Space Marines",
-              "evenIfArmyFactionNot": "HERETIC ASTARTES",
-              "beLakorAutoPassesDarkPactsLeadershipTest": true,
-              "deepStrikeFor": {
-                "modelKeywordsAll": [
-                  "SHADOW LEGION",
-                  "HERETIC ASTARTES"
-                ]
-              }
+              "effects": [
+                {
+                  "kind": "grant-army-rule",
+                  "rule": "Dark Pacts",
+                  "source": "Codex: Chaos Space Marines",
+                  "despiteArmyFaction": "HERETIC ASTARTES"
+                },
+                {
+                  "kind": "auto-pass",
+                  "test": "Dark Pacts Leadership test",
+                  "unit": "BE’LAKOR"
+                },
+                {
+                  "kind": "grant-ability",
+                  "ability": "Deep Strike",
+                  "recipients": {
+                    "models": [
+                      "SHADOW LEGION",
+                      "HERETIC ASTARTES"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }

@@ -7,20 +7,20 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Catachan Jungle Fighters",
-    "summary": "As many as 2 [Leader](vsdata:core-ability/leader) units can join this unit, but at most one of them can be a **COMMAND SQUAD** unit. Should this Bodyguard unit be **destroyed** while they are attached, each of those Leader units becomes a separate unit again, with its original **Starting Strength**.",
+    "summary": "This unit is either:\n\n- a **Jungle Fighter Sergeant** with 9 **Jungle Fighters**\n- 2 **Jungle Fighter Sergeants** with 18 **Jungle Fighters**\n\nEach **Jungle Fighter Sergeant** carries a **laspistol** and a **close combat weapon**, and each **Jungle Fighter** a **lasgun** and a **close combat weapon**.\n\nUp to 2 [Leader](vsdata:core-ability/leader) units can join this unit, including at most 1 **COMMAND SQUAD** unit.",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -28,28 +28,46 @@
       "version": "1",
       "fields": {
         "detail": {
-          "ability": {
-            "composition": {
-              "options": [
+          "kind": "unit-ability",
+          "datasheet": "Catachan Jungle Fighters",
+          "composition": {
+            "options": [
+              [
                 {
-                  "Jungle Fighter Sergeant": 1,
-                  "Jungle Fighter": 9
+                  "model": "Jungle Fighter Sergeant",
+                  "count": 1
                 },
                 {
-                  "Jungle Fighter Sergeant": 2,
-                  "Jungle Fighter": 18
+                  "model": "Jungle Fighter",
+                  "count": 9
+                }
+              ],
+              [
+                {
+                  "model": "Jungle Fighter Sergeant",
+                  "count": 2
+                },
+                {
+                  "model": "Jungle Fighter",
+                  "count": 18
                 }
               ]
-            },
-            "leaders": {
-              "maxAttached": 2,
-              "maxWithKeyword": {
-                "COMMAND SQUAD": 1
-              }
-            },
-            "onBodyguardDestroyed": {
-              "attachedLeaders": "become-separate-units",
-              "startingStrength": "original"
+            ]
+          },
+          "wargear": {
+            "Jungle Fighter Sergeant": [
+              "laspistol",
+              "close combat weapon"
+            ],
+            "Jungle Fighter": [
+              "lasgun",
+              "close combat weapon"
+            ]
+          },
+          "attachment": {
+            "maxLeaders": 2,
+            "maxLeadersWithKeyword": {
+              "COMMAND SQUAD": 1
             }
           }
         }

@@ -7,64 +7,42 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
     "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Chaplain Grimaldus",
-    "summary": "When Chaplain Grimaldus is **destroyed**, any Cenobyte Servitors still in his unit are destroyed along with him. Each Cenobyte Servitor counts as 0 against a transport’s capacity.",
+    "summary": "Every Cenobyte Servitor model of this unit uses 0 [transport capacity](vsdata:core-rule/transport-capacity).",
     "citations": [
       {
         "type": "app",
         "title": "Warhammer 40,000: The App",
-        "appVersion": "2.8.1",
-        "dataBuild": 995,
-        "releaseDate": "2026-10-16"
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "reminder": {
-          "timings": [],
-          "whileDestroyed": true
-        },
         "references": [
-          {
-            "kind": "core-rule",
-            "id": "inflict-damage.destroyed"
-          },
           {
             "kind": "core-rule",
             "id": "transport-capacity"
           }
         ],
         "detail": {
-          "owner": "Chaplain Grimaldus",
-          "clauses": [
+          "kind": "unit-ability",
+          "datasheet": "Chaplain Grimaldus",
+          "effects": [
             {
-              "trigger": {
-                "event": "model-destroyed",
-                "model": "Chaplain Grimaldus",
-                "scope": "this-unit"
-              },
-              "effect": {
-                "destroy": "every-remaining-Cenobyte-Servitor-model-in-this-unit"
-              }
-            },
-            {
-              "transportCapacityPerModel": {
-                "model": "Cenobyte Servitor",
-                "value": 0
-              }
+              "kind": "transport-space",
+              "models": "Cenobyte Servitor",
+              "countsAs": 0
             }
-          ],
-          "authorityBoundary": {
-            "transportRulesDestination": "not-linked",
-            "claimsBeyondCard": "none"
-          }
+          ]
         }
       }
     }

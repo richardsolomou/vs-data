@@ -7,8 +7,8 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000 rules, release 1.7",
-    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
   },
   "data": {
     "ruleType": "detachment-rule",
@@ -17,12 +17,14 @@
       "kind": "detachment",
       "id": "tau-empire.auxiliary-cadre"
     },
-    "summary": "Your **KROOT** and **VESPID STINGWINGS** units get the ability below:\n\n**Harnessed Alien Instincts:** during [your Shooting phase](vsdata:core-rule/shooting-phase), the unit can pick a visible enemy unit up to 24\" from it. That enemy unit becomes prey-marked, and a prey-marked unit gets +3\" detection range.\n\nYour **GHOSTKEEL BATTLESUIT**, **PATHFINDER TEAM** and **STEALTH BATTLESUITS** units get the ability below:\n\n**Localised Stealth Projectors (Aura):** after a **KROOT** or **VESPID STINGWINGS** unit of yours up to 9\" from this unit has shot, its attacks do not stop it from being hidden.\n\nNo other **AUXILIARIES** detachment can be taken with this one, as it is tagged **AUXILIARIES**.",
+    "summary": "Your **KROOT** and **VESPID STINGWINGS** units get the ability below:\n\n**Harnessed Alien Instincts**: while [your Shooting phase](vsdata:core-rule/shooting-phase) is underway, this unit can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 24\" from it. That enemy unit becomes **prey-marked**. A **prey-marked** unit's [detection range](vsdata:core-rule/hidden) gets +3\".\n\nYour **GHOSTKEEL BATTLESUIT**, **PATHFINDER TEAM** and **STEALTH BATTLESUITS** units get the **Localised Stealth Projectors (Aura)** ability:\n\n**Aura (9\")**: whenever a **KROOT** or **VESPID STINGWINGS** unit of yours up to 9\" from this unit has shot, its attacks do not stop it from being [hidden](vsdata:core-rule/hidden).\n\nNo other **AUXILIARIES** Detachment can be taken with this one, as it carries the **AUXILIARIES** tag.",
     "citations": [
       {
-        "type": "publisher",
-        "title": "Warhammer 40,000 rules, release 1.7",
-        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
       }
     ],
     "facts": {
@@ -38,7 +40,8 @@
               "recipientKeywords": [
                 "KROOT",
                 "VESPID STINGWINGS"
-              ]
+              ],
+              "record": "tau-empire.auxiliary-cadre.harnessed-alien-instincts"
             },
             {
               "ability": "Localised Stealth Projectors",
@@ -62,51 +65,104 @@
           ]
         },
         "detail": {
-          "detachmentRule": {
-            "abilities": [
-              {
-                "name": "Harnessed Alien Instincts",
-                "to": {
-                  "keywords": [
-                    "KROOT",
+          "kind": "detachment-rule",
+          "detachment": "Auxiliary Cadre",
+          "grants": [
+            {
+              "recipients": {
+                "side": "friendly",
+                "anyOf": [
+                  [
+                    "KROOT"
+                  ],
+                  [
                     "VESPID STINGWINGS"
-                  ],
-                  "keywordMatch": "any"
-                },
-                "range": {
-                  "unit": "inch",
-                  "amount": 24
-                },
-                "condition": "prey-marked",
-                "conditionEffect": {
-                  "detectionRangeModifier": 3
-                }
+                  ]
+                ]
               },
-              {
-                "name": "Localised Stealth Projectors (Aura)",
-                "to": {
-                  "keywords": [
-                    "GHOSTKEEL BATTLESUIT",
-                    "PATHFINDER TEAM",
-                    "STEALTH BATTLESUITS"
-                  ],
-                  "keywordMatch": "any"
+              "ability": {
+                "name": "Harnessed Alien Instincts",
+                "when": {
+                  "phase": "shooting",
+                  "turn": "own"
                 },
-                "aura": {
-                  "unit": "inch",
-                  "amount": 9
+                "optional": true,
+                "select": {
+                  "side": "enemy",
+                  "count": 1,
+                  "visible": true,
+                  "withinInches": 24,
+                  "measuredFrom": "this unit"
                 },
-                "effect": "shooting-does-not-prevent-hidden"
+                "status": "prey-marked",
+                "statusEffects": [
+                  {
+                    "kind": "detection-range",
+                    "deltaInches": 3
+                  }
+                ]
               }
-            ],
-            "tag": "AUXILIARIES",
-            "exclusiveWithTag": true
+            },
+            {
+              "recipients": {
+                "side": "friendly",
+                "anyOf": [
+                  [
+                    "GHOSTKEEL BATTLESUIT"
+                  ],
+                  [
+                    "PATHFINDER TEAM"
+                  ],
+                  [
+                    "STEALTH BATTLESUITS"
+                  ]
+                ]
+              },
+              "ability": {
+                "name": "Localised Stealth Projectors (Aura)",
+                "aura": {
+                  "rangeInches": 9,
+                  "measuredFrom": "this unit",
+                  "recipients": {
+                    "side": "friendly",
+                    "anyOf": [
+                      [
+                        "KROOT"
+                      ],
+                      [
+                        "VESPID STINGWINGS"
+                      ]
+                    ]
+                  }
+                },
+                "trigger": "recipient-unit-has-shot",
+                "effects": [
+                  {
+                    "kind": "attacks-do-not-prevent",
+                    "status": "hidden"
+                  }
+                ]
+              }
+            }
+          ],
+          "tag": {
+            "keyword": "AUXILIARIES",
+            "exclusiveWithSameTag": true
           }
         },
+        "combat": null,
         "references": [
           {
             "kind": "core-rule",
+            "id": "hidden"
+          },
+          {
+            "kind": "core-rule",
             "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
           }
         ]
       }
