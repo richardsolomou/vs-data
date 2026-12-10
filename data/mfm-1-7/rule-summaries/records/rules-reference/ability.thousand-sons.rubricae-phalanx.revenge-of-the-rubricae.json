@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.rubricae-phalanx.revenge-of-the-rubricae",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rubricae Phalanx",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.rubricae-phalanx"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after one of your **THOUSAND SONS PSYKER** models is **destroyed**.",
+      "target": "A **RUBRICAE** unit of yours that was up to 6\" from that **PSYKER** model at the moment it was destroyed.",
+      "effect": "Once the enemy unit is done shooting, the **RUBRICAE** unit gets to shoot as though in [your own Shooting phase](vsdata:core-rule/shooting-phase), but only at the enemy unit that destroyed the **PSYKER** model, and only while that unit is an eligible target."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after one of your **THOUSAND SONS PSYKER** models is **destroyed**.\n\n**Target:** A **RUBRICAE** unit of yours that was up to 6\" from that **PSYKER** model at the moment it was destroyed.\n\n**Effect:** Once the enemy unit is done shooting, the **RUBRICAE** unit gets to shoot as though in [your own Shooting phase](vsdata:core-rule/shooting-phase), but only at the enemy unit that destroyed the **PSYKER** model, and only while that unit is an eligible target.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "RUBRICAE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Rubricae Phalanx",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "shooting"
+            ],
+            "timing": "after-friendly-psyker-model-destroyed"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "RUBRICAE"
+            ],
+            "wasWithinInchesOfDestroyedPsyker": 6
+          },
+          "effects": [
+            {
+              "kind": "reactive-shooting",
+              "timing": "after-attacking-unit-has-shot",
+              "asIfYourShootingPhase": true,
+              "onlyTarget": "enemy-unit-that-destroyed-the-psyker",
+              "requiresEligibleTarget": true
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.angelic-inheritors.instant-of-grace",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Angelic Inheritors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "blood-angels.angelic-inheritors"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **ADEPTUS ASTARTES INFANTRY** unit of yours.",
+      "effect": "The unit gets the **CHARACTER** keyword until your next Command phase."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ADEPTUS ASTARTES INFANTRY** unit of yours.\n\n**Effect:** The unit gets the **CHARACTER** keyword until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Spreads combat effects to more units, through an Order, a Leader, a keyword or a status, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Angelic Inheritors",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "event": "phase-step"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "grant-keyword",
+              "keyword": "CHARACTER",
+              "expires": "start-of-your-next-command-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.plague-legion.rot-and-renewal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Plague Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.plague-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **LEGIONES DAEMONICA NURGLE** unit of yours.",
+      "effect": "Whenever a model of the unit moves, it can pass through [terrain features](vsdata:core-rule/terrain), for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **LEGIONES DAEMONICA NURGLE** unit of yours.\n\n**Effect:** Whenever a model of the unit moves, it can pass through [terrain features](vsdata:core-rule/terrain), for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "NURGLE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Plague Legion",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              },
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "NURGLE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "move-through-terrain-features",
+              "appliesTo": "every move by its models"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "terrain"
+          }
+        ]
+      }
+    }
+  }
+}

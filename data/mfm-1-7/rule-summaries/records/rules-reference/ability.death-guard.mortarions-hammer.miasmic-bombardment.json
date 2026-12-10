@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.mortarions-hammer.miasmic-bombardment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Mortarion’s Hammer",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.mortarions-hammer"
+    },
+    "summary": "As each [battle round](vsdata:core-rule/start-of-battle-round) begins, pick enemy units over 12\" away from all of your models on the battlefield. They are [Afflicted](vsdata:ability/death-guard.nurgles-gift-aura) for the rest of the battle round. The most you can pick depends on [battle size](vsdata:core-rule/select-battle-size): 1 in Incursion, 2 in Strike Force or 3 in Onslaught.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "timing": {
+            "at": "start",
+            "interval": "each battle round"
+          },
+          "selector": {
+            "target": "enemy unit",
+            "distance": {
+              "comparator": ">",
+              "inches": 12,
+              "measuredFrom": "every model from your army on the battlefield"
+            }
+          },
+          "maximumByBattleSize": {
+            "incursion": 1,
+            "strikeForce": 2,
+            "onslaught": 3
+          },
+          "effect": {
+            "status": "Afflicted",
+            "expires": "end of that battle round"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "death-guard.nurgles-gift-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

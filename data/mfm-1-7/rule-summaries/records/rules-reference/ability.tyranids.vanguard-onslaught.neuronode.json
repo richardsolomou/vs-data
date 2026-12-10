@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.vanguard-onslaught.neuronode",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Vanguard Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.vanguard-onslaught"
+    },
+    "summary": "Bearer: a **TYRANIDS** model.\n\nOnce both armies are deployed, you can pick up to 3 **VANGUARD INVADER** units of yours and redeploy them all. While doing so, you can put any of them into [Strategic Reserves](vsdata:core-rule/strategic-reserves), however many units are in Strategic Reserves already.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Vanguard Onslaught",
+          "effects": [
+            {
+              "trigger": "after-both-players-deployed",
+              "select": {
+                "maxUnits": 3,
+                "side": "friendly",
+                "keywordsAll": [
+                  "VANGUARD INVADER"
+                ],
+                "optional": true
+              },
+              "redeploy": true,
+              "mayPlaceInStrategicReserves": true,
+              "ignoresReserveLimit": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

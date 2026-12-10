@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.shining-spears.extreme-mobility",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Shining Spears",
+    "summary": "During each [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move), [fall-back move](vsdata:core-rule/fall-back) or [Charge move](vsdata:core-rule/charge-move) of this unit, leave vertical distance out of how far its models move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "event": "source-unit-makes-move",
+            "anyMove": [
+              "normal",
+              "advance",
+              "fall-back",
+              "charge"
+            ]
+          },
+          "effect": {
+            "recipient": "models-in-source-unit",
+            "kind": "exclude-vertical-distance-from-total-distance-moved"
+          }
+        }
+      }
+    }
+  }
+}

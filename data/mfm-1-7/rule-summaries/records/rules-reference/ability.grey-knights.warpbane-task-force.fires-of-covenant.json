@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.warpbane-task-force.fires-of-covenant",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpbane Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.warpbane-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "A **GREY KNIGHTS INFANTRY** unit of yours.",
+      "effect": "Whenever an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** up to 6\" from the unit, or is placed on the battlefield up to 6\" from it, roll a D6, adding 2 if the unit is wholly inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground). If the result is 4+, the enemy unit takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **GREY KNIGHTS INFANTRY** unit of yours.\n\n**Effect:** Whenever an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** up to 6\" from the unit, or is placed on the battlefield up to 6\" from it, roll a D6, adding 2 if the unit is wholly inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground). If the result is 4+, the enemy unit takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Warpbane Task Force",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ]
+          },
+          "effects": [
+            {
+              "trigger": {
+                "enemyUnitEvents": [
+                  "set-up",
+                  "ends-normal-move",
+                  "ends-advance-move",
+                  "ends-fall-back-move"
+                ],
+                "withinInchesOfTarget": 6
+              },
+              "roll": "D6",
+              "rollModifier": {
+                "add": 2,
+                "condition": "target-unit-wholly-within-own-hallowed-ground"
+              },
+              "success": "4+",
+              "onSuccess": {
+                "mortalWounds": "D3",
+                "to": "triggering-enemy-unit"
+              }
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "grey-knights.warpbane-task-force.hallowed-ground"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

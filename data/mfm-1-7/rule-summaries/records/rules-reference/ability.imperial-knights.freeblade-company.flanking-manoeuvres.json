@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.freeblade-company.flanking-manoeuvres",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Freeblade Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.freeblade-company"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **ARMIGER** unit of yours that is up to 9\" from a battlefield edge and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "Take the unit off the battlefield and put it into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **ARMIGER** unit of yours that is up to 9\" from a battlefield edge and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** Take the unit off the battlefield and put it into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ARMIGER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Freeblade Company",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "opponent",
+                "step": "end-of-phase"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ARMIGER"
+            ],
+            "withinInchesOfBattlefieldEdge": 9,
+            "notWithinEngagementRange": true
+          },
+          "effects": [
+            {
+              "kind": "move-to-strategic-reserves"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

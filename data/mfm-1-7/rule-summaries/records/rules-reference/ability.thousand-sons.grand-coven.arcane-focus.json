@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.grand-coven.arcane-focus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grand Coven",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.grand-coven"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after a **THOUSAND SONS** model of yours that Channelled the Warp takes its Psychic test, before the Ritual resolves.",
+      "target": "That **THOUSAND SONS** model.",
+      "effect": "Re-roll every D6 of that Psychic test, the extra D6 from Channelling the Warp under [Cabal of Sorcerers](vsdata:ability/thousand-sons.cabal-of-sorcerers) included."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after a **THOUSAND SONS** model of yours that Channelled the Warp takes its Psychic test, before the Ritual resolves.\n\n**Target:** That **THOUSAND SONS** model.\n\n**Effect:** Re-roll every D6 of that Psychic test, the extra D6 from Channelling the Warp under [Cabal of Sorcerers](vsdata:ability/thousand-sons.cabal-of-sorcerers) included.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "model",
+            "keywords": [
+              "THOUSAND SONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes the mortal wounds another rule inflicts outside attacks, which the format can't state for this Stratagem; withheld."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "immediately-after-psychic-test-before-resolving-ritual"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "model",
+            "keywords": [
+              "THOUSAND SONS"
+            ],
+            "count": 1,
+            "state": "took-that-test-and-channelled-the-warp"
+          },
+          "effects": [
+            {
+              "action": "reroll-all-dice",
+              "roll": "that-psychic-test",
+              "dice": "D6",
+              "include": "additional-channelling-the-warp-die"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.cabal-of-sorcerers"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

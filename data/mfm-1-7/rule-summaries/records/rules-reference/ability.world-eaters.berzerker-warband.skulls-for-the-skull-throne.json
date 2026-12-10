@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.berzerker-warband.skulls-for-the-skull-throne",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Berzerker Warband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.berzerker-warband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **WORLD EATERS** units destroys a model with the **CHARACTER** or **MONSTER** keyword.",
+      "target": "That **WORLD EATERS** unit.",
+      "effect": "Roll for [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) and activate a Blessing of Khorne from that roll. That Blessing is active, on top of the [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) already active, for the rest of the battle round."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **WORLD EATERS** units destroys a model with the **CHARACTER** or **MONSTER** keyword.\n\n**Target:** That **WORLD EATERS** unit.\n\n**Effect:** Roll for [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) and activate a Blessing of Khorne from that roll. That Blessing is active, on top of the [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) already active, for the rest of the battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "WORLD EATERS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit use more of another rule's options at once than that rule's own record offers; withheld until the format can state it."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-friendly-unit-destroys-model",
+            "destroyedModelKeywordsAny": [
+              "CHARACTER",
+              "MONSTER"
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "WORLD EATERS"
+            ],
+            "binding": "destroying-unit"
+          },
+          "effects": [
+            {
+              "action": "roll-blessings-of-khorne",
+              "recipient": "your-army"
+            },
+            {
+              "action": "activate-blessing-from-roll",
+              "recipient": "your-army",
+              "maximum": 1,
+              "additiveWithCurrentBlessings": true,
+              "duration": {
+                "until": "end-of-this-battle-round"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.blessings-of-khorne"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

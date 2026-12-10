@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.path-of-the-outcast.far-reaching-doom",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Path of the Outcast",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.path-of-the-outcast"
+    },
+    "summary": "Whenever a **RANGERS** or **SHROUD RUNNERS** unit of yours is **selected to shoot**, all enemy units get +6\" [detection range](vsdata:core-rule/hidden) until the unit has finished shooting.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "event": "select-unit-to-shoot",
+            "unit": {
+              "side": "friendly",
+              "anyOf": [
+                "Rangers",
+                "Shroud Runners"
+              ]
+            }
+          },
+          "effect": {
+            "type": "distance-modifier",
+            "stat": "detection-range",
+            "recipient": {
+              "side": "enemy",
+              "type": "unit"
+            },
+            "operation": "add",
+            "distanceInches": 6,
+            "value": "+6\""
+          },
+          "expiry": {
+            "event": "finish-shooting",
+            "unit": "trigger-unit"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

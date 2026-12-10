@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "rapid-ingress",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.07",
+    "order": 202,
+    "anchor": "15.07",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.rapid-ingress"
+    },
+    "summary": "Spend 1 CP as the opponent's [Movement phase](vsdata:core-rule/movement-phase) ends on a friendly unit in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)** that is not **AIRCRAFT**; it makes an **[Ingress move](vsdata:core-rule/ingress-move)**. Not usable in the opening battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "category": "Core Stratagem",
+          "when": {
+            "turn": "opponent",
+            "phase": "movement",
+            "point": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "state": "in-strategic-reserves",
+            "excludedKeywords": [
+              "AIRCRAFT"
+            ]
+          },
+          "effect": {
+            "action": "ingress-move",
+            "rule": "20.04"
+          },
+          "restrictions": {
+            "notInBattleRound": [
+              1
+            ]
+          },
+          "frequency": {
+            "printedOnRecord": "not-in-first-battle-round",
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          },
+          "cost": {
+            "cp": 1
+          }
+        }
+      }
+    }
+  }
+}

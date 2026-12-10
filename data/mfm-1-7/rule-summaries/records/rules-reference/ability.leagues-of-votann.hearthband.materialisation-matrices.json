@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthband.materialisation-matrices",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hearthband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step.",
+      "target": "A **LEAGUES OF VOTANN** unit of yours in Reserves that has **[Deep Strike](vsdata:core-ability/deep-strike)**.",
+      "effect": "When the unit is set up using **[Deep Strike](vsdata:core-ability/deep-strike)** in the phase, you can place it anywhere on the battlefield over 6\" horizontally from every enemy unit.",
+      "restrictions": "The unit cannot declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step.\n\n**Target:** A **LEAGUES OF VOTANN** unit of yours in Reserves that has **[Deep Strike](vsdata:core-ability/deep-strike)**.\n\n**Effect:** When the unit is set up using **[Deep Strike](vsdata:core-ability/deep-strike)** in the phase, you can place it anywhere on the battlefield over 6\" horizontally from every enemy unit.\n\n**Restrictions:** The unit cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "reinforcements-step"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hearthband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "moment": "reinforcements-step"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEAGUES OF VOTANN"
+            ],
+            "inReserves": true,
+            "hasAbility": "Deep Strike"
+          },
+          "effects": [
+            {
+              "kind": "set-up-restriction",
+              "minHorizontalInchesFromEnemyUnits": 6,
+              "exclusive": "more than",
+              "when": "set up using Deep Strike"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": [
+            "cannot declare a charge for the rest of the turn"
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

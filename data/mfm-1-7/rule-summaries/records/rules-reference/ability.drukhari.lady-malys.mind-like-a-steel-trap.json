@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.lady-malys.mind-like-a-steel-trap",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lady Malys",
+    "summary": "Once per turn, as a [Stratagem](vsdata:core-rule/using-stratagems) your opponent uses targets one of their units up to 12\" from this model, you can make that use of it cost 1CP more.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-model",
+          "limit": {
+            "count": 1,
+            "period": "turn",
+            "counterOwner": "source-ability"
+          },
+          "trigger": {
+            "actor": "opponent",
+            "event": "use-stratagem",
+            "target": {
+              "entity": "unit",
+              "army": "opponents-army",
+              "comparison": "within",
+              "distanceInches": 12,
+              "origin": "this-model"
+            }
+          },
+          "activation": {
+            "actor": "controlling-player",
+            "optional": true
+          },
+          "effect": {
+            "operation": "add",
+            "amount": 1,
+            "stat": "command-point-cost",
+            "recipient": "opponent",
+            "duration": "triggering-stratagem-use-only"
+          }
+        }
+      }
+    }
+  }
+}

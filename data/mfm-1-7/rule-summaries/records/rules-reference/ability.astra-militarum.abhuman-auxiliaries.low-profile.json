@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.abhuman-auxiliaries.low-profile",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Abhuman Auxiliaries",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.abhuman-auxiliaries"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **RATLINGS** units has shot.",
+      "target": "That **RATLINGS** unit.",
+      "effect": "Making those ranged attacks does not stop the unit being **[hidden](vsdata:core-rule/hidden)**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **RATLINGS** units has shot.\n\n**Target:** That **RATLINGS** unit.\n\n**Effect:** Making those ranged attacks does not stop the unit being **[hidden](vsdata:core-rule/hidden)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "RATLINGS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Abhuman Auxiliaries",
+          "when": {
+            "turn": "own",
+            "phase": "shooting",
+            "moment": "friendly-unit-has-shot"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "RATLINGS"
+            ],
+            "is": "the-unit-that-shot"
+          },
+          "effects": [
+            {
+              "thoseRangedAttacksDoNotPreventHidden": true
+            }
+          ],
+          "openQuestions": [
+            "It isn't stated how long this lasts, so it's unclear whether those attacks can stop the unit being hidden after this phase."
+          ]
+        }
+      }
+    }
+  }
+}

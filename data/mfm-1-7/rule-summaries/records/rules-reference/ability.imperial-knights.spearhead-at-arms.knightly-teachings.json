@@ -1,0 +1,189 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.spearhead-at-arms.knightly-teachings",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Spearhead-at-Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.spearhead-at-arms"
+    },
+    "summary": "Whenever a model of yours uses a [Bondsman](vsdata:ability/imperial-knights.bondsman) ability, and no other model of yours has used that same ability in the turn, you can pick up to 3 **ARMIGER** models of yours for it, not just one. Each has to be up to 12\" from the model, or up to 15\" if your army has become [Honoured](vsdata:ability/imperial-knights.code-chivalric), and none can be a model that a [Bondsman](vsdata:ability/imperial-knights.bondsman) ability already affects. The ability then affects those models until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "behavior": "reactive",
+          "trigger": {
+            "event": "used",
+            "subject": {
+              "owner": "friendly",
+              "level": "model"
+            },
+            "filter": {
+              "kind": "ability",
+              "ability_keyword": "BONDSMAN"
+            },
+            "binds_event_variable": "ability-use",
+            "optional": true
+          },
+          "scope": {
+            "duration": "resolution"
+          },
+          "effect": {
+            "type": "conditional",
+            "condition": {
+              "operator": "not",
+              "operands": [
+                {
+                  "type": "happened",
+                  "parameters": {
+                    "event": "used",
+                    "subject": {
+                      "owner": "friendly",
+                      "level": "model",
+                      "excluding": {
+                        "event_var": "ability-use"
+                      }
+                    },
+                    "filter": {
+                      "kind": "ability",
+                      "same_rule_as": {
+                        "event_var": "ability-use"
+                      }
+                    },
+                    "window": "turn"
+                  }
+                }
+              ]
+            },
+            "effect": {
+              "type": "sequence",
+              "steps": [
+                {
+                  "type": "conditional",
+                  "condition": {
+                    "operator": "not",
+                    "operands": [
+                      {
+                        "type": "army-state",
+                        "parameters": {
+                          "owner": "friendly",
+                          "state": "honoured"
+                        }
+                      }
+                    ]
+                  },
+                  "effect": {
+                    "type": "ability-modifier",
+                    "target": {
+                      "event_var": "ability-use"
+                    },
+                    "modifier": {
+                      "ability": {
+                        "event": "used",
+                        "event_var": "ability-use"
+                      },
+                      "aspect": "selection",
+                      "operation": "set",
+                      "selection": {
+                        "filter": {
+                          "owner": "friendly",
+                          "all_of": [
+                            "ARMIGER"
+                          ],
+                          "level": "model",
+                          "not_designated": "bondsman-affected",
+                          "within": {
+                            "range": {
+                              "inches": 12
+                            },
+                            "of": {
+                              "event_var": "ability-use"
+                            }
+                          }
+                        },
+                        "count": {
+                          "min": 0,
+                          "max": 3
+                        }
+                      },
+                      "recipient_duration": "until-next-command-phase"
+                    }
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "condition": {
+                    "type": "army-state",
+                    "parameters": {
+                      "owner": "friendly",
+                      "state": "honoured"
+                    }
+                  },
+                  "effect": {
+                    "type": "ability-modifier",
+                    "target": {
+                      "event_var": "ability-use"
+                    },
+                    "modifier": {
+                      "ability": {
+                        "event": "used",
+                        "event_var": "ability-use"
+                      },
+                      "aspect": "selection",
+                      "operation": "set",
+                      "selection": {
+                        "filter": {
+                          "owner": "friendly",
+                          "all_of": [
+                            "ARMIGER"
+                          ],
+                          "level": "model",
+                          "not_designated": "bondsman-affected",
+                          "within": {
+                            "range": {
+                              "inches": 15
+                            },
+                            "of": {
+                              "event_var": "ability-use"
+                            }
+                          }
+                        },
+                        "count": {
+                          "min": 0,
+                          "max": 3
+                        }
+                      },
+                      "recipient_duration": "until-next-command-phase"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.eldritch-raiders.pirate-prince",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Eldritch Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.eldritch-raiders"
+    },
+    "summary": "Bearer: a **PRINCE YRIEL** unit.\n\nWhenever the bearer performs an Agile Manoeuvre for which you spent a [Battle Focus](vsdata:ability/aeldari.battle-focus) token, roll a D6, and on a 3+ you get a Battle Focus token.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "PRINCE YRIEL"
+                ]
+              }
+            ],
+            "epicHeroes": true
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "spend-resource",
+            "actor": "own-player",
+            "pool": "Battle Focus",
+            "amount": 1,
+            "purpose": "Manoeuvre",
+            "recipient": "this-unit",
+            "frequency": "each-spend"
+          },
+          "effect": {
+            "dice": "D6",
+            "comparison": "at-least",
+            "threshold": 3,
+            "success": {
+              "type": "gain-resource",
+              "recipient": "own-player",
+              "pool": "Battle Focus",
+              "amount": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

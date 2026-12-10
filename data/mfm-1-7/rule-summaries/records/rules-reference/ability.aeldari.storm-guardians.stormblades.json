@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.storm-guardians.stormblades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Storm Guardians",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if you control an [objective marker](vsdata:core-rule/objectives) and this unit is in its range, you keep control of that marker until, as a phase ends, your opponent has a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "own",
+              "phase": "command",
+              "timing": "end-of-phase"
+            },
+            "condition": "this-unit-within-range-of-objective-you-control",
+            "effects": [
+              {
+                "stickyControl": {
+                  "until": "opponent-level-of-control-higher-at-end-of-a-phase"
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

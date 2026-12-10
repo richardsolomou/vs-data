@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.reactive-disembarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit selects its targets.",
+      "target": "An **EMPEROR’S CHILDREN TRANSPORT** of yours that is a target of at least one of that unit's attacks.",
+      "effect": "An **EMPEROR’S CHILDREN** unit inside the **TRANSPORT** can [disembark](vsdata:core-rule/disembarking). If it does, place its models wholly within 6\" of the **TRANSPORT**, anywhere on the battlefield, and **[unengaged](vsdata:core-rule/engagement-range)**."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit selects its targets.\n\n**Target:** An **EMPEROR’S CHILDREN TRANSPORT** of yours that is a target of at least one of that unit's attacks.\n\n**Effect:** An **EMPEROR’S CHILDREN** unit inside the **TRANSPORT** can [disembark](vsdata:core-rule/disembarking). If it does, place its models wholly within 6\" of the **TRANSPORT**, anywhere on the battlefield, and **[unengaged](vsdata:core-rule/engagement-range)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Can trigger another rule's attack effects or mortal wounds, which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "shooting"
+            ],
+            "event": "enemy-unit-selected-shooting-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "EMPEROR’S CHILDREN TRANSPORT"
+            ],
+            "targetedBy": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "disembark",
+              "subject": "one-embarked-unit",
+              "keywords": [
+                "EMPEROR’S CHILDREN"
+              ],
+              "optional": true,
+              "setup": {
+                "where": "battlefield",
+                "whollyWithinInches": 6,
+                "from": "selected-transport",
+                "outsideEnemyEngagementRange": true
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

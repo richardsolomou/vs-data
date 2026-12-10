@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.huron-blackheart.hamadryas-knowledge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Huron Blackheart",
+    "summary": "Once per battle round, after an enemy unit finishes a [Normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back) up to 8\" from the unit this model is in, if that unit is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, it can carry out a Normal move of at most D3+3\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "this-model-unit",
+          "useLimit": {
+            "count": 1,
+            "period": "battle-round",
+            "scope": "this-ability"
+          },
+          "trigger": {
+            "side": "enemy",
+            "entity": "unit",
+            "timing": "ends-move",
+            "moveTypes": [
+              "normal",
+              "advance",
+              "fall-back"
+            ],
+            "maximumInches": 8,
+            "measurementOrigin": "this-model-unit"
+          },
+          "condition": "actor-outside-all-enemy-engagement-ranges",
+          "optional": true,
+          "effect": {
+            "move": "normal",
+            "maxDistanceInches": {
+              "diceSides": 3,
+              "bonus": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}

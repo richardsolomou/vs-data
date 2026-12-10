@@ -1,0 +1,543 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.cabal-of-chaos.empyric-wellspring",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Cabal of Chaos",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.cabal-of-chaos"
+    },
+    "summary": "Your units get these bonuses for making a [Dark Pact](vsdata:ability/chaos-space-marines.dark-pacts):\n\n- In [your Shooting phase](vsdata:core-rule/shooting-phase), whenever a **HERETIC ASTARTES PSYKER** unit of yours that is not a **DAEMON** unit is **selected to shoot** and makes a Dark Pact, its ranged attacks get +1 S.\n- In [either player's Fight phase](vsdata:core-rule/fight-phase), whenever a **HERETIC ASTARTES DAEMON PRINCE** or **DAEMON PRINCE WITH WINGS** unit of yours that is not a **KHORNE** unit is **selected to fight** and makes a Dark Pact, its melee attacks get +2 S and +1 AP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "HERETIC ASTARTES PSYKER"
+                ],
+                [
+                  "HERETIC ASTARTES DAEMON PRINCE"
+                ],
+                [
+                  "DAEMON PRINCE WITH WINGS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "This unit made a Dark Pact"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 2
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "This unit made a Dark Pact"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "This unit made a Dark Pact"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 2
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES PSYKER"
+                      ],
+                      "excludedKeywords": [
+                        "DAEMON"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "This unit made a Dark Pact"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "This unit made a Dark Pact"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES DAEMON PRINCE",
+                        "DAEMON PRINCE WITH WINGS"
+                      ],
+                      "excludedKeywords": [
+                        "KHORNE"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 2
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES PSYKER"
+                      ],
+                      "excludedKeywords": [
+                        "DAEMON"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "This unit made a Dark Pact"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "HERETIC ASTARTES DAEMON PRINCE",
+                        "DAEMON PRINCE WITH WINGS"
+                      ],
+                      "excludedKeywords": [
+                        "KHORNE"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "strength",
+                        "add": 2
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "DAEMON"
+                },
+                "yes": 1,
+                "no": 8
+              },
+              {
+                "ask": {
+                  "unitHas": "KHORNE"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES DAEMON PRINCE"
+                },
+                "yes": 4,
+                "no": 5
+              },
+              {
+                "reading": 1
+              },
+              {
+                "ask": {
+                  "unitHas": "DAEMON PRINCE WITH WINGS"
+                },
+                "yes": 6,
+                "no": 7
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES PSYKER"
+                },
+                "yes": 9,
+                "no": 16
+              },
+              {
+                "ask": {
+                  "unitHas": "KHORNE"
+                },
+                "yes": 10,
+                "no": 11
+              },
+              {
+                "reading": 2
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES DAEMON PRINCE"
+                },
+                "yes": 12,
+                "no": 13
+              },
+              {
+                "reading": 3
+              },
+              {
+                "ask": {
+                  "unitHas": "DAEMON PRINCE WITH WINGS"
+                },
+                "yes": 14,
+                "no": 15
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 2
+              },
+              {
+                "ask": {
+                  "unitHas": "KHORNE"
+                },
+                "yes": 17,
+                "no": 18
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "HERETIC ASTARTES DAEMON PRINCE"
+                },
+                "yes": 19,
+                "no": 20
+              },
+              {
+                "reading": 1
+              },
+              {
+                "ask": {
+                  "unitHas": "DAEMON PRINCE WITH WINGS"
+                },
+                "yes": 21,
+                "no": 22
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Cabal of Chaos",
+          "effects": [
+            {
+              "when": {
+                "phase": "shooting",
+                "turn": "own",
+                "event": "selected-to-shoot-and-makes-dark-pact"
+              },
+              "unit": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "HERETIC ASTARTES",
+                  "PSYKER"
+                ],
+                "keywordsNone": [
+                  "DAEMON"
+                ]
+              },
+              "attackType": "ranged",
+              "characteristic": "S",
+              "delta": 1
+            },
+            {
+              "when": {
+                "phase": "fight",
+                "turn": "either",
+                "event": "selected-to-fight-and-makes-dark-pact"
+              },
+              "unit": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "HERETIC ASTARTES"
+                ],
+                "keywordsAny": [
+                  "DAEMON PRINCE",
+                  "DAEMON PRINCE WITH WINGS"
+                ],
+                "keywordsNone": [
+                  "KHORNE"
+                ]
+              },
+              "attackType": "melee",
+              "modifiers": {
+                "S": 2,
+                "AP": 1
+              }
+            }
+          ],
+          "duration": "end-of-phase",
+          "durationBasis": "core rule 01.02.02 Persisting Rules Effects: the card states no duration, so the effect lasts for the phase in which it was applied"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.dark-pacts"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

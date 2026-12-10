@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.ynnari-venom.lithe-embarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ynnari Venom",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if this **TRANSPORT** has no models embarked within it, you can pick a **YNNARI INFANTRY** unit of yours that:\n\n- has only models from the units named in this model's Transport ability\n- has 6 models or fewer\n- lies wholly within 6\" of it\n\nIf that unit is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, it can [embark](vsdata:core-rule/embarking) in this **TRANSPORT**, even if it disembarked from it this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "aeldari.ynnari-venom.transport"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ],
+        "detail": {
+          "actor": "Ynnari Venom",
+          "trigger": "end of Fight phase",
+          "optional": true,
+          "requires": "no embarked models",
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywords": [
+              "YNNARI",
+              "INFANTRY"
+            ],
+            "onlyModelsFromUnitsListedInTransportSection": true,
+            "maxModels": 6,
+            "whollyWithinInches": 6,
+            "from": "owning transport",
+            "mayEmbarkFromEnemyEngagementRange": false,
+            "disembarkedFromThisTransportThisTurn": "allowed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.heretic-astartes-daemon-prince-with-wings.daemonic-destruction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Heretic Astartes Daemon Prince with Wings",
+    "summary": "Whenever this model finishes a [charge move](vsdata:core-rule/charge-move), pick an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of it, then roll a D6 for each wound this model has left. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+, and at most 6 mortal wounds in total.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Heretic Astartes Daemon Prince with Wings",
+          "when": "ends-charge-move",
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "withinEngagementRange": true
+          },
+          "rolls": {
+            "die": "D6",
+            "per": "remaining-wound"
+          },
+          "success": "4+",
+          "perSuccess": {
+            "mortalWounds": 1
+          },
+          "maxMortalWounds": 6
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

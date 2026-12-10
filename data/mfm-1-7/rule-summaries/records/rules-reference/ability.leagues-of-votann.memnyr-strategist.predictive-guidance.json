@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.memnyr-strategist.predictive-guidance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Memnyr Strategist",
+    "summary": "Once per battle round, as this unit becomes the target of the **[Fire Overwatch](vsdata:ability/core.fire-overwatch)** or **[Heroic Intervention](vsdata:ability/core.heroic-intervention)** Stratagem, this ability can make that use cost 1CP less.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "type": "stratagem-cost-modifier",
+          "trigger": "named-stratagem-used-to-target-this-unit",
+          "optional": true,
+          "usage": {
+            "period": "battle-round",
+            "per": "unit",
+            "count": 1,
+            "sharedByStratagems": true
+          },
+          "operation": "subtract",
+          "cp": 1,
+          "stratagems": [
+            "0eaedaa5-9575-5247-8b1c-d8fdf94e3335",
+            "e1005013-5751-54dd-a97c-fa38b5aea8cd"
+          ]
+        }
+      }
+    }
+  }
+}

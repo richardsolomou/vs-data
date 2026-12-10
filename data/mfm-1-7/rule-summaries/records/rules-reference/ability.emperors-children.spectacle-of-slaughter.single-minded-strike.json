@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.spectacle-of-slaughter.single-minded-strike",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spectacle of Slaughter",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.spectacle-of-slaughter"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), as one of your **FLAWLESS BLADES** units starts a **[charge move](vsdata:core-rule/charge-move)**.",
+      "target": "That **FLAWLESS BLADES** unit.",
+      "effect": "The unit can pass through any models that are not **MONSTER** or **VEHICLE** models."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), as one of your **FLAWLESS BLADES** units starts a **[charge move](vsdata:core-rule/charge-move)**.\n\n**Target:** That **FLAWLESS BLADES** unit.\n\n**Effect:** The unit can pass through any models that are not **MONSTER** or **VEHICLE** models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "FLAWLESS BLADES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Spectacle of Slaughter",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "charge"
+            ],
+            "timing": "when-unit-starts-charge-move"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "FLAWLESS BLADES"
+            ],
+            "is_unit": "charging-unit"
+          },
+          "effects": [
+            {
+              "kind": "move-through-models",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "duration": "end-of-phase",
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: no stated duration, so it lasts only for the phase in which it was applied"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

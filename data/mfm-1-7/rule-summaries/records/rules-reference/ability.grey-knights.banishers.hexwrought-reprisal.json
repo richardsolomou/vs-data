@@ -1,0 +1,181 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.banishers.hexwrought-reprisal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Banishers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.banishers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, as it ends.",
+      "target": "A **GREY KNIGHTS PSYKER** unit of yours on the battlefield that took any **[mortal wounds](vsdata:core-rule/mortal-wounds)** this phase.",
+      "effect": "Pick an enemy unit that inflicted mortal wounds on the unit this phase, and roll a die for each mortal wound the unit took this phase, from any source. For each 2+, the enemy unit takes a mortal wound, up to 6 in total. These mortal wounds count as [Psychic Attacks](vsdata:core-rule/psychic-abilities)."
+    },
+    "summary": "**When:** Any phase, as it ends.\n\n**Target:** A **GREY KNIGHTS PSYKER** unit of yours on the battlefield that took any **[mortal wounds](vsdata:core-rule/mortal-wounds)** this phase.\n\n**Effect:** Pick an enemy unit that inflicted mortal wounds on the unit this phase, and roll a die for each mortal wound the unit took this phase, from any source. For each 2+, the enemy unit takes a mortal wound, up to 6 in total. These mortal wounds count as [Psychic Attacks](vsdata:core-rule/psychic-abilities).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "PSYKER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "GREY KNIGHTS PSYKER"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "phase-end"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "GREY KNIGHTS PSYKER"
+            ],
+            "onBattlefield": true,
+            "sufferedMortalWoundsThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "mortal-wounds",
+              "recipient": {
+                "choose": 1,
+                "from": "enemy-units-that-inflicted-mortal-wounds-on-selected-unit-this-phase"
+              },
+              "roll": {
+                "minimum": 2,
+                "comparison": "at-least",
+                "dicePer": "mortal-wound-suffered-by-selected-unit-this-phase"
+              },
+              "amountPerSuccess": 1,
+              "maximum": 6,
+              "psychicAttack": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          }
+        ]
+      }
+    }
+  }
+}

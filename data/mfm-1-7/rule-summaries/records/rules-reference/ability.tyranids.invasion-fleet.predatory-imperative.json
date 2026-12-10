@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.invasion-fleet.predatory-imperative",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Invasion Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.invasion-fleet"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "Up to 2 **TYRANIDS** units of yours in your army's [Synapse Range](vsdata:ability/tyranids.synapse), or a single other **TYRANIDS** unit of yours.",
+      "effect": "Pick a Hyper-adaptation. It is active for those units, alongside any other active for your army, until [your next Command phase](vsdata:core-rule/command-phase).",
+      "restrictions": "You cannot pick the Hyper-adaptation you picked as the [first battle round](vsdata:core-rule/start-of-battle-round) began."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** Up to 2 **TYRANIDS** units of yours in your army's [Synapse Range](vsdata:ability/tyranids.synapse), or a single other **TYRANIDS** unit of yours.\n\n**Effect:** Pick a Hyper-adaptation. It is active for those units, alongside any other active for your army, until [your next Command phase](vsdata:core-rule/command-phase).\n\n**Restrictions:** You cannot pick the Hyper-adaptation you picked as the [first battle round](vsdata:core-rule/start-of-battle-round) began.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit use more of another rule's options at once than that rule's own record offers; withheld until the format can state it."
+        },
+        "detail": {
+          "detachment": "Invasion Fleet",
+          "when": {
+            "phase": "command",
+            "turn": "own"
+          },
+          "target": {
+            "side": "friendly",
+            "options": [
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "TYRANIDS"
+                ],
+                "within": "synapse-range"
+              },
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "TYRANIDS"
+                ],
+                "other": true
+              }
+            ]
+          },
+          "effects": [
+            {
+              "selectHyperAdaptation": true,
+              "activeForTargetsInAdditionToArmy": true,
+              "duration": "start-of-your-next-command-phase"
+            }
+          ],
+          "restrictions": [
+            {
+              "cannotSelect": "hyper-adaptation-selected-at-start-of-first-battle-round"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.synapse"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

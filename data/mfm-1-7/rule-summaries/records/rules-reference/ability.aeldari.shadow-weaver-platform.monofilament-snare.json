@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.shadow-weaver-platform.monofilament-snare",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Shadow Weaver Platform",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit hit by any of its shadow weaver attacks. That unit is snared until your next turn begins.\n\nWhenever a snared unit makes a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back), you then roll a D6 for each of its models: it takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "trigger": "after-this-model-has-shot",
+            "weapon": "shadow weaver",
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "hitByThoseAttacks": {
+                "minimum": 1
+              }
+            },
+            "effects": [
+              {
+                "state": "snared",
+                "duration": "start-of-your-next-turn"
+              }
+            ],
+            "snared": {
+              "trigger": [
+                "normal-move",
+                "advance-move",
+                "fall-back-move"
+              ],
+              "roll": {
+                "dice": "D6",
+                "count": "per-model"
+              },
+              "perResultOf": 1,
+              "mortalWounds": 1
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

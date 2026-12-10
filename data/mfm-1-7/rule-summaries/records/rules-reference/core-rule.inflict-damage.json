@@ -1,0 +1,147 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "inflict-damage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "05. Attack Sequence",
+    "ruleNumber": "05.04",
+    "order": 101,
+    "anchor": "05.04",
+    "summary": "The opposing player resolves each **save roll** in turn, lowest result first, until every attack is resolved or the whole target unit is **destroyed**; any attacks left over are then lost. For each roll:\n\n1. Select Model: from the current allocation group (05.04.01), pick a wounded model if there is one.\n2. Check Save Roll: the first matching case below applies.\n3. Resolve Damage: on damage, the model loses wounds equal to the attack's D and is destroyed at 0 or fewer remaining wounds.\n\nThe save roll cases, in order:\n\n- an unmodified 1 inflicts damage\n- a roll at or above the group's InSv fails\n- a roll at or above the model's Sv after applying the weapon's AP fails\n- anything else inflicts damage\n\nA model a rule lets attack after it is destroyed, such as one that fights immediately after its attacker, follows Fight On Death (05.04.05).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-step",
+          "ruleNumber": "05.04",
+          "actor": "opposing-player",
+          "order": "lowest-save-result-first",
+          "stopWhen": [
+            "all-attacks-resolved",
+            "target-unit-destroyed"
+          ],
+          "excessAttacks": "lost",
+          "steps": [
+            {
+              "order": 1,
+              "name": "Select Model",
+              "from": "current-allocation-group",
+              "preferWounded": true
+            },
+            {
+              "order": 2,
+              "name": "Check Save Roll",
+              "firstMatch": [
+                {
+                  "if": "unmodified-roll",
+                  "value": 1,
+                  "result": "inflicts-damage"
+                },
+                {
+                  "if": "group-has-InSv-and-roll-at-least-InSv",
+                  "result": "fails"
+                },
+                {
+                  "if": "roll-modified-by-AP-at-least-Sv",
+                  "result": "fails"
+                },
+                {
+                  "if": "otherwise",
+                  "result": "inflicts-damage"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "name": "Resolve Damage",
+              "woundsLost": "attack-D",
+              "destroyedAtOrBelow": 0
+            }
+          ],
+          "currentGroup": {
+            "start": "first-in-allocation-order",
+            "advance": "next-group-when-all-destroyed"
+          },
+          "modifyingDamageRef": "02.02.01",
+          "suffersDamage": "attack-reaches-resolve-damage",
+          "destroyed": {
+            "unitWhen": "all-models-destroyed",
+            "order": [
+              "resolve-destroyed-triggers",
+              "remove"
+            ],
+            "attackTriggersDeferredUntilAttacksResolved": true,
+            "unlessOtherwiseStated": true,
+            "destroyedCannotUseOrBeTargeted": true,
+            "destroyedByYou": [
+              "attack-by-your-model",
+              "your-player-rule"
+            ]
+          },
+          "fightOnDeath": {
+            "staysUntil": [
+              "unit-selected-and-attacked",
+              "end-of-phase"
+            ],
+            "fightImmediatelyAfterVariant": {
+              "staysUntil": [
+                "unit-fought",
+                "end-of-phase"
+              ],
+              "stratagemsOnUnitAffectModel": true
+            }
+          },
+          "measureToDestroyed": {
+            "model": "any-point-of-former-base-or-hull",
+            "hullIf": [
+              "no-base",
+              "VEHICLE"
+            ],
+            "hullExcept": "WALKER-with-base",
+            "unit": "last-model-destroyed"
+          },
+          "examples": {
+            "apModifier": -1,
+            "apExample": {
+              "roll": 3,
+              "modified": 2,
+              "failsAgainstSv": "2+"
+            },
+            "ballisticSkill": [
+              "3+",
+              "4+"
+            ],
+            "strength": [
+              4,
+              5
+            ],
+            "toughness": 3,
+            "woundOn": "3+",
+            "targetSv": "3+",
+            "targetInSv": "5+",
+            "attachedExample": "Saint Celestine"
+          }
+        }
+      }
+    }
+  }
+}

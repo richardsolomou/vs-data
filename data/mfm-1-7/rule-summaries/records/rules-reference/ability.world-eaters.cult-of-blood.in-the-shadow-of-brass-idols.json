@@ -1,0 +1,365 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.cult-of-blood.in-the-shadow-of-brass-idols",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cult of Blood",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.cult-of-blood"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.",
+      "target": "A **JAKHALS** or **GOREMONGERS** unit of yours that any of those attacks target.",
+      "effect": "Models in the unit get **[Feel No Pain 6+](vsdata:core-ability/feel-no-pain)** for the rest of the phase. While the unit is up to 6\" from a **WORLD EATERS MONSTER** unit of yours or up to 9\" from a **WORLD EATERS TITANIC** unit of yours, they get **[Feel No Pain 5+](vsdata:core-ability/feel-no-pain)** instead."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.\n\n**Target:** A **JAKHALS** or **GOREMONGERS** unit of yours that any of those attacks target.\n\n**Effect:** Models in the unit get **[Feel No Pain 6+](vsdata:core-ability/feel-no-pain)** for the rest of the phase. While the unit is up to 6\" from a **WORLD EATERS MONSTER** unit of yours or up to 9\" from a **WORLD EATERS TITANIC** unit of yours, they get **[Feel No Pain 5+](vsdata:core-ability/feel-no-pain)** instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "JAKHALS"
+                ]
+              },
+              {
+                "keywords": [
+                  "GOREMONGERS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 6+",
+              "to": "unit",
+              "named": true
+            },
+            {
+              "ability": "Feel No Pain 5+",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "JAKHALS"
+                ],
+                [
+                  "GOREMONGERS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Near WORLD EATERS MONSTER or TITANIC"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "feelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Near WORLD EATERS MONSTER or TITANIC"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "feelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 6
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Near WORLD EATERS MONSTER or TITANIC"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "feelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Cult of Blood",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-has-selected-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              [
+                "JAKHALS"
+              ],
+              [
+                "GOREMONGERS"
+              ]
+            ],
+            "wasSelectedAsTargetOfThatUnit": true
+          },
+          "effects": [
+            {
+              "grantAbility": "Feel No Pain",
+              "value": "6+"
+            },
+            {
+              "condition": {
+                "anyOf": [
+                  {
+                    "friendlyWithinInches": 6,
+                    "keywordsAll": [
+                      "WORLD EATERS",
+                      "MONSTER"
+                    ]
+                  },
+                  {
+                    "friendlyWithinInches": 9,
+                    "keywordsAll": [
+                      "WORLD EATERS",
+                      "TITANIC"
+                    ]
+                  }
+                ]
+              },
+              "grantAbilityInstead": "Feel No Pain",
+              "value": "5+"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

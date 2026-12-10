@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.siege-regiment.callous-sacrifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Siege Regiment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.siege-regiment"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **PLATOON** unit of yours that is in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "These effects apply for the rest of the phase:\n\n- when ranged weapons pick targets, enemy units do not count as in Engagement Range of the unit\n- whenever a wound is lost by an enemy model whose unit is in Engagement Range of the unit, roll a D6; on a 4+, a model of the unit is **destroyed** once the attacking unit finishes attacking"
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **PLATOON** unit of yours that is in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** These effects apply for the rest of the phase:\n\n- when ranged weapons pick targets, enemy units do not count as in Engagement Range of the unit\n- whenever a wound is lost by an enemy model whose unit is in Engagement Range of the unit, roll a D6; on a 4+, a model of the unit is **destroyed** once the attacking unit finishes attacking",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PLATOON"
+            ],
+            "conditions": [
+              "in-engagement-range"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Exposes enemy units engaged with your unit to ranged targeting, and can destroy models in your unit outside attacks, which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "PLATOON"
+            ],
+            "state": "within-enemy-engagement-range"
+          },
+          "effects": [
+            {
+              "action": "permit-targeting-engaged-enemies-with-ranged-weapons",
+              "enemy": "unit-in-engagement-range-of-selected-platoon",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            },
+            {
+              "action": "roll-per-wound-lost",
+              "dice": "D6",
+              "affected": "enemy-model-in-engagement-range-of-selected-platoon",
+              "condition": "any-wound-lost",
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "onResult": {
+                "atLeast": 4,
+                "result": {
+                  "action": "friendly-model-destroyed",
+                  "count": 1,
+                  "fromEntity": "target-unit",
+                  "timing": "after-attacking-unit-finishes-its-attacks"
+                }
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

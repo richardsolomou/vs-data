@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.winged-tyranid-prime.death-blow",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Winged Tyranid Prime",
+    "summary": "If a melee attack destroys this model before it has fought in the phase, roll a D6: on a 4+, it is not removed yet. Once the unit that made the attack finishes its attacks, this model can fight, and it is removed after that.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Winged Tyranid Prime",
+          "trigger": {
+            "event": "this-model-destroyed-by-melee-attack",
+            "condition": "has-not-fought-this-phase"
+          },
+          "roll": {
+            "dice": "D6",
+            "success": "4+"
+          },
+          "onSuccess": {
+            "delayRemoval": true,
+            "mayFight": "after-attacking-unit-finishes-attacks",
+            "thenRemoved": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.trygon.subterranean-tunnels",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Trygon",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), whenever this model arrives through **[Deep Strike](vsdata:core-ability/deep-strike)**, it can travel through a subterranean tunnel to be placed at any point on the battlefield more than 6\" horizontally from every enemy unit. If it does, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Trygon",
+          "trigger": {
+            "phase": "movement",
+            "turn": "own",
+            "event": "set-up-using-deep-strike"
+          },
+          "optional": true,
+          "effects": [
+            {
+              "setUp": "anywhere",
+              "horizontalInchesFromAllEnemyUnitsMoreThan": 6
+            },
+            {
+              "cannotDeclareCharge": true,
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

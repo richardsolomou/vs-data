@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.night-scythe.invasion-beams",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Night Scythe",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if this **TRANSPORT** has no models embarked in it, you can pick a **NECRONS INFANTRY** unit of yours wholly within 6\" of it. Unless that unit is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, it can [embark](vsdata:core-rule/embarking) in this **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.night-scythe.transport"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "fight",
+            "turn": "either",
+            "timing": "end"
+          },
+          "condition": "transport-empty",
+          "optional": true,
+          "selection": {
+            "side": "friendly",
+            "count": 1,
+            "unitKeywords": [
+              "NECRONS",
+              "INFANTRY"
+            ],
+            "whollyWithinInches": 6
+          },
+          "effects": [
+            {
+              "kind": "embark",
+              "condition": "not-within-engagement-range"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

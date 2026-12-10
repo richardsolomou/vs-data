@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.the-phaerons-armoury.mortality-shroud-aura-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "The Phaeron's Armoury",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.the-phaerons-armoury"
+    },
+    "summary": "Bearer: an **OBELISK** unit (Upgrade).\n\n**Aura (8\")**: in [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), every enemy unit up to 8\" from the bearer that is below its **Starting Strength** has to take a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "NECRONS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "necrons.obelisk"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "detail": {
+          "detachment": "The Phaeron's Armoury",
+          "effects": [
+            {
+              "kind": "aura-force-battle-shock-roll",
+              "rangeInches": 8,
+              "timing": {
+                "step": "battle-shock",
+                "turn": "opponent"
+              },
+              "on": {
+                "side": "enemy",
+                "condition": "below-starting-strength"
+              }
+            }
+          ],
+          "tags": [
+            "Aura",
+            "Upgrade"
+          ]
+        }
+      }
+    }
+  }
+}

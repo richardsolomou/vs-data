@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brandfast-oathband.vengeance-flare",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brandfast Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.brandfast-oathband"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots.",
+      "target": "A **LEAGUES OF VOTANN INFANTRY** unit of yours that was hit by any of those attacks.",
+      "effect": "Pick a **KAPRICUS** or **SAGITAUR** unit of yours up to 6\" from that **INFANTRY** unit. You can spend 2YP on this use to pick a **HEKATON LAND FORTRESS** unit of yours up to 6\" from it instead. The picked unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but its models can target only that enemy unit, provided it is eligible."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit shoots.\n\n**Target:** A **LEAGUES OF VOTANN INFANTRY** unit of yours that was hit by any of those attacks.\n\n**Effect:** Pick a **KAPRICUS** or **SAGITAUR** unit of yours up to 6\" from that **INFANTRY** unit. You can spend 2YP on this use to pick a **HEKATON LAND FORTRESS** unit of yours up to 6\" from it instead. The picked unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but its models can target only that enemy unit, provided it is eligible.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Brandfast Oathband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponents"
+              }
+            ],
+            "event": "enemy-unit-finishes-shooting",
+            "actor": "triggering-enemy"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "LEAGUES OF VOTANN",
+              "INFANTRY"
+            ],
+            "condition": {
+              "hitBy": "triggering-enemy",
+              "minimumHits": 1
+            }
+          },
+          "effects": [
+            {
+              "action": "spend-yield-points",
+              "optional": true,
+              "amount": 2
+            },
+            {
+              "action": "select-shooting-unit",
+              "controller": "friendly",
+              "count": 1,
+              "distanceInches": 6,
+              "relativeTo": "chosen-infantry",
+              "alternatives": [
+                {
+                  "condition": "base-selection",
+                  "anyKeywords": [
+                    "KAPRICUS",
+                    "SAGITAUR"
+                  ]
+                },
+                {
+                  "condition": "yield-points-spent-optional-replacement",
+                  "allKeywords": [
+                    "HEKATON LAND FORTRESS"
+                  ]
+                }
+              ]
+            },
+            {
+              "action": "shoot",
+              "actor": "selected-vehicle-unit",
+              "optional": true,
+              "asPhase": "friendly-shooting",
+              "modelTargets": {
+                "only": "triggering-enemy",
+                "requireEligibleTarget": true
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

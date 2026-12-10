@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.hexmark-destroyer.multi-threat-eliminator",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Hexmark Destroyer",
+    "summary": "Once per turn, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), once an enemy unit has shot, if it made a ranged attack against a **NECRONS** unit of yours up to 3\" from one of your models with this ability, one such model up to 3\" from that target can then shoot, as it would in [your Shooting phase](vsdata:core-rule/shooting-phase). Its only legal target is that enemy unit, and it can shoot only while that unit is eligible as a target.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Hexmark Destroyer",
+          "limit": {
+            "maximum": 1,
+            "per": "turn"
+          },
+          "trigger": {
+            "phase": "opponent Shooting phase",
+            "event": "enemy unit targets friendly NECRONS unit",
+            "withinInchesOfHexmarkDestroyer": 3
+          },
+          "response": {
+            "optional": true,
+            "timing": "after the attacker shoots",
+            "asIf": "own Shooting phase",
+            "mustTarget": "attacker if eligible"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.rad-zone-corps.extinction-order",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rad-Zone Corps",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.rad-zone-corps"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **TECH-PRIEST** model of yours, and an [objective marker](vsdata:core-rule/objectives) up to 24\" from it.",
+      "effect": "Roll a D6 for every enemy unit in range of the marker. Each unit whose roll is a 4+ takes a [mortal wound](vsdata:core-rule/mortal-wounds), then takes a [Battle-shock test](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **TECH-PRIEST** model of yours, and an [objective marker](vsdata:core-rule/objectives) up to 24\" from it.\n\n**Effect:** Roll a D6 for every enemy unit in range of the marker. Each unit whose roll is a 4+ takes a [mortal wound](vsdata:core-rule/mortal-wounds), then takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "TECH-PRIEST"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "command"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "TECH-PRIEST"
+            ],
+            "subject": "model",
+            "additional": {
+              "kind": "objective-marker",
+              "count": 1,
+              "rangeInches": 24,
+              "from": "selected-model"
+            }
+          },
+          "effects": [
+            {
+              "kind": "roll-per-enemy-in-marker-range",
+              "roll": {
+                "dice": "D6",
+                "minimum": 4
+              },
+              "onSuccess": [
+                {
+                  "kind": "mortal-wounds",
+                  "amount": 1
+                },
+                {
+                  "kind": "require-battle-shock-test"
+                }
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

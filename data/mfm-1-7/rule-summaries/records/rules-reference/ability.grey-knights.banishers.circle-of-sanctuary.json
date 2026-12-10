@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.banishers.circle-of-sanctuary",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Banishers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.banishers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "A **GREY KNIGHTS CHARACTER** model of yours.",
+      "effect": "Enemy units arriving as Reinforcements must be set up more than 12\" horizontally from the model, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **GREY KNIGHTS CHARACTER** model of yours.\n\n**Effect:** Enemy units arriving as Reinforcements must be set up more than 12\" horizontally from the model, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "GREY KNIGHTS",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Banishers",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "start-of-phase"
+          },
+          "target": {
+            "entity": "model",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "GREY KNIGHTS",
+              "CHARACTER"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "reinforcement-denial",
+              "rangeInches": 12,
+              "measured": "horizontally",
+              "from": "target-model",
+              "expires": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

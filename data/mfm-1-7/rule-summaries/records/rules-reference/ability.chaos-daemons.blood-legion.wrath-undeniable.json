@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.blood-legion.wrath-undeniable",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Blood Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.blood-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **LEGIONES DAEMONICA KHORNE** unit of yours that the enemy unit picked as a target.",
+      "effect": "Whenever a melee attack destroys a model of the unit that has not fought in the phase, roll a D6, for the rest of the phase. On a 4+, the model stays on the battlefield: it can fight once all attacks of the attacking unit are done, and is removed afterwards."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **LEGIONES DAEMONICA KHORNE** unit of yours that the enemy unit picked as a target.\n\n**Effect:** Whenever a melee attack destroys a model of the unit that has not fought in the phase, roll a D6, for the rest of the phase. On a 4+, the model stays on the battlefield: it can fight once all attacks of the attacking unit are done, and is removed afterwards.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "KHORNE"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Blood Legion",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "moment": "after-enemy-unit-selects-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "KHORNE"
+            ],
+            "targetedByTriggeringUnit": true
+          },
+          "effects": [
+            {
+              "kind": "fight-on-death",
+              "trigger": "model destroyed by a melee attack",
+              "condition": "model has not fought this phase",
+              "roll": "D6",
+              "success": "4+",
+              "then": "not removed; fights after the attacking unit finishes its attacks, then removed from play"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.augurium-task-force.doomseers-amulet",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Augurium Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.augurium-task-force"
+    },
+    "summary": "Bearer: a **GREY KNIGHTS** model.\n\nWhenever the bearer and its unit arrive on the battlefield in your Reinforcements step, you can trigger this Enhancement for the bearer to pick an enemy unit up to 12\" from it and **visible** to it. That unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), and the test gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "GREY KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Augurium Task Force",
+          "effects": [
+            {
+              "kind": "force-battle-shock-test",
+              "modifier": -1,
+              "magnitude": 1,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "visibleToBearer": true,
+                "withinInches": 12
+              }
+            }
+          ],
+          "usage": {
+            "trigger": "bearer-unit-set-up-in-your-reinforcements-step",
+            "optional": true
+          }
+        }
+      }
+    }
+  }
+}

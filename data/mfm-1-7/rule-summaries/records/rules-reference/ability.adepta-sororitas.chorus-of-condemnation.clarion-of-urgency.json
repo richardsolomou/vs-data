@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.chorus-of-condemnation.clarion-of-urgency",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Chorus of Condemnation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.chorus-of-condemnation"
+    },
+    "summary": "Bearer: a **CANONESS WITH JUMP PACK** model.\n\nAs [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, if the bearer's unit is **unengaged**, it can go into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTA SORORITAS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "adepta-sororitas.canoness-with-jump-pack"
+                }
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Chorus of Condemnation",
+          "effects": [
+            {
+              "kind": "redeploy-to-strategic-reserves",
+              "timing": "end-of-opponent-fight-phase",
+              "condition": "bearer-unit-unengaged",
+              "optional": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

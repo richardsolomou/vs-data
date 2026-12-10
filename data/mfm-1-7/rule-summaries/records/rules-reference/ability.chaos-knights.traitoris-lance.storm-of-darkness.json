@@ -1,0 +1,239 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.traitoris-lance.storm-of-darkness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Traitoris Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.traitoris-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **CHAOS KNIGHTS** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "The unit gets **[Stealth](vsdata:core-ability/stealth)**, and melee attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls)."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **CHAOS KNIGHTS** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** The unit gets **[Stealth](vsdata:core-ability/stealth)**, and melee attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Stealth",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "CHAOS KNIGHTS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      },
+                      "ability": "Stealth"
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "stealth"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Traitoris Lance",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "after": "enemy-unit-selects-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "CHAOS KNIGHTS"
+            ],
+            "condition": "targeted-by-at-least-one-attack-of-triggering-unit"
+          },
+          "effects": [
+            {
+              "action": "grant-unit-ability",
+              "recipient": "chosen-unit",
+              "ability": "stealth"
+            },
+            {
+              "action": "modify-hit-roll",
+              "recipient": "melee-attacks-against-chosen-unit",
+              "amount": -1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

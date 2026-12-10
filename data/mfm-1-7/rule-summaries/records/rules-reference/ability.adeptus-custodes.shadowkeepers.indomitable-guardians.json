@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.shadowkeepers.indomitable-guardians",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Shadowkeepers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.shadowkeepers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit has finished fighting.",
+      "target": "An **ADEPTUS CUSTODES** unit of yours that is **eligible to fight** and in range of an [objective](vsdata:core-rule/objectives).",
+      "effect": "The unit gets [Fights First](vsdata:core-ability/fights-first), and it is the next unit you must **select to fight**."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit has finished fighting.\n\n**Target:** An **ADEPTUS CUSTODES** unit of yours that is **eligible to fight** and in range of an [objective](vsdata:core-rule/objectives).\n\n**Effect:** The unit gets [Fights First](vsdata:core-ability/fights-first), and it is the next unit you must **select to fight**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-fought"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ],
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants Fights First, which changes the fight order the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ],
+        "detail": {
+          "detachment": "Shadowkeepers",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "an enemy unit has fought",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "withinRangeOfObjective": true,
+            "eligibleToFight": true
+          },
+          "effects": [
+            {
+              "ability": "Fights First"
+            },
+            {
+              "mustBeNextUnitSelectedToFight": true
+            }
+          ],
+          "duration": "end-of-phase"
+        }
+      }
+    }
+  }
+}

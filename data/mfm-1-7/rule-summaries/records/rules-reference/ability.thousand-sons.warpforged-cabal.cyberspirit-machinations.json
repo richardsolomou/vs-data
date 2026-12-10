@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpforged-cabal.cyberspirit-machinations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpforged Cabal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpforged-cabal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **THOUSAND SONS VEHICLE** units [Falls Back](vsdata:core-rule/fall-back).",
+      "target": "That **VEHICLE** unit, and a **THOUSAND SONS PSYKER** unit of yours up to 6\" from it.",
+      "effect": "Having Fallen Back does not stop the **VEHICLE** unit from shooting and from declaring a charge, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **THOUSAND SONS VEHICLE** units [Falls Back](vsdata:core-rule/fall-back).\n\n**Target:** That **VEHICLE** unit, and a **THOUSAND SONS PSYKER** unit of yours up to 6\" from it.\n\n**Effect:** Having Fallen Back does not stop the **VEHICLE** unit from shooting and from declaring a charge, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warpforged Cabal",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "after-unit-falls-back"
+          },
+          "target": {
+            "side": "friendly",
+            "units": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "THOUSAND SONS",
+                  "VEHICLE"
+                ],
+                "is": "unit-that-fell-back"
+              },
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "THOUSAND SONS",
+                  "PSYKER"
+                ],
+                "withinInchesOfFirst": 6
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "eligible-after-fall-back",
+              "appliesTo": "VEHICLE unit",
+              "actions": [
+                "shoot",
+                "declare-charge"
+              ],
+              "duration": "end-of-turn"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.pantheon-of-woe.reletavistic-tether",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Pantheon of Woe",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.pantheon-of-woe"
+    },
+    "summary": "Bearer: a **TRANSCENDENT C’TAN** model.\n\nIn your turn, whenever the bearer's unit uses its [Transdimensional Displacement](vsdata:ability/necrons.transcendent-ctan.transdimensional-displacement) ability for an **ingress/advance move**, the move can finish more than 6\" away horizontally from every enemy unit, rather than more than 8\". If it ends that move up to 8\" from an enemy unit, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "interpretation": [
+      {
+        "question": "Can the Ingress branch trigger?"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 40,
+          "outsideLimit": true,
+          "eligibility": {
+            "basis": "rule-text",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TRANSCENDENT C’TAN"
+                ],
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.transcendent-ctan.transdimensional-displacement"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Pantheon of Woe",
+          "effects": [
+            {
+              "when": {
+                "turn": "own"
+              },
+              "trigger": "this unit makes an ingress/advance move using Transdimensional Displacement",
+              "minHorizontalDistanceFromEnemyInches": 6,
+              "insteadOfInches": 8
+            },
+            {
+              "condition": {
+                "endsMoveWithinInchesOfEnemy": 8
+              },
+              "cannotDeclareCharge": true,
+              "duration": "end-of-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

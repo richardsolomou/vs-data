@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-adeptus-mechanicus.errata.serberys-raiders-tactica-obliqua-ability",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Adeptus Mechanicus Faction Pack: Version 1.0",
+    "page": "18",
+    "url": "https://assets.warhammer-community.com/eng_11-06_warhammer40000_faction_pack_adeptus_mechanicus-4dczibqdew-ebqqmotlpe.pdf#page=18"
+  },
+  "data": {
+    "publication": "Codex: Adeptus Mechanicus",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "adeptus-mechanicus.serberys-raiders"
+      }
+    ],
+    "summary": "Errata to [Tactica Obliqua](vsdata:ability/adeptus-mechanicus.serberys-raiders.tactica-obliqua) (Serberys Raiders): in your opponent's [Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit finishes moving within 8\" of it, this unit can make 1 of these moves unless it is in **Engagement Range** of an enemy unit:\n\n- a **[Normal move](vsdata:core-rule/normal-move)** up to D6\"\n- a Normal move up to 6\" that leaves all its models wholly within 6\" of at least 1 friendly **ADEPTUS MECHANICUS BATTLELINE** unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Adeptus Mechanicus Faction Pack: Version 1.0",
+        "page": "18",
+        "url": "https://assets.warhammer-community.com/eng_11-06_warhammer40000_faction_pack_adeptus_mechanicus-4dczibqdew-ebqqmotlpe.pdf#page=18"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "31cf0b5f-c858-4b3c-bcfb-a2721b043eec",
+            "typedMechanics": {
+              "ability": "Tactica Obliqua",
+              "datasheet": "Serberys Raiders",
+              "effect": {
+                "when": {
+                  "turn": "opponent",
+                  "phase": "movement"
+                },
+                "trigger": {
+                  "enemyUnitEndsMoveWithinInches": 8
+                },
+                "condition": {
+                  "notInEngagementRange": true
+                },
+                "chooseOne": [
+                  {
+                    "move": "normal",
+                    "maxInches": "D6"
+                  },
+                  {
+                    "move": "normal",
+                    "maxInches": 6,
+                    "requires": {
+                      "everyModelWhollyWithinInches": 6,
+                      "of": {
+                        "side": "friendly",
+                        "count": "1+",
+                        "keywordsAll": [
+                          "ADEPTUS MECHANICUS",
+                          "BATTLELINE"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "kind": "replace-ability-text"
+            },
+            "statedValues": [
+              {
+                "role": "trigger-range-inches",
+                "value": 8
+              },
+              {
+                "role": "move-option-inches",
+                "value": 6
+              },
+              {
+                "role": "wholly-within-inches",
+                "value": 6
+              },
+              {
+                "role": "move-options",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

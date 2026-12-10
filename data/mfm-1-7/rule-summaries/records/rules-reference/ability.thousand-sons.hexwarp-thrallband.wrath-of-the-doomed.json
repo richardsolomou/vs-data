@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.hexwarp-thrallband.wrath-of-the-doomed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hexwarp Thrallband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.hexwarp-thrallband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.",
+      "target": "A **THOUSAND SONS** unit of yours that any of those attacks target.",
+      "effect": "Whenever a model in the unit is **destroyed** before it has fought this phase, roll a D6, adding 1 if the unit is wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army. On a 4+, leave the model on the battlefield: it can fight after the enemy unit finishes attacking, and is then removed. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit selects its targets.\n\n**Target:** A **THOUSAND SONS** unit of yours that any of those attacks target.\n\n**Effect:** Whenever a model in the unit is **destroyed** before it has fought this phase, roll a D6, adding 1 if the unit is wholly within the [Flow of Magic](vsdata:ability/thousand-sons.hexwarp-thrallband.flow-of-magic) of your army. On a 4+, leave the model on the battlefield: it can fight after the enemy unit finishes attacking, and is then removed. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-enemy-selects-attack-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "THOUSAND SONS"
+            ],
+            "eligibility": "selected-for-one-or-more-trigger-attacks"
+          },
+          "effects": [
+            {
+              "action": "fight-on-destruction",
+              "actor": "destroyed-model-in-target-unit",
+              "condition": "model-has-not-fought-this-phase",
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "roll": {
+                "kind": "die",
+                "sides": 6,
+                "count": 1
+              },
+              "rollModifier": {
+                "amount": 1,
+                "operation": "add",
+                "condition": "model-unit-wholly-within-flow-of-magic"
+              },
+              "minimumRoll": 4,
+              "timing": "after-attacker-finishes-its-attacks",
+              "removal": "after-model-fights"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.hexwarp-thrallband.flow-of-magic"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

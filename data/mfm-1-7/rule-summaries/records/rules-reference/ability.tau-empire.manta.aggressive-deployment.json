@@ -1,0 +1,175 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.manta.aggressive-deployment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Manta",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this model has shot, pick an enemy unit hit by at least one of those attacks. Whenever a model of yours that has [disembarked](vsdata:core-rule/disembarking) from this **TRANSPORT** earlier in the turn attacks that enemy unit, it can re-roll its [Wound roll](vsdata:core-rule/wound-rolls), for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "recipient": {
+              "target": {}
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Disembarked this turn"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 2,
+            "own.one.unknown": 2,
+            "own.many.known": 2,
+            "own.many.unknown": 2,
+            "leading.one.known": 2,
+            "leading.one.unknown": 2,
+            "leading.many.known": 2,
+            "leading.many.unknown": 2,
+            "aura.one.known": 1,
+            "aura.one.unknown": 1,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 1,
+            "army.one.unknown": 1,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tau-empire.manta.transport"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "this-model-has-shot"
+          },
+          "selection": {
+            "side": "enemy",
+            "count": 1,
+            "condition": "hit-by-those-attacks"
+          },
+          "effects": [
+            {
+              "kind": "wound-reroll",
+              "rollsOf": "any",
+              "attackers": "friendly-models-disembarked-from-this-transport-this-turn",
+              "condition": "target-is-selected-unit"
+            }
+          ],
+          "duration": "end-of-phase"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.impulsor.rapid-disembarkation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Impulsor",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), after this unit finishes an **[advance move](vsdata:core-rule/advance-move)**, any unit embarked in it can disembark with a **[shock disembark move](vsdata:core-rule/shock-disembark-move)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shock-disembark-move"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "event": "phase",
+            "phase": "movement",
+            "turn": "your-turn",
+            "timing": "during"
+          },
+          "recipient": "units-embarked-within-this-unit",
+          "effect": {
+            "move": "shock-disembark",
+            "after": "transport-makes-advance-move",
+            "kind": "permit-move"
+          }
+        }
+      }
+    }
+  }
+}

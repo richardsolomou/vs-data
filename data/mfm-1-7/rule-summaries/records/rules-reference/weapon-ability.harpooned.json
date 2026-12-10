@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "weapon-ability",
+  "id": "harpooned",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "summary": "Whenever the bearer's unit **declares a charge**, you can pick an enemy **MONSTER** or **VEHICLE** unit up to 12\" from it that this weapon's attacks hit this turn. If you do:\n\n- The bearer's unit gets +2 to its charge rolls for the rest of the phase.\n- That charge move must end with the bearer's unit in [Engagement Range](vsdata:core-rule/engagement-range) of the picked unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-specific-ability",
+          "trigger": {
+            "event": "charge-declared",
+            "unit": "weapon-bearer-unit",
+            "target": {
+              "side": "enemy",
+              "keywordNotation": "MONSTER/VEHICLE",
+              "anyKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "hitBy": "attack-with-this-weapon",
+              "hitWindow": "same-turn",
+              "distanceAtDeclaration": {
+                "reference": "weapon-bearer-unit",
+                "maxInches": 12
+              }
+            }
+          },
+          "optional": true,
+          "chargeRoll": {
+            "modifier": 2,
+            "duration": "end-of-phase",
+            "recipient": "charging-unit"
+          },
+          "chargeMove": {
+            "endEngagedWith": "qualifying-hit-enemy-unit",
+            "required": true
+          }
+        }
+      }
+    }
+  }
+}

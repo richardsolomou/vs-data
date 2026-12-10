@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.medusas-wrath.armoured-wrath",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Medusa's Wrath",
+    "detachment": {
+      "kind": "detachment",
+      "id": "iron-hands.medusas-wrath"
+    },
+    "summary": "Whenever an **ADEPTUS ASTARTES** unit of yours gets **selected to shoot** or **selected to fight**, you can re-roll for those attacks:\n\n- a single [Hit roll](vsdata:core-rule/hit-rolls), a single [Wound roll](vsdata:core-rule/wound-rolls) and a single [Damage roll](vsdata:core-rule/inflict-damage), if the unit is up to 6\" from a **CANNOK VAR** or **IRON FATHER FEIRROS** unit of yours\n- otherwise, a single one of those 3 rolls",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "unresolved": "The reading's numbered options carry no effects."
+        },
+        "detail": {
+          "trigger": {
+            "recipientAllOf": [
+              "friendly",
+              "Adeptus Astartes"
+            ],
+            "selectedTo": [
+              "shoot",
+              "fight"
+            ],
+            "during": "resolution of that unit’s attacks"
+          },
+          "near": {
+            "anyFriendlyAnchor": [
+              "Cannok Var unit",
+              "Iron Father Feirros unit"
+            ],
+            "maxInches": 6,
+            "rerollsEach": {
+              "hit": 1,
+              "wound": 1,
+              "damage": 1
+            }
+          },
+          "outside": {
+            "rerollsTotal": 1,
+            "chooseRollType": [
+              "hit",
+              "wound",
+              "damage"
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

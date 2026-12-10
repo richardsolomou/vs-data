@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.daemonic-incursion.warp-rifts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Daemonic Incursion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.daemonic-incursion"
+    },
+    "summary": "Whenever a **LEGIONES DAEMONICA** unit of yours arrives on the battlefield through [Deep Strike](vsdata:core-ability/deep-strike), if it is placed wholly inside [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos), or wholly within 6\" of any of your **BLOODTHIRSTER**, **SKARBRAND**, **LORD OF CHANGE**, **KAIROS FATEWEAVER**, **GREAT UNCLEAN ONE**, **ROTIGUS**, **KEEPER OF SECRETS** or **SHALAXI HELBANE** units that share its Chaos God keyword, **KHORNE**, **TZEENTCH**, **NURGLE** or **SLAANESH**, it can be placed anywhere more than 6\" horizontally from all enemy models, rather than more than 8\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "scope": {
+            "factionId": "40a70c91-675a-4ac5-aa97-daedb9cb6f11",
+            "faction": "Legiones Daemonica",
+            "detachmentId": "5357f63c-7c70-459e-aa3b-1ea9c4ef48bb",
+            "detachment": "Daemonic Incursion",
+            "uniqueTags": [],
+            "sourceId": "5357f63c-7c70-459e-aa3b-1ea9c4ef48bb:warp-rifts",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "trigger": {
+            "event": "unit-set-up",
+            "method": "deep-strike",
+            "actor": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "LEGIONES DAEMONICA"
+              ]
+            }
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "placement-in-region",
+                "region": "friendly-shadow-of-chaos",
+                "wholly": true
+              },
+              {
+                "type": "placement-near-unit",
+                "wholly": true,
+                "oneEmitter": true,
+                "maximum": 6,
+                "unit": "inches",
+                "emitter": {
+                  "owner": "friendly",
+                  "level": "unit",
+                  "anyOf": [
+                    "BLOODTHIRSTER",
+                    "GREAT UNCLEAN ONE",
+                    "KAIROS FATEWEAVER",
+                    "KEEPER OF SECRETS",
+                    "LORD OF CHANGE",
+                    "ROTIGUS",
+                    "SHALAXI HELBANE",
+                    "SKARBRAND"
+                  ]
+                },
+                "sharesAnyOf": [
+                  "KHORNE",
+                  "TZEENTCH",
+                  "NURGLE",
+                  "SLAANESH"
+                ]
+              }
+            ]
+          },
+          "effect": {
+            "type": "setup-clearance-override",
+            "optional": true,
+            "measuredFrom": "all-enemy-models",
+            "horizontal": true,
+            "minimumExclusive": 6,
+            "replacesMinimumExclusive": 8,
+            "unit": "inches"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.hearthfyre-arsenal.graviton-vault",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hearthfyre Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.hearthfyre-arsenal"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nIn any phase, after the bearer's unit attacks, you can pick an enemy unit that those attacks hit. That unit is suppressed until [your next Command phase](vsdata:core-rule/command-phase): a suppressed unit gets -1 to Hit.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BRÔKHYR"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "eligibility": {
+              "keywords": [
+                "LEAGUES OF VOTANN"
+              ],
+              "entity": "model"
+            },
+            "trigger": {
+              "phase": "any",
+              "event": "bearer-unit-has-attacked"
+            },
+            "effects": [
+              {
+                "action": "apply-condition",
+                "condition": "suppressed",
+                "target": "enemy-unit-hit-by-those-attacks",
+                "optional": true,
+                "until": "start-of-your-next-command-phase",
+                "conditionEffect": {
+                  "hitRollModifier": -1
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

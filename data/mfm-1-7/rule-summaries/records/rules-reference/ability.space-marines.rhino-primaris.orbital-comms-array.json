@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.rhino-primaris.orbital-comms-array",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Rhino Primaris",
+    "summary": "Whenever you use a [Stratagem](vsdata:core-rule/using-stratagems) on an **ADEPTUS ASTARTES** unit of yours up to 6\" from this unit, roll a D6: on a 5+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "controlling-player",
+          "trigger": "each-stratagem-target-selection",
+          "target": {
+            "side": "friendly",
+            "entity": "unit",
+            "rangeInches": 6,
+            "measure": "within",
+            "origin": "this-unit",
+            "allKeywords": [
+              "ADEPTUS ASTARTES"
+            ]
+          },
+          "roll": {
+            "dice": "D6",
+            "count": 1
+          },
+          "threshold": {
+            "minimum": 5
+          },
+          "effect": {
+            "recipient": "controlling-player",
+            "count": 1,
+            "kind": "gain-cp"
+          }
+        }
+      }
+    }
+  }
+}

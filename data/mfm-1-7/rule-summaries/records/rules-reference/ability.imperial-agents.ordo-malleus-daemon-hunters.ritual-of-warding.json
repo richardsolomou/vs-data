@@ -1,0 +1,161 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-malleus-daemon-hunters.ritual-of-warding",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ordo Malleus, Daemon Hunters",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-malleus-daemon-hunters"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Command phase](vsdata:core-rule/command-phase), as it begins.",
+      "target": "An **INQUISITOR**, **INQUISITORIAL AGENTS** or **ORDO MALLEUS** unit of yours in range of any [objective marker](vsdata:core-rule/objectives) that you control.",
+      "effect": "That objective marker becomes Warded. It stays under your control even with none of your models in range of it, until it is under your opponent's control as any turn begins or ends. While it remains Warded and yours, no enemy **DAEMON** unit can be placed on the battlefield up to 6\" from it."
+    },
+    "summary": "**When:** [Either player's Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** An **INQUISITOR**, **INQUISITORIAL AGENTS** or **ORDO MALLEUS** unit of yours in range of any [objective marker](vsdata:core-rule/objectives) that you control.\n\n**Effect:** That objective marker becomes Warded. It stays under your control even with none of your models in range of it, until it is under your opponent's control as any turn begins or ends. While it remains Warded and yours, no enemy **DAEMON** unit can be placed on the battlefield up to 6\" from it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INQUISITOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "INQUISITORIAL AGENTS"
+                ]
+              },
+              {
+                "keywords": [
+                  "ORDO MALLEUS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "turn": "either",
+                "phase": "command"
+              }
+            ],
+            "event": "start-of-phase"
+          },
+          "target": {
+            "chooseOneOf": [
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "INQUISITOR"
+                ],
+                "withinRangeOf": "controlled-objective-marker"
+              },
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "INQUISITORIAL AGENTS"
+                ],
+                "withinRangeOf": "controlled-objective-marker"
+              },
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "ORDO MALLEUS"
+                ],
+                "withinRangeOf": "controlled-objective-marker"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "ward-objective",
+              "subject": "selected-objective-marker",
+              "requiresStartingControl": "your-army",
+              "retainControlWithoutFriendlyModelsInRange": true,
+              "endsWhen": {
+                "owner": "opponent",
+                "event": "controls-marker-at-start-or-end-of-any-turn"
+              }
+            },
+            {
+              "kind": "deny-setup",
+              "subject": "enemy-units",
+              "requiredKeyword": "DAEMON",
+              "distance": {
+                "withinInches": 6,
+                "from": "selected-objective-marker"
+              },
+              "while": "selected-marker-warded-and-under-your-control"
+            }
+          ],
+          "type": "strategic-ploy"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

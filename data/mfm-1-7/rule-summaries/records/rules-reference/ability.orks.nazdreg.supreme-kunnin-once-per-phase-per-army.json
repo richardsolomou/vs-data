@@ -1,0 +1,103 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.nazdreg.supreme-kunnin-once-per-phase-per-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Nazdreg",
+    "summary": "Once per phase, for your whole army, during [your opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from it, while this unit is **[unengaged](vsdata:core-rule/engagement-range)**, it can do one of these:\n\n- move up to D6\" with a **[Normal move](vsdata:core-rule/normal-move)**\n- if it is **riled up**, move up to 5\" with a **[Normal move](vsdata:core-rule/normal-move)** instead",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "usage": {
+            "maximum": 1,
+            "period": "phase",
+            "scope": "army",
+            "optional": true
+          },
+          "trigger": {
+            "turn": "opponent",
+            "phase": "movement",
+            "actor": "enemy-unit",
+            "event": "move-end",
+            "rangeInches": 8,
+            "measuredFrom": "owning-unit"
+          },
+          "target": {
+            "unit": "owning-unit"
+          },
+          "conditions": {
+            "requiresUnengaged": true,
+            "requiresOnBattlefieldForNormalMove": true,
+            "normalMoveMustFinishUnengaged": true,
+            "cardBattleShockFilter": false
+          },
+          "effect": {
+            "chooseAtMost": 1,
+            "alternatives": [
+              {
+                "move": "normal",
+                "maxInches": "D6",
+                "requiresRiledUp": false
+              },
+              {
+                "move": "normal",
+                "maxInches": 5,
+                "requiresRiledUp": true
+              }
+            ],
+            "stateCheck": {
+              "state": "Riled Up",
+              "ruleQid": "ability:orks.waaagh",
+              "timing": "trigger",
+              "grantsState": false,
+              "extendsState": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

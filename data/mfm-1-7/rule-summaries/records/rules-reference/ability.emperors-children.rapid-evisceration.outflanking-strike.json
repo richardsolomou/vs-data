@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.outflanking-strike",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **EMPEROR’S CHILDREN TRANSPORT** of yours, or up to 2 **EMPEROR’S CHILDREN DEDICATED TRANSPORTS** of yours.",
+      "effect": "Each of those units that is wholly within 9\" of a battlefield edge leaves the battlefield and goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **EMPEROR’S CHILDREN TRANSPORT** of yours, or up to 2 **EMPEROR’S CHILDREN DEDICATED TRANSPORTS** of yours.\n\n**Effect:** Each of those units that is wholly within 9\" of a battlefield edge leaves the battlefield and goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          },
+          {
+            "kind": "core-rule",
+            "id": "transports"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "turn": "opponent",
+                "phase": "fight"
+              }
+            ],
+            "event": "end-of-phase"
+          },
+          "target": {
+            "chooseOneOf": [
+              {
+                "owner": "your-army",
+                "count": 1,
+                "keywords": [
+                  "EMPEROR’S CHILDREN",
+                  "TRANSPORT"
+                ]
+              },
+              {
+                "owner": "your-army",
+                "count": {
+                  "max": 2
+                },
+                "keywords": [
+                  "EMPEROR’S CHILDREN",
+                  "DEDICATED TRANSPORTS"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "relocate-to-reserves",
+              "subject": "each-selected-transport",
+              "origin": "battlefield",
+              "destination": "strategic-reserves",
+              "condition": {
+                "whollyWithinInches": 9,
+                "from": "battlefield-edge"
+              }
+            }
+          ],
+          "type": "strategic-ploy"
+        },
+        "combat": null
+      }
+    }
+  }
+}

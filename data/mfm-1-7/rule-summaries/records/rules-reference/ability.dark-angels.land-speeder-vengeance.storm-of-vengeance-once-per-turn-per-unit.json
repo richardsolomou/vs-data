@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.land-speeder-vengeance.storm-of-vengeance-once-per-turn-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Land Speeder Vengeance",
+    "summary": "Once per turn, if attacks an enemy unit makes in your opponent's Shooting phase destroy a **DARK ANGELS** unit of yours up to 6\" from this unit, then after that enemy unit has finished shooting, this unit can shoot with **[Normal Shooting](vsdata:core-rule/normal-shooting)**, targeting only that enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-shooting"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "usageLimit": {
+              "count": 1,
+              "period": "turn",
+              "scope": "unit"
+            },
+            "when": {
+              "turn": "opponent",
+              "phase": "shooting",
+              "trigger": "after an enemy unit has shot"
+            },
+            "condition": {
+              "thoseAttacksDestroyed": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "DARK ANGELS"
+                ],
+                "withinInches": 6,
+                "of": "this unit"
+              }
+            },
+            "optional": true,
+            "effect": {
+              "shoot": "normal shooting",
+              "onlyTarget": "that enemy unit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

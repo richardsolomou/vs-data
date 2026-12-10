@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "pile-in-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "12. Fight Phase",
+    "ruleNumber": "12.03",
+    "order": 162,
+    "anchor": "12.03",
+    "summary": "A unit may make a **pile-in move** of up to 3\" in the [Fight Phase (12.00)](vsdata:core-rule/fight-phase), following [Moving (03.00)](vsdata:core-rule/moving). Units are chosen for it in the [Pile In Step (12.02)](vsdata:core-rule/pile-in-step).\n\nIt is eligible if at least one of these is true:\n\n- it is **engaged** ([Engagement (03.04)](vsdata:core-rule/engagement-range))\n- it charged this turn (**[Charge Move (11.04)](vsdata:core-rule/charge-move)**)\n- it was chosen for an overrun fight in this phase ([Overrun Fight (12.06)](vsdata:core-rule/overrun-fight))\n\nBefore moving, pick its pile-in targets:\n\n- an engaged unit takes all enemy units engaged with it\n- any other unit takes at least 1 enemy unit within 5\" of it\n\nWhile moving:\n\n- a model in base contact with an enemy model cannot move\n- each model that moves must end closer to its nearest pile-in target, ending engaged with it where it can\n\nAfter moving:\n\n- the unit ends engaged\n- each model that began the move engaged with any enemy unit stays engaged with that unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "move-type",
+          "phase": "fight",
+          "chosenIn": "12.02",
+          "maximumDistanceInches": 3,
+          "eligibility": {
+            "context": "fight-phase",
+            "anyOf": [
+              {
+                "state": "engaged",
+                "rule": "03.04"
+              },
+              {
+                "state": "made-charge-move",
+                "window": "this-turn",
+                "rule": "11.04"
+              },
+              {
+                "state": "selected-for-overrun-fight",
+                "window": "this-phase",
+                "rule": "12.06"
+              }
+            ],
+            "notYetFoughtBar": null
+          },
+          "effect": {
+            "action": "move",
+            "procedure": "03.00"
+          },
+          "beforeMoving": {
+            "select": "pile-in-targets",
+            "cases": [
+              {
+                "order": 1,
+                "if": "unit-engaged",
+                "targets": "all-enemy-units-engaged-with-it"
+              },
+              {
+                "order": 2,
+                "otherwise": true,
+                "targets": {
+                  "count": {
+                    "min": 1
+                  },
+                  "of": "enemy-units",
+                  "within": {
+                    "inches": 5,
+                    "of": "your-unit"
+                  }
+                }
+              }
+            ],
+            "ifNoEligibleTargets": null
+          },
+          "whileMoving": [
+            {
+              "order": 1,
+              "each": "model",
+              "if": "in-base-contact-with-enemy-model",
+              "cannotMove": true
+            },
+            {
+              "order": 2,
+              "each": "moved-model",
+              "must": "nearer-to-nearest-pile-in-target",
+              "ifAble": false
+            },
+            {
+              "order": 3,
+              "each": "moved-model",
+              "must": "engaged-with-nearest-pile-in-target",
+              "ifAble": true
+            }
+          ],
+          "afterMoving": [
+            {
+              "order": 1,
+              "unit": "must-be-engaged"
+            },
+            {
+              "order": 2,
+              "each": "model-engaged-at-move-start",
+              "keeps": "engagement-with-same-enemy-unit"
+            }
+          ],
+          "failureOutcomeStatedHere": false,
+          "selectionOrderStatedHere": false,
+          "printedFields": [
+            "maximumDistance",
+            "eligibleIf",
+            "effect",
+            "beforeMoving",
+            "whileMoving",
+            "afterMoving"
+          ],
+          "faq": "the p87 pass answer names a pile-in move; no FAQ entry changes 12.03"
+        }
+      }
+    }
+  }
+}

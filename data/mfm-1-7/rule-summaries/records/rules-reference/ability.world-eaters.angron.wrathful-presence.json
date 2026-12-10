@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.angron.wrathful-presence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Angron",
+    "summary": "As each [battle round](vsdata:core-rule/start-of-battle-round) begins, pick [The Blood God’s Favour](vsdata:ability/world-eaters.angron.the-blood-gods-favour), [Overwhelmlng Wrath (Aura)](vsdata:ability/world-eaters.angron.overwhelmlng-wrath-aura) or [Driven by Ultimate Rage (Aura)](vsdata:ability/world-eaters.angron.driven-by-ultimate-rage-aura). This model gets that ability until the next battle round begins.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-model",
+          "trigger": {
+            "event": "battle-round",
+            "timing": "start"
+          },
+          "duration": "until-start-of-next-battle-round",
+          "effect": {
+            "quantity": {
+              "comparison": "equal",
+              "value": 1
+            },
+            "selection": "mandatory",
+            "options": [
+              "The Blood God’s Favour",
+              "Overwhelmlng Wrath (Aura)",
+              "Driven by Ultimate Rage (Aura)"
+            ],
+            "kind": "select-active-options"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.angron.driven-by-ultimate-rage-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "world-eaters.angron.overwhelmlng-wrath-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "world-eaters.angron.the-blood-gods-favour"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

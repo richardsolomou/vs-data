@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.starshatter-arsenal.reactive-reposition",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Starshatter Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.starshatter-arsenal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "A **NECRONS** unit of yours, other than a **MONSTER** or **TITANIC** unit, that was a target of any of that enemy unit's attacks.",
+      "effect": "The unit can move up to D6\" as a [normal move](vsdata:core-rule/normal-move)."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** A **NECRONS** unit of yours, other than a **MONSTER** or **TITANIC** unit, that was a target of any of that enemy unit's attacks.\n\n**Effect:** The unit can move up to D6\" as a [normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludedKeywords": [
+              "MONSTER",
+              "TITANIC"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Starshatter Arsenal",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS"
+            ],
+            "excludeKeywords": [
+              "MONSTER",
+              "TITANIC"
+            ],
+            "condition": "target-of-attacking-unit"
+          },
+          "effects": [
+            {
+              "kind": "normal-move",
+              "maxInches": "D6",
+              "optional": true
+            }
+          ],
+          "restrictions": [],
+          "trigger": "after-enemy-unit-has-shot"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

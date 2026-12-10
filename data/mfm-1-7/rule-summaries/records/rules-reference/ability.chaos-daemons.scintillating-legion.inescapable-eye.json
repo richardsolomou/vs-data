@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.scintillating-legion.inescapable-eye",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Scintillating Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.scintillating-legion"
+    },
+    "summary": "Bearer: **LEGIONES DAEMONICA TZEENTCH** model.\n\nDuring your Command phase, you get 1 extra Flux token if your opponent has at least 1 Flux token and the bearer is still on the battlefield.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TZEENTCH"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Scintillating Legion",
+          "effects": [
+            {
+              "when": {
+                "turn": "own",
+                "phase": "command"
+              },
+              "conditions": [
+                "bearer on the battlefield",
+                {
+                  "opponentFluxTokensAtLeast": 1
+                }
+              ],
+              "gainFluxTokens": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

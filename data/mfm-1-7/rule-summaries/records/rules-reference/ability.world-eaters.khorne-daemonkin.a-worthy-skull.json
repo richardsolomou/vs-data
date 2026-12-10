@@ -1,0 +1,158 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.khorne-daemonkin.a-worthy-skull",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Khorne Daemonkin",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.khorne-daemonkin"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **WORLD EATERS** or **BLOOD LEGIONS** units has fought, if its attacks **destroyed** an enemy **CHARACTER** or **MONSTER** model.",
+      "target": "That **WORLD EATERS** or **BLOOD LEGIONS** unit.",
+      "effect": "You gain D3 BTP, and can then spend BTP to activate a [Blood Tithe](vsdata:ability/world-eaters.khorne-daemonkin.blood-tithe) ability."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **WORLD EATERS** or **BLOOD LEGIONS** units has fought, if its attacks **destroyed** an enemy **CHARACTER** or **MONSTER** model.\n\n**Target:** That **WORLD EATERS** or **BLOOD LEGIONS** unit.\n\n**Effect:** You gain D3 BTP, and can then spend BTP to activate a [Blood Tithe](vsdata:ability/world-eaters.khorne-daemonkin.blood-tithe) ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fought"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BLOOD LEGIONS"
+                ]
+              },
+              {
+                "keywords": [
+                  "WORLD EATERS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-friendly-unit-fights",
+            "actor": {
+              "owner": "your-army",
+              "anyKeyword": [
+                "BLOOD LEGIONS",
+                "WORLD EATERS"
+              ]
+            },
+            "enemyCasualties": {
+              "minCount": 1,
+              "anyKeyword": [
+                "CHARACTER",
+                "MONSTER"
+              ],
+              "causedBy": "trigger-unit-attacks"
+            }
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [],
+            "anyKeyword": [
+              "BLOOD LEGIONS",
+              "WORLD EATERS"
+            ],
+            "binding": "friendly-unit-that-fought"
+          },
+          "effects": [
+            {
+              "action": "gain-resource",
+              "recipient": "your-army",
+              "pool": "blood-tithe-points",
+              "amount": {
+                "kind": "die",
+                "sides": 3,
+                "count": 1
+              }
+            },
+            {
+              "action": "spend-resource",
+              "recipient": "your-army",
+              "pool": "blood-tithe-points",
+              "minimumAmount": 1,
+              "optional": true,
+              "timing": "immediately-after-gain",
+              "onSpend": {
+                "action": "activate-blood-tithe-ability",
+                "count": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.khorne-daemonkin.blood-tithe"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

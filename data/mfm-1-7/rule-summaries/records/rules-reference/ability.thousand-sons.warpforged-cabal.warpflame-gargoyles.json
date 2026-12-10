@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpforged-cabal.warpflame-gargoyles",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpforged Cabal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpforged-cabal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit finishes a [Charge move](vsdata:core-rule/charge-move).",
+      "target": "A **THOUSAND SONS VEHICLE** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of the charging unit.",
+      "effect": "Roll 6D6. The charging unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 5+, then takes a [Battle-shock test](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), after an enemy unit finishes a [Charge move](vsdata:core-rule/charge-move).\n\n**Target:** A **THOUSAND SONS VEHICLE** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of the charging unit.\n\n**Effect:** Roll 6D6. The charging unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 5+, then takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-charge"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Warpforged Cabal",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "charge"
+            ],
+            "timing": "after-enemy-unit-ends-charge-move"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "THOUSAND SONS",
+              "VEHICLE"
+            ],
+            "inEngagementRangeOfThatEnemy": true
+          },
+          "effects": [
+            {
+              "kind": "roll-dice",
+              "dice": 6,
+              "die": "D6",
+              "success": "5+",
+              "perSuccess": {
+                "enemyMortalWounds": 1
+              },
+              "then": "enemy-battle-shock-test"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

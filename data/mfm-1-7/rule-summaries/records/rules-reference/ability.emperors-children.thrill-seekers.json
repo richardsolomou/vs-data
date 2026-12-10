@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.thrill-seekers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **EMPEROR’S CHILDREN** as your [Army Faction](vsdata:core-rule/select-army-faction), after this unit makes an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, it can still shoot and can still declare a charge that turn. When it does, it cannot pick as a target:\n\n- any unit it was in [Engagement Range](vsdata:core-rule/engagement-range) of as the turn began\n- any unit that another unit has charged or attacked this phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "roster": {
+          "movement": [
+            "advance-and-charge"
+          ]
+        },
+        "detail": {
+          "kind": "eligibility-and-targeting",
+          "armyFaction": "EMPEROR’S CHILDREN",
+          "subject": "ability-unit",
+          "afterMoveInSameTurn": [
+            "advance",
+            "fall-back"
+          ],
+          "permissions": [
+            "shoot",
+            "declare-charge"
+          ],
+          "restrictions": [
+            {
+              "on": [
+                "shoot",
+                "declare-charge"
+              ],
+              "excludes": "enemies-in-subject-engagement-range-at-start-of-turn"
+            },
+            {
+              "on": [
+                "shoot",
+                "declare-charge"
+              ],
+              "excludes": "targets-of-other-units-attacks-or-charges-this-phase"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          }
+        ]
+      }
+    }
+  }
+}

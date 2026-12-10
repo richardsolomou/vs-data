@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.covenite-coterie.master-repugnomancer-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Covenite Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.covenite-coterie"
+    },
+    "summary": "Bearer: a **HAEMONCULUS** model.\n\n**Fear Incarnate** gets +3\" range when the bearer uses it.\n\n**Aura (9\")**: whenever one of your **DRUKHARI** units in range is **destroyed** or fails its [Battle-shock test](vsdata:core-rule/battle-shock), roll a D6, and on a 4+ you get 1 [Pain token](vsdata:ability/drukhari.power-from-pain).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "HAEMONCULUS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer’s Fear Incarnate",
+              "adjustmentInches": {
+                "operation": "add",
+                "amount": 3
+              },
+              "kind": "modify-ability-range"
+            },
+            {
+              "recipient": "your Pain token pool",
+              "actor": "you",
+              "amount": 1,
+              "roll": {
+                "count": 1,
+                "sides": 6,
+                "minimum": 4
+              },
+              "trigger": {
+                "anyEvents": [
+                  "failed Battle-shock test",
+                  "destroyed"
+                ],
+                "subject": "friendly DRUKHARI unit",
+                "withinInches": 9,
+                "measuredFrom": "bearer"
+              },
+              "kind": "gain-resource-on-roll"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

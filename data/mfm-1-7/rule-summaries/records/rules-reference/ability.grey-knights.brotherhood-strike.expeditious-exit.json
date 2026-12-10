@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.brotherhood-strike.expeditious-exit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brotherhood Strike",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.brotherhood-strike"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **GREY KNIGHTS PSYKER INFANTRY** unit of yours.",
+      "effect": "If every model of the unit has **[Deep Strike](vsdata:core-ability/deep-strike)**, the unit leaves the battlefield and goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n\nThis works even if the unit is in [Engagement Range](vsdata:core-rule/engagement-range) of enemy units, and on top of the units removed with [Gate of Infinity](vsdata:ability/grey-knights.gate-of-infinity)."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **GREY KNIGHTS PSYKER INFANTRY** unit of yours.\n\n**Effect:** If every model of the unit has **[Deep Strike](vsdata:core-ability/deep-strike)**, the unit leaves the battlefield and goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n\nThis works even if the unit is in [Engagement Range](vsdata:core-rule/engagement-range) of enemy units, and on top of the units removed with [Gate of Infinity](vsdata:ability/grey-knights.gate-of-infinity).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "PSYKER",
+              "INFANTRY"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Brotherhood Strike",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "opponent"
+              }
+            ],
+            "event": "end-of-phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "GREY KNIGHTS",
+              "PSYKER",
+              "INFANTRY"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "remove-to-strategic-reserves",
+              "condition": "every model in the unit has the Deep Strike ability"
+            }
+          ],
+          "restrictions": [],
+          "designerNote": "Usable in addition to units removed with the Gate of Infinity rule, and on a unit within Engagement Range of enemy units."
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "grey-knights.gate-of-infinity"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

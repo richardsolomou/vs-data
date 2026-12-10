@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "chapter-approved.create-the-battlefield",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Chapter Approved",
+    "section": "Mission Sequence",
+    "order": 6,
+    "anchor": "4-create-the-battlefield",
+    "summary": "Play on a 44\" by 60\" battlefield. Use a suggested Chapter Approved layout (see the official Warhammer 40,000 app), or build your own:\n\n1. Roll a D6. A 1–5 keeps the one centre **objective** point shown on the Deployment card; a 6 replaces it with two points, 6\" to each side of it along the dashed line between the players' territories.\n2. Players alternate placing **terrain features** after a roll-off, the winner going first.\n3. Cover each objective point with one terrain feature; that feature becomes a **terrain objective**.\n4. Place the remaining terrain features last.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "step": 4,
+          "board": {
+            "shape": "rectangle",
+            "dimensionsInches": [
+              44,
+              60
+            ]
+          },
+          "layout": {
+            "recommended": {
+              "authority": "warhammer-40000-app",
+              "scope": "chapter-approved"
+            },
+            "custom": {
+              "dice": "D6",
+              "centralObjectivePointTable": [
+                {
+                  "faces": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "count": 1,
+                  "anchor": "centre-mark-on-deployment-card"
+                },
+                {
+                  "faces": [
+                    6
+                  ],
+                  "count": 2,
+                  "replaceOriginalCentralPoint": true,
+                  "offsetInches": 6,
+                  "placement": "opposite-directions-on-dashed-territory-boundary"
+                }
+              ],
+              "terrainPlacement": {
+                "order": "alternate-from-roll-off-winner",
+                "objectivePoint": {
+                  "featuresPerPoint": 1,
+                  "requiredGeometry": "cover-point",
+                  "featureBecomes": "terrain-objective"
+                },
+                "remainingFeatures": "after-objective-terrain"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpforged-cabal.perplexing-cloak",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warpforged Cabal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpforged-cabal"
+    },
+    "summary": "Bearer: a **THOUSAND SONS INFANTRY** model.\n\nWhile the bearer is up to 3\" from a **THOUSAND SONS VEHICLE** unit of yours, it gets **[Lone Operative](vsdata:core-ability/lone-operative)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Lone Operative",
+              "to": "bearer",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Warpforged Cabal",
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Lone Operative",
+              "while": {
+                "withinInchesOfFriendly": 3,
+                "keywordsAll": [
+                  "THOUSAND SONS",
+                  "VEHICLE"
+                ]
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          }
+        ]
+      }
+    }
+  }
+}

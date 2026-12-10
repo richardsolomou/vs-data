@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.deceptors.soul-link",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Deceptors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.deceptors"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES INFANTRY** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, you can pick another **HERETIC ASTARTES INFANTRY CHARACTER** model of yours (not an **EPIC HERO**). The bearer gets the **PSYKER** keyword, and the picked **CHARACTER**'s datasheet abilities take the place of its own, until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 5,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": "start of your Command phase",
+          "optional": true,
+          "target": {
+            "allegiance": "your army",
+            "allKeywords": [
+              "HERETIC ASTARTES",
+              "INFANTRY",
+              "CHARACTER"
+            ],
+            "excludes": [
+              "EPIC HEROES"
+            ],
+            "otherThanBearer": true
+          },
+          "effect": {
+            "recipient": "bearer",
+            "replace": "own datasheet abilities",
+            "replacement": "chosen model’s datasheet abilities",
+            "gainsKeyword": "PSYKER"
+          },
+          "until": "start of your next Command phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

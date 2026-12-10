@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "consolidation-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "12. Fight Phase",
+    "ruleNumber": "12.08",
+    "order": 168,
+    "anchor": "12.08",
+    "summary": "In the Fight phase, a unit that has been **eligible to fight** in this phase can move up to 3\" under the Moving rules (03). Before moving, it must take the first mode that applies:\n\n- **Ongoing Consolidation**, if the unit is **engaged**: pick every enemy unit engaged with it. Models already in base-to-base contact with an enemy model stay put; each model that moves finishes nearer the nearest picked unit, engaged with it where it can. Afterwards, every model that began the move in engagement with some enemy unit ends it still engaged with that same unit.\n- **Engaging Consolidation**, otherwise if any enemy unit is within 3\": pick 1 or more such units. Each model that moves finishes nearer the nearest picked unit, engaged with it where it can. Afterwards the unit is engaged with all picked units; then the opponent picks, one by one, each enemy unit engaged with it not yet chosen to fight this phase, each becoming eligible to fight and being chosen to fight under 12.04.\n- **Objective Consolidation**, otherwise if any objective is within 3\": pick 1. Each model that moves finishes in range of it if it can, or else nearer to it. Afterwards the unit is **unengaged** and in range of that objective.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "move-type",
+          "ruleNumber": "12.08",
+          "name": "Consolidation Move",
+          "effectRef": "03",
+          "eligibleIf": [
+            "fight-phase",
+            "unit-was-eligible-to-fight-this-phase"
+          ],
+          "maximumDistanceInches": 3,
+          "modes": [
+            {
+              "name": "Ongoing Consolidation",
+              "requiredIf": "engaged",
+              "select": "every-engaged-enemy-unit",
+              "whileMoving": [
+                "base-contact-models-cannot-move",
+                "end-closer-to-closest-selected-enemy-engaged-if-possible"
+              ],
+              "after": "models-starting-engaged-remain-engaged-with-same-unit"
+            },
+            {
+              "name": "Engaging Consolidation",
+              "requiredIf": "otherwise-within-inches-of-enemy",
+              "withinInches": 3,
+              "select": "one-or-more-of-those-enemy-units",
+              "whileMoving": [
+                "end-closer-to-closest-selected-enemy-engaged-if-possible"
+              ],
+              "after": [
+                "engaged-with-all-selected",
+                "opponent-selects-each-unselected-engaged-unit-to-fight-12.04"
+              ]
+            },
+            {
+              "name": "Objective Consolidation",
+              "requiredIf": "otherwise-within-inches-of-objective",
+              "withinInches": 3,
+              "select": "one-objective",
+              "whileMoving": [
+                "end-within-range-if-possible-else-closer"
+              ],
+              "after": [
+                "unengaged",
+                "within-range-of-selected-objective"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

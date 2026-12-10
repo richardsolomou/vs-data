@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.daemonic-pact",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "If every model in your army has **CHAOS KNIGHTS** or **HERETIC ASTARTES**, your army can field **LEGIONES DAEMONICA** units, even without the Faction keyword you picked when you [selected your Army Faction](vsdata:core-rule/select-army-faction). Their combined points cap is set by your [battle size](vsdata:core-rule/select-battle-size):\n\n- 250 points at most at Incursion\n- 500 points at most at Strike Force\n- 750 points at most at Onslaught\n\nNone of them can be your **WARLORD** or be given Enhancements.\n\nFor each of **KHORNE**, **TZEENTCH**, **NURGLE** and **SLAANESH**, the units with that keyword your army includes this way that are not **BATTLELINE** cannot outnumber the **BATTLELINE** units with it that it includes this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "allied-composition",
+          "hostEveryModelRequiresAny": [
+            "CHAOS KNIGHTS",
+            "HERETIC ASTARTES"
+          ],
+          "allowedUnitKeyword": "LEGIONES DAEMONICA",
+          "permitsDifferentArmyFaction": true,
+          "optional": true,
+          "sharedPointsCap": {
+            "incursion": 250,
+            "strikeForce": 500,
+            "onslaught": 750
+          },
+          "alliedModelCanBeWarlord": false,
+          "alliedModelCanHaveEnhancements": false,
+          "countConstraint": {
+            "perKeyword": [
+              "KHORNE",
+              "TZEENTCH",
+              "NURGLE",
+              "SLAANESH"
+            ],
+            "nonBattlelineMax": "battleline-count-with-same-keyword",
+            "scope": "included-daemon-units"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

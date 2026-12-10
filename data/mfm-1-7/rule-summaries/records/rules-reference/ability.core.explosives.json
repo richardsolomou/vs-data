@@ -1,0 +1,144 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.explosives",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "An **[unengaged](vsdata:core-rule/engagement-range)** **EXPLOSIVES** or **GRENADES** unit of yours, **eligible to shoot**, that made no **[advance move](vsdata:core-rule/advance-move)** in the turn.",
+      "effect": "Carry out these steps in order:\n\n1. Pick an **EXPLOSIVES** or **GRENADES** model in the unit.\n2. Pick an **unengaged** enemy unit up to 8\" from that model and **[visible](vsdata:core-rule/visibility)** to it.\n3. Roll 6D6. The enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** An **[unengaged](vsdata:core-rule/engagement-range)** **EXPLOSIVES** or **GRENADES** unit of yours, **eligible to shoot**, that made no **[advance move](vsdata:core-rule/advance-move)** in the turn.\n\n**Effect:** Carry out these steps in order:\n\n1. Pick an **EXPLOSIVES** or **GRENADES** model in the unit.\n2. Pick an **unengaged** enemy unit up to 8\" from that model and **[visible](vsdata:core-rule/visibility)** to it.\n3. Roll 6D6. The enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "EXPLOSIVES"
+                ]
+              },
+              {
+                "keywords": [
+                  "GRENADES"
+                ]
+              }
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ],
+        "detail": {
+          "kind": "core-stratagem",
+          "name": "Explosives",
+          "ruleNumber": "15.06",
+          "when": {
+            "turn": "your",
+            "phase": "shooting"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "unengaged": true,
+            "eligibleToShoot": true,
+            "noAdvanceMoveThisTurn": true,
+            "requiresAny": [
+              "EXPLOSIVES",
+              "GRENADES"
+            ]
+          },
+          "effect": {
+            "sourceModel": {
+              "inStratagemTarget": true,
+              "requiresAny": [
+                "EXPLOSIVES",
+                "GRENADES"
+              ]
+            },
+            "enemyTarget": {
+              "count": 1,
+              "unengaged": true,
+              "withinSourceInches": 8,
+              "visibleToSource": true
+            },
+            "dice": {
+              "count": 6,
+              "sides": 6,
+              "minimumSuccess": 4,
+              "mortalWoundsPerSuccess": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

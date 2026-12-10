@@ -1,0 +1,456 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.spiritseer.spirit-mark",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Spiritseer",
+    "summary": "Once per turn, during [your Movement phase](vsdata:core-rule/movement-phase), as this model begins or ends a move, pick a **WRAITH CONSTRUCT** unit of yours up to 6\" from it, other than a **TITANIC** unit, and an enemy unit [visible](vsdata:core-rule/visibility) to it. Weapons of models in that **WRAITH CONSTRUCT** unit get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** against that enemy unit until [your next Movement phase](vsdata:core-rule/movement-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "WRAITH CONSTRUCT"
+                ]
+              ],
+              "excluded": [
+                "TITANIC"
+              ]
+            },
+            "selectsOther": true,
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "WRAITH CONSTRUCT"
+                  ]
+                ],
+                "excluded": [
+                  "TITANIC"
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WRAITH CONSTRUCT"
+                      ],
+                      "excludedKeywords": [
+                        "TITANIC"
+                      ]
+                    },
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WRAITH CONSTRUCT"
+                      ],
+                      "excludedKeywords": [
+                        "TITANIC"
+                      ]
+                    },
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "WRAITH CONSTRUCT"
+                      ],
+                      "excludedKeywords": [
+                        "TITANIC"
+                      ]
+                    },
+                    {
+                      "kind": "selected-unit-within",
+                      "inches": 6
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "TITANIC"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "WRAITH CONSTRUCT"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "TITANIC"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "WRAITH CONSTRUCT"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "TITANIC"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "WRAITH CONSTRUCT"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ],
+            [
+              {
+                "reading": 7
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 6,
+            "own.one.unknown": 6,
+            "own.many.known": 6,
+            "own.many.unknown": 6,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "ability": {
+            "limit": "once-per-turn",
+            "when": {
+              "turn": "own",
+              "phase": "movement"
+            },
+            "trigger": "this-model-starts-or-ends-a-move",
+            "select": [
+              {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "WRAITH CONSTRUCT"
+                ],
+                "keywordsNone": [
+                  "TITANIC"
+                ],
+                "withinInches": 6
+              },
+              {
+                "side": "enemy",
+                "count": 1,
+                "visible": true
+              }
+            ],
+            "effects": [
+              {
+                "appliesTo": "selected-friendly-unit-weapons",
+                "againstSelectedEnemyUnit": true,
+                "grantWeaponAbility": {
+                  "ability": "SUSTAINED HITS",
+                  "value": 1
+                }
+              }
+            ],
+            "duration": "start-of-your-next-movement-phase"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ]
+      }
+    }
+  }
+}

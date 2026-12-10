@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.data-psalm-conclave.litany-of-the-electromancer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Data-psalm Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.data-psalm-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **CULT MECHANICUS** unit of yours.",
+      "effect": "Roll a D6 for every enemy unit up to 6\" from any **CULT MECHANICUS** model in the unit, with +1 to the roll if the model in question is an **ELECTRO-PRIEST**. That enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) on a 5+."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **CULT MECHANICUS** unit of yours.\n\n**Effect:** Roll a D6 for every enemy unit up to 6\" from any **CULT MECHANICUS** model in the unit, with +1 to the roll if the model in question is an **ELECTRO-PRIEST**. That enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) on a 5+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CULT MECHANICUS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "shooting"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "CULT MECHANICUS"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "mortal-wounds",
+              "subject": "each-enemy-unit-within-range-of-selected-unit-model",
+              "rangeInches": 6,
+              "roll": {
+                "dice": "D6",
+                "minimum": 5,
+                "modifier": {
+                  "amount": 1,
+                  "if": {
+                    "atLeastOneQualifyingModelKeyword": "ELECTRO-PRIEST"
+                  }
+                }
+              },
+              "amount": {
+                "dice": "D3"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.cult-of-blood.idols-of-khorne",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Cult of Blood",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.cult-of-blood"
+    },
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, you can pick an Idols of Khorne ability below. It is active for your **WORLD EATERS TITANIC** and **WORLD EATERS MONSTER** units until your next Command phase. You can pick each ability only once per battle.\n\nEach ability is an aura of the model with a range of 6\", or 9\" if the model is **TITANIC**, and your **JAKHALS** and **GOREMONGERS** units in range get its effect:\n\n- **Idol of Infinite Rage (Aura)**: their attacks get +1 to [Hit](vsdata:core-rule/hit-rolls) and +1 to [Wound](vsdata:core-rule/wound-rolls).\n- **Idol of Burning Wrath (Aura)**: their models get +1\" M, and the unit gets +1 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).\n- **Idol of Blessed Blood (Aura)**: their models get a 4+ [invulnerable save](vsdata:core-rule/save-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "invulnerableSave": {
+          "roll": 4,
+          "keywords": [
+            "JAKHALS",
+            "GOREMONGERS"
+          ],
+          "conditional": true
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The aura's range grows for some sources, which one distance cannot state."
+        },
+        "detail": {
+          "scope": {
+            "factionId": "8bd4c67d-4aba-4502-8561-7c6c6faae51d",
+            "faction": "World Eaters",
+            "detachmentId": "ae5e755c-230d-46a9-ad1a-d3afaf3633ca",
+            "detachment": "Cult of Blood",
+            "uniqueTags": [],
+            "sourceId": "ae5e755c-230d-46a9-ad1a-d3afaf3633ca:idols-of-khorne",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "trigger": {
+            "event": "phase-started",
+            "phase": "command",
+            "owner": "self"
+          },
+          "selection": {
+            "maximum": 1,
+            "optional": true,
+            "limitPerOption": {
+              "count": 1,
+              "period": "battle"
+            }
+          },
+          "expires": {
+            "event": "next-phase-started",
+            "phase": "command",
+            "owner": "self"
+          },
+          "aura": {
+            "bearer": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "WORLD EATERS"
+              ],
+              "anyOf": [
+                "TITANIC",
+                "MONSTER"
+              ]
+            },
+            "emitter": "bearer-model",
+            "recipient": {
+              "owner": "friendly",
+              "level": "unit",
+              "anyOf": [
+                "JAKHALS",
+                "GOREMONGERS"
+              ]
+            },
+            "range": {
+              "maximum": 6,
+              "titanicMaximum": 9,
+              "unit": "inches"
+            }
+          },
+          "options": [
+            {
+              "name": "Idol of Infinite Rage",
+              "effects": [
+                {
+                  "type": "roll-modifier",
+                  "roll": "hit",
+                  "operation": "add",
+                  "value": 1,
+                  "subject": "models-in-recipient"
+                },
+                {
+                  "type": "roll-modifier",
+                  "roll": "wound",
+                  "operation": "add",
+                  "value": 1,
+                  "subject": "models-in-recipient"
+                }
+              ]
+            },
+            {
+              "name": "Idol of Burning Wrath",
+              "effects": [
+                {
+                  "type": "stat-modifier",
+                  "stat": "move",
+                  "operation": "add",
+                  "value": 1,
+                  "unit": "inches",
+                  "subject": "models-in-recipient"
+                },
+                {
+                  "type": "roll-modifier",
+                  "roll": "advance",
+                  "operation": "add",
+                  "value": 1,
+                  "subject": "recipient-unit"
+                },
+                {
+                  "type": "roll-modifier",
+                  "roll": "charge",
+                  "operation": "add",
+                  "value": 1,
+                  "subject": "recipient-unit"
+                }
+              ]
+            },
+            {
+              "name": "Idol of Blessed Blood",
+              "effect": {
+                "type": "invulnerable-save",
+                "threshold": 4,
+                "subject": "models-in-recipient"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

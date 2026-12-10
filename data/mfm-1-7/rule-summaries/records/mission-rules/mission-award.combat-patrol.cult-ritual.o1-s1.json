@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "combat-patrol.cult-ritual.o1-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Combat Patrol",
+    "card": "primary",
+    "vp": 10,
+    "summary": "A friendly model in range of an **objective** not yet bound by you manifests a Ritual of Warp Charge 7+: skip its effects and bind that objective, at most once per turn for each army.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "cumulative": false,
+          "mutuallyExclusive": false,
+          "rounds": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "detail": {
+          "actor": "player",
+          "criterion": {
+            "kind": "ritual-objective-binding",
+            "scope": "prism-of-zadophon-combat-patrol",
+            "manifestingModelSide": "friendly",
+            "requiresSuccessfulManifestation": true,
+            "baseWarpChargeMinimum": 7,
+            "objectiveRangeAt": "manifestation",
+            "objectiveMustBeWithinManifestingModelRange": true,
+            "objectivePreviouslyBoundByScoringArmy": false,
+            "bindingLimit": {
+              "count": 1,
+              "period": "turn",
+              "scope": "army"
+            },
+            "effects": {
+              "resolveRitual": false,
+              "bindObjectiveFor": "scoring-army"
+            }
+          },
+          "windows": [
+            {
+              "at": "ritual-manifestation",
+              "turn": "event",
+              "rounds": {
+                "start": 2,
+                "end": 5
+              }
+            }
+          ],
+          "mode": null,
+          "exclusiveGroup": null,
+          "packCaps": {
+            "perBattleRound": 15,
+            "perBattle": 45
+          }
+        }
+      }
+    }
+  }
+}

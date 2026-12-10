@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.soulforged-warpack.feeding-frenzy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Soulforged Warpack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.soulforged-warpack"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit (not a **MONSTER** or **VEHICLE** unit) is picked to make a [fall-back move](vsdata:core-rule/fall-back).",
+      "target": "A **HERETIC ASTARTES DAEMON VEHICLE** or **VASHTORR THE ARKIFANE** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of that unit.",
+      "effect": "Whenever an enemy unit (not a **MONSTER** or **VEHICLE** unit) in Engagement Range of the unit makes a fall-back move in the rest of the phase, every model in that enemy unit takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each test for a [battle-shocked](vsdata:core-rule/battle-shock) enemy unit."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit (not a **MONSTER** or **VEHICLE** unit) is picked to make a [fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** A **HERETIC ASTARTES DAEMON VEHICLE** or **VASHTORR THE ARKIFANE** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of that unit.\n\n**Effect:** Whenever an enemy unit (not a **MONSTER** or **VEHICLE** unit) in Engagement Range of the unit makes a fall-back move in the rest of the phase, every model in that enemy unit takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each test for a [battle-shocked](vsdata:core-rule/battle-shock) enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "HERETIC ASTARTES",
+                  "DAEMON",
+                  "VEHICLE"
+                ]
+              },
+              {
+                "keywords": [
+                  "VASHTORR THE ARKIFANE"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Soulforged Warpack",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-selected-to-fall-back"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              [
+                "HERETIC ASTARTES",
+                "DAEMON",
+                "VEHICLE"
+              ],
+              [
+                "VASHTORR THE ARKIFANE"
+              ]
+            ],
+            "withinEngagementRangeOf": "triggering-enemy-unit",
+            "triggerExcludes": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "when": "enemy-unit-within-engagement-range-falls-back",
+              "enemyKeywordsNone": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "forcedTest": "Desperate Escape",
+              "allModels": true
+            },
+            {
+              "condition": "that-enemy-unit-battle-shocked",
+              "testModifier": -1
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

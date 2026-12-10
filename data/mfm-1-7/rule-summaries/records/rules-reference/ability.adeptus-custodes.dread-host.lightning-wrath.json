@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.dread-host.lightning-wrath",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Dread Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.dread-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS CUSTODES** units is picked to [pile in](vsdata:core-rule/pile-in-move).",
+      "target": "That **ADEPTUS CUSTODES** unit.",
+      "effect": "That pile-in move can be up to D3+3\"."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS CUSTODES** units is picked to [pile in](vsdata:core-rule/pile-in-move).\n\n**Target:** That **ADEPTUS CUSTODES** unit.\n\n**Effect:** That pile-in move can be up to D3+3\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Dread Host",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "a friendly unit is selected to make a pile-in move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "is": "the unit making that pile-in move"
+          },
+          "effects": [
+            {
+              "pileInMaxDistance": "D3+3",
+              "unit": "inches"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

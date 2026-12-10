@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.traitoris-lance.pterrorshades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Traitoris Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.traitoris-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "Any phase, after one of your opponent's units fails its [Battle-shock test](vsdata:core-rule/battle-shock).",
+      "target": "A **CHAOS KNIGHTS** unit of yours up to 12\" from that enemy unit.",
+      "effect": "Roll 6D6. Every 4+ inflicts a [mortal wound](vsdata:core-rule/mortal-wounds) on the enemy unit and lets a model of your unit regain a lost wound.",
+      "restrictions": "Once per battle round."
+    },
+    "summary": "**When:** Any phase, after one of your opponent's units fails its [Battle-shock test](vsdata:core-rule/battle-shock).\n\n**Target:** A **CHAOS KNIGHTS** unit of yours up to 12\" from that enemy unit.\n\n**Effect:** Roll 6D6. Every 4+ inflicts a [mortal wound](vsdata:core-rule/mortal-wounds) on the enemy unit and lets a model of your unit regain a lost wound.\n\n**Restrictions:** Once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS"
+            ],
+            "more": true
+          }
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Traitoris Lance",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "timing": "after-enemy-fails-battle-shock-test"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "CHAOS KNIGHTS"
+            ],
+            "withinInchesOfEnemyUnit": 12
+          },
+          "effects": [
+            {
+              "kind": "roll-dice",
+              "dice": 6,
+              "die": "D6",
+              "success": "4+",
+              "perSuccess": {
+                "enemyMortalWounds": 1,
+                "oneFriendlyModelRegainsWoundsUpTo": 1
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "usesPerBattleRound": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

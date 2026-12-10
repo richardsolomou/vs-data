@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.mechanised-assault.swift-interception",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mechanised Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.mechanised-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back).",
+      "target": "A **TRANSPORT** unit of yours, other than an **AIRCRAFT** or **TITANIC** unit, that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit and is up to 8\" from that enemy unit.",
+      "effect": "The unit can move up to 6\" in a [normal move](vsdata:core-rule/normal-move)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** A **TRANSPORT** unit of yours, other than an **AIRCRAFT** or **TITANIC** unit, that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit and is up to 8\" from that enemy unit.\n\n**Effect:** The unit can move up to 6\" in a [normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TRANSPORT"
+            ],
+            "excludedKeywords": [
+              "AIRCRAFT",
+              "TITANIC"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Mechanised Assault",
+          "when": {
+            "turn": "opponent",
+            "phase": "movement",
+            "moment": "just-after-enemy-unit-ends-normal-advance-or-fall-back-move"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "TRANSPORT"
+            ],
+            "excludesKeywords": [
+              "AIRCRAFT",
+              "TITANIC"
+            ],
+            "withinInchesOfThatEnemy": 8,
+            "notWithinEngagementRange": true
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": 6,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

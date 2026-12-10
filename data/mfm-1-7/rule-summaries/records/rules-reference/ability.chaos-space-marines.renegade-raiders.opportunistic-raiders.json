@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.renegade-raiders.opportunistic-raiders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Renegade Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.renegade-raiders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **HERETIC ASTARTES** unit of yours, if it was **eligible to fight** in the phase.",
+      "effect": "If the unit is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, it can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\", or at most 12\" for a **MOUNTED** unit. Otherwise, it can carry out a [fall-back move](vsdata:core-rule/fall-back). If the unit [disembarked](vsdata:core-rule/disembarking) this turn from a **TRANSPORT**, it cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** as that move ends."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **HERETIC ASTARTES** unit of yours, if it was **eligible to fight** in the phase.\n\n**Effect:** If the unit is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, it can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\", or at most 12\" for a **MOUNTED** unit. Otherwise, it can carry out a [fall-back move](vsdata:core-rule/fall-back). If the unit [disembarked](vsdata:core-rule/disembarking) this turn from a **TRANSPORT**, it cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** as that move ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Renegade Raiders",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "end-of-phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "wasEligibleToFightThisPhase": true
+          },
+          "effects": [
+            {
+              "condition": "not-within-engagement-range",
+              "normalMoveInches": 6,
+              "mountedNormalMoveInches": 12
+            },
+            {
+              "condition": "within-engagement-range",
+              "fallBackMove": true
+            },
+            {
+              "restriction": "cannot-embark-at-end-of-move-if-disembarked-this-turn"
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

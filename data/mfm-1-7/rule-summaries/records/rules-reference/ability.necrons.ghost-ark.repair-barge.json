@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.ghost-ark.repair-barge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ghost Ark",
+    "summary": "Once per turn, after an enemy unit has made its attacks, you can pick a **NECRON WARRIORS** unit of yours up to 3\" from this model that lost wounds to those attacks: its [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols) activate. Each **NECRON WARRIORS** unit can be picked by this ability only once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "Ghost Ark model",
+          "optional": true,
+          "trigger": "just after an enemy unit's attacks, if a friendly NECRON WARRIORS unit within 3 inches lost a wound to them",
+          "limit": {
+            "uses": 1,
+            "per": "turn"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keyword": "NECRON WARRIORS",
+            "withinInches": 3,
+            "from": "Ghost Ark model"
+          },
+          "effect": {
+            "type": "activate-army-rule",
+            "name": "Reanimation Protocols"
+          },
+          "targetLimit": {
+            "uses": 1,
+            "per": "turn",
+            "scope": "receiving unit"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "titan-legions.warbringer-nemesis-titan.titanic-fire-support",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Warbringer Nemesis Titan",
+    "summary": "After this model finishes shooting in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit hit by any of those attacks. Whenever an **IMPERIUM** model of yours attacks that unit and scores a **[Critical Wound](vsdata:core-rule/wound-rolls)**, that attack's AP improves by 1, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "IMPERIUM"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "IMPERIUM"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "critical-wound",
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "critical-wound",
+                      "modelKeywords": [
+                        "IMPERIUM"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMPERIUM"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "condition": "critical-wound",
+                      "modelKeywords": [
+                        "IMPERIUM"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "everyModelHas": "IMPERIUM"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 1
+              },
+              {
+                "ask": {
+                  "unitHas": "IMPERIUM"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 2
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 1,
+            "aura.one.unknown": 2,
+            "aura.many.known": 1,
+            "aura.many.unknown": 2,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 2,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 2,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 2,
+            "army.one.known": 1,
+            "army.one.unknown": 2,
+            "army.many.known": 1,
+            "army.many.unknown": 2
+          }
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "timing": "after-this-model-shoots-in-own-shooting-phase",
+          "selection": {
+            "side": "enemy",
+            "entity": "unit",
+            "count": 1,
+            "minimumHitsFromThisModel": 1,
+            "optional": false
+          },
+          "duration": "through-end-of-own-shooting-phase",
+          "effect": {
+            "actor": "friendly-model",
+            "keyword": "Imperium",
+            "trigger": "critical-wound-of-attack-targeting-selected-unit",
+            "characteristic": "armour-penetration",
+            "improveBy": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

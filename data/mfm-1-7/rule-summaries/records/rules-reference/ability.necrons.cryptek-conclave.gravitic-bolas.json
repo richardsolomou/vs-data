@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cryptek-conclave.gravitic-bolas",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Cryptek Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cryptek-conclave"
+    },
+    "summary": "Bearer: a **CRYPTEK** model.\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), once the bearer has shot, pick an enemy unit, other than a **TITANIC** unit, that any of those attacks hit. That unit is pinned until your next turn: it gets -2 M and -2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CRYPTEK"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Cryptek Conclave",
+          "effects": [
+            {
+              "kind": "apply-state",
+              "state": "pinned",
+              "trigger": {
+                "phase": "shooting",
+                "turn": "own",
+                "event": "after-bearer-has-shot"
+              },
+              "on": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "hit-by-bearer-attacks",
+                "excludeKeywords": [
+                  "TITANIC"
+                ]
+              },
+              "duration": "start-of-your-next-turn",
+              "stateEffects": {
+                "moveModifier": -2,
+                "chargeRollModifier": -2,
+                "magnitude": 2
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

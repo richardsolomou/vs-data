@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.explorator-maniple.priority-reclamation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Explorator Maniple",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.explorator-maniple"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), before one of your **ADEPTUS MECHANICUS** units Consolidates.",
+      "target": "That **ADEPTUS MECHANICUS** unit.",
+      "effect": "The unit's models can make [Consolidation moves](vsdata:core-rule/consolidation-move) of as much as 6\" rather than 3\", for the rest of the phase. They can do so only if the unit ends those moves in range of an Acquisition objective marker of yours.",
+      "restrictions": "The unit cannot be targeted while any enemy unit is within 3\" of it."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), before one of your **ADEPTUS MECHANICUS** units Consolidates.\n\n**Target:** That **ADEPTUS MECHANICUS** unit.\n\n**Effect:** The unit's models can make [Consolidation moves](vsdata:core-rule/consolidation-move) of as much as 6\" rather than 3\", for the rest of the phase. They can do so only if the unit ends those moves in range of an Acquisition objective marker of yours.\n\n**Restrictions:** The unit cannot be targeted while any enemy unit is within 3\" of it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS MECHANICUS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "event": "before-selected-unit-consolidates"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "ADEPTUS MECHANICUS"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "replace-movement-cap",
+              "move": "consolidate",
+              "normalInches": 3,
+              "maximumInches": 6,
+              "optional": true,
+              "finish": {
+                "subject": "selected-unit",
+                "inRangeOf": "your-acquisition-objective-marker"
+              }
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": {
+            "ineligibleWithinInchesOfEnemyUnit": 3
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

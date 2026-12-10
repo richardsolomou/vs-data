@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.ritual-of-regeneration.eruption-of-vitality",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ritual of Regeneration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.ritual-of-regeneration"
+    },
+    "summary": "Bearer: an **INFANTRY THOUSAND SONS PSYKER** or **MOUNTED THOUSAND SONS PSYKER** model.\n\nOnce per battle, for your whole army, when the bearer is **destroyed**, roll a D6 as the phase ends. On a 2+, set the bearer up on the battlefield again, **unengaged** and as near as it can be to the spot where it was **destroyed**. It forms a unit of its own, outside any **attached** unit, whose **starting strength** is 1, and it has 3 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "PSYKER"
+                ],
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              },
+              {
+                "keywords": [
+                  "MOUNTED",
+                  "PSYKER"
+                ],
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Ritual of Regeneration",
+          "effects": [
+            {
+              "kind": "return-to-play",
+              "usage": "once-per-battle-per-army",
+              "trigger": "bearer-destroyed",
+              "timing": "end-of-phase",
+              "roll": "D6",
+              "success": "2+",
+              "setUp": {
+                "unengaged": true,
+                "asCloseAsPossibleToWhereDestroyed": true
+              },
+              "notPartOfAttachedUnit": true,
+              "startingStrength": 1,
+              "woundsRemaining": 3
+            }
+          ]
+        }
+      }
+    }
+  }
+}

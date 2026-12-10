@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.punishment.o1-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "primary",
+    "vp": 5,
+    "summary": "A **condemned** enemy unit has left the battlefield during this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "cumulative": false,
+          "mutuallyExclusive": false,
+          "rounds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "any",
+              "rounds": {
+                "from": 1,
+                "to": 5
+              }
+            }
+          ],
+          "mode": null,
+          "count": "once",
+          "exclusiveGroup": null,
+          "exclusivePolicy": null,
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45
+          },
+          "criterion": {
+            "type": "happened",
+            "parameters": {
+              "event": "left-battlefield",
+              "object": {
+                "owner": "enemy",
+                "kind": "unit",
+                "designated": "condemned"
+              },
+              "window": "turn",
+              "count": {
+                "min": 1
+              },
+              "designationSource": {
+                "kind": "same-card-text",
+                "term": "condemned"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

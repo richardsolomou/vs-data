@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "move-units-step",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "32",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=32"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "09. Movement Phase",
+    "ruleNumber": "09.02",
+    "order": 132,
+    "anchor": "09.02",
+    "summary": "The active player moves units 1 at a time until each has been **selected to move** and has finished. For each unit:\n\n1. Pick a friendly unit not yet selected to move in this phase; it can be in **strategic reserves**, on the battlefield or embarked in a **TRANSPORT**.\n2. Choose a move type it is eligible for and resolve it: **[Remain stationary](vsdata:core-rule/remain-stationary)**, **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)**, **[Fall-back move](vsdata:core-rule/fall-back)**, **[Disembark move](vsdata:core-rule/disembark-move)**, **[Ingress move](vsdata:core-rule/ingress-move)** or one from another rule.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "32",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=32"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "phase-step",
+          "section": [
+            9,
+            2
+          ],
+          "phase": "movement",
+          "actor": "active-player",
+          "loop": {
+            "unitsAtATime": 1,
+            "until": "all-own-units-selected-to-move-and-moves-ended"
+          },
+          "subSteps": [
+            {
+              "order": 1,
+              "name": "Select Unit",
+              "select": {
+                "count": 1,
+                "side": "friendly",
+                "notAlready": "selected-to-move-this-phase",
+                "locations": [
+                  "battlefield",
+                  "strategic-reserves",
+                  "embarked-within-transport"
+                ]
+              }
+            },
+            {
+              "order": 2,
+              "name": "Select Move Type",
+              "choose": 1,
+              "constraint": "unit-eligible",
+              "then": "resolve"
+            }
+          ],
+          "moveTypes": {
+            "listed": [
+              {
+                "name": "Remain stationary",
+                "section": [
+                  9,
+                  4
+                ]
+              },
+              {
+                "name": "Normal move",
+                "section": [
+                  9,
+                  5
+                ]
+              },
+              {
+                "name": "Advance move",
+                "section": [
+                  9,
+                  6
+                ]
+              },
+              {
+                "name": "Fall-back move",
+                "section": [
+                  9,
+                  7
+                ]
+              },
+              {
+                "name": "Disembark move",
+                "section": [
+                  18,
+                  4
+                ]
+              },
+              {
+                "name": "Ingress move",
+                "section": [
+                  20,
+                  4
+                ]
+              }
+            ],
+            "exhaustive": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "aircraft-movement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "23. Aircraft",
+    "ruleNumber": "23.02",
+    "order": 253,
+    "anchor": "23.02",
+    "summary": "**AIRCRAFT** units can make only an **[Ingress move](vsdata:core-rule/ingress-move)**, no other type. Also:\n\n- When your opponent's turn ends, return each of your **AIRCRAFT** units on the battlefield to **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n- Models making any move can pass through **AIRCRAFT** models.\n- During a **[Pile-In](vsdata:core-rule/pile-in-move)**, [Consolidation](vsdata:core-rule/consolidation-move) or **[Surge move](vsdata:core-rule/surge-move)**, a unit that cannot **[FLY](vsdata:core-rule/flying-models)** ignores **AIRCRAFT** when picking enemy units and finding the closest one.\n- Being **[Engaged](vsdata:core-rule/engagement-range)** only with **AIRCRAFT** still lets a unit make a **[Normal move](vsdata:core-rule/normal-move)** or **[Advance move](vsdata:core-rule/advance-move)**, if it meets their other requirements.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "aircraft-movement",
+          "unitKeyword": "AIRCRAFT",
+          "eligibleMoveTypes": [
+            "ingress"
+          ],
+          "returnToReserves": {
+            "moment": "end-of-opponent-turn",
+            "subject": "all-your-aircraft-units-on-battlefield",
+            "destination": "strategic-reserves"
+          },
+          "pathException": {
+            "moving": "models-making-any-type-of-move",
+            "mayPassThrough": "aircraft-models"
+          },
+          "aircraftExclusion": {
+            "appliesTo": [
+              "enemy-unit-selection",
+              "closest-enemy-unit"
+            ],
+            "override": "unit-can-FLY-during-move",
+            "movementTypes": [
+              "pile-in",
+              "consolidation",
+              "surge"
+            ]
+          },
+          "eligibilityException": {
+            "condition": "engaged-only-with-aircraft-units",
+            "doesNotBlock": [
+              "normal",
+              "advance"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

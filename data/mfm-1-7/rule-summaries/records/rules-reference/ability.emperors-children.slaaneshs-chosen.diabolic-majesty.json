@@ -1,0 +1,147 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.slaaneshs-chosen.diabolic-majesty",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Slaanesh’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.slaaneshs-chosen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **EMPEROR’S CHILDREN CHARACTER** units becomes the Favoured Champions of your army.",
+      "target": "That same **EMPEROR’S CHILDREN** unit.",
+      "effect": "Enemy units up to 6\" from the unit each make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it.",
+      "restrictions": "Once per battle round."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **EMPEROR’S CHILDREN CHARACTER** units becomes the Favoured Champions of your army.\n\n**Target:** That same **EMPEROR’S CHILDREN** unit.\n\n**Effect:** Enemy units up to 6\" from the unit each make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it.\n\n**Restrictions:** Once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Slaanesh’s Chosen",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "shooting",
+              "fight"
+            ],
+            "timing": "after-unit-becomes-favoured-champions"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR’S CHILDREN",
+              "CHARACTER"
+            ],
+            "is_unit": "new-favoured-champions"
+          },
+          "effects": [
+            {
+              "kind": "force-battle-shock-test",
+              "targets": "each-enemy-unit-within-inches",
+              "withinInches": 6,
+              "resultModifier": {
+                "operation": "subtract",
+                "value": 1
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "usesPerBattleRound": 1
+            }
+          ],
+          "shootingPhaseTurn": "own"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

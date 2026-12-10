@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.exalted-sorcerer.rebind-rubricae",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Exalted Sorcerer",
+    "summary": "While this model leads a unit, in [your Command phase](vsdata:core-rule/command-phase) you can roll a D6 for that unit. On a 1, it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds). A 2-5 lets a destroyed Bodyguard model of the unit come back to it, and a 6 lets up to 2 of its destroyed Bodyguard models come back.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "source": "this-model",
+          "condition": "leading",
+          "activation": {
+            "turn": "own",
+            "phase": "command",
+            "optional": true
+          },
+          "die": "D6",
+          "branches": [
+            {
+              "result": 1,
+              "recipient": "led-unit",
+              "effect": {
+                "mortalWounds": "D3"
+              }
+            },
+            {
+              "min": 2,
+              "max": 5,
+              "recipient": "led-unit",
+              "effect": {
+                "returnDestroyedBodyguardModelsUpTo": 1
+              }
+            },
+            {
+              "result": 6,
+              "recipient": "led-unit",
+              "effect": {
+                "returnDestroyedBodyguardModelsUpTo": 2
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "secured-objectives",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "14. Objectives",
+    "ruleNumber": "14.03",
+    "order": 191,
+    "anchor": "14.03",
+    "summary": "Some rules let a player secure an **objective**. The securing player keeps control even without any units in range. That protection ends if the opponent has a higher **[Level of Control](vsdata:core-rule/level-of-control)** there when a phase ends. A tie leaves the securing player in control.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "objective-control-rule",
+          "grantedBy": "other rules",
+          "coreGrantsSecuring": false,
+          "whileSecured": {
+            "controlledBy": "the securing player",
+            "unitsInRangeRequired": false
+          },
+          "release": {
+            "when": "end of a phase",
+            "condition": "opponent's level of control over the objective is greater than the securing player's",
+            "comparison": "strictly greater",
+            "endOfTurnNamed": false,
+            "opponentGainsControl": "not printed",
+            "securedStatusEndsWording": false
+          },
+          "tie": {
+            "explicit": true,
+            "result": "the securing player keeps control",
+            "basis": [
+              "14.02 tie clause excepts secured objectives",
+              "14.03 release needs a greater level, not an equal one"
+            ]
+          },
+          "whoCanSecure": {
+            "printed": false,
+            "bothPlayersPrinted": false
+          },
+          "example": {
+            "page": 11,
+            "trigger": "end of its owner's Command phase",
+            "condition": "its unit controls the objective",
+            "effect": "objective secured by that army"
+          },
+          "sidePanel": {
+            "page": 52,
+            "topic": "abilities triggered on controlling versus securing an objective",
+            "readWith": "14.02"
+          },
+          "diagram": {
+            "page": 53,
+            "heading": "Controlling a terrain objective",
+            "showsSecuring": false,
+            "gdcRecord": "14.03",
+            "printedCode": null,
+            "priorBatchReadWith": "14.02"
+          },
+          "faq": "silent",
+          "crossChecks": {
+            "tiesOnSecuredObjectives": {
+              "settled": true,
+              "how": "explicit, by the 14.02 tie exception read with the 14.03 strictly-greater release",
+              "printedTieWordsIn1403": false
+            },
+            "modelPartlyInTerrainArea": {
+              "settled": false,
+              "explicit": {
+                "terrainObjectiveRange": "a model is in range while within the terrain area (14.02)",
+                "noModelTestPrinted": true,
+                "noWhollyWithinAreaDefinitionPrinted": true,
+                "noFrameAreaRulePrinted": true,
+                "frameMeasuring": "closest point on the model whenever a rule refers to its position relative to anything else (17.02)",
+                "defaultMeasuring": "closest part of the model's base (01.04)"
+              },
+              "diagramInference": {
+                "page": 53,
+                "partlyWithinCounts": "inferred from 'within' (OC 3 vehicle) beside 'wholly within' (OC 2 vehicle), both summed into blue's 5",
+                "namesBasePartOrFrame": false
+              },
+              "readingNotPrinted": "a FRAME model's closest point inside the area would make it within; applying 17.02 to an area is a reading",
+              "gdcOnly": {
+                "record": "01.04",
+                "sentences": [
+                  5,
+                  8,
+                  9
+                ],
+                "within": "any part of the base within the distance",
+                "frameWhollyWithin": "every part of the model",
+                "whollyWithinTerrainArea": "no part of the base outside the area's footprint",
+                "adopted": false
+              },
+              "faq": "silent"
+            },
+            "levelOfControlTiming": {
+              "settled": false,
+              "explicit": {
+                "controlChecked": [
+                  "end of each phase",
+                  "end of each turn"
+                ],
+                "securedReleaseChecked": [
+                  "end of a phase"
+                ],
+                "printedOrderingAgainstOtherEndRules": false,
+                "printedSequencingRule": false
+              },
+              "gdcOnly": [
+                {
+                  "record": "14.02",
+                  "sentence": 4,
+                  "effect": "control is determined first, before other end-of-phase or end-of-turn rules"
+                },
+                {
+                  "record": "01.03",
+                  "sentences": "5-21",
+                  "effect": "general sequencing of simultaneous rules (from the earlier visibility batch)"
+                }
+              ],
+              "openCase": "the page 11 example secures at the end of the Command phase on a control test; whether that test sees control determined in the same end step is not printed",
+              "faq": "silent"
+            }
+          },
+          "gdc": {
+            "differsFromPrint": true,
+            "carriesP53Diagram": true,
+            "prefixWords": 2,
+            "adopted": false
+          }
+        }
+      }
+    }
+  }
+}

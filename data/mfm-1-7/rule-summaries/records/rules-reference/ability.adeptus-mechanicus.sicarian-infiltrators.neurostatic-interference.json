@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.sicarian-infiltrators.neurostatic-interference",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sicarian Infiltrators",
+    "summary": "**Aura (6\")**: enemy units in range get -1 to their [Battle-shock tests](vsdata:core-rule/battle-shock) and [Leadership tests](vsdata:core-rule/leadership-rolls), or -2 instead while this unit is up to 6\" from an **ADEPTUS MECHANICUS BATTLELINE** unit of yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "datasheet": "Sicarian Infiltrators",
+            "aura": true,
+            "select": {
+              "side": "enemy",
+              "scope": "unit",
+              "withinInches": 6,
+              "of": "this-unit"
+            },
+            "rolls": [
+              "battle-shock-test",
+              "leadership-test"
+            ],
+            "delta": -1,
+            "replacement": {
+              "delta": -2,
+              "condition": {
+                "thisUnitWithinInchesOf": 6,
+                "friendlyUnits": {
+                  "keywordsAll": [
+                    "ADEPTUS MECHANICUS",
+                    "BATTLELINE"
+                  ],
+                  "atLeast": 1
+                }
+              },
+              "amount": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

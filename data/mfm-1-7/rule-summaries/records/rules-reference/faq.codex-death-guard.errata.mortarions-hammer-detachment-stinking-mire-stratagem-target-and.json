@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-death-guard.errata.mortarions-hammer-detachment-stinking-mire-stratagem-target-and",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Death Guard",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "death-guard.mortarions-hammer.stinking-mire"
+      }
+    ],
+    "summary": "[Stinking Mire](vsdata:ability/death-guard.mortarions-hammer.stinking-mire) targets one **unengaged** friendly **DEATH GUARD VEHICLE** unit. Pick one enemy it can see up to 12″ away. When that enemy declares a charge, subtract one from its **Charge roll**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bea998ab-1d96-4abd-8634-0916bdda4971",
+            "typedMechanics": {
+              "sections": [
+                "target",
+                "effect"
+              ],
+              "target": {
+                "owner": "self",
+                "count": 1,
+                "allOf": [
+                  "DEATH GUARD",
+                  "VEHICLE"
+                ],
+                "state": "unengaged"
+              },
+              "effect": {
+                "pickEnemy": {
+                  "count": 1,
+                  "visibleFrom": "friendly-target",
+                  "maximumDistanceInches": 12
+                },
+                "chargeRollModifier": {
+                  "when": "affected-enemy-declares-charge",
+                  "amount": -1
+                }
+              },
+              "targetQid": "ability:death-guard.mortarions-hammer.stinking-mire",
+              "kind": "replace-stratagem-fields"
+            },
+            "statedValues": [
+              {
+                "kind": "enemy-selection-cap-inches",
+                "value": 12
+              },
+              {
+                "kind": "charge-roll-modifier",
+                "value": -1
+              }
+            ],
+            "scopedTargets": [
+              {
+                "targetQid": "ability:death-guard.mortarions-hammer.stinking-mire",
+                "catalogueUuid": "d6edd874-f86a-5e19-868d-0c01765bfb57",
+                "publisherUuid": "f2095391-ac28-4945-93a1-bfb187acea7f",
+                "scope": "heading-plus-detachment"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

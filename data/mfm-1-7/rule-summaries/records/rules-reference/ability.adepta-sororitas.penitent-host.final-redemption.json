@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.penitent-host.final-redemption",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Penitent Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.penitent-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "A **PENITENT** unit of yours, **destroyed** just now while one of your controlled [objective markers](vsdata:core-rule/objectives) had it in range. The Stratagem can target it even though it was destroyed.",
+      "effect": "That objective marker stays under your control until, as a phase ends, your opponent has a higher **Level of Control** over it than you."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** A **PENITENT** unit of yours, **destroyed** just now while one of your controlled [objective markers](vsdata:core-rule/objectives) had it in range. The Stratagem can target it even though it was destroyed.\n\n**Effect:** That objective marker stays under your control until, as a phase ends, your opponent has a higher **Level of Control** over it than you.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PENITENT"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "detachment": "Penitent Host",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-penitent-unit-just-destroyed-in-range-of-controlled-objective"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "PENITENT"
+            ],
+            "condition": "just-destroyed-within-range-of-objective-you-controlled",
+            "targetableWhileDestroyed": true
+          },
+          "effects": [
+            {
+              "kind": "sticky-objective",
+              "objective": "that-objective-marker",
+              "endsWhen": "end-of-a-phase-where-opponent-level-of-control-exceeds-yours"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

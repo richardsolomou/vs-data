@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.guardian-battlehost.vauls-vengeance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Guardian Battlehost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.guardian-battlehost"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **DIRE AVENGERS** or **GUARDIANS** units is **destroyed** by an enemy unit.",
+      "target": "A **WAR WALKERS** unit of yours.",
+      "effect": "After that enemy unit finishes its attacks, the unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but only at that enemy unit, and provided that enemy unit is an eligible target.",
+      "restrictions": "This Stratagem can be used only once per battle round."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **DIRE AVENGERS** or **GUARDIANS** units is **destroyed** by an enemy unit.\n\n**Target:** A **WAR WALKERS** unit of yours.\n\n**Effect:** After that enemy unit finishes its attacks, the unit can shoot as though in [your Shooting phase](vsdata:core-rule/shooting-phase), but only at that enemy unit, and provided that enemy unit is an eligible target.\n\n**Restrictions:** This Stratagem can be used only once per battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle-round",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WAR WALKERS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Guardian Battlehost",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "shooting"
+            },
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "just after an enemy unit destroys a friendly DIRE AVENGERS or GUARDIANS unit",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "WAR WALKERS"
+            ]
+          },
+          "effects": [
+            {
+              "after": "that enemy unit has resolved all its attacks",
+              "shootAsIfOwnShootingPhase": true,
+              "targetsLimitedTo": "that enemy unit, if it is an eligible target"
+            }
+          ],
+          "limit": {
+            "times": 1,
+            "per": "battle round"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

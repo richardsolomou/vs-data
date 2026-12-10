@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.heroic-intervention",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.",
+      "target": "An **[unengaged](vsdata:core-rule/engagement-range)** unit of yours up to 12\" from any enemy unit. A **VEHICLE** unit qualifies only if it is also a **CHARACTER** or **WALKER** unit.",
+      "effect": "The unit **resolves a charge**. Before it makes its **[charge roll](vsdata:core-rule/charge-step)**, you must pick one of these modes:\n\n- **Leap to Defend**: as **charge targets**, it can pick only enemy units that have made a **[charge move](vsdata:core-rule/charge-move)** in the phase and that its **maximum distance** reaches.\n- **Into the Fray**: a charge roll above 6 after modifiers counts as 6, and as charge targets it can pick any enemy units up to 6\" from it that its maximum distance reaches."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.\n\n**Target:** An **[unengaged](vsdata:core-rule/engagement-range)** unit of yours up to 12\" from any enemy unit. A **VEHICLE** unit qualifies only if it is also a **CHARACTER** or **WALKER** unit.\n\n**Effect:** The unit **resolves a charge**. Before it makes its **[charge roll](vsdata:core-rule/charge-step)**, you must pick one of these modes:\n\n- **Leap to Defend**: as **charge targets**, it can pick only enemy units that have made a **[charge move](vsdata:core-rule/charge-move)** in the phase and that its **maximum distance** reaches.\n- **Into the Fray**: a charge roll above 6 after modifiers counts as 6, and as charge targets it can pick any enemy units up to 6\" from it that its maximum distance reaches.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          },
+          "extraCp": {
+            "cp": 1
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ],
+        "detail": {
+          "kind": "core-stratagem",
+          "name": "Heroic Intervention",
+          "ruleNumber": "15.11",
+          "when": {
+            "turn": "opponents",
+            "phase": "charge",
+            "point": "end"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "unengaged": true,
+            "withinEnemyUnitInches": 12,
+            "vehicleRequiresAny": [
+              "CHARACTER",
+              "WALKER"
+            ]
+          },
+          "effect": {
+            "action": "resolve-charge",
+            "coreRulesRef": "11.02",
+            "chooseExactlyOneMode": true,
+            "commitModeAt": "cp-payment",
+            "modeChosenBefore": "charge-roll",
+            "modes": [
+              {
+                "name": "Leap to Defend",
+                "requiresEnemyChargeMoveThisPhase": true,
+                "withinChargeMaximum": true,
+                "originalCp": 1
+              },
+              {
+                "name": "Into the Fray",
+                "requiresEnemyChargeMoveThisPhase": false,
+                "withinChargeMaximum": true,
+                "withinTargetingInches": 6,
+                "capModifiedRoll": 6,
+                "additionalCp": 1,
+                "originalCp": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

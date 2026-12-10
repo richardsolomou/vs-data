@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.the-shadow-of-chaos",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **LEGIONES DAEMONICA** as your [Army Faction](vsdata:core-rule/select-army-faction), these parts of the battlefield lie in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos):\n\n- your deployment zone, always\n- No Man's Land, for the rest of any phase that begins with you controlling half or more of the [objective markers](vsdata:core-rule/objectives) there\n- the deployment zone of your opponent, for the rest of any phase that begins with you controlling half or more of the objective markers there\n\n**DAEMONIC MANIFESTATION**: whenever a **LEGIONES DAEMONICA** unit of yours in your army's Shadow of Chaos rolls for [Battle-shock](vsdata:core-rule/battle-shock), the roll gets +1. If it passes, one of the unit's models **heals** D3 wounds; for a **BATTLELINE** unit, as many as D3 **destroyed** models, not **CHARACTER** models, can return to it instead.\n\n**DAEMONIC TERROR**: whenever an enemy unit tests for Battle-shock while in your army's Shadow of Chaos, or while up to 6\" from any of your **BLOODTHIRSTER**, **SKARBRAND**, **LORD OF CHANGE**, **KAIROS FATEWEAVER**, **GREAT UNCLEAN ONE**, **ROTIGUS**, **KEEPER OF SECRETS** or **SHALAXI HELBANE** units, the test gets -1, and if it fails, the enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          }
+        ],
+        "detail": {
+          "kind": "region-state-and-test-effects",
+          "armyFaction": "LEGIONES DAEMONICA",
+          "region": {
+            "basis": "friendly-deployment-zone",
+            "basisDuration": "battle",
+            "extensions": [
+              "no-mans-land",
+              "enemy-deployment-zone"
+            ],
+            "evaluated": "each-phase-start",
+            "separateTests": true,
+            "controlledObjectiveShareMin": 0.5,
+            "duration": "phase"
+          },
+          "manifestation": {
+            "recipient": {
+              "owner": "friendly",
+              "keyword": "LEGIONES DAEMONICA",
+              "inShadow": true
+            },
+            "event": "battle-shock-test",
+            "rollModifier": 1,
+            "onPass": {
+              "heal": {
+                "modelCount": 1,
+                "fromRecipientUnit": true,
+                "wounds": "D3"
+              },
+              "alternative": {
+                "optional": true,
+                "keyword": "BATTLELINE",
+                "returnUpTo": "D3",
+                "excludeModelKeyword": "CHARACTER"
+              }
+            }
+          },
+          "terror": {
+            "recipient": "enemy-unit",
+            "event": "battle-shock-test",
+            "requireAny": [
+              "in-shadow",
+              {
+                "withinInches": 6,
+                "of": {
+                  "owner": "friendly",
+                  "keywordsAny": [
+                    "BLOODTHIRSTER",
+                    "GREAT UNCLEAN ONE",
+                    "KAIROS FATEWEAVER",
+                    "KEEPER OF SECRETS",
+                    "LORD OF CHANGE",
+                    "ROTIGUS",
+                    "SHALAXI HELBANE",
+                    "SKARBRAND"
+                  ]
+                }
+              }
+            ],
+            "rollModifier": -1,
+            "onFailure": {
+              "mortalWounds": "D3",
+              "recipient": "test-unit"
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

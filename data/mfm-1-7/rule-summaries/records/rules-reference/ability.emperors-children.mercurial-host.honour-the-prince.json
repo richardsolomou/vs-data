@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.mercurial-host.honour-the-prince",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mercurial Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.mercurial-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **EMPEROR’S CHILDREN INFANTRY** unit of yours that has not yet been **selected to move** in this phase.",
+      "effect": "If the unit makes an **[advance move](vsdata:core-rule/advance-move)** this phase, it skips its Advance roll, and its models get +6\" M instead, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **EMPEROR’S CHILDREN INFANTRY** unit of yours that has not yet been **selected to move** in this phase.\n\n**Effect:** If the unit makes an **[advance move](vsdata:core-rule/advance-move)** this phase, it skips its Advance roll, and its models get +6\" M instead, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Mercurial Host",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "during-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR’S CHILDREN",
+              "INFANTRY"
+            ],
+            "notYetSelectedToMoveThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "fixed-advance",
+              "noAdvanceRoll": true,
+              "moveBonusInches": 6,
+              "condition": "unit-advances",
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

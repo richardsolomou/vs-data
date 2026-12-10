@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.sanctus.creeping-shadow",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sanctus",
+    "summary": "If this model carries a **cult sniper rifle**, then during [your opponent's Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit finishes a move up to 8\" from this unit while this unit is **[unengaged](vsdata:core-rule/engagement-range)**, this unit can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Sanctus",
+          "condition": "equipped-with-cult-sniper-rifle",
+          "trigger": {
+            "phase": "movement",
+            "turn": "opponent",
+            "event": "enemy-unit-ended-move",
+            "withinInches": 8
+          },
+          "effects": [
+            {
+              "condition": "not-within-engagement-range",
+              "move": "normal",
+              "maxInches": 6,
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.scourges-with-heavy-weapons.airborne-evasion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Scourges with Heavy Weapons",
+    "summary": "During [your Shooting phase](vsdata:core-rule/shooting-phase), once this unit has shot, it can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\", provided it is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit. If it does, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            "trigger": "after-this-unit-has-shot",
+            "condition": "not-within-engagement-range",
+            "effects": [
+              {
+                "move": "normal",
+                "maxInches": 6,
+                "optional": true
+              },
+              {
+                "ifUsed": {
+                  "cannotDeclareCharge": true,
+                  "duration": "end-of-turn"
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

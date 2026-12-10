@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.regenerating-monstrosity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "summary": "Bearer: a **TYRANIDS** model, not a **MONSTERS** model.\n\nFeed the Swarm's [Regenerate](vsdata:ability/tyranids.assimilation-swarm.feed-the-swarm) can affect the bearer's unit up to 2 times per phase, rather than only once.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "MONSTER"
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "replace-usage-limit",
+              "target": "bearer-unit",
+              "action": "Regenerate",
+              "limit": 2,
+              "replaces": 1,
+              "window": "phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,764 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cryptek-conclave.microscarab-swarm",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cryptek Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cryptek-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "wargear",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "A **CRYPTEK INFANTRY** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "If the unit has **NECRON WARRIORS**, its models get a 5+ invulnerable save for the rest of the phase. If it has **IMMORTALS**, its models get a 4+ invulnerable save for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** A **CRYPTEK INFANTRY** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** If the unit has **NECRON WARRIORS**, its models get a 5+ invulnerable save for the rest of the phase. If it has **IMMORTALS**, its models get a 4+ invulnerable save for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CRYPTEK",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "invulnerableSave": {
+          "unresolved": "The text prints two different invulnerable saves, which one save block cannot hold."
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "CRYPTEK INFANTRY"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "NECRON WARRIORS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMMORTALS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "NECRON WARRIORS"
+                      ]
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMMORTALS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "NECRON WARRIORS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMMORTALS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "NECRON WARRIORS"
+                      ]
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMMORTALS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "NECRON WARRIORS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMMORTALS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "NECRON WARRIORS"
+                      ]
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "IMMORTALS"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "NECRON WARRIORS"
+                },
+                "yes": 1,
+                "no": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "IMMORTALS"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              },
+              {
+                "ask": {
+                  "unitHas": "IMMORTALS"
+                },
+                "yes": 5,
+                "no": 6
+              },
+              {
+                "reading": 2
+              },
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "NECRON WARRIORS"
+                },
+                "yes": 1,
+                "no": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "IMMORTALS"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 6
+              },
+              {
+                "ask": {
+                  "unitHas": "IMMORTALS"
+                },
+                "yes": 5,
+                "no": 6
+              },
+              {
+                "reading": 7
+              },
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "reading": 8
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "NECRON WARRIORS"
+                },
+                "yes": 1,
+                "no": 4
+              },
+              {
+                "ask": {
+                  "unitHas": "IMMORTALS"
+                },
+                "yes": 2,
+                "no": 3
+              },
+              {
+                "reading": 9
+              },
+              {
+                "reading": 10
+              },
+              {
+                "ask": {
+                  "unitHas": "IMMORTALS"
+                },
+                "yes": 5,
+                "no": 6
+              },
+              {
+                "reading": 11
+              },
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "reading": 12
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachment": "Cryptek Conclave",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "phase": "fight",
+              "turn": "either"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "CRYPTEK",
+              "INFANTRY"
+            ],
+            "condition": "selected-as-target-of-attacking-unit"
+          },
+          "effects": [
+            {
+              "kind": "invulnerable-save",
+              "value": "5+",
+              "condition": {
+                "unitKeywords": [
+                  "NECRON WARRIORS"
+                ]
+              }
+            },
+            {
+              "kind": "invulnerable-save",
+              "value": "4+",
+              "condition": {
+                "unitKeywords": [
+                  "IMMORTALS"
+                ]
+              }
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase",
+          "trigger": "after-enemy-unit-selects-targets"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

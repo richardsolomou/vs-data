@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.death-lords-chosen.warprot-talisman",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Death Lord’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.death-lords-chosen"
+    },
+    "summary": "Bearer: a **TERMINATOR** model.\n\nOnce per battle, as your opponent's turn ends, if no enemy units are in [Engagement Range](vsdata:core-rule/engagement-range) of the bearer's unit, you can take that unit off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TERMINATOR"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Death Lord’s Chosen",
+            "points": 30,
+            "eligibility": {
+              "keywordsAll": [
+                "TERMINATOR"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "to-strategic-reserves",
+                "usage": "once per battle",
+                "when": "end of your opponent's turn",
+                "optional": true,
+                "condition": "bearer's unit not within Engagement Range of any enemy unit"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

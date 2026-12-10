@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.persecution-prospect.adaptable-avarice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Persecution Prospect",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.persecution-prospect"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, as it begins, if your units have [Fortify Takeover](vsdata:ability/leagues-of-votann.prioritised-efficiency).",
+      "target": "A **LEAGUES OF VOTANN CHARACTER** unit of yours.",
+      "effect": "You can spend as many YP as you like on this use. After that, if you hold 6YP or fewer, your units get [Hostile Acquisition](vsdata:ability/leagues-of-votann.prioritised-efficiency) in place of Fortify Takeover until your next turn."
+    },
+    "summary": "**When:** Any phase, as it begins, if your units have [Fortify Takeover](vsdata:ability/leagues-of-votann.prioritised-efficiency).\n\n**Target:** A **LEAGUES OF VOTANN CHARACTER** unit of yours.\n\n**Effect:** You can spend as many YP as you like on this use. After that, if you hold 6YP or fewer, your units get [Hostile Acquisition](vsdata:ability/leagues-of-votann.prioritised-efficiency) in place of Fortify Takeover until your next turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEAGUES OF VOTANN",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Persecution Prospect",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "phase-start",
+            "requiredArmyMode": "fortify-takeover"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "LEAGUES OF VOTANN",
+              "CHARACTER"
+            ]
+          },
+          "effects": [
+            {
+              "action": "spend-yield-points",
+              "optional": true,
+              "amount": "any"
+            },
+            {
+              "action": "replace-army-mode",
+              "actor": "friendly-army",
+              "previous": "fortify-takeover",
+              "mode": "hostile-acquisition",
+              "condition": {
+                "event": "yield-points-spent-by-this-stratagem",
+                "remainingYieldPointsMaximum": 6
+              },
+              "expires": "start-of-next-friendly-turn"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "leagues-of-votann.prioritised-efficiency"
+          }
+        ]
+      }
+    }
+  }
+}

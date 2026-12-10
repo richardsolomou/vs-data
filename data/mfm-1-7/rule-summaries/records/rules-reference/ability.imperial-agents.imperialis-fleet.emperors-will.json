@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.imperialis-fleet.emperors-will",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Imperialis Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.imperialis-fleet"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **AGENTS OF THE IMPERIUM** unit of yours.",
+      "effect": "The unit can shoot even if it made an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** this turn. This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **AGENTS OF THE IMPERIUM** unit of yours.\n\n**Effect:** The unit can shoot even if it made an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)** this turn. This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "AGENTS OF THE IMPERIUM"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Imperialis Fleet",
+          "when": {
+            "turn": "own",
+            "phase": "movement"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "AGENTS OF THE IMPERIUM"
+            ]
+          },
+          "effects": [
+            {
+              "duration": "end-of-phase",
+              "eligibleToShootAfter": [
+                "Advanced",
+                "Fell Back"
+              ]
+            }
+          ],
+          "openQuestions": [
+            "The effect is written to last only until the end of the Movement phase, before the Shooting phase in which eligibility to shoot would matter."
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.kabalite-agonysts.prioritised-victim",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Drukhari Faction Pack: Version 1.2",
+    "page": "3",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=3"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kabalite Agonysts",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.kabalite-agonysts"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as a **BLADES FOR HIRE** or **KABAL** unit of yours targets a **CHARACTER** unit.",
+      "target": "That **BLADES FOR HIRE** or **KABAL** unit.",
+      "effect": "The unit's attacks against **CHARACTER** units can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) and 1s to [Wound](vsdata:core-rule/wound-rolls)."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as a **BLADES FOR HIRE** or **KABAL** unit of yours targets a **CHARACTER** unit.\n\n**Target:** That **BLADES FOR HIRE** or **KABAL** unit.\n\n**Effect:** The unit's attacks against **CHARACTER** units can re-roll 1s to [Hit](vsdata:core-rule/hit-rolls) and 1s to [Wound](vsdata:core-rule/wound-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Drukhari Faction Pack: Version 1.2",
+        "page": "3",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=3"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BLADES FOR HIRE"
+                ]
+              },
+              {
+                "keywords": [
+                  "KABAL"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "BLADES FOR HIRE"
+                ],
+                [
+                  "KABAL"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "CHARACTER"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "CHARACTER"
+                      ],
+                      "rolls": {
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "CHARACTER"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "CHARACTER"
+                      ],
+                      "rolls": {
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "CHARACTER"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones"
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "CHARACTER"
+                      ],
+                      "rolls": {
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "window": {
+            "phases": [
+              "Shooting phase",
+              "Fight phase"
+            ],
+            "turn": "yours in Shooting; either in Fight",
+            "timing": "as friendly attacker targets a CHARACTER"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "label": "KABAL or BLADES FOR HIRE",
+            "bindTo": "triggering attacker"
+          },
+          "effect": {
+            "type": "reroll permitted",
+            "expires": "end of phase",
+            "rolls": [
+              "Hit roll",
+              "Wound roll"
+            ],
+            "onlyNaturalResult": 1,
+            "appliesTo": "attacks targeting CHARACTER units"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.armoured-infantry.order-the-advance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Armoured Infantry",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.armoured-infantry"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "An **ASTRA MILITARUM OFFICER** unit of yours.",
+      "effect": "Pick one or more **ASTRA MILITARUM** units of yours up to 6\" from the unit. Those units can re-roll their [Advance rolls](vsdata:core-rule/advance-move) for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** An **ASTRA MILITARUM OFFICER** unit of yours.\n\n**Effect:** Pick one or more **ASTRA MILITARUM** units of yours up to 6\" from the unit. Those units can re-roll their [Advance rolls](vsdata:core-rule/advance-move) for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "OFFICER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Armoured Infantry",
+          "when": {
+            "turn": "own",
+            "phase": "movement",
+            "point": "start"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "OFFICER"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "friendly",
+                "minCount": 1,
+                "keywordsAll": [
+                  "ASTRA MILITARUM"
+                ],
+                "withinInches": 6
+              },
+              "duration": "end-of-phase",
+              "reroll": [
+                {
+                  "roll": "advance",
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

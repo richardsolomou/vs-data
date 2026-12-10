@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "smokescreen",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.10",
+    "order": 205,
+    "anchor": "15.10",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.smokescreen"
+    },
+    "summary": "Spend 1 CP as the opponent's [Shooting phase](vsdata:core-rule/shooting-phase) begins on a **SMOKE** unit of yours. Until that phase ends, an attack's target gets the **[Benefit of Cover](vsdata:core-rule/benefit-of-cover)** against it if the target is:\n\n- your **SMOKE** unit itself\n- any unit the attacking model cannot [fully see](vsdata:core-rule/visibility) because your **SMOKE** unit's models block the view\n\nLike any Stratagem, it can be used only [once per phase](vsdata:core-rule/using-stratagems).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "category": "Core Stratagem",
+          "when": {
+            "turn": "opponent",
+            "phase": "shooting",
+            "point": "start-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "requiredKeywords": [
+              "SMOKE"
+            ]
+          },
+          "effect": {
+            "duration": "end-of-phase",
+            "trigger": "attack-targets",
+            "appliesTo": [
+              "your SMOKE unit",
+              "a unit not fully visible to the attacker because of models in your SMOKE unit"
+            ],
+            "grant": {
+              "rule": "13.08",
+              "name": "Benefit of Cover"
+            }
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          },
+          "cost": {
+            "cp": 1
+          }
+        }
+      }
+    }
+  }
+}

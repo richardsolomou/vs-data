@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.emissaries-imperatus.selfless-service",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Emissaries Imperatus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.emissaries-imperatus"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.",
+      "target": "An **unengaged** **ADEPTUS CUSTODES** unit of yours up to 6\" from an enemy unit. A **VEHICLE** unit qualifies only if it also has **CHARACTER** or **WALKER**.",
+      "effect": "The unit **declares a charge**:\n\n- if its [Charge roll](vsdata:core-rule/charge-step) is over 6 after modifiers, it counts as 6\n- it can pick as **charge targets** any enemy units up to 6\" from it that are also within its **maximum distance**"
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it ends.\n\n**Target:** An **unengaged** **ADEPTUS CUSTODES** unit of yours up to 6\" from an enemy unit. A **VEHICLE** unit qualifies only if it also has **CHARACTER** or **WALKER**.\n\n**Effect:** The unit **declares a charge**:\n\n- if its [Charge roll](vsdata:core-rule/charge-step) is over 6 after modifiers, it counts as 6\n- it can pick as **charge targets** any enemy units up to 6\" from it that are also within its **maximum distance**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit charge outside its own Charge phase and keep the Charge bonus, which changes when that bonus applies; withheld."
+        },
+        "detail": {
+          "detachment": "Emissaries Imperatus",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "charge",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "unengaged": true,
+            "withinInchesOfEnemy": 6,
+            "ifKeyword": {
+              "VEHICLE": {
+                "requiresKeywordsAny": [
+                  "CHARACTER",
+                  "WALKER"
+                ]
+              }
+            }
+          },
+          "effects": [
+            {
+              "declareCharge": true,
+              "chargeRollCap": 6,
+              "chargeTargets": {
+                "anyEnemyWithinInches": 6,
+                "withinMaximumDistance": true
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

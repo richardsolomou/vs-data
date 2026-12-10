@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "fill-your-army-roster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "25. Muster Armies",
+    "ruleNumber": "25.04",
+    "order": 306,
+    "anchor": "25.04",
+    "summary": "Build the army within the [Select Battle Size](vsdata:core-rule/select-battle-size) limits and every restriction its rules, units and detachments set; no unit, attached ones included, may have more than 1 Enhancement.\n\n1. Detachments: spend DP on different detachments open to your **army faction** and record them. An Incursion army normally has 2 DP but may take a single 3 DP detachment as its only one.\n2. Units: pick units bearing your faction keyword or open to your army faction, with whatever wargear and options they have; record each one's model count, wargear, upgrades and points.\n3. Warlord: pick a **CHARACTER** unit with your army faction keyword, then a **CHARACTER** model in it, and record it; that model gains **WARLORD**. If you include units that must be your **WARLORD**, pick 1 of them; a rule barring a model from being **WARLORD** beats one requiring it.\n4. Leaders and Supports: you may attach each to a bodyguard unit it can join (19.01); every Support must be attached.\n5. Enhancements: take them from your detachments, each on a different unit, adding their points to that unit.\n\nUnless a rule says otherwise, only **CHARACTER** units take Enhancements (pick 1 **CHARACTER** model in the unit), **EPIC HEROES** never do, and each Enhancement is limited to 1 per army.\n\nUpgrades are the exception: a non-**CHARACTER** unit may take one, and an army may hold up to 3 copies of one Upgrade; copies 2 and 3 still cost points but don't count toward the army's Enhancement total.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "fill-army-roster",
+          "battleSizeRule": "25.03",
+          "respectUnitAndDetachmentRestrictions": true,
+          "incursion": {
+            "defaultDetachmentPoints": 2,
+            "singleDetachmentExceptionPoints": 3
+          },
+          "detachmentSelection": {
+            "allowedForArmyFaction": true,
+            "maximumCopies": 1,
+            "recordOnRoster": true,
+            "respectRequiredAndForbiddenUnitsAndDetachments": true,
+            "canUnlock": [
+              "force-dispositions",
+              "detachment-rules",
+              "enhancements",
+              "stratagems"
+            ]
+          },
+          "units": {
+            "armyFactionEligibilityRequired": true,
+            "usesAvailableWargearAndOptions": true,
+            "record": [
+              "model-count",
+              "wargear",
+              "upgrades",
+              "points"
+            ]
+          },
+          "warlord": {
+            "unitCount": 1,
+            "modelCount": 1,
+            "unitRequires": [
+              "CHARACTER",
+              "chosen-faction-keyword"
+            ],
+            "modelRequires": [
+              "CHARACTER"
+            ],
+            "grantsKeyword": "WARLORD",
+            "recordOnRoster": true,
+            "chooseOneIfMandatoryCandidatesIncluded": true,
+            "prohibitionOverridesMandate": true
+          },
+          "attachments": {
+            "ruleNumber": "19.01",
+            "leaderOptional": true,
+            "supportMustAttach": true,
+            "bodyguardMustBeCompatible": true
+          },
+          "enhancements": {
+            "fromSelectedDetachments": true,
+            "recipientPaysPoints": true,
+            "pointsSource": "official-app",
+            "maxPerUnitIncludingAttached": 1,
+            "unlessOtherwiseStated": {
+              "characterUnitRequired": true,
+              "chooseCharacterModelInMultiModelUnit": true,
+              "epicHeroModelExcluded": true,
+              "maxCopies": 1
+            },
+            "upgrade": {
+              "nonCharacterUnitAllowed": true,
+              "maximumCopies": 3,
+              "copiesExemptFromArmyCount": [
+                2,
+                3
+              ],
+              "payForEveryCopy": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "abilities-in-attached-units",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "67",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=67"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "19. Attached Units",
+    "ruleNumber": "19.04",
+    "order": 230,
+    "anchor": "19.04",
+    "summary": "A rule given to one specific model, such as through an Enhancement or wargear, affects only that model, even inside an **Attached unit**. A rule given to a unit or its models affects every model in the Attached unit until its source is **destroyed**:\n\n- Leader, support or bodyguard unit: until the last model of that unit is destroyed.\n- A single model, such as one carrying an Enhancement or wargear: until that model is destroyed.\n\nIf that last model falls to an attack, the effect holds until the attacker's unit finishes all its attacks in that [Attack Sequence](vsdata:core-rule/attack-sequence).\n\nA leader or support unit that began the battle attached keeps its own while-leading abilities after its bodyguard unit is destroyed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "67",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=67"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-rule",
+          "individualRule": {
+            "affectedModels": "recipient-model-only",
+            "examples": [
+              "Enhancement",
+              "wargear"
+            ]
+          },
+          "unitRule": {
+            "affectedModels": "entire-attached-unit",
+            "duration": "while-source-survives"
+          },
+          "sourceDuration": [
+            {
+              "sourceUnit": [
+                "leader",
+                "support"
+              ],
+              "endsWhen": "last-model-of-source-unit-destroyed"
+            },
+            {
+              "sourceUnit": [
+                "bodyguard"
+              ],
+              "endsWhen": "last-model-of-source-unit-destroyed"
+            },
+            {
+              "source": "individual-model",
+              "endsWhen": "that-model-destroyed",
+              "examples": [
+                "Enhancement",
+                "wargear"
+              ]
+            }
+          ],
+          "attackException": {
+            "trigger": "last-source-model-destroyed-by-an-attack",
+            "endsAfter": "attacking-unit-finishes-its-attacks",
+            "sequenceRuleId": "572e8b5e-8c4d-49a4-9cd6-3ed4d2b28ad6"
+          },
+          "whileLeadingAfterBodyguardLoss": {
+            "sourceUnit": [
+              "leader",
+              "support"
+            ],
+            "startedBattleAttached": true,
+            "keepWhileLeadingAbilities": true
+          }
+        }
+      }
+    }
+  }
+}

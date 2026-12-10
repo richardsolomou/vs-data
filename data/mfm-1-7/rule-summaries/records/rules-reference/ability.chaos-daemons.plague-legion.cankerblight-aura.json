@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.plague-legion.cankerblight-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Plague Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.plague-legion"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA NURGLE** model.\n\n**Aura (6\")**: whenever an enemy unit in range, other than a **MONSTER** or **VEHICLE** unit, fails its [Battle-shock test](vsdata:core-rule/battle-shock), you can have the bearer use this Enhancement. If so, one model of that unit, picked by its controlling player, is destroyed. Whenever the bearer uses it, the [Daemonic Terror](vsdata:ability/chaos-daemons.the-shadow-of-chaos) rule of your army deals no [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "NURGLE"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "failed-battle-shock-test",
+            "quantifier": "each",
+            "target": "enemy-unit",
+            "maxDistanceInches": 6,
+            "distanceFrom": "bearer",
+            "excludedUnitKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "activation": {
+            "actor": "bearer",
+            "optional": true,
+            "type": "aura"
+          },
+          "effectsOnActivation": [
+            {
+              "action": "destroy-model",
+              "quantity": 1,
+              "unit": "tested-unit",
+              "modelChosenBy": "tested-unit-controller"
+            },
+            {
+              "action": "suppress-mortal-wounds",
+              "rule": "ability:chaos-daemons.the-shadow-of-chaos",
+              "clause": "Daemonic Terror",
+              "ruleOwner": "enhancement-owner"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

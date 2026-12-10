@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.bully-boyz.wimp-kickaz-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Bully Boyz",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.bully-boyz"
+    },
+    "summary": "Bearer: a **NOBZ** unit (Upgrade).\n\nWhenever an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the bearer is picked for a [Fall-back move](vsdata:core-rule/fall-back):\n\n- it must pick [Desperate Escape](vsdata:core-rule/desperate-escape-2) as its mode\n- while the bearer is **riled up**, the enemy unit's [hazard rolls](vsdata:core-rule/hazard-rolls) for that Desperate Escape get -1",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 15,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "orks.nobz"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          }
+        ],
+        "detail": {
+          "trigger": "an enemy unit engaged with the upgrade unit is selected to make a fall-back move",
+          "effects": [
+            {
+              "recipient": "that enemy unit",
+              "mode": "desperate escape",
+              "kind": "force-move-mode"
+            },
+            {
+              "recipient": "that enemy unit",
+              "roll": "hazard rolls for that desperate escape",
+              "adjustment": {
+                "operation": "subtract",
+                "amount": 1
+              },
+              "condition": "upgrade unit riled up",
+              "kind": "modify-roll"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

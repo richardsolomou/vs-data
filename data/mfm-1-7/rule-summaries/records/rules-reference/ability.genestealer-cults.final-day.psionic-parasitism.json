@@ -1,0 +1,327 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.final-day.psionic-parasitism",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Final Day",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.final-day"
+    },
+    "summary": "As [your Movement phase](vsdata:core-rule/movement-phase) ends, every **TYRANIDS SYNAPSE** unit of yours lets you pick 2 units of yours, each **visible** to it and up to 9\" from it: a **GENESTEALER CULTS** unit (not a **PURESTRAIN GENESTEALER** or **PATRIARCH** unit) and a **TYRANIDS** unit. If you do:\n\n- the **GENESTEALER CULTS** unit takes D3+1 [mortal wounds](vsdata:core-rule/mortal-wounds)\n- a model of the **TYRANIDS** unit regains lost wounds, at most as many as that roll\n- attacks by models of the **TYRANIDS** unit get +1 to [Hit](vsdata:core-rule/hit-rolls) until [your next Movement phase](vsdata:core-rule/movement-phase)\n\nYour **TYRANIDS** units get the **Catalyst (Aura)** ability:\n\n**Aura (6\")**: attacks by your **GENESTEALER CULTS** units against enemy units in range get +1 to [Hit](vsdata:core-rule/hit-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Catalyst",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "TYRANIDS"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The distance is between an enemy unit and this model, which the reading puts between the attacking unit and its source."
+        },
+        "detail": {
+          "behavior": "reactive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "ability-part",
+                "trigger": {
+                  "event": "phase-ended",
+                  "condition": {
+                    "operator": "and",
+                    "operands": [
+                      {
+                        "type": "phase-is",
+                        "parameters": {
+                          "phase": "movement"
+                        }
+                      },
+                      {
+                        "type": "player-turn-is",
+                        "parameters": {
+                          "turn": "your-turn"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "duration": "until-next-movement-phase",
+                "effect": {
+                  "type": "for-each-unit",
+                  "selector": {
+                    "filter": {
+                      "owner": "friendly",
+                      "all_of": [
+                        "SYNAPSE",
+                        "TYRANIDS"
+                      ]
+                    }
+                  },
+                  "effect": {
+                    "type": "ability-part",
+                    "optional": true,
+                    "effect": {
+                      "type": "select-units",
+                      "selector": {
+                        "filter": {
+                          "owner": "friendly",
+                          "all_of": [
+                            "GENESTEALER CULTS"
+                          ],
+                          "none_of": [
+                            "PATRIARCH",
+                            "PURESTRAIN GENESTEALERS"
+                          ]
+                        },
+                        "count": {
+                          "min": 1,
+                          "max": 1
+                        },
+                        "eligibility": {
+                          "operator": "and",
+                          "operands": [
+                            {
+                              "type": "matches",
+                              "parameters": {
+                                "subject": "selected-unit",
+                                "filter": {
+                                  "within": {
+                                    "of": "recipient",
+                                    "range": {
+                                      "inches": 9
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "matches",
+                              "parameters": {
+                                "subject": "selected-unit",
+                                "filter": {
+                                  "visible": {
+                                    "to": "recipient"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "bind_as": "cult"
+                      },
+                      "effect": {
+                        "type": "select-units",
+                        "selector": {
+                          "filter": {
+                            "owner": "friendly",
+                            "all_of": [
+                              "TYRANIDS"
+                            ]
+                          },
+                          "count": {
+                            "min": 1,
+                            "max": 1
+                          },
+                          "eligibility": {
+                            "operator": "and",
+                            "operands": [
+                              {
+                                "type": "matches",
+                                "parameters": {
+                                  "subject": "selected-unit",
+                                  "filter": {
+                                    "within": {
+                                      "of": "recipient",
+                                      "range": {
+                                        "inches": 9
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "type": "matches",
+                                "parameters": {
+                                  "subject": "selected-unit",
+                                  "filter": {
+                                    "visible": {
+                                      "to": "recipient"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "bind_as": "brood"
+                        },
+                        "effect": {
+                          "type": "sequence",
+                          "steps": [
+                            {
+                              "type": "roll",
+                              "dice": "D3+1",
+                              "roll_var": "that-many",
+                              "effect": {
+                                "type": "sequence",
+                                "steps": [
+                                  {
+                                    "type": "mortal-wounds",
+                                    "target": {
+                                      "selection_var": "cult"
+                                    },
+                                    "modifier": {
+                                      "count": {
+                                        "roll_var": "that-many"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "type": "heal",
+                                    "target": {
+                                      "selection_var": "brood"
+                                    },
+                                    "modifier": {
+                                      "amount": {
+                                        "roll_var": "that-many"
+                                      },
+                                      "per": "one-model"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "type": "roll-modifier",
+                              "target": {
+                                "selection_var": "brood"
+                              },
+                              "modifier": {
+                                "roll": "hit",
+                                "operation": "add",
+                                "value": 1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "ability-grant",
+                "target": {
+                  "owner": "friendly",
+                  "all_of": [
+                    "TYRANIDS"
+                  ]
+                },
+                "modifier": {
+                  "ability": {
+                    "ability_id": "psionic-parasitism-genestealer-cults",
+                    "definition_id": "catalyst"
+                  },
+                  "definition": {
+                    "type": "ability-part",
+                    "name": "Catalyst",
+                    "effect": {
+                      "type": "aura",
+                      "target": "enemy-within-aura",
+                      "modifier": {
+                        "range": {
+                          "inches": 6
+                        },
+                        "effect": {
+                          "type": "conditional",
+                          "condition": {
+                            "type": "same-unit",
+                            "parameters": {
+                              "subject": "defender",
+                              "as": "recipient"
+                            }
+                          },
+                          "effect": {
+                            "type": "roll-modifier",
+                            "target": {
+                              "owner": "friendly",
+                              "all_of": [
+                                "GENESTEALER CULTS"
+                              ]
+                            },
+                            "modifier": {
+                              "roll": "hit",
+                              "operation": "add",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "eligible": {
+                          "owner": "enemy"
+                        },
+                        "of": "this-unit"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

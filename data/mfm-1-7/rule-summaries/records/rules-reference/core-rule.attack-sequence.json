@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "attack-sequence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "05. Attack Sequence",
+    "ruleNumber": "05.00",
+    "order": 93,
+    "anchor": "05.00",
+    "summary": "The attack sequence settles whether attacks inflict damage. Whenever the [active player](vsdata:core-rule/active-player-and-opposing-player) is told to resolve it, they take 4 steps in order, rolling all the dice a step needs at once:\n\n1. **[Hit Rolls](vsdata:core-rule/hit-rolls)** (05.01)\n2. **[Wound Rolls](vsdata:core-rule/wound-rolls)** (05.02)\n3. **[Save Rolls](vsdata:core-rule/save-rolls)** (05.03)\n4. [Inflict Damage](vsdata:core-rule/inflict-damage) (05.04)\n\nAn attack leaves the sequence once it fails or inflicts damage; when every attack has done one or the other, they are resolved.\n\nA **critical hit** is still a hit and a **critical wound** still a wound, and either can trigger rules such as **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[DEVASTATING WOUNDS]](vsdata:weapon-ability/devastating-wounds)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-sequence-overview",
+          "trigger": "models-make-attacks",
+          "purpose": "decide-whether-each-attack-inflicts-damage",
+          "resolvedBy": {
+            "role": "active-player",
+            "definedIn": "01.03",
+            "when": "instructed-to-resolve-an-attack-sequence"
+          },
+          "steps": [
+            {
+              "order": 1,
+              "ruleNumber": "05.01",
+              "name": "Hit Rolls"
+            },
+            {
+              "order": 2,
+              "ruleNumber": "05.02",
+              "name": "Wound Rolls"
+            },
+            {
+              "order": 3,
+              "ruleNumber": "05.03",
+              "name": "Save Rolls"
+            },
+            {
+              "order": 4,
+              "ruleNumber": "05.04",
+              "name": "Inflict Damage"
+            }
+          ],
+          "stepCount": 4,
+          "rollTogether": {
+            "scope": "within-one-step",
+            "when": "more-than-one-die-to-roll",
+            "optional": false
+          },
+          "end": {
+            "perAttack": "an-attack's-sequence-ends-when-it-fails-or-inflicts-damage",
+            "allResolvedWhen": "every-attack-has-failed-or-inflicted-damage",
+            "printedIn": "p18 side panel"
+          },
+          "criticals": {
+            "criticalHitCountsAsHit": true,
+            "criticalWoundCountsAsWound": true,
+            "triggersWeaponAbilities": true,
+            "examples": [
+              "24.23",
+              "24.10"
+            ],
+            "printedIn": "p18 side panel"
+          },
+          "gdcFoldsEndPanelIntoText": true
+        }
+      }
+    }
+  }
+}

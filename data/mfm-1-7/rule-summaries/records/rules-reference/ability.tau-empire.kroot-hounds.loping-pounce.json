@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-hounds.loping-pounce",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kroot Hounds",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, if this unit is up to 6\" from a **KROOT INFANTRY** unit of yours, making an [advance move](vsdata:core-rule/advance-move) does not stop it from declaring a charge, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "start"
+          },
+          "condition": {
+            "friendlyUnitWithinInches": 6,
+            "unitKeywords": [
+              "KROOT",
+              "INFANTRY"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "charge-after-advance"
+            }
+          ],
+          "duration": "end-of-turn"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

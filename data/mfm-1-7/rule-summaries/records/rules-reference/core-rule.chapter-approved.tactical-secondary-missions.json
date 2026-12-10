@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "chapter-approved.tactical-secondary-missions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Chapter Approved",
+    "section": "Mission Sequence",
+    "order": 10,
+    "anchor": "tactical-secondary-missions",
+    "summary": "Shuffle your deck and leave it face down. Then:\n\n- As each of your Command phases begins, draw two cards face up; they are your active missions.\n- Once per battle, as your Command phase ends, you can pay 1CP to swap one active card for a fresh draw.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "mode": "tactical",
+          "initialDeck": {
+            "shuffle": true,
+            "visibility": "face-down"
+          },
+          "commandStart": {
+            "draw": 2,
+            "visibility": "face-up",
+            "drawsBecome": "active"
+          },
+          "commandEndReplacement": {
+            "maxUsesPerBattle": 1,
+            "costCp": 1,
+            "discardActive": 1,
+            "draw": 1
+          }
+        }
+      }
+    }
+  }
+}

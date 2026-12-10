@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.renegade-raiders.tyrants-lash",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Renegade Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.renegade-raiders"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model.\n\nThe bearer's unit can re-roll its [Advance rolls](vsdata:core-rule/advance-move), and [Falling Back](vsdata:core-rule/fall-back) does not stop it from shooting that turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "optional-reroll",
+              "recipient": "bearers-unit",
+              "roll": "advance",
+              "results": "any"
+            },
+            {
+              "type": "allow-shooting",
+              "recipient": "bearers-unit",
+              "condition": "fell-back-this-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

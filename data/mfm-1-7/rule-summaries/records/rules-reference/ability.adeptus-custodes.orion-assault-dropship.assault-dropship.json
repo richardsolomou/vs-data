@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.orion-assault-dropship.assault-dropship",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Adeptus Custodes Faction Pack: Version 1.2",
+    "page": "29",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_adeptus_custodes-xlscee8b1b-b1evo9u920.pdf#page=29"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Orion Assault Dropship",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), if an **ADEPTUS CUSTODES** unit of yours is picked to [disembark](vsdata:core-rule/disembarking) from this unit with a [tactical disembark move](vsdata:core-rule/disembark-move), then makes an [advance move](vsdata:core-rule/advance-move), it can still declare a charge despite that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Adeptus Custodes Faction Pack: Version 1.2",
+        "page": "29",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_adeptus_custodes-xlscee8b1b-b1evo9u920.pdf#page=29"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "name": "Assault Dropship",
+            "when": {
+              "turn": "own",
+              "phase": "movement"
+            },
+            "appliesTo": {
+              "side": "friendly",
+              "keywordsAll": [
+                "ADEPTUS CUSTODES"
+              ],
+              "madeTacticalDisembarkMoveFromThisModel": true
+            },
+            "effect": {
+              "afterAdvanceMove": {
+                "eligibleToDeclareCharge": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

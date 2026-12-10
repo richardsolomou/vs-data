@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.penitent-host.lash-of-guilt",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Penitent Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.penitent-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), before one of your **PENITENT** units makes an [advance move](vsdata:core-rule/advance-move).",
+      "target": "That **PENITENT** unit.",
+      "effect": "The unit can still declare a charge after it Advances, for the rest of the turn. If it is a **PENITENT ENGINES** unit, it makes no [Advance roll](vsdata:core-rule/advance-move); its models get +6\" M for the rest of the phase instead."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), before one of your **PENITENT** units makes an [advance move](vsdata:core-rule/advance-move).\n\n**Target:** That **PENITENT** unit.\n\n**Effect:** The unit can still declare a charge after it Advances, for the rest of the turn. If it is a **PENITENT ENGINES** unit, it makes no [Advance roll](vsdata:core-rule/advance-move); its models get +6\" M for the rest of the phase instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "PENITENT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Penitent Host",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "just-before-friendly-penitent-unit-advances"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "PENITENT"
+            ],
+            "is": "the-advancing-unit"
+          },
+          "effects": [
+            {
+              "kind": "charge-after-advance",
+              "duration": "turn"
+            },
+            {
+              "kind": "replace-advance-roll",
+              "condition": {
+                "keywordsAll": [
+                  "PENITENT ENGINES"
+                ]
+              },
+              "moveBonusInches": 6,
+              "duration": "phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

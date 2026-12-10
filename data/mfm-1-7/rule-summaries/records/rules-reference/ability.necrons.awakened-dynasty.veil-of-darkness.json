@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.awakened-dynasty.veil-of-darkness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Awakened Dynasty",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.awakened-dynasty"
+    },
+    "summary": "Bearer: a **NECRONS** model.\n\nOnce per battle, for your whole army, as your opponent's turn ends, you can activate this ability, provided the bearer's unit is **[unengaged](vsdata:core-rule/engagement-range)**. Doing so:\n\n- puts the unit into [Strategic Reserves](vsdata:core-rule/strategic-reserves)\n- gives it [Deep Strike](vsdata:core-ability/deep-strike) until [your next Shooting phase](vsdata:core-rule/shooting-phase)\n- obliges it to arrive by **[ingress move](vsdata:core-rule/ingress-move)** during [your next Movement phase](vsdata:core-rule/movement-phase), even in your first turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "detachment": "Awakened Dynasty",
+          "effects": [
+            {
+              "kind": "place-in-strategic-reserves"
+            },
+            {
+              "kind": "grant-ability",
+              "ability": "Deep Strike",
+              "duration": "start-of-your-next-shooting-phase"
+            },
+            {
+              "kind": "mandatory-ingress-move",
+              "when": "your-next-movement-phase",
+              "includingFirstTurn": true
+            }
+          ],
+          "usage": {
+            "limit": "once-per-battle-per-army",
+            "timing": "end-of-opponent-turn",
+            "condition": "unit-unengaged",
+            "optional": true
+          }
+        }
+      }
+    }
+  }
+}

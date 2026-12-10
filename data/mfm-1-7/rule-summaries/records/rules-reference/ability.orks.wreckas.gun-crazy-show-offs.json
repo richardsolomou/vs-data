@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.wreckas.gun-crazy-show-offs",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Wreckas",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.wreckas"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "A **FLASH GITZ** or **TANKBUSTAS** unit of yours that was hit by those attacks.",
+      "effect": "The unit shoots with [normal shooting](vsdata:core-rule/normal-shooting), but can target only that enemy unit while doing so."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** A **FLASH GITZ** or **TANKBUSTAS** unit of yours that was hit by those attacks.\n\n**Effect:** The unit shoots with [normal shooting](vsdata:core-rule/normal-shooting), but can target only that enemy unit while doing so.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "FLASH GITZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "TANKBUSTAS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "normal-shooting"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "after-enemy-unit-finishes-shooting"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [],
+            "anyUnitName": [
+              "Flash Gitz",
+              "Tankbustas"
+            ],
+            "eligibility": "unit-hit-by-trigger-enemy-attacks"
+          },
+          "effects": [
+            {
+              "action": "shoot",
+              "actor": "target-unit",
+              "attackTarget": "trigger-enemy-unit-only",
+              "mode": "normal-shooting",
+              "optional": true,
+              "condition": "able-to-shoot-that-enemy"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

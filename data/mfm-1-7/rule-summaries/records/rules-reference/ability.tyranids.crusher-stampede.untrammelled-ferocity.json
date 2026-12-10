@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.crusher-stampede.untrammelled-ferocity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Crusher Stampede",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.crusher-stampede"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **TYRANIDS MONSTER** unit of yours that has not yet been picked to move in the phase.",
+      "effect": "Whenever a model in the unit makes a [fall-back move](vsdata:core-rule/fall-back), [normal move](vsdata:core-rule/normal-move) or [advance move](vsdata:core-rule/advance-move), it can pass through models (not **TITANIC** models) and through parts of terrain features up to 4\" tall, for the rest of the phase. While doing so:\n\n- it can pass through enemy models' [Engagement Range](vsdata:core-rule/engagement-range), but cannot end the move in it\n- it can also pass through parts of terrain features taller than 4\"; if it does, roll a D6 once its unit has finished moving, and on a 1 the unit is [battle-shocked](vsdata:core-rule/battle-shock)"
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **TYRANIDS MONSTER** unit of yours that has not yet been picked to move in the phase.\n\n**Effect:** Whenever a model in the unit makes a [fall-back move](vsdata:core-rule/fall-back), [normal move](vsdata:core-rule/normal-move) or [advance move](vsdata:core-rule/advance-move), it can pass through models (not **TITANIC** models) and through parts of terrain features up to 4\" tall, for the rest of the phase. While doing so:\n\n- it can pass through enemy models' [Engagement Range](vsdata:core-rule/engagement-range), but cannot end the move in it\n- it can also pass through parts of terrain features taller than 4\"; if it does, roll a D6 once its unit has finished moving, and on a 1 the unit is [battle-shocked](vsdata:core-rule/battle-shock)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS",
+              "MONSTER"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Crusher Stampede",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ]
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "TYRANIDS",
+              "MONSTER"
+            ],
+            "condition": "not-selected-to-move-this-phase"
+          },
+          "effects": [
+            {
+              "action": "modify-movement",
+              "actor": "chosen-unit",
+              "duration": "end-of-phase",
+              "moveTypes": [
+                "normal",
+                "advance",
+                "fall-back"
+              ],
+              "passThroughModels": {
+                "excludedKeywords": [
+                  "TITANIC"
+                ]
+              },
+              "passThroughTerrain": {
+                "heightInches": 4,
+                "boundary": "at-most"
+              },
+              "enterEnemyEngagementRange": true,
+              "endInEnemyEngagementRange": false
+            },
+            {
+              "action": "allow-passage-through-taller-terrain",
+              "heightInches": 4,
+              "boundary": "strictly-greater",
+              "onUse": {
+                "timing": "after-move",
+                "dice": 1,
+                "sides": 6,
+                "result": 1,
+                "apply": "battle-shocked",
+                "recipient": "chosen-unit"
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

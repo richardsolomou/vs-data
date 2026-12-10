@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.realspace-raiders.labyrinthine-cunning",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Realspace Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.realspace-raiders"
+    },
+    "summary": "Bearer: an **ARCHON** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, you can pick one of these, provided the bearer is present on the battlefield:\n\n- spend a [Pain token](vsdata:ability/drukhari.power-from-pain) to gain 1CP\n- roll a D6, and gain 1CP on a 4+",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ARCHON"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "your CP pool",
+              "actor": "you",
+              "optional": true,
+              "timing": {
+                "phase": "Command",
+                "at": "start",
+                "side": "you"
+              },
+              "condition": "bearer on battlefield",
+              "selectCount": 1,
+              "options": [
+                {
+                  "spend": {
+                    "amount": 1,
+                    "resource": "Pain token"
+                  },
+                  "gainCP": 1
+                },
+                {
+                  "roll": {
+                    "count": 1,
+                    "sides": 6,
+                    "minimum": 4
+                  },
+                  "onSuccess": {
+                    "gainCP": 1
+                  },
+                  "onFailure": "no gain"
+                }
+              ],
+              "kind": "choose-resource-option"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

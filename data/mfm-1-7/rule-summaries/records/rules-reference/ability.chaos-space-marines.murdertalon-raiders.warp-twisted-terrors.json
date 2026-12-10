@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.murdertalon-raiders.warp-twisted-terrors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Murdertalon Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.murdertalon-raiders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **WARP TALONS** units ends a move.",
+      "target": "That **WARP TALONS** unit.",
+      "effect": "Pick a [visible](vsdata:core-rule/visibility) enemy unit (not a **MONSTER** or **VEHICLE** unit) up to 9\" from the unit: it has to take a [Battle-shock roll](vsdata:core-rule/battle-shock), getting -1 to the result."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **WARP TALONS** units ends a move.\n\n**Target:** That **WARP TALONS** unit.\n\n**Effect:** Pick a [visible](vsdata:core-rule/visibility) enemy unit (not a **MONSTER** or **VEHICLE** unit) up to 9\" from the unit: it has to take a [Battle-shock roll](vsdata:core-rule/battle-shock), getting -1 to the result.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "WARP TALONS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "detachment": "Murdertalon Raiders",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-ends-move"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "WARP TALONS"
+            ],
+            "is": "triggering-unit"
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "keywordsNone": [
+                  "MONSTER",
+                  "VEHICLE"
+                ],
+                "withinInches": 9,
+                "visible": true
+              },
+              "forcedTest": "Battle-shock",
+              "testModifier": -1
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

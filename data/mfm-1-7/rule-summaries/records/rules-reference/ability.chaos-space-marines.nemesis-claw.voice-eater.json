@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.nemesis-claw.voice-eater",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Nemesis Claw",
+    "summary": "No [Stratagem](vsdata:core-rule/stratagems) can target an enemy unit (not a **MONSTER** or **VEHICLE** unit) while the bearer's unit is in [Engagement Range](vsdata:core-rule/engagement-range) of it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "wargear-bearer",
+          "duration": {
+            "while": {
+              "side": "enemy",
+              "entity": "unit",
+              "relation": "within-engagement-range",
+              "origin": "bearers-unit",
+              "excludeKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ]
+            }
+          },
+          "effect": {
+            "action": "stratagem",
+            "recipient": "eligible-enemy-unit",
+            "kind": "prohibit-targeting"
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "chaos-space-marines.nemesis-claw.voice-eater"
+      }
+    ]
+  }
+}

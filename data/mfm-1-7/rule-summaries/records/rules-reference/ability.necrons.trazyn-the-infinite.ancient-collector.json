@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.trazyn-the-infinite.ancient-collector",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Trazyn the Infinite",
+    "summary": "While this model leads a unit, as your Command phase ends, if you control an objective marker that has the unit within its range, that marker stays yours until the opposing player has a higher **Level of Control** over it than you as a phase ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "end"
+          },
+          "condition": [
+            "this-model-leading-a-unit",
+            "unit-within-range-of-objective-marker-you-control"
+          ],
+          "effects": [
+            {
+              "kind": "sticky-objective-control",
+              "until": "opponent-level-of-control-greater-at-end-of-a-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

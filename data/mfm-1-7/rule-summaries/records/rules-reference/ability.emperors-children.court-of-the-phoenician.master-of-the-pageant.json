@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.court-of-the-phoenician.master-of-the-pageant",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Court of the Phoenician",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.court-of-the-phoenician"
+    },
+    "summary": "Once per battle round, if you use the [Prideful Superiority](vsdata:ability/emperors-children.court-of-the-phoenician.prideful-superiority) or [Sinuous Breach](vsdata:ability/emperors-children.court-of-the-phoenician.sinuous-breach) Stratagem on a **FULGRIM** unit of yours, you can make that use cost 1CP less.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "frequency": {
+            "limit": 1,
+            "period": "battle-round",
+            "scope": "this-detachment-rule"
+          },
+          "trigger": {
+            "actor": "controlling-player",
+            "action": "target-unit-with-stratagem",
+            "target": {
+              "side": "own-army",
+              "allKeywords": [
+                "FULGRIM"
+              ]
+            },
+            "stratagemAnyOf": [
+              "Prideful Superiority",
+              "Sinuous Breach"
+            ]
+          },
+          "effect": {
+            "type": "cp-cost-modifier",
+            "optional": true,
+            "amount": -1,
+            "recipient": "triggering-stratagem-use"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

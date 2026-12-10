@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpforged-cabal.warp-cursed-runemaster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warpforged Cabal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpforged-cabal"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nWhile the bearer is up to 6\" from a **THOUSAND SONS VEHICLE** unit of yours, whenever it manifests a [Ritual](vsdata:ability/thousand-sons.cabal-of-sorcerers), that Ritual gets +6\" range while it resolves.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Warpforged Cabal",
+          "effects": [
+            {
+              "kind": "ritual-range-bonus",
+              "trigger": "bearer-manifests-ritual",
+              "inches": 6,
+              "while": {
+                "withinInchesOfFriendly": 6,
+                "keywordsAll": [
+                  "THOUSAND SONS",
+                  "VEHICLE"
+                ]
+              },
+              "duration": "while-resolving-ritual"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

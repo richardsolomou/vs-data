@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.ogryn-bodyguard.loyal-protector",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ogryn Bodyguard",
+    "summary": "As [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, this model has to join a **COMMAND SQUAD** unit of your army, and each **COMMAND SQUAD** can take at most one **LOYAL PROTECTOR** model. From then until the battle ends, this model is part of that unit, whose [Starting Strength](vsdata:core-rule/units-and-models) rises to match. If it cannot join a **COMMAND SQUAD**, it is left out of the battle, and is treated as **destroyed**.\n\nWhile joined to a unit, this model can [embark](vsdata:core-rule/embarking) in every **TRANSPORT** its unit can embark in, and counts as 3 models toward the [transport capacity](vsdata:core-rule/transport-capacity).\n\nThis model cannot be your **WARLORD** or get Enhancements.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "the Ogryn Bodyguard",
+          "trigger": "start of Declare Battle Formations step",
+          "required": true,
+          "target": {
+            "count": 1,
+            "side": "own army",
+            "keyword": "COMMAND SQUAD",
+            "maxLoyalProtectors": 1
+          },
+          "ifJoined": {
+            "countsAsPartOfSquad": true,
+            "increaseStartingStrength": true
+          },
+          "ifCannotJoin": {
+            "takesPartInBattle": false,
+            "countsAsDestroyed": true
+          },
+          "transportSeatCost": 3,
+          "canSelectAsWarlord": false,
+          "canReceiveEnhancement": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "normal-shooting",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "10. Shooting Phase",
+    "ruleNumber": "10.04",
+    "order": 149,
+    "anchor": "10.04",
+    "summary": "A unit can shoot this way only if it is **[unengaged](vsdata:core-rule/engagement-range)** and has not [Advanced](vsdata:core-rule/advance-move) this turn. Its attacks follow [Making Attacks](vsdata:core-rule/making-attacks) (04). For the rest of the phase it may not begin an Action.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "shooting-type",
+          "phase": "shooting",
+          "chosenIn": "10.02",
+          "eligibility": {
+            "all": [
+              "unit-unengaged",
+              "no-advance-move-this-turn"
+            ]
+          },
+          "effect": {
+            "action": "shoot",
+            "procedure": "04.00"
+          },
+          "weaponRestriction": null,
+          "targetRestriction": null,
+          "hitModifier": null,
+          "after": {
+            "until": "end-of-phase",
+            "cannot": "start-an-action"
+          }
+        }
+      }
+    }
+  }
+}

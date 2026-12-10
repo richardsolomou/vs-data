@@ -1,0 +1,207 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.dread-host.golden-light-of-the-moiraides",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Dread Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.dread-host"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **ADEPTUS CUSTODES** units is picked for an [ingress move](vsdata:core-rule/ingress-move).",
+      "target": "That **ADEPTUS CUSTODES** unit.",
+      "effect": "These apply to the unit until your next turn:\n\n- attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls)\n- enemy units cannot target it with [snap shooting](vsdata:core-rule/snap-shooting) attacks"
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **ADEPTUS CUSTODES** units is picked for an [ingress move](vsdata:core-rule/ingress-move).\n\n**Target:** That **ADEPTUS CUSTODES** unit.\n\n**Effect:** These apply to the unit until your next turn:\n\n- attacks against it get -1 to [Hit](vsdata:core-rule/hit-rolls)\n- enemy units cannot target it with [snap shooting](vsdata:core-rule/snap-shooting) attacks",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS CUSTODES"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          }
+        ],
+        "detail": {
+          "detachment": "Dread Host",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "unit-selected-for-ingress",
+            "side": "friendly",
+            "allKeywords": [
+              "ADEPTUS CUSTODES"
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "sameAs": "triggering-unit",
+            "allKeywords": [
+              "ADEPTUS CUSTODES"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "attack-roll-modifier",
+              "roll": "hit",
+              "delta": -1,
+              "defender": "triggering-unit",
+              "expires": "start-of-next-own-turn"
+            },
+            {
+              "kind": "deny-target-selection",
+              "attackType": "snap-shooting",
+              "attacker": "enemy",
+              "defender": "triggering-unit",
+              "expires": "start-of-next-own-turn"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

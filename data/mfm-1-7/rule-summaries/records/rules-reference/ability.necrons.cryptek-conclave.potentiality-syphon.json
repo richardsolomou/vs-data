@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cryptek-conclave.potentiality-syphon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cryptek Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cryptek-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **NECRONS** unit of yours in range of an objective marker.",
+      "effect": "Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols). A **CRYPTEK** unit reanimates 1 more wound when they do."
+    },
+    "summary": "**When:** [Opponent's Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **NECRONS** unit of yours in range of an objective marker.\n\n**Effect:** Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols). A **CRYPTEK** unit reanimates 1 more wound when they do.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Cryptek Conclave",
+          "when": [
+            {
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS"
+            ],
+            "condition": "within-range-of-objective-marker"
+          },
+          "effects": [
+            {
+              "kind": "activate-rule",
+              "rule": "Reanimation Protocols"
+            },
+            {
+              "kind": "extra-reanimated-wounds",
+              "value": 1,
+              "condition": {
+                "unitKeywords": [
+                  "CRYPTEK"
+                ]
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

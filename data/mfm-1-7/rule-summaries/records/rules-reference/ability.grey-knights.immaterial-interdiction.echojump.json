@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.immaterial-interdiction.echojump",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Immaterial Interdiction",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.immaterial-interdiction"
+    },
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), after an **INTERCEPTOR SQUAD** unit of yours finishes shooting, you can trigger this rule. That unit then can carry out a **[surge move](vsdata:core-rule/surge-move)** of at most D6+1\", but is barred from using its **Personal Teleporters** ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Immaterial Interdiction",
+          "trigger": {
+            "window": {
+              "phase": "shooting",
+              "turn": "own"
+            },
+            "event": "friendly-unit-has-shot",
+            "keywordsAll": [
+              "INTERCEPTOR SQUAD"
+            ],
+            "optional": true
+          },
+          "effects": [
+            {
+              "kind": "forbid-ability",
+              "ability": "Personal Teleporters",
+              "subject": "triggering-unit",
+              "expires": "end-of-phase",
+              "durationBasis": "core 01.02.02 persisting rules effects"
+            },
+            {
+              "kind": "surge-move",
+              "maxDistance": "D6+1",
+              "subject": "triggering-unit"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

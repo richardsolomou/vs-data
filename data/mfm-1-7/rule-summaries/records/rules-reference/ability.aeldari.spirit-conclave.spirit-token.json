@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.spirit-conclave.spirit-token",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spirit Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.spirit-conclave"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "A **WRAITHBLADES** or **WRAITHGUARD** unit of yours.",
+      "effect": "Pick an [objective marker](vsdata:core-rule/objectives) that the unit is in range of and that you control. It stays under your control until a phase ends with your opponent holding a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **WRAITHBLADES** or **WRAITHGUARD** unit of yours.\n\n**Effect:** Pick an [objective marker](vsdata:core-rule/objectives) that the unit is in range of and that you control. It stays under your control until a phase ends with your opponent holding a higher [Level of Control](vsdata:core-rule/level-of-control) over it than you.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WRAITHBLADES"
+                ]
+              },
+              {
+                "keywords": [
+                  "WRAITHGUARD"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Spirit Conclave",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "WRAITHBLADES",
+              "WRAITHGUARD"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "objectiveMarker": 1,
+                "controlledByYou": true,
+                "unitWithinRange": true
+              },
+              "stickyControl": {
+                "until": "opponent-level-of-control-higher-at-end-of-a-phase"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

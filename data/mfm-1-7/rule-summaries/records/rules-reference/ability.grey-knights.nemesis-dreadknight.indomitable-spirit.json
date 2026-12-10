@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.nemesis-dreadknight.indomitable-spirit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Nemesis Dreadknight",
+    "summary": "This model can still [shoot](vsdata:core-rule/shoot-step) and [charge](vsdata:core-rule/charge-step) on a turn when it [Advances](vsdata:core-rule/advance-move) or [Falls Back](vsdata:core-rule/fall-back).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "movement": [
+            "advance-and-charge"
+          ]
+        },
+        "detail": {
+          "recipient": "this-model",
+          "effect": {
+            "actions": [
+              "shoot",
+              "charge"
+            ],
+            "afterAny": [
+              "advance",
+              "fall-back"
+            ],
+            "sameTurn": true,
+            "kind": "permit"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shoot-step"
+          }
+        ]
+      }
+    }
+  }
+}

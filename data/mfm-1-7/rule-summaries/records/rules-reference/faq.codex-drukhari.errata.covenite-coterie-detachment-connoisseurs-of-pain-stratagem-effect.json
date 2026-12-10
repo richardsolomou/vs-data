@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-drukhari.errata.covenite-coterie-detachment-connoisseurs-of-pain-stratagem-effect",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Drukhari",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "drukhari.covenite-coterie.connoisseurs-of-pain"
+      }
+    ],
+    "summary": "[Connoisseurs of Pain](vsdata:ability/drukhari.covenite-coterie.connoisseurs-of-pain) spends a Pain token. Against your pick, the attacker’s remaining attacks worsen AP by 1 until its sequence ends. Gain one token at phase end if your pick has **HAEMONCULUS COVENS** and survives.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "ac31baaa-cd6b-40c0-9667-ad13cb87d2c4",
+            "typedMechanics": {
+              "field": "effect",
+              "componentQid": "ability:drukhari.covenite-coterie.connoisseurs-of-pain",
+              "change": {
+                "sequence": [
+                  {
+                    "resource": "pain-token",
+                    "spend": 1
+                  },
+                  {
+                    "attacksAgainst": "selected-unit",
+                    "armourPenetrationWorsensBy": 1,
+                    "until": "triggering-enemy-finishes-attacks"
+                  },
+                  {
+                    "event": "phase-end",
+                    "gainPainTokens": 1,
+                    "requires": {
+                      "recipient": "selected-unit",
+                      "keyword": "HAEMONCULUS COVENS",
+                      "survives": true
+                    }
+                  }
+                ]
+              },
+              "kind": "replace-current-field"
+            },
+            "statedValues": [
+              {
+                "role": "tokens-gained-or-spent",
+                "value": 1
+              },
+              {
+                "role": "ap-worsen",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

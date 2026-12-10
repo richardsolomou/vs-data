@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-card",
+  "id": "chapter-approved-2026-2027.consecrate",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "primary",
+    "summary": "Whenever a friendly unit **destroys** another unit, it becomes a **consecration** unit.\n\nAs your turn ends, you may pick 1 **[objective](vsdata:core-rule/objectives)** per **consecration** unit of yours: one in range of that unit, other than your **home objective**, and not yet **consecrated**. For each pick:\n\n- Set an operation marker of yours in range of the picked objective.\n- The objective becomes **consecrated**.\n- The unit the pick was made for stops being a **consecration** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "mission-player",
+          "gain": {
+            "timing": "each-destruction",
+            "unit": "friendly-destroyer",
+            "destroyedEntity": {
+              "kind": "unit",
+              "allegianceRestriction": null
+            },
+            "status": "consecration"
+          },
+          "use": {
+            "timing": "end-of-own-turn",
+            "mode": "optional",
+            "per": "each-own-consecration-unit",
+            "selector": {
+              "kind": "objective",
+              "count": 1,
+              "withinRangeOf": "consecration-unit",
+              "exclude": [
+                "already-consecrated",
+                "own-home-objective"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "designate-objective",
+                "status": "consecrated"
+              },
+              {
+                "kind": "place-operation-marker",
+                "owner": "mission-player",
+                "count": 1,
+                "withinRangeOf": "selected-objective"
+              },
+              {
+                "kind": "clear-status",
+                "unit": "consecration-unit",
+                "status": "consecration"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

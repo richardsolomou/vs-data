@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.aestred-thurga-and-agathae-dolan.recount-the-deeds-of-the-saints",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Aestred Thurga and Agathae Dolan",
+    "summary": "While this unit leads a unit, if Agathae Dolan is part of it, you get a Miracle die whenever the unit it leads **destroys** an enemy unit. Agathae Dolan's destruction gives you D3 Miracle dice.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-unit",
+          "effects": [
+            {
+              "condition": {
+                "all": [
+                  "this-unit-leading-a-unit",
+                  {
+                    "thisUnitContains": "Agathae Dolan"
+                  }
+                ]
+              },
+              "trigger": {
+                "event": "destroy-unit",
+                "actor": "led-unit",
+                "targetSide": "enemy",
+                "frequency": "each-time"
+              },
+              "effect": {
+                "recipient": "you",
+                "quantity": 1,
+                "kind": "gain-miracle-dice"
+              }
+            },
+            {
+              "trigger": {
+                "event": "model-destroyed",
+                "model": "Agathae Dolan",
+                "owner": "this-unit"
+              },
+              "effect": {
+                "recipient": "you",
+                "quantity": {
+                  "count": 1,
+                  "sides": 3,
+                  "additive": 0
+                },
+                "kind": "gain-miracle-dice"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

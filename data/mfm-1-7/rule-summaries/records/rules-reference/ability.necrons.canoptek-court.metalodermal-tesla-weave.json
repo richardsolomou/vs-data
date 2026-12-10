@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.canoptek-court.metalodermal-tesla-weave",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Canoptek Court",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.canoptek-court"
+    },
+    "summary": "Bearer: a **CRYPTEK** model.\n\nOnce per phase, as an enemy unit declares a charge that targets the bearer's unit, roll a D6. On a result of 2-5, the charging unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), and on a 6 it takes 3 instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CRYPTEK"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "detachment": "Canoptek Court",
+          "effects": [
+            {
+              "kind": "charge-target-retaliation",
+              "roll": "D6",
+              "results": [
+                {
+                  "range": [
+                    2,
+                    5
+                  ],
+                  "mortalWounds": "D3"
+                },
+                {
+                  "value": 6,
+                  "mortalWounds": 3
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "limit": "once-per-phase"
+          }
+        }
+      }
+    }
+  }
+}

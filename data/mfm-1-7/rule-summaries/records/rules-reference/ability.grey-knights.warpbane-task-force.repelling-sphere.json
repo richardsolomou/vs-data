@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.warpbane-task-force.repelling-sphere",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpbane Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.warpbane-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "A **GREY KNIGHTS INFANTRY** unit of yours.",
+      "effect": "Whenever the unit is among the targets of a charge an enemy unit declares, that enemy unit's [Charge roll](vsdata:core-rule/charge-step) gets -1, or -2 if the unit is wholly inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground). This lasts for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** A **GREY KNIGHTS INFANTRY** unit of yours.\n\n**Effect:** Whenever the unit is among the targets of a charge an enemy unit declares, that enemy unit's [Charge roll](vsdata:core-rule/charge-step) gets -1, or -2 if the unit is wholly inside your [Hallowed Ground](vsdata:ability/grey-knights.warpbane-task-force.hallowed-ground). This lasts for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Warpbane Task Force",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "charge",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "GREY KNIGHTS",
+              "INFANTRY"
+            ]
+          },
+          "effects": [
+            {
+              "condition": "target-unit-is-a-target-of-enemy-charge",
+              "roll": "charge",
+              "subtract": 1
+            },
+            {
+              "condition": "target-unit-is-a-target-of-enemy-charge-and-wholly-within-own-hallowed-ground",
+              "roll": "charge",
+              "subtract": 2,
+              "replacesPrevious": true
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "grey-knights.warpbane-task-force.hallowed-ground"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

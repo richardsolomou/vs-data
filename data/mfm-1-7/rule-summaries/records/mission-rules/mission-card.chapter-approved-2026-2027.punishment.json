@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-card",
+  "id": "chapter-approved-2026-2027.punishment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "primary",
+    "summary": "At the start of your turn, pick 1 to 3 enemy units on the battlefield, each meeting either or both of these:\n\n- It is in range of [objectives](vsdata:core-rule/objectives).\n- It **destroyed** a friendly unit during the previous turn.\n\nIf no enemy unit qualifies, pick 1 enemy unit on the battlefield instead. The picked units are **condemned** until your next turn begins.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "items": [
+            {
+              "kind": "choose-units",
+              "window": {
+                "at": "turn-start",
+                "turn": "own"
+              },
+              "choice": {
+                "owner": "enemy",
+                "countMin": 1,
+                "countMax": 3,
+                "location": "battlefield",
+                "eligibleIfAny": [
+                  {
+                    "kind": "within-range",
+                    "of": "objectives"
+                  },
+                  {
+                    "kind": "destroyed-units",
+                    "victimOwner": "friendly",
+                    "minimum": 1,
+                    "window": "previous-turn"
+                  }
+                ],
+                "fallback": {
+                  "when": "no-eligible-unit",
+                  "owner": "enemy",
+                  "count": 1,
+                  "location": "battlefield"
+                }
+              }
+            },
+            {
+              "kind": "designate",
+              "target": "chosen-units",
+              "designation": "condemned",
+              "expires": {
+                "at": "turn-start",
+                "turn": "next-own"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

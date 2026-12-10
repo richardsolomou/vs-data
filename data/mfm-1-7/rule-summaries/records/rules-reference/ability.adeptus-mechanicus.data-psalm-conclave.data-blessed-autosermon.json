@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.data-psalm-conclave.data-blessed-autosermon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Data-psalm Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.data-psalm-conclave"
+    },
+    "summary": "Bearer: a **TECH-PRIEST** model.\n\nOnce per battle, as [your Command phase](vsdata:core-rule/command-phase) begins, you can pick whichever [Benediction of the Omnissiah](vsdata:ability/adeptus-mechanicus.data-psalm-conclave.benedictions-of-the-omnissiah) was left unpicked as the [first battle round](vsdata:core-rule/start-of-battle-round) began. The bearer's unit then has it active, as well as the one your army has active, until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TECH-PRIEST"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "select-extra-rule-option",
+              "target": "own-player",
+              "optionType": "Benediction",
+              "count": 1,
+              "exclude": "choice-at-start-of-first-battle-round",
+              "optional": true
+            },
+            {
+              "type": "grant-rule-option",
+              "target": "bearer-unit",
+              "rule": "Benedictions of the Omnissiah",
+              "option": "chosen-extra-benediction",
+              "additive": true,
+              "duration": "until-start-of-next-own-command-phase"
+            }
+          ],
+          "trigger": {
+            "phase": "command",
+            "owner": "own-player",
+            "point": "start"
+          },
+          "usage": {
+            "limit": "once-per-battle"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adeptus-mechanicus.data-psalm-conclave.benedictions-of-the-omnissiah"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

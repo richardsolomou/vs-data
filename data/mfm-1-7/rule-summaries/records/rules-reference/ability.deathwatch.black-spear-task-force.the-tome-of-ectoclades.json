@@ -1,0 +1,108 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "deathwatch.black-spear-task-force.the-tome-of-ectoclades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Black Spear Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "deathwatch.black-spear-task-force"
+    },
+    "summary": "Bearer: a **WATCH MASTER** or **CAPTAIN** model.\n\nOnce per battle for your whole army, during [your Command phase](vsdata:core-rule/command-phase), the **assault doctrine**, **devastator doctrine** and **tactical doctrine** can all be made active for the bearer's unit until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CAPTAIN"
+                ]
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "deathwatch.watch-master"
+                }
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "imperial-agents.watch-master"
+                }
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "space-marines.captain"
+                }
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Black Spear Task Force",
+          "effects": [
+            {
+              "kind": "activate-combat-doctrine",
+              "doctrines": [
+                "assault",
+                "devastator",
+                "tactical"
+              ],
+              "appliesTo": "bearer-unit",
+              "expires": "start-of-your-next-command-phase"
+            }
+          ],
+          "usage": {
+            "window": {
+              "phase": "command",
+              "turn": "own"
+            },
+            "optional": true,
+            "limit": "once-per-battle-per-army"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

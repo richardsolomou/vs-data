@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.lions-of-the-emperor.unleash-the-lions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lions of the Emperor",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.lions-of-the-emperor"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **ADEPTUS CUSTODES TERMINATOR** unit of yours with 2 or more models.",
+      "effect": "The unit splits into separate units of a single model each, and each new unit's **Starting Strength** is 1."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ADEPTUS CUSTODES TERMINATOR** unit of yours with 2 or more models.\n\n**Effect:** The unit splits into separate units of a single model each, and each new unit's **Starting Strength** is 1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES",
+              "TERMINATOR"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
+        },
+        "detail": {
+          "detachment": "Lions of the Emperor",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "command"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES",
+              "TERMINATOR"
+            ],
+            "minModels": 2
+          },
+          "effects": [
+            {
+              "splitIntoUnitsOfModels": 1,
+              "newUnitsStartingStrength": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

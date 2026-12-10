@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.fires-of-purgation.soul-locked",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Fires of Purgation",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.fires-of-purgation"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **PURGATION SQUAD** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That **PURGATION SQUAD** unit.",
+      "effect": "The unit stays **eligible to shoot** despite that move."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **PURGATION SQUAD** units is picked for a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **PURGATION SQUAD** unit.\n\n**Effect:** The unit stays **eligible to shoot** despite that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "PURGATION SQUAD"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Fires of Purgation",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-selected-to-fall-back"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "PURGATION SQUAD"
+            ],
+            "sameAs": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "eligible-after-fall-back",
+              "actions": [
+                "shoot"
+              ]
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

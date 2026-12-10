@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "active-player-and-opposing-player",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "01. Core Concepts",
+    "ruleNumber": "01.03",
+    "order": 17,
+    "anchor": "01.03",
+    "summary": "One player is always the active player and the other the opposing player.\n\n- Between turns, for example as a battle round begins or ends, the player taking that round’s first turn is active.\n- During a turn, the player whose turn it is is active, but a unit’s controller becomes active from being **selected to move** until that move ends, and from being picked to shoot or fight until its attacks are resolved.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "active-and-opposing-player",
+          "roles": {
+            "outsideTurns": "round-first-player",
+            "duringTurn": "turn-owner",
+            "otherRole": "other-player",
+            "override": {
+              "player": "selected-unit-controller",
+              "from": "selection-to-move-shoot-or-fight",
+              "until": [
+                "end-of-move",
+                "attacks-resolved"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

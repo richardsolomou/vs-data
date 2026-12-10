@@ -1,0 +1,144 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.aspect-host.khaines-vengeance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Aspect Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.aspect-host"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit, other than a **MONSTER** or **VEHICLE**, is picked to [Fall Back](vsdata:core-rule/fall-back).",
+      "target": "An **ASPECT WARRIORS** or **AVATAR OF KHAINE** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of the enemy unit.",
+      "effect": "Every model in the enemy unit takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each test if that unit is [Battle-shocked](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit, other than a **MONSTER** or **VEHICLE**, is picked to [Fall Back](vsdata:core-rule/fall-back).\n\n**Target:** An **ASPECT WARRIORS** or **AVATAR OF KHAINE** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of the enemy unit.\n\n**Effect:** Every model in the enemy unit takes a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each test if that unit is [Battle-shocked](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ASPECT WARRIORS"
+                ]
+              },
+              {
+                "keywords": [
+                  "AVATAR OF KHAINE"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Aspect Host",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement"
+            }
+          ],
+          "timing": "after-enemy-unit-selected-to-fall-back",
+          "triggerUnitKeywordsNone": [
+            "MONSTER",
+            "VEHICLE"
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "ASPECT WARRIORS",
+              "AVATAR OF KHAINE"
+            ],
+            "withinEngagementRangeOf": "triggering-enemy-unit"
+          },
+          "effects": [
+            {
+              "desperateEscapeTest": "every-model-in-enemy-unit"
+            },
+            {
+              "condition": "enemy-unit-battle-shocked",
+              "desperateEscapeModifier": -1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

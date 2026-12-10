@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.wreckas.kaptins-hat",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Wreckas",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.wreckas"
+    },
+    "summary": "Bearer: a **BIG MEK INFANTRY** or **WARBOSS INFANTRY** model.\n\nAfter both armies are deployed, up to 3 **ORKS INFANTRY** units of yours can be redeployed. Any of them can be set up in [Strategic Reserves](vsdata:core-rule/strategic-reserves) as you do, however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BIG MEK",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "WARBOSS"
+                ]
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "orks.big-mek"
+                }
+              }
+            ]
+          }
+        },
+        "attachment": {
+          "units": [
+            "Flash Gitz"
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Wreckas",
+          "effects": [
+            {
+              "trigger": "after-both-players-deployed",
+              "select": {
+                "maxUnits": 3,
+                "side": "friendly",
+                "keywordsAll": [
+                  "ORKS",
+                  "INFANTRY"
+                ],
+                "optional": true
+              },
+              "redeploy": true,
+              "mayPlaceInStrategicReserves": true,
+              "ignoresReserveLimit": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

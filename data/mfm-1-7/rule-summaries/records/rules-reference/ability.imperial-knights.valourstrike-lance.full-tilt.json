@@ -1,0 +1,265 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.valourstrike-lance.full-tilt",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Valourstrike Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.valourstrike-lance"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **IMPERIAL KNIGHTS** unit of yours that has not yet been **selected to move** in the phase.",
+      "effect": "The unit's models get +2\" M, and the unit gets +2 to its [Advance rolls](vsdata:core-rule/advance-move), for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **IMPERIAL KNIGHTS** unit of yours that has not yet been **selected to move** in the phase.\n\n**Effect:** The unit's models get +2\" M, and the unit gets +2 to its [Advance rolls](vsdata:core-rule/advance-move), for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "IMPERIAL KNIGHTS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 2
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 2
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 2
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Valourstrike Lance",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "IMPERIAL KNIGHTS"
+            ],
+            "condition": "not-yet-selected-to-move-this-phase"
+          },
+          "effects": [
+            {
+              "kind": "characteristic-modifier",
+              "characteristic": "M",
+              "deltaInches": 2,
+              "duration": "phase"
+            },
+            {
+              "kind": "roll-modifier",
+              "rolls": [
+                "advance"
+              ],
+              "delta": 2,
+              "duration": "phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

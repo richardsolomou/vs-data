@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.brutalis-dreadnought.brutalis-charge-once-per-phase-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Brutalis Dreadnought",
+    "summary": "Once per phase, this unit can be the target of the [Crushing Impact](vsdata:ability/core.crushing-impact) Stratagem even if that Stratagem has been used already in the phase. If it is, that use costs 1CP less, and it does not stop that Stratagem being used on other units in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.crushing-impact"
+          },
+          {
+            "kind": "core-rule",
+            "id": "crushing-impact"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "limit": {
+            "period": "phase",
+            "scope": "unit",
+            "count": 1
+          },
+          "effect": {
+            "stratagem": "Crushing Impact",
+            "target": "this-unit",
+            "costModifierCP": {
+              "operation": "subtract",
+              "amount": 1
+            },
+            "ignorePreviousUseThisPhase": true,
+            "optional": true,
+            "kind": "modify-stratagem-use"
+          }
+        }
+      }
+    }
+  }
+}

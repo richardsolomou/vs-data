@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "heroic-intervention",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.11",
+    "order": 206,
+    "anchor": "15.11",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.heroic-intervention"
+    },
+    "summary": "Use as the opponent's Charge phase ends on one of your **unengaged** units that is within 12″ of an enemy unit; a **VEHICLE** must also be a **CHARACTER** or **WALKER**. It resolves a charge ([Charge Step](vsdata:core-rule/charge-step)), and when you pay, before the **charge roll**, you pick one mode:\n\n- **Leap to Defend** (1 CP): only enemies that ended a **charge move** in this phase and are in reach can be charge targets.\n- **Into the Fray** (2 CP): a charge roll above 6 after modifiers counts as 6, and any enemy unit up to 6″ away and in reach can be a target.\n\nCP modifiers apply to the chosen mode's full starting cost.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "numbered-core-stratagem",
+          "name": "Heroic Intervention",
+          "ruleNumber": "15.11",
+          "when": {
+            "turn": "opponents",
+            "phase": "charge",
+            "point": "end"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "unengaged": true,
+            "withinEnemyUnitInches": 12,
+            "vehicleRequiresAny": [
+              "CHARACTER",
+              "WALKER"
+            ]
+          },
+          "effect": {
+            "action": "resolve-charge",
+            "coreRulesRef": "11.02",
+            "chooseExactlyOneMode": true,
+            "commitModeAt": "cp-payment",
+            "modeChosenBefore": "charge-roll",
+            "modes": [
+              {
+                "name": "Leap to Defend",
+                "requiresEnemyChargeMoveThisPhase": true,
+                "withinChargeMaximum": true,
+                "originalCp": 1
+              },
+              {
+                "name": "Into the Fray",
+                "requiresEnemyChargeMoveThisPhase": false,
+                "withinChargeMaximum": true,
+                "withinTargetingInches": 6,
+                "capModifiedRoll": 6,
+                "additionalCp": 1,
+                "originalCp": 2
+              }
+            ]
+          },
+          "cost": {
+            "cp": 1,
+            "applyModifiersTo": "mode-original-cp",
+            "minimumCp": 0
+          }
+        }
+      }
+    }
+  }
+}

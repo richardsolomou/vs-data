@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.kabalite-cartel.informant-network",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Kabalite Cartel",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.kabalite-cartel"
+    },
+    "summary": "Bearer: an **ARCHON** model.\n\nAs [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, pick up to 3 **KABALITE WARRIORS** or **HAND OF THE ARCHON** units of yours, in any mix. Those units get [Infiltrators](vsdata:core-ability/infiltrators).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ARCHON"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "to": "unit",
+              "named": true,
+              "picked": {
+                "count": 3
+              },
+              "conditional": true,
+              "recipientKeywords": [
+                "KABALITE WARRIORS",
+                "HAND OF THE ARCHON"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Kabalite Cartel",
+          "effects": [
+            {
+              "step": "declare-battle-formations",
+              "timing": "start-of-step",
+              "select": {
+                "side": "friendly",
+                "maxUnits": 3,
+                "keywordsAny": [
+                  "KABALITE WARRIORS",
+                  "HAND OF THE ARCHON"
+                ]
+              },
+              "grantAbility": "Infiltrators"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
+  }
+}

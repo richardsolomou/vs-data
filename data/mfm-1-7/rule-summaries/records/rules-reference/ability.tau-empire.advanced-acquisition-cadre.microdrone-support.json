@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.advanced-acquisition-cadre.microdrone-support",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Advanced Acquisition Cadre",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.advanced-acquisition-cadre"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **PATHFINDER TEAM** or **STEALTH BATTLESUITS** units **[starts an action](vsdata:core-rule/actions)**.",
+      "target": "That **PATHFINDER TEAM** or **STEALTH BATTLESUITS** unit.",
+      "effect": "Performing that action leaves the unit **eligible to shoot**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **PATHFINDER TEAM** or **STEALTH BATTLESUITS** units **[starts an action](vsdata:core-rule/actions)**.\n\n**Target:** That **PATHFINDER TEAM** or **STEALTH BATTLESUITS** unit.\n\n**Effect:** Performing that action leaves the unit **eligible to shoot**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-started-action"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Keeps the unit eligible as an Observer for For the Greater Good, whose combat effects the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Advanced Acquisition Cadre",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "triggering-unit",
+            "keywordsAny": [
+              "Pathfinder Team",
+              "Stealth Battlesuits"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "shoot-while-performing-action"
+            }
+          ],
+          "restrictions": [],
+          "trigger": "friendly-unit-starts-action"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

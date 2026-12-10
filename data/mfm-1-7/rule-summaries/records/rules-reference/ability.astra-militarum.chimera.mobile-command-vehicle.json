@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.chimera.mobile-command-vehicle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chimera",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), a single **OFFICER** model [embarked](vsdata:core-rule/embarking) in this **TRANSPORT** can still issue [Orders](vsdata:ability/astra-militarum.voice-of-command) while off the battlefield. Treat this **TRANSPORT** as its position when measuring distances for them.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.chimera.transport"
+          },
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          }
+        ],
+        "detail": {
+          "source": "this-transport",
+          "turn": "own",
+          "phase": "command",
+          "permission": {
+            "actor": {
+              "entity": "model",
+              "keyword": "OFFICER",
+              "selectionCount": 1,
+              "mustBeEmbarkedIn": "this-transport"
+            },
+            "action": "issue-orders",
+            "optional": true,
+            "whileEmbarked": true,
+            "measurementOrigin": "this-transport"
+          }
+        }
+      }
+    }
+  }
+}

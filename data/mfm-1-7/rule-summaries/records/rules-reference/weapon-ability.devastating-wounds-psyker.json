@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "weapon-ability",
+  "id": "devastating-wounds-psyker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "summary": "This weapon ability works only when the target unit has the **PSYKER** keyword. Against such a unit, whenever an attack with the weapon scores a **critical wound**, that attack's sequence stops, and the target unit takes a number of mortal wounds matching the weapon's D, applied once those attacks' normal damage is resolved.\n\nNo more than 1 model can be damaged by the mortal wounds from each critical wound, and any surplus from that attack is lost.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "devastating-wounds"
+          }
+        ],
+        "detail": {
+          "weaponAbility": "[DEVASTATING WOUNDS]",
+          "targetGate": {
+            "scope": "per-attack",
+            "target": "unit",
+            "anyKeywords": [
+              "PSYKER"
+            ],
+            "basis": "Core Rules, Abilities: a weapon ability followed by keywords works only against a target unit with 1 or more of them"
+          },
+          "trigger": "critical wound",
+          "effect": {
+            "attackSequenceEnds": true,
+            "mortalWounds": "equal to the weapon's D characteristic",
+            "timing": "after normal damage from those attacks",
+            "maxModelsDamagedPerCriticalWound": 1,
+            "excess": "lost"
+          },
+          "example": {
+            "weaponD": 3,
+            "mortalWounds": 3,
+            "woundsToDestroyOneModel": 2,
+            "modelsDestroyed": 1,
+            "mortalWoundsLost": 1
+          }
+        }
+      }
+    }
+  }
+}

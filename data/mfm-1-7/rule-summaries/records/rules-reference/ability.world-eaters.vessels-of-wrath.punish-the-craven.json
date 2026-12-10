@@ -1,0 +1,135 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.vessels-of-wrath.punish-the-craven",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "World Eaters Faction Pack: Version 1.3",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Vessels of Wrath",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.vessels-of-wrath"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as a unit is picked for a **[fall-back move](vsdata:core-rule/fall-back)**, while it is in [Engagement Range](vsdata:core-rule/engagement-range) of one of your **WORLD EATERS CHARACTER** units.",
+      "target": "That same **WORLD EATERS CHARACTER** unit.",
+      "effect": "Whenever an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit is picked for a **fall-back move**, it has to make that move in **[desperate escape](vsdata:core-rule/desperate-escape-2)** mode, and if it is **[battle-shocked](vsdata:core-rule/battle-shock)**, its **[hazard rolls](vsdata:core-rule/hazard-rolls)** for the move get -1."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as a unit is picked for a **[fall-back move](vsdata:core-rule/fall-back)**, while it is in [Engagement Range](vsdata:core-rule/engagement-range) of one of your **WORLD EATERS CHARACTER** units.\n\n**Target:** That same **WORLD EATERS CHARACTER** unit.\n\n**Effect:** Whenever an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit is picked for a **fall-back move**, it has to make that move in **[desperate escape](vsdata:core-rule/desperate-escape-2)** mode, and if it is **[battle-shocked](vsdata:core-rule/battle-shock)**, its **[hazard rolls](vsdata:core-rule/hazard-rolls)** for the move get -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "World Eaters Faction Pack: Version 1.3",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_world_eaters-rxxj1fzeoh-kfx1cectxb.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "WORLD EATERS",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "window": {
+            "phase": "Movement",
+            "turn": "opponent",
+            "event": "enemy unit selected to make a fall-back move while engaged with a friendly WORLD EATERS CHARACTER unit"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywords": "WORLD EATERS CHARACTER",
+            "binding": "engaged friendly unit from trigger"
+          },
+          "effect": {
+            "type": "forced fall-back mode",
+            "mode": "desperate escape",
+            "recipient": "each enemy unit engaged with the target that is selected to make a fall-back move",
+            "hazardRollModifier": {
+              "amount": -1,
+              "if": "that enemy unit is battle-shocked"
+            }
+          },
+          "duration": "end-of-phase",
+          "durationBasis": "Core Rules 01.02.02: the effect has no printed duration, so it lasts for the rest of the phase it was used in.",
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

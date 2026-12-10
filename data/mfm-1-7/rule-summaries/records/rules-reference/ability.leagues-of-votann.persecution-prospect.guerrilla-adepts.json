@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.persecution-prospect.guerrilla-adepts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Persecution Prospect",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.persecution-prospect"
+    },
+    "summary": "After this unit has shot in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit that those attacks hit. That unit is assailed, and ranged attacks by your **LEAGUES OF VOTANN** units against an assailed unit get **[IGNORES COVER]**.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "trigger": {
+              "phase": "shooting",
+              "turn": "own",
+              "event": "this-unit-has-shot"
+            },
+            "effects": [
+              {
+                "action": "apply-condition",
+                "condition": "assailed",
+                "target": "enemy-unit-hit-by-those-attacks",
+                "until": null
+              }
+            ],
+            "conditionEffect": {
+              "assailed": {
+                "friendlyKeywords": [
+                  "LEAGUES OF VOTANN"
+                ],
+                "attacks": "ranged",
+                "grantWeaponAbility": "ignores-cover"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

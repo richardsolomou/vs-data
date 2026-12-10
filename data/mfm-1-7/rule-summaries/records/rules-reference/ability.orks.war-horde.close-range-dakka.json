@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.war-horde.close-range-dakka",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "War Horde",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.war-horde"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **ORKS** units is **selected to shoot**.",
+      "target": "That **ORKS** unit.",
+      "effect": "The unit's ranged attacks get **[[RAPID FIRE 1]](vsdata:weapon-ability/rapid-fire)**; an attack that already has **[RAPID FIRE]** instead adds 1 to its **[RAPID FIRE]** value, turning **[RAPID FIRE 1]** into **[RAPID FIRE 2]**, for example."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **ORKS** units is **selected to shoot**.\n\n**Target:** That **ORKS** unit.\n\n**Effect:** The unit's ranged attacks get **[[RAPID FIRE 1]](vsdata:weapon-ability/rapid-fire)**; an attack that already has **[RAPID FIRE]** instead adds 1 to its **[RAPID FIRE]** value, turning **[RAPID FIRE 1]** into **[RAPID FIRE 2]**, for example.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-shoot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ORKS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "An Or: bullet that changes what an effect gives is read as a numbered option with no effect."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "rapid-fire"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "friendly-unit-selected-to-shoot"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "Orks"
+            ],
+            "selection": "unit-from-trigger"
+          },
+          "effects": [
+            {
+              "kind": "grant-or-increase-weapon-ability",
+              "subject": "ranged-attacks-by-selected-unit",
+              "ability": "rapid-fire",
+              "withoutExistingValue": {
+                "set": 1
+              },
+              "withExistingValue": {
+                "add": 1
+              },
+              "example": {
+                "before": 1,
+                "after": 2
+              },
+              "duration": "shooting-for-triggering-selection"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.onager-dunecrawler.emanatus-force-field",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Onager Dunecrawler",
+    "summary": "**Aura (6\")**: while an **ADEPTUS MECHANICUS BATTLELINE** model of yours is wholly within range, it gets a 4+ [invulnerable save](vsdata:core-rule/save-rolls) versus ranged attacks.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "invulnerableSave": {
+          "roll": 4,
+          "keywords": [
+            "ADEPTUS MECHANICUS BATTLELINE"
+          ],
+          "conditional": true,
+          "against": "ranged"
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS MECHANICUS BATTLELINE"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ADEPTUS MECHANICUS BATTLELINE"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "origin": "this-model",
+          "aura": {
+            "emitter": {
+              "entity": "model",
+              "selector": "this-model"
+            },
+            "recipient": {
+              "side": "friendly",
+              "entity": "model",
+              "allKeywords": [
+                "ADEPTUS MECHANICUS",
+                "BATTLELINE"
+              ],
+              "excludedKeywords": []
+            },
+            "measurement": {
+              "from": "this-model",
+              "to": "recipient-model",
+              "kind": "wholly-within",
+              "distanceInches": 6
+            },
+            "duration": "while-recipient-meets-range-and-filter",
+            "stacking": {
+              "sameAuraOnSameUnit": "single-application",
+              "basis": {
+                "kind": "core-rule",
+                "id": "75f704c6-b00a-4461-a01c-f1f2264eb2b0"
+              }
+            }
+          },
+          "effects": [
+            {
+              "kind": "invulnerable-save",
+              "recipient": "recipient-model",
+              "threshold": "4+",
+              "attackType": "ranged"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

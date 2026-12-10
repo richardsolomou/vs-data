@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.daemonic-incursion.soulstealer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Daemonic Incursion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.daemonic-incursion"
+    },
+    "summary": "Bearer: a **SLAANESH LEGIONES DAEMONICA** model.\n\nWhenever an enemy model is destroyed by one of the bearer's melee attacks, roll a D6, adding 1 if the bearer is in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos). If the result is 4+, the bearer gets back a lost wound.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SLAANESH"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Daemonic Incursion",
+            "points": 15,
+            "eligibility": {
+              "keywordsAll": [
+                "SLAANESH",
+                "LEGIONES DAEMONICA"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "regain-wounds-roll",
+                "trigger": "bearer destroys an enemy model with a melee attack",
+                "roll": "D6",
+                "modifier": {
+                  "op": "add",
+                  "value": 1,
+                  "condition": "bearer within your army's Shadow of Chaos"
+                },
+                "success": "4+",
+                "regainLostWounds": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

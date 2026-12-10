@@ -1,0 +1,157 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.goretrack-onslaught.fury-unleashed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Goretrack Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.goretrack-onslaught"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "A **WORLD EATERS RHINO** model of yours that any of those attacks hit and that still has wounds left.",
+      "effect": "A **KHORNE BERZERKERS** unit embarked in the model can carry out a **[disembark move](vsdata:core-rule/disembark-move)**, followed by a **[surge move](vsdata:core-rule/surge-move)** of at most D6+2\".",
+      "restrictions": "No unit can be targeted by both **[Unrelenting Advance](vsdata:ability/world-eaters.goretrack-onslaught.unrelenting-advance)** and this Stratagem in one phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** A **WORLD EATERS RHINO** model of yours that any of those attacks hit and that still has wounds left.\n\n**Effect:** A **KHORNE BERZERKERS** unit embarked in the model can carry out a **[disembark move](vsdata:core-rule/disembark-move)**, followed by a **[surge move](vsdata:core-rule/surge-move)** of at most D6+2\".\n\n**Restrictions:** No unit can be targeted by both **[Unrelenting Advance](vsdata:ability/world-eaters.goretrack-onslaught.unrelenting-advance)** and this Stratagem in one phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "WORLD EATERS",
+              "RHINO"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Can trigger another rule's attack effects or mortal wounds, which the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.goretrack-onslaught.unrelenting-advance"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Goretrack Onslaught",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponents"
+              }
+            ],
+            "event": "enemy-unit-finishes-shooting",
+            "actor": "triggering-enemy"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "model",
+            "count": 1,
+            "allKeywords": [
+              "WORLD EATERS",
+              "RHINO"
+            ],
+            "condition": {
+              "hitBy": "triggering-enemy",
+              "minimumHits": 1,
+              "minimumRemainingWounds": 1
+            }
+          },
+          "effects": [
+            {
+              "action": "disembark",
+              "actor": "one-embarked-unit",
+              "keywords": [
+                "KHORNE BERZERKERS"
+              ],
+              "fromModel": "chosen-rhino",
+              "optional": true
+            },
+            {
+              "action": "surge-move",
+              "actor": "disembarked-unit",
+              "after": "disembark",
+              "maximumInches": {
+                "dice": "D6",
+                "bonus": 2
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "action": "forbid-combined-targeting",
+              "recipient": "same-unit",
+              "stratagems": [
+                "fury-unleashed",
+                "unrelenting-advance"
+              ],
+              "window": "same-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

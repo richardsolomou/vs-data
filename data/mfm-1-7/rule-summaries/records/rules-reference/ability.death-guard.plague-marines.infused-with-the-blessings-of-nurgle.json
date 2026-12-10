@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.plague-marines.infused-with-the-blessings-of-nurgle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Plague Marines",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), whenever this unit has shot, pick an enemy unit that any of those attacks hit. It is Afflicted until your next turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "datasheet": "Plague Marines",
+          "trigger": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "after-this-unit-has-shot"
+          },
+          "effect": {
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "condition": "hit by one or more of those attacks"
+            },
+            "afflicted": true,
+            "until": "start-of-your-next-turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

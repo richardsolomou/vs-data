@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.precision",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "As the Allocation Order step begins for attacks with at least one **[[PRECISION]](vsdata:weapon-ability/precision)** weapon, if an attacking model can see a **CHARACTER** model in the target unit, the active player can pick an allocation group holding such a **CHARACTER** model. If they do, that group becomes the current allocation group until the attacks end or that group is destroyed, whichever comes first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "interpretation": [
+      {
+        "question": "Where does allocation continue after the chosen CHARACTER group is destroyed?"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-keyword",
+          "appliesTo": "attacks made with one or more [PRECISION] weapons",
+          "timing": {
+            "step": "Allocation Order",
+            "ruleRef": "05.03",
+            "point": "start"
+          },
+          "condition": {
+            "targetUnitContains": "one or more CHARACTER models",
+            "visibleToAtLeastOneAttackingModel": true
+          },
+          "optional": true,
+          "chooser": "active player",
+          "effect": {
+            "select": "one allocation group containing one of those visible CHARACTER models",
+            "becomes": "current allocation group"
+          },
+          "duration": {
+            "until": [
+              "those attacks are resolved",
+              "that CHARACTER group is destroyed"
+            ],
+            "whicheverFirst": true
+          },
+          "afterSelectedGroupDestroyed": {
+            "remainingAttacks": "allocated in the normal allocation order",
+            "startFrom": "first group that still has models",
+            "basis": "owner-ruling"
+          },
+          "chooserRule": {
+            "ruleRef": "01.03",
+            "meaning": "controlling player of the unit selected to shoot or fight, until those attacks are resolved"
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:precision",
+            "referenceQid": "weapon-ability:precision"
+          }
+        }
+      }
+    }
+  }
+}

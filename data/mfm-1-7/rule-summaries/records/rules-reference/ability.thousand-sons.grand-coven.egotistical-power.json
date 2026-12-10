@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.grand-coven.egotistical-power",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grand Coven",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.grand-coven"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **THOUSAND SONS PSYKER** unit of yours.",
+      "effect": "Pick **Imbued Manifestation**, **Psychic Maelstrom** or **Wrath of the Immaterium** from [Kindred Sorcery](vsdata:ability/thousand-sons.grand-coven.kindred-sorcery). The unit benefits from that ability, and from no other Kindred Sorcery ability, until your next Command phase, even if it has already been picked this battle."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **THOUSAND SONS PSYKER** unit of yours.\n\n**Effect:** Pick **Imbued Manifestation**, **Psychic Maelstrom** or **Wrath of the Immaterium** from [Kindred Sorcery](vsdata:ability/thousand-sons.grand-coven.kindred-sorcery). The unit benefits from that ability, and from no other Kindred Sorcery ability, until your next Command phase, even if it has already been picked this battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which attacks or targets get another rule's bonus, which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ]
+          },
+          "effects": [
+            {
+              "action": "select-kindred-sorcery-option",
+              "recipient": "target-unit",
+              "options": [
+                "imbued-manifestation",
+                "psychic-maelstrom",
+                "wrath-of-the-immaterium"
+              ],
+              "count": 1,
+              "allowPreviouslySelected": true
+            },
+            {
+              "action": "replace-kindred-sorcery-for-unit",
+              "recipient": "target-unit",
+              "replace": "current-army-wide-option",
+              "withOption": "selected-option",
+              "duration": {
+                "until": "start-of-your-next-command-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.grand-coven.kindred-sorcery"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

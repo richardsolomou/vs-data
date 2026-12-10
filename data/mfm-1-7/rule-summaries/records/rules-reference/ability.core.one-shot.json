@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.one-shot",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "**[One Shot](vsdata:weapon-ability/one-shot)**. Each weapon has a single use for the whole battle. Bringing back its destroyed bearer does not refresh that use. A unit newly added to the army has a fresh use for each of its weapons with this tag.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "limit": {
+            "per": "weapon",
+            "uses": 1,
+            "scope": "battle"
+          },
+          "returnedModel": {
+            "trigger": "destroyed model returns to a unit",
+            "usedWeaponsReusable": false
+          },
+          "newUnit": {
+            "trigger": "new unit joins the army",
+            "usesPerWeapon": 1,
+            "scope": "battle"
+          },
+          "notInThisSection": {
+            "turnOrPhaseLimit": false
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:one-shot",
+            "referenceQid": "weapon-ability:one-shot"
+          }
+        }
+      }
+    }
+  }
+}

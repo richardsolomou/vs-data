@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.contagion-engines.bloodrust-deluge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Contagion Engines",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.contagion-engines"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **CONTAGION ENGINE** units is **selected to shoot**.",
+      "target": "That **CONTAGION ENGINE** unit.",
+      "effect": "Pick a **visible** enemy unit. It counts as **Afflicted** until the **CONTAGION ENGINE** unit finishes its attacks."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as one of your **CONTAGION ENGINE** units is **selected to shoot**.\n\n**Target:** That **CONTAGION ENGINE** unit.\n\n**Effect:** Pick a **visible** enemy unit. It counts as **Afflicted** until the **CONTAGION ENGINE** unit finishes its attacks.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-shoot"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends the Afflicted status to more units or over a wider range, which changes the attacks its effects apply to; withheld."
+        },
+        "detail": {
+          "type": "",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "select-friendly-unit-to-shoot",
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "Contagion Engine"
+            ],
+            "mode": "trigger-unit"
+          },
+          "effects": [
+            {
+              "kind": "select-unit",
+              "id": "affected-enemy",
+              "owner": "enemy",
+              "count": 1,
+              "visibleFrom": "target-unit"
+            },
+            {
+              "kind": "apply-status",
+              "recipient": "affected-enemy",
+              "status": "Afflicted",
+              "duration": {
+                "until": "target-unit-has-attacked"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

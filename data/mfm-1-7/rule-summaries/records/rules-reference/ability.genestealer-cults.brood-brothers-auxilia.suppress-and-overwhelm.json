@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.brood-brothers-auxilia.suppress-and-overwhelm",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brood Brothers Auxilia",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.brood-brothers-auxilia"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **ASTRA MILITARUM** units has shot.",
+      "target": "That **ASTRA MILITARUM** unit.",
+      "effect": "Pick an enemy unit hit by any of those attacks. These apply to it for the rest of the turn:\n\n- the **[Fire Overwatch](vsdata:ability/core.fire-overwatch)** Stratagem cannot target it\n- whenever a **GENESTEALER CULTS** unit of yours declares a charge against it, that unit's [Charge roll](vsdata:core-rule/charge-step) can be re-rolled"
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **ASTRA MILITARUM** units has shot.\n\n**Target:** That **ASTRA MILITARUM** unit.\n\n**Effect:** Pick an enemy unit hit by any of those attacks. These apply to it for the rest of the turn:\n\n- the **[Fire Overwatch](vsdata:ability/core.fire-overwatch)** Stratagem cannot target it\n- whenever a **GENESTEALER CULTS** unit of yours declares a charge against it, that unit's [Charge roll](vsdata:core-rule/charge-step) can be re-rolled",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Brood Brothers Auxilia",
+          "when": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "friendly-unit-has-shot",
+            "unitKeywordsAll": [
+              "ASTRA MILITARUM"
+            ]
+          },
+          "target": {
+            "unit": "that-astra-militarum-unit"
+          },
+          "effects": [
+            {
+              "select": {
+                "count": 1,
+                "side": "enemy",
+                "condition": "hit-by-those-attacks"
+              }
+            },
+            {
+              "enemyUnit": "selected",
+              "cannotBeTargetedBy": "Fire Overwatch",
+              "duration": "end-of-turn"
+            },
+            {
+              "chargeBy": {
+                "keywordsAll": [
+                  "GENESTEALER CULTS"
+                ]
+              },
+              "againstSelected": true,
+              "reroll": "charge",
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

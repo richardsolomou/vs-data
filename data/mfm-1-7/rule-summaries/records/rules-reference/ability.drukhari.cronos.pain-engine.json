@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.cronos.pain-engine",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cronos",
+    "summary": "Whenever you pay a [Pain token](vsdata:ability/drukhari.power-from-pain) to make a unit of yours up to 9\" from this unit Empowered, roll a D6, with +1 to the roll if any model in this unit lacks a spirit vortex, and on a 5+ you get 1 Pain token. Only tokens paid to Empower a unit can set off this ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "pain-spend-refund-aura",
+          "trigger": {
+            "controller": "self",
+            "spendPainTokens": 1,
+            "purpose": "empower",
+            "recipient": "friendly-unit",
+            "recipientMaxInchesFromSourceUnit": 9
+          },
+          "refund": {
+            "die": "D6",
+            "rollCount": 1,
+            "modifiedResultAtLeast": 5,
+            "gainPainTokens": 1,
+            "modifier": {
+              "add": 1,
+              "requiresAtLeastOneModelInSourceUnitWithoutWeapon": "spirit vortex"
+            }
+          },
+          "excludeSpendsForOtherPurposes": true
+        }
+      }
+    }
+  }
+}

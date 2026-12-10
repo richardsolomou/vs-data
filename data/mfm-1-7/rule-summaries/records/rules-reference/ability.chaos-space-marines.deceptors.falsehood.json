@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.deceptors.falsehood",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Deceptors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.deceptors"
+    },
+    "summary": "Bearer: a **CHAOS LORD** model, not a **TERMINATOR** or **JUMP PACK** model.\n\nWhen you declare battle formations, the bearer can start in Reserves instead of on the battlefield. If it does, then in [your Movement phase](vsdata:core-rule/movement-phase) of a turn of your choice, you can pick a model in a **LEGIONARIES** or **CHOSEN** unit of yours that is on the battlefield, has 2 or more models left and is not an [Attached unit](vsdata:core-rule/attached-units).\n\nThat model is **destroyed**, with no rules that trigger on a model's destruction applying. Set the bearer up as near as it can be to the spot where that model died. It can be set up in [Engagement Range](vsdata:core-rule/engagement-range) only of enemy units that the destroyed model was in Engagement Range of. The bearer then becomes that unit's Leader, attached to it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CHAOS LORD"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "JUMP PACK",
+              "TERMINATOR"
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Deceptors",
+          "deployment": {
+            "step": "declare-battle-formations",
+            "option": "reserves"
+          },
+          "arrival": {
+            "phase": "own-movement",
+            "times": 1,
+            "host": {
+              "side": "friendly",
+              "keywordsAny": [
+                "LEGIONARIES",
+                "CHOSEN"
+              ],
+              "minimumModels": 2,
+              "onBattlefield": true,
+              "attached": false
+            },
+            "sacrifice": {
+              "count": 1,
+              "destroyedTriggers": "ignored"
+            },
+            "setUp": "as-close-as-possible-to-sacrificed-model",
+            "engagement": "only-with-units-the-sacrificed-model-was-engaged-with",
+            "then": "attach-as-leader"
+          }
+        }
+      }
+    }
+  }
+}

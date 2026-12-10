@@ -1,0 +1,289 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.cult-of-blood.bloody-vengeance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cult of Blood",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.cult-of-blood"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after an enemy unit destroys one of your **WORLD EATERS MONSTER** or **WORLD EATERS TITANIC** units.",
+      "target": "That **WORLD EATERS MONSTER** or **WORLD EATERS TITANIC** unit, even though it is **destroyed**.",
+      "effect": "Your **JAKHALS** and **GOREMONGERS** units can re-roll their Hit rolls for attacks against that enemy unit for the rest of the battle."
+    },
+    "summary": "**When:** Any phase, after an enemy unit destroys one of your **WORLD EATERS MONSTER** or **WORLD EATERS TITANIC** units.\n\n**Target:** That **WORLD EATERS MONSTER** or **WORLD EATERS TITANIC** unit, even though it is **destroyed**.\n\n**Effect:** Your **JAKHALS** and **GOREMONGERS** units can re-roll their Hit rolls for attacks against that enemy unit for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "WORLD EATERS",
+                  "MONSTER"
+                ]
+              },
+              {
+                "keywords": [
+                  "WORLD EATERS",
+                  "TITANIC"
+                ]
+              }
+            ],
+            "conditions": [
+              "just-destroyed"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "WORLD EATERS MONSTER"
+                ],
+                [
+                  "WORLD EATERS TITANIC"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "JAKHALS"
+                  ],
+                  [
+                    "GOREMONGERS"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "JAKHALS",
+                        "GOREMONGERS"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitReroll": "failed"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "JAKHALS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "GOREMONGERS"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachment": "Cult of Blood",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "friendly-unit-just-destroyed-by-enemy-unit"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              [
+                "WORLD EATERS",
+                "MONSTER"
+              ],
+              [
+                "WORLD EATERS",
+                "TITANIC"
+              ]
+            ],
+            "justDestroyed": true,
+            "targetableWhileDestroyed": true
+          },
+          "effects": [
+            {
+              "attackers": {
+                "side": "friendly",
+                "keywordsAny": [
+                  "JAKHALS",
+                  "GOREMONGERS"
+                ]
+              },
+              "condition": "target-is-the-destroying-enemy-unit",
+              "reroll": [
+                "hit"
+              ]
+            }
+          ],
+          "duration": "end-of-battle",
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

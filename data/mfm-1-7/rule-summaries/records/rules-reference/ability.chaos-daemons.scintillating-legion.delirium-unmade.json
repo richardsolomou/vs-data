@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.scintillating-legion.delirium-unmade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "126",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=126"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Scintillating Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.scintillating-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **LEGIONES DAEMONICA TZEENTCH** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units. Or, if you spend a [Flux token](vsdata:ability/chaos-daemons.scintillating-legion.fates-in-flux) as you use this Stratagem, up to 2 **LEGIONES DAEMONICA TZEENTCH** units of yours instead, including ones in Engagement Range of enemy units.",
+      "effect": "Take the units off the battlefield and put them in [Strategic Reserves](vsdata:core-rule/strategic-reserves)."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **LEGIONES DAEMONICA TZEENTCH** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units. Or, if you spend a [Flux token](vsdata:ability/chaos-daemons.scintillating-legion.fates-in-flux) as you use this Stratagem, up to 2 **LEGIONES DAEMONICA TZEENTCH** units of yours instead, including ones in Engagement Range of enemy units.\n\n**Effect:** Take the units off the battlefield and put them in [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "126",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=126"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "TZEENTCH"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "window": [
+            "end of opposing Fight phase"
+          ],
+          "target": {
+            "unit": "LEGIONES DAEMONICA TZEENTCH",
+            "count": 1,
+            "withinEnemyEngagementRange": false,
+            "replacement": {
+              "fluxTokens": 1,
+              "maxUnits": 2,
+              "maySelectEngaged": true
+            }
+          },
+          "effect": {
+            "transfer": "battlefield to Strategic Reserves"
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.scintillating-legion.fates-in-flux"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.vindicare-assassin.dead-shot",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Vindicare Assassin",
+    "summary": "As this unit gets **selected to shoot**, these apply until it has shot:\n\n- **[Hidden](vsdata:core-rule/hidden)** enemy units get +15\" **detection range**\n- enemy units lose [Lone Operative](vsdata:core-ability/lone-operative)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "event": "selected-to-shoot",
+            "unit": "owning-unit"
+          },
+          "duration": {
+            "ends": "owning-unit-finishes-shooting"
+          },
+          "effects": [
+            {
+              "type": "suppress-ability",
+              "recipient": "enemy-units",
+              "ability": "lone-operative"
+            },
+            {
+              "type": "modify-detection-range",
+              "recipient": "hidden-enemy-units",
+              "operation": "add",
+              "distanceInches": 15
+            }
+          ]
+        }
+      }
+    }
+  }
+}

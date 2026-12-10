@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.champions-of-contagion.needle-of-nurgle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Champions of Contagion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.champions-of-contagion"
+    },
+    "summary": "Bearer: a **PLAGUE SURGEON** model.\n\nWhenever the bearer's **Tainted Narthecium** ability is used, it can bring back as many as D3 **destroyed** models to its unit, not just one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "PLAGUE SURGEON"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "replace-return-limit",
+              "target": "destroyed-models-in-bearer-unit",
+              "rule": "Tainted Narthecium",
+              "maximum": "D3",
+              "replaces": 1,
+              "optional": true,
+              "preserveOtherRuleConditions": true
+            }
+          ],
+          "trigger": "bearer-uses-tainted-narthecium"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.sorcerer.wracking-agonies",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sorcerer",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this model has finished shooting, pick an **INFANTRY** unit that at least one of its **Agonising Energies** attacks hit; it is wracked with agonies until your next turn. A unit wracked with agonies gets -2\" M and -2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "psychic": true,
+          "when": "your Shooting phase, after this model has shot",
+          "select": {
+            "count": 1,
+            "keywordsAll": [
+              "INFANTRY"
+            ],
+            "hitByAtLeast": 1,
+            "weapon": "Agonising Energies"
+          },
+          "status": "wracked with agonies",
+          "duration": "until start of your next turn",
+          "whileStatus": [
+            {
+              "characteristic": "M",
+              "reduceInches": 2
+            },
+            {
+              "roll": "charge",
+              "reduceBy": 2
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

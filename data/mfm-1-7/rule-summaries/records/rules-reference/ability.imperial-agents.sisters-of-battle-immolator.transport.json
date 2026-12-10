@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.sisters-of-battle-immolator.transport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sisters of Battle Immolator",
+    "summary": "This model's [transport capacity](vsdata:core-rule/transport-capacity) is 6, for **ORDO HERETICUS INFANTRY** models only.\n\nAs [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, you can pick a **SISTERS OF BATTLE SQUAD** of yours and split it into 2 units, with model counts as equal as possible, noting which models form each, and then:\n\n- one of the 2 must begin the battle [embarked](vsdata:core-rule/embarking) in this **TRANSPORT**\n- the second one can begin the battle inside a different **TRANSPORT**, or be set up as a unit of its own",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "splitsUnit": {
+            "selectors": [
+              "SISTERS OF BATTLE SQUAD"
+            ]
+          }
+        },
+        "detail": {
+          "transport": {
+            "capacity": {
+              "models": 6,
+              "keywordsAny": [
+                "ORDO HERETICUS INFANTRY"
+              ]
+            }
+          },
+          "splitUnit": {
+            "when": "start of the Declare Battle Formations step",
+            "optional": true,
+            "count": 1,
+            "unitsAny": [
+              "SISTERS OF BATTLE SQUAD"
+            ],
+            "into": 2,
+            "sizes": "as equal as possible",
+            "recordModels": true,
+            "embarked": {
+              "oneMustStartEmbarkedIn": "this model",
+              "otherMay": [
+                "start embarked in another TRANSPORT",
+                "be deployed as a separate unit"
+              ]
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "transport-capacity"
+          }
+        ]
+      }
+    }
+  }
+}

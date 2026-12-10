@@ -1,0 +1,556 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.waaagh",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "Your **ORKS** units that have this ability get to re-roll their [Advance rolls](vsdata:core-rule/advance-move), and other rules can make them **riled up**. While one of them is **riled up**:\n\n- it gets a 5+ invulnerable save\n- its ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)**\n- it can still declare a charge after making an **[advance move](vsdata:core-rule/advance-move)**\n\n**War Cry**: For your whole army, once per battle, as [either player's Command phase](vsdata:core-rule/command-phase) begins, you can make every **ORKS** unit of yours with the **Waaagh!** ability **riled up** until the next turn ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "invulnerableSave": {
+          "roll": 5,
+          "conditional": true
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ORKS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "own-status",
+                      "status": "RILED UP"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "ORKS"
+                      ]
+                    },
+                    {
+                      "kind": "own-status",
+                      "status": "RILED UP"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ORKS"
+                        ]
+                      },
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "own-status",
+                      "status": "RILED UP"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 5
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "ORKS"
+                      ]
+                    },
+                    {
+                      "kind": "own-status",
+                      "status": "RILED UP"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ORKS"
+                        ]
+                      },
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "invulnerable": 5
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "own-status",
+                      "status": "RILED UP"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "ORKS"
+                      ]
+                    },
+                    {
+                      "kind": "own-status",
+                      "status": "RILED UP"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "invulnerable": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ORKS"
+                        ]
+                      },
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "invulnerable": 5
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "ORKS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "ORKS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "ORKS"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "passive": {
+            "recipientFaction": "Orks",
+            "recipientRelationship": "friendly",
+            "requiresAbility": "Waaagh!",
+            "advanceRollReroll": true
+          },
+          "state": {
+            "label": "Riled Up",
+            "canBeGrantedByOtherRules": true,
+            "grantDetails": "defined-by-granting-rule",
+            "effectsWhileStateActive": {
+              "invulnerableSaveThreshold": 5,
+              "rangedAttackAbility": "Assault",
+              "advanceMoveDoesNotPreventChargeDeclaration": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

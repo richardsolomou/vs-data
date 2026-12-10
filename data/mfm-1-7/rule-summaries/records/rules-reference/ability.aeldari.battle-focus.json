@@ -1,0 +1,161 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.battle-focus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **ASURYANI** as your [Army Faction](vsdata:core-rule/select-army-faction), as each [battle round](vsdata:core-rule/start-of-battle-round) begins, you get Battle Focus tokens by [battle size](vsdata:core-rule/select-battle-size): 2 in Incursion, 4 in Strike Force or 6 in Onslaught. Tokens you have not spent are lost as the battle round ends.\n\nWhenever the trigger of an Agile Manoeuvre below happens, you can spend a token to have an eligible unit carry it out. A unit with this ability is eligible while it has carried out no Agile Manoeuvre yet in that phase. Unless a manoeuvre says otherwise, each one can be triggered only once per phase. The Agile Manoeuvres are:\n\n- **Swift as the Wind**: whenever an eligible unit of yours is picked to make a [normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back), its models get +2\" M for the rest of the phase. This one can be triggered several times in a phase, by a new unit for each use.\n- **Flitting Shadows**: whenever an eligible unit of yours is picked to make a normal move, advance move or fall-back move, declares a charge, or is placed on the battlefield, enemy units cannot shoot it with the [Fire Overwatch](vsdata:ability/core.fire-overwatch) Stratagem for the rest of the turn.\n- **Star Engines**: whenever an eligible **VEHICLE** unit of yours is picked for an advance move, its ranged weapons get **[[ASSAULT]](vsdata:weapon-ability/assault)** for the rest of the turn.\n- **Sudden Strike**: after an eligible unit of yours ends a [charge move](vsdata:core-rule/charge-move), each [pile-in move](vsdata:core-rule/pile-in-move) or [consolidation move](vsdata:core-rule/consolidation-move) by its models can be up to 6\" long rather than 3\", for the rest of the turn.\n- **Opportunity Seized**: after an enemy unit finishes a fall-back move, an eligible unit of yours, not a **TITANIC** unit, that began the phase in [Engagement Range](vsdata:core-rule/engagement-range) of it can be moved up to D6+1\" with a normal move.\n- **Fade Back**: after an enemy unit shoots in [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), an eligible unit of yours, not a **TITANIC** unit, that was hit by any of its attacks can be moved up to D6+1\" with a normal move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            },
+            {
+              "at": "round-end",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "armyFaction": "ASURYANI",
+          "tokens": {
+            "grant": "battle-round-start",
+            "expire": "battle-round-end",
+            "byBattleSize": {
+              "incursion": 2,
+              "strikeForce": 4,
+              "onslaught": 6
+            },
+            "costPerUse": 1
+          },
+          "eligibility": {
+            "unitHasAbility": "Battle Focus",
+            "manoeuvresPerUnitPerPhase": 1,
+            "sameManoeuvrePerPhase": 1,
+            "unlessStated": true
+          },
+          "manoeuvres": {
+            "Swift as the Wind": {
+              "trigger": "eligible friendly unit chosen to make a Normal, Advance or Fall Back move",
+              "moveBonusInches": 2,
+              "duration": "end-of-phase",
+              "repeatablePerPhaseWithDifferentUnits": true
+            },
+            "Flitting Shadows": {
+              "trigger": "eligible friendly unit chosen to make a Normal, Advance or Fall Back move, set up on the battlefield, or declares a charge",
+              "effect": "enemy units cannot shoot with the Fire Overwatch Stratagem at it",
+              "duration": "end-of-turn"
+            },
+            "Star Engines": {
+              "trigger": "eligible friendly VEHICLE unit selected to make an Advance move",
+              "grants": "[ASSAULT]",
+              "weapons": "ranged weapons equipped by the unit",
+              "duration": "end-of-turn"
+            },
+            "Sudden Strike": {
+              "trigger": "eligible friendly unit selected to fight",
+              "moves": [
+                "Pile-in",
+                "Consolidation"
+              ],
+              "maxInches": 6,
+              "replacesMaxInches": 3,
+              "duration": "end-of-phase"
+            },
+            "Opportunity Seized": {
+              "trigger": "an enemy unit ends a Fall Back move",
+              "count": 1,
+              "eligibleUnit": "non-TITANIC, began the phase within Engagement Range of that enemy unit",
+              "move": "Normal",
+              "maxInches": "D6+1"
+            },
+            "Fade Back": {
+              "trigger": "opponent's Shooting phase, right after an enemy unit has shot",
+              "count": 1,
+              "eligibleUnit": "non-TITANIC, hit by one or more of those attacks",
+              "move": "Normal",
+              "maxInches": "D6+1"
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ]
+      }
+    }
+  }
+}

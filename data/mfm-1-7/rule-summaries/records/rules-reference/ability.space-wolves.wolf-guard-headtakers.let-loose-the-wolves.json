@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.wolf-guard-headtakers.let-loose-the-wolves",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Wolf Guard Headtakers",
+    "summary": "As **[Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations)** begins, you can divide this unit in 2: one unit with every Wolf Guard Headtaker model and every **[Leader](vsdata:core-ability/leader)** and **[Support](vsdata:core-ability/support)** model, and another with every Hunting Wolves model. Each new unit gets a new **Starting Strength** to match.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "leader"
+          },
+          {
+            "kind": "core-ability",
+            "id": "support"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ],
+        "detail": {
+          "kind": "optional-unit-split-by-model-role",
+          "trigger": "start-of-declare-battle-formations",
+          "sourceUnit": "this-unit",
+          "resultUnits": [
+            {
+              "models": [
+                "all-wolf-guard-headtakers",
+                "all-leaders",
+                "all-support"
+              ]
+            },
+            {
+              "models": [
+                "all-hunting-wolves"
+              ]
+            }
+          ],
+          "startingStrength": "recalculate-for-both-new-units"
+        }
+      }
+    }
+  }
+}

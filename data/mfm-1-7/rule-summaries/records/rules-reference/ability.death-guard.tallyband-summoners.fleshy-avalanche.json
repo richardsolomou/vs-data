@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.tallyband-summoners.fleshy-avalanche",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tallyband Summoners",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.tallyband-summoners"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **PLAGUE LEGIONS MONSTER** unit of yours that is yet to be picked to move or charge in the phase.",
+      "effect": "Whenever the unit makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[charge move](vsdata:core-rule/charge-move)**, its models can pass horizontally across terrain features, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **PLAGUE LEGIONS MONSTER** unit of yours that is yet to be picked to move or charge in the phase.\n\n**Effect:** Whenever the unit makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[charge move](vsdata:core-rule/charge-move)**, its models can pass horizontally across terrain features, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PLAGUE LEGIONS",
+              "MONSTER"
+            ],
+            "conditions": [
+              "not-selected-to-move-or-charge"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Tallyband Summoners",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              },
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "PLAGUE LEGIONS",
+              "MONSTER"
+            ],
+            "notYetSelectedTo": [
+              "move",
+              "charge"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "move-horizontally-through-terrain-features",
+              "moves": [
+                "normal",
+                "advance",
+                "charge"
+              ]
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

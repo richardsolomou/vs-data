@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.spearpoint-task-force.chogorian-huntmaster-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Spearpoint Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "white-scars.spearpoint-task-force"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES MOUNTED** or **ADEPTUS ASTARTES SPEEDER** unit (Upgrade).\n\nWhenever the bearer is picked for an [ingress move](vsdata:core-rule/ingress-move), count the battle round as if it were the next one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 20,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MOUNTED"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              },
+              {
+                "keywords": [
+                  "SPEEDER"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Spearpoint Task Force",
+          "effects": [
+            {
+              "trigger": "this unit is selected to make an ingress move",
+              "battleRoundTreatedAs": "current + 1",
+              "battleRoundDelta": 1,
+              "duration": "end-of-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

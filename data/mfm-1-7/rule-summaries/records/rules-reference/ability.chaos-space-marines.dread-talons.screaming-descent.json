@@ -1,0 +1,116 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.dread-talons.screaming-descent",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Dread Talons",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.dread-talons"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step, from [battle round](vsdata:core-rule/the-battle-round) 2 onwards.",
+      "target": "A **HERETIC ASTARTES JUMP PACK** unit of yours that is in Reserves.",
+      "effect": "Place the unit anywhere on the battlefield more than 6\" horizontally from every enemy unit; it cannot declare a charge for the rest of the turn. Then pick an **INFANTRY** or **MOUNTED** enemy unit up to 9\" from the unit and [visible](vsdata:core-rule/visibility) to it: that enemy unit has to make a [Battle-shock test](vsdata:core-rule/battle-shock)."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step, from [battle round](vsdata:core-rule/the-battle-round) 2 onwards.\n\n**Target:** A **HERETIC ASTARTES JUMP PACK** unit of yours that is in Reserves.\n\n**Effect:** Place the unit anywhere on the battlefield more than 6\" horizontally from every enemy unit; it cannot declare a charge for the rest of the turn. Then pick an **INFANTRY** or **MOUNTED** enemy unit up to 9\" from the unit and [visible](vsdata:core-rule/visibility) to it: that enemy unit has to make a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "reinforcements-step",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "JUMP PACK"
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "detachment": "Dread Talons",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "reinforcements-step-from-battle-round-2"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "JUMP PACK"
+            ],
+            "inReserves": true
+          },
+          "effects": [
+            {
+              "setUp": {
+                "anywhere": true,
+                "moreThanInchesHorizontallyFromEnemy": 6
+              },
+              "cannotChargeThisTurn": true
+            },
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "keywordsAny": [
+                  "INFANTRY",
+                  "MOUNTED"
+                ],
+                "withinInches": 9,
+                "visibleToTarget": true
+              },
+              "forcedRoll": "Battle-shock"
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

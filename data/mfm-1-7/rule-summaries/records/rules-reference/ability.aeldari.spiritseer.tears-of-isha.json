@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.spiritseer.tears-of-isha",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Spiritseer",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), pick a **WRAITH CONSTRUCT** unit of yours up to 6\" from this model. If any of its models have been **destroyed**, you can bring a destroyed model back to it; otherwise, a model in it heals as many as D3 lost wounds. A unit can be picked for this only once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "datasheet": "Spiritseer",
+            "psychic": true,
+            "window": {
+              "turn": "own",
+              "phase": "command"
+            },
+            "select": {
+              "side": "friendly",
+              "count": 1,
+              "scope": "unit",
+              "keywordsAll": [
+                "WRAITH CONSTRUCT"
+              ],
+              "withinInches": 6,
+              "of": "this-model"
+            },
+            "branches": [
+              {
+                "if": "selected-unit-has-destroyed-models",
+                "effect": {
+                  "returnDestroyedModels": 1,
+                  "optional": true
+                }
+              },
+              {
+                "if": "otherwise",
+                "effect": {
+                  "model": 1,
+                  "regainLostWoundsUpTo": "D3"
+                }
+              }
+            ],
+            "limit": {
+              "perUnit": 1,
+              "per": "turn"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

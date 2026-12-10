@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.ripper-swarms.chitinous-horrors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ripper Swarms",
+    "summary": "While in this unit's [Engagement Range](vsdata:core-rule/engagement-range), an enemy unit's models have their OC halved.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "origin": "this-unit",
+          "aura": {
+            "emitter": {
+              "entity": "unit",
+              "selector": "this-unit"
+            },
+            "recipient": {
+              "side": "enemy",
+              "entity": "unit",
+              "allKeywords": [],
+              "excludedKeywords": []
+            },
+            "measurement": {
+              "from": "this-unit",
+              "to": "recipient-unit",
+              "kind": "engagement-range"
+            },
+            "duration": "while-recipient-meets-range-and-filter",
+            "stacking": {
+              "sameAuraOnSameUnit": "single-application",
+              "basis": {
+                "kind": "core-rule",
+                "id": "75f704c6-b00a-4461-a01c-f1f2264eb2b0"
+              }
+            }
+          },
+          "effects": [
+            {
+              "kind": "characteristic-modifier",
+              "recipient": "models-in-recipient-unit",
+              "characteristic": "objective-control",
+              "operation": "halve"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.annihilation-legion.eternal-madness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Annihilation Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.annihilation-legion"
+    },
+    "summary": "Bearer: a **NECRONS** model.\n\nIn [either player's Fight phase](vsdata:core-rule/fight-phase), whenever the bearer's unit loses a model that has yet to fight in the phase, roll a D6. On a 4+, leave the model in play: it can fight once the attacking unit finishes its attacks, then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "NECRONS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Annihilation Legion",
+          "effects": [
+            {
+              "kind": "destroyed-model-fights-on",
+              "phase": "fight",
+              "condition": "model-has-not-fought-this-phase",
+              "roll": "D6",
+              "success": "4+",
+              "fightsAfter": "attacking-unit-finishes-attacks",
+              "thenRemoved": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

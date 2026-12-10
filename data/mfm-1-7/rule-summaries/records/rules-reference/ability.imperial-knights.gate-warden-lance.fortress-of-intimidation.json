@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.gate-warden-lance.fortress-of-intimidation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Gate Warden Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.gate-warden-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "An **IMPERIAL KNIGHTS TITANIC** unit of yours that counts as on your defensive line.",
+      "effect": "Whenever an enemy unit declares a charge against the unit, that enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** An **IMPERIAL KNIGHTS TITANIC** unit of yours that counts as on your defensive line.\n\n**Effect:** Whenever an enemy unit declares a charge against the unit, that enemy unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "phase-start"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "count": 1,
+            "state": "on-your-defensive-line"
+          },
+          "effects": [
+            {
+              "action": "require-test",
+              "test": "battle-shock",
+              "recipient": "each-enemy-unit-choosing-target-unit-as-a-charge-target",
+              "resultModifier": {
+                "operation": "subtract",
+                "amount": 1
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

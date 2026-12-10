@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.reapers-wager.scintillating-tempo",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Reaper’s Wager",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.reapers-wager"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), after one of your **DRUKHARI** or **HARLEQUINS** units is picked to make a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, **declares a charge**, or gets placed on the battlefield.",
+      "target": "That unit.",
+      "effect": "Enemy units cannot shoot at the unit with the [Fire Overwatch](vsdata:ability/core.fire-overwatch) Stratagem, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), after one of your **DRUKHARI** or **HARLEQUINS** units is picked to make a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, **declares a charge**, or gets placed on the battlefield.\n\n**Target:** That unit.\n\n**Effect:** Enemy units cannot shoot at the unit with the [Fire Overwatch](vsdata:ability/core.fire-overwatch) Stratagem, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              },
+              {
+                "phase": "charge",
+                "turn": "your"
+              }
+            ],
+            "event": "immediately-after",
+            "alternatives": [
+              {
+                "event": "selected-to-move",
+                "anyMove": [
+                  "normal",
+                  "advance",
+                  "fall-back"
+                ]
+              },
+              {
+                "event": "declares-charge"
+              },
+              {
+                "event": "set-up-on-battlefield"
+              }
+            ],
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "anyKeyword": [
+              "DRUKHARI",
+              "HARLEQUINS"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "prohibit-stratagem-shooting",
+              "actor": "enemy-units",
+              "recipient": "target-unit",
+              "stratagem": "Fire Overwatch",
+              "duration": {
+                "until": "end-of-this-turn"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

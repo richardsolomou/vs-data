@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.sanctic-spearhead.sigil-of-exigence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Sanctic Spearhead",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.sanctic-spearhead"
+    },
+    "summary": "Bearer: a **GREY KNIGHTS** model.\n\nOnce per battle, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), as an enemy ranged attack targets the bearer's unit, you can take the bearer's unit off the battlefield and set it up again anywhere more than 8\" horizontally from every enemy unit. If that leaves it an ineligible target, your opponent can pick fresh targets for the attacks that were aimed at it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "GREY KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "target-selected",
+            "action": "shoot",
+            "subject": "bearer-unit",
+            "owner": "opponent",
+            "phase": "shooting"
+          },
+          "limit": {
+            "count": 1,
+            "period": "battle"
+          },
+          "effects": [
+            {
+              "type": "reposition",
+              "optional": true,
+              "subject": "bearer-unit",
+              "destination": "battlefield",
+              "distance": {
+                "relation": "strictly-more-than",
+                "inches": 8,
+                "axis": "horizontal",
+                "from": "all-enemy-units"
+              }
+            },
+            {
+              "type": "retarget-attacks",
+              "actor": "opponent",
+              "subject": "original-attacking-unit",
+              "optional": true,
+              "condition": {
+                "subject": "bearer-unit",
+                "state": "no-longer-eligible-target"
+              },
+              "scope": "affected-attacks"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

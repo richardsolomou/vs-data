@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.warptide.soul-hungry-slaughterers-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Warptide",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.warptide"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA BATTLELINE** unit (Upgrade).\n\nWhenever you use the [Heroic Intervention](vsdata:ability/core.heroic-intervention) or [Fire Overwatch](vsdata:ability/core.fire-overwatch) Stratagem with the bearer as its target, that use costs 1CP less.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 10,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BATTLELINE"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "heroic-intervention"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "event": "use-stratagem-to-target",
+            "actor": "own-player",
+            "recipient": "this-unit",
+            "stratagems": [
+              "Fire Overwatch",
+              "Heroic Intervention"
+            ]
+          },
+          "effect": {
+            "type": "modify-cp-cost",
+            "operation": "subtract",
+            "amount": 1,
+            "use": "triggering-use"
+          }
+        }
+      }
+    }
+  }
+}

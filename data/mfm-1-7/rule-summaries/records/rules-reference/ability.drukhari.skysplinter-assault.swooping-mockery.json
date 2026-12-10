@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.skysplinter-assault.swooping-mockery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Skysplinter Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.skysplinter-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "A **DRUKHARI TRANSPORT** of yours up to 8\" from that enemy unit.",
+      "effect": "The **TRANSPORT** can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\"."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** A **DRUKHARI TRANSPORT** of yours up to 8\" from that enemy unit.\n\n**Effect:** The **TRANSPORT** can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Skysplinter Assault",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "movement"
+            }
+          ],
+          "timing": "after-enemy-unit-ends-normal-advance-or-fall-back-move",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "DRUKHARI",
+              "TRANSPORT"
+            ],
+            "within": {
+              "inches": 8,
+              "of": "triggering-enemy-unit"
+            }
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": 6,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

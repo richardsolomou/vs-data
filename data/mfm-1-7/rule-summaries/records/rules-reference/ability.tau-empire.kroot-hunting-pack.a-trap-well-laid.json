@@ -1,0 +1,362 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-hunting-pack.a-trap-well-laid",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kroot Hunting Pack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kroot-hunting-pack"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **KROOT** unit of yours that has yet to be **selected to shoot** or **selected to fight** in the phase.",
+      "effect": "Once the unit's attacks in the phase are resolved, pick an enemy unit hit by at least one of those attacks. Whenever a **KROOT** model of yours attacks that enemy unit, the attack gets +1 AP for the rest of the phase, unless the attacker's unit is **[Battle-shocked](vsdata:core-rule/battle-shock)**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **KROOT** unit of yours that has yet to be **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** Once the unit's attacks in the phase are resolved, pick an enemy unit hit by at least one of those attacks. Whenever a **KROOT** model of yours attacks that enemy unit, the attack gets +1 AP for the rest of the phase, unless the attacker's unit is **[Battle-shocked](vsdata:core-rule/battle-shock)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "KROOT"
+            ],
+            "conditions": [
+              "not-selected-to-shoot-or-fight"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "KROOT"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "KROOT"
+                  ]
+                ]
+              }
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not Battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not Battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "KROOT"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "KROOT"
+                      ]
+                    },
+                    {
+                      "kind": "selected-target"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not Battle-shocked"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "KROOT"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "everyModelHas": "KROOT"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "KROOT"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 2,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 2,
+            "stratagem-both.one.unknown": 2,
+            "stratagem-both.many.known": 2,
+            "stratagem-both.many.unknown": 2,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "KROOT"
+            ],
+            "stateByPhase": {
+              "shooting": "not-yet-selected-to-shoot",
+              "fight": "not-yet-selected-to-fight"
+            }
+          },
+          "effects": [
+            {
+              "action": "mark-enemy-unit",
+              "timing": "after-target-unit-resolves-its-attacks-this-phase",
+              "recipient": {
+                "owner": "opponent",
+                "count": 1,
+                "eligibility": "hit-by-at-least-one-target-unit-attack"
+              }
+            },
+            {
+              "action": "modify-weapon-characteristic",
+              "characteristic": "armour-penetration",
+              "operation": "improve",
+              "amount": 1,
+              "actor": "friendly-kroot-model",
+              "attackTarget": "marked-enemy-unit",
+              "condition": "attacking-model-unit-is-not-battle-shocked",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

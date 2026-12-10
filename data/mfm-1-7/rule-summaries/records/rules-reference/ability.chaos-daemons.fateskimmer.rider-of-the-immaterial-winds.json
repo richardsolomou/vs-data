@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.fateskimmer.rider-of-the-immaterial-winds",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Fateskimmer",
+    "summary": "Once per battle, as your opponent's turn ends, if no enemy unit is in [Engagement Range](vsdata:core-rule/engagement-range) of this model's unit, you can put that unit into [Strategic Reserves](vsdata:core-rule/strategic-reserves), taking it off the battlefield.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "datasheet": "Fateskimmer",
+          "usage": {
+            "oncePerBattle": true
+          },
+          "trigger": {
+            "when": "end-of-opponent-turn"
+          },
+          "condition": "unit not within Engagement Range of any enemy unit",
+          "effect": {
+            "optional": true,
+            "kind": "to-strategic-reserves"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

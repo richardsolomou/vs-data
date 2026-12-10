@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.iconoclast-fiefdom.coursing-thralls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Knights Faction Pack: Version 1.2",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_chaos_knights-87ywk2jovh-xk68yzyb18.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Iconoclast Fiefdom",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.iconoclast-fiefdom"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.",
+      "target": "A **DAMNED** unit of yours.",
+      "effect": "Pick a **visible** enemy unit up to 12\" from the unit; it becomes **hunted**. A **hunted** unit gets +6\" **detection range**."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as it begins.\n\n**Target:** A **DAMNED** unit of yours.\n\n**Effect:** Pick a **visible** enemy unit up to 12\" from the unit; it becomes **hunted**. A **hunted** unit gets +6\" **detection range**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Knights Faction Pack: Version 1.2",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_chaos_knights-87ywk2jovh-xk68yzyb18.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "window": [
+            "start of your Shooting phase"
+          ],
+          "target": {
+            "unit": "DAMNED",
+            "count": 1
+          },
+          "effect": {
+            "enemy": {
+              "count": 1,
+              "distanceInches": 12,
+              "visibleTo": "target DAMNED unit"
+            },
+            "marks": "Hunted",
+            "modifier": {
+              "subject": "the Hunted unit",
+              "while": "Hunted",
+              "detectionRangeIncreaseInches": 6
+            }
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

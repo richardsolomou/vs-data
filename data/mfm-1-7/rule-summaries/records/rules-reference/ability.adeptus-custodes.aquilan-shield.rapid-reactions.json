@@ -1,0 +1,141 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.aquilan-shield.rapid-reactions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Aquilan Shield",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.aquilan-shield"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [fall-back move](vsdata:core-rule/fall-back).",
+      "target": "An **ADEPTUS CUSTODES INFANTRY** unit of yours that was in [Engagement Range](vsdata:core-rule/engagement-range) of that enemy unit as the phase began.",
+      "effect": "The unit shoots with **normal shooting**, and can target only that enemy unit as it does."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** An **ADEPTUS CUSTODES INFANTRY** unit of yours that was in [Engagement Range](vsdata:core-rule/engagement-range) of that enemy unit as the phase began.\n\n**Effect:** The unit shoots with **normal shooting**, and can target only that enemy unit as it does.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-shooting"
+          }
+        ],
+        "detail": {
+          "detachment": "Aquilan Shield",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-move-completed",
+            "actor": {
+              "bind": "triggering-enemy",
+              "controller": "opponent",
+              "entity": "unit"
+            },
+            "moveType": "fall-back"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "bind": "chosen-unit",
+            "allKeywords": [
+              "ADEPTUS CUSTODES",
+              "INFANTRY"
+            ],
+            "condition": {
+              "relation": "engaged-with",
+              "unit": "triggering-enemy",
+              "asOf": "start-of-triggering-phase"
+            }
+          },
+          "effects": [
+            {
+              "action": "shoot",
+              "actor": "chosen-unit",
+              "kind": "normal-shooting",
+              "targetRestriction": {
+                "only": [
+                  "triggering-enemy"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

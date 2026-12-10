@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.canoptek-reanimator.nanoscarab-reanimation-beam",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Canoptek Reanimator",
+    "summary": "While a **NECRONS** unit of yours is up to 3\" from this model, whenever its [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols) activate, it heals D3 more wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-model",
+          "role": "aura",
+          "recipient": {
+            "side": "friendly",
+            "entity": "unit",
+            "keyword": "NECRONS",
+            "comparison": "within",
+            "distanceInches": 3,
+            "origin": "this-model"
+          },
+          "trigger": {
+            "event": "activate-reanimation-protocols",
+            "recipient": "eligible-unit",
+            "frequency": "each-occurrence"
+          },
+          "effect": {
+            "recipient": "triggering-unit",
+            "amount": {
+              "dice": {
+                "count": 1,
+                "sides": 3
+              }
+            },
+            "kind": "heal-additional-wounds"
+          }
+        }
+      }
+    }
+  }
+}

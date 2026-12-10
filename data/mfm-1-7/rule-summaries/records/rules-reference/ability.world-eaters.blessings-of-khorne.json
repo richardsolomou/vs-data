@@ -1,0 +1,414 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.blessings-of-khorne",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **WORLD EATERS** as your [Army Faction](vsdata:core-rule/select-army-faction), as each [battle round](vsdata:core-rule/start-of-battle-round) begins, you can roll 8D6 as your Blessings of Khorne roll, then spend the dice on activating as many as 2 of the Blessings of Khorne below. Each Blessing lists the dice it needs; where it names a number, it needs a double or a triple of at least that number. Each Blessing can be activated only once per battle round, and any dice left unspent are discarded. Each activated Blessing applies to all your units with this ability for the rest of the battle round. The Blessings are:\n\n- **Unbridled Bloodlust** (any double): the unit gets +1 to its [Charge rolls](vsdata:core-rule/charge-step).\n- **Rage-Fuelled Invigoration** (double 2+): the unit's models can go up to 6\" rather than 3\" when making a [Pile-in move](vsdata:core-rule/pile-in-move) or [Consolidation move](vsdata:core-rule/consolidation-move).\n- **Total Carnage** (double 3+): whenever a melee attack **destroys** a model of the unit, if that model has not fought in the phase, roll a D6. On a 4+, leave it on the battlefield: once the attacking unit finishes its attacks, the model can fight, then it is removed.\n- **Martial Excellence** (double 4+ or any triple): the melee weapons of the unit's models get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.\n- **Warp Blades** (double 5+ or triple 2+): the melee weapons of the unit's models get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**.\n- **Decapitating Strikes** (double 6 or triple 3+): the melee attacks of the unit's models against **INFANTRY** units get **[[DEVASTATING WOUNDS]](vsdata:weapon-ability/devastating-wounds)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Martial Excellence",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "SUSTAINED HITS 1"
+                    }
+                  ]
+                },
+                {
+                  "option": "Warp Blades",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    }
+                  ]
+                },
+                {
+                  "option": "Decapitating Strikes",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "INFANTRY"
+                      ],
+                      "weaponAbility": "DEVASTATING WOUNDS"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "picks": {
+                "max": 2
+              },
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Unbridled Bloodlust",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Rage-Fuelled Invigoration",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Total Carnage",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "Martial Excellence",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "SUSTAINED HITS 1"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Warp Blades",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Decapitating Strikes",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "targetKeywords": [
+                          "INFANTRY"
+                        ],
+                        "weaponAbility": "DEVASTATING WOUNDS"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Decapitating Strikes": "Activated with a double 6 or with any triple of 3 or better, melee attacks by the unit's models against **INFANTRY** targets get **[[DEVASTATING WOUNDS]](vsdata:weapon-ability/devastating-wounds)**.",
+            "Martial Excellence": "Activated with a double 4 or better, or any triple, the melee weapons of the unit's models get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.",
+            "Rage-Fuelled Invigoration": "Activated with a double 2 or better, each model of the unit can pile in or consolidate up to 6\" in place of 3\".",
+            "Total Carnage": "Activated with a double 3 or better: whenever a melee attack destroys one of the unit's models that has not yet fought this phase, roll a D6. On a 4+, keep it in play until the attacking unit's attacks are done: it can fight, then it is removed.",
+            "Unbridled Bloodlust": "Activated with any double, the unit gets +1 to its Charge rolls.",
+            "Warp Blades": "Activated with a double 5 or better or with any triple of 2 or better, the melee weapons of the unit's models get **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "devastating-wounds"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "kind": "dice-allocation-menu",
+          "armyFaction": "WORLD EATERS",
+          "timing": "start-of-battle-round",
+          "optional": true,
+          "pool": {
+            "dice": 8,
+            "die": "D6",
+            "perDieMaxUses": 1,
+            "discardUnused": true
+          },
+          "requirementRule": "a stated value means a double or triple of that value or higher",
+          "maxActivations": 2,
+          "perBlessingMaxPerBattleRound": 1,
+          "recipients": {
+            "side": "friendly",
+            "unitsWithThisAbility": true
+          },
+          "duration": "end-of-battle-round",
+          "options": [
+            {
+              "name": "Unbridled Bloodlust",
+              "dice": [
+                {
+                  "double": "any"
+                }
+              ],
+              "effect": {
+                "roll": "charge",
+                "delta": 1
+              }
+            },
+            {
+              "name": "Rage-Fuelled Invigoration",
+              "dice": [
+                {
+                  "double": 2
+                }
+              ],
+              "effect": {
+                "moves": [
+                  "pile-in",
+                  "consolidation"
+                ],
+                "maxInches": 6,
+                "insteadOfInches": 3
+              }
+            },
+            {
+              "name": "Total Carnage",
+              "dice": [
+                {
+                  "double": 3
+                }
+              ],
+              "effect": {
+                "trigger": "model-destroyed-by-melee-attack",
+                "condition": "has-not-fought-this-phase",
+                "roll": "D6",
+                "threshold": "4+",
+                "then": "not-removed-yet; may fight after the attacking unit finishes its attacks; then removed from play"
+              }
+            },
+            {
+              "name": "Martial Excellence",
+              "dice": [
+                {
+                  "double": 4
+                },
+                {
+                  "triple": "any"
+                }
+              ],
+              "effect": {
+                "weapons": "melee",
+                "grant": "SUSTAINED HITS 1",
+                "sustainedHits": 1
+              }
+            },
+            {
+              "name": "Warp Blades",
+              "dice": [
+                {
+                  "double": 5
+                },
+                {
+                  "triple": 2
+                }
+              ],
+              "effect": {
+                "weapons": "melee",
+                "grant": "LETHAL HITS"
+              }
+            },
+            {
+              "name": "Decapitating Strikes",
+              "dice": [
+                {
+                  "double": 6
+                },
+                {
+                  "triple": 3
+                }
+              ],
+              "effect": {
+                "attacks": "melee",
+                "targetKeyword": "INFANTRY",
+                "grant": "DEVASTATING WOUNDS"
+              }
+            }
+          ],
+          "example": {
+            "roll": [
+              1,
+              2,
+              2,
+              2,
+              3,
+              4,
+              6,
+              6
+            ],
+            "activated": [
+              "Warp Blades",
+              "Unbridled Bloodlust"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

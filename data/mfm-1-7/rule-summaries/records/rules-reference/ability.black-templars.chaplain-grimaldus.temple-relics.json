@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.chaplain-grimaldus.temple-relics",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chaplain Grimaldus",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, if this unit has at least one **CENOBYTE SERVITOR** model, you can pick a Temple Relics ability. This model gets it until your next Command phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-model",
+          "trigger": {
+            "event": "phase",
+            "phase": "command",
+            "turn": "your-turn",
+            "timing": "start",
+            "condition": "one-or-more-cenobytes-in-this-unit"
+          },
+          "duration": "until-start-of-your-next-command-phase",
+          "effect": {
+            "quantity": {
+              "comparison": "equal",
+              "value": 1
+            },
+            "selection": "mandatory",
+            "options": [
+              "Banner of the Emperor Victorious",
+              "Column from the Major Altar",
+              "Water from the Stoup of Elucidation"
+            ],
+            "kind": "select-active-options"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.persecution-prospect.nomad-strategist",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Persecution Prospect",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.persecution-prospect"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nOnce per battle, as [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, with the bearer on the battlefield, this Enhancement lets you spend as many as 4YP. Pick a **HERNKYN** unit of yours, and another for every 2YP spent. You can take those units off the battlefield and put them into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**. None of them can be in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit that is not assailed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "limit": {
+            "count": 1,
+            "period": "battle"
+          },
+          "trigger": {
+            "phase": "fight",
+            "timing": "end",
+            "player": "opponent",
+            "bearerPosition": "battlefield"
+          },
+          "spend": {
+            "optional": true,
+            "resource": "YP",
+            "maximum": 4
+          },
+          "selector": {
+            "side": "friendly",
+            "requiredUnitKeyword": "HERNKYN",
+            "initialCount": 1,
+            "maxAdditionalPerIncrement": 1,
+            "resourceIncrement": 2,
+            "excludedCandidate": "unit-in-engagement-range-of-one-or-more-non-Assailed-enemy-units",
+            "engagedEnemyExemption": "Assailed"
+          },
+          "effect": {
+            "optional": true,
+            "recipient": "selected-units",
+            "from": "battlefield",
+            "destination": "strategic-reserves"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

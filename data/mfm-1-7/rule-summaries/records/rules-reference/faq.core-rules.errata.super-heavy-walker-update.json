@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "core-rules.errata.super-heavy-walker-update",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "publication": "Core Rules",
+    "amends": [
+      {
+        "kind": "publication",
+        "id": "core-rules"
+      }
+    ],
+    "summary": "The **[Super-Heavy Walker](vsdata:core-ability/super-heavy-walker)** rule (24.35) now reads: whenever one of its units makes a **[Normal Move](vsdata:core-rule/normal-move)**, **[Advance Move](vsdata:core-rule/advance-move)** or **[Fall-Back Move](vsdata:core-rule/fall-back)**:\n\n- its models can pass through enemy models, **MONSTER** and **VEHICLE** models included but not **TITANIC** ones, and horizontally through terrain feature sections 4\" high or less;\n- before the unit moves, you can give all its models **MOBILE** for the duration of that move. In that case, roll a D6 at its end: on a 1, the unit takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "4cdf7a87-0914-49e8-b5df-b9f8be4d13c6",
+            "typedMechanics": {
+              "ruleNumber": "24.35",
+              "eligibleMoves": [
+                "normal",
+                "advance",
+                "fall-back"
+              ],
+              "traversal": {
+                "models": "enemy-except-titanic",
+                "includesMonsterVehicle": true,
+                "terrainDirection": "horizontal",
+                "terrainSectionMaximumHeightInches": 4,
+                "heightLimitInclusive": true
+              },
+              "optionalMobile": {
+                "selection": "before-move",
+                "appliesTo": "all-models-in-unit",
+                "expires": "end-of-move",
+                "afterMoveIfSelected": {
+                  "dice": "D6",
+                  "triggerFace": 1,
+                  "mortalWounds": "D3",
+                  "subject": "moving-unit"
+                }
+              },
+              "kind": "replace-text"
+            }
+          }
+        }
+      }
+    }
+  }
+}

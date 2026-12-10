@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.seraphim-squad.angelic-ascent",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Seraphim Squad",
+    "summary": "After this unit shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), if it is clear of every enemy unit's [Engagement Range](vsdata:core-rule/engagement-range), it can move up to 6\" as a **[Normal move](vsdata:core-rule/normal-move)**; a unit that moves this way cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Seraphim Squad",
+          "trigger": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "after-unit-has-shot"
+          },
+          "condition": {
+            "notWithinEngagementRange": true
+          },
+          "optional": true,
+          "effects": [
+            {
+              "kind": "normal-move",
+              "maxInches": 6
+            },
+            {
+              "kind": "cannot-charge",
+              "duration": "turn",
+              "condition": "moved-with-this-ability"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

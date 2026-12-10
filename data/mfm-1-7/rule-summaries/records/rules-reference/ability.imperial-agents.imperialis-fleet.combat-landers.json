@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.imperialis-fleet.combat-landers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Imperialis Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.imperialis-fleet"
+    },
+    "summary": "Bearer: a **VOIDFARERS** model.\n\nAs [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, you can pick up to 3 **VOIDFARERS** units of yours. Each of them gets [Deep Strike](vsdata:core-ability/deep-strike).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "VOIDFARERS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true,
+              "picked": {
+                "count": 3
+              },
+              "conditional": true,
+              "recipientKeywords": [
+                "VOIDFARERS"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Imperialis Fleet",
+          "effects": [
+            {
+              "when": "start of the Declare Battle Formations step",
+              "select": {
+                "side": "friendly",
+                "countUpTo": 3,
+                "keywordsAll": [
+                  "VOIDFARERS"
+                ]
+              },
+              "grant": "core-ability:deep-strike",
+              "optional": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
+  }
+}

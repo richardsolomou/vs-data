@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.grizzled-company.abhuman-detail",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Grizzled Company",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.grizzled-company"
+    },
+    "summary": "Bearer: a **COMMISSAR** model.\n\n**OGRYN** joins the keywords of units the bearer can give [Orders](vsdata:ability/astra-militarum.voice-of-command) to, as its datasheet lists them.\n\nWhen you declare battle formations, you can attach the bearer to a **BULLGRYN SQUAD** or **OGRYN SQUAD** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "COMMISSAR"
+                ]
+              }
+            ]
+          }
+        },
+        "attachment": {
+          "units": [
+            "Bullgryn Squad",
+            "Ogryn Squad"
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "expand-orders-recipients",
+              "actor": "bearer",
+              "recipient": "own-army OGRYN unit"
+            },
+            {
+              "type": "expand-attachment-options",
+              "actor": "bearer",
+              "at": "declare-battle-formations",
+              "units": [
+                "OGRYN SQUAD",
+                "BULLGRYN SQUAD"
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          }
+        ]
+      }
+    }
+  }
+}

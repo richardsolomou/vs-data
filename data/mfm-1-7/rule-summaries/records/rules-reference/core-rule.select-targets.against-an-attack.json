@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "select-targets.against-an-attack",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "04. Making Attacks",
+    "ruleNumber": "04.02.02",
+    "order": 84,
+    "anchor": "04.02.02",
+    "parent": {
+      "kind": "core-rule",
+      "id": "select-targets"
+    },
+    "summary": "A rule triggered ‘against’ an attack triggers once the attacking unit has finished the [Select Targets](vsdata:core-rule/select-targets) step, if its other requirements are met, such as the attacker’s or its weapons’ characteristics.\n\nA rule that triggers on an attack being ‘allocated’ to a unit does so in step 1 of [Inflict Damage](vsdata:core-rule/inflict-damage).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "clarification",
+          "ruleNumber": "04.02.02",
+          "ruleNumberParts": [
+            4,
+            2,
+            2
+          ],
+          "against": {
+            "triggersAfter": "select-targets",
+            "stepRef": "04.02",
+            "stepRefParts": [
+              4,
+              2
+            ],
+            "requiresOtherQualifiers": true
+          },
+          "allocated": {
+            "triggersIn": "inflict-damage",
+            "stepRef": "05.04",
+            "stepRefParts": [
+              5,
+              4
+            ],
+            "subStep": 1
+          }
+        }
+      }
+    }
+  }
+}

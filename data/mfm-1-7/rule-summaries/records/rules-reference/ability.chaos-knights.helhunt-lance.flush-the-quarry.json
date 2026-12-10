@@ -1,0 +1,149 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.helhunt-lance.flush-the-quarry",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Helhunt Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.helhunt-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it begins.",
+      "target": "A **TITANIC CHAOS KNIGHTS** unit of yours and up to 3 **WAR DOG** units of yours up to 6\" from it.",
+      "effect": "Whenever a **WAR DOG** unit picked this way makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, models in it can pass over models and terrain features, for the rest of the phase. While doing so, they can cross the [Engagement Range](vsdata:core-rule/engagement-range) of those models but must end the move outside it, and they pass any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it begins.\n\n**Target:** A **TITANIC CHAOS KNIGHTS** unit of yours and up to 3 **WAR DOG** units of yours up to 6\" from it.\n\n**Effect:** Whenever a **WAR DOG** unit picked this way makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, models in it can pass over models and terrain features, for the rest of the phase. While doing so, they can cross the [Engagement Range](vsdata:core-rule/engagement-range) of those models but must end the move outside it, and they pass any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TITANIC",
+              "CHAOS KNIGHTS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Helhunt Lance",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "start-of-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "units": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "TITANIC",
+                  "CHAOS KNIGHTS"
+                ]
+              },
+              {
+                "maxCount": 3,
+                "keywordsAll": [
+                  "WAR DOG"
+                ],
+                "withinInchesOfFirst": 6
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "move-through-models-and-terrain",
+              "appliesTo": "selected-war-dog-units",
+              "moves": [
+                "normal",
+                "advance",
+                "fall-back"
+              ],
+              "mayEnterEngagementRange": true,
+              "mayEndInEngagementRange": false,
+              "desperateEscapeTests": "auto-pass",
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.wrath-of-the-doomed.no-barrier-to-retribution",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Wrath of the Doomed",
+    "detachment": {
+      "kind": "detachment",
+      "id": "blood-angels.wrath-of-the-doomed"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), as one of your **DEATH COMPANY DREADNOUGHT** units is picked to make a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[charge move](vsdata:core-rule/charge-move)**.",
+      "target": "That picked **DEATH COMPANY DREADNOUGHT** unit.",
+      "effect": "The unit gets **MOBILE**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), as one of your **DEATH COMPANY DREADNOUGHT** units is picked to make a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[charge move](vsdata:core-rule/charge-move)**.\n\n**Target:** That picked **DEATH COMPANY DREADNOUGHT** unit.\n\n**Effect:** The unit gets **MOBILE**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "DEATH COMPANY DREADNOUGHT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants the Mobile ability, whose effects the format doesn't state; withheld while in doubt."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Wrath of the Doomed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              },
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-selected-to-make-normal-advance-or-charge-move"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "DEATH COMPANY DREADNOUGHT"
+            ],
+            "sameAs": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "grant-keyword",
+              "keyword": "MOBILE"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

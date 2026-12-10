@@ -1,0 +1,241 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.brood-brothers-auxilia.symbiotic-destruction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brood Brothers Auxilia",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.brood-brothers-auxilia"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "An **ASTRA MILITARUM** unit of yours and a **GENESTEALER CULTS** unit of yours, neither yet **selected to shoot** in the phase.",
+      "effect": "Pick an enemy unit **visible** to each of the 2 units and in range of a ranged weapon of each. These apply to models in the 2 units for the rest of the phase: they can attack nothing but the picked unit, and only while it is a valid target, and those attacks can re-roll 1s to [Wound](vsdata:core-rule/wound-rolls)."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** An **ASTRA MILITARUM** unit of yours and a **GENESTEALER CULTS** unit of yours, neither yet **selected to shoot** in the phase.\n\n**Effect:** Pick an enemy unit **visible** to each of the 2 units and in range of a ranged weapon of each. These apply to models in the 2 units for the rest of the phase: they can attack nothing but the picked unit, and only while it is a valid target, and those attacks can re-roll 1s to [Wound](vsdata:core-rule/wound-rolls).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ASTRA MILITARUM"
+                ],
+                [
+                  "GENESTEALER CULTS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": [
+            {
+              "owner": "your-army",
+              "entity": "unit",
+              "count": 1,
+              "keywords": [
+                "ASTRA MILITARUM"
+              ],
+              "bind": "guard",
+              "state": "not-yet-selected-to-shoot-this-phase"
+            },
+            {
+              "owner": "your-army",
+              "entity": "unit",
+              "count": 1,
+              "keywords": [
+                "GENESTEALER CULTS"
+              ],
+              "bind": "cult",
+              "state": "not-yet-selected-to-shoot-this-phase"
+            }
+          ],
+          "effects": [
+            {
+              "action": "mark-enemy-unit",
+              "count": 1,
+              "visibleTo": [
+                "guard",
+                "cult"
+              ],
+              "inRangeOf": {
+                "minRangedWeapons": 1,
+                "equippedBy": "at-least-one-model-in-each-selected-unit"
+              },
+              "bind": "enemy"
+            },
+            {
+              "action": "restrict-targets",
+              "recipient": [
+                "guard-models",
+                "cult-models"
+              ],
+              "onlyTarget": "enemy",
+              "condition": "enemy-is-an-eligible-target",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            },
+            {
+              "action": "reroll-wound-rolls",
+              "results": [
+                1
+              ],
+              "recipient": [
+                "guard-models",
+                "cult-models"
+              ],
+              "against": "enemy",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

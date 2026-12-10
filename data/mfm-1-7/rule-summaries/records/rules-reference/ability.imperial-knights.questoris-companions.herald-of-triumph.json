@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.herald-of-triumph",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nWhenever the bearer finishes a [Charge move](vsdata:core-rule/charge-move), you can activate this Enhancement for it. Doing so makes the Enhancement expended, and every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of it takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Questoris Companions",
+          "effects": [
+            {
+              "kind": "battle-shock-test",
+              "trigger": "bearer-ends-charge-move",
+              "usage": {
+                "singleUse": true
+              },
+              "recipients": {
+                "side": "enemy",
+                "withinEngagementRangeOf": "bearer"
+              },
+              "modifier": {
+                "subtract": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

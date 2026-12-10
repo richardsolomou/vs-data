@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "close-quarters-shooting",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "10. Shooting Phase",
+    "ruleNumber": "10.06",
+    "order": 151,
+    "anchor": "10.06",
+    "summary": "An **[engaged](vsdata:core-rule/engagement-range)** unit that has not [Advanced](vsdata:core-rule/advance-move) this turn can shoot this way if it has at least 1 **[[CLOSE-QUARTERS]](vsdata:weapon-ability/close-quarters)** weapon or the unit is **MONSTER/VEHICLE**. Its models can target enemy units their unit is [engaged](vsdata:core-rule/engagement-range) with, and attacks follow [Making Attacks](vsdata:core-rule/making-attacks) (04).\n\nFor each attack by a **MONSTER/VEHICLE** model:\n\n- the **Hit roll** takes -1, unless the attack uses a **[[CLOSE-QUARTERS]](vsdata:weapon-ability/close-quarters)** weapon against a unit the firer’s unit is engaged with\n- a **[[BLAST]](vsdata:weapon-ability/blast)** weapon may still not target a unit the firer’s unit is engaged with\n\nEvery other model is limited to **[[CLOSE-QUARTERS]](vsdata:weapon-ability/close-quarters)** weapons and to targets engaged with its unit.\n\nFor the rest of the phase the unit may not begin an Action.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "shooting-type",
+          "phase": "shooting",
+          "chosenIn": "10.02",
+          "eligibility": {
+            "all": [
+              "unit-engaged",
+              "no-advance-move-this-turn",
+              {
+                "any": [
+                  {
+                    "hasWeaponWithAbility": "CLOSE-QUARTERS",
+                    "min": 1
+                  },
+                  {
+                    "unitKeyword": "MONSTER/VEHICLE"
+                  }
+                ]
+              }
+            ]
+          },
+          "targeting": {
+            "allModels": {
+              "mayTarget": "enemy-units-your-unit-is-engaged-with"
+            }
+          },
+          "modelGroups": [
+            {
+              "models": {
+                "keyword": "MONSTER/VEHICLE"
+              },
+              "printedStructure": "black bullet with a lead clause 'each attack by such a model', then two white sub-bullets",
+              "perAttack": [
+                {
+                  "subItem": 1,
+                  "hitRollModifier": -1,
+                  "unless": {
+                    "all": [
+                      {
+                        "weaponAbility": "CLOSE-QUARTERS"
+                      },
+                      {
+                        "target": "unit-your-unit-is-engaged-with"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "subItem": 2,
+                  "if": {
+                    "weaponAbility": "BLAST"
+                  },
+                  "cannotTarget": "unit-your-unit-is-engaged-with",
+                  "dependsOnSubItem1": false
+                }
+              ],
+              "weaponRestriction": null,
+              "targetRestriction": null
+            },
+            {
+              "models": {
+                "keyword": "non-MONSTER/non-VEHICLE"
+              },
+              "weaponRestriction": {
+                "onlyWeaponsWithAbility": "CLOSE-QUARTERS"
+              },
+              "targetRestriction": "enemy-units-engaged-with-your-unit",
+              "blastRuleStatedHere": false
+            }
+          ],
+          "effect": {
+            "action": "shoot",
+            "procedure": "04.00"
+          },
+          "after": {
+            "until": "end-of-phase",
+            "cannot": "start-an-action"
+          },
+          "faq": [
+            {
+              "page": 88,
+              "inGdc": false,
+              "question": "in Close-Quarters Shooting, may MONSTER/VEHICLE models target an engaged unit with Blast weapons",
+              "answer": "no"
+            },
+            {
+              "page": 88,
+              "inGdc": false,
+              "question": "when shooting at an engaged MONSTER/VEHICLE unit, may models target it with Blast weapons",
+              "answer": "no",
+              "scope": "not limited to 10.06"
+            }
+          ],
+          "gdcDifferences": [
+            {
+              "field": "whileShooting",
+              "kind": "missing-space",
+              "where": "non-MONSTER/non-VEHICLE item label",
+              "tokensOtherwiseIdentical": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

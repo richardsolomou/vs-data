@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.taktikal-brigade.mind-mostly-on-the-mission",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Taktikal Brigade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.taktikal-brigade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **BOYZ**, **KOMMANDOS** or **STORMBOYZ** units is picked to make an [Advance move](vsdata:core-rule/advance-move) or [Fall-back move](vsdata:core-rule/fall-back).",
+      "target": "That **BOYZ**, **KOMMANDOS** or **STORMBOYZ** unit.",
+      "effect": "That move does not make the unit ineligible to [start an Action](vsdata:core-rule/actions)."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **BOYZ**, **KOMMANDOS** or **STORMBOYZ** units is picked to make an [Advance move](vsdata:core-rule/advance-move) or [Fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** That **BOYZ**, **KOMMANDOS** or **STORMBOYZ** unit.\n\n**Effect:** That move does not make the unit ineligible to [start an Action](vsdata:core-rule/actions).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-advance-or-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BOYZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "KOMMANDOS"
+                ]
+              },
+              {
+                "keywords": [
+                  "STORMBOYZ"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Taktikal Brigade",
+          "when": {
+            "phase": "movement",
+            "turn": "own",
+            "event": "friendly-unit-selected-to-advance-or-fall-back"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "BOYZ",
+              "KOMMANDOS",
+              "STORMBOYZ"
+            ]
+          },
+          "effects": [
+            {
+              "moveDoesNotBlock": "start-action"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

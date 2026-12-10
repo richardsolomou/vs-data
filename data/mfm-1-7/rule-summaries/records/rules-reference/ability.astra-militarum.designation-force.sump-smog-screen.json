@@ -1,0 +1,186 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.designation-force.sump-smog-screen",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.0",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_11-06_warhammer40000_faction_pack_astra_militarum-etf9ihpodv-mbqdsa1bfv.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Designation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.designation-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as it begins.",
+      "target": "An **ASTRA MILITARUM INFANTRY SMOKE** unit of yours.",
+      "effect": "Whenever an attack targets the unit, or targets a unit that the unit's models keep from being **fully visible** to the attacker, the target gets the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) for that attack."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), as it begins.\n\n**Target:** An **ASTRA MILITARUM INFANTRY SMOKE** unit of yours.\n\n**Effect:** Whenever an attack targets the unit, or targets a unit that the unit's models keep from being **fully visible** to the attacker, the target gets the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) for that attack.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.0",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_11-06_warhammer40000_faction_pack_astra_militarum-etf9ihpodv-mbqdsa1bfv.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "INFANTRY",
+              "SMOKE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ASTRA MILITARUM INFANTRY SMOKE"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "benefit-of-cover"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Designation Force",
+          "type": null,
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "shooting",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "INFANTRY",
+              "SMOKE"
+            ]
+          },
+          "effects": [
+            {
+              "grant": "benefit-of-cover",
+              "subject": "attack-target",
+              "anyOf": [
+                "attack-targets-target-unit",
+                "attack-target-not-fully-visible-to-attacking-model-because-of-target-unit-models"
+              ]
+            }
+          ],
+          "duration": "end-of-phase"
+        }
+      }
+    }
+  }
+}

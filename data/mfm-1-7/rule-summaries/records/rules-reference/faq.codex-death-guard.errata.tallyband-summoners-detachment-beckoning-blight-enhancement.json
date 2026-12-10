@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-death-guard.errata.tallyband-summoners-detachment-beckoning-blight-enhancement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Death Guard",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "death-guard.tallyband-summoners.beckoning-blight"
+      }
+    ],
+    "summary": "[Beckoning Blight](vsdata:ability/death-guard.tallyband-summoners.beckoning-blight) is now for a **DEATH GUARD** model only. Whenever a **PLAGUE LEGIONS** unit of yours is set up using **[Deep Strike](vsdata:core-ability/deep-strike)** entirely within 12\" of its bearer, it may be set up anywhere over 6\" horizontally from every enemy model, rather than more than 8\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bea998ab-1d96-4abd-8634-0916bdda4971",
+            "typedMechanics": {
+              "effect": {
+                "eligibility": {
+                  "scope": "model",
+                  "match": "all",
+                  "keywords": [
+                    "DEATH GUARD"
+                  ],
+                  "anyOf": [],
+                  "excludes": [],
+                  "equipment": null,
+                  "characterOnly": true,
+                  "equipableByNonCharacter": false
+                },
+                "effects": [
+                  {
+                    "recipient": "your PLAGUE LEGIONS arriving unit",
+                    "actor": "controlling player",
+                    "optional": true,
+                    "trigger": "each battlefield setup via Deep Strike",
+                    "condition": {
+                      "whollyWithinInches": 12,
+                      "from": "bearer"
+                    },
+                    "fromInches": 8,
+                    "toInches": 6,
+                    "comparison": "greater-than",
+                    "horizontal": true,
+                    "against": "all enemy models",
+                    "kind": "replace-enemy-separation"
+                  }
+                ]
+              },
+              "detachmentId": "tallyband-summoners",
+              "eligibility": {
+                "scope": "model",
+                "allOf": [
+                  "Death Guard"
+                ]
+              },
+              "targetQid": "ability:death-guard.tallyband-summoners.beckoning-blight",
+              "kind": "replace-enhancement"
+            },
+            "statedValues": [
+              {
+                "kind": "bearer-maximum",
+                "value": 12
+              },
+              {
+                "kind": "new-enemy-separation-exclusive",
+                "value": 6
+              },
+              {
+                "kind": "old-enemy-separation-exclusive",
+                "value": 8
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

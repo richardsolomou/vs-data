@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.extra-attacks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "**[Extra Attacks](vsdata:weapon-ability/extra-attacks)**. When the unit fights, pick every weapon with this tag that each model carries. Pick one other melee weapon for that model if it has one. Resolve attacks from all the picked weapons.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-ability",
+          "trigger": {
+            "event": "unit-fights",
+            "minimumQualifyingWeaponsPerModel": 1
+          },
+          "selection": {
+            "step": "04.01",
+            "per": "model-with-extra-attacks-weapon",
+            "extraWeapons": "all",
+            "mandatory": true,
+            "otherMeleeWeapon": {
+              "count": 1,
+              "condition": "if-possible"
+            }
+          },
+          "effect": {
+            "attackWith": "all-selected-extra-weapons",
+            "inAdditionToOtherAttacks": true
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:extra-attacks",
+            "referenceQid": "weapon-ability:extra-attacks"
+          }
+        }
+      }
+    }
+  }
+}

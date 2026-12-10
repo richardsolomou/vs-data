@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.phobos-shadow-force.execute-and-redeploy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Phobos Shadow Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.phobos-shadow-force"
+    },
+    "summary": "Bearer: a **PHOBOS** model.\n\nAfter the bearer's unit has shot in [your Shooting phase](vsdata:core-rule/shooting-phase), if it is **[unengaged](vsdata:core-rule/engagement-range)**, it can move up to 6\" as a [normal move](vsdata:core-rule/normal-move). If it moves, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "PHOBOS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Phobos Shadow Force",
+          "effects": [
+            {
+              "kind": "normal-move",
+              "maxDistanceInches": 6,
+              "optional": true,
+              "trigger": "bearer-unit-has-shot",
+              "window": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "condition": "unengaged"
+            },
+            {
+              "kind": "forbid-charge",
+              "expires": "end-of-turn",
+              "condition": "move was made"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

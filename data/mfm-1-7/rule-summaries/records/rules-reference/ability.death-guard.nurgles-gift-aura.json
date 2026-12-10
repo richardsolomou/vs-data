@@ -1,0 +1,465 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.nurgles-gift-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **DEATH GUARD** as your [Army Faction](vsdata:core-rule/select-army-faction), enemy units in Contagion Range of any **DEATH GUARD** model of yours are Afflicted.\n\n**Contagion Range** grows over the battle, but cannot exceed 12\" after modifiers:\n\n- battle round 1: 3\"\n- battle round 2: 6\"\n- battle round 3 onwards: 9\"\n\n**Afflicted**: during [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), pick a Plague from the list below. Models in Afflicted enemy units get -1 T, and those units carry the effect of the Plague you picked, for the rest of the battle. The Plagues are:\n\n- **Skullsquirm Blight**: ranged attacks by the unit's models give their targets the [benefit of cover](vsdata:core-rule/benefit-of-cover), and melee attacks by them get -1 to [Hit](vsdata:core-rule/hit-rolls).\n- **Rattlejoint Ague**: the unit's models get -1 Sv.\n- **Scabrous Soulrot**: the unit's models get -1\" M, -1 Ld and -1 OC, but this cannot take their OC below 1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "options": {
+          "offered": [
+            "Plagues"
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Skullsquirm Blight",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetToughness": -1
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Rattlejoint Ague",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetToughness": -1
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetSaveModifier": 1
+                    }
+                  ]
+                },
+                {
+                  "option": "Scabrous Soulrot",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetToughness": -1
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Skullsquirm Blight",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetToughness": -1
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Rattlejoint Ague",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetToughness": -1
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetSaveModifier": 1
+                    }
+                  ]
+                },
+                {
+                  "option": "Scabrous Soulrot",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetToughness": -1
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "option": "Skullsquirm Blight",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetToughness": -1
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    },
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Rattlejoint Ague",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetToughness": -1
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetSaveModifier": 1
+                    }
+                  ]
+                },
+                {
+                  "option": "Scabrous Soulrot",
+                  "conditions": [
+                    {
+                      "kind": "enemy-status",
+                      "status": "AFFLICTED"
+                    },
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetToughness": -1
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Rattlejoint Ague": "The Sv of the Afflicted unit's models worsens by 1.",
+            "Scabrous Soulrot": "The M, Ld and OC of the Afflicted unit's models worsen by 1, with OC no lower than 1.",
+            "Skullsquirm Blight": "Ranged attacks by the Afflicted unit's models give their targets the [Benefit of Cover](vsdata:core-rule/benefit-of-cover), and its models' melee attacks get -1 to Hit."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "benefit-of-cover"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          }
+        ],
+        "detail": {
+          "kind": "faction-aura-condition",
+          "armyFaction": "DEATH GUARD",
+          "aura": {
+            "emitter": {
+              "scope": "model",
+              "side": "friendly",
+              "keywordsAll": [
+                "DEATH GUARD"
+              ]
+            },
+            "recipient": "enemy-unit",
+            "status": "Afflicted",
+            "contagionRangeInches": {
+              "battleRound1": 3,
+              "battleRound2": 6,
+              "battleRound3Plus": 9
+            },
+            "maximumAfterModifiersInches": 12
+          },
+          "plagueSelection": {
+            "step": "declare-battle-formations",
+            "count": 1,
+            "duration": "end-of-battle"
+          },
+          "afflicted": {
+            "toughness": -1,
+            "plus": "chosen-plague"
+          },
+          "plagues": {
+            "Skullsquirm Blight": [
+              {
+                "when": "afflicted-model-makes-ranged-attack",
+                "grant": "benefit-of-cover",
+                "to": "attack-target"
+              },
+              {
+                "when": "afflicted-model-makes-melee-attack",
+                "hitRoll": -1
+              }
+            ],
+            "Rattlejoint Ague": [
+              {
+                "saveWorsen": 1
+              }
+            ],
+            "Scabrous Soulrot": [
+              {
+                "moveWorsen": 1,
+                "leadershipWorsen": 1,
+                "objectiveControlWorsen": 1,
+                "objectiveControlFloor": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

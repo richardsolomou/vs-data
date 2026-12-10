@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.maulerfiend.the-scent-of-blood",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Maulerfiend",
+    "summary": "In [either player's Charge phase](vsdata:core-rule/charge-phase), whenever it **declares a charge**, this unit gets +1 to its [Charge rolls](vsdata:core-rule/charge-step) if an enemy unit up to 9\" from it is **Below Starting Strength**, or +2 instead if an enemy unit up to 9\" from it is **Below Half-strength**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading's numbered options carry no effects."
+        },
+        "detail": {
+          "actor": "this-unit",
+          "trigger": {
+            "phase": "charge",
+            "turn": "either",
+            "event": "charge-roll"
+          },
+          "branches": [
+            {
+              "area": {
+                "measure": "within",
+                "origin": "this-unit",
+                "rangeInches": 9
+              },
+              "nearbyEntity": {
+                "side": "enemy",
+                "type": "unit",
+                "strength": "below-half"
+              },
+              "effect": {
+                "roll": "charge",
+                "modifier": 2
+              }
+            },
+            {
+              "area": {
+                "measure": "within",
+                "origin": "this-unit",
+                "rangeInches": 9
+              },
+              "nearbyEntity": {
+                "side": "enemy",
+                "type": "unit",
+                "strength": "below-starting"
+              },
+              "effect": {
+                "roll": "charge",
+                "modifier": 1
+              }
+            }
+          ],
+          "branchResolution": "first-match"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

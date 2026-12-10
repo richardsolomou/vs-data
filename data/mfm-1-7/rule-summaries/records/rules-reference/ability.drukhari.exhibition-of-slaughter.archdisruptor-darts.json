@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.exhibition-of-slaughter.archdisruptor-darts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Exhibition of Slaughter",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.exhibition-of-slaughter"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), after one of your **WYCH CULT** units ends its charge move.",
+      "target": "That same **WYCH CULT** unit.",
+      "effect": "Pick an enemy **MONSTER** or **VEHICLE** unit that the unit engages and roll 6 D6. The enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), after one of your **WYCH CULT** units ends its charge move.\n\n**Target:** That same **WYCH CULT** unit.\n\n**Effect:** Pick an enemy **MONSTER** or **VEHICLE** unit that the unit engages and roll 6 D6. The enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-unit-ended-charge-move"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "WYCH CULT"
+            ]
+          },
+          "effects": [
+            {
+              "action": "roll-dice",
+              "pick": {
+                "entity": "enemy-unit",
+                "keywords": [
+                  "MONSTER",
+                  "VEHICLE"
+                ],
+                "keywordMatch": "any",
+                "engagedWithTarget": true
+              },
+              "dice": {
+                "count": 6,
+                "sides": 6
+              },
+              "threshold": 4,
+              "perSuccess": {
+                "mortalWounds": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

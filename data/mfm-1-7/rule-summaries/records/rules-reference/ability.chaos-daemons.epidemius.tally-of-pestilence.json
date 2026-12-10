@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.epidemius.tally-of-pestilence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Epidemius",
+    "summary": "Keep a count, through the battle, of the enemy models your **NURGLE LEGIONES DAEMONICA** models destroy. As [your Command phase](vsdata:core-rule/command-phase) begins, if the count is at least 7, it goes back to 0 and you gain 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "tracking": {
+            "event": "enemy-model-destroyed",
+            "sourceKeywordsAllOf": [
+              "NURGLE",
+              "LEGIONES DAEMONICA"
+            ],
+            "sourceAllegiance": "own-army",
+            "window": "battle",
+            "initial": 0
+          },
+          "trigger": {
+            "phase": "own-command",
+            "window": "start",
+            "countAtLeast": 7
+          },
+          "effects": [
+            {
+              "grantCP": 1
+            },
+            {
+              "resetTallyTo": 0
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

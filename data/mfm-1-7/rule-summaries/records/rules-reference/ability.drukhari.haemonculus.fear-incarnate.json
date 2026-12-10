@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.haemonculus.fear-incarnate",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Haemonculus",
+    "summary": "Models in enemy units up to 6\" from this model get -1 Ld. Also, in [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), any such enemy unit under its **Starting Strength** takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "origin": "this-model",
+          "area": {
+            "side": "enemy",
+            "entity": "unit",
+            "measure": "within",
+            "origin": "this-model",
+            "rangeInches": 6
+          },
+          "forcedTest": {
+            "trigger": {
+              "phase": "command",
+              "turn": "opponent",
+              "step": "battle-shock"
+            },
+            "condition": "below-starting-strength",
+            "roll": "battle-shock",
+            "optional": false
+          },
+          "continuousEffect": {
+            "recipient": "models-in-enemy-unit-in-range",
+            "characteristic": "leadership",
+            "operation": "worsen",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

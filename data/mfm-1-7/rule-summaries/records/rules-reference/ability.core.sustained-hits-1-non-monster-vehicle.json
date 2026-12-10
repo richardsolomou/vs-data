@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.sustained-hits-1-non-monster-vehicle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "weapon-ability",
+    "group": "Core",
+    "summary": "**[[SUSTAINED HITS 1] versus non-MONSTER/VEHICLE](vsdata:weapon-ability/sustained-hits-1-non-monster-vehicle)** units. Works only against a target unit with no **MONSTER** or **VEHICLE** model in it. Each critical hit then adds 1 more hit on the target.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "qualified-weapon-ability",
+          "label": "SUSTAINED HITS 1: non-MONSTER/VEHICLE",
+          "baseRule": "weapon-ability:sustained-hits",
+          "targetGate": {
+            "scope": "per-attack",
+            "target": "unit",
+            "noneOfKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "unitHasEveryModelKeyword": true,
+            "mixedUnitExcluded": true,
+            "ruleRefs": [
+              "02.05.01",
+              "24.01"
+            ]
+          },
+          "parameter": {
+            "X": 1
+          },
+          "trigger": "critical-hit",
+          "effect": {
+            "additionalHitsPerCriticalHit": 1,
+            "totalHitsFromAttack": 2
+          },
+          "example": {
+            "X": 2,
+            "totalHits": 3
+          },
+          "attachment": {
+            "kind": "weapon-ability",
+            "role": "weapons",
+            "sourceId": "weapon-ability:sustained-hits-1-non-monster-vehicle",
+            "referenceQid": "weapon-ability:sustained-hits-1-non-monster-vehicle"
+          }
+        }
+      }
+    }
+  }
+}

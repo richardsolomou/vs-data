@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-xenos-alien-hunters.adaptive-tactics",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ordo Xenos, Alien Hunters",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-xenos-alien-hunters"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **DEATHWATCH** unit of yours.",
+      "effect": "Pick **Furor Tactics**, **Malleus Tactics** or **Purgatus Tactics**. That **Deathwatch Mission Tactic** applies to the unit, replacing whichever **Deathwatch Mission Tactic** your army has active, until your next Command phase, even if it was already picked this battle."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **DEATHWATCH** unit of yours.\n\n**Effect:** Pick **Furor Tactics**, **Malleus Tactics** or **Purgatus Tactics**. That **Deathwatch Mission Tactic** applies to the unit, replacing whichever **Deathwatch Mission Tactic** your army has active, until your next Command phase, even if it was already picked this battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DEATHWATCH"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which attacks or targets get another rule's bonus, which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "command"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "DEATHWATCH"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "replace-detachment-rule-selection",
+              "rule": "mission-tactics",
+              "choice": [
+                "furor",
+                "malleus",
+                "purgatus"
+              ],
+              "subject": "selected-unit",
+              "insteadOf": "army-wide-selection",
+              "priorUsePermitted": true
+            }
+          ],
+          "duration": "start-of-your-next-command-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

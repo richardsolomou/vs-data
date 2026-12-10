@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "core-rules.faq.hazardous-and-hazard-rolls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Core Rules",
+    "amends": [
+      {
+        "kind": "core-rule",
+        "id": "hazard-rolls"
+      },
+      {
+        "kind": "core-rule",
+        "id": "hazardous"
+      }
+    ],
+    "summary": "**[[HAZARDOUS]](vsdata:weapon-ability/hazardous)** weapons generate **[Hazard Rolls](vsdata:core-rule/hazard-rolls)** for the unit. When any of those rolls fail, resolve the resulting damage using **[Mortal Wounds (06.02)](vsdata:core-rule/mortal-wounds)**. A model can receive the damage regardless of whether it carries one of those weapons.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "qa",
+            "publicationId": "4cdf7a87-0914-49e8-b5df-b9f8be4d13c6",
+            "orderedRuleRelationships": [
+              {
+                "role": "sourceOfRolls",
+                "ruleNumber": "24.15",
+                "qid": "core-rule:hazardous",
+                "declaredByFaq": true
+              },
+              {
+                "role": "failedRollInflictsDamage",
+                "ruleNumber": "06.03",
+                "qid": "core-rule:hazard-rolls",
+                "declaredByFaq": true
+              },
+              {
+                "role": "allocationProcedure",
+                "ruleNumber": "06.02",
+                "qid": "core-rule:mortal-wounds",
+                "declaredByFaq": false
+              }
+            ],
+            "typedMechanics": {
+              "trigger": "failed-hazard-roll-from-hazardous-weapon",
+              "allocation": {
+                "recipient": "unit",
+                "procedure": "06.02",
+                "hazardousWeaponBearerRequired": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-chaos-space-marines.errata.lord-discordant-on-helstalker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Chaos Space Marines",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "chaos-space-marines.lord-discordant-on-helstalker"
+      }
+    ],
+    "summary": "Errata to the **Lord Discordant on Helstalker**. Its Move becomes 14\", its invulnerable save 4+, and its **Impaler chainglaive** becomes **[[LANCE]](vsdata:weapon-ability/lance)**, melee, 5 attacks, WS 2+, Strength 8, AP -3, Damage 3.\n\n[Corrupt Machine Spirits](vsdata:ability/chaos-space-marines.lord-discordant-on-helstalker.corrupt-machine-spirits): as your Shooting phase starts, pick 1 enemy **VEHICLE** unit **visible** to this model and no more than 12\" from it, and roll a D6:\n\n- 2-3: D3 **mortal wounds** to that unit\n- 4-5: 3 mortal wounds to that unit\n- 6: D3+3 mortal wounds to that unit\n\n[Spirit Thief](vsdata:ability/chaos-space-marines.lord-discordant-on-helstalker.spirit-thief): as your Shooting phase starts, pick 1 enemy **VEHICLE** unit that is visible. For the rest of the phase, **Wound rolls** of 1 for attacks by friendly **HERETIC ASTARTES** models against it may be re-rolled.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1b005241-163d-4acc-a924-247912c8f99b",
+            "typedMechanics": {
+              "moveInches": 14,
+              "invulnerableSave": "4+",
+              "weapon": {
+                "range": "melee",
+                "attacks": 5,
+                "skill": "2+",
+                "strength": 8,
+                "ap": -3,
+                "damage": 3,
+                "keywords": [
+                  "lance"
+                ]
+              },
+              "abilities": {
+                "corruptMachineSpirits": {
+                  "trigger": "start-own-shooting",
+                  "select": "one-visible-enemy-vehicle",
+                  "withinInches": 12,
+                  "roll": "D6",
+                  "mortalWounds": [
+                    {
+                      "on": [
+                        2,
+                        3
+                      ],
+                      "value": "D3"
+                    },
+                    {
+                      "on": [
+                        4,
+                        5
+                      ],
+                      "value": 3
+                    },
+                    {
+                      "on": [
+                        6
+                      ],
+                      "value": "D3+3"
+                    }
+                  ]
+                },
+                "spiritThief": {
+                  "trigger": "start-own-shooting",
+                  "select": "one-visible-enemy-vehicle",
+                  "until": "end-of-phase",
+                  "recipient": "friendly-heretic-astartes-models-attacking-that-vehicle",
+                  "rerollWounds": 1
+                }
+              },
+              "kind": "replace-datasheet-fields"
+            }
+          }
+        }
+      }
+    }
+  }
+}

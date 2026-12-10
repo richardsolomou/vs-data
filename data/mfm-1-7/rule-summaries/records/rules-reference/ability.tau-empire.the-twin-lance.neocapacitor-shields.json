@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.the-twin-lance.neocapacitor-shields",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "The Twin Lance",
+    "summary": "As [your opponent's Charge phase](vsdata:core-rule/charge-phase) begins, you can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from this unit, other than a **MONSTER** or **VEHICLE** unit. That unit takes a [Battle-shock test](vsdata:core-rule/battle-shock). It also gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "charge",
+            "turn": "opponent",
+            "timing": "start"
+          },
+          "optional": true,
+          "selection": {
+            "side": "enemy",
+            "count": 1,
+            "visible": true,
+            "withinInches": 12,
+            "excludeKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "force-battle-shock-test"
+            },
+            {
+              "kind": "charge-roll-modifier",
+              "value": -1,
+              "duration": "end-of-turn",
+              "magnitude": 1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.slaughterbound.lord-of-the-eightbound",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Slaughterbound",
+    "summary": "If, during Declare Battle Formations, you attach this model to one of your **WORLD EATERS POSSESSED** units, it gets **[Deep Strike](vsdata:core-ability/deep-strike)** and **[Scouts 6\"](vsdata:core-ability/scouts)** for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "bearer",
+              "named": true,
+              "counterpart": [
+                "WORLD EATERS POSSESSED"
+              ],
+              "conditional": true
+            },
+            {
+              "ability": "Scouts 6\"",
+              "to": "bearer",
+              "named": true,
+              "counterpart": [
+                "WORLD EATERS POSSESSED"
+              ],
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Slaughterbound",
+          "when": "declare-battle-formations",
+          "condition": {
+            "attachedTo": [
+              "WORLD EATERS",
+              "POSSESSED"
+            ]
+          },
+          "duration": "end-of-battle",
+          "grantAbilities": [
+            {
+              "ability": "Deep Strike"
+            },
+            {
+              "ability": "Scouts",
+              "distanceInches": 6
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          }
+        ]
+      }
+    }
+  }
+}

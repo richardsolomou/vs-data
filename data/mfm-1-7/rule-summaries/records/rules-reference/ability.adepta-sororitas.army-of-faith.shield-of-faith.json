@@ -1,0 +1,175 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.army-of-faith.shield-of-faith",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Army of Faith",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.army-of-faith"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **ADEPTA SORORITAS** units takes a [mortal wound](vsdata:core-rule/mortal-wounds).",
+      "target": "That **ADEPTA SORORITAS** unit itself, or one of your **ADEPTA SORORITAS JUMP PACK** units up to 3\" from it.",
+      "effect": "Models in the unit get [Feel No Pain 5+](vsdata:core-ability/feel-no-pain) against mortal wounds for the rest of the phase. If the target is a **JUMP PACK** unit, models in your **ADEPTA SORORITAS** units also get Feel No Pain 5+ against mortal wounds while those units are up to 3\" from it, for the rest of the phase."
+    },
+    "summary": "**When:** Any phase, after one of your **ADEPTA SORORITAS** units takes a [mortal wound](vsdata:core-rule/mortal-wounds).\n\n**Target:** That **ADEPTA SORORITAS** unit itself, or one of your **ADEPTA SORORITAS JUMP PACK** units up to 3\" from it.\n\n**Effect:** Models in the unit get [Feel No Pain 5+](vsdata:core-ability/feel-no-pain) against mortal wounds for the rest of the phase. If the target is a **JUMP PACK** unit, models in your **ADEPTA SORORITAS** units also get Feel No Pain 5+ against mortal wounds while those units are up to 3\" from it, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-suffered-mortal-wound"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS"
+            ],
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 5+",
+              "to": "unit",
+              "named": true,
+              "against": [
+                "mortal-wounds"
+              ]
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading gives one unit the same effect twice, which the rule does not."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-unit-suffers-mortal-wounds",
+            "actor": "friendly-suffering-unit",
+            "keywords": [
+              "ADEPTA SORORITAS"
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "alternatives": [
+              {
+                "binding": "friendly-suffering-unit",
+                "keywords": [
+                  "ADEPTA SORORITAS"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTA SORORITAS JUMP PACK"
+                ],
+                "distance": {
+                  "unit": "inch",
+                  "amount": 3,
+                  "comparator": "at-most",
+                  "from": "friendly-suffering-unit"
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "feel-no-pain",
+              "recipient": "target-unit-models",
+              "threshold": 5,
+              "woundKind": "mortal",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            },
+            {
+              "kind": "conditional-aura",
+              "condition": {
+                "targetKeywords": [
+                  "ADEPTA SORORITAS JUMP PACK"
+                ]
+              },
+              "recipient": {
+                "owner": "your-army",
+                "keywords": [
+                  "ADEPTA SORORITAS"
+                ],
+                "entity": "models-in-unit",
+                "unitDistance": {
+                  "unit": "inch",
+                  "amount": 3,
+                  "comparator": "at-most",
+                  "from": "target-unit"
+                }
+              },
+              "benefit": {
+                "kind": "feel-no-pain",
+                "threshold": 5,
+                "woundKind": "mortal"
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

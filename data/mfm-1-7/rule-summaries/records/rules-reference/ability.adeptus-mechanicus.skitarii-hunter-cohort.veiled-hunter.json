@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.skitarii-hunter-cohort.veiled-hunter",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Skitarii Hunter Cohort",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.skitarii-hunter-cohort"
+    },
+    "summary": "Bearer: a **SKITARII MARSHAL** model.\n\nOnce both armies are deployed, you can pick up to 3 **SKITARII INFANTRY** units of yours and redeploy them. While doing so, you can place any of them into [Strategic Reserves](vsdata:core-rule/strategic-reserves), whatever the number of units already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MARSHAL"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Skitarii Hunter Cohort",
+          "effects": [
+            {
+              "kind": "redeploy",
+              "timing": "after-both-armies-deployed",
+              "optional": true,
+              "selection": {
+                "upTo": 3,
+                "side": "friendly",
+                "keywordsAll": [
+                  "SKITARII",
+                  "INFANTRY"
+                ]
+              },
+              "mayEnterStrategicReserves": true,
+              "ignoresStrategicReservesLimit": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

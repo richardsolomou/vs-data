@@ -1,0 +1,113 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.montka.aggressive-mobility",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mont’ka",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.montka"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **T'AU EMPIRE** unit of yours that has yet to be **selected to move** in the phase.",
+      "effect": "If the unit makes an [advance move](vsdata:core-rule/advance-move) in the phase, do not roll for it; its models get +6\" M instead, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **T'AU EMPIRE** unit of yours that has yet to be **selected to move** in the phase.\n\n**Effect:** If the unit makes an [advance move](vsdata:core-rule/advance-move) in the phase, do not roll for it; its models get +6\" M instead, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "T’AU EMPIRE"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Mont'ka",
+          "when": [
+            {
+              "phase": "movement",
+              "turn": "own"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "T'AU EMPIRE"
+            ],
+            "condition": "not-selected-to-move-this-phase"
+          },
+          "effects": [
+            {
+              "kind": "advance-replaced",
+              "noAdvanceRoll": true,
+              "moveModifierInches": 6
+            }
+          ],
+          "restrictions": [],
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

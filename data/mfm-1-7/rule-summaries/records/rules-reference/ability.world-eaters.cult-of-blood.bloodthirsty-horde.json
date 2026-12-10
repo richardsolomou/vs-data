@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.cult-of-blood.bloodthirsty-horde",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cult of Blood",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.cult-of-blood"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **JAKHALS** or **GOREMONGERS** unit of yours that is yet to be **selected to fight** in this phase and is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit.",
+      "effect": "Whenever it is **selected to fight** during the rest of the phase:\n\n- its models up to 3\" from an enemy model are **eligible to fight**\n- each of those models can target an enemy unit up to 3\" from it that is in [Engagement Range](vsdata:core-rule/engagement-range) of its unit"
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **JAKHALS** or **GOREMONGERS** unit of yours that is yet to be **selected to fight** in this phase and is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit.\n\n**Effect:** Whenever it is **selected to fight** during the rest of the phase:\n\n- its models up to 3\" from an enemy model are **eligible to fight**\n- each of those models can target an enemy unit up to 3\" from it that is in [Engagement Range](vsdata:core-rule/engagement-range) of its unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "JAKHALS"
+                ]
+              },
+              {
+                "keywords": [
+                  "GOREMONGERS"
+                ]
+              }
+            ],
+            "conditions": [
+              "not-selected-to-fight"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Cult of Blood",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ]
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "anyKeywords": [
+              "JAKHALS",
+              "GOREMONGERS"
+            ],
+            "conditions": [
+              "not-selected-to-fight-this-phase",
+              "within-engagement-range-of-enemy"
+            ]
+          },
+          "effects": [
+            {
+              "action": "expand-fight-eligibility",
+              "actor": "models-in-chosen-unit",
+              "duration": "end-of-phase",
+              "event": "chosen-unit-selected-to-fight",
+              "distanceInches": 3,
+              "relativeTo": "at-least-one-enemy-model"
+            },
+            {
+              "action": "limit-melee-targets",
+              "actor": "models-fighting-via-this-effect",
+              "count": 1,
+              "distanceInches": 3,
+              "distanceFrom": "attacking-model",
+              "requiresEngagementRangeWith": "chosen-unit"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

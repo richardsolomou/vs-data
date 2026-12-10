@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.acolyte-iconward.summon-the-cult",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Acolyte Iconward",
+    "summary": "Once per battle, when an enemy model's move forces you to remove one of your [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) markers, if a model of yours with this ability is on the battlefield, that marker can instead be moved to a spot on the battlefield up to 12\" from one of your models with this ability and over 8\" horizontally from every enemy unit. If no such spot exists, the marker is removed as usual and this ability does not count as used.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "usage": {
+            "count": 1,
+            "period": "battle",
+            "optional": true
+          },
+          "trigger": "enemy movement would remove Cult Ambush marker",
+          "condition": "at least one friendly model with ability on battlefield",
+          "effect": {
+            "moveMarkerInsteadOfRemoval": true,
+            "withinInchesOfEligibleModel": 12,
+            "moreThanInchesHorizontallyFromEnemyUnits": 8,
+            "ifNoLegalPosition": {
+              "markerRemovedAsNormal": true,
+              "abilityNotConsideredUsed": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

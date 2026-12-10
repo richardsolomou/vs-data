@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.blitz-brigade.keep-it-runnin",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Blitz Brigade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.blitz-brigade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **unengaged** **ORKS INFANTRY** unit of yours, **eligible to fight** in the phase, wholly within 6\" of one of your **TRANSPORT** units that it can embark within.",
+      "effect": "The unit embarks within the **TRANSPORT**."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **unengaged** **ORKS INFANTRY** unit of yours, **eligible to fight** in the phase, wholly within 6\" of one of your **TRANSPORT** units that it can embark within.\n\n**Effect:** The unit embarks within the **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ORKS",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Blitz Brigade",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ORKS",
+              "INFANTRY"
+            ],
+            "state": "unengaged",
+            "condition": "was-eligible-to-fight-this-phase",
+            "whollyWithinInchesOfFriendlyTransport": 6,
+            "transportCondition": "infantry-unit-able-to-embark-within-it"
+          },
+          "effects": [
+            {
+              "embarkWithin": "that-transport"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

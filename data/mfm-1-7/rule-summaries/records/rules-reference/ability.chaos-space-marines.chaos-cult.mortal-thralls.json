@@ -1,0 +1,217 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.chaos-cult.mortal-thralls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Chaos Cult",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.chaos-cult"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit selects its targets.",
+      "target": "A **HERETIC ASTARTES** unit of yours that is a target of at least one of that enemy unit's attacks, and a **DAMNED** unit of yours up to 3\" from it that is [visible](vsdata:core-rule/visibility) to both it and the attacking unit.",
+      "effect": "Whenever an attack is aimed at your **HERETIC ASTARTES** unit, while your **DAMNED** unit remains on the battlefield, if the attacking model can see your **DAMNED** unit and could target it with that attack, your opponent makes no [Wound roll](vsdata:core-rule/wound-rolls) for it: your **DAMNED** unit instead takes [mortal wounds](vsdata:core-rule/mortal-wounds) equal to that attack's D, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit selects its targets.\n\n**Target:** A **HERETIC ASTARTES** unit of yours that is a target of at least one of that enemy unit's attacks, and a **DAMNED** unit of yours up to 3\" from it that is [visible](vsdata:core-rule/visibility) to both it and the attacking unit.\n\n**Effect:** Whenever an attack is aimed at your **HERETIC ASTARTES** unit, while your **DAMNED** unit remains on the battlefield, if the attacking model can see your **DAMNED** unit and could target it with that attack, your opponent makes no [Wound roll](vsdata:core-rule/wound-rolls) for it: your **DAMNED** unit instead takes [mortal wounds](vsdata:core-rule/mortal-wounds) equal to that attack's D, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "HERETIC ASTARTES"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Chaos Cult",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "after": "enemy-unit-selects-targets"
+          },
+          "target": {
+            "selections": [
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "HERETIC ASTARTES"
+                ],
+                "bind": "protected",
+                "condition": "targeted-by-at-least-one-attack-of-triggering-unit"
+              },
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "DAMNED"
+                ],
+                "bind": "screen",
+                "within": {
+                  "of": "protected",
+                  "inches": 3
+                },
+                "visibleTo": [
+                  "protected",
+                  "triggering-unit"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "replace-wound-roll-with-mortal-wounds",
+              "recipient": "screen",
+              "amount": "attack-damage-characteristic",
+              "duration": "through-phase-end",
+              "condition": {
+                "event": "opponent-would-roll-to-wound-protected",
+                "screen": "on-battlefield",
+                "visibleTo": "attacking-model",
+                "eligibleTargetFor": "that-attack"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

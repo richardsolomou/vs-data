@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.medusas-wrath.master-of-the-machine-war",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Medusa's Wrath",
+    "detachment": {
+      "kind": "detachment",
+      "id": "iron-hands.medusas-wrath"
+    },
+    "summary": "Bearer: an **ADEPTUS ASTARTES** model.\n\nIn [your Movement phase](vsdata:core-rule/movement-phase), the bearer can activate a doctrine for a **[visible](vsdata:core-rule/visibility)** **ADEPTUS ASTARTES VEHICLE** unit of yours up to 6\" from it: pick the **devastator doctrine** or the **tactical doctrine** of [Combat Doctrines](vsdata:ability/space-marines.combat-doctrines). That doctrine stays active for the **VEHICLE** unit until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "in-phase",
+            "phase": "movement",
+            "owner": "self"
+          },
+          "selection": {
+            "side": "friendly",
+            "level": "unit",
+            "allKeywords": [
+              "ADEPTUS ASTARTES",
+              "VEHICLE"
+            ],
+            "count": 1,
+            "optional": true,
+            "distance": {
+              "type": "within",
+              "inches": 6,
+              "origin": "bearer-model"
+            },
+            "visibility": {
+              "observer": "bearer-model",
+              "subject": "selected-unit"
+            }
+          },
+          "effect": {
+            "type": "activate-ability-option",
+            "ability": "Combat Doctrines",
+            "options": [
+              "Tactical Doctrine",
+              "Devastator Doctrine"
+            ],
+            "choose": 1,
+            "recipient": "selected-vehicle-unit"
+          },
+          "expiry": {
+            "event": "next-phase-start",
+            "phase": "command",
+            "owner": "self"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

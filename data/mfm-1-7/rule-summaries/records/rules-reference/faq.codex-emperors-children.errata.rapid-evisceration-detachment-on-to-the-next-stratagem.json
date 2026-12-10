@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-emperors-children.errata.rapid-evisceration-detachment-on-to-the-next-stratagem",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Emperor’s Children",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "emperors-children.rapid-evisceration.on-to-the-next"
+      }
+    ],
+    "summary": "Errata rewriting [On to the Next](vsdata:ability/emperors-children.rapid-evisceration.on-to-the-next). As either player's Fight phase ends, pick:\n\n- an **EMPEROR’S CHILDREN** unit of yours that has **destroyed** an enemy unit during this phase\n- a friendly **TRANSPORT** that unit can embark within\n\nWith the whole unit wholly within 6″ of the chosen **TRANSPORT**, it may embark within it, even in a turn in which it has disembarked from a **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bc2940c7-b4e3-4d2b-ac39-5bc2df3ad21c",
+            "typedMechanics": {
+              "sections": [
+                "when",
+                "target",
+                "effect"
+              ],
+              "when": {
+                "event": "phase-end",
+                "phase": "fight",
+                "turn": "either"
+              },
+              "target": {
+                "owner": "self",
+                "count": 1,
+                "allOf": [
+                  "EMPEROR’S CHILDREN"
+                ],
+                "enemyUnitsDestroyedThisPhaseMinimum": 1,
+                "additional": {
+                  "owner": "self",
+                  "count": 1,
+                  "allOf": [
+                    "TRANSPORT"
+                  ],
+                  "canCarrySelectedUnit": true
+                }
+              },
+              "effect": {
+                "action": "embark",
+                "optional": true,
+                "whollyWithinInches": 6,
+                "relativeTo": "selected-transport",
+                "disembarkedEarlierThisTurnAllowed": true
+              },
+              "targetQid": "ability:emperors-children.rapid-evisceration.on-to-the-next",
+              "kind": "replace-stratagem-fields"
+            },
+            "statedValues": [
+              {
+                "kind": "embark-whole-unit-range-inches",
+                "value": 6
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

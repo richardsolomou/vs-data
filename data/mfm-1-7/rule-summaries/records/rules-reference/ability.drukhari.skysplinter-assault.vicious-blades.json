@@ -1,0 +1,188 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.skysplinter-assault.vicious-blades",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Skysplinter Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.skysplinter-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after a **DRUKHARI TRANSPORT** of yours picks its targets.",
+      "target": "That **TRANSPORT**.",
+      "effect": "Once the **TRANSPORT** has fought, pick an enemy unit that any of those attacks targeted, and roll a D6 per model embarked within the **TRANSPORT**, with +1 to the roll for a **WRACKS** model. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 5+, and at most 6 in total."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after a **DRUKHARI TRANSPORT** of yours picks its targets.\n\n**Target:** That **TRANSPORT**.\n\n**Effect:** Once the **TRANSPORT** has fought, pick an enemy unit that any of those attacks targeted, and roll a D6 per model embarked within the **TRANSPORT**, with +1 to the roll for a **WRACKS** model. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 5+, and at most 6 in total.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "TRANSPORT"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "event": "friendly-transport-selected-fight-targets",
+            "keywords": [
+              "DRUKHARI TRANSPORT"
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "TRANSPORT"
+            ],
+            "sameAs": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "mortal-wounds",
+              "after": "selected-transport-finishes-attacks",
+              "recipient": {
+                "choose": 1,
+                "from": "enemy-units-targeted-by-selected-transport-attacks"
+              },
+              "roll": {
+                "dice": "D6",
+                "minimum": 5,
+                "comparison": "at-least",
+                "dicePer": "embarked-model",
+                "modifier": {
+                  "amount": 1,
+                  "whenModelHasKeyword": "WRACKS"
+                }
+              },
+              "amountPerSuccess": 1,
+              "maximum": 6
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

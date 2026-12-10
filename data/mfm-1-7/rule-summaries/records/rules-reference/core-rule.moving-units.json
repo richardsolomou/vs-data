@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "moving-units",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "03. Moving",
+    "ruleNumber": "03.01",
+    "order": 62,
+    "anchor": "03.01",
+    "summary": "Each move type sets which units can make it, its **maximum distance** or **set-up distance**, and any conditions.\n\nTo move a unit:\n\n- Move any of its models, each in turn, through as many straight-line moves and rotations as you like.\n- Measure each straight line horizontally between matching points on the base at its start and end; the model’s running total for the move can’t exceed the move type’s maximum distance.\n- Rotate a model any amount around its base centre, kept upright, at no distance cost; a model with no base turns on its central axis ([Frame](vsdata:core-rule/frame), 17.02).\n\nUnless stated otherwise, a moving model:\n\n- can pass through friendly models and any gap its base fits through\n- can’t pass its base through enemy models or over the battlefield edge\n- must meet every ‘While Moving’ condition\n\nWhen you finish placing or moving models, check:\n\n- the unit has **coherency** (03.03), if on the battlefield\n- no model is on top of another model or part-embedded in a **terrain feature**’s surface, such as a wall or ceiling\n- every ‘After Moving’ condition is met\n\nIf any check fails, the unit can’t make the move and its models go back to where they started; otherwise resolve the move type’s other ‘After Moving’ rules and the move ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "movement-rule",
+          "ruleNumber": "03.01",
+          "modelsOneAtATime": true,
+          "defaults": {
+            "throughFriendly": true,
+            "throughGapsBaseFits": true,
+            "throughEnemy": false,
+            "crossBattlefieldEdge": false,
+            "whileMovingConditions": "required",
+            "unlessOtherwiseStated": true
+          },
+          "straightLine": {
+            "plane": "horizontal",
+            "measure": "same-base-point",
+            "cumulative": true,
+            "limit": "maximum-distance"
+          },
+          "rotation": {
+            "about": "base-centre",
+            "upright": true,
+            "countsTowardDistance": false,
+            "baselessAxisRef": "17.02"
+          },
+          "endChecks": [
+            "coherency-03.03-if-on-battlefield",
+            "not-on-model-or-through-terrain-surface",
+            "after-moving-conditions"
+          ],
+          "endCheckFailure": "cannot-make-move-return-models",
+          "mixedM": {
+            "perModelMaximum": true,
+            "exampleInches": [
+              9,
+              6
+            ]
+          },
+          "moveThroughModels": {
+            "throughEnemy": true,
+            "otherRestrictionsApply": true
+          },
+          "randomMovementRef": "02.02.03",
+          "upToX": "stated-distance-is-maximum",
+          "examples": {
+            "twoStraightLinesInches": [
+              3,
+              3
+            ],
+            "totalInches": 6,
+            "rotationExample": {
+              "maximumInches": 12,
+              "legsInches": [
+                6,
+                6
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

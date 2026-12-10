@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "emergency-disembark-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/core-rules#18.05"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "18. Transports",
+    "ruleNumber": "18.05",
+    "order": 222,
+    "anchor": "18.05",
+    "summary": "A unit embarked in a **TRANSPORT** model that has just been destroyed makes this move, using **[Set Up](vsdata:core-rule/set-up)**:\n\n1. Take a **[Hazard roll](vsdata:core-rule/hazard-rolls)** for every model in it.\n2. Set up each model wholly within 6\" of the destroyed **TRANSPORT** and, where you can, up to 3\" from it, unengaged. If that cannot be done unengaged, set the model up the same way but engaged. Any model that fits neither placement is destroyed.\n3. The unit becomes battle-shocked and cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/core-rules#18.05"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "move-type",
+          "ruleNumber": "18.05",
+          "trigger": {
+            "unitState": "embarked",
+            "transportModel": "just-destroyed"
+          },
+          "setUpRuleId": "8c6aa4e8-26ce-4a49-ba07-8275ea6deeea",
+          "beforeMove": {
+            "rollType": "hazard",
+            "frequency": "per-passenger-model",
+            "ruleId": "1152e46c-4e82-44f3-9c11-db4a421dda26"
+          },
+          "placement": {
+            "reference": "destroyed-transport-model",
+            "setUpDistanceInches": 6,
+            "wholeModel": true,
+            "preferredMaxDistanceInches": 3,
+            "preferredOnlyIfPossible": true,
+            "firstBranch": "unengaged",
+            "alternative": {
+              "predicate": "first-branch-impossible",
+              "place": "engaged",
+              "sameDistanceLimits": true
+            },
+            "cannotPlace": "destroy-only-the-unplaceable-model"
+          },
+          "afterMove": {
+            "unitBattleShocked": true,
+            "eligibleToCharge": false,
+            "chargeRestrictionEnds": "end-of-turn"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.coterie-of-the-conceited.pledge-of-eternal-servitude",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Coterie of the Conceited",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.coterie-of-the-conceited"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHILDREN** model.\n\nWhen the bearer is **destroyed** for the first time, it takes a [Leadership test](vsdata:core-rule/leadership-rolls) as the phase ends. If it passes, put it back on the battlefield **unengaged**, as near as it can be to the spot where it was destroyed, with D6 wounds left, up to its W.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "trigger": {
+            "event": "model-destroyed",
+            "subject": "bearer",
+            "occurrence": "first"
+          },
+          "test": {
+            "kind": "leadership",
+            "subject": "bearer",
+            "timing": "end-of-destruction-phase",
+            "required": true
+          },
+          "effect": {
+            "result": "pass",
+            "type": "return-model",
+            "subject": "bearer",
+            "destination": "battlefield",
+            "woundsRemaining": {
+              "dice": "D6"
+            },
+            "placement": {
+              "reference": "destruction-location",
+              "optimisation": "minimise-distance",
+              "excluded": "enemy-engagement-range"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

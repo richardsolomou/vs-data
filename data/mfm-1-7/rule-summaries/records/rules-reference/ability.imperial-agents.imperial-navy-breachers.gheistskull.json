@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.imperial-navy-breachers.gheistskull",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Imperial Navy Breachers",
+    "summary": "Once per battle, as you use the [Grenade](vsdata:ability/core.explosives) Stratagem on this unit, it can target an enemy unit that is visible to it, up to 18\" from it and not in [Engagement Range](vsdata:core-rule/engagement-range) of any of your units, rather than one up to 8\" from it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "usage": {
+            "frequency": "once-per-battle"
+          },
+          "trigger": {
+            "event": "unit-selected-as-stratagem-target",
+            "stratagem": "Grenade",
+            "equivalentStratagem": {
+              "name": "Explosives",
+              "basisQid": "faq:core-rules.errata.grenades-stratagem"
+            }
+          },
+          "optional": true,
+          "effect": {
+            "replaceTargetRange": {
+              "fromInches": 8,
+              "toInches": 18,
+              "measuredFrom": "this-unit"
+            },
+            "targetRequirements": {
+              "relationship": "enemy",
+              "visibleTo": "this-unit",
+              "withinInches": 18,
+              "notWithinEngagementRangeOf": "any-unit-from-your-army"
+            }
+          }
+        }
+      }
+    }
+  }
+}

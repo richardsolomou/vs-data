@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.imperialis-fleet.selfless-bodyguard",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Imperialis Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.imperialis-fleet"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "An **AGENTS OF THE IMPERIUM** [Attached unit](vsdata:core-rule/attached-units) of yours that is a target of at least one of that enemy unit's attacks.",
+      "effect": "Whenever an attack with **[[PRECISION]](vsdata:weapon-ability/precision)** is allocated to one of the unit's **CHARACTER** models while the unit still has a Bodyguard model, roll a D6. On a 2+, you pick a Bodyguard model in the unit to take that attack instead. This applies for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** An **AGENTS OF THE IMPERIUM** [Attached unit](vsdata:core-rule/attached-units) of yours that is a target of at least one of that enemy unit's attacks.\n\n**Effect:** Whenever an attack with **[[PRECISION]](vsdata:weapon-ability/precision)** is allocated to one of the unit's **CHARACTER** models while the unit still has a Bodyguard model, roll a D6. On a 2+, you pick a Bodyguard model in the unit to take that attack instead. This applies for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Moves Precision attacks from a Character to a Bodyguard model, which the format's combat effects can't state; withheld until the format has a kind for it."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "precision"
+          }
+        ],
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-selected-attack-targets"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "AGENTS OF THE IMPERIUM"
+            ],
+            "attached": true,
+            "targetedBy": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "redirect-attack-allocation",
+              "condition": {
+                "attackAbility": "precision",
+                "allocatedTo": "character-in-selected-unit",
+                "requiresBodyguardModelInUnit": true
+              },
+              "roll": {
+                "dice": "D6",
+                "minimum": 2,
+                "comparison": "at-least"
+              },
+              "newRecipient": "chosen-bodyguard-model-in-selected-unit"
+            }
+          ],
+          "duration": "end-of-phase"
+        }
+      }
+    }
+  }
+}

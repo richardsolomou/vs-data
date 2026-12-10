@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.heroes-of-the-uprising.living-up-to-legend",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Genestealer Cults Faction Pack: Version 1.1",
+    "page": "2",
+    "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_genestealer_cults-vmkwgeydbr-sh7picbeqo.pdf#page=2"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Heroes of the Uprising",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.heroes-of-the-uprising"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **KILLER** units finishes its attacks, if they **destroyed** an enemy **CHARACTER** model or a whole enemy unit.",
+      "target": "That **KILLER** unit.",
+      "effect": "Every **visible** **[battle-shocked](vsdata:core-rule/battle-shock)** **GENESTEALER CULTS** unit of yours up to 12\" from the unit stops being battle-shocked."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **KILLER** units finishes its attacks, if they **destroyed** an enemy **CHARACTER** model or a whole enemy unit.\n\n**Target:** That **KILLER** unit.\n\n**Effect:** Every **visible** **[battle-shocked](vsdata:core-rule/battle-shock)** **GENESTEALER CULTS** unit of yours up to 12\" from the unit stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Genestealer Cults Faction Pack: Version 1.1",
+        "page": "2",
+        "url": "https://assets.warhammer-community.com/eng_22-07_warhammer_40,000_faction_pack_genestealer_cults-vmkwgeydbr-sh7picbeqo.pdf#page=2"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Heroes of the Uprising",
+          "type": null,
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "after-the-unit-has-attacked"
+            },
+            {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "after-the-unit-has-attacked"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "KILLER"
+            ],
+            "sameAs": "attacking-unit",
+            "destroyedEnemyUnitOrEnemyCharacterModel": true
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "friendly",
+                "count": "all",
+                "keywordsAll": [
+                  "GENESTEALER CULTS"
+                ],
+                "battleShocked": true,
+                "visible": true,
+                "withinInches": 12,
+                "of": "target-unit"
+              },
+              "removeState": "battle-shocked"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

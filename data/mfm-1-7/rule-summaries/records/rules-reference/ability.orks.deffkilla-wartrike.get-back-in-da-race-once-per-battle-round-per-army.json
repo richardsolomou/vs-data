@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.deffkilla-wartrike.get-back-in-da-race-once-per-battle-round-per-army",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Deffkilla Wartrike",
+    "summary": "Once per battle round, for your whole army, in [your Movement phase](vsdata:core-rule/movement-phase), as this unit starts or ends its move, you can pick a **SPEED FREEKS** unit of yours up to 6\" from it. That unit, and every unit [embarked](vsdata:core-rule/embarking) in it:\n\n- stop being **[battle-shocked](vsdata:core-rule/battle-shock)**\n- become **riled up** until your next turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "usage": {
+            "maximum": 1,
+            "period": "battle-round",
+            "scope": "army",
+            "optional": true
+          },
+          "trigger": {
+            "turn": "own",
+            "phase": "movement",
+            "actor": "owning-unit",
+            "events": [
+              "move-start",
+              "move-end"
+            ]
+          },
+          "target": {
+            "selection": {
+              "count": 1,
+              "relationship": "friendly",
+              "keyword": "SPEED FREEKS",
+              "rangeInches": 6,
+              "measuredFrom": "owning-unit"
+            },
+            "alsoAffects": {
+              "unit": "every-embarked-unit",
+              "embarkedIn": "selected-unit",
+              "applySelectionFilters": false
+            }
+          },
+          "effect": {
+            "recipients": [
+              "selected-unit",
+              "every-embarked-unit"
+            ],
+            "clearStatus": {
+              "status": "battle-shocked",
+              "timing": "resolution",
+              "requiresPriorStatus": false
+            },
+            "grantState": {
+              "state": "Riled Up",
+              "ruleQid": "ability:orks.waaagh",
+              "expiry": {
+                "event": "turn-start",
+                "turn": "controlling-player-next"
+              }
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

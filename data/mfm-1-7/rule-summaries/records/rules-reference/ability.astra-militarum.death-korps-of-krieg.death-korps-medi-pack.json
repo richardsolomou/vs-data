@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.death-korps-of-krieg.death-korps-medi-pack",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Death Korps of Krieg",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) begins, if the unit of the bearer has fallen under its **Starting Strength**, it can regain up to D3 of its **destroyed** Death Korps Troopers, or up to D3+1 if 2 of its models carry the **Death Korps medi-pack**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "wargear-bearer",
+          "activation": "start-of-own-command-phase",
+          "condition": "bearer-unit-below-starting-strength",
+          "optional": true,
+          "effect": {
+            "modelType": "Death Korps Trooper",
+            "maximum": {
+              "diceSides": 3
+            },
+            "replacementMaximum": {
+              "condition": {
+                "equippedModelsInUnit": 2,
+                "wargear": "Death Korps Medi-pack"
+              },
+              "diceSides": 3,
+              "bonus": 1
+            },
+            "kind": "return-destroyed-models-to-this-unit"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "astra-militarum.death-korps-of-krieg.death-korps-medi-pack"
+      }
+    ]
+  }
+}

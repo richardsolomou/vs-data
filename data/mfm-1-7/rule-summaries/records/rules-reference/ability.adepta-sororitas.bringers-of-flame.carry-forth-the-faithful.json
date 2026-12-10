@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.bringers-of-flame.carry-forth-the-faithful",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bringers of Flame",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.bringers-of-flame"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), before one of your **ADEPTA SORORITAS TRANSPORT** models makes an [advance move](vsdata:core-rule/advance-move).",
+      "target": "That **TRANSPORT** model.",
+      "effect": "You can re-roll the model's [Advance rolls](vsdata:core-rule/advance-move), and units embarked in it can [disembark](vsdata:core-rule/disembarking) even though it Advanced, for the rest of the turn. Disembarking this way counts as a **[Normal move](vsdata:core-rule/normal-move)** for the unit, which then cannot declare a charge in that turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), before one of your **ADEPTA SORORITAS TRANSPORT** models makes an [advance move](vsdata:core-rule/advance-move).\n\n**Target:** That **TRANSPORT** model.\n\n**Effect:** You can re-roll the model's [Advance rolls](vsdata:core-rule/advance-move), and units embarked in it can [disembark](vsdata:core-rule/disembarking) even though it Advanced, for the rest of the turn. Disembarking this way counts as a **[Normal move](vsdata:core-rule/normal-move)** for the unit, which then cannot declare a charge in that turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "model",
+            "keywords": [
+              "ADEPTA SORORITAS",
+              "TRANSPORT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "before-friendly-transport-advances"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "model",
+            "count": 1,
+            "keywords": [
+              "ADEPTA SORORITAS TRANSPORT"
+            ],
+            "selection": "transport-from-trigger"
+          },
+          "effects": [
+            {
+              "kind": "re-roll",
+              "optional": true,
+              "roll": "advance",
+              "subject": "selected-transport"
+            },
+            {
+              "kind": "allow-disembark-after-advance",
+              "optional": true,
+              "subject": "passengers-of-selected-transport",
+              "until": "end-of-turn",
+              "onDisembark": {
+                "countsAs": "normal-move",
+                "chargeIneligibleUntil": "end-of-turn"
+              }
+            }
+          ],
+          "type": "strategic-ploy"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

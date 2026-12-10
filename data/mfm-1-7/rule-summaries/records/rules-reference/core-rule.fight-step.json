@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "fight-step",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "12. Fight Phase",
+    "ruleNumber": "12.04",
+    "order": 163,
+    "anchor": "12.04",
+    "summary": "To be **eligible to fight**, a unit not yet **selected to fight** in this phase must be **engaged**, have been engaged as the step began, or have charged this turn. Players repeat 2 stages until every eligible unit has fought:\n\n1. **Resolve Fights First Combats**: the active player begins, then players alternate, each selecting 1 of their eligible **[Fights First](vsdata:core-ability/fights-first)** units to fight.\n2. **Resolve Remaining Combats**: the player who moved the sequence here begins, then players alternate, each selecting any 1 of their eligible units to fight.\n\nIf the player due to select cannot:\n\n- in Resolve Fights First Combats, with no eligible **[Fights First](vsdata:core-ability/fights-first)** unit left on either side, move to Resolve Remaining Combats, where that player selects next\n- in Resolve Remaining Combats, with no eligible unit left on either side, the Fight step is over\n- otherwise, the opponent selects next\n\nAfter each fight in Resolve Remaining Combats, go back to Resolve Fights First Combats if any **[Fights First](vsdata:core-ability/fights-first)** unit has become eligible; the non-active player then selects first.\n\nA unit selected to fight resolves 1 **fight type** it is eligible for: Normal Fight, [Overrun Fight](vsdata:core-rule/overrun-fight) or one from another rule.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "interpretation": [
+      {
+        "question": "Who selects first when returning from Remaining Combats to Fights First?"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "phase-step",
+          "ruleNumber": "12.04",
+          "phase": "fight",
+          "eligible": {
+            "notAlreadySelectedThisPhase": true,
+            "anyOf": [
+              "engaged",
+              "engaged-at-start-of-step",
+              "made-charge-move-this-turn"
+            ]
+          },
+          "steps": [
+            {
+              "order": 1,
+              "name": "Resolve Fights First Combats",
+              "firstSelector": "active-player",
+              "alternate": true,
+              "select": "friendly-eligible-Fights-First-unit",
+              "ifUnable": {
+                "noEligibleFightsFirst": "go-to-step-2-same-player-selects",
+                "otherwise": "other-player-selects"
+              }
+            },
+            {
+              "order": 2,
+              "name": "Resolve Remaining Combats",
+              "firstSelector": "player-who-moved-sequence-here",
+              "alternate": true,
+              "select": "friendly-eligible-unit",
+              "ifUnable": {
+                "noEligibleUnits": "fight-step-ends",
+                "otherwise": "other-player-selects"
+              },
+              "afterEachFight": {
+                "ifFightsFirstEligible": "return-to-step-1",
+                "returnFirstSelector": "non-active-player"
+              }
+            }
+          ],
+          "whenSelected": {
+            "chooseFightTypes": 1,
+            "listed": [
+              "Normal Fight",
+              "Overrun Fight"
+            ],
+            "othersElsewhere": true
+          },
+          "pass": {
+            "ifAllEligibleUnitsFartherThanInches": 5,
+            "returnsSelectionToOpponent": true,
+            "endsStepIf": [
+              "both-pass-in-succession",
+              "pass-while-opponent-has-no-eligible-units"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

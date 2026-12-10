@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.nightmare-hunt.sorrowscent-vulture",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Nightmare Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.nightmare-hunt"
+    },
+    "summary": "Bearer: a **CHAOS LORD JUMP PACK** model.\n\nEach model of the bearer's unit gets [Scouts 6\"](vsdata:core-ability/scouts).\n\nWhen you declare battle formations, you can attach the bearer to any **WARP TALONS** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CHAOS LORD",
+                  "JUMP PACK"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Scouts 6\"",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "attachment": {
+          "units": [
+            "Warp Talons"
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Nightmare Hunt",
+          "effects": [
+            {
+              "recipients": "bearer-unit-models",
+              "grantAbility": "Scouts",
+              "distanceInches": 6
+            },
+            {
+              "when": "declare-battle-formations",
+              "canAttachTo": [
+                "WARP TALONS"
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          }
+        ]
+      }
+    }
+  }
+}

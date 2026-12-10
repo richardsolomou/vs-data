@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.abominant.regenerating-gene-mass",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Abominant",
+    "summary": "When this model is **destroyed** for the first time, roll a D6 as that phase ends. On a 2+, set it up again:\n\n- with its full wounds\n- as close as it can be to the spot where it was destroyed\n- outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Abominant",
+          "trigger": {
+            "event": "first-time-destroyed",
+            "rollAt": "end-of-phase"
+          },
+          "roll": {
+            "dice": "D6",
+            "success": "2+"
+          },
+          "onSuccess": {
+            "setBackUp": true,
+            "placement": "as-close-as-possible-to-destruction-point",
+            "notWithinEngagementRange": true,
+            "wounds": "full"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

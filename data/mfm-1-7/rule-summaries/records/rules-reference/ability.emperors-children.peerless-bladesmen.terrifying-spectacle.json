@@ -1,0 +1,149 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.peerless-bladesmen.terrifying-spectacle",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Peerless Bladesmen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.peerless-bladesmen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **EMPEROR’S CHILDREN** unit of yours that, last turn, made a [Charge move](vsdata:core-rule/charge-move) and **destroyed** at least one enemy unit in [your last Fight phase](vsdata:core-rule/fight-phase).",
+      "effect": "Enemy units up to 6\" from the unit each make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it for any that is Below Half-strength. Units tested this way need no other Battle-shock test this phase."
+    },
+    "summary": "**When:** [Opponent's Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **EMPEROR’S CHILDREN** unit of yours that, last turn, made a [Charge move](vsdata:core-rule/charge-move) and **destroyed** at least one enemy unit in [your last Fight phase](vsdata:core-rule/fight-phase).\n\n**Effect:** Enemy units up to 6\" from the unit each make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it for any that is Below Half-strength. Units tested this way need no other Battle-shock test this phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "opponent"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ],
+            "count": 1,
+            "allStates": [
+              "made-charge-move-in-previous-turn",
+              "destroyed-at-least-one-enemy-unit-in-previous-fight-phase"
+            ]
+          },
+          "effects": [
+            {
+              "action": "require-test",
+              "test": "battle-shock",
+              "recipient": {
+                "owner": "opponent",
+                "entity": "unit",
+                "each": true,
+                "distance": {
+                  "unit": "inch",
+                  "amount": 6,
+                  "fromEntity": "target-unit",
+                  "comparator": "at-most"
+                }
+              }
+            },
+            {
+              "action": "modify-test",
+              "test": "battle-shock-from-this-use",
+              "recipient": "those-enemies-below-half-strength",
+              "operation": "subtract",
+              "amount": 1
+            },
+            {
+              "action": "waive-other-tests",
+              "test": "battle-shock",
+              "recipient": "affected-enemy-units",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

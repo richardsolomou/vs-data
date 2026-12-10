@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.court-of-the-phoenician.sinuous-breach",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Court of the Phoenician",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.court-of-the-phoenician"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "An **EMPEROR’S CHILDREN DAEMON** unit of yours that has yet to be **selected to move** or to charge in this phase.",
+      "effect": "The unit's **[normal moves](vsdata:core-rule/normal-move)**, **[advance moves](vsdata:core-rule/advance-move)** and **[charge moves](vsdata:core-rule/charge-move)** can pass horizontally through terrain features for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** An **EMPEROR’S CHILDREN DAEMON** unit of yours that has yet to be **selected to move** or to charge in this phase.\n\n**Effect:** The unit's **[normal moves](vsdata:core-rule/normal-move)**, **[advance moves](vsdata:core-rule/advance-move)** and **[charge moves](vsdata:core-rule/charge-move)** can pass horizontally through terrain features for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN",
+              "DAEMON"
+            ],
+            "conditions": [
+              "not-selected-to-move-or-charge"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Court of the Phoenician",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "timing": "during-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR'S CHILDREN",
+              "DAEMON"
+            ],
+            "notYetSelectedToMoveOrChargeThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "move-through-terrain",
+              "direction": "horizontal",
+              "moves": [
+                "normal",
+                "advance",
+                "charge"
+              ],
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

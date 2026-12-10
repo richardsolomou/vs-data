@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.siege-regiment.over-the-top",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Siege Regiment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.siege-regiment"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), as it begins.",
+      "target": "An **INFANTRY OFFICER** model of yours.",
+      "effect": "Whenever the model gives the [Order](vsdata:ability/astra-militarum.voice-of-command) Move! Move! Move!, that Order can go to as many eligible **INFANTRY REGIMENT** units of yours as you like, whatever their range from it, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** An **INFANTRY OFFICER** model of yours.\n\n**Effect:** Whenever the model gives the [Order](vsdata:ability/astra-militarum.voice-of-command) Move! Move! Move!, that Order can go to as many eligible **INFANTRY REGIMENT** units of yours as you like, whatever their range from it, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "INFANTRY",
+              "OFFICER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Spreads combat effects to more units, through an Order, a Leader, a keyword or a status, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Siege Regiment",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "command",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "entity": "model",
+            "keywordsAll": [
+              "INFANTRY",
+              "OFFICER"
+            ]
+          },
+          "effects": [
+            {
+              "order": "Move! Move! Move!",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "INFANTRY",
+                  "REGIMENT"
+                ],
+                "eligible": true,
+                "count": "any"
+              },
+              "ignoreRange": true
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

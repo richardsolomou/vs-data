@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.display-of-might.o1-s1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "vp": 2,
+    "summary": "More friendly than enemy units are wholly inside No Man's Land, ignoring **[AIRCRAFT](vsdata:core-rule/aircraft)** and **[battle-shocked](vsdata:core-rule/battle-shock)** units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "interpretation": [
+      {
+        "question": "Which count does the AIRCRAFT/Battle-shocked exclusion limit?"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "scoring": "standard",
+          "cumulative": false,
+          "mutuallyExclusive": false
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own"
+            }
+          ],
+          "mode": "standard",
+          "count": "once",
+          "exclusiveGroup": null,
+          "exclusivePolicy": null,
+          "criterion": {
+            "predicate": "unit-count-comparison",
+            "region": "No Man's Land",
+            "containment": "wholly",
+            "compare": {
+              "friendlyUnits": "greater-than",
+              "against": "enemyUnits"
+            },
+            "excluded": [
+              "AIRCRAFT",
+              "battle-shocked"
+            ],
+            "exclusionAppliesTo": "both counts"
+          },
+          "cardModes": [
+            "tactical"
+          ],
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45,
+            "perFixedCard": 20
+          }
+        }
+      }
+    }
+  }
+}

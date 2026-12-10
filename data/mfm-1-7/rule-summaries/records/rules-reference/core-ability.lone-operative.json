@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "kind": "core-ability",
+  "id": "lone-operative",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "parameterized": true,
+    "summary": "While outside an [attached unit](vsdata:core-rule/attached-units), this model counts as unseen to attackers beyond 12\" and is ineligible as a target for their weapons, including **[[INDIRECT FIRE]](vsdata:weapon-ability/indirect-fire)**. **Lone Operative X\"** uses **X\"** for both limits.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "indirect-fire"
+          }
+        ],
+        "detail": {
+          "kind": "datasheet-ability",
+          "holder": "model",
+          "exception": "part-of-an-attached-unit",
+          "defaultLimit": {
+            "distanceInches": 12,
+            "reference": "attacking-model-to-holder",
+            "boundary": "within-inclusive"
+          },
+          "variantLimit": {
+            "label": "Lone Operative X\"",
+            "distanceInches": "X",
+            "replaces": "default-limit"
+          },
+          "outsideLimit": {
+            "visibleToAttackingModel": false,
+            "targetableByEnemyWeapons": false,
+            "includesIndirectFire": true
+          },
+          "appliesToBothLimits": true
+        }
+      }
+    }
+  }
+}

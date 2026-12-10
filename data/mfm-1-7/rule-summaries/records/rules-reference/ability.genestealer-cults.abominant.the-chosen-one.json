@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.abominant.the-chosen-one",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Abominant",
+    "summary": "While this model leads a unit, whenever a melee attack **destroys** a model of that unit that has not fought in the phase, roll a D6. On a 4+, leave that model on the battlefield: it can fight after every attack by the attacker's unit is resolved, and is removed from play after that.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Abominant",
+          "condition": "leading-a-unit",
+          "trigger": {
+            "event": "model-in-led-unit-destroyed-by-melee-attack",
+            "condition": "model-has-not-fought-this-phase"
+          },
+          "roll": {
+            "dice": "D6",
+            "success": "4+"
+          },
+          "onSuccess": {
+            "delayRemoval": true,
+            "mayFight": "after-attacking-unit-finishes-attacks",
+            "thenRemoved": true
+          }
+        }
+      }
+    }
+  }
+}

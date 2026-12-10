@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.vanguard-onslaught.seeded-broods",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Vanguard Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.vanguard-onslaught"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "Up to 2 **VANGUARD INVADER** units of yours in Reserves, or a single **TYRANIDS** unit of yours in Reserves.",
+      "effect": "When you set up those units on the battlefield, count the current battle round as one higher than it is, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** Up to 2 **VANGUARD INVADER** units of yours in Reserves, or a single **TYRANIDS** unit of yours in Reserves.\n\n**Effect:** When you set up those units on the battlefield, count the current battle round as one higher than it is, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Can trigger another rule's attack effects or mortal wounds, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Vanguard Onslaught",
+          "when": {
+            "phase": "movement",
+            "turn": "own"
+          },
+          "target": {
+            "side": "friendly",
+            "location": "reserves",
+            "options": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "TYRANIDS"
+                ]
+              },
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "VANGUARD INVADER"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "forSettingUpSelectedUnits": true,
+              "battleRoundOffset": 1,
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

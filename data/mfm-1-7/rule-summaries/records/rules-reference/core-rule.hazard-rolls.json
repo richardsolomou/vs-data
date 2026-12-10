@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "hazard-rolls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "06. Other Concepts",
+    "ruleNumber": "06.03",
+    "order": 113,
+    "anchor": "06.03",
+    "summary": "A **hazard roll** for a unit is 1 D6, failing on a 1-2; the unit then takes 1 **[mortal wound](vsdata:core-rule/mortal-wounds)**, or 3 if every model in it is a **MONSTER** or **VEHICLE** model. Roll all of a unit's hazard rolls at once.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "subject": "unit",
+          "roll": "D6",
+          "failsOn": [
+            1,
+            2
+          ],
+          "onFailure": {
+            "mortalWounds": 1,
+            "mortalWoundsRef": "06.02",
+            "allModelsWithAnyKeyword": {
+              "keywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "mortalWounds": 3
+            }
+          },
+          "simultaneousForSameUnit": true,
+          "ruleNumber": "06.03"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "weapon-ability",
+  "id": "plasma-warhead",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "summary": "The bearer can fire this weapon only during your Shooting phase, when both hold:\n\n- it has [Remained Stationary](vsdata:core-rule/remain-stationary) this turn\n- you did not use Adjust Target or Designate Target with its [Deathstrike Missile](vsdata:ability/astra-militarum.deathstrike.deathstrike-missile) this phase\n\nSkip normal target selection: every unit at most 6\" from its Deathstrike Target marker's centre is a target, with its own Attacks roll, resolved separately.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "weapon-specific-ability",
+          "trigger": {
+            "actor": "bearer",
+            "phase": "your-shooting"
+          },
+          "requirements": {
+            "remainedStationary": "this-turn",
+            "noMarkerPlacementOrAdjustmentWith": "Deathstrike Missile"
+          },
+          "targeting": {
+            "replaces": "normal-target-selection",
+            "units": "each",
+            "side": "any",
+            "maxDistanceInches": 6,
+            "reference": "centre-of-this-weapon-deathstrike-marker"
+          },
+          "resolution": {
+            "scope": "per-target-unit",
+            "rollAttacksSeparately": true,
+            "resolveSeparately": true
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.deathstrike.deathstrike-missile"
+          },
+          {
+            "kind": "core-rule",
+            "id": "remain-stationary"
+          }
+        ]
+      }
+    }
+  }
+}

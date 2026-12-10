@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.search-and-scour.o1-s2",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "primary",
+    "vp": 2,
+    "summary": "An enemy unit that began the turn in a **[terrain area](vsdata:core-rule/terrain)** is **destroyed** this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "cumulative": false,
+          "mutuallyExclusive": false,
+          "rounds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own",
+              "rounds": {
+                "to": 5,
+                "from": 1
+              }
+            }
+          ],
+          "mode": null,
+          "count": "once",
+          "exclusiveGroup": null,
+          "exclusivePolicy": null,
+          "criterion": {
+            "type": "destroyed-in-tagged-terrain",
+            "parameters": {
+              "count": {
+                "min": 1
+              },
+              "victim": {
+                "side": "enemy",
+                "kind": "unit"
+              },
+              "window": "current-own-turn",
+              "victimPosition": {
+                "at": "turn-start",
+                "relation": "within",
+                "selector": "terrain-area"
+              }
+            }
+          },
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45
+          }
+        }
+      }
+    }
+  }
+}

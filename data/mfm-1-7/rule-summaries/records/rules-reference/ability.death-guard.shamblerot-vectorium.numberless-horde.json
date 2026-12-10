@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.shamblerot-vectorium.numberless-horde",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Shamblerot Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.shamblerot-vectorium"
+    },
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase) of certain battle rounds, set by [battle size](vsdata:core-rule/select-battle-size), you can add another **POXWALKERS** unit to your army, whose [Starting Strength](vsdata:core-rule/units-and-models) is 10, in [Strategic Reserves](vsdata:core-rule/strategic-reserves):\n\n- Incursion: rounds 2, 3\n- Strike Force: rounds 2, 3, 4\n- Onslaught: rounds 2, 3, 4, 5",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Shamblerot Vectorium",
+          "when": {
+            "turn": "own",
+            "phase": "command",
+            "battleRoundsBySize": {
+              "Incursion": [
+                2,
+                3
+              ],
+              "Strike Force": [
+                2,
+                3,
+                4
+              ],
+              "Onslaught": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "effect": {
+            "addUnit": "POXWALKERS",
+            "count": 1,
+            "startingStrength": 10,
+            "location": "strategic-reserves"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          }
+        ]
+      }
+    }
+  }
+}

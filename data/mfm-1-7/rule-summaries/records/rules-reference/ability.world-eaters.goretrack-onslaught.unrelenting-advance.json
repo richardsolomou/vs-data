@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.goretrack-onslaught.unrelenting-advance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Goretrack Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.goretrack-onslaught"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "A **WORLD EATERS VEHICLE** model of yours that any of those attacks hit.",
+      "effect": "The model can carry out a **[Normal move](vsdata:core-rule/normal-move)** of at most 6\".",
+      "restrictions": "No unit can be targeted by both **[Fury Unleashed](vsdata:ability/world-eaters.goretrack-onslaught.fury-unleashed)** and this Stratagem in one phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** A **WORLD EATERS VEHICLE** model of yours that any of those attacks hit.\n\n**Effect:** The model can carry out a **[Normal move](vsdata:core-rule/normal-move)** of at most 6\".\n\n**Restrictions:** No unit can be targeted by both **[Fury Unleashed](vsdata:ability/world-eaters.goretrack-onslaught.fury-unleashed)** and this Stratagem in one phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "WORLD EATERS",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-shoots"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "WORLD EATERS VEHICLE"
+            ],
+            "triggerAttackResult": "hit-at-least-once-by-that-unit"
+          },
+          "effects": [
+            {
+              "action": "make-move",
+              "actor": "target-unit",
+              "moveType": "normal",
+              "optional": true,
+              "distanceCap": {
+                "unit": "inch",
+                "amount": 6,
+                "from": "move-start",
+                "comparator": "at-most"
+              }
+            }
+          ],
+          "restrictions": {
+            "excludesSameUnitInSamePhaseWith": "ability:world-eaters.goretrack-onslaught.fury-unleashed"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.goretrack-onslaught.fury-unleashed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

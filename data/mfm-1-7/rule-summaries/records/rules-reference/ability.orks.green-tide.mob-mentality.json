@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.green-tide.mob-mentality",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Green Tide",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.green-tide"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), as its [Battle-shock step](vsdata:core-rule/battle-shock-step) begins.",
+      "target": "An **ORKS INFANTRY** unit of yours with 13+ models.",
+      "effect": "Pick a **visible** **ORKS** unit of yours up to 12\" from the unit. [Battle-shock rolls](vsdata:core-rule/battle-shock) for that unit automatically succeed."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as its [Battle-shock step](vsdata:core-rule/battle-shock-step) begins.\n\n**Target:** An **ORKS INFANTRY** unit of yours with 13+ models.\n\n**Effect:** Pick a **visible** **ORKS** unit of yours up to 12\" from the unit. [Battle-shock rolls](vsdata:core-rule/battle-shock) for that unit automatically succeed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ORKS",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "detachment": "Green Tide",
+          "when": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "start-of-battle-shock-step"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ORKS",
+              "INFANTRY"
+            ],
+            "minModels": 13
+          },
+          "effects": [
+            {
+              "select": {
+                "count": 1,
+                "side": "friendly",
+                "keywordsAll": [
+                  "ORKS"
+                ],
+                "visible": true,
+                "withinInches": 12
+              },
+              "battleShockRolls": "automatically-successful",
+              "duration": "end-of-phase",
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: no stated duration, so it lasts for the phase it was applied in"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

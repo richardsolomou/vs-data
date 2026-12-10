@@ -1,0 +1,223 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.servants-of-change.prismatic-displacement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Servants of Change",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.servants-of-change"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as one of your **INFANTRY MUTANT** or **MOUNTED MUTANT** units is picked to make an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That **INFANTRY MUTANT** or **MOUNTED MUTANT** unit.",
+      "effect": "The unit's ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)** for the rest of the turn, and that move does not stop the unit being **eligible to shoot** or to **declare a charge**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as one of your **INFANTRY MUTANT** or **MOUNTED MUTANT** units is picked to make an **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **INFANTRY MUTANT** or **MOUNTED MUTANT** unit.\n\n**Effect:** The unit's ranged attacks get **[[ASSAULT]](vsdata:weapon-ability/assault)** for the rest of the turn, and that move does not stop the unit being **eligible to shoot** or to **declare a charge**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-advance-or-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "MUTANT"
+                ]
+              },
+              {
+                "keywords": [
+                  "MOUNTED",
+                  "MUTANT"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "INFANTRY MUTANT"
+                ],
+                [
+                  "MOUNTED MUTANT"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "detachment": "Servants of Change",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "unit-selected-for-move",
+            "side": "friendly",
+            "moveAnyOf": [
+              "advance",
+              "fall-back"
+            ],
+            "allOf": [
+              "MUTANT"
+            ],
+            "anyOf": [
+              "INFANTRY",
+              "MOUNTED"
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "sameAs": "triggering-unit"
+          },
+          "effects": [
+            {
+              "effect": "grant-weapon-ability",
+              "ability": "ASSAULT",
+              "attacks": "ranged",
+              "expiration": "end-of-turn"
+            },
+            {
+              "effect": "ignore-move-caused-ineligibility",
+              "move": "triggering-move",
+              "actions": [
+                "shoot",
+                "declare-charge"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

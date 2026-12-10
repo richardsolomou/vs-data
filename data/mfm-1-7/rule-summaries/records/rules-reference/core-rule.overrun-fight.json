@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "overrun-fight",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "12. Fight Phase",
+    "ruleNumber": "12.06",
+    "order": 166,
+    "anchor": "12.06",
+    "summary": "This fight type is open to a unit that is either:\n\n- **[unengaged](vsdata:core-rule/engagement-range)**\n- or was [unengaged](vsdata:core-rule/engagement-range) when the Fight step began and has since become **[engaged](vsdata:core-rule/engagement-range)** in this phase\n\nThe unit may make 1 extra **[Pile-in move](vsdata:core-rule/pile-in-move)** and then fights following [Making Attacks](vsdata:core-rule/making-attacks) (04). It must also be **eligible to fight** in the [Fight Step](vsdata:core-rule/fight-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "fight-type",
+          "phase": "fight",
+          "chosenIn": "12.04",
+          "eligibility": {
+            "any": [
+              "unit-unengaged",
+              {
+                "all": [
+                  "unengaged-at-start-of-fight-step",
+                  "became-engaged-during-fight-phase"
+                ]
+              }
+            ]
+          },
+          "effect": {
+            "sequence": [
+              {
+                "order": 1,
+                "action": "pile-in-move",
+                "count": 1,
+                "additional": true,
+                "optional": true,
+                "ruleNumber": "12.03"
+              },
+              {
+                "order": 2,
+                "action": "fight",
+                "procedure": "04.00"
+              }
+            ]
+          },
+          "faq": [
+            {
+              "page": 88,
+              "inGdc": false,
+              "question": "may a unit eligible for Overrun Fight be selected for it when not also eligible to fight",
+              "answer": "no",
+              "note": "a unit that becomes engaged after the step starts and then unengaged again, and is no longer eligible to fight, cannot make an Overrun Fight"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

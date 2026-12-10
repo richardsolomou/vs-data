@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.throne-bonded-outriders.helm-conditioning",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Imperial Knights Faction Pack: Version 1.2",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Throne-bonded Outriders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.throne-bonded-outriders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), as one of your **IMPERIAL KNIGHTS** units uses a [Bondsman](vsdata:ability/imperial-knights.bondsman) ability.",
+      "target": "That **IMPERIAL KNIGHTS** unit.",
+      "effect": "The **ARMIGER** model picked for that ability can be up to 18\" from the unit, but cannot be one that a [Bondsman](vsdata:ability/imperial-knights.bondsman) ability already affects."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as one of your **IMPERIAL KNIGHTS** units uses a [Bondsman](vsdata:ability/imperial-knights.bondsman) ability.\n\n**Target:** That **IMPERIAL KNIGHTS** unit.\n\n**Effect:** The **ARMIGER** model picked for that ability can be up to 18\" from the unit, but cannot be one that a [Bondsman](vsdata:ability/imperial-knights.bondsman) ability already affects.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Imperial Knights Faction Pack: Version 1.2",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_imperial_knights-n1irjnjygs-w8jfnk8kdn.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends or shares combat effects with more units or over a wider range, which changes the attacks they apply to; the format can't state that coverage, so it is withheld."
+        },
+        "detail": {
+          "detachment": "Throne-bonded Outriders",
+          "type": null,
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "command",
+              "timing": "when-the-unit-uses-a-bondsman-ability"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "IMPERIAL KNIGHTS"
+            ],
+            "sameAs": "unit-using-bondsman"
+          },
+          "effects": [
+            {
+              "bondsmanSelection": {
+                "entity": "model",
+                "keywordsAll": [
+                  "ARMIGER"
+                ],
+                "withinInches": 18,
+                "of": "target-unit",
+                "excluding": "models-already-affected-by-a-bondsman-ability"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "imperial-knights.bondsman"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

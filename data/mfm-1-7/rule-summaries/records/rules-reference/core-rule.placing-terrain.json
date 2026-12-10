@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "placing-terrain",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "13. Terrain",
+    "ruleNumber": "13.01",
+    "order": 171,
+    "anchor": "13.01",
+    "summary": "Set up terrain before play, using any mix of these methods:\n\n- Mark a boundary with a base or mat and put 1 or more features entirely inside it.\n- Put a single feature on the battlefield by itself.\n- Put several features together so they outline a shared boundary.\n\nThe ground each boundary or feature covers is a **terrain area**. Use the mission's deployment map for these areas where it gives them; otherwise agree them before the battle starts.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "battlefield-setup-rule",
+          "printedHeading": "Placing Terrain",
+          "when": "before the battle",
+          "methods": [
+            {
+              "id": "boundary-first",
+              "boundaryFrom": "a base or mat",
+              "featuresPlaced": "one or more",
+              "featuresWhollyWithinBoundary": true
+            },
+            {
+              "id": "single-feature",
+              "featuresPlaced": 1,
+              "placedDirectlyOnBattlefield": true
+            },
+            {
+              "id": "grouped-features",
+              "featuresPlaced": "two or more",
+              "placedDirectlyOnBattlefield": true,
+              "grouped": true,
+              "boundaryDefined": true
+            }
+          ],
+          "methodsCombinable": true,
+          "terrainArea": {
+            "is": "the part of the battlefield occupied by the boundary or terrain feature",
+            "appliesToEveryMethod": true
+          },
+          "boundarySource": {
+            "missionDeploymentMapMayDefine": true,
+            "otherwisePlayersAgreeBeforeBattle": true
+          },
+          "modelWithinArea": {
+            "printed": false,
+            "printedAnywhere": false
+          },
+          "numbers": false,
+          "faq": {
+            "terrainAreaQuestions": "only the p88 objectives-outside-terrain-areas question (14.01)"
+          }
+        }
+      }
+    }
+  }
+}

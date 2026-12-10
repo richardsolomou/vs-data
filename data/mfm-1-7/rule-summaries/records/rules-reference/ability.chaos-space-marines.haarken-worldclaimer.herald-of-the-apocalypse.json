@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.haarken-worldclaimer.herald-of-the-apocalypse",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Haarken Worldclaimer",
+    "summary": "In [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), enemy units up to 6\" from this model that are below their **Starting Strength** are each tested for [Battle-shock](vsdata:core-rule/battle-shock). This ability never makes a unit take a second Battle-shock test in a phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "battle-shock-aura",
+          "origin": "this-model",
+          "distanceInches": 6,
+          "trigger": {
+            "phase": "command",
+            "phaseOwner": "opponent",
+            "step": "battle-shock"
+          },
+          "eligible": {
+            "unit": "enemy",
+            "strength": "below-starting-strength"
+          },
+          "effect": {
+            "requireTest": "battle-shock",
+            "canCauseSecondTestThisPhase": false
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

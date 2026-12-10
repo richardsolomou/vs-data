@@ -1,0 +1,228 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.infernal-pacts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "summary": "Your **SCINTILLATING LEGIONS** units get the **Daemonic Illusions (Aura)** ability:\n\n**Aura (6\")**: against ranged attacks, models in your **THOUSAND SONS PSYKER** units in range that are **visible** to this unit get a 4+ invulnerable save.\n\nYour **THOUSAND SONS** units get the **Mortal Sorcery (Aura)** ability:\n\n**Aura (6\")**: your **SCINTILLATING LEGIONS PSYKER** units in range that are **visible** to this unit get [Cabal of Sorcerers](vsdata:ability/thousand-sons.cabal-of-sorcerers).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Daemonic Illusions",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "SCINTILLATING LEGIONS"
+              ]
+            },
+            {
+              "ability": "Mortal Sorcery",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "THOUSAND SONS"
+              ]
+            },
+            {
+              "ability": "Cabal of Sorcerers",
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "SCINTILLATING LEGIONS PSYKER"
+              ]
+            }
+          ]
+        },
+        "invulnerableSave": {
+          "roll": 4,
+          "keywords": [
+            "THOUSAND SONS PSYKER"
+          ],
+          "conditional": true,
+          "against": "ranged"
+        },
+        "detail": {
+          "behavior": "passive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "ability-grant",
+                "target": {
+                  "owner": "friendly",
+                  "all_of": [
+                    "SCINTILLATING LEGIONS"
+                  ]
+                },
+                "modifier": {
+                  "ability": {
+                    "ability_id": "infernal-pacts-thousand-sons",
+                    "definition_id": "daemonic-illusions"
+                  },
+                  "definition": {
+                    "type": "ability-part",
+                    "name": "Daemonic Illusions",
+                    "effect": {
+                      "type": "conditional",
+                      "condition": {
+                        "operator": "and",
+                        "operands": [
+                          {
+                            "type": "matches",
+                            "parameters": {
+                              "subject": "recipient",
+                              "filter": {
+                                "within": {
+                                  "of": "this-unit",
+                                  "range": {
+                                    "inches": 6
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "matches",
+                            "parameters": {
+                              "subject": "recipient",
+                              "filter": {
+                                "visible": {
+                                  "to": "this-unit"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "attack-is",
+                            "parameters": {
+                              "attack_type": "ranged"
+                            }
+                          }
+                        ]
+                      },
+                      "effect": {
+                        "type": "invulnerable-save",
+                        "target": {
+                          "owner": "friendly",
+                          "all_of": [
+                            "PSYKER",
+                            "THOUSAND SONS"
+                          ]
+                        },
+                        "modifier": {
+                          "invuln_sv": 4
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "ability-grant",
+                "target": {
+                  "owner": "friendly",
+                  "all_of": [
+                    "THOUSAND SONS"
+                  ]
+                },
+                "modifier": {
+                  "ability": {
+                    "ability_id": "infernal-pacts-thousand-sons",
+                    "definition_id": "mortal-sorcery"
+                  },
+                  "definition": {
+                    "type": "ability-part",
+                    "name": "Mortal Sorcery",
+                    "effect": {
+                      "type": "conditional",
+                      "condition": {
+                        "operator": "and",
+                        "operands": [
+                          {
+                            "type": "matches",
+                            "parameters": {
+                              "subject": "recipient",
+                              "filter": {
+                                "within": {
+                                  "of": "this-unit",
+                                  "range": {
+                                    "inches": 6
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "matches",
+                            "parameters": {
+                              "subject": "recipient",
+                              "filter": {
+                                "visible": {
+                                  "to": "this-unit"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "effect": {
+                        "type": "ability-grant",
+                        "target": {
+                          "owner": "friendly",
+                          "all_of": [
+                            "PSYKER",
+                            "SCINTILLATING LEGIONS"
+                          ]
+                        },
+                        "modifier": {
+                          "ability": "cabal-of-sorcerers-thousand-sons"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "thousand-sons.cabal-of-sorcerers"
+          }
+        ]
+      }
+    }
+  }
+}

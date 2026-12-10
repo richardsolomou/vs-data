@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.new-orders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), as it ends.",
+      "target": "An active Secondary Mission card of yours.",
+      "effect": "Discard that card, then draw a replacement Secondary Mission card."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as it ends.\n\n**Target:** An active Secondary Mission card of yours.\n\n**Effect:** Discard that card, then draw a replacement Secondary Mission card.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "core-stratagem",
+          "name": "New Orders",
+          "when": {
+            "turn": "your",
+            "phase": "command",
+            "point": "end"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "object": "active-secondary-mission-card"
+          },
+          "effect": {
+            "discardTarget": true,
+            "drawSecondaryMissionCards": 1
+          },
+          "restriction": {
+            "usesPerBattle": 1
+          },
+          "secondaryEffect": null
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

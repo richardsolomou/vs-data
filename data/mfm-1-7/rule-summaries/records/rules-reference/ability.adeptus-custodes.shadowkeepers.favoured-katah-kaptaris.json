@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.shadowkeepers.favoured-katah-kaptaris",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Shadowkeepers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.shadowkeepers"
+    },
+    "summary": "**Additional Effect**: you can pick an enemy unit that is [engaged](vsdata:core-rule/engagement-range) with your unit. It takes a [Battle-shock roll](vsdata:core-rule/battle-shock) at -1. Each enemy unit can be picked this way only once per phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "useKaTah": "Kaptaris",
+            "detachment": "Shadowkeepers"
+          },
+          "selection": {
+            "required": false,
+            "maximum": 1,
+            "side": "enemy",
+            "engagedWith": "unit-using-Kaptaris"
+          },
+          "effect": {
+            "roll": "battle-shock",
+            "modifier": -1,
+            "penaltyMagnitude": 1,
+            "subject": "chosen-enemy-unit"
+          },
+          "limit": {
+            "count": 1,
+            "per": "enemy-unit",
+            "resets": "phase"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

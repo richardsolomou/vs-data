@@ -1,0 +1,491 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.titanic-duel",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "An **IMPERIAL KNIGHTS TITANIC** model of yours that has yet to be **selected to shoot** or **selected to fight** in the phase.",
+      "effect": "Whenever the model attacks a unit that is **MONSTER**, **TITANIC** or **WALKER**, the attack gets +1 to [Hit](vsdata:core-rule/hit-rolls) and +1 to [Wound](vsdata:core-rule/wound-rolls), for the rest of the phase."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** An **IMPERIAL KNIGHTS TITANIC** model of yours that has yet to be **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** Whenever the model attacks a unit that is **MONSTER**, **TITANIC** or **WALKER**, the attack gets +1 to [Hit](vsdata:core-rule/hit-rolls) and +1 to [Wound](vsdata:core-rule/wound-rolls), for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "conditions": [
+              "not-selected-to-shoot-or-fight"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "IMPERIAL KNIGHTS TITANIC"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "bearerOnly": true,
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "bearerOnly": true,
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "bearerOnly": true,
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "bearerOnly": true,
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "bearerOnly": true,
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "TITANIC",
+                        "WALKER"
+                      ],
+                      "bearerOnly": true,
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "reading": 5
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 1,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 3,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 4,
+            "stratagem-fight.many.known": 5,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "detachment": "Questoris Companions",
+          "type": "Epic Deed",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "scope": "model",
+            "keywordsAll": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "notSelectedToShootOrFightThisPhase": true
+          },
+          "effects": [
+            {
+              "condition": {
+                "targetKeywordsAny": [
+                  "MONSTER",
+                  "TITANIC",
+                  "WALKER"
+                ]
+              },
+              "roll": "hit",
+              "delta": 1
+            },
+            {
+              "condition": {
+                "targetKeywordsAny": [
+                  "MONSTER",
+                  "TITANIC",
+                  "WALKER"
+                ]
+              },
+              "roll": "wound",
+              "delta": 1
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

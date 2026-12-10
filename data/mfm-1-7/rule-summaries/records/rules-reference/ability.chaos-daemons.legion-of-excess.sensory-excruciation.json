@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.legion-of-excess.sensory-excruciation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Legion of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.legion-of-excess"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **LEGIONES DAEMONICA SLAANESH MONSTER** unit of yours on the battlefield.",
+      "effect": "Every unit on the battlefield in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos) takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it if that unit is **Below Half-strength**.\n\n**Designer’s Note**: your own units and enemy units in your army's Shadow of Chaos both take this test. It lets you heal units of yours through the army rule [Daemonic Manifestation](vsdata:ability/chaos-daemons.the-shadow-of-chaos), at the risk of some of your own units becoming **battle-shocked**."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **LEGIONES DAEMONICA SLAANESH MONSTER** unit of yours on the battlefield.\n\n**Effect:** Every unit on the battlefield in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos) takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it if that unit is **Below Half-strength**.\n\n**Designer’s Note**: your own units and enemy units in your army's Shadow of Chaos both take this test. It lets you heal units of yours through the army rule [Daemonic Manifestation](vsdata:ability/chaos-daemons.the-shadow-of-chaos), at the risk of some of your own units becoming **battle-shocked**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "SLAANESH",
+              "MONSTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes the mortal wounds another rule inflicts outside attacks, which the format can't state for this Stratagem; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "phase": "command",
+            "turn": "your"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "onBattlefield": true,
+            "keywordsAllOf": [
+              "LEGIONES DAEMONICA",
+              "SLAANESH",
+              "MONSTER"
+            ]
+          },
+          "effects": [
+            {
+              "action": "take-test",
+              "test": "battle-shock",
+              "selector": {
+                "owner": "either",
+                "onBattlefield": true,
+                "region": "your-shadow-of-chaos"
+              },
+              "modifier": {
+                "value": -1,
+                "when": "tested-unit-below-half-strength"
+              }
+            }
+          ],
+          "designerNote": {
+            "applyNormalDaemonicManifestation": true,
+            "healingIsConditional": true,
+            "failureCanBattleShockFriendly": true,
+            "changesStartingStrength": false
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.the-shadow-of-chaos"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

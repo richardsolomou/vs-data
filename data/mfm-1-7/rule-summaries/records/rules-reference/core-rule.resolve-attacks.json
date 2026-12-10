@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "resolve-attacks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "04. Making Attacks",
+    "ruleNumber": "04.03",
+    "order": 86,
+    "anchor": "04.03",
+    "summary": "A unit's attacks are resolved in this order:\n\n1. Pick an enemy unit that 1 or more weapons target.\n2. Gather **attack dice**: pick a weapon targeting it that has not yet attacked it and take 1 D6 per point of its A characteristic, each die being 1 attack.\n3. Any other weapon aimed at that unit that makes **identical attacks** and has not yet attacked it adds its attack dice too.\n4. Run the [attack sequence](vsdata:core-rule/attack-sequence) (05) on every gathered die.\n\nThen follow the first of these that applies:\n\n- some weapon aimed at the same unit has not attacked: go back to step 2\n- any weapon has unresolved attacks on another unit: go back to step 1\n- otherwise the unit's attacks are resolved",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "resolve-attacks",
+          "sequence": [
+            "choose-targeted-enemy-unit",
+            "choose-weapon-with-pending-attacks-against-target",
+            "gather-attack-dice",
+            "resolve-gathered-attacks",
+            "repeat-for-same-target-until-complete",
+            "repeat-for-other-targets-until-complete"
+          ],
+          "dice": {
+            "sides": 6,
+            "countPerWeapon": "A-characteristic",
+            "oneDieRepresents": "one-attack"
+          },
+          "combinePendingAttacks": {
+            "sameTargetRequired": true,
+            "identicalAttacksRef": "04.03.01",
+            "gatherTogether": true
+          }
+        }
+      }
+    }
+  }
+}

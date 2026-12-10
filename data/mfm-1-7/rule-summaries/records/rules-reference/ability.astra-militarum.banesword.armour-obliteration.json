@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.banesword.armour-obliteration",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Banesword",
+    "summary": "Whenever an enemy model with [Deadly Demise](vsdata:core-ability/deadly-demise) is **destroyed** by a **quake cannon** attack of this model, its Deadly Demise deals [mortal wounds](vsdata:core-rule/mortal-wounds) whenever its D6 roll is 3-6, rather than only on a 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "deadly-demise-roll-threshold-replacement",
+          "trigger": {
+            "weapon": "quake-cannon",
+            "weaponOwner": "this-model",
+            "event": "attack-destroys-enemy-model",
+            "targetMustHaveCoreAbility": "deadly-demise"
+          },
+          "effect": {
+            "recipient": "destroyed-enemy-model",
+            "roll": "D6",
+            "successAtLeast": 3,
+            "replacesSuccessAt": 6,
+            "damageType": "mortal-wounds"
+          }
+        }
+      }
+    }
+  }
+}

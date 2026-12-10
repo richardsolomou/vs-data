@@ -1,0 +1,249 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.hurons-marauders.hardened-killers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Huron’s Marauders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.hurons-marauders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **DAMNED** unit of yours.",
+      "effect": "Pick one of these effects, which the unit gets until your next turn:\n\n- ranged weapons of its models get +1 BS\n- [Rapid Fire](vsdata:weapon-ability/rapid-fire) weapons of its models get +1 A\n- its models get +1 Sv"
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **DAMNED** unit of yours.\n\n**Effect:** Pick one of these effects, which the unit gets until your next turn:\n\n- ranged weapons of its models get +1 BS\n- [Rapid Fire](vsdata:weapon-ability/rapid-fire) weapons of its models get +1 A\n- its models get +1 Sv",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "DAMNED"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Option 1",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Option 2",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponHas": "RAPID FIRE",
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Option 3",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "improveSave": {
+                        "by": 1,
+                        "best": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Option 1": "The BS of your unit's ranged weapons improves by 1.",
+            "Option 2": "The A of your unit's **[[RAPID FIRE]](vsdata:weapon-ability/rapid-fire)** weapons improves by 1.",
+            "Option 3": "The Sv of your unit's models improves by 1."
+          }
+        },
+        "detail": {
+          "detachment": "Huron’s Marauders",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "command"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "DAMNED"
+            ]
+          },
+          "effects": [
+            {
+              "chooseOne": [
+                {
+                  "improve": "ballistic-skill",
+                  "weapons": "ranged",
+                  "by": 1
+                },
+                {
+                  "improve": "attacks",
+                  "weapons": "weapon-ability:rapid-fire",
+                  "by": 1
+                },
+                {
+                  "improve": "save",
+                  "subject": "target-unit-models",
+                  "by": 1
+                }
+              ]
+            }
+          ],
+          "duration": "until-start-of-your-next-turn"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "rapid-fire"
+          }
+        ]
+      }
+    }
+  }
+}

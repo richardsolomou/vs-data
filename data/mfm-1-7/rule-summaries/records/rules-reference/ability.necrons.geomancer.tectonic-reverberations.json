@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.geomancer.tectonic-reverberations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Geomancer",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), this model can pick an enemy unit up to 18\" from it and **visible** to it. That unit is pinned until [your next Movement phase](vsdata:core-rule/movement-phase). While pinned, a unit gets -2 M and -2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "movement",
+            "turn": "own"
+          },
+          "optional": true,
+          "selection": {
+            "side": "enemy",
+            "count": 1,
+            "withinInches": 18,
+            "visible": true
+          },
+          "effects": [
+            {
+              "kind": "apply-state",
+              "state": "pinned",
+              "duration": "start-of-your-next-movement-phase",
+              "stateEffects": {
+                "moveModifier": -2,
+                "chargeRollModifier": -2,
+                "magnitude": 2
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

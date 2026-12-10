@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.spearhead-at-arms.fables-of-nightmare",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Spearhead-at-Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.spearhead-at-arms"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nWhile the [Bondsman](vsdata:ability/imperial-knights.bondsman) ability of the bearer affects 2 or more **ARMIGER** models, melee weapons of those **ARMIGER** models get **[[PRECISION]](vsdata:weapon-ability/precision)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "A selector in the reading is a phrase of the rule, not a keyword."
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "imperial-knights.bondsman"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "precision"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Spearhead-at-Arms",
+          "effects": [
+            {
+              "kind": "grant-weapon-ability",
+              "weaponType": "melee",
+              "recipients": "ARMIGER-models-under-bearer-Bondsman",
+              "ability": "PRECISION",
+              "condition": {
+                "minimumArmigersUnderBondsman": 2
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.pantheon-of-woe.mass-transmogrification",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Necrons Faction Pack: Version 1.3",
+    "page": "12",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=12"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Pantheon of Woe",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.pantheon-of-woe"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **NECRONS MONSTER** units **destroys** an enemy unit.",
+      "target": "A **NECRONS** unit of yours, other than a **MONSTER** unit, up to 6\" from that **NECRONS MONSTER** unit.",
+      "effect": "If the **destroyed** enemy unit was unravelling as the phase began, activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols).",
+      "restrictions": "This Stratagem can be used only once per turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **NECRONS MONSTER** units **destroys** an enemy unit.\n\n**Target:** A **NECRONS** unit of yours, other than a **MONSTER** unit, up to 6\" from that **NECRONS MONSTER** unit.\n\n**Effect:** If the **destroyed** enemy unit was unravelling as the phase began, activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols).\n\n**Restrictions:** This Stratagem can be used only once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Necrons Faction Pack: Version 1.3",
+        "page": "12",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=12"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "turn",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludedKeywords": [
+              "MONSTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "window": {
+            "phase": [
+              "Shooting",
+              "Fight"
+            ],
+            "turn": "your Shooting or either Fight",
+            "event": "friendly Monster defeats enemy unit"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywords": "NECRONS",
+            "excludedKeywords": [
+              "MONSTER"
+            ],
+            "withinInches": 6,
+            "relativeTo": "triggering Monster"
+          },
+          "effect": {
+            "type": "activate ability",
+            "ability": "Reanimation Protocols",
+            "recipient": "target",
+            "condition": {
+              "unit": "defeated enemy",
+              "state": "Unravelling",
+              "asOf": "phase start"
+            }
+          },
+          "restrictions": {
+            "maximumUses": 1,
+            "period": "turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

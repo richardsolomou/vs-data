@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.death-korps-of-krieg.vox-caster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Death Korps of Krieg",
+    "summary": "Whenever you use a [Stratagem](vsdata:core-rule/using-stratagems) on the bearer's unit, roll a D6, with +1 to the roll if any **OFFICER** models of yours are up to 6\" from that unit. On a 5+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "wargear-bearer",
+          "trigger": {
+            "event": "target-with-stratagem",
+            "actor": "controlling-player",
+            "recipient": "bearers-unit",
+            "frequency": "each-occurrence"
+          },
+          "roll": {
+            "dice": {
+              "count": 1,
+              "sides": 6
+            },
+            "modifier": {
+              "operation": "add",
+              "amount": 1,
+              "condition": {
+                "minimumCount": 1,
+                "side": "friendly",
+                "entity": "model",
+                "keyword": "OFFICER",
+                "comparison": "within",
+                "distanceInches": 6,
+                "origin": "bearers-unit"
+              }
+            },
+            "successMinimum": 5
+          },
+          "effect": {
+            "recipient": "controlling-player",
+            "amount": 1,
+            "kind": "gain-command-points"
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "astra-militarum.death-korps-of-krieg.vox-caster"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.neophyte-hybrids.a-plan-generations-in-the-making",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Neophyte Hybrids",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if this unit is in an [objective marker](vsdata:core-rule/objectives)'s range and you control that marker, it stays under your control until a phase ends with your [Level of Control](vsdata:core-rule/level-of-control) over it lower than your opponent's.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Neophyte Hybrids",
+          "trigger": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "end-of-phase",
+            "condition": "within-range-of-controlled-objective-marker"
+          },
+          "effects": [
+            {
+              "objectiveStaysControlled": true,
+              "until": "opponent-level-of-control-greater-at-end-of-a-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

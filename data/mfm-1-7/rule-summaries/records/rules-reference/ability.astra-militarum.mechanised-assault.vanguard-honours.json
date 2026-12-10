@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.mechanised-assault.vanguard-honours",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Mechanised Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.mechanised-assault"
+    },
+    "summary": "Bearer: an **INFANTRY OFFICER** model.\n\nEven after a **TRANSPORT** has [Advanced](vsdata:core-rule/advance-move), you can still have the bearer's unit [disembark](vsdata:core-rule/disembarking) from it. If so, the unit is treated as if it made a [normal move](vsdata:core-rule/normal-move) in that phase, cannot [declare a charge](vsdata:core-rule/charge-move) that turn, and can otherwise act as usual for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "OFFICER"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Mechanised Assault",
+            "pointsCost": 15,
+            "eligibility": {
+              "scope": "model",
+              "keywordsAll": [
+                "INFANTRY",
+                "OFFICER"
+              ]
+            },
+            "effects": [
+              {
+                "bearerUnitMayDisembarkAfterTransport": "Advanced",
+                "ifDoes": {
+                  "countsAsMade": "Normal move",
+                  "cannotDeclareCharge": "this-turn",
+                  "otherwiseActsNormally": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

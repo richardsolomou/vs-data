@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.marneus-calgar.master-tactician",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Marneus Calgar",
+    "summary": "During [your Movement phase](vsdata:core-rule/movement-phase), this model can pick a **[visible](vsdata:core-rule/visibility)** **ADEPTUS ASTARTES** unit of yours up to 9\" from it, along with a **[combat doctrine](vsdata:ability/space-marines.combat-doctrines)**. That unit benefits from that doctrine until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Marneus Calgar",
+          "window": {
+            "phase": "movement",
+            "turn": "own"
+          },
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
+            ],
+            "visible": true,
+            "withinInches": 9
+          },
+          "effects": [
+            {
+              "kind": "activate-combat-doctrine",
+              "choose": 1,
+              "expires": "start-of-your-next-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

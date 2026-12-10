@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.pactbound-zealots.orbs-of-unlife",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Pactbound Zealots",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.pactbound-zealots"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES NURGLE** model.\n\nAs [either player's Fight phase](vsdata:core-rule/fight-phase) ends, roll a D6 for each enemy unit up to 3\" from the bearer, adding 1 if a [Dark Pact](vsdata:ability/chaos-space-marines.dark-pacts) was made by the bearer's unit in that phase and it passed the [Leadership test](vsdata:core-rule/leadership-rolls) that followed: on a 4+, that unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "NURGLE"
+                ],
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "phase-end",
+            "phase": "fight",
+            "owner": "either"
+          },
+          "target": {
+            "side": "enemy",
+            "quantifier": "each",
+            "distance": {
+              "relation": "within",
+              "inches": 3,
+              "origin": "bearer"
+            }
+          },
+          "roll": {
+            "dice": "D6",
+            "perTarget": true,
+            "modifier": {
+              "value": 1,
+              "condition": {
+                "subject": "bearer-unit",
+                "madeDarkPactIn": "trigger-phase",
+                "associatedLeadershipTest": "did-not-fail"
+              }
+            }
+          },
+          "effect": {
+            "type": "deal-mortal-wounds",
+            "amount": {
+              "dice": "D3"
+            },
+            "subject": "unit-bound-to-roll",
+            "condition": {
+              "roll": "roll-for-unit",
+              "modifiedThreshold": 4
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.dark-pacts"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "event-companion.determine-mission.dominatus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Event Companion",
+    "section": "Dominatus Event Companion",
+    "order": 154,
+    "anchor": "2-determine-mission-3",
+    "summary": "Read out the **war zone rules** that your Location card gives for that phase; they apply to this battle.\n\nIf both players attempt Agendas, set aside your mission deck’s Primary Missions:\n\n1. Reveal Force Disposition cards.\n2. On the current Briefing card of your Alliance, use the chart to match your Force Disposition against your opponent’s.\n3. The resulting Agenda card names your Primary Mission for this battle.\n\nIf either player declines Agendas, each player looks up the opponent’s disposition symbol on their own card; the Primary Mission under it sets how they earn VP. Only players who declined earn VP from it; a player attempting an Agenda takes their Agenda card’s Primary Mission instead.\n\nEither way, the two Force Disposition cards set the layout.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "mode": "dominatus",
+          "warZone": {
+            "source": "Location card",
+            "readAloud": true,
+            "appliesTo": "upcoming battle"
+          },
+          "bothAttempt": {
+            "reveal": "Force Disposition cards",
+            "lookup": "each Alliance Briefing card matrix",
+            "inputs": [
+              "own disposition",
+              "opponent disposition"
+            ],
+            "primary": "resulting Agenda card",
+            "useMissionDeckPrimary": false
+          },
+          "anyDeclines": {
+            "lookup": "opponent symbol on own Force Disposition card",
+            "decliningPlayer": {
+              "primary": "mission below the symbol",
+              "scoresThatPrimaryVp": true
+            },
+            "agendaPlayer": {
+              "primary": "Agenda card",
+              "scoresDispositionPrimaryVp": false
+            }
+          },
+          "layout": {
+            "inputs": "both Force Dispositions",
+            "regardlessOfAgendas": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.tallyband-summoners.all-is-rot",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tallyband Summoners",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.tallyband-summoners"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **PLAGUE LEGIONS** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units.",
+      "effect": "These apply for the rest of the phase:\n\n- when targets are picked for ranged weapons, enemy units count as outside the unit's Engagement Range\n- whenever a wound is lost by an enemy model whose unit is in Engagement Range of the unit, roll a D6: on a 5+, the unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) once the attacking unit finishes its attacks"
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **PLAGUE LEGIONS** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units.\n\n**Effect:** These apply for the rest of the phase:\n\n- when targets are picked for ranged weapons, enemy units count as outside the unit's Engagement Range\n- whenever a wound is lost by an enemy model whose unit is in Engagement Range of the unit, roll a D6: on a 5+, the unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) once the attacking unit finishes its attacks",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PLAGUE LEGIONS"
+            ],
+            "conditions": [
+              "in-engagement-range"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "PLAGUE LEGIONS"
+            ],
+            "state": "within-enemy-engagement-range"
+          },
+          "effects": [
+            {
+              "action": "ignore-engagement-range-for-ranged-target-selection",
+              "enemy": "units-in-engagement-range-of-selected-unit",
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            },
+            {
+              "action": "roll-per-wound-lost",
+              "dice": "D6",
+              "count": 1,
+              "trigger": "enemy-model-loses-a-wound",
+              "condition": "that-model's-unit-within-engagement-range-of-selected-unit",
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "onResult": {
+                "atLeast": 5,
+                "result": {
+                  "action": "inflict-mortal-wounds",
+                  "amount": 1,
+                  "recipient": "target-unit",
+                  "timing": "after-attacking-unit-finishes-its-attacks"
+                }
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

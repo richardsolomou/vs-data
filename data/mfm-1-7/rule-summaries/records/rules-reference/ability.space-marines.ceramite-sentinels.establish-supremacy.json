@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.ceramite-sentinels.establish-supremacy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ceramite Sentinels",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-fists.ceramite-sentinels"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **entrenched** **ADEPTUS ASTARTES INFANTRY** units is picked for a [consolidation move](vsdata:core-rule/consolidation-move).",
+      "target": "That unit.",
+      "effect": "For that move, you can use the **objective consolidation** mode, whatever the Before Moving restrictions of that move say, so the unit can leave [Engagement Range](vsdata:core-rule/engagement-range) of enemy units if it meets that mode's conditions."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **entrenched** **ADEPTUS ASTARTES INFANTRY** units is picked for a [consolidation move](vsdata:core-rule/consolidation-move).\n\n**Target:** That unit.\n\n**Effect:** For that move, you can use the **objective consolidation** mode, whatever the Before Moving restrictions of that move say, so the unit can leave [Engagement Range](vsdata:core-rule/engagement-range) of enemy units if it meets that mode's conditions.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-consolidate"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Ceramite Sentinels",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "unit-selected-to-consolidate",
+            "actor": "chosen-unit"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "entrenched",
+              "triggering-unit"
+            ]
+          },
+          "effects": [
+            {
+              "action": "allow-consolidation-mode",
+              "actor": "chosen-unit",
+              "mode": "objective",
+              "optional": true,
+              "override": [
+                "before-moving-restrictions"
+              ]
+            },
+            {
+              "action": "allow-exit-engagement-range",
+              "actor": "chosen-unit",
+              "against": "enemy-units",
+              "condition": "objective-consolidation-remaining-conditions-met"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

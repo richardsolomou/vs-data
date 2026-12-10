@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.fulgrim.daemon-primarch-of-slaanesh",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Fulgrim",
+    "summary": "As [your opponent's Command phase](vsdata:core-rule/command-phase) begins, pick an ability listed under **Daemon Primarch of Slaanesh**. This model gets it until [your opponent's next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-model",
+          "trigger": {
+            "event": "phase",
+            "phase": "command",
+            "turn": "opponent-turn",
+            "timing": "start"
+          },
+          "duration": "until-start-of-opponents-next-command-phase",
+          "effect": {
+            "quantity": {
+              "comparison": "equal",
+              "value": 1
+            },
+            "selection": "mandatory",
+            "options": [
+              "Beguiling Form",
+              "Daemonic Speed",
+              "Enthralling Hypnosis (Aura)"
+            ],
+            "kind": "select-active-options"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

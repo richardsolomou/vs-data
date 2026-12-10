@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.tempestus-scions.unit-composition",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tempestus Scions",
+    "summary": "Up to 2 [Leader](vsdata:core-ability/leader) units can be attached to this unit, but at most one of them can be a **COMMAND SQUAD** unit. When this unit is **destroyed** while Leaders are attached to it, each of them becomes a separate unit with its original [Starting Strength](vsdata:core-rule/units-and-models).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "composition": {
+              "models": {
+                "Tempestor": 1,
+                "Tempestus Scion": {
+                  "min": 4,
+                  "max": 9
+                }
+              }
+            },
+            "leaders": {
+              "maxAttached": 2,
+              "maxWithKeyword": {
+                "COMMAND SQUAD": 1
+              }
+            },
+            "onBodyguardDestroyed": {
+              "attachedLeaders": "become-separate-units",
+              "startingStrength": "original"
+            }
+          }
+        }
+      }
+    }
+  }
+}

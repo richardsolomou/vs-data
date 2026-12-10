@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-hunting-pack.join-the-hunt",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kroot Hunting Pack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kroot-hunting-pack"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "A **KROOT INFANTRY** or **KROOT HOUNDS** unit of yours that was just **destroyed**. The Stratagem can target it even though it was destroyed.",
+      "effect": "Your army gets a new unit, identical to the destroyed one, placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves) with its **Starting Strength**.",
+      "restrictions": "It cannot bring back a destroyed **CHARACTER** unit as part of an **Attached unit**. You can use it only once per battle."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** A **KROOT INFANTRY** or **KROOT HOUNDS** unit of yours that was just **destroyed**. The Stratagem can target it even though it was destroyed.\n\n**Effect:** Your army gets a new unit, identical to the destroyed one, placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves) with its **Starting Strength**.\n\n**Restrictions:** It cannot bring back a destroyed **CHARACTER** unit as part of an **Attached unit**. You can use it only once per battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KROOT",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "KROOT",
+                  "HOUNDS"
+                ]
+              }
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "friendly-unit-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "anyKeyword": [
+              "KROOT INFANTRY",
+              "KROOT HOUNDS"
+            ],
+            "destroyed": true
+          },
+          "effects": [
+            {
+              "kind": "add-identical-unit-to-army",
+              "from": "selected-destroyed-unit",
+              "where": "strategic-reserves",
+              "startingStrength": true
+            }
+          ],
+          "restrictions": {
+            "usesPerBattle": 1,
+            "excludeDestroyedAttachedCharacterUnits": true
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

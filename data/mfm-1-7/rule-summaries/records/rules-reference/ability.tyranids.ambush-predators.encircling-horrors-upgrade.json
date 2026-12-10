@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.ambush-predators.encircling-horrors-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ambush Predators",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.ambush-predators"
+    },
+    "summary": "Bearer: a **NEUROLICTOR**, **LICTOR** or **VON RYAN'S LEAPERS** unit (Upgrade).\n\nDuring [your opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from the bearer, the bearer can move up to D3+3\" with a [normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 20,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "tyranids.lictor"
+                }
+              },
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "tyranids.neurolictor"
+                }
+              },
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "tyranids.von-ryans-leapers"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Ambush Predators",
+          "effects": [
+            {
+              "trigger": {
+                "phase": "movement",
+                "turn": "opponent",
+                "event": "enemy-unit-ended-move",
+                "withinInches": 8
+              },
+              "move": "normal",
+              "maxInches": "D3+3",
+              "optional": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

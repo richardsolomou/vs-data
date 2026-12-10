@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.dominus-foebreakers.fire-shocked",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Dominus Foebreakers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.dominus-foebreakers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **IMPERIAL KNIGHTS DOMINUS** units has shot.",
+      "target": "That same **IMPERIAL KNIGHTS DOMINUS** unit.",
+      "effect": "Pick an enemy unit that those attacks hit. It takes a **[battle-shock roll](vsdata:core-rule/battle-shock)**, and that roll gets -1."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **IMPERIAL KNIGHTS DOMINUS** units has shot.\n\n**Target:** That same **IMPERIAL KNIGHTS DOMINUS** unit.\n\n**Effect:** Pick an enemy unit that those attacks hit. It takes a **[battle-shock roll](vsdata:core-rule/battle-shock)**, and that roll gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "DOMINUS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Dominus Foebreakers",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-imperial-knights-dominus-unit-has-shot"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "IMPERIAL KNIGHTS",
+              "DOMINUS"
+            ],
+            "is": "that-unit"
+          },
+          "effects": [
+            {
+              "kind": "select-enemy",
+              "count": 1,
+              "condition": "hit-by-those-attacks"
+            },
+            {
+              "kind": "battle-shock-roll",
+              "modifier": {
+                "subtract": 1
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

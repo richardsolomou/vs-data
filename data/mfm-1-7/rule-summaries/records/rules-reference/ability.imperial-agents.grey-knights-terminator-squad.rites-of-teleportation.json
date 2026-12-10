@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.grey-knights-terminator-squad.rites-of-teleportation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Grey Knights Terminator Squad",
+    "summary": "Models of each **INQUISITOR** unit that joins this unit at [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) get [Deep Strike](vsdata:core-ability/deep-strike).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "leader",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "INQUISITOR"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "step": "declare-battle-formations"
+          },
+          "condition": {
+            "attachedTo": "this-unit",
+            "entity": "unit",
+            "keyword": "INQUISITOR",
+            "minimum": 1
+          },
+          "effect": {
+            "recipient": "models-in-each-qualifying-attached-unit",
+            "grantAbility": "DEEP STRIKE"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
+  }
+}

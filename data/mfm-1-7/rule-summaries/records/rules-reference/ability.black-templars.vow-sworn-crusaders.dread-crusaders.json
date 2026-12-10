@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.vow-sworn-crusaders.dread-crusaders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Vow-sworn Crusaders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.vow-sworn-crusaders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as an enemy unit picks its **charge targets**.",
+      "target": "An **ADEPTUS ASTARTES INFANTRY** unit of yours that the enemy unit picked as one of its charge targets this phase.",
+      "effect": "The enemy unit takes a [Battle-shock roll](vsdata:core-rule/battle-shock) and gets -1 to it."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as an enemy unit picks its **charge targets**.\n\n**Target:** An **ADEPTUS ASTARTES INFANTRY** unit of yours that the enemy unit picked as one of its charge targets this phase.\n\n**Effect:** The enemy unit takes a [Battle-shock roll](vsdata:core-rule/battle-shock) and gets -1 to it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Vow-sworn Crusaders",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-selects-charge-targets"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS ASTARTES",
+              "INFANTRY"
+            ],
+            "selectedAsChargeTargetBy": "triggering-enemy-unit"
+          },
+          "effects": [
+            {
+              "kind": "force-battle-shock-roll",
+              "subject": "triggering-enemy-unit",
+              "modifier": -1
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ]
+      }
+    }
+  }
+}

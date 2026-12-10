@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.traitoris-lance.tyrants-shadow",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Traitoris Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.traitoris-lance"
+    },
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) ends, pick an objective marker you control that the bearer is in range of. That marker:\n\n- stays under your control until a phase ends with your [Level of Control](vsdata:core-rule/level-of-control) over it lower than your opponent's\n- while you still control it, gets **Deathly Terror (Aura)**, counting as a **CHAOS KNIGHTS** model of yours for that ability",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "CHAOS KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Traitoris Lance",
+          "trigger": {
+            "phase": "own-command",
+            "timing": "end"
+          },
+          "target": {
+            "objectiveMarker": 1,
+            "bearerWithinRange": true,
+            "controlledBy": "you"
+          },
+          "effects": [
+            {
+              "stickyControl": {
+                "until": "opponent-level-of-control-greater-at-end-of-phase"
+              }
+            },
+            {
+              "grantAbility": "Deathly Terror",
+              "asIf": "friendly CHAOS KNIGHTS model",
+              "until": "control-lost"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          }
+        ]
+      }
+    }
+  }
+}

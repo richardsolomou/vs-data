@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.annihilation-legion.murderous-reanimation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Annihilation Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.annihilation-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **DESTROYER CULT** or **FLAYED ONES** unit of yours that has just left an enemy unit **Below Half-strength** when it was not before, or has just **destroyed** one.",
+      "effect": "Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols)."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **DESTROYER CULT** or **FLAYED ONES** unit of yours that has just left an enemy unit **Below Half-strength** when it was not before, or has just **destroyed** one.\n\n**Effect:** Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DESTROYER CULT"
+                ]
+              },
+              {
+                "keywords": [
+                  "FLAYED ONES"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Annihilation Legion",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "DESTROYER CULT",
+              "FLAYED ONES"
+            ],
+            "anyOf": [
+              "just-destroyed-an-enemy-unit",
+              "just-caused-an-enemy-unit-not-below-half-strength-to-become-below-half-strength"
+            ]
+          },
+          "effects": [
+            {
+              "activate": "Reanimation Protocols",
+              "subject": "target-unit"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-action",
+  "id": "chapter-approved-2026-2027.locate-and-deny.sensor-sweep",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "Once per turn in your [Shooting phase](vsdata:core-rule/shooting-phase), a unit of yours in range of a **[central objective](vsdata:core-rule/objectives)** can start this **[action](vsdata:core-rule/performing-actions)**, unless only 1 **operation marker** is on the battlefield.\n\nIf the unit still controls that objective as your turn ends, it **performs a sensor sweep**: take 1 **operation marker** off the battlefield.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "starts": {
+            "player": "acting-player",
+            "phase": "shooting"
+          },
+          "eligibleUnit": {
+            "side": "friendly",
+            "countPerStart": 1,
+            "position": {
+              "relation": "within-range",
+              "selector": "central-objective"
+            }
+          },
+          "useLimit": {
+            "maxStartsPerOwnTurn": 1
+          },
+          "completes": {
+            "window": "end-of-own-turn",
+            "requires": {
+              "subject": "acting-unit",
+              "predicate": "controls",
+              "object": "selected-objective"
+            }
+          },
+          "effects": [
+            {
+              "kind": "record-unit-result",
+              "unit": "acting-unit",
+              "result": "sensor-sweep"
+            },
+            {
+              "kind": "remove-operation-marker",
+              "count": 1,
+              "area": "battlefield",
+              "ownerSelector": "unspecified"
+            }
+          ],
+          "additionalStartBar": {
+            "selector": "operation-marker",
+            "area": "battlefield",
+            "countExactly": 1
+          }
+        }
+      }
+    }
+  }
+}

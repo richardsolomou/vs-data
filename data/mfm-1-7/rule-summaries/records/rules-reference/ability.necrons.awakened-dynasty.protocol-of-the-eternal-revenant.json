@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.awakened-dynasty.protocol-of-the-eternal-revenant",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Awakened Dynasty",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.awakened-dynasty"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "A **NECRONS INFANTRY CHARACTER** model of yours that was just **destroyed**; this Stratagem can target it even so.",
+      "effect": "As the phase ends, set the model up on the battlefield again, **[unengaged](vsdata:core-rule/engagement-range)** and as near as it can be to the spot where it was **destroyed**, with half its starting wounds left. It forms a unit of its own, outside any **attached** unit, whose **starting strength** is 1.",
+      "restrictions": "This Stratagem can target each model only once per battle."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** A **NECRONS INFANTRY CHARACTER** model of yours that was just **destroyed**; this Stratagem can target it even so.\n\n**Effect:** As the phase ends, set the model up on the battlefield again, **[unengaged](vsdata:core-rule/engagement-range)** and as near as it can be to the spot where it was **destroyed**, with half its starting wounds left. It forms a unit of its own, outside any **attached** unit, whose **starting strength** is 1.\n\n**Restrictions:** This Stratagem can target each model only once per battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "perTarget": "battle",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "NECRONS",
+              "INFANTRY",
+              "CHARACTER"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "friendly-model-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "NECRONS INFANTRY CHARACTER"
+            ],
+            "subject": "model",
+            "destroyed": true
+          },
+          "effects": [
+            {
+              "kind": "restore-destroyed-model",
+              "after": "end-of-phase",
+              "subject": "selected-model",
+              "wounds": {
+                "fractionOfStartingWounds": 0.5
+              },
+              "setup": {
+                "where": "battlefield",
+                "nearestTo": "where-destroyed",
+                "unengaged": true,
+                "ifPreviouslyAttached": {
+                  "separateFromPriorUnit": true,
+                  "startingStrength": 1
+                }
+              }
+            }
+          ],
+          "restrictions": {
+            "usesPerModelPerBattle": 1
+          }
+        }
+      }
+    }
+  }
+}

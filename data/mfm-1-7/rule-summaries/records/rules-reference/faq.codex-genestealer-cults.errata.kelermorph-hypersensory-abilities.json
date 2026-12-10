@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-genestealer-cults.errata.kelermorph-hypersensory-abilities",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Genestealer Cults Faction Pack: Version 1.0",
+    "page": "8",
+    "url": "https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_genestealer_cults-ee2tg004ty-lfbh6g1gr7.pdf#page=8"
+  },
+  "data": {
+    "publication": "Codex: Genestealer Cults",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "genestealer-cults.kelermorph"
+      }
+    ],
+    "summary": "Errata rewriting [Hypersensory Abilities](vsdata:ability/genestealer-cults.kelermorph.hypersensory-abilities). In your opponent's Movement phase, once per turn, when an enemy unit finishes a **Normal move**, **Advance move** or **Fall Back move** that ends within 8″ of the Kelermorph, and the Kelermorph is outside the **Engagement Range** of every enemy unit, the Kelermorph may:\n\n1. shoot the moving unit as though in your Shooting phase\n2. then move up to D6″ with a Normal move, without embarking within a Transport",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Genestealer Cults Faction Pack: Version 1.0",
+        "page": "8",
+        "url": "https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_genestealer_cults-ee2tg004ty-lfbh6g1gr7.pdf#page=8"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bd36dee6-ca32-4d97-8800-ba67cd90e669",
+            "typedMechanics": {
+              "abilityQid": "ability:genestealer-cults.kelermorph.hypersensory-abilities",
+              "limit": {
+                "scope": "this-model",
+                "uses": 1,
+                "period": "turn"
+              },
+              "trigger": {
+                "side": "opponent",
+                "phase": "movement",
+                "event": "enemy-unit-ends-move",
+                "minimumEnemyUnits": 1,
+                "moveTypes": [
+                  "normal",
+                  "advance",
+                  "fall-back"
+                ],
+                "withinInches": 8
+              },
+              "condition": {
+                "outsideEngagementRangeOfAllEnemies": true
+              },
+              "reaction": {
+                "optional": true,
+                "sequence": [
+                  {
+                    "action": "shoot",
+                    "onlyTarget": "triggering-enemy-unit",
+                    "asIf": "own-shooting-phase"
+                  },
+                  {
+                    "action": "normal-move",
+                    "maximumDistanceInchesDice": "D6",
+                    "embarkPermitted": false
+                  }
+                ]
+              },
+              "targetQids": [],
+              "kind": "replace-ability"
+            },
+            "statedValues": [
+              {
+                "kind": "uses-per-turn",
+                "value": 1
+              },
+              {
+                "kind": "trigger-distance",
+                "value": 8
+              },
+              {
+                "kind": "move-die-sides",
+                "value": 6
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

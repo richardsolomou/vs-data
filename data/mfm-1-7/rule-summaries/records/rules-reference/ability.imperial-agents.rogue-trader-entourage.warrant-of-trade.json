@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.rogue-trader-entourage.warrant-of-trade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Rogue Trader Entourage",
+    "summary": "If your army includes any units with this ability, once both armies are deployed, you can pick as many as D3 of your **IMPERIUM BATTLELINE** units and redeploy them. Any of them can be set up in [Strategic Reserves](vsdata:core-rule/strategic-reserves), however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "controlling-player",
+          "activation": "after-both-players-deploy",
+          "condition": "army-includes-at-least-one-unit-with-this-ability",
+          "optional": true,
+          "selection": {
+            "side": "own-army",
+            "entity": "unit",
+            "allKeywords": [
+              "Imperium",
+              "Battleline"
+            ],
+            "maximumCountDice": {
+              "count": 1,
+              "sides": 3
+            }
+          },
+          "effect": {
+            "optionalAlternative": "strategic-reserves-for-any-chosen-unit",
+            "ignoresNumberAlreadyInStrategicReserves": true,
+            "kind": "redeploy-selected-units"
+          }
+        }
+      }
+    }
+  }
+}

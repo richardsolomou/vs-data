@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.crusher-stampede.corrosive-viscera",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Crusher Stampede",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.crusher-stampede"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **TYRANIDS MONSTER** models is **destroyed**, if it has [Deadly Demise](vsdata:core-ability/deadly-demise) and cannot Fly.",
+      "target": "That **TYRANIDS MONSTER** model. The Stratagem can target it even so.",
+      "effect": "[Mortal wounds](vsdata:core-rule/mortal-wounds) from the model's Deadly Demise are inflicted automatically, with no D6 rolled to see whether they are."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **TYRANIDS MONSTER** models is **destroyed**, if it has [Deadly Demise](vsdata:core-ability/deadly-demise) and cannot Fly.\n\n**Target:** That **TYRANIDS MONSTER** model. The Stratagem can target it even so.\n\n**Effect:** [Mortal wounds](vsdata:core-rule/mortal-wounds) from the model's Deadly Demise are inflicted automatically, with no D6 rolled to see whether they are.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "model",
+            "keywords": [
+              "TYRANIDS",
+              "MONSTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-destruction",
+            "actor": "target-model"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "model",
+            "count": 1,
+            "mode": "trigger-model",
+            "keywords": [
+              "TYRANIDS MONSTER"
+            ],
+            "ability": "Deadly Demise",
+            "cannotFly": true,
+            "destroyedTargetAllowed": true
+          },
+          "effects": [
+            {
+              "kind": "skip-roll",
+              "recipient": "destroyed-target-model",
+              "ability": "Deadly Demise",
+              "roll": {
+                "die": "D6",
+                "sides": 6
+              },
+              "result": "automatically-inflict-mortal-wounds"
+            }
+          ],
+          "type": "strategic-ploy",
+          "duration": {
+            "scope": "triggering-deadly-demise-roll"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.abhuman-auxiliaries.stirred-to-action",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Abhuman Auxiliaries",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.abhuman-auxiliaries"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after shooting by an enemy unit that has targeted one of your **[unengaged](vsdata:core-rule/engagement-range)** **BULLGRYN SQUAD** or **OGRYN SQUAD** units.",
+      "target": "That **BULLGRYN SQUAD** or **OGRYN SQUAD** unit.",
+      "effect": "In a **[surge move](vsdata:core-rule/surge-move)**, the unit can move up to D6\"."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after shooting by an enemy unit that has targeted one of your **[unengaged](vsdata:core-rule/engagement-range)** **BULLGRYN SQUAD** or **OGRYN SQUAD** units.\n\n**Target:** That **BULLGRYN SQUAD** or **OGRYN SQUAD** unit.\n\n**Effect:** In a **[surge move](vsdata:core-rule/surge-move)**, the unit can move up to D6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BULLGRYN SQUAD"
+                ]
+              },
+              {
+                "keywords": [
+                  "OGRYN SQUAD"
+                ]
+              }
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Abhuman Auxiliaries",
+          "when": {
+            "turn": "opponent",
+            "phase": "shooting",
+            "moment": "enemy-unit-that-targeted-your-unit-has-shot"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "BULLGRYN SQUAD",
+              "OGRYN SQUAD"
+            ],
+            "unengaged": true,
+            "is": "the-unit-that-was-targeted"
+          },
+          "effects": [
+            {
+              "move": "surge",
+              "maxInches": "D6",
+              "dieSides": 6,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

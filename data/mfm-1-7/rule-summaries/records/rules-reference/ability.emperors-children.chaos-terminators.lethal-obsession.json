@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.chaos-terminators.lethal-obsession",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chaos Terminators",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), once this unit has finished shooting, you can pick an enemy unit those ranged attacks hit. Whenever it **declares a charge** in the rest of the turn:\n\n- it can re-roll the [Charge roll](vsdata:core-rule/charge-step)\n- its **[charge move](vsdata:core-rule/charge-move)** has to end in [Engagement Range](vsdata:core-rule/engagement-range) of the picked unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "datasheet-ability",
+          "datasheet": "Chaos Terminators",
+          "holder": "unit",
+          "effects": [
+            {
+              "kind": "marked-charge",
+              "turn": "own",
+              "phase": "shooting",
+              "trigger": "after-unit-has-shot",
+              "optional": true,
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "hit-by-those-ranged-attacks"
+              },
+              "duration": "end-of-turn",
+              "onDeclareCharge": {
+                "reroll": "charge-roll",
+                "mustEndChargeMoveEngagedWith": "selected-enemy-unit"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

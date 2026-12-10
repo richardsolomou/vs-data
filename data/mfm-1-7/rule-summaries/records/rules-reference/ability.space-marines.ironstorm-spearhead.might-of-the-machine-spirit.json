@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.ironstorm-spearhead.might-of-the-machine-spirit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ironstorm Spearhead",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.ironstorm-spearhead"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **ADEPTUS ASTARTES VEHICLE** unit of yours, other than a **DEDICATED TRANSPORT**, **FLY** or **WALKER** unit.",
+      "effect": "The unit can ignore any modifiers to its M, its BS, its [Hit rolls](vsdata:core-rule/hit-rolls) and its [Wound rolls](vsdata:core-rule/wound-rolls) until [your next Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **ADEPTUS ASTARTES VEHICLE** unit of yours, other than a **DEDICATED TRANSPORT**, **FLY** or **WALKER** unit.\n\n**Effect:** The unit can ignore any modifiers to its M, its BS, its [Hit rolls](vsdata:core-rule/hit-rolls) and its [Wound rolls](vsdata:core-rule/wound-rolls) until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS ASTARTES VEHICLE"
+                ]
+              ],
+              "excluded": [
+                "DEDICATED TRANSPORT",
+                "FLY",
+                "WALKER"
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "ignoreSkillModifiers": true
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "ignoreHitModifiers": true,
+                      "ignoreWoundModifiers": true
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ],
+            "event": "during-phase"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "choose",
+            "keywords": [
+              "Adeptus Astartes Vehicle"
+            ],
+            "excludingKeywords": [
+              "Dedicated Transport",
+              "Fly",
+              "Walker"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "ignore-modifiers",
+              "recipient": "target-unit",
+              "optional": true,
+              "subjects": [
+                "move",
+                "ballistic-skill",
+                "hit-roll",
+                "wound-roll"
+              ]
+            }
+          ],
+          "duration": {
+            "until": "start-of-your-next-command-phase"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

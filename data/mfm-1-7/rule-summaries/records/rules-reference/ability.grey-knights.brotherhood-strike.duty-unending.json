@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.brotherhood-strike.duty-unending",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brotherhood Strike",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.brotherhood-strike"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of any of your **GREY KNIGHTS** units makes a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "A **GREY KNIGHTS** unit of yours that the enemy unit was in Engagement Range of, and that is now **[unengaged](vsdata:core-rule/engagement-range)**.",
+      "effect": "If the unit has **[Deep Strike](vsdata:core-ability/deep-strike)**, you can place it into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of any of your **GREY KNIGHTS** units makes a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** A **GREY KNIGHTS** unit of yours that the enemy unit was in Engagement Range of, and that is now **[unengaged](vsdata:core-rule/engagement-range)**.\n\n**Effect:** If the unit has **[Deep Strike](vsdata:core-ability/deep-strike)**, you can place it into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "movement"
+            ],
+            "event": "enemy-unit-falls-back-from-engagement-range-of-friendly-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "GREY KNIGHTS"
+            ],
+            "outsideEnemyEngagementRange": true,
+            "oneOfTheUnitsTheEnemyFellBackFrom": true
+          },
+          "effects": [
+            {
+              "kind": "place-in-strategic-reserves",
+              "subject": "selected-unit",
+              "optional": true,
+              "condition": {
+                "hasAbility": "deep-strike"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

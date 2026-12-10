@@ -1,0 +1,1065 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.scintillating-legion.fates-in-flux",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Scintillating Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.scintillating-legion"
+    },
+    "summary": "As the battle begins, you have 3 Flux tokens; a dice is a handy way to track your count.\n\nWhenever one of your **LEGIONES DAEMONICA TZEENTCH** models or units makes a [Hit](vsdata:core-rule/hit-rolls), [Wound](vsdata:core-rule/wound-rolls), [Advance](vsdata:core-rule/advance-move) or Damage roll, a [saving throw](vsdata:core-rule/save-rolls) or a [Hazardous](vsdata:weapon-ability/hazardous) test, you can spend a Flux token after it to re-roll it. Some Stratagems also get extra effects if you spend Flux tokens on them. Each Flux token you spend goes to your opponent.\n\nWhile your opponent has any Flux tokens, whenever one of their models or units makes a Hit, Wound or Advance roll or a saving throw, they can spend a Flux token after it to re-roll it, and that token comes to you. Ignore this paragraph if your opponent's army uses Fates in Flux too.\n\nDuring [your Command phase](vsdata:core-rule/command-phase), you get a Flux token if your opponent holds any.\n\n**Designer’s Note**: with fast dice rolling, after you roll several rolls or saving throws together, you can spend any number of your Flux tokens and re-roll as many of those dice as the tokens you spent.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "LEGIONES DAEMONICA TZEENTCH"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Shooting damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Shooting saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Melee damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Melee saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Shooting damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Shooting saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Melee damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Melee saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Shooting damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Shooting saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "ranged",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Shooting damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Shooting saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Melee damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Melee saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "hit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "roll",
+                      "attacks": "melee",
+                      "roll": "wound"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Melee damage roll"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "damage"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "LEGIONES DAEMONICA TZEENTCH"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Melee saving throw"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "save"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker",
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "LEGIONES DAEMONICA TZEENTCH"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "LEGIONES DAEMONICA TZEENTCH"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 4
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "LEGIONES DAEMONICA TZEENTCH"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 5
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 6
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 3,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 3,
+            "stratagem-fight.one.known": 4,
+            "stratagem-fight.one.unknown": 5,
+            "stratagem-fight.many.known": 4,
+            "stratagem-fight.many.unknown": 5,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "detail": {
+          "start": {
+            "trigger": "battle-start",
+            "ownerTokens": 3
+          },
+          "ownerSpend": {
+            "timing": "immediately-after-roll",
+            "spend": 1,
+            "actor": "friendly-legiones-daemonica-tzeentch-model-or-unit",
+            "rolls": [
+              "advance",
+              "hit",
+              "wound",
+              "damage",
+              "saving-throw",
+              "hazardous-test"
+            ],
+            "effect": "reroll-result",
+            "otherUse": "enhance-supported-stratagems",
+            "giveOpponentPerTokenSpent": 1
+          },
+          "opponentSpend": {
+            "timing": "immediately-after-roll",
+            "spend": 1,
+            "actor": "opponent-model-or-unit",
+            "rolls": [
+              "advance",
+              "hit",
+              "wound",
+              "saving-throw"
+            ],
+            "effect": "reroll-result",
+            "giveOwnerPerTokenSpent": 1,
+            "ignoreIfOpponentUsesSameDetachmentRule": true
+          },
+          "income": {
+            "trigger": "own-command-phase",
+            "requiresOpponentTokensAtLeast": 1,
+            "gain": 1
+          },
+          "fastRoll": {
+            "spendAtMost": "available-tokens",
+            "rerollAtMost": "tokens-spent",
+            "timing": "after-batch-roll-or-saves"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "hazardous"
+          }
+        ]
+      }
+    }
+  }
+}

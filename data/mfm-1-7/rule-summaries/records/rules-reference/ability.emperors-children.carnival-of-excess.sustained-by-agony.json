@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.carnival-of-excess.sustained-by-agony",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Carnival of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.carnival-of-excess"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **EMPEROR’S CHILDREN** units **destroys** an enemy unit.",
+      "target": "That same **EMPEROR’S CHILDREN** unit.",
+      "effect": "Pick a **LEGIONS OF EXCESS** unit of yours up to 6\" from the unit. For a **DAEMONETTES** unit, up to D3+3 of its **destroyed** models return to it. For any other unit, a model in it **heals** up to 3 wounds."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **EMPEROR’S CHILDREN** units **destroys** an enemy unit.\n\n**Target:** That same **EMPEROR’S CHILDREN** unit.\n\n**Effect:** Pick a **LEGIONS OF EXCESS** unit of yours up to 6\" from the unit. For a **DAEMONETTES** unit, up to D3+3 of its **destroyed** models return to it. For any other unit, a model in it **heals** up to 3 wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Carnival of Excess",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "timing": "after-unit-destroys-enemy-unit"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR'S CHILDREN"
+            ],
+            "is_unit": "unit-that-destroyed-enemy"
+          },
+          "effects": [
+            {
+              "kind": "select-friendly",
+              "keywordsAll": [
+                "LEGIONS OF EXCESS"
+              ],
+              "count": 1,
+              "withinInches": 6,
+              "effect": {
+                "oneModelRegainsWoundsUpTo": 3
+              },
+              "insteadIf": {
+                "keywordsAll": [
+                  "DAEMONETTES"
+                ],
+                "returnDestroyedModelsUpTo": "D3+3"
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

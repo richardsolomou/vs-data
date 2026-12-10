@@ -1,0 +1,135 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpmeld-pact.blessed-transmutations",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpmeld Pact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpmeld-pact"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **THOUSAND SONS PSYKER** model of yours, and a **TZAANGORS** unit of yours under its **Starting Strength** and up to 12\" from that model.",
+      "effect": "The **TZAANGORS** unit gets back as many as D3+1 of its destroyed models, other than **CHARACTER** models."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **THOUSAND SONS PSYKER** model of yours, and a **TZAANGORS** unit of yours under its **Starting Strength** and up to 12\" from that model.\n\n**Effect:** The **TZAANGORS** unit gets back as many as D3+1 of its destroyed models, other than **CHARACTER** models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "your"
+              }
+            ]
+          },
+          "target": {
+            "selection": [
+              {
+                "owner": "your-army",
+                "entity": "model",
+                "count": 1,
+                "keywords": [
+                  "THOUSAND SONS PSYKER"
+                ]
+              },
+              {
+                "owner": "your-army",
+                "entity": "unit",
+                "count": 1,
+                "keywords": [
+                  "TZAANGORS"
+                ],
+                "eligibility": "below-starting-strength",
+                "distance": {
+                  "unit": "inch",
+                  "amount": 12,
+                  "from": "selected-psyker-model",
+                  "comparator": "at-most"
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "return-destroyed-models",
+              "recipient": "selected-tzaangors-unit",
+              "maximum": {
+                "kind": "die",
+                "sides": 3,
+                "count": 1,
+                "bonus": 1
+              },
+              "excludedReturnedKeywords": [
+                "CHARACTERS"
+              ]
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

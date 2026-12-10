@@ -1,0 +1,212 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.deathwing-terminator-squad.watcher-in-the-dark",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Deathwing Terminator Squad",
+    "summary": "Once per battle, during any phase, after one of this unit's **ADEPTUS ASTARTES** models is allocated a **[mortal wound](vsdata:core-rule/mortal-wounds)**, the unit can summon its Watcher in the Dark. If it does, its models get **[Feel No Pain 4+](vsdata:core-ability/feel-no-pain)** against mortal wounds for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 4+",
+              "to": "unit",
+              "named": true,
+              "against": [
+                "mortal-wounds"
+              ],
+              "conditional": true
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalFeelNoPain": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalFeelNoPain": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalFeelNoPain": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "limit": {
+            "uses": 1,
+            "period": "battle"
+          },
+          "trigger": {
+            "event": "after-mortal-wound-allocation",
+            "recipient": "model in this unit",
+            "requiredKeyword": "ADEPTUS ASTARTES"
+          },
+          "effect": {
+            "actor": "this unit",
+            "optional": true,
+            "summons": "Watcher in the Dark",
+            "grant": {
+              "recipient": "models in this unit",
+              "ability": "Feel No Pain",
+              "threshold": "4+",
+              "onlyAgainst": "mortal wounds",
+              "until": "phase end"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "dark-angels.deathwing-terminator-squad.watcher-in-the-dark"
+      }
+    ]
+  }
+}

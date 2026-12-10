@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.corpuscarii-electro-priests.electro-shock",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Corpuscarii Electro-Priests",
+    "summary": "After this unit shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), pick an enemy unit, other than **MONSTERS** and **VEHICLES**, that at least one of those attacks hit. That unit is shocked until your opponent ends their next turn.\n\nA shocked unit gets -2\" M and -2 to its [Advance rolls](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Corpuscarii Electro-Priests",
+          "trigger": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "after-unit-has-shot"
+          },
+          "selection": {
+            "count": 1,
+            "side": "enemy",
+            "condition": "hit-by-those-attacks",
+            "excludeKeywordsAny": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "apply-state",
+              "state": "shocked",
+              "duration": "until-end-of-opponent-next-turn"
+            },
+            {
+              "kind": "state-definition",
+              "state": "shocked",
+              "moveInches": -2,
+              "moveMagnitudeInches": 2,
+              "advanceAndChargeRolls": {
+                "subtract": 2
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

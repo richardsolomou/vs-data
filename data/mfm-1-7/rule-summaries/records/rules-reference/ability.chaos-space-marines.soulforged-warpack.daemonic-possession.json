@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.soulforged-warpack.daemonic-possession",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Soulforged Warpack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.soulforged-warpack"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **HERETIC ASTARTES VEHICLE** unit of yours (not a **DAEMON** unit).",
+      "effect": "The unit gets the **DAEMON** keyword for the rest of the battle."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **HERETIC ASTARTES VEHICLE** unit of yours (not a **DAEMON** unit).\n\n**Effect:** The unit gets the **DAEMON** keyword for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "VEHICLE"
+            ],
+            "excludedKeywords": [
+              "DAEMON"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Spreads combat effects to more units, through an Order, a Leader, a keyword or a status, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Soulforged Warpack",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "VEHICLE"
+            ],
+            "keywordsNone": [
+              "DAEMON"
+            ]
+          },
+          "effects": [
+            {
+              "grantKeyword": "DAEMON"
+            }
+          ],
+          "duration": "end-of-battle",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

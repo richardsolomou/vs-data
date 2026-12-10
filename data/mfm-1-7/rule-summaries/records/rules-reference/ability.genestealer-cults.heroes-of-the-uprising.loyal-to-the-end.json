@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.heroes-of-the-uprising.loyal-to-the-end",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Heroes of the Uprising",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.heroes-of-the-uprising"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **KILLER** units.",
+      "target": "That **KILLER** unit.",
+      "effect": "Whenever a **KILLER** model of the unit is **destroyed** while the unit has not yet been **selected to fight** in the phase, roll a D6:\n\n- if it is a 1, the attacking enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds)\n- if it is 2+, leave the model on the battlefield, and remove it once the unit has fought or as the phase ends, whichever is first"
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **KILLER** units.\n\n**Target:** That **KILLER** unit.\n\n**Effect:** Whenever a **KILLER** model of the unit is **destroyed** while the unit has not yet been **selected to fight** in the phase, roll a D6:\n\n- if it is a 1, the attacking enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds)\n- if it is 2+, leave the model on the battlefield, and remove it once the unit has fought or as the phase ends, whichever is first",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "detachment": "Heroes of the Uprising",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight",
+              "event": "an enemy unit targets a friendly KILLER unit"
+            }
+          ],
+          "target": {
+            "fromTrigger": true,
+            "keywordsAll": [
+              "KILLER"
+            ]
+          },
+          "effects": [
+            {
+              "trigger": "a KILLER model in your unit is destroyed",
+              "condition": "unit not yet selected to fight",
+              "roll": {
+                "count": 1,
+                "die": "D6"
+              },
+              "results": [
+                {
+                  "on": 1,
+                  "attackingUnitMortalWounds": 1
+                },
+                {
+                  "on": "2+",
+                  "modelNotRemoved": true,
+                  "removedWhen": "your unit has fought or end of phase, whichever comes first"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

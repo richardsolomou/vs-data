@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.ordo-hereticus-purgation-force.no-escape-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ordo Hereticus, Purgation Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.ordo-hereticus-purgation-force"
+    },
+    "summary": "Bearer: an **INQUISITOR** model.\n\n**Aura (6\")**: whenever an enemy unit up to 6\" from the bearer is picked to make a **[fall-back move](vsdata:core-rule/fall-back)**, it must take a [Leadership test](vsdata:core-rule/leadership-rolls) first. If it fails, it has to [Remain Stationary](vsdata:core-rule/remain-stationary) for the rest of the phase instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INQUISITOR"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "selected-for-move",
+            "move": "fall-back",
+            "side": "enemy",
+            "distance": {
+              "relation": "within",
+              "inches": 6,
+              "origin": "bearer"
+            },
+            "repeat": "each"
+          },
+          "test": {
+            "kind": "leadership",
+            "actor": "selected-unit",
+            "required": true,
+            "timing": "before-move"
+          },
+          "branches": [
+            {
+              "result": "pass",
+              "action": "allow-selected-fall-back"
+            },
+            {
+              "result": "fail",
+              "action": "replace-selected-move",
+              "replacement": "remain-stationary",
+              "mandatory": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

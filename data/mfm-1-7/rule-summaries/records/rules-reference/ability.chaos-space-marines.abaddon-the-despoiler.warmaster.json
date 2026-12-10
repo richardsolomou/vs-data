@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.abaddon-the-despoiler.warmaster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Abaddon the Despoiler",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), pick a Warmaster ability: [Paragon of Hatred (Aura)](vsdata:ability/chaos-space-marines.abaddon-the-despoiler.paragon-of-hatred-aura), [Mark of Chaos Ascendant (Aura)](vsdata:ability/chaos-space-marines.abaddon-the-despoiler.mark-of-chaos-ascendant-aura) or [Lord of the Traitor Legions (Aura)](vsdata:ability/chaos-space-marines.abaddon-the-despoiler.lord-of-the-traitor-legions-aura). This model gets it until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "recipient": "datasheet-model",
+          "trigger": {
+            "phase": "Command",
+            "turnOwner": "self",
+            "edge": "during"
+          },
+          "effect": {
+            "chooseCount": 1,
+            "optional": false,
+            "options": [
+              "Paragon of Hatred (Aura)",
+              "Mark of Chaos Ascendant (Aura)",
+              "Lord of the Traitor Legions (Aura)"
+            ],
+            "expiry": {
+              "phase": "Command",
+              "turnOwner": "self",
+              "edge": "start",
+              "next": true
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.abaddon-the-despoiler.lord-of-the-traitor-legions-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.abaddon-the-despoiler.mark-of-chaos-ascendant-aura"
+          },
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.abaddon-the-despoiler.paragon-of-hatred-aura"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

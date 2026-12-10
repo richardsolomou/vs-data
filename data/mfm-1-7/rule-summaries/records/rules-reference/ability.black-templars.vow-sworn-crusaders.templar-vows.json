@@ -1,0 +1,384 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.vow-sworn-crusaders.templar-vows",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Vow-sworn Crusaders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.vow-sworn-crusaders"
+    },
+    "summary": "As [battle round 1](vsdata:core-rule/start-of-battle-round) begins, you can pick 1 **Vow** from those below. It is active for your **ADEPTUS ASTARTES** units for the rest of the battle.\n\n**Abhor the Witch, Destroy the Witch**: the unit's melee attacks against a **PSYKER** unit get **[[PRECISION]](vsdata:weapon-ability/precision)** and **[[LANCE]](vsdata:weapon-ability/lance)**.\n\n**Accept Any Challenge, No Matter the Odds**: the unit's melee attacks get +1 to [Wound](vsdata:core-rule/wound-rolls) against a target whose T is higher than the attack's S.\n\n**Uphold the Honour of the Emperor**: if the unit is **INFANTRY**, it gets both of these:\n\n- as [your Movement phase](vsdata:core-rule/movement-phase) ends, an [objective](vsdata:core-rule/objectives) it controls becomes **[secured](vsdata:core-rule/secured-objectives)**\n- it can still [start an action](vsdata:core-rule/performing-actions) after making an **[advance move](vsdata:core-rule/advance-move)**\n\nYour army can contain **BLACK TEMPLARS** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            },
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTUS ASTARTES"
+                ]
+              ]
+            },
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "Abhor the Witch, Destroy the Witch",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "PSYKER"
+                      ],
+                      "weaponAbility": "LANCE"
+                    }
+                  ]
+                },
+                {
+                  "option": "Accept Any Challenge, No Matter the Odds",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-tougher"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Abhor the Witch, Destroy the Witch",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "targetKeywords": [
+                          "PSYKER"
+                        ],
+                        "weaponAbility": "LANCE"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Accept Any Challenge, No Matter the Odds",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "target-tougher"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "woundModifier": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Uphold the Honour of the Emperor",
+                    "armyWide": true,
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Abhor the Witch, Destroy the Witch": "Melee attacks by your **ADEPTUS ASTARTES** units against a **PSYKER** unit get **[[PRECISION]](vsdata:weapon-ability/precision)** and **[[LANCE]](vsdata:weapon-ability/lance)**.",
+            "Accept Any Challenge, No Matter the Odds": "Melee attacks by your **ADEPTUS ASTARTES** units against a unit whose T is greater than the attacking unit's S get +1 to Wound.",
+            "Uphold the Honour of the Emperor": "As your Movement phase ends, an objective one of your **INFANTRY** units controls becomes secured. Those units can also still start an action after an advance move."
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "performing-actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lance"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "precision"
+          }
+        ],
+        "detail": {
+          "scope": {
+            "factionId": "28162de0-fd36-450b-87ee-39e973ead32d",
+            "faction": "Black Templars",
+            "detachmentId": "ced4cd04-74b5-4341-a7c8-5da07b5b5620",
+            "detachment": "Vow-sworn Crusaders",
+            "uniqueTags": [],
+            "sourceId": "ced4cd04-74b5-4341-a7c8-5da07b5b5620:templar-vows",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "trigger": {
+            "event": "battle-round-started",
+            "round": 1
+          },
+          "selection": {
+            "count": 1,
+            "optional": true
+          },
+          "target": {
+            "owner": "friendly",
+            "level": "unit",
+            "allOf": [
+              "Adeptus Astartes"
+            ]
+          },
+          "expires": {
+            "event": "battle-ended"
+          },
+          "options": [
+            {
+              "name": "Abhor the Witch, Destroy the Witch",
+              "condition": {
+                "attackType": "melee",
+                "target": {
+                  "level": "unit",
+                  "allOf": [
+                    "PSYKER"
+                  ]
+                }
+              },
+              "effects": [
+                {
+                  "type": "weapon-ability-grant",
+                  "keyword": "precision",
+                  "attackType": "melee"
+                },
+                {
+                  "type": "weapon-ability-grant",
+                  "keyword": "lance",
+                  "attackType": "melee"
+                }
+              ]
+            },
+            {
+              "name": "Accept Any Challenge, No Matter the Odds",
+              "condition": {
+                "attackType": "melee",
+                "compare": {
+                  "targetStat": "toughness",
+                  "attackStat": "strength",
+                  "kind": "greater-than"
+                }
+              },
+              "effect": {
+                "type": "roll-modifier",
+                "roll": "wound",
+                "operation": "add",
+                "value": 1
+              }
+            },
+            {
+              "name": "Uphold the Honour of the Emperor",
+              "bearer": {
+                "owner": "friendly",
+                "level": "unit",
+                "allOf": [
+                  "Adeptus Astartes",
+                  "Infantry"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "secure-objective",
+                  "trigger": {
+                    "event": "phase-ended",
+                    "phase": "movement",
+                    "owner": "self"
+                  },
+                  "objective": {
+                    "controlledBy": "bearer-unit"
+                  }
+                },
+                {
+                  "type": "eligibility-exception",
+                  "action": "start-action",
+                  "ignores": "triggering-move-only",
+                  "trigger": {
+                    "event": "selected-to-move",
+                    "moveTypes": [
+                      "advance"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "roster": {
+            "type": "roster-restriction",
+            "permits": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "Black Templars"
+              ]
+            },
+            "excludes": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "Adeptus Astartes"
+              ],
+              "chapter": {
+                "otherThan": "Black Templars"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

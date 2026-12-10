@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.ceramite-sentinels.honour-indefatigable",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ceramite Sentinels",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-fists.ceramite-sentinels"
+    },
+    "summary": "Bearer: a **GRAVIS** model.\n\nOnce per battle, for your whole army, as a phase ends, if the bearer was **destroyed** in it, roll a D6. On a 2+, return the bearer to the battlefield **[unengaged](vsdata:core-rule/engagement-range)**, placed as near as it can be to the spot where it was **destroyed**, with 3 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "GRAVIS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Ceramite Sentinels",
+          "usage": {
+            "limit": 1,
+            "period": "battle",
+            "scope": "army"
+          },
+          "trigger": {
+            "timing": "end-of-phase",
+            "condition": "bearer-destroyed-this-phase"
+          },
+          "effect": {
+            "roll": "D6",
+            "threshold": "2+",
+            "onSuccess": {
+              "setUpAgain": "bearer",
+              "placement": "as-close-as-possible-to-where-destroyed",
+              "unengaged": true,
+              "woundsRemaining": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}

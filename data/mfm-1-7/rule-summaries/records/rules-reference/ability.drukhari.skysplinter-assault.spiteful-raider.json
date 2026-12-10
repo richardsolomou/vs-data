@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.skysplinter-assault.spiteful-raider",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Skysplinter Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.skysplinter-assault"
+    },
+    "summary": "Bearer: a **DRUKHARI** model.\n\nWhenever the bearer's unit leaves an enemy unit **destroyed** during [either player's Fight phase](vsdata:core-rule/fight-phase), and that enemy unit was in range of an [objective marker](vsdata:core-rule/objectives) as the bearer's unit got **selected to fight**, you get 1 extra [Pain token](vsdata:ability/drukhari.power-from-pain).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "DRUKHARI"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "your Pain token pool",
+              "amount": 1,
+              "additional": true,
+              "trigger": {
+                "event": "bearer unit destroys enemy unit",
+                "phase": "Fight",
+                "objectiveCondition": {
+                  "subject": "destroyed enemy unit",
+                  "inRangeOfObjectiveMarker": true,
+                  "minimumMarkers": 1,
+                  "checkedAt": "bearer unit selected to fight"
+                }
+              },
+              "kind": "gain-resource"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

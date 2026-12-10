@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.augurium-task-force.prescient-redeployment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Augurium Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.augurium-task-force"
+    },
+    "summary": "From [battle round 2](vsdata:core-rule/the-battle-round) on, as [your Movement phase](vsdata:core-rule/movement-phase) begins, if you picked fewer **GREY KNIGHTS** units than the most [Gate of Infinity](vsdata:ability/grey-knights.gate-of-infinity) allows as your opponent's last turn ended, you can pick a **GREY KNIGHTS** unit of yours on the battlefield that Gate of Infinity could have picked. That unit leaves the battlefield and goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n\nSo the unit can hold its place through [your Command phase](vsdata:core-rule/command-phase), then go into Strategic Reserves and be set up somewhere else in your Reinforcements step.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "earliestBattleRound": 2,
+            "at": "start of your Movement phase",
+            "requires": "selected fewer than the Gate of Infinity maximum at end of previous opponent turn"
+          },
+          "pick": {
+            "optional": true,
+            "max": 1,
+            "keyword": "Grey Knights",
+            "location": "battlefield",
+            "mustHaveBeenEligibleUnder": "Gate of Infinity"
+          },
+          "effect": {
+            "procedure": "remove then place in Strategic Reserves",
+            "keepsOriginalPositionThrough": "end of your Command phase",
+            "maySetUpElsewhereDuring": "your Reinforcements step"
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "grey-knights.gate-of-infinity"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          },
+          {
+            "kind": "core-rule",
+            "id": "the-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

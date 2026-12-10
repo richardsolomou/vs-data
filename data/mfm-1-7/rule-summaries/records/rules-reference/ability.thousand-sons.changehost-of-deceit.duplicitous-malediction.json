@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.duplicitous-malediction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** or **LORD OF CHANGE** model.\n\nAfter both armies are deployed, you can redeploy as many as 3 of your **THOUSAND SONS** units. Any of them can be set up in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**, however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              },
+              {
+                "keywords": [
+                  "LORD OF CHANGE"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Changehost of Deceit",
+          "effects": [
+            {
+              "kind": "redeploy",
+              "timing": "after-both-players-deploy",
+              "select": {
+                "side": "friendly",
+                "maxCount": 3,
+                "keywordsAll": [
+                  "THOUSAND SONS"
+                ]
+              },
+              "mayPlaceInStrategicReserves": true,
+              "ignoreReserveLimits": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

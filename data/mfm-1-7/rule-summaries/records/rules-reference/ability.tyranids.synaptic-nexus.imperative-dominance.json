@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.synaptic-nexus.imperative-dominance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Synaptic Nexus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.synaptic-nexus"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **TYRANIDS** unit of yours in your army's [Synapse Range](vsdata:ability/tyranids.synapse).",
+      "effect": "Pick a Synaptic Imperative, even one you have already picked in the battle. It is active for the unit, in place of whatever other Synaptic Imperative your army has active, until [your next Command phase](vsdata:core-rule/command-phase)."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **TYRANIDS** unit of yours in your army's [Synapse Range](vsdata:ability/tyranids.synapse).\n\n**Effect:** Pick a Synaptic Imperative, even one you have already picked in the battle. It is active for the unit, in place of whatever other Synaptic Imperative your army has active, until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which attacks or targets get another rule's bonus, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Synaptic Nexus",
+          "when": {
+            "phase": "command",
+            "turn": "own"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "TYRANIDS"
+            ],
+            "within": "synapse-range"
+          },
+          "effects": [
+            {
+              "selectSynapticImperative": true,
+              "evenIfPreviouslySelected": true,
+              "activeForTargetInsteadOfArmyImperative": true,
+              "duration": "start-of-your-next-command-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.synapse"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

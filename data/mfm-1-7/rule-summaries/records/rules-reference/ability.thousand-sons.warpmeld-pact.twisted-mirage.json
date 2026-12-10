@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.warpmeld-pact.twisted-mirage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpmeld Pact",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.warpmeld-pact"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), during its Reinforcements step.",
+      "target": "A **TZEENTCH MUTANT** unit of yours that arrives this phase from [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+      "effect": "The unit can be placed anywhere more than 6\" horizontally from every enemy unit, or more than 8\" for a **MONSTER** unit. Either way, it cannot declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), during its Reinforcements step.\n\n**Target:** A **TZEENTCH MUTANT** unit of yours that arrives this phase from [Strategic Reserves](vsdata:core-rule/strategic-reserves).\n\n**Effect:** The unit can be placed anywhere more than 6\" horizontally from every enemy unit, or more than 8\" for a **MONSTER** unit. Either way, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "reinforcements-step"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TZEENTCH",
+              "MUTANT"
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "detachment": "Warpmeld Pact",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "reinforcements-step"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "TZEENTCH",
+              "MUTANT"
+            ],
+            "arrivingFromStrategicReservesThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "reserve-setup",
+              "horizontalFromEnemyMoreThanInches": 6,
+              "ifMonster": {
+                "horizontalFromEnemyMoreThanInches": 8
+              },
+              "then": {
+                "cannotDeclareCharge": true,
+                "duration": "end-of-turn"
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

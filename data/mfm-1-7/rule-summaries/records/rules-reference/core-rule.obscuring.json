@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "obscuring",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Core Rules",
+    "page": "50",
+    "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=50"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "13. Terrain",
+    "ruleNumber": "13.10",
+    "order": 183,
+    "anchor": "13.10",
+    "summary": "A **terrain area** holding any light or dense feature is **Obscuring**. Two models cannot see each other if each **line-of-sight** path between them passes through at least one Obscuring area, ignoring any area either model is in.\n\nSee [Visibility](vsdata:core-rule/visibility) for the line-of-sight test and **[Benefit of Cover](vsdata:core-rule/benefit-of-cover)** for the effect on eligible ranged attacks.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Core Rules",
+        "page": "50",
+        "url": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=50"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "terrain-visibility-rule",
+          "obscuringArea": {
+            "terrainArea": true,
+            "containsAnyOf": [
+              "light terrain feature",
+              "dense terrain feature"
+            ],
+            "exposedQualifies": false
+          },
+          "blocksVisibility": {
+            "between": "two models",
+            "when": "every line of sight between them crosses one or more Obscuring terrain areas",
+            "excluded": "any Obscuring terrain area containing either or both of those models",
+            "result": "the two models are not visible to each other",
+            "mutual": true
+          },
+          "boundary": {
+            "areaHoldingEitherModelIgnored": true,
+            "requiresBothOutside": true
+          },
+          "exceptions": {
+            "height": false,
+            "frame": false,
+            "keywords": false
+          },
+          "partialVisibility": false,
+          "unitLevel": false,
+          "coverInteraction": {
+            "rule": "13.08",
+            "use": "not fully visible because of Obscuring terrain"
+          },
+          "diagram": {
+            "printedIn": "p51",
+            "heading": "Hidden and Obscuring",
+            "case": "two units with an Obscuring area between them; no model visible to the other",
+            "detectionRangeInches": 15
+          },
+          "gdc": {
+            "differsFromPrint": true,
+            "foldsDiagram": "GDC sentences 2-6 carry the p51 heading and captions; sentence 5 rewords the detection-range caption",
+            "adopted": false
+          },
+          "faq": "silent"
+        }
+      }
+    }
+  }
+}

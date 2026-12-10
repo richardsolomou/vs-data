@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.shadow-legion.spiteful-demise",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "11",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=11"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Shadow Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.shadow-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **SHADOW LEGION** units is **destroyed**, before its last model is taken off the battlefield and before any dice are rolled for [Deadly Demise](vsdata:core-ability/deadly-demise).",
+      "target": "That same **SHADOW LEGION** unit; it can be the target despite being destroyed.",
+      "effect": "Roll a D6, with +2 to the roll if the unit has **SLAANESH**, for every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit's last model. That enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) if its roll is 4-5, or 3 mortal wounds if it is 6+."
+    },
+    "summary": "**When:** Any phase, after one of your **SHADOW LEGION** units is **destroyed**, before its last model is taken off the battlefield and before any dice are rolled for [Deadly Demise](vsdata:core-ability/deadly-demise).\n\n**Target:** That same **SHADOW LEGION** unit; it can be the target despite being destroyed.\n\n**Effect:** Roll a D6, with +2 to the roll if the unit has **SLAANESH**, for every enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of the unit's last model. That enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) if its roll is 4-5, or 3 mortal wounds if it is 6+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "11",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=11"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "SHADOW LEGION"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "window": [
+            "any phase",
+            "after destruction, before removing the last model or any Deadly Demise roll"
+          ],
+          "target": {
+            "unit": "SHADOW LEGION",
+            "binding": "destroyed unit",
+            "mayTargetAfterDestruction": true
+          },
+          "effect": {
+            "roll": "D6",
+            "per": "enemy unit in Engagement Range of last friendly model",
+            "modifier": {
+              "if": "SLAANESH on destroyed unit",
+              "add": 2
+            },
+            "mortalWounds": [
+              {
+                "roll": [
+                  4,
+                  5
+                ],
+                "value": "D3"
+              },
+              {
+                "minimum": 6,
+                "value": 3
+              }
+            ]
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

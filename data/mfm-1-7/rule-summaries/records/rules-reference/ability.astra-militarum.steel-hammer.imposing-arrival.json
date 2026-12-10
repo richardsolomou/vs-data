@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.steel-hammer.imposing-arrival",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Steel Hammer",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.steel-hammer"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), at its Reinforcements step, from [battle round](vsdata:core-rule/the-battle-round) 2 onwards.",
+      "target": "An **ASTRA MILITARUM TITANIC** unit of yours that is in Reserves.",
+      "effect": "Set the unit up wholly within 8\" of a battlefield edge, with every enemy unit more than 6\" away from it horizontally."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), at its Reinforcements step, from [battle round](vsdata:core-rule/the-battle-round) 2 onwards.\n\n**Target:** An **ASTRA MILITARUM TITANIC** unit of yours that is in Reserves.\n\n**Effect:** Set the unit up wholly within 8\" of a battlefield edge, with every enemy unit more than 6\" away from it horizontally.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "reinforcements-step",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "TITANIC"
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "detachment": "Steel Hammer",
+          "when": {
+            "turn": "own",
+            "phase": "movement",
+            "step": "reinforcements",
+            "fromBattleRound": 2
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "TITANIC"
+            ],
+            "inReserves": true
+          },
+          "effects": [
+            {
+              "setUp": {
+                "whollyWithinInchesOfBattlefieldEdge": 8,
+                "minHorizontalInchesFromEnemy": 6
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

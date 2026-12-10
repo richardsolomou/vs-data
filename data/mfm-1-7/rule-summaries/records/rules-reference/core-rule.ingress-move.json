@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "ingress-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "20. Strategic Reserves",
+    "ruleNumber": "20.04",
+    "order": 239,
+    "anchor": "20.04",
+    "summary": "A unit in **[Strategic Reserves](vsdata:core-rule/arriving-from-strategic-reserves)** arrives with this move, unless it is embarked in a **[TRANSPORT](vsdata:core-rule/transports)** that is also in reserves. [Set it up](vsdata:core-rule/set-up) so that:\n\n- the whole unit is within 6\" of at least one battlefield edge\n- it is horizontally more than 8\" from every enemy unit\n- before battle round 3, no model is set up in the opponent's deployment zone\n\nAfterwards, unless a rule says otherwise, it cannot make a move of any other type until the next [Charge phase](vsdata:core-rule/charge-phase) starts.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "move-type",
+          "setUpDistanceInches": 6,
+          "eligibility": {
+            "all": [
+              "in Strategic Reserves"
+            ],
+            "excluding": "a unit carried inside a Transport, where the Transport is in reserves too"
+          },
+          "effect": {
+            "action": "set up",
+            "procedure": "03.02"
+          },
+          "whileMoving": {
+            "whollyWithinInches": 6,
+            "of": "one or more battlefield edges",
+            "horizontalFromAllEnemyUnitsMoreThanInches": 8,
+            "measure": "horizontal",
+            "beforeBattleRound": 3,
+            "noModelInOpponentsDeploymentZoneBeforeThen": true
+          },
+          "afterMoving": {
+            "unlessOtherwiseStated": true,
+            "until": "the next Charge phase begins",
+            "noOtherMoveTypes": true
+          },
+          "mentionsEngagement": false,
+          "arrivalTiming": {
+            "statedHere": false,
+            "statedIn": "20.03, which sends every arriving unit through this move"
+          },
+          "endOfMove": "03.01 Ending a Move applies once the unit has been set up"
+        }
+      }
+    }
+  }
+}

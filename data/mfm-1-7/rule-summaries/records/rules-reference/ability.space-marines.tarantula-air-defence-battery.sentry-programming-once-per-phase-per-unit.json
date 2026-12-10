@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.tarantula-air-defence-battery.sentry-programming-once-per-phase-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tarantula Air Defence Battery",
+    "summary": "Once per phase, for this unit, you can target it with **[Fire Overwatch](vsdata:ability/core.fire-overwatch)**, whatever other uses that Stratagem has had in the phase; that use costs 1CP less, and does not stop the Stratagem from targeting other units in the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.fire-overwatch"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fire-overwatch"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "limit": {
+            "period": "phase",
+            "scope": "unit",
+            "count": 1
+          },
+          "effect": {
+            "stratagem": "Fire Overwatch",
+            "target": "this-unit",
+            "costModifierCP": {
+              "operation": "subtract",
+              "amount": 1
+            },
+            "ignorePreviousUseThisPhase": true,
+            "optional": true,
+            "kind": "modify-stratagem-use"
+          }
+        }
+      }
+    }
+  }
+}

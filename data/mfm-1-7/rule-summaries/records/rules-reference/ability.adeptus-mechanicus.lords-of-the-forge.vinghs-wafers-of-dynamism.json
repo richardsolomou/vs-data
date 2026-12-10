@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.lords-of-the-forge.vinghs-wafers-of-dynamism",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Lords of the Forge",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.lords-of-the-forge"
+    },
+    "summary": "Bearer: a **CYBERNETICA DATASMITH** model.\n\nAs the [first battle round](vsdata:core-rule/start-of-battle-round) begins, if the bearer's unit counts as an **[attached unit](vsdata:core-rule/attached-units)**, it gets **MOBILE** for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS MECHANICUS"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "adeptus-mechanicus.cybernetica-datasmith"
+                }
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any",
+              "firstRoundOnly": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Lords of the Forge",
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Mobile",
+              "timing": "start-of-first-battle-round",
+              "condition": "unit-is-attached-unit",
+              "duration": "battle"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

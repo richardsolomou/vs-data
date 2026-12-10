@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "damaged",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "24. Core Abilities",
+    "ruleNumber": "24.39",
+    "order": 301,
+    "anchor": "24.39",
+    "summary": "**Damaged X**: while this model has X or fewer wounds left, it is damaged and its attacks get −1 to **hit rolls**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "datasheet-ability",
+          "label": "Damaged X",
+          "holder": "model",
+          "threshold": {
+            "characteristic": "wounds-remaining",
+            "relationship": "at-most",
+            "valueFromLabel": "X",
+            "parameterRequired": true
+          },
+          "modifier": {
+            "statistic": "hit-roll",
+            "operation": "subtract",
+            "value": 1,
+            "appliesTo": "attacks-by-this-model"
+          },
+          "duration": "while-threshold-met"
+        }
+      }
+    }
+  }
+}

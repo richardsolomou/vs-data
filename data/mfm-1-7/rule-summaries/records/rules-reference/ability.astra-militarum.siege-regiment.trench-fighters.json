@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.siege-regiment.trench-fighters",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Siege Regiment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.siege-regiment"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "An **ASTRA MILITARUM INFANTRY** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "Whenever a model in the unit is **destroyed**, if it has yet to fight in the phase, roll a D6, adding 2 for a **REGIMENT** model, for the rest of the phase. On a 4+, leave the model on the battlefield: once the attacking unit finishes its attacks, the model can fight, then it is removed."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** An **ASTRA MILITARUM INFANTRY** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** Whenever a model in the unit is **destroyed**, if it has yet to fight in the phase, roll a D6, adding 2 for a **REGIMENT** model, for the rest of the phase. On a 4+, leave the model on the battlefield: once the attacking unit finishes its attacks, the model can fight, then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Siege Regiment",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "moment": "just-after-enemy-unit-selects-targets"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "INFANTRY"
+            ],
+            "wasSelectedAsTarget": true
+          },
+          "effects": [
+            {
+              "duration": "end-of-phase",
+              "trigger": "model-in-unit-destroyed",
+              "condition": "model-has-not-fought-this-phase",
+              "roll": {
+                "dice": "D6",
+                "successOn": "4+",
+                "bonusIfKeyword": {
+                  "keyword": "REGIMENT",
+                  "add": 2
+                }
+              },
+              "onSuccess": {
+                "notRemovedYet": true,
+                "mayFightAfterAttackingUnitFinishes": true,
+                "thenRemoved": true
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

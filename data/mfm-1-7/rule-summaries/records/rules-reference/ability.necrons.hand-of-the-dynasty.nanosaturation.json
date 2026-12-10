@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.hand-of-the-dynasty.nanosaturation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hand of the Dynasty",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.hand-of-the-dynasty"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if it targeted an **IMMORTALS** or **NECRON WARRIORS** unit of yours.",
+      "target": "That **IMMORTALS** or **NECRON WARRIORS** unit.",
+      "effect": "The unit fires with **[snap shooting](vsdata:core-rule/snap-shooting)**, and while doing so it can target only that enemy unit."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if it targeted an **IMMORTALS** or **NECRON WARRIORS** unit of yours.\n\n**Target:** That **IMMORTALS** or **NECRON WARRIORS** unit.\n\n**Effect:** The unit fires with **[snap shooting](vsdata:core-rule/snap-shooting)**, and while doing so it can target only that enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "IMMORTALS"
+                ]
+              },
+              {
+                "keywords": [
+                  "NECRON WARRIORS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes how another rule's attacks resolve or how often an ability is used (a reused ability, spent One Shot weapons, snap shooting), which the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          }
+        ],
+        "detail": {
+          "detachment": "Hand of the Dynasty",
+          "when": [
+            {
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "triggering-unit",
+            "keywordsAny": [
+              "Immortals",
+              "Necron Warriors"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "snap-shooting",
+              "onlyTarget": "attacking-unit"
+            }
+          ],
+          "restrictions": [],
+          "trigger": "after-enemy-unit-that-targeted-it-has-shot"
+        }
+      }
+    }
+  }
+}

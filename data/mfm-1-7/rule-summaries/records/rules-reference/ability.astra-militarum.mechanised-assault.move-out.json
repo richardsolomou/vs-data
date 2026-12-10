@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.mechanised-assault.move-out",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mechanised Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.mechanised-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "end-of-turn"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Opponent's turn, as it ends.",
+      "target": "An **ASTRA MILITARUM** unit of yours.",
+      "effect": "Provided no enemy unit is in [Engagement Range](vsdata:core-rule/engagement-range) of the unit and every model in it is up to 3\" from an **ASTRA MILITARUM TRANSPORT** of yours, the unit can [embark](vsdata:core-rule/embarking) in that **TRANSPORT**."
+    },
+    "summary": "**When:** Opponent's turn, as it ends.\n\n**Target:** An **ASTRA MILITARUM** unit of yours.\n\n**Effect:** Provided no enemy unit is in [Engagement Range](vsdata:core-rule/engagement-range) of the unit and every model in it is up to 3\" from an **ASTRA MILITARUM TRANSPORT** of yours, the unit can [embark](vsdata:core-rule/embarking) in that **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "turn-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASTRA MILITARUM"
+            ]
+          }
+        },
+        "detail": {
+          "detachment": "Mechanised Assault",
+          "when": {
+            "turn": "opponent",
+            "point": "end-of-turn"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM"
+            ]
+          },
+          "effects": [
+            {
+              "conditions": [
+                "not-within-engagement-range",
+                {
+                  "everyModelWithinInchesOfFriendlyTransport": 3,
+                  "transportKeywordsAll": [
+                    "ASTRA MILITARUM",
+                    "TRANSPORT"
+                  ]
+                }
+              ],
+              "mayEmbarkIn": "that-transport"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

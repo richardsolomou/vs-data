@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.brute-bosses.ard-as-nails",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Brute Bosses",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.brute-bosses"
+    },
+    "summary": "Whenever a **WARBOSS** model of yours is **destroyed**, if its unit has not yet been **selected to fight** in the phase, roll a D6, with +1 to it if the unit is **riled up**. A result of 3+ keeps the model on the battlefield until its unit has fought or the phase ends, whichever comes first; then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "scope": {
+            "factionId": "0b30f1e3-1e5c-4823-afa1-07951433a270",
+            "faction": "Orks",
+            "detachmentId": "0f071f29-4547-4912-b020-d667768633b4",
+            "detachment": "Brute Bosses",
+            "uniqueTags": [],
+            "sourceId": "0f071f29-4547-4912-b020-d667768633b4:ard-as-nails",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "trigger": {
+            "event": "model-destroyed",
+            "subject": {
+              "owner": "friendly",
+              "level": "model",
+              "allOf": [
+                "Warboss"
+              ]
+            }
+          },
+          "condition": {
+            "type": "not-selected-to-fight",
+            "subject": "destroyed-model-unit",
+            "phase": "triggering"
+          },
+          "roll": {
+            "dice": "D6",
+            "count": 1,
+            "threshold": 3,
+            "addIf": {
+              "value": 1,
+              "subject": "destroyed-model-unit",
+              "designation": "riled up"
+            }
+          },
+          "effect": {
+            "type": "fight-on-death",
+            "target": "destroyed-model",
+            "fight": "with-own-unit",
+            "removal": {
+              "earliestOf": [
+                {
+                  "event": "unit-finished-fighting",
+                  "subject": "destroyed-model-unit"
+                },
+                {
+                  "event": "phase-ended",
+                  "phase": "triggering"
+                }
+              ]
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

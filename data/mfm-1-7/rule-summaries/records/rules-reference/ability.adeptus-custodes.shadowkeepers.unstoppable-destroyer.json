@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.shadowkeepers.unstoppable-destroyer",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Shadowkeepers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.shadowkeepers"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES INFANTRY** model.\n\nWhenever the bearer's unit is picked to [pile in](vsdata:core-rule/pile-in-move) or [consolidate](vsdata:core-rule/consolidation-move):\n\n- its move can be up to 4\"\n- for a consolidation, you can pick any **consolidation mode**, ignoring the Before Moving restrictions of that move",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "pile-in-move"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Shadowkeepers",
+          "trigger": {
+            "event": "bearer-unit-selected-for-pile-in-or-consolidation-move"
+          },
+          "effects": [
+            {
+              "maxMoveInches": 4
+            },
+            {
+              "consolidationMode": "any",
+              "ignoresBeforeMovingRestrictions": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

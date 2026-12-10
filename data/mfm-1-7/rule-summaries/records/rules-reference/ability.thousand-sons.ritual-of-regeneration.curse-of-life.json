@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.ritual-of-regeneration.curse-of-life",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Ritual of Regeneration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.ritual-of-regeneration"
+    },
+    "summary": "Bearer: an **INFANTRY THOUSAND SONS PSYKER** or **MOUNTED THOUSAND SONS PSYKER** model.\n\nWhenever the bearer **heals** because of [Sorcerous Invigoration](vsdata:ability/thousand-sons.ritual-of-regeneration.sorcerous-invigoration), you can make it heal 3 more wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "PSYKER"
+                ],
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              },
+              {
+                "keywords": [
+                  "MOUNTED",
+                  "PSYKER"
+                ],
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "bearer-heals-wounds-through-linked-detachment-rule",
+            "ruleQid": "ability:thousand-sons.ritual-of-regeneration.sorcerous-invigoration",
+            "model": "bearer-model"
+          },
+          "effects": [
+            {
+              "type": "modify-healing-amount",
+              "operation": "add",
+              "delta": 3,
+              "target": "bearer-model",
+              "optional": true,
+              "scope": "healing-from-linked-detachment-rule",
+              "ruleQid": "ability:thousand-sons.ritual-of-regeneration.sorcerous-invigoration"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

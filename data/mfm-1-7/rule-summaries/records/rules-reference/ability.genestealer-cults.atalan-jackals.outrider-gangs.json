@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.atalan-jackals.outrider-gangs",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Atalan Jackals",
+    "summary": "Whenever this unit returns to the battlefield through [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush), the usual rules apply, and also:\n\n- every model in it must be wholly within 9\" of any battlefield edge\n- a model of the unit must touch a [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker of yours, which is then removed\n\nWhere that is impossible, the unit cannot return to the battlefield this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "additional-cult-ambush-setup-restriction",
+          "trigger": "use-cult-ambush-to-return-this-unit",
+          "retainNormalCultAmbushRules": true,
+          "setup": {
+            "allModelsWhollyWithinInchesOfOneBattlefieldEdge": 9,
+            "minModelsTouchingEligibleMarker": 1,
+            "markerOwner": "same-player",
+            "removeUsedMarkerAfterPlacement": true
+          },
+          "ifImpossible": "this-unit-cannot-return"
+        }
+      }
+    }
+  }
+}

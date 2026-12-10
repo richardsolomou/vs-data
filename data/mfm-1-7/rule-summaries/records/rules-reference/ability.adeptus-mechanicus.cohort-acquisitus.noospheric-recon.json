@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.cohort-acquisitus.noospheric-recon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Cohort Acquisitus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.cohort-acquisitus"
+    },
+    "summary": "Your **PTERAXII**, **INFILTRATORS**, **RANGERS**, **SERBERYS RAIDERS** and **SERBERYS SULPHURHOUNDS** units get the **RECON AUGURY** keyword.\n\nYour **RECON AUGURY** units get this ability:\n\n**Enhanced Augurs**: this unit can, in [your Shooting phase](vsdata:core-rule/shooting-phase), pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 12\" from it. That enemy unit becomes **analysed**, and gets +3\" **detection range** while it stays **analysed**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Enhanced Augurs",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "RECON AUGURY",
+                "PTERAXII",
+                "INFILTRATORS",
+                "RANGERS",
+                "SERBERYS RAIDERS",
+                "SERBERYS SULPHURHOUNDS"
+              ]
+            }
+          ],
+          "keywords": [
+            {
+              "keyword": "RECON AUGURY",
+              "to": "unit",
+              "recipientKeywords": [
+                "PTERAXII",
+                "INFILTRATORS",
+                "RANGERS",
+                "SERBERYS RAIDERS",
+                "SERBERYS SULPHURHOUNDS"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ],
+        "detail": {
+          "scope": {
+            "factionId": "60ecf26b-0c2b-4ea3-8a29-5f06bd02f6d8",
+            "faction": "Adeptus Mechanicus",
+            "detachmentId": "b8fe0260-4813-45c4-996b-1622ae022223",
+            "detachment": "Cohort Acquisitus",
+            "uniqueTags": [],
+            "sourceId": "b8fe0260-4813-45c4-996b-1622ae022223:noospheric-recon",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "keyword": {
+            "type": "keyword-grant",
+            "keyword": "Recon Augury",
+            "target": {
+              "owner": "friendly",
+              "level": "unit",
+              "anyOf": [
+                "Pteraxii",
+                "Infiltrators",
+                "Rangers",
+                "Serberys Raiders",
+                "Serberys Sulphurhounds"
+              ]
+            }
+          },
+          "grant": {
+            "type": "ability-grant",
+            "name": "Enhanced Augurs",
+            "bearer": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "Recon Augury"
+              ]
+            },
+            "timing": {
+              "event": "during-phase",
+              "phase": "shooting",
+              "owner": "self"
+            },
+            "selection": {
+              "count": 1,
+              "optional": true,
+              "target": {
+                "owner": "enemy",
+                "level": "unit",
+                "visibleTo": "bearer-unit",
+                "distance": {
+                  "from": "bearer-unit",
+                  "maximum": 12,
+                  "unit": "inches"
+                }
+              }
+            },
+            "designation": {
+              "target": "selected-enemy-unit",
+              "tag": "analysed"
+            },
+            "effect": {
+              "type": "stat-modifier",
+              "stat": "detection-range",
+              "operation": "add",
+              "value": 3,
+              "unit": "inches",
+              "target": "designated-enemy-unit",
+              "while": {
+                "designation": "analysed"
+              }
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

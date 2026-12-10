@@ -1,0 +1,158 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.champions-of-contagion.mobile-vector",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Champions of Contagion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.champions-of-contagion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), before its Reinforcements step.",
+      "target": "A **DEATH GUARD CHARACTER** unit of yours that leads no unit.",
+      "effect": "Pick another **DEATH GUARD** unit of yours, up to 2\" from the unit horizontally and up to 5\" vertically, that its datasheet's [Leader](vsdata:core-ability/leader) section lets it lead. It cannot be a [Battle-shocked](vsdata:core-rule/battle-shock) unit, or an [Attached unit](vsdata:core-rule/attached-units) that already has 2 Leader units or is led by a **CHARACTER** unit of yours. The unit joins that unit as its Leader; update the **Starting Strength** of the combined unit to match."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), before its Reinforcements step.\n\n**Target:** A **DEATH GUARD CHARACTER** unit of yours that leads no unit.\n\n**Effect:** Pick another **DEATH GUARD** unit of yours, up to 2\" from the unit horizontally and up to 5\" vertically, that its datasheet's [Leader](vsdata:core-ability/leader) section lets it lead. It cannot be a [Battle-shocked](vsdata:core-rule/battle-shock) unit, or an [Attached unit](vsdata:core-rule/attached-units) that already has 2 Leader units or is led by a **CHARACTER** unit of yours. The unit joins that unit as its Leader; update the **Starting Strength** of the combined unit to match.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DEATH GUARD",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Spreads combat effects to more units, through an Order, a Leader, a keyword or a status, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Champions of Contagion",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "before": "reinforcements-step"
+          },
+          "target": {
+            "selections": [
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "DEATH GUARD",
+                  "CHARACTER"
+                ],
+                "bind": "new-leader",
+                "condition": "not-leading-a-unit"
+              },
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "DEATH GUARD"
+                ],
+                "bind": "bodyguard",
+                "other": true,
+                "within": {
+                  "of": "new-leader",
+                  "horizontalInches": 2,
+                  "verticalInches": 5
+                },
+                "condition": {
+                  "leadableBy": "new-leader-under-its-datasheet",
+                  "excludeBattleShocked": true,
+                  "excludeAttachedWithLeaderCount": 2,
+                  "excludeAttachedLedByFriendlyCharacter": true
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "attach-leader",
+              "leader": "new-leader",
+              "bodyguard": "bodyguard"
+            },
+            {
+              "action": "update-starting-strength",
+              "recipient": "resulting-attached-unit"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "leader"
+          },
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

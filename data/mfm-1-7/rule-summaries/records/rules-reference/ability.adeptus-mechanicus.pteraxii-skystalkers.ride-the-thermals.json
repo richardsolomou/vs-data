@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.pteraxii-skystalkers.ride-the-thermals",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Pteraxii Skystalkers",
+    "summary": "After this unit shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), if it is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, it can make one of these moves:\n\n- a [Normal move](vsdata:core-rule/normal-move) up to 6\"\n- a Normal move up to 12\", and every model in the unit has to end it wholly within 6\" of an **ADEPTUS MECHANICUS BATTLELINE** unit of yours\n\nIf it makes either move, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Pteraxii Skystalkers",
+          "trigger": {
+            "phase": "shooting",
+            "turn": "own",
+            "event": "after-unit-has-shot"
+          },
+          "condition": {
+            "notWithinEngagementRange": true
+          },
+          "optional": true,
+          "chooseOne": [
+            {
+              "kind": "normal-move",
+              "maxInches": 6
+            },
+            {
+              "kind": "normal-move",
+              "maxInches": 12,
+              "requires": {
+                "allModelsEndWhollyWithinInches": 6,
+                "of": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "ADEPTUS MECHANICUS",
+                    "BATTLELINE"
+                  ]
+                }
+              }
+            }
+          ],
+          "afterwards": {
+            "cannotCharge": true,
+            "duration": "turn"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

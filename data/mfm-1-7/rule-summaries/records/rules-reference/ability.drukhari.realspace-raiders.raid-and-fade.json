@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.realspace-raiders.raid-and-fade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Realspace Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.realspace-raiders"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), as it ends.",
+      "target": "Up to 2 **KABALITE WARRIORS** units of yours, or a single other **DRUKHARI** unit of yours that is not **SCOURGES** or **AIRCRAFT**.",
+      "effect": "Every one of those units can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\".",
+      "restrictions": "You cannot pick units that are in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit. Those units cannot declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), as it ends.\n\n**Target:** Up to 2 **KABALITE WARRIORS** units of yours, or a single other **DRUKHARI** unit of yours that is not **SCOURGES** or **AIRCRAFT**.\n\n**Effect:** Every one of those units can carry out a **[normal move](vsdata:core-rule/normal-move)** of at most 6\".\n\n**Restrictions:** You cannot pick units that are in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit. Those units cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Realspace Raiders",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "oneOf": [
+              {
+                "side": "friendly",
+                "maxUnits": 2,
+                "keywordsAll": [
+                  "KABALITE WARRIORS"
+                ]
+              },
+              {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "DRUKHARI"
+                ],
+                "keywordsNone": [
+                  "SCOURGES",
+                  "AIRCRAFT"
+                ],
+                "otherThan": "KABALITE-WARRIORS-option"
+              }
+            ],
+            "notWithinEngagementRange": true
+          },
+          "effects": [
+            {
+              "each": true,
+              "move": "normal",
+              "maxInches": 6,
+              "optional": true
+            }
+          ],
+          "restrictions": [
+            {
+              "cannotDeclareCharge": true,
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

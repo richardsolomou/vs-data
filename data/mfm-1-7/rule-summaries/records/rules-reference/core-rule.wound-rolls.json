@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "wound-rolls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "05. Attack Sequence",
+    "ruleNumber": "05.02",
+    "order": 96,
+    "anchor": "05.02",
+    "summary": "Roll 1 D6 **wound roll** per hit; the first case that matches applies:\n\n- an unmodified 1 fails\n- an unmodified 6 is a **critical wound**\n- a roll at or above the required number wounds\n- anything else fails\n\nThe required number compares the attack's Strength with the target's Toughness:\n\n- 2+ if Strength is at least twice Toughness\n- 3+ if Strength is higher\n- 4+ if they are equal\n- 5+ if Strength is lower\n- 6+ if Strength is at most half Toughness",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "attack-sequence-step",
+          "step": 2,
+          "of": "05.00",
+          "roll": {
+            "per": "hit",
+            "dice": "1D6"
+          },
+          "evaluation": "first-matching-row",
+          "rows": [
+            {
+              "order": 1,
+              "if": {
+                "unmodifiedRoll": 1
+              },
+              "result": "fail"
+            },
+            {
+              "order": 2,
+              "if": {
+                "unmodifiedRoll": 6
+              },
+              "result": "critical-wound"
+            },
+            {
+              "order": 3,
+              "if": {
+                "rollAtLeast": "required-result"
+              },
+              "result": "wound"
+            },
+            {
+              "order": 4,
+              "if": "any-other-result",
+              "result": "fail"
+            }
+          ],
+          "requiredResult": [
+            {
+              "atLeast": 2,
+              "strengthToToughnessRatio": {
+                "minInclusive": 2
+              }
+            },
+            {
+              "atLeast": 3,
+              "strengthToToughnessRatio": {
+                "minExclusive": 1,
+                "maxExclusive": 2
+              }
+            },
+            {
+              "atLeast": 4,
+              "strengthToToughnessRatio": {
+                "equalTo": 1
+              }
+            },
+            {
+              "atLeast": 5,
+              "strengthToToughnessRatio": {
+                "minExclusive": 0.5,
+                "maxExclusive": 1
+              }
+            },
+            {
+              "atLeast": 6,
+              "strengthToToughnessRatio": {
+                "maxInclusive": 0.5
+              }
+            }
+          ],
+          "diceValuesSource": {
+            "pdf": "dice glyph images (read from rendered crops, see glyphs)",
+            "gdc": "digits"
+          },
+          "gdcOnly": {
+            "bodyguardToughnessClause": true,
+            "printedAt": "19.02",
+            "classification": "reminder of printed 19.02",
+            "adopted": false
+          }
+        }
+      }
+    }
+  }
+}

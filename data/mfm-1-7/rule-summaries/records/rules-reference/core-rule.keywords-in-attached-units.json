@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "keywords-in-attached-units",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "19. Attached Units",
+    "ruleNumber": "19.03",
+    "order": 229,
+    "anchor": "19.03",
+    "summary": "An **Attached unit** has [every keyword](vsdata:core-rule/keywords) of each unit it is built from, so rules aimed at any of those keywords affect it. Its models never gain keywords held only by other models in it, and attacks still target the unit, not models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-rule",
+          "unitKeywords": {
+            "attachedUnitHas": "all keywords of all its component units",
+            "rulesForKeywordedUnits": "apply to the Attached unit"
+          },
+          "modelKeywords": {
+            "gainFromOtherModels": false
+          },
+          "reminder": "attacks target units, not models",
+          "example": {
+            "printed": true,
+            "indented": true,
+            "leaderKeyword": "PSYKER",
+            "bodyguardHasKeyword": false,
+            "condition": "while that LEADER model is part of the unit",
+            "weaponAbility": {
+              "name": "ANTI",
+              "target": "PSYKER",
+              "value": "4+",
+              "rule": "24.03"
+            },
+            "result": {
+              "unmodifiedWoundRoll": {
+                "atLeast": 4
+              },
+              "becomes": "Critical Wound",
+              "evenIfAllocatedTo": "a model other than the LEADER"
+            }
+          }
+        }
+      }
+    }
+  }
+}

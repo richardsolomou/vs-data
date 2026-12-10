@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.assimilation-swarm.instinctive-defence",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Assimilation Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.assimilation-swarm"
+    },
+    "summary": "Bearer: a **TYRANIDS** model.\n\nWhile the bearer is up to 6\" from any **HARVESTER** unit of yours:\n\n- using the [Heroic Intervention](vsdata:ability/core.heroic-intervention) Stratagem on the bearer's unit costs 1CP less\n- the bearer's unit gets [Fights First](vsdata:core-ability/fights-first)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "condition": {
+            "subject": "bearer",
+            "within": {
+              "inches": 6,
+              "of": "one-or-more-friendly-HARVESTER-units"
+            }
+          },
+          "effects": [
+            {
+              "trigger": {
+                "event": "use-stratagem-to-target",
+                "actor": "own-player",
+                "recipient": "this-unit",
+                "stratagems": [
+                  "Heroic Intervention"
+                ]
+              },
+              "effect": {
+                "type": "modify-cp-cost",
+                "operation": "subtract",
+                "amount": 1,
+                "use": "triggering-use"
+              }
+            },
+            {
+              "type": "grant-core-ability",
+              "recipient": "every-model-in-bearers-unit",
+              "ability": "fights-first",
+              "duration": "while-condition-holds"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "core.heroic-intervention"
+          },
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          }
+        ]
+      }
+    }
+  }
+}

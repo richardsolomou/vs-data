@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.tormentbringer.hysterical-frenzy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tormentbringer",
+    "summary": "Whenever a model of this model's unit gets destroyed, if it has not yet fought in the phase, leave it on the battlefield. Once the attacking unit's attacks are all done, that model can fight, and is removed after that.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "event": "model-destroyed",
+            "subject": "any model in this model’s unit"
+          },
+          "condition": {
+            "hasFoughtThisPhase": false
+          },
+          "effect": {
+            "delayRemoval": true,
+            "mayFight": {
+              "after": "attacking-unit-finishes-its-attacks"
+            },
+            "thenRemove": true
+          },
+          "authorityBoundary": {
+            "destructionWithoutAttackingUnit": "unspecified"
+          }
+        }
+      }
+    }
+  }
+}

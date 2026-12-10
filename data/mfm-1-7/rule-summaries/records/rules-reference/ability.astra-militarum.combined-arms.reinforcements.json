@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.combined-arms.reinforcements",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Combined Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.combined-arms"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **INFANTRY REGIMENT** units is **destroyed**.",
+      "target": "That **INFANTRY REGIMENT** unit, despite its destruction.",
+      "effect": "Add to your army a new unit identical to the destroyed one, placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves), with its full [Starting Strength](vsdata:core-rule/units-and-models) and every wound remaining.",
+      "restrictions": "Once per battle. It cannot return a destroyed **CHARACTER** unit to an [Attached unit](vsdata:core-rule/attached-units)."
+    },
+    "summary": "**When:** Any phase, after one of your **INFANTRY REGIMENT** units is **destroyed**.\n\n**Target:** That **INFANTRY REGIMENT** unit, despite its destruction.\n\n**Effect:** Add to your army a new unit identical to the destroyed one, placed in [Strategic Reserves](vsdata:core-rule/strategic-reserves), with its full [Starting Strength](vsdata:core-rule/units-and-models) and every wound remaining.\n\n**Restrictions:** Once per battle. It cannot return a destroyed **CHARACTER** unit to an [Attached unit](vsdata:core-rule/attached-units).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "INFANTRY",
+              "REGIMENT"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "friendly-unit-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "INFANTRY REGIMENT"
+            ],
+            "destroyed": true
+          },
+          "effects": [
+            {
+              "kind": "add-identical-unit-to-army",
+              "from": "selected-destroyed-unit",
+              "where": "strategic-reserves",
+              "startingStrength": true,
+              "fullWounds": true
+            }
+          ],
+          "restrictions": {
+            "excludeDestroyedAttachedCharacterModels": true,
+            "usesPerBattle": 1
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          }
+        ]
+      }
+    }
+  }
+}

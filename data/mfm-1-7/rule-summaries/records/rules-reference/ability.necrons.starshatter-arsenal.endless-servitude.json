@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.starshatter-arsenal.endless-servitude",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Starshatter Arsenal",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.starshatter-arsenal"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "A **NECRONS** unit of yours, other than a **MONSTER** or **TITANIC** unit, in range of an objective marker you control.",
+      "effect": "Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols)."
+    },
+    "summary": "**When:** [Your Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** A **NECRONS** unit of yours, other than a **MONSTER** or **TITANIC** unit, in range of an objective marker you control.\n\n**Effect:** Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "excludedKeywords": [
+              "MONSTER",
+              "TITANIC"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Starshatter Arsenal",
+          "when": [
+            {
+              "phase": "fight",
+              "turn": "own",
+              "timing": "end"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS"
+            ],
+            "excludeKeywords": [
+              "MONSTER",
+              "TITANIC"
+            ],
+            "condition": "within-range-of-objective-marker-you-control"
+          },
+          "effects": [
+            {
+              "kind": "activate-rule",
+              "rule": "Reanimation Protocols"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

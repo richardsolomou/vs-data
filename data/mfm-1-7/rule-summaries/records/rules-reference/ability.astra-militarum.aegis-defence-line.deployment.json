@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.aegis-defence-line.deployment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Aegis Defence Line",
+    "summary": "Set this model up from these sections:\n\n- exactly 1 platform section\n- no more than 5 shield sections\n- no more than 2 broken shield sections\n- no more than 2 end sections\n\nEvery section must join into one continuous defence line. Place both broken shield sections at an end of the line, or in its middle with no more than ½\" between them, where they count as connected. Once set up, all the sections count as one model for every rule.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "fortification-assembly",
+          "trigger": "this-model-is-set-up",
+          "sections": {
+            "platform": {
+              "required": 1
+            },
+            "shield": {
+              "max": 5
+            },
+            "brokenShield": {
+              "max": 2
+            },
+            "end": {
+              "max": 2
+            }
+          },
+          "connectedContinuousLine": true,
+          "brokenShieldPair": {
+            "placements": [
+              "line-end",
+              "middle-of-line"
+            ],
+            "middlePlacement": {
+              "maxInchesBetweenSections": 0.5,
+              "countsAsConnected": true
+            }
+          },
+          "resultingModelCount": 1,
+          "resultAppliesForAllRules": true
+        }
+      }
+    }
+  }
+}

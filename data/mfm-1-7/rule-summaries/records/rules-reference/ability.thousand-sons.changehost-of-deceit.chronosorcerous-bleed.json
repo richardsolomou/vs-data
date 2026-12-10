@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.changehost-of-deceit.chronosorcerous-bleed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Changehost of Deceit",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.changehost-of-deceit"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "A **THOUSAND SONS PSYKER** or **SCINTILLATING LEGIONS** unit of yours that is **[unengaged](vsdata:core-rule/engagement-range)**.",
+      "effect": "Pick a **visible** enemy unit up to 12\" from the unit. That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) whenever it **declares a charge**."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** A **THOUSAND SONS PSYKER** or **SCINTILLATING LEGIONS** unit of yours that is **[unengaged](vsdata:core-rule/engagement-range)**.\n\n**Effect:** Pick a **visible** enemy unit up to 12\" from the unit. That enemy unit gets -1 to its [Charge rolls](vsdata:core-rule/charge-step) whenever it **declares a charge**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "opponent"
+              }
+            ],
+            "event": "phase-start"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "anyKeyword": [
+              "THOUSAND SONS PSYKER",
+              "SCINTILLATING LEGIONS"
+            ],
+            "eligibility": "unengaged"
+          },
+          "effects": [
+            {
+              "action": "select-enemy-unit",
+              "count": 1,
+              "visibleTo": "target-unit",
+              "distance": {
+                "unit": "inch",
+                "amount": 12,
+                "from": "target-unit",
+                "comparator": "at-most"
+              },
+              "bind": "selected-enemy"
+            },
+            {
+              "action": "modify-roll",
+              "recipient": "selected-enemy",
+              "roll": "charge",
+              "operation": "subtract",
+              "amount": 1,
+              "trigger": "selected-enemy-declares-charge",
+              "duration": {
+                "until": "end-of-this-phase"
+              },
+              "durationBasis": "Core Rules 01.02.02: the card states no duration, so the effect lasts for the phase in which it was applied"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ]
+      }
+    }
+  }
+}

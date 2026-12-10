@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-hunting-pack.guerrilla-warriors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kroot Hunting Pack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kroot-hunting-pack"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **KROOT** units makes a **[fall-back move](vsdata:core-rule/fall-back)**.",
+      "target": "That **KROOT** unit.",
+      "effect": "The unit can shoot and can declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **KROOT** units makes a **[fall-back move](vsdata:core-rule/fall-back)**.\n\n**Target:** That **KROOT** unit.\n\n**Effect:** The unit can shoot and can declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-fell-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "KROOT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Kroot Hunting Pack",
+          "when": [
+            {
+              "phase": "movement",
+              "turn": "own"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "triggering-unit",
+            "keywordsAll": [
+              "KROOT"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "eligibility-after-fall-back",
+              "shoot": true,
+              "declareCharge": true
+            }
+          ],
+          "restrictions": [],
+          "trigger": "after-unit-falls-back",
+          "duration": "end-of-turn"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

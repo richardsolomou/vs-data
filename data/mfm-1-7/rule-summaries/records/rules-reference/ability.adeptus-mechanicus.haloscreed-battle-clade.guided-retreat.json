@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.haloscreed-battle-clade.guided-retreat",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Haloscreed Battle Clade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.haloscreed-battle-clade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), after one of your **ADEPTUS MECHANICUS** units is picked to [Fall Back](vsdata:core-rule/fall-back).",
+      "target": "That **ADEPTUS MECHANICUS** unit.",
+      "effect": "If the unit is one of your **HALO OVERRIDE** units, it can re-roll its [hazard rolls](vsdata:core-rule/hazard-rolls). Falling Back this way does not stop the unit being **eligible to shoot** or **eligible to declare a charge**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), after one of your **ADEPTUS MECHANICUS** units is picked to [Fall Back](vsdata:core-rule/fall-back).\n\n**Target:** That **ADEPTUS MECHANICUS** unit.\n\n**Effect:** If the unit is one of your **HALO OVERRIDE** units, it can re-roll its [hazard rolls](vsdata:core-rule/hazard-rolls). Falling Back this way does not stop the unit being **eligible to shoot** or **eligible to declare a charge**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS MECHANICUS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Haloscreed Battle Clade",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-adeptus-mechanicus-unit-selected-to-fall-back"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTUS MECHANICUS"
+            ],
+            "is": "that-unit"
+          },
+          "effects": [
+            {
+              "kind": "after-fall-back",
+              "allow": "shoot-and-charge",
+              "source": "this-fall-back-move"
+            },
+            {
+              "kind": "re-roll",
+              "roll": "hazard",
+              "condition": {
+                "keywordsAll": [
+                  "HALO OVERRIDE"
+                ]
+              },
+              "duration": "phase",
+              "durationBasis": {
+                "rule": "01.02.02 Persisting Rules Effects",
+                "effect": "no stated duration, so it lasts for the phase in which it was applied",
+                "signedSelector": "/data/rule_container_component/351"
+              }
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

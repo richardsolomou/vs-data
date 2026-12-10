@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.crusade-ancient.vengeful-exhortation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Crusade Ancient",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), you can activate this ability. Then, whenever one of this unit's models is **destroyed** while the unit is yet to be **selected to fight** that phase, roll a D6. On a 4+, leave that model on the battlefield, and remove it after this unit has fought or as the phase ends, whichever is first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            },
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "activation": {
+            "phase": "Fight",
+            "optional": true
+          },
+          "trigger": {
+            "event": "model destroyed",
+            "model": "member of this unit",
+            "thisUnitNotYetSelectedToFightThisPhase": true
+          },
+          "roll": {
+            "die": "D6",
+            "minimumSuccess": 4
+          },
+          "effect": {
+            "delayRemoval": true,
+            "removeWhen": "this unit has fought or the phase ends, whichever comes first"
+          }
+        }
+      }
+    }
+  }
+}

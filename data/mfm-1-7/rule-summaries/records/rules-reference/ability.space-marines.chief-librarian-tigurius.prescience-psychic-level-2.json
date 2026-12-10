@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.chief-librarian-tigurius.prescience-psychic-level-2",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chief Librarian Tigurius",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), while not **[battle-shocked](vsdata:core-rule/battle-shock)**, this unit can take a **psychic roll** by rolling a D6. If it does:\n\n- a 1 makes this unit **battle-shocked**\n- this unit gets +1 Sv until your next turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "psychicLevel": 2,
+          "trigger": "own-movement-phase",
+          "actor": "owning-unit",
+          "optional": true,
+          "requires": {
+            "battleShocked": false
+          },
+          "psychicRoll": {
+            "dice": "D6",
+            "onNatural": {
+              "value": 1,
+              "effect": "owning-unit-becomes-battle-shocked"
+            }
+          },
+          "effect": {
+            "characteristic": "Sv",
+            "amount": 1,
+            "recipient": "owning-unit",
+            "durationEnd": "start-of-next-own-turn",
+            "kind": "modify-characteristic"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

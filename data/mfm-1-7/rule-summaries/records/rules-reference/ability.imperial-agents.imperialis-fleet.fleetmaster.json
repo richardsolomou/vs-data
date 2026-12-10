@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.imperialis-fleet.fleetmaster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Imperialis Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.imperialis-fleet"
+    },
+    "summary": "Bearer: a **VOIDFARERS** model.\n\nOnce per battle round, the [Close-quarters Barrage](vsdata:ability/imperial-agents.imperialis-fleet.close-quarters-barrage), [Violent Acquisition](vsdata:ability/imperial-agents.imperialis-fleet.violent-acquisition) or [Masters of the Void](vsdata:ability/imperial-agents.imperialis-fleet.masters-of-the-void) Stratagem can cost you 0CP when you use it on the bearer's unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "VOIDFARERS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Imperialis Fleet",
+            "pointsCost": 20,
+            "eligibility": {
+              "scope": "model",
+              "keywordsAll": [
+                "VOIDFARERS"
+              ]
+            },
+            "effects": [
+              {
+                "usageLimit": {
+                  "uses": 1,
+                  "per": "battle-round"
+                },
+                "stratagemsAny": [
+                  "Violent Acquisition",
+                  "Masters of the Void",
+                  "Close-quarters Barrage"
+                ],
+                "target": "bearer-unit",
+                "cpCost": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

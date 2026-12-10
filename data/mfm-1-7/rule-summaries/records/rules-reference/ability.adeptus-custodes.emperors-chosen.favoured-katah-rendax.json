@@ -1,0 +1,193 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.emperors-chosen.favoured-katah-rendax",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Emperor’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.emperors-chosen"
+    },
+    "summary": "**Additional Effect**: you can pick an enemy **MONSTER** or **VEHICLE** unit that is [engaged](vsdata:core-rule/engagement-range) with your unit, then roll a D6, with these results:\n\n- 1-2: it takes a [mortal wound](vsdata:core-rule/mortal-wounds)\n- 3-5: it takes D3 mortal wounds\n- 6: it takes 3 mortal wounds",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "target-in-engagement-range"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Additional effect"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "targetKeywords": [
+                        "MONSTER",
+                        "VEHICLE"
+                      ],
+                      "mortalWounds": {
+                        "timing": "before",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 2,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          },
+                          {
+                            "min": 3,
+                            "max": 5,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          },
+                          {
+                            "min": 6,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 3
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Emperor's Chosen",
+          "favouredKatah": {
+            "armyRule": "Martial Ka'tah",
+            "ability": "Rendax",
+            "grants": "additional-effect",
+            "recipient": "unit-using-the-ability"
+          },
+          "effect": {
+            "optional": true,
+            "select": {
+              "side": "enemy",
+              "scope": "unit",
+              "count": 1,
+              "keywordsAny": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "condition": "engaged-with-your-unit"
+            },
+            "roll": "D6",
+            "mortalWounds": [
+              {
+                "rollMin": 1,
+                "rollMax": 2,
+                "amount": 1
+              },
+              {
+                "rollMin": 3,
+                "rollMax": 5,
+                "amount": "D3"
+              },
+              {
+                "rollMin": 6,
+                "rollMax": 6,
+                "amount": 3
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

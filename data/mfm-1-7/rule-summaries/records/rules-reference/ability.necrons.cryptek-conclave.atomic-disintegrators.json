@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cryptek-conclave.atomic-disintegrators",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Necrons Faction Pack: Version 1.3",
+    "page": "7",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=7"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Cryptek Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cryptek-conclave"
+    },
+    "summary": "Bearer: a **CRYPTEK** model.\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), whenever you pick an ability for [Technosorcerous Augmentations](vsdata:ability/necrons.cryptek-conclave.technosorcerous-augmentations) as the bearer's unit gets **selected to shoot**, you can also pick from **[[ANTI-MONSTER 5+]](vsdata:weapon-ability/anti)** and **[[ANTI-VEHICLE 5+]](vsdata:weapon-ability/anti)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Necrons Faction Pack: Version 1.3",
+        "page": "7",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CRYPTEK"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Cryptek Conclave",
+          "effects": [
+            {
+              "when": {
+                "turn": "own",
+                "phase": "shooting",
+                "timing": "bearer-unit-selected-to-shoot"
+              },
+              "rule": "Technosorcerous Augmentations",
+              "additionalOptions": [
+                {
+                  "weaponAbility": "ANTI-MONSTER",
+                  "threshold": 5
+                },
+                {
+                  "weaponAbility": "ANTI-VEHICLE",
+                  "threshold": 5
+                }
+              ],
+              "optionsAreSeparate": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.cryptek-conclave.technosorcerous-augmentations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "anti"
+          }
+        ]
+      }
+    }
+  }
+}

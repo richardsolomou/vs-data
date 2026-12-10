@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.pink-horrors.split",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Pink Horrors",
+    "summary": "Whenever a **BLUE HORROR** or **PINK HORROR** model of this unit is destroyed, once the attacking unit's attacks are all done, if this unit survives, roll a D6 for it. For a destroyed **PINK HORROR**, on a 4+ this unit gets 2 new **BLUE HORROR** models; for a destroyed **BLUE HORROR**, on a 4+ it gets a new **BRIMSTONE HORROR** model.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "type": "model-replacement",
+          "origin": "models-in-this-unit",
+          "timing": "after-attacking-unit-finishes",
+          "condition": "this-unit-still-on-battlefield",
+          "die": "D6",
+          "threshold": 4,
+          "per": "destroyed-eligible-model",
+          "replacements": [
+            {
+              "destroyed": "PINK HORROR",
+              "add": "BLUE HORROR",
+              "count": 2
+            },
+            {
+              "destroyed": "BLUE HORROR",
+              "add": "BRIMSTONE HORROR",
+              "count": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

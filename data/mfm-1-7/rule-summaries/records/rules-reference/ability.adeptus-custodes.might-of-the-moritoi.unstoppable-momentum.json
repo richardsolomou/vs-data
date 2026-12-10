@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.might-of-the-moritoi.unstoppable-momentum",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Might of the Moritoi",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.might-of-the-moritoi"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), as one of your **ADEPTUS CUSTODES DREADNOUGHT** units **declares a charge** or is **selected to move**.",
+      "target": "That same **ADEPTUS CUSTODES DREADNOUGHT** unit.",
+      "effect": "The unit gets **MOBILE**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase), as one of your **ADEPTUS CUSTODES DREADNOUGHT** units **declares a charge** or is **selected to move**.\n\n**Target:** That same **ADEPTUS CUSTODES DREADNOUGHT** unit.\n\n**Effect:** The unit gets **MOBILE**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-move"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES",
+              "DREADNOUGHT"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants the Mobile ability, whose effects the format doesn't state; withheld while in doubt."
+        },
+        "detail": {
+          "detachment": "Might of the Moritoi",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "movement"
+            },
+            {
+              "turn": "own",
+              "phase": "charge"
+            }
+          ],
+          "trigger": "a friendly unit is selected to move or declares a charge",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES",
+              "DREADNOUGHT"
+            ],
+            "is": "that unit"
+          },
+          "effects": [
+            {
+              "gainsKeyword": "MOBILE"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

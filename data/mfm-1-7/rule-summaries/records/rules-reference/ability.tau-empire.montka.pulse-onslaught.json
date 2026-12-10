@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.montka.pulse-onslaught",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mont’ka",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.montka"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **T'AU EMPIRE INFANTRY** unit of yours, other than a **KROOT** unit, that has just shot, plus an enemy unit, other than **MONSTERS** and **VEHICLES**, that at least one of its attacks hit.",
+      "effect": "The enemy unit is shaken until your opponent's following turn ends. A shaken unit gets -2 M and -2 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step)."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **T'AU EMPIRE INFANTRY** unit of yours, other than a **KROOT** unit, that has just shot, plus an enemy unit, other than **MONSTERS** and **VEHICLES**, that at least one of its attacks hit.\n\n**Effect:** The enemy unit is shaken until your opponent's following turn ends. A shaken unit gets -2 M and -2 to its [Advance](vsdata:core-rule/advance-move) and [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "T’AU EMPIRE",
+              "INFANTRY"
+            ],
+            "excludedKeywords": [
+              "KROOT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Mont’ka",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "after-the-unit-has-shot"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "T’AU EMPIRE",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "KROOT"
+            ],
+            "hasJustShot": true
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "keywordsNone": [
+                  "MONSTERS",
+                  "VEHICLES"
+                ],
+                "hitByThoseAttacksAtLeast": 1
+              },
+              "applyState": "shaken",
+              "stateEffects": [
+                {
+                  "characteristic": "move",
+                  "operation": "subtract",
+                  "amount": 2
+                },
+                {
+                  "rolls": [
+                    "advance",
+                    "charge"
+                  ],
+                  "operation": "subtract",
+                  "amount": 2
+                }
+              ]
+            }
+          ],
+          "duration": "until-end-of-opponents-next-turn"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.vanguard-onslaught.invisible-hunter",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Vanguard Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.vanguard-onslaught"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "Up to 2 **VANGUARD INVADER** units of yours, or a single **TYRANIDS INFANTRY** unit of yours.",
+      "effect": "Take those units off the battlefield and put them into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+      "restrictions": "Each target has to be more than 3\" from every enemy unit."
+    },
+    "summary": "**When:** [Opponent's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** Up to 2 **VANGUARD INVADER** units of yours, or a single **TYRANIDS INFANTRY** unit of yours.\n\n**Effect:** Take those units off the battlefield and put them into [Strategic Reserves](vsdata:core-rule/strategic-reserves).\n\n**Restrictions:** Each target has to be more than 3\" from every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Vanguard Onslaught",
+          "when": {
+            "phase": "fight",
+            "turn": "opponent",
+            "timing": "end-of-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "options": [
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "VANGUARD INVADER"
+                ]
+              },
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "TYRANIDS",
+                  "INFANTRY"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "removeFromBattlefield": true,
+              "placeIn": "strategic-reserves"
+            }
+          ],
+          "restrictions": [
+            {
+              "targetsMoreThanInchesFromAllEnemies": 3
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

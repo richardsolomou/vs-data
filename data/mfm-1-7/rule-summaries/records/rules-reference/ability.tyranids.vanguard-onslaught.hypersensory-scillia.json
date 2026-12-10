@@ -1,0 +1,143 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.vanguard-onslaught.hypersensory-scillia",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Vanguard Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.vanguard-onslaught"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back).",
+      "target": "Up to 2 **VANGUARD INVADER** units of yours up to 8\" from that enemy unit, or a single other **TYRANIDS INFANTRY** unit of yours up to 8\" from it.",
+      "effect": "Each of those units can move up to 6\" with a [normal move](vsdata:core-rule/normal-move).",
+      "restrictions": "No unit in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit can be targeted."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [normal move](vsdata:core-rule/normal-move), [advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** Up to 2 **VANGUARD INVADER** units of yours up to 8\" from that enemy unit, or a single other **TYRANIDS INFANTRY** unit of yours up to 8\" from it.\n\n**Effect:** Each of those units can move up to 6\" with a [normal move](vsdata:core-rule/normal-move).\n\n**Restrictions:** No unit in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit can be targeted.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Vanguard Onslaught",
+          "when": {
+            "phase": "movement",
+            "turn": "opponent",
+            "timing": "just-after",
+            "event": "enemy-unit-ended-move",
+            "moveTypes": [
+              "normal",
+              "advance",
+              "fall-back"
+            ]
+          },
+          "target": {
+            "side": "friendly",
+            "withinInchesOfEnemyUnit": 8,
+            "options": [
+              {
+                "maxCount": 2,
+                "keywordsAll": [
+                  "VANGUARD INVADER"
+                ]
+              },
+              {
+                "count": 1,
+                "other": true,
+                "keywordsAll": [
+                  "TYRANIDS",
+                  "INFANTRY"
+                ],
+                "keywordsNone": [
+                  "VANGUARD INVADER"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "each": true,
+              "move": "normal",
+              "maxInches": 6
+            }
+          ],
+          "restrictions": [
+            {
+              "cannotTarget": "units-within-engagement-range-of-enemies"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

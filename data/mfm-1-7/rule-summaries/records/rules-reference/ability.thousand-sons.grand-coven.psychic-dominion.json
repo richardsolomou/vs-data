@@ -1,0 +1,258 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.grand-coven.psychic-dominion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Grand Coven",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.grand-coven"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase, after an enemy unit selects its targets.",
+      "target": "A **THOUSAND SONS** unit of yours that any of those attacks target.",
+      "effect": "Attacks with [Psychic weapons](vsdata:core-rule/psychic) against the unit get **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)**, and the unit's models get **[Feel No Pain 4+](vsdata:core-ability/feel-no-pain)** against Psychic Attacks, for the rest of the phase."
+    },
+    "summary": "**When:** Any phase, after an enemy unit selects its targets.\n\n**Target:** A **THOUSAND SONS** unit of yours that any of those attacks target.\n\n**Effect:** Attacks with [Psychic weapons](vsdata:core-rule/psychic) against the unit get **[[HAZARDOUS]](vsdata:weapon-ability/hazardous)**, and the unit's models get **[Feel No Pain 4+](vsdata:core-ability/feel-no-pain)** against Psychic Attacks, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "THOUSAND SONS"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 4+",
+              "to": "unit",
+              "named": true,
+              "against": [
+                "psychic-attacks"
+              ]
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "THOUSAND SONS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "psychicFeelNoPain": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "psychicFeelNoPain": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "psychicFeelNoPain": 4
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "hazardous"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-selects-attack-targets",
+            "proximity": "immediate"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "THOUSAND SONS"
+            ],
+            "selection": "target-of-one-or-more-triggering-enemy-attacks"
+          },
+          "effects": [
+            {
+              "kind": "grant-weapon-ability-to-attacks",
+              "subject": "all-attacks-against-selected-unit",
+              "weaponAbilityRequired": "psychic",
+              "ability": "hazardous",
+              "until": "end-of-phase"
+            },
+            {
+              "kind": "grant-defensive-ability",
+              "subject": "all-models-in-selected-unit",
+              "ability": "feel-no-pain",
+              "threshold": 4,
+              "against": "psychic-attacks",
+              "until": "end-of-phase"
+            }
+          ],
+          "type": "epic-deed"
+        }
+      }
+    }
+  }
+}

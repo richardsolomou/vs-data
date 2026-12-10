@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.kroot-hunting-pack.the-grisly-feast",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Kroot Hunting Pack",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.kroot-hunting-pack"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase).",
+      "target": "A **KROOT** unit of yours that has **destroyed** at least one enemy unit in the phase.",
+      "effect": "Each enemy unit up to 6\" from the unit takes a [Battle-shock test](vsdata:core-rule/battle-shock) in [your opponent's following Command phase](vsdata:core-rule/command-phase), with -1 to that test if the enemy unit is **Below Half-strength**. An enemy unit tested this way takes no further Battle-shock test in that phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase).\n\n**Target:** A **KROOT** unit of yours that has **destroyed** at least one enemy unit in the phase.\n\n**Effect:** Each enemy unit up to 6\" from the unit takes a [Battle-shock test](vsdata:core-rule/battle-shock) in [your opponent's following Command phase](vsdata:core-rule/command-phase), with -1 to that test if the enemy unit is **Below Half-strength**. An enemy unit tested this way takes no further Battle-shock test in that phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "KROOT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "detachment": "Kroot Hunting Pack",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "KROOT"
+            ],
+            "destroyedEnemyUnitsThisPhaseAtLeast": 1
+          },
+          "effects": [
+            {
+              "when": "your-opponents-next-command-phase",
+              "subject": "each-enemy-unit-within-range-of-target-unit",
+              "withinInches": 6,
+              "forcedTest": "battle-shock",
+              "modifier": {
+                "operation": "subtract",
+                "amount": 1,
+                "condition": "tested-unit-below-half-strength"
+              }
+            },
+            {
+              "subject": "enemy-units-affected",
+              "exemptFrom": "other-battle-shock-tests-in-that-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

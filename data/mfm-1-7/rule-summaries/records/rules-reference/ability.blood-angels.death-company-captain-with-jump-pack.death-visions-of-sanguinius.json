@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.death-company-captain-with-jump-pack.death-visions-of-sanguinius",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Death Company Captain with Jump Pack",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes fighting, if its attacks **destroyed** this model, you can roll a D6, with +2 to the roll if an enemy **WARLORD** unit was in [Engagement Range](vsdata:core-rule/engagement-range) of this model. That enemy unit then takes:\n\n- 2-3: D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)**\n- 4-5: 3 mortal wounds\n- 6+: D3+3 mortal wounds",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "Fight",
+            "event": "enemy unit fought and its attacks destroyed this model"
+          },
+          "usage": {
+            "optional": true
+          },
+          "roll": {
+            "die": "D6",
+            "add": 2,
+            "condition": "this model was engaged with an enemy WARLORD unit"
+          },
+          "effect": {
+            "target": "the enemy unit that fought",
+            "mortalWoundsByResult": {
+              "2–3": "D3",
+              "4–5": 3,
+              "6+": "D3+3"
+            }
+          }
+        }
+      }
+    }
+  }
+}

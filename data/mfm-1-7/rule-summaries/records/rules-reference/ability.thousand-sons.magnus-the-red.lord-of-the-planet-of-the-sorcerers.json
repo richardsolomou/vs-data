@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.magnus-the-red.lord-of-the-planet-of-the-sorcerers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Magnus the Red",
+    "summary": "In each turn, this model can try up to 2 [Rituals](vsdata:ability/thousand-sons.cabal-of-sorcerers) rather than one. Whenever it attempts a Ritual, its Psychic test result gets +2.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-model",
+          "rule": "Cabal of Sorcerers",
+          "activation": "use-normal-ritual-attempt-window",
+          "limit": {
+            "maximum": 2,
+            "replacesMaximum": 1,
+            "period": "turn",
+            "counterOwner": "source-model",
+            "resetsAt": "start-of-next-turn"
+          },
+          "effect": {
+            "trigger": "each-source-model-ritual-attempt",
+            "recipient": "psychic-test-result",
+            "operation": "add",
+            "amount": 2
+          }
+        }
+      }
+    }
+  }
+}

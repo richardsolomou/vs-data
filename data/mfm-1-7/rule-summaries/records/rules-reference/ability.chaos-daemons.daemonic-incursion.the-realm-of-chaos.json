@@ -1,0 +1,152 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.daemonic-incursion.the-realm-of-chaos",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Daemonic Incursion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.daemonic-incursion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "end-of-turn"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's turn](vsdata:core-rule/player-turns), as it ends.",
+      "target": "A **LEGIONES DAEMONICA** unit of yours, or instead up to 2 **LEGIONES DAEMONICA** units of yours that are all in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos).",
+      "effect": "The unit goes into [Strategic Reserves](vsdata:core-rule/strategic-reserves). During [your next Movement phase](vsdata:core-rule/movement-phase), even in your first turn, it has to make an [ingress move](vsdata:core-rule/ingress-move).",
+      "restrictions": "The Stratagem cannot target a unit in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units."
+    },
+    "summary": "**When:** [Opponent's turn](vsdata:core-rule/player-turns), as it ends.\n\n**Target:** A **LEGIONES DAEMONICA** unit of yours, or instead up to 2 **LEGIONES DAEMONICA** units of yours that are all in [your army's Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos).\n\n**Effect:** The unit goes into [Strategic Reserves](vsdata:core-rule/strategic-reserves). During [your next Movement phase](vsdata:core-rule/movement-phase), even in your first turn, it has to make an [ingress move](vsdata:core-rule/ingress-move).\n\n**Restrictions:** The Stratagem cannot target a unit in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "turn-end"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.the-shadow-of-chaos"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "player-turns"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "opponent"
+              }
+            ],
+            "event": "end-of-opponent-turn"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "alternatives": [
+              {
+                "count": 1,
+                "keywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              },
+              {
+                "count": {
+                  "min": 1,
+                  "max": 2
+                },
+                "keywords": [
+                  "LEGIONES DAEMONICA"
+                ],
+                "region": {
+                  "id": "shadow-of-chaos",
+                  "owner": "your-army",
+                  "relation": "within"
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "transfer-to-strategic-reserves",
+              "recipient": "all-target-units",
+              "duration": {
+                "until": "resolution"
+              }
+            },
+            {
+              "kind": "required-move",
+              "recipient": "all-target-units",
+              "moveType": "ingress",
+              "duration": {
+                "during": "your-next-movement-phase"
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "kind": "exclude-units-within-engagement-range",
+              "owner": "opponent",
+              "recipient": "all-target-units"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

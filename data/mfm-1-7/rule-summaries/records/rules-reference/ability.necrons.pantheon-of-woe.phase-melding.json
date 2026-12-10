@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.pantheon-of-woe.phase-melding",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Necrons Faction Pack: Version 1.3",
+    "page": "12",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=12"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Pantheon of Woe",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.pantheon-of-woe"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit that is unravelling is picked to Fall Back.",
+      "target": "A **NECRONS** unit of yours that is in that enemy unit's [Engagement Range](vsdata:core-rule/engagement-range).",
+      "effect": "As it Falls Back, each model in the enemy unit has to make a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each of those tests for a **[Battle-shocked](vsdata:core-rule/battle-shock)** enemy unit."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit that is unravelling is picked to Fall Back.\n\n**Target:** A **NECRONS** unit of yours that is in that enemy unit's [Engagement Range](vsdata:core-rule/engagement-range).\n\n**Effect:** As it Falls Back, each model in the enemy unit has to make a [Desperate Escape test](vsdata:core-rule/desperate-escape), with -1 to each of those tests for a **[Battle-shocked](vsdata:core-rule/battle-shock)** enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Necrons Faction Pack: Version 1.3",
+        "page": "12",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_necrons-1urphgbmpy-wbhocjbaba.pdf#page=12"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "window": {
+            "phase": "Movement",
+            "turn": "active player is opponent",
+            "event": "Unravelling enemy selected to Fall Back"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywords": "NECRONS",
+            "within": "Engagement Range",
+            "relativeTo": "triggering enemy"
+          },
+          "effect": {
+            "type": "forced test per model",
+            "test": "Desperate Escape",
+            "recipient": "triggering enemy",
+            "condition": "triggering enemy actually Falls Back",
+            "modifier": {
+              "ifState": "Battle-shocked",
+              "amount": -1
+            }
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

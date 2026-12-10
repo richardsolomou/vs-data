@@ -1,0 +1,103 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.mechanised-assault.bold-leadership",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Mechanised Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.mechanised-assault"
+    },
+    "summary": "Bearer: an **INFANTRY OFFICER** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) ends, any [objective marker](vsdata:core-rule/objectives) under your control that is in range of a **TRANSPORT** the bearer's unit is [embarked](vsdata:core-rule/embarking) in, or of the bearer's unit itself, stays under your control until your opponent has control of it as a turn begins or ends, even if none of your models are in range of it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "INFANTRY",
+                  "OFFICER"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "objective marker you control",
+              "actor": "you",
+              "timing": {
+                "phase": "Command",
+                "at": "end",
+                "side": "you"
+              },
+              "condition": {
+                "anyOf": [
+                  "bearer unit within objective range",
+                  "TRANSPORT carrying bearer unit within objective range"
+                ]
+              },
+              "continuesWithoutFriendlyModelsInRange": true,
+              "expires": {
+                "event": "opponent controls that marker",
+                "at": [
+                  "start of any turn",
+                  "end of any turn"
+                ]
+              },
+              "kind": "retain-objective-control"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

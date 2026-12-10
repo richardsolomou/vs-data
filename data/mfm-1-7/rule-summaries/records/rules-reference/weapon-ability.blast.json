@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "weapon-ability",
+  "id": "blast",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "parameterized": true,
+    "summary": "Whenever a **[BLAST]** weapon's [attack dice are gathered](vsdata:core-rule/resolve-attacks), add an extra attack die for each full 5 models the target unit had at [Select Targets](vsdata:core-rule/select-targets).\n\nA **[BLAST X]** weapon adds X extra attack dice for each full 5 such models instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-ability",
+          "printedKeyword": "[BLAST]",
+          "variants": [
+            "[BLAST]",
+            "[BLAST X]"
+          ],
+          "trigger": "each-time-attack-dice-are-gathered-for-the-weapon (04.03 step 2)",
+          "perFive": {
+            "base": {
+              "addDice": 1
+            },
+            "variant": {
+              "form": "[BLAST X]",
+              "addDice": "X",
+              "replacesBase": true
+            }
+          },
+          "countedAt": {
+            "step": "Select Targets (04.02)",
+            "what": "models-in-the-target-unit"
+          },
+          "rounding": "down",
+          "limits": {
+            "minimumModels": null,
+            "cap": null
+          },
+          "workedExample": {
+            "present": true,
+            "summarised": false
+          },
+          "engagementInAbility": null,
+          "engagementElsewhere": [
+            {
+              "source": "10.06 (MONSTER/VEHICLE item) and FAQ p88",
+              "scope": "MONSTER or VEHICLE models using Close-Quarters Shooting",
+              "rule": "[BLAST] attacks cannot target a unit engaged with the firing unit",
+              "status": "printed-rule-and-faq"
+            },
+            {
+              "source": "FAQ p88 and p63 diagram caption",
+              "scope": "any unit shooting an engaged MONSTER or VEHICLE unit",
+              "rule": "[BLAST] weapons cannot target that unit",
+              "status": "printed-faq",
+              "printedRuleText": false
+            }
+          ],
+          "binding": {
+            "sibling": "24.05"
+          }
+        }
+      }
+    }
+  }
+}

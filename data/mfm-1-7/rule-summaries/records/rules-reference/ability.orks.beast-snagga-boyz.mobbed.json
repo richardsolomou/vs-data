@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.beast-snagga-boyz.mobbed",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Beast Snagga Boyz",
+    "summary": "Whenever this unit finishes a [Charge move](vsdata:core-rule/charge-move), every enemy **MONSTER** or **VEHICLE** unit in [Engagement Range](vsdata:core-rule/engagement-range) of it takes a [Battle-shock roll](vsdata:core-rule/battle-shock), and that roll gets -1, or -2 instead if 13+ models are in this unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "trigger": "this unit ends a Charge move",
+            "select": {
+              "side": "enemy",
+              "keywordsAny": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "engagedWith": "this unit"
+            },
+            "forcedRoll": "battle-shock",
+            "modifier": {
+              "operation": "subtract",
+              "amount": 1
+            },
+            "alternative": {
+              "thisUnitModelsAtLeast": 13,
+              "modifier": {
+                "operation": "subtract",
+                "amount": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

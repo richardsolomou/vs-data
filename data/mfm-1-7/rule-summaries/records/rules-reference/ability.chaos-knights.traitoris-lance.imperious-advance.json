@@ -1,0 +1,183 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.traitoris-lance.imperious-advance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Traitoris Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.traitoris-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "Up to 2 **WAR DOG** units of yours, or a **TITANIC CHAOS KNIGHTS** unit of yours.",
+      "effect": "Whenever any model of those units makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)**, **[fall-back move](vsdata:core-rule/fall-back)** or **[charge move](vsdata:core-rule/charge-move)**, the model can pass over models and terrain features, for the rest of the phase. While doing so, it can cross the [Engagement Range](vsdata:core-rule/engagement-range) of those models, but it must end the move outside it unless the move is a charge move, and it passes any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically. **[Super-heavy Walker](vsdata:core-ability/super-heavy-walker)** does not apply while this Stratagem is in use."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** Up to 2 **WAR DOG** units of yours, or a **TITANIC CHAOS KNIGHTS** unit of yours.\n\n**Effect:** Whenever any model of those units makes a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)**, **[fall-back move](vsdata:core-rule/fall-back)** or **[charge move](vsdata:core-rule/charge-move)**, the model can pass over models and terrain features, for the rest of the phase. While doing so, it can cross the [Engagement Range](vsdata:core-rule/engagement-range) of those models, but it must end the move outside it unless the move is a charge move, and it passes any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically. **[Super-heavy Walker](vsdata:core-ability/super-heavy-walker)** does not apply while this Stratagem is in use.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Traitoris Lance",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              },
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "options": [
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "CHAOS KNIGHTS",
+                  "TITANIC"
+                ]
+              },
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "minCount": 1,
+                "maxCount": 2,
+                "allKeywords": [
+                  "WAR DOG"
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "allow-move-through",
+              "recipient": "models-in-chosen-units",
+              "obstacles": [
+                "models",
+                "terrain-features"
+              ],
+              "moveTypes": [
+                "normal",
+                "advance",
+                "fall-back",
+                "charge"
+              ],
+              "duration": "through-phase-end"
+            },
+            {
+              "action": "allow-travel-within-engagement-range",
+              "recipient": "models-in-chosen-units",
+              "mayEndWithinOnlyOn": "charge"
+            },
+            {
+              "action": "automatically-pass-desperate-escape-test",
+              "recipient": "models-in-chosen-units",
+              "ifRequired": true
+            },
+            {
+              "action": "suspend-ability-for-stratagem-use",
+              "ability": "super-heavy-walker"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "super-heavy-walker"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.virulent-vectorium.leechspore-eruption",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Virulent Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.virulent-vectorium"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **DEATH GUARD** model of yours that has lost any wounds.",
+      "effect": "Pick an enemy unit up to 3\" from the model, and roll a D6 for every wound the model has lost. For every 5+, the enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds), up to 6, and the model regains a lost wound, up to 6."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **DEATH GUARD** model of yours that has lost any wounds.\n\n**Effect:** Pick an enemy unit up to 3\" from the model, and roll a D6 for every wound the model has lost. For every 5+, the enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds), up to 6, and the model regains a lost wound, up to 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "DEATH GUARD"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "turn": "your",
+            "phases": [
+              "command"
+            ],
+            "event": "phase-window"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "DEATH GUARD"
+            ],
+            "subject": "model",
+            "hasLostWounds": true,
+            "additional": {
+              "owner": "enemy",
+              "subject": "unit",
+              "count": 1,
+              "rangeInches": 3,
+              "from": "selected-model"
+            }
+          },
+          "effects": [
+            {
+              "kind": "mortal-wounds",
+              "subject": "selected-enemy-unit",
+              "roll": {
+                "dice": "D6",
+                "minimum": 5,
+                "comparison": "at-least"
+              },
+              "diceCount": "selected-model-lost-wounds",
+              "amountPerSuccess": 1,
+              "maximum": 6
+            },
+            {
+              "kind": "regain-lost-wounds",
+              "subject": "selected-model",
+              "amountPerMortalWoundInflicted": 1,
+              "maximum": 6
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.houndpack-lance.vox-howl",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Houndpack Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.houndpack-lance"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Either player's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.",
+      "target": "A **WAR DOG CHARACTER** unit of yours.",
+      "effect": "Every enemy unit up to 6\" from the unit takes a [Battle-shock test](vsdata:core-rule/battle-shock). Every **[battle-shocked](vsdata:core-rule/battle-shock)** **WAR DOG** unit of yours up to 6\" from the unit takes a [Leadership test](vsdata:core-rule/leadership-rolls), and stops being battle-shocked if it passes.",
+      "restrictions": "Once per turn."
+    },
+    "summary": "**When:** [Either player's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.\n\n**Target:** A **WAR DOG CHARACTER** unit of yours.\n\n**Effect:** Every enemy unit up to 6\" from the unit takes a [Battle-shock test](vsdata:core-rule/battle-shock). Every **[battle-shocked](vsdata:core-rule/battle-shock)** **WAR DOG** unit of yours up to 6\" from the unit takes a [Leadership test](vsdata:core-rule/leadership-rolls), and stops being battle-shocked if it passes.\n\n**Restrictions:** Once per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "turn",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WAR DOG",
+              "CHARACTER"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "any"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Feeds mortal wounds or Leadership-driven combat effects through an army rule, which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "either"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "phase-start"
+          },
+          "target": [
+            {
+              "owner": "your-army",
+              "entity": "unit",
+              "count": 1,
+              "keywordsAllOf": [
+                "WAR DOG",
+                "CHARACTER"
+              ],
+              "bind": "selected-unit"
+            }
+          ],
+          "effects": [
+            {
+              "action": "test",
+              "test": "battle-shock",
+              "required": true,
+              "entity": "unit",
+              "recipient": {
+                "side": "enemy",
+                "count": "each",
+                "range": {
+                  "amount": 6,
+                  "unit": "inch",
+                  "fromEntity": "selected-unit",
+                  "comparator": "at-most"
+                }
+              }
+            },
+            {
+              "action": "test",
+              "test": "leadership",
+              "required": true,
+              "entity": "unit",
+              "recipient": {
+                "side": "friendly",
+                "count": "each",
+                "requiredKeyword": "WAR DOG",
+                "battleShocked": true,
+                "range": {
+                  "amount": 6,
+                  "unit": "inch",
+                  "fromEntity": "selected-unit",
+                  "comparator": "at-most"
+                }
+              },
+              "onSuccess": {
+                "action": "clear-battle-shock",
+                "recipient": "same-tested-unit"
+              }
+            }
+          ],
+          "restrictions": [
+            {
+              "action": "activate-stratagem",
+              "maxUses": 1,
+              "per": "turn"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

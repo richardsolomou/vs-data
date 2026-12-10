@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.warpstrike-champions.warp-portals",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Warpstrike Champions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.warpstrike-champions"
+    },
+    "summary": "As your opponent's turn ends, you can pick **HERETIC ASTARTES TERMINATOR**, **OBLITERATORS** and **MUTILATORS** units of yours that are not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit, as many as the battle size allows:\n\n- **Incursion**: a unit\n- **Strike Force**: 2 units at most\n- **Onslaught**: 3 units at most\n\nThen take the picked units off the battlefield and put them into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-end",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Warpstrike Champions",
+          "when": {
+            "turn": "opponent",
+            "timing": "end-of-turn"
+          },
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "keywordsAny": [
+              [
+                "HERETIC ASTARTES",
+                "TERMINATOR"
+              ],
+              [
+                "OBLITERATORS"
+              ],
+              [
+                "MUTILATORS"
+              ]
+            ],
+            "notInEngagementRange": true,
+            "maxByBattleSize": {
+              "Incursion": 1,
+              "Strike Force": 2,
+              "Onslaught": 3
+            }
+          },
+          "effect": "remove-from-battlefield-and-place-in-strategic-reserves"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

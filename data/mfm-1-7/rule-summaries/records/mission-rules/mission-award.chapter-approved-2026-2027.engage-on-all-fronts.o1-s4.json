@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-award",
+  "id": "chapter-approved-2026-2027.engage-on-all-fronts.o1-s4",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "card": "secondary",
+    "vp": 5,
+    "summary": "**Presence** in 4 table quarters: each wholly contains a friendly unit (not **[AIRCRAFT](vsdata:core-rule/aircraft)** or **[battle-shocked](vsdata:core-rule/battle-shock)**) more than 6\" from the battlefield centre.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "award": {
+          "count": "once",
+          "scoring": "tactical",
+          "cumulative": false,
+          "mutuallyExclusive": true
+        },
+        "detail": {
+          "actor": "mission-player",
+          "windows": [
+            {
+              "at": "turn-end",
+              "turn": "own"
+            }
+          ],
+          "mode": "tactical",
+          "count": "once",
+          "exclusiveGroup": "267a3312-851b-4d77-bd1f-7408721bb1f3:tactical",
+          "exclusivePolicy": "highest-qualifying-award-once",
+          "criterion": {
+            "type": "engagement-fronts",
+            "parameters": {
+              "count": {
+                "min": 4
+              },
+              "subject": "table-quarter-with-card-defined-presence",
+              "presenceDefinition": {
+                "term": "presence",
+                "recipient": "acting-player",
+                "scope": "per-table-quarter",
+                "selector": {
+                  "kind": "unit",
+                  "side": "friendly",
+                  "minimum": 1,
+                  "exclude": [
+                    "AIRCRAFT",
+                    "battle‑shocked"
+                  ],
+                  "position": [
+                    {
+                      "relation": "wholly-within",
+                      "area": "evaluated-table-quarter"
+                    },
+                    {
+                      "relation": "not-within",
+                      "inches": 6,
+                      "of": "battlefield-centre"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "packScoringLimits": {
+            "perRound": 15,
+            "perBattle": 45
+          }
+        }
+      }
+    }
+  }
+}

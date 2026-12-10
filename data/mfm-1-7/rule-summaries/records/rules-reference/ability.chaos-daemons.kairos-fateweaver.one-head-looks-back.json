@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.kairos-fateweaver.one-head-looks-back",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kairos Fateweaver",
+    "summary": "Once per turn, as your opponent uses a [Stratagem](vsdata:core-rule/stratagems) on a unit of theirs up to 12\" from this model, you can make that use cost 1CP more.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "this-model",
+          "usage": {
+            "limit": 1,
+            "period": "turn",
+            "turnOwner": "either"
+          },
+          "trigger": {
+            "event": "target-unit-with-stratagem",
+            "actor": "opponent"
+          },
+          "target": {
+            "origin": "this-model",
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 12,
+            "side": "any",
+            "scope": "unit"
+          },
+          "optional": true,
+          "effect": {
+            "quantity": 1,
+            "stratagem": "triggering-stratagem",
+            "scope": "triggering-use",
+            "kind": "increase-stratagem-cp-cost"
+          }
+        }
+      }
+    }
+  }
+}

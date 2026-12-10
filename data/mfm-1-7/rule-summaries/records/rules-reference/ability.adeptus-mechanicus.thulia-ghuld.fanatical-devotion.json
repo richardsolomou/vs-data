@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.thulia-ghuld.fanatical-devotion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Thulia Ghuld",
+    "summary": "You can pick a **SKITARII** or **THULIA GHULD** unit of yours up to 6\" from this model. That unit can still declare a charge and shoot after making an [advance move](vsdata:core-rule/advance-move) in a turn, until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "optionOf": "Rod of the War Forge",
+            "optional": true,
+            "select": {
+              "side": "friendly",
+              "count": 1,
+              "keywordsAny": [
+                "SKITARII",
+                "THULIA GHULD"
+              ],
+              "withinInches": 6,
+              "of": "this-model"
+            },
+            "effect": {
+              "eligibleToShoot": true,
+              "eligibleToDeclareCharge": true,
+              "inTurnItAdvanced": true
+            },
+            "duration": "until-start-of-next-own-command-phase"
+          }
+        }
+      }
+    }
+  }
+}

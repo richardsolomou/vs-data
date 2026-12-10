@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.retaliation-cadre.internal-grenade-racks",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Retaliation Cadre",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.retaliation-cadre"
+    },
+    "summary": "Bearer: a **T'AU EMPIRE BATTLESUIT** model.\n\nThe bearer gets the **GRENADES** keyword. Whenever the bearer finishes a [Normal move](vsdata:core-rule/normal-move), pick up to one enemy unit it passed over in that move and roll 6D6: that unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "BATTLESUIT"
+                ],
+                "factionKeywords": [
+                  "T’AU EMPIRE"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "GRENADES",
+              "to": "bearer",
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Retaliation Cadre",
+          "effects": [
+            {
+              "kind": "grant-keyword",
+              "keyword": "GRENADES",
+              "recipient": "bearer"
+            },
+            {
+              "kind": "roll-dice",
+              "trigger": "bearer-ends-normal-move",
+              "optional": true,
+              "on": {
+                "side": "enemy",
+                "count": 1,
+                "condition": "moved-over-during-that-move"
+              },
+              "dice": 6,
+              "roll": "D6",
+              "success": "4+",
+              "perSuccess": {
+                "mortalWounds": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

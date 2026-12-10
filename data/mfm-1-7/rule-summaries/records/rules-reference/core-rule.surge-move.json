@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "surge-move",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "21. Flying and Surging",
+    "ruleNumber": "21.02",
+    "order": 242,
+    "anchor": "21.02",
+    "summary": "A unit can make this move only when a rule triggers it, and that rule sets the maximum distance. The unit must be:\n\n- **Unengaged**\n- not **Battle-shocked**\n- yet to move this phase\n\nIt follows [Moving](vsdata:core-rule/moving), with the closest enemy unit as its target. Each model must, if it can, end **Engaged** with that target; any that cannot ends as close to it as possible. The unit cannot end Engaged with any other enemy unit, and makes no further move this phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "maximumDistance": "set by the triggering rule",
+          "eligible": {
+            "triggeredByRule": true,
+            "notBattleShocked": true,
+            "unengaged": true,
+            "notMovedThisPhase": true
+          },
+          "surgeTarget": "closest enemy unit",
+          "whileMoving": {
+            "finishEngagedWithSurgeTargetIfPossible": true,
+            "otherwiseFinishAsCloseAsPossible": true
+          },
+          "movementRules": {
+            "reference": "03.00"
+          },
+          "afterMoving": {
+            "cannotBeEngagedWithOtherEnemyUnits": true,
+            "cannotMoveAgainThisPhase": true
+          }
+        }
+      }
+    }
+  }
+}

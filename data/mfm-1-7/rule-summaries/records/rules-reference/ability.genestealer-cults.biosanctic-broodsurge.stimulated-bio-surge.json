@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.biosanctic-broodsurge.stimulated-bio-surge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Biosanctic Broodsurge",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.biosanctic-broodsurge"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "An **ABERRANTS**, **BIOPHAGUS** or **PURESTRAIN GENESTEALERS** unit of yours that has not yet **declared a charge** in the phase.",
+      "effect": "The unit gets +2 to its [Charge rolls](vsdata:core-rule/charge-step)."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** An **ABERRANTS**, **BIOPHAGUS** or **PURESTRAIN GENESTEALERS** unit of yours that has not yet **declared a charge** in the phase.\n\n**Effect:** The unit gets +2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ABERRANTS"
+                ]
+              },
+              {
+                "keywords": [
+                  "BIOPHAGUS"
+                ]
+              },
+              {
+                "keywords": [
+                  "PURESTRAIN GENESTEALERS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Biosanctic Broodsurge",
+          "when": {
+            "phase": "charge",
+            "turn": "own"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "ABERRANTS",
+              "BIOPHAGUS",
+              "PURESTRAIN GENESTEALERS"
+            ],
+            "notYet": "declared-charge"
+          },
+          "effects": [
+            {
+              "roll": "charge",
+              "modifier": 2,
+              "duration": "end-of-phase",
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: no stated duration, so it lasts for the phase it was applied in"
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

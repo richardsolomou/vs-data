@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.army-of-faith.litanies-of-faith",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Army of Faith",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.army-of-faith"
+    },
+    "summary": "Bearer: a **CANONESS** or **PALATINE** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, if the bearer is still on the battlefield, it takes a [Leadership test](vsdata:core-rule/leadership-rolls). If it passes, you get a Miracle die.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "CANONESS"
+                ]
+              },
+              {
+                "keywords": [
+                  "PALATINE"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Army of Faith",
+          "effects": [
+            {
+              "kind": "leadership-test-for-miracle-dice",
+              "timing": "start-of-own-command-phase",
+              "condition": "bearer-on-battlefield",
+              "onPass": {
+                "gainMiracleDice": 1
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

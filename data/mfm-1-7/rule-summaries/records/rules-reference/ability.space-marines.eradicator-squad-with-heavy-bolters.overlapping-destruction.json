@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.eradicator-squad-with-heavy-bolters.overlapping-destruction",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Eradicator Squad with heavy bolters",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), this unit can pick an enemy unit. Its Heavy Bolter weapons get **[[BLAST 1]](vsdata:weapon-ability/blast)** against that unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Eradicator Squad with heavy bolters",
+          "window": {
+            "phase": "shooting",
+            "turn": "own"
+          },
+          "optional": true,
+          "select": {
+            "side": "enemy",
+            "count": 1
+          },
+          "effects": [
+            {
+              "kind": "grant-weapon-ability",
+              "weapons": "Heavy Bolter",
+              "ability": "BLAST",
+              "value": 1,
+              "condition": "attack targets the selected unit",
+              "expires": "end-of-phase",
+              "durationBasis": "core 01.02.02 persisting rules effects"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "blast"
+          }
+        ]
+      }
+    }
+  }
+}

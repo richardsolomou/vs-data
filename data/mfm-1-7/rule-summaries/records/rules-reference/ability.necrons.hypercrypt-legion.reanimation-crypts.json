@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.hypercrypt-legion.reanimation-crypts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hypercrypt Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.hypercrypt-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "Your **NECRONS WARLORD**.",
+      "effect": "Every **NECRONS** unit of yours that is in Reserves has its [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols) activate."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** Your **NECRONS WARLORD**.\n\n**Effect:** Every **NECRONS** unit of yours that is in Reserves has its [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols) activate.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "unresolved": "not typed yet; see the summary"
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hypercrypt Legion",
+          "when": [
+            {
+              "phase": "command",
+              "turn": "own"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "NECRONS",
+              "WARLORD"
+            ],
+            "entity": "your-warlord"
+          },
+          "effects": [
+            {
+              "kind": "activate-rule",
+              "rule": "Reanimation Protocols",
+              "recipients": "each-friendly-necrons-unit-in-reserves"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

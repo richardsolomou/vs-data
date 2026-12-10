@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.nightmare-hunt.terrorglut-parasite",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Nightmare Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.nightmare-hunt"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model.\n\nAs [either player's Fight phase](vsdata:core-rule/fight-phase) begins, each enemy unit the bearer is in [Engagement Range](vsdata:core-rule/engagement-range) of has to make a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to the result.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Nightmare Hunt",
+          "effects": [
+            {
+              "when": {
+                "phase": "fight",
+                "turn": "either",
+                "timing": "start-of-phase"
+              },
+              "affects": "enemy-units-within-engagement-range-of-bearer",
+              "forcedTest": "Battle-shock",
+              "testModifier": -1
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

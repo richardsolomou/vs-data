@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.deceptors.detonator",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Deceptors",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.deceptors"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "Any phase, after an enemy model that has [Deadly Demise](vsdata:core-ability/deadly-demise) (not a **TITANIC** model) is **destroyed**.",
+      "target": "A **HERETIC ASTARTES CHARACTER** unit of yours that was up to 18\" from that enemy model as it was destroyed.",
+      "effect": "Your opponent makes no roll to see whether that model's Deadly Demise inflicts mortal wounds: they are inflicted automatically. If the number of mortal wounds is random, your opponent rolls for it as normal."
+    },
+    "summary": "**When:** Any phase, after an enemy model that has [Deadly Demise](vsdata:core-ability/deadly-demise) (not a **TITANIC** model) is **destroyed**.\n\n**Target:** A **HERETIC ASTARTES CHARACTER** unit of yours that was up to 18\" from that enemy model as it was destroyed.\n\n**Effect:** Your opponent makes no roll to see whether that model's Deadly Demise inflicts mortal wounds: they are inflicted automatically. If the number of mortal wounds is random, your opponent rolls for it as normal.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Deceptors",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-deadly-demise-model-destroyed"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "CHARACTER"
+            ],
+            "withinInchesOfDestroyedModel": 18
+          },
+          "effects": [
+            {
+              "deadlyDemise": {
+                "triggerRollSkipped": true,
+                "mortalWoundsAutomatic": true,
+                "randomAmountStillRolled": true
+              },
+              "triggerExcludes": [
+                "TITANIC"
+              ]
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          }
+        ]
+      }
+    }
+  }
+}

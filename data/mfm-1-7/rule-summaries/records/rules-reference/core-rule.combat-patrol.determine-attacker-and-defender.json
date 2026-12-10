@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "combat-patrol.determine-attacker-and-defender",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Combat Patrol",
+    "section": "01. Combat Patrol Mission Sequence",
+    "ruleNumber": "01.04",
+    "order": 5,
+    "anchor": "01.04",
+    "summary": "Use the [deployment map](vsdata:core-rule/combat-patrol.determine-deployment) to agree how its attacker and defender edges line up with the physical table. Then roll off. Whoever wins assigns both roles.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "procedure": "assign-sides",
+          "edgeAlignment": {
+            "timing": "before-roll-off",
+            "method": "mutual-agreement",
+            "source": "combat-patrol-deployment-map",
+            "edges": [
+              "attacker",
+              "defender"
+            ]
+          },
+          "selection": {
+            "method": "roll-off",
+            "chooser": "winner",
+            "assigns": [
+              "attacker",
+              "defender"
+            ]
+          },
+          "references": [
+            {
+              "target": {
+                "kind": "core-section",
+                "id": "b1db320f-05bc-4da4-a00f-d8ea63f7a621.ab94caf8-9271-4d52-a8b2-1f4073c694c2"
+              },
+              "relationship": "deployment selection in the Combat Patrol sequence"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

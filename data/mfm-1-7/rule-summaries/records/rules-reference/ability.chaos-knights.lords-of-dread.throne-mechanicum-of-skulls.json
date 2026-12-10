@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.throne-mechanicum-of-skulls",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "summary": "Bearer: a **CHAOS KNIGHTS** model.\n\nThe bearer's unit can re-roll its [Charge rolls](vsdata:core-rule/charge-step).\n\nOnce per battle, during [your Charge phase](vsdata:core-rule/charge-phase), you can activate this Enhancement for the bearer. Its unit can then still declare a charge after Advancing in the turn, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "CHAOS KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Lords of Dread",
+          "effects": [
+            {
+              "kind": "re-roll",
+              "roll": "charge",
+              "optional": true
+            },
+            {
+              "kind": "charge-after-advance",
+              "usage": "once-per-battle",
+              "phase": "charge",
+              "turn": "own",
+              "duration": "end-of-phase"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.hand-of-the-archon.archons-retinue",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Hand of the Archon",
+    "summary": "If a Leader unit is attached to this unit during [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations), that Leader unit gets [Scouts 7\"](vsdata:core-ability/scouts).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Scouts 7\"",
+              "to": "leader",
+              "named": true,
+              "whileAttached": true
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "step": "declare-battle-formations",
+            "condition": "leader-unit-attached",
+            "effects": [
+              {
+                "grantAbility": {
+                  "ability": "Scouts",
+                  "inches": 7
+                },
+                "to": "attached-leader-unit"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
+  }
+}

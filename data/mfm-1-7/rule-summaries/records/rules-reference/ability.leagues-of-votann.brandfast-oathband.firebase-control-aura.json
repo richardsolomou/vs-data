@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.brandfast-oathband.firebase-control-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Brandfast Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.brandfast-oathband"
+    },
+    "summary": "**Aura (6\")**: ranged weapons of models in your **LEAGUES OF VOTANN INFANTRY** units wholly within 6\" of the model get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Firebase Control",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "LEAGUES OF VOTANN TRANSPORT"
+              ]
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The aura needs the unit wholly within its range, which the reading's distance condition leaves out; withheld until the format has a wholly-within kind."
+        },
+        "detail": {
+          "kind": "detachment-rule-part",
+          "detachment": "Brandfast Oathband",
+          "partOf": "Mobile Sensor Relays",
+          "aura": true,
+          "select": {
+            "side": "friendly",
+            "keywordsAll": [
+              "LEAGUES OF VOTANN",
+              "INFANTRY"
+            ],
+            "whollyWithinInches": 6,
+            "of": "this TRANSPORT"
+          },
+          "effect": {
+            "weapons": "ranged",
+            "weaponAbilities": [
+              {
+                "name": "SUSTAINED HITS",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ]
+      }
+    }
+  }
+}

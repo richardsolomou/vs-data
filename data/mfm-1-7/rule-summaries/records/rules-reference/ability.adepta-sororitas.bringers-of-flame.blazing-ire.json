@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.bringers-of-flame.blazing-ire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bringers of Flame",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.bringers-of-flame"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.",
+      "target": "An **ADEPTA SORORITAS TRANSPORT** unit of yours that was a target of any of that enemy unit's attacks.",
+      "effect": "A unit [embarked](vsdata:core-rule/embarking) in the **TRANSPORT** can [disembark](vsdata:core-rule/disembarking) under the rules of [your Movement phase](vsdata:core-rule/movement-phase), then shoot under the rules of [your Shooting phase](vsdata:core-rule/shooting-phase). Its only possible target is that enemy unit, and only if that unit is a valid target for it."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting.\n\n**Target:** An **ADEPTA SORORITAS TRANSPORT** unit of yours that was a target of any of that enemy unit's attacks.\n\n**Effect:** A unit [embarked](vsdata:core-rule/embarking) in the **TRANSPORT** can [disembark](vsdata:core-rule/disembarking) under the rules of [your Movement phase](vsdata:core-rule/movement-phase), then shoot under the rules of [your Shooting phase](vsdata:core-rule/shooting-phase). Its only possible target is that enemy unit, and only if that unit is a valid target for it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-shot"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS",
+              "TRANSPORT"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Shoots in reaction at the enemy unit that triggered it, a target lock the format can't state; withheld."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "shooting"
+            ],
+            "event": "enemy-unit-finished-shooting"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "ADEPTA SORORITAS TRANSPORT"
+            ],
+            "targetedBy": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "disembark",
+              "subject": "one-unit-embarked-in-target",
+              "optional": true,
+              "asIf": "your-movement-phase"
+            },
+            {
+              "kind": "shoot",
+              "subject": "unit-disembarked-by-this-effect",
+              "optional": true,
+              "requiresEligibility": true,
+              "asIf": "your-shooting-phase",
+              "onlyTarget": "triggering-unit"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "disembarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

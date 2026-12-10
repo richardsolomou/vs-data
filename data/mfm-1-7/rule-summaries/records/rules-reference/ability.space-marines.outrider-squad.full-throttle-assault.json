@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.outrider-squad.full-throttle-assault",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Outrider Squad",
+    "summary": "In any turn in which this unit completes a **[charge move](vsdata:core-rule/charge-move)**, its:\n\n- Thunder Hammer weapons get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** and +1 to [Hit](vsdata:core-rule/hit-rolls)\n- other melee weapons get **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)** and +1 D",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "combat": {
+          "unresolved": "The rule gives the weapons other than one it names a bonus, which no field excluding a weapon holds."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "actor": "datasheet-unit",
+          "condition": {
+            "unitChargedThisTurn": true
+          },
+          "effects": [
+            {
+              "weapon": "Thunder Hammer",
+              "roll": "Hit",
+              "modifier": 1
+            },
+            {
+              "weapons": "other melee",
+              "stat": "Damage",
+              "modifier": 1
+            },
+            {
+              "weapons": "all melee",
+              "grant": "Sustained Hits 1",
+              "additionalHits": 1
+            }
+          ],
+          "weaponProfiles": [
+            "Thunder Hammer"
+          ]
+        }
+      }
+    }
+  }
+}

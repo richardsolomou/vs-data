@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.raider.masters-of-the-shadowed-sky",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Raider",
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, if this model is in range of one of your controlled [objective markers](vsdata:core-rule/objectives) and has at least one **KABALITE WARRIORS** unit aboard, you keep control of that marker until a phase ends with your opponent ahead of you in [Level of Control](vsdata:core-rule/level-of-control) over it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-model",
+          "actor": "controlling-player",
+          "trigger": {
+            "phase": "command",
+            "turn": "own",
+            "timing": "end"
+          },
+          "condition": {
+            "embarkedUnits": {
+              "minCount": 1,
+              "requiredKeyword": "KABALITE WARRIORS"
+            }
+          },
+          "subject": {
+            "entity": "objective-marker",
+            "proximity": "model-within-objective-range",
+            "controller": "actor"
+          },
+          "effect": {
+            "endsWhen": {
+              "timing": "end-of-phase",
+              "otherPlayerControl": "strictly-greater"
+            },
+            "kind": "retain-objective-control"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

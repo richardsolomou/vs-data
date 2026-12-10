@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "visibility",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "06. Other Concepts",
+    "ruleNumber": "06.01",
+    "order": 109,
+    "anchor": "06.01",
+    "summary": "Visibility uses **line of sight**: a straight, imaginary line 1 mm wide between any point on the observing model and any point on the observed one, ignoring other models in the 2 models' units. Terrain adds further visibility rules (13.07).\n\n- A model is **visible** if line of sight reaches any part of it.\n- It is **fully visible** if line of sight reaches every part of it facing the observer.\n- A unit is visible if 1 or more of its models are visible.\n- It is fully visible if all its models are, seeing through the unit's other models.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "visibility",
+          "lineOfSight": {
+            "shape": "straight",
+            "widthMm": 1,
+            "endpoints": "any-part-of-each-model",
+            "ignoreOtherModelsIn": [
+              "observer-unit",
+              "observed-unit"
+            ],
+            "subjectToTerrainVisibility": true
+          },
+          "modelVisible": "any-part-visible",
+          "modelFullyVisible": "every-part-facing-observer-visible",
+          "unitVisible": "one-or-more-visible-models",
+          "unitFullyVisible": {
+            "allModelsFullyVisible": true,
+            "lookThroughOtherMembers": true
+          }
+        }
+      }
+    }
+  }
+}

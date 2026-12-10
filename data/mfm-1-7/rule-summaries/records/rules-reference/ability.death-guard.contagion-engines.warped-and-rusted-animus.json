@@ -1,0 +1,273 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.contagion-engines.warped-and-rusted-animus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Contagion Engines",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.contagion-engines"
+    },
+    "summary": "Your **FOETID BLOAT-DRONE** units, **FOETID BLOAT-DRONE WITH HEAVY BLIGHT LAUNCHER** units, **HELBRUTE** units and **MYPHITIC BLIGHT-HAULER** units get the **CONTAGION ENGINE** keyword.\n\nRanged attacks by your **CONTAGION ENGINE** units get **[[ASSAULT]](vsdata:weapon-ability/assault)**.\n\nCarrying the **ENGINES** tag, this **detachment** cannot be taken alongside any other **ENGINES** **detachment**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "weaponAbilities": [
+          {
+            "ability": "ASSAULT",
+            "attacks": [
+              "ranged"
+            ],
+            "to": "army",
+            "keywords": [
+              "CONTAGION ENGINES",
+              "FOETID BLOAT-DRONE",
+              "FOETID BLOAT-DRONE WITH HEAVY BLIGHT LAUNCHER",
+              "HELBRUTE",
+              "MYPHITIC BLIGHT-HAULER"
+            ]
+          }
+        ],
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "CONTAGION ENGINES"
+                ],
+                [
+                  "FOETID BLOAT-DRONE"
+                ],
+                [
+                  "FOETID BLOAT-DRONE WITH HEAVY BLIGHT LAUNCHER"
+                ],
+                [
+                  "HELBRUTE"
+                ],
+                [
+                  "MYPHITIC BLIGHT-HAULER"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 1
+              },
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CONTAGION ENGINES",
+                          "FOETID BLOAT-DRONE",
+                          "FOETID BLOAT-DRONE WITH HEAVY BLIGHT LAUNCHER",
+                          "HELBRUTE",
+                          "MYPHITIC BLIGHT-HAULER"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "CONTAGION ENGINES"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "FOETID BLOAT-DRONE"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "FOETID BLOAT-DRONE WITH HEAVY BLIGHT LAUNCHER"
+                },
+                "yes": 5,
+                "no": 6
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "HELBRUTE"
+                },
+                "yes": 7,
+                "no": 8
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "MYPHITIC BLIGHT-HAULER"
+                },
+                "yes": 9,
+                "no": 10
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "kind": "detachment-rule",
+          "detachment": "Contagion Engines",
+          "effects": [
+            {
+              "type": "keyword-grant",
+              "keyword": "CONTAGION ENGINE",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAny": [
+                  "FOETID BLOAT-DRONE",
+                  "FOETID BLOAT-DRONE WITH HEAVY BLIGHT LAUNCHER",
+                  "HELBRUTE",
+                  "MYPHITIC BLIGHT-HAULER"
+                ]
+              }
+            },
+            {
+              "type": "grant-weapon-ability",
+              "ability": "ASSAULT",
+              "attackType": "ranged",
+              "recipients": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "CONTAGION ENGINE"
+                ]
+              }
+            }
+          ],
+          "composition": {
+            "tag": "ENGINES",
+            "cannotBeTakenWithOtherDetachmentsTagged": "ENGINES"
+          }
+        }
+      }
+    }
+  }
+}

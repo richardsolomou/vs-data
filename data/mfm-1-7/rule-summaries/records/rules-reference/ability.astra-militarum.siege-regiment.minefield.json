@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.siege-regiment.minefield",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Siege Regiment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.siege-regiment"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "A **PLATOON** unit of yours.",
+      "effect": "Whenever a [Charge move](vsdata:core-rule/charge-move) by an enemy unit ends in [Engagement Range](vsdata:core-rule/engagement-range) of the unit, roll a D6 per model of the charging unit, for the rest of the phase. The charging unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 5+, up to 6 mortal wounds in all."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** A **PLATOON** unit of yours.\n\n**Effect:** Whenever a [Charge move](vsdata:core-rule/charge-move) by an enemy unit ends in [Engagement Range](vsdata:core-rule/engagement-range) of the unit, roll a D6 per model of the charging unit, for the rest of the phase. The charging unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 5+, up to 6 mortal wounds in all.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PLATOON"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Siege Regiment",
+          "when": {
+            "turn": "opponent",
+            "phase": "charge",
+            "point": "start"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "PLATOON"
+            ]
+          },
+          "effects": [
+            {
+              "duration": "end-of-phase",
+              "trigger": "enemy-unit-ends-charge-move-within-engagement-range-of-your-unit",
+              "roll": {
+                "dice": "D6",
+                "perModelInEnemyUnit": true,
+                "successOn": "5+"
+              },
+              "perSuccess": {
+                "mortalWounds": 1
+              },
+              "maxMortalWounds": 6
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.awakened-dynasty.protocol-of-the-undying-legions",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Awakened Dynasty",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.awakened-dynasty"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes attacking.",
+      "target": "A **NECRONS** unit of yours that had a model **destroyed** by that enemy unit's attacks.",
+      "effect": "Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols); it reanimates D3 wounds, raised to D3+1 if a **NECRONS CHARACTER** leads it."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes attacking.\n\n**Target:** A **NECRONS** unit of yours that had a model **destroyed** by that enemy unit's attacks.\n\n**Effect:** Activate the unit's [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols); it reanimates D3 wounds, raised to D3+1 if a **NECRONS CHARACTER** leads it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "NECRONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-finishes-attacks"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "NECRONS"
+            ],
+            "eligibility": "lost-at-least-one-model-to-trigger-attacks"
+          },
+          "effects": [
+            {
+              "action": "activate-reanimation-protocols",
+              "recipient": "target-unit",
+              "wounds": {
+                "kind": "die",
+                "sides": 3,
+                "count": 1
+              },
+              "replacement": {
+                "condition": {
+                  "ledBy": "NECRONS CHARACTER"
+                },
+                "wounds": {
+                  "kind": "die",
+                  "sides": 3,
+                  "count": 1,
+                  "bonus": 1
+                }
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

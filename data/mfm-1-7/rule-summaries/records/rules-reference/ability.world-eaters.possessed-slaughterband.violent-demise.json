@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.possessed-slaughterband.violent-demise",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Possessed Slaughterband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.possessed-slaughterband"
+    },
+    "summary": "Bearer: a **WORLD EATERS DAEMON** model.\n\n**[Deadly Demise](vsdata:core-ability/deadly-demise)** on the bearer deals its **[mortal wounds](vsdata:core-rule/mortal-wounds)** on a 2+ on the D6, not just on a 6, and the bearer gets **[Deadly Demise D3+1](vsdata:core-ability/deadly-demise)** in place of **[Deadly Demise D3](vsdata:core-ability/deadly-demise)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DAEMON"
+                ],
+                "factionKeywords": [
+                  "WORLD EATERS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deadly Demise D3+1",
+              "to": "bearer",
+              "named": true
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer Deadly Demise",
+              "die": "D6",
+              "fromFace": 6,
+              "toMinimum": 2,
+              "kind": "replace-roll-threshold"
+            },
+            {
+              "recipient": "bearer Deadly Demise",
+              "fromExpression": "D3",
+              "toExpression": "D3+1",
+              "kind": "replace-mortal-wound-expression"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.cult-of-the-arkifane.touch-of-the-arkifane",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Space Marines Faction Pack: Version 1.3",
+    "page": "8",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=8"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cult of the Arkifane",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.cult-of-the-arkifane"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "A **HERETIC ASTARTES** unit of yours, not a **DAMNED** unit, that has yet to be **selected to shoot** or **selected to fight** in the phase.",
+      "effect": "If the unit makes a [Dark Pact](vsdata:ability/chaos-space-marines.dark-pacts) in the rest of the phase, you can pick both abilities for its weapons to get."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** A **HERETIC ASTARTES** unit of yours, not a **DAMNED** unit, that has yet to be **selected to shoot** or **selected to fight** in the phase.\n\n**Effect:** If the unit makes a [Dark Pact](vsdata:ability/chaos-space-marines.dark-pacts) in the rest of the phase, you can pick both abilities for its weapons to get.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Space Marines Faction Pack: Version 1.3",
+        "page": "8",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_space_marines-xlmrglqa2b-zd2fzntrqu.pdf#page=8"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ],
+            "conditions": [
+              "not-selected-to-shoot-or-fight"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "Lets a unit use more of another rule's options at once than that rule's own record offers; withheld until the format can state it."
+        },
+        "detail": {
+          "window": [
+            "any phase"
+          ],
+          "target": {
+            "unit": "HERETIC ASTARTES",
+            "count": 1,
+            "exclude": [
+              "DAMNED"
+            ],
+            "selectedToShootOrFightThisPhase": false
+          },
+          "effect": {
+            "trigger": "select a Dark Pact for the target",
+            "expiry": "phase end",
+            "recipient": "target weapons",
+            "mayGain": "both Dark Pact abilities"
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-space-marines.dark-pacts"
+          }
+        ]
+      }
+    }
+  }
+}

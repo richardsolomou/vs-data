@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.grand-coven.umbralefic-crystal",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Grand Coven",
+    "detachment": {
+      "kind": "detachment",
+      "id": "thousand-sons.grand-coven"
+    },
+    "summary": "Bearer: a **THOUSAND SONS** model.\n\nOnce per battle, for your whole army, while the bearer's unit is **[unengaged](vsdata:core-rule/engagement-range)** during [your Command phase](vsdata:core-rule/command-phase), you can trigger this ability. That unit then:\n\n- goes into **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**\n- gets **[Deep Strike](vsdata:core-ability/deep-strike)** until [your next Shooting phase](vsdata:core-rule/shooting-phase)\n- has to arrive with an **[ingress move](vsdata:core-rule/ingress-move)** during [your next Movement phase](vsdata:core-rule/movement-phase), even in your first turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "THOUSAND SONS"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "effects": [
+            {
+              "type": "place-in-strategic-reserves",
+              "target": "bearer-unit",
+              "requires": "unengaged",
+              "optional": true
+            },
+            {
+              "type": "grant-ability",
+              "target": "bearer-unit",
+              "ability": "Deep Strike",
+              "duration": "until-start-of-next-own-shooting-phase",
+              "requires": "enhancement-used"
+            },
+            {
+              "type": "require-move",
+              "target": "bearer-unit",
+              "move": "Ingress Move",
+              "timing": "next-own-movement-phase",
+              "allowOwnFirstTurn": true,
+              "requires": "enhancement-used"
+            }
+          ],
+          "trigger": {
+            "phase": "command",
+            "owner": "self"
+          },
+          "usage": {
+            "limit": "once-per-battle-per-army",
+            "optional": true
+          }
+        }
+      }
+    }
+  }
+}

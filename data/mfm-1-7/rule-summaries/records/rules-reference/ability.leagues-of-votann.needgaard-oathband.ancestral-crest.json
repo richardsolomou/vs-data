@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.needgaard-oathband.ancestral-crest",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Needgaârd Oathband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.needgaard-oathband"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nOnce per turn, as you use [Command Re-roll](vsdata:core-rule/command-re-roll) on the bearer's unit, this Enhancement lets you spend 1YP to make that use cost 1CP less.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "that use of Command Re‑roll",
+              "actor": "bearer",
+              "optional": true,
+              "trigger": {
+                "actor": "you",
+                "event": "target bearer unit with Stratagem",
+                "stratagem": "Command Re‑roll"
+              },
+              "spend": {
+                "resource": "Yield Point",
+                "amount": 1
+              },
+              "stat": "CP",
+              "adjustment": {
+                "operation": "subtract",
+                "amount": 1
+              },
+              "limit": {
+                "count": 1,
+                "period": "turn",
+                "sharedBy": "bearer"
+              },
+              "kind": "modify-stratagem-cost"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

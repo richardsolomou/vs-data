@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.invasion-fleet.overrun",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Invasion Fleet",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.invasion-fleet"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), before a **TYRANIDS** unit of yours makes a [consolidation move](vsdata:core-rule/consolidation-move).",
+      "target": "That **TYRANIDS** unit.",
+      "effect": "Whenever the unit Consolidates, if it can end that move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, its models can move 3\" further, for the rest of the phase. If the unit is in your army's [Synapse Range](vsdata:ability/tyranids.synapse) and out of Engagement Range of every enemy unit, it can move up to 6\" with a [normal move](vsdata:core-rule/normal-move) in place of that consolidation move."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), before a **TYRANIDS** unit of yours makes a [consolidation move](vsdata:core-rule/consolidation-move).\n\n**Target:** That **TYRANIDS** unit.\n\n**Effect:** Whenever the unit Consolidates, if it can end that move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, its models can move 3\" further, for the rest of the phase. If the unit is in your army's [Synapse Range](vsdata:ability/tyranids.synapse) and out of Engagement Range of every enemy unit, it can move up to 6\" with a [normal move](vsdata:core-rule/normal-move) in place of that consolidation move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Invasion Fleet",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "event": "friendly-unit-about-to-consolidate"
+          },
+          "target": {
+            "unit": "that-tyranids-unit",
+            "keywordsAll": [
+              "TYRANIDS"
+            ]
+          },
+          "effects": [
+            {
+              "consolidateExtraInches": 3,
+              "condition": "can-end-within-engagement-range-of-enemy",
+              "duration": "end-of-phase"
+            },
+            {
+              "condition": "within-synapse-range-and-not-within-engagement-range",
+              "replaceConsolidationWith": {
+                "move": "normal",
+                "maxInches": 6
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "tyranids.synapse"
+          },
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

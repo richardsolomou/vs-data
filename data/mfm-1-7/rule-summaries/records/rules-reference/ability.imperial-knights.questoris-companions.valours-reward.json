@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.valours-reward",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "summary": "This detachment’s expended Enhancements are unavailable. Fulfil your [Oath](vsdata:ability/imperial-knights.code-chivalric) to clear the expended state for every affected Enhancement.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "appliesTo": {
+            "type": "enhancement",
+            "owner": "this-detachment"
+          },
+          "rules": [
+            {
+              "type": "supports-state",
+              "subject": "enhancement",
+              "state": "expended"
+            },
+            {
+              "type": "prohibit-activity",
+              "activity": "use-enhancement",
+              "subject": "enhancement",
+              "while": {
+                "state": "expended"
+              }
+            },
+            {
+              "type": "clear-state",
+              "state": "expended",
+              "subject": "each-expended-enhancement",
+              "trigger": {
+                "event": "fulfil-oath",
+                "owner": "own-player",
+                "ability": "Code Chivalric",
+                "repeat": "each"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

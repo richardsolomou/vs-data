@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.lieutenant-in-phobos-armour.demi-company-commander-once-per-turn-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lieutenant in Phobos Armour",
+    "summary": "Once per turn, for this unit, as one of your **CAPTAIN** units uses Strategic Acumen, the **[combat doctrine](vsdata:ability/space-marines.combat-doctrines)** it picked can also apply to this unit until [your next Command phase](vsdata:core-rule/command-phase).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Lieutenant in Phobos Armour",
+          "trigger": {
+            "event": "friendly-captain-uses-strategic-acumen",
+            "keywordsAll": [
+              "CAPTAIN"
+            ]
+          },
+          "optional": true,
+          "usage": {
+            "limit": "once-per-turn-per-unit"
+          },
+          "effects": [
+            {
+              "kind": "activate-combat-doctrine",
+              "doctrine": "the one selected by that Strategic Acumen",
+              "appliesTo": "this-unit",
+              "expires": "start-of-your-next-command-phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

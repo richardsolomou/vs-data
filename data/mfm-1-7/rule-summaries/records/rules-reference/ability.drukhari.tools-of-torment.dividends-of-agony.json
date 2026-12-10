@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.tools-of-torment.dividends-of-agony",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Drukhari Faction Pack: Version 1.2",
+    "page": "4",
+    "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=4"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tools of Torment",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.tools-of-torment"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after a **HAEMONCULUS COVENS** unit of yours **destroys** an enemy unit.",
+      "target": "That **HAEMONCULUS COVENS** unit.",
+      "effect": "Pick a **visible** enemy unit up to 12\" from the unit. It has to take a [battle-shock roll](vsdata:core-rule/battle-shock), which gets -1."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after a **HAEMONCULUS COVENS** unit of yours **destroys** an enemy unit.\n\n**Target:** That **HAEMONCULUS COVENS** unit.\n\n**Effect:** Pick a **visible** enemy unit up to 12\" from the unit. It has to take a [battle-shock roll](vsdata:core-rule/battle-shock), which gets -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Drukhari Faction Pack: Version 1.2",
+        "page": "4",
+        "url": "https://assets.warhammer-community.com/eng_wh40k_faction_pack_drukhari-p7mpvgnmnn-clii96hzh6.pdf#page=4"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "HAEMONCULUS COVENS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        },
+        "detail": {
+          "window": {
+            "phase": "Fight",
+            "turn": "either",
+            "event": "friendly unit destroys enemy unit"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "binding": "triggering unit",
+            "keywords": "HAEMONCULUS COVENS"
+          },
+          "effect": {
+            "type": "forced roll",
+            "roll": "Battle-shock",
+            "amount": -1,
+            "recipient": {
+              "side": "enemy",
+              "count": 1,
+              "withinInches": 12,
+              "visibleTo": "triggering friendly unit"
+            }
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

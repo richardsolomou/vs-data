@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.hallowed-martyrs.divine-intervention",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hallowed Martyrs",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.hallowed-martyrs"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "Any phase.",
+      "target": "An **ADEPTA SORORITAS CHARACTER** model of yours that was just **destroyed**. The Stratagem can target it even though it was destroyed.",
+      "effect": "You can pick 1-3 Miracle dice and discard them. As the phase ends, set the model up **unengaged** on the battlefield, as near as possible to the spot where it was destroyed. Its unit's [Starting Strength](vsdata:core-rule/units-and-models) is 1, and it belongs to no [attached unit](vsdata:core-rule/attached-units). Roll a D3 and add 1 for each Miracle die you discarded: the model has that many wounds left, but no more than its starting wounds.",
+      "restrictions": "**SAINT CELESTINE** cannot be targeted, and no **CHARACTER** can be the target 2 times in the same battle."
+    },
+    "summary": "**When:** Any phase.\n\n**Target:** An **ADEPTA SORORITAS CHARACTER** model of yours that was just **destroyed**. The Stratagem can target it even though it was destroyed.\n\n**Effect:** You can pick 1-3 Miracle dice and discard them. As the phase ends, set the model up **unengaged** on the battlefield, as near as possible to the spot where it was destroyed. Its unit's [Starting Strength](vsdata:core-rule/units-and-models) is 1, and it belongs to no [attached unit](vsdata:core-rule/attached-units). Roll a D3 and add 1 for each Miracle die you discarded: the model has that many wounds left, but no more than its starting wounds.\n\n**Restrictions:** **SAINT CELESTINE** cannot be targeted, and no **CHARACTER** can be the target 2 times in the same battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "perTarget": "battle",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "ADEPTA SORORITAS",
+              "CHARACTER"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "attached-units"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          }
+        ],
+        "detail": {
+          "activation": {
+            "phase": "any",
+            "turn": "either",
+            "event": "model-just-destroyed"
+          },
+          "target": {
+            "controller": "you",
+            "entity": "model",
+            "count": 1,
+            "allKeywords": [
+              "ADEPTA SORORITAS",
+              "CHARACTER"
+            ],
+            "eventSubject": true,
+            "mayTargetDestroyedModel": true
+          },
+          "effect": {
+            "discard": {
+              "resource": "miracle-dice",
+              "optional": true,
+              "chosenCount": {
+                "min": 1,
+                "max": 3
+              },
+              "declineCount": 0
+            },
+            "return": {
+              "recipient": "target-model",
+              "timing": "end-of-triggering-phase",
+              "destination": "battlefield",
+              "placementCriteria": {
+                "all": [
+                  "unengaged",
+                  "nearest-legal-position-to-destruction-site"
+                ]
+              },
+              "attachedUnitMembership": false,
+              "separateUnit": true,
+              "startingStrength": 1
+            },
+            "woundsRemaining": {
+              "recipient": "returned-model",
+              "operation": "set",
+              "baseRoll": "D3",
+              "increasePerMiracleDieDiscarded": 1,
+              "maximum": "target-model-starting-wounds"
+            }
+          },
+          "restrictions": {
+            "excludedModel": "Saint Celestine",
+            "oncePerBattlePerCharacter": true
+          }
+        }
+      }
+    }
+  }
+}

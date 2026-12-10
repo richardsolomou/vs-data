@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.biovores.seed-spore-mines",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Biovores",
+    "summary": "Once per turn, as one of your units with this ability is **selected to shoot** in [your Shooting phase](vsdata:core-rule/shooting-phase), it can use this ability instead of making any ranged attacks. If so, you can add to your army a new **SPORE MINES** unit of 1 model per model in this unit, placing it at any point on the battlefield more than 8\" horizontally from every enemy unit and wholly within 48\" of the unit that used this ability.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "roster": {
+          "addsUnits": [
+            {
+              "unit": "SPORE MINES",
+              "trigger": "shooting",
+              "shared": true
+            }
+          ]
+        },
+        "detail": {
+          "actor": "Biovores unit",
+          "trigger": "selected to shoot in own Shooting phase",
+          "optional": true,
+          "limit": {
+            "count": 1,
+            "per": "turn",
+            "scope": "units with this ability"
+          },
+          "replaces": "making any attacks with its ranged weapons",
+          "add": {
+            "units": 1,
+            "unit": "SPORE MINES",
+            "modelsPerBiovore": 1,
+            "setup": {
+              "anywhereOnBattlefield": true,
+              "whollyWithinInchesOfUsingUnit": 48,
+              "moreThanInchesHorizontallyFromAllEnemyUnits": 8
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

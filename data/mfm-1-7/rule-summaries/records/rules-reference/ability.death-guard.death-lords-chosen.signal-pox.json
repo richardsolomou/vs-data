@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.death-lords-chosen.signal-pox",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Death Lord’s Chosen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.death-lords-chosen"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **LORD OF VIRULENCE** model of yours.",
+      "effect": "Pick an [objective marker](vsdata:core-rule/objectives) that is [visible](vsdata:core-rule/visibility) to the model and up to 30\" from it. Enemy units in range of that marker are Afflicted until your next turn."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **LORD OF VIRULENCE** model of yours.\n\n**Effect:** Pick an [objective marker](vsdata:core-rule/objectives) that is [visible](vsdata:core-rule/visibility) to the model and up to 30\" from it. Enemy units in range of that marker are Afflicted until your next turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "model",
+            "keywords": [
+              "LORD OF VIRULENCE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends the Afflicted status to more units or over a wider range, which changes the attacks its effects apply to; withheld."
+        },
+        "detail": {
+          "detachment": "Death Lord’s Chosen",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "model",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "LORD OF VIRULENCE"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "afflict-objective-area",
+              "select": {
+                "objectiveMarker": 1,
+                "withinInches": 30,
+                "visible": true
+              },
+              "affects": "enemy units within range of that objective marker",
+              "until": "start-of-your-next-turn"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

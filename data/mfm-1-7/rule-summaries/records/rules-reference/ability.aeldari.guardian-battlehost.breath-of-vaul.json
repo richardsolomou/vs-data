@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.guardian-battlehost.breath-of-vaul",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Guardian Battlehost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.guardian-battlehost"
+    },
+    "summary": "Bearer: an **ASURYANI** model.\n\nWhile the bearer leads a **STORM GUARDIANS** unit, these rolls can be re-rolled:\n\n- any roll that sets how many attacks a flamer carried by one of that unit's models makes\n- any Damage roll for one of that unit's models carrying a fusion gun",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ASURYANI"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Guardian Battlehost",
+          "effects": [
+            {
+              "condition": {
+                "bearerLeadingUnitKeywordsAll": [
+                  "STORM GUARDIANS"
+                ]
+              },
+              "rerolls": [
+                {
+                  "weapon": "flamer",
+                  "roll": "number-of-attacks"
+                },
+                {
+                  "weapon": "fusion gun",
+                  "roll": "damage"
+                }
+              ],
+              "optional": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

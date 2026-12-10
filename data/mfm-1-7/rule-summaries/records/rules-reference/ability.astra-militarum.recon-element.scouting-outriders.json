@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.recon-element.scouting-outriders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Recon Element",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.recon-element"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "end-of-turn"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "Opponent's turn, as it ends.",
+      "target": "An **ASTRA MILITARUM MOUNTED** or **ASTRA MILITARUM WALKER** unit of yours, wholly within 10\" of any battlefield edge and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "Take the unit off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves)."
+    },
+    "summary": "**When:** Opponent's turn, as it ends.\n\n**Target:** An **ASTRA MILITARUM MOUNTED** or **ASTRA MILITARUM WALKER** unit of yours, wholly within 10\" of any battlefield edge and not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** Take the unit off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "turn-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ASTRA MILITARUM",
+                  "MOUNTED"
+                ]
+              },
+              {
+                "keywords": [
+                  "ASTRA MILITARUM",
+                  "WALKER"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "detachment": "Recon Element",
+          "when": {
+            "turn": "opponent",
+            "point": "end-of-turn"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              [
+                "ASTRA MILITARUM",
+                "MOUNTED"
+              ],
+              [
+                "ASTRA MILITARUM",
+                "WALKER"
+              ]
+            ],
+            "whollyWithinInchesOfBattlefieldEdge": 10,
+            "notWithinEngagementRange": true
+          },
+          "effects": [
+            {
+              "removeFromBattlefield": true,
+              "placeIn": "strategic-reserves"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

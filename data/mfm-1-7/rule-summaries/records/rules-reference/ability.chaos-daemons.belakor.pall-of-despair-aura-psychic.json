@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.belakor.pall-of-despair-aura-psychic",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Be’lakor",
+    "summary": "**Aura (9\")**: during [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), enemy units in range that are below their **Starting Strength** have to test for [Battle-shock](vsdata:core-rule/battle-shock). For this ability, a unit whose Starting Strength is 1 counts as below it while it has lost any wounds. Also, for each enemy unit up to 9\" from this model that fails its Battle-shock test, this model gets back up to D3 of its lost wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "aura": {
+            "rangeInches": 9,
+            "origin": "owner model",
+            "targetSide": "enemy",
+            "role": "Psychic"
+          },
+          "effects": [
+            {
+              "trigger": "opponent Command phase Battle-shock step",
+              "condition": "below Starting Strength or one-model starting unit with lost wounds",
+              "requiredTest": "Battle-shock"
+            },
+            {
+              "trigger": "enemy unit in range fails Battle-shock test",
+              "ownerRegainLostWoundsUpTo": "D3"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

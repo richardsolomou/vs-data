@@ -1,0 +1,165 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.ceramite-sentinels.augmented-targeting",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ceramite Sentinels",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-fists.ceramite-sentinels"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "own"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS ASTARTES** units is **selected to attack**.",
+      "target": "That **ADEPTUS ASTARTES** unit.",
+      "effect": "The unit's attacks get one of these, as you pick:\n\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**\n- if the unit is **entrenched**, both **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**"
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **ADEPTUS ASTARTES** units is **selected to attack**.\n\n**Target:** That **ADEPTUS ASTARTES** unit.\n\n**Effect:** The unit's attacks get one of these, as you pick:\n\n- **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)**\n- **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**\n- if the unit is **entrenched**, both **[[LETHAL HITS]](vsdata:weapon-ability/lethal-hits)** and **[[SUSTAINED HITS 1]](vsdata:weapon-ability/sustained-hits)**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-attack"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "An Or: bullet that changes what an effect gives is read as a numbered option with no effect."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-weapons.selected-to-attack"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "lethal-hits"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "sustained-hits"
+          }
+        ],
+        "detail": {
+          "detachment": "Ceramite Sentinels",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting"
+            },
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": "friendly-unit-selected-to-attack",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS ASTARTES"
+            ],
+            "unitSelectedToAttack": true
+          },
+          "effects": [
+            {
+              "choose": "one",
+              "attacks": "target-unit",
+              "options": [
+                {
+                  "weaponAbility": "LETHAL HITS"
+                },
+                {
+                  "weaponAbility": "SUSTAINED HITS",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "condition": "target-unit-entrenched",
+              "attacks": "target-unit",
+              "grantsAllInsteadOfChoice": [
+                {
+                  "weaponAbility": "LETHAL HITS"
+                },
+                {
+                  "weaponAbility": "SUSTAINED HITS",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "duration": "end-of-phase",
+          "durationBasis": "Core Rules 01.02.02: the card gives no duration, so the granted abilities last only for the phase in which the Stratagem is used."
+        }
+      }
+    }
+  }
+}

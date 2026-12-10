@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.dread-talons.eater-of-dread",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Dread Talons",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.dread-talons"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, with the bearer on the battlefield, roll a D6, with +1 to the roll per enemy unit on the battlefield that is [Battle-shocked](vsdata:core-rule/battle-shock): on a 5+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "roll-for-resource",
+              "target": "own-player",
+              "dice": "D6",
+              "bonusPerBattleShockedEnemyUnit": 1,
+              "minimum": "5+",
+              "resource": "CP",
+              "amount": 1
+            }
+          ],
+          "trigger": {
+            "event": "start-of-own-command-phase",
+            "requires": "bearer-on-battlefield"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

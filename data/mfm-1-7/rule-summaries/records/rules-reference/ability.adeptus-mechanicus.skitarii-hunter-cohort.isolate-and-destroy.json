@@ -1,0 +1,254 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.skitarii-hunter-cohort.isolate-and-destroy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Skitarii Hunter Cohort",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.skitarii-hunter-cohort"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase).",
+      "target": "A **SICARIAN**, **PTERAXII**, **SYDONIAN**, **IRONSTRIDER BALLISTARII** or **SKITARII MOUNTED** unit of yours that has not yet been **selected to shoot** in the phase.",
+      "effect": "Whenever a model in the unit attacks, if no enemy unit other than the attack's target is up to 6\" from that target, the attack gets +1 to [Wound](vsdata:core-rule/wound-rolls), for the rest of the phase."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase).\n\n**Target:** A **SICARIAN**, **PTERAXII**, **SYDONIAN**, **IRONSTRIDER BALLISTARII** or **SKITARII MOUNTED** unit of yours that has not yet been **selected to shoot** in the phase.\n\n**Effect:** Whenever a model in the unit attacks, if no enemy unit other than the attack's target is up to 6\" from that target, the attack gets +1 to [Wound](vsdata:core-rule/wound-rolls), for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SICARIAN"
+                ]
+              },
+              {
+                "keywords": [
+                  "PTERAXII"
+                ]
+              },
+              {
+                "keywords": [
+                  "SYDONIAN"
+                ]
+              },
+              {
+                "keywords": [
+                  "IRONSTRIDER BALLISTARII"
+                ]
+              },
+              {
+                "keywords": [
+                  "SKITARII",
+                  "MOUNTED"
+                ]
+              }
+            ],
+            "conditions": [
+              "not-selected-to-shoot"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "SICARIAN"
+                ],
+                [
+                  "PTERAXII"
+                ],
+                [
+                  "SYDONIAN"
+                ],
+                [
+                  "IRONSTRIDER BALLISTARII"
+                ],
+                [
+                  "SKITARII MOUNTED"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "woundModifier": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Skitarii Hunter Cohort",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "own"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAnyOf": [
+              [
+                "SICARIAN"
+              ],
+              [
+                "PTERAXII"
+              ],
+              [
+                "SYDONIAN"
+              ],
+              [
+                "IRONSTRIDER BALLISTARII"
+              ],
+              [
+                "SKITARII",
+                "MOUNTED"
+              ]
+            ],
+            "condition": "not-yet-selected-to-shoot-this-phase"
+          },
+          "effects": [
+            {
+              "kind": "wound-modifier",
+              "delta": 1,
+              "condition": {
+                "noOtherEnemyUnitsWithinInchesOfTarget": 6
+              },
+              "duration": "phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "wound-rolls"
+          }
+        ]
+      }
+    }
+  }
+}

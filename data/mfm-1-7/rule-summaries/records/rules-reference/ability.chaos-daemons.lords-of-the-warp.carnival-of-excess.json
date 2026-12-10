@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.lords-of-the-warp.carnival-of-excess",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Chaos Daemons Faction Pack: Version 1.2",
+    "page": "121",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=121"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of the Warp",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.lords-of-the-warp"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes fighting.",
+      "target": "A **LEGIONES DAEMONICA CHARACTER SLAANESH** unit of yours that is not a **MONSTER** unit and is yet to be **selected to fight** in the phase.",
+      "effect": "The unit gets [Fights First](vsdata:core-ability/fights-first), and you must pick it to fight next."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes fighting.\n\n**Target:** A **LEGIONES DAEMONICA CHARACTER SLAANESH** unit of yours that is not a **MONSTER** unit and is yet to be **selected to fight** in the phase.\n\n**Effect:** The unit gets [Fights First](vsdata:core-ability/fights-first), and you must pick it to fight next.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Chaos Daemons Faction Pack: Version 1.2",
+        "page": "121",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_chaos_daemons-e67vyzvv3x-mownb49uc3.pdf#page=121"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-fought"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "LEGIONES DAEMONICA",
+              "CHARACTER",
+              "SLAANESH"
+            ],
+            "excludedKeywords": [
+              "MONSTER"
+            ],
+            "conditions": [
+              "not-selected-to-fight"
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants Fights First, which changes the fight order the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "resolve-attacks.fought"
+          }
+        ],
+        "detail": {
+          "detachment": "Lords of the Warp",
+          "type": null,
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "when-an-enemy-unit-has-fought"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "LEGIONES DAEMONICA",
+              "CHARACTER",
+              "SLAANESH"
+            ],
+            "keywordsNone": [
+              "MONSTER"
+            ],
+            "notSelectedToFightThisPhase": true
+          },
+          "effects": [
+            {
+              "grant": "core-ability:fights-first",
+              "subject": "target-unit"
+            },
+            {
+              "mustBeNextUnitSelectedToFight": true,
+              "subject": "target-unit"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

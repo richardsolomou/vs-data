@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-coterie.archraider",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Corsair Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.corsair-coterie"
+    },
+    "summary": "Bearer: an **ANHRATHE CHARACTER** unit.\n\nAs the battle begins, pick a **CHARACTER** model in the bearer. That model gets the Lord of Deceit (Aura) ability:\n\n**Aura (12\")**: once per turn, as your opponent uses a [Stratagem](vsdata:core-rule/stratagems) on one of their units in range, you can make that use cost 1CP more.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ANHRATHE",
+                  "CHARACTER"
+                ]
+              }
+            ],
+            "epicHeroes": true,
+            "nonCharacters": true
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "chosen CHARACTER model in bearer unit",
+              "actor": "you",
+              "timing": "start of the battle",
+              "select": {
+                "count": 1,
+                "keyword": "CHARACTER",
+                "fromUnit": "bearer unit"
+              },
+              "ability": "Lord of Deceit (Aura)",
+              "grantedEffect": {
+                "recipient": "that use of the opposing Stratagem",
+                "actor": "you",
+                "optional": true,
+                "trigger": {
+                  "actor": "opponent",
+                  "event": "targets with a Stratagem",
+                  "target": "unit from opponent’s army",
+                  "distanceInches": 12,
+                  "measuredFrom": "chosen CHARACTER model",
+                  "comparison": "within"
+                },
+                "limit": {
+                  "count": 1,
+                  "period": "turn",
+                  "sharedBy": "chosen CHARACTER model"
+                },
+                "stat": "CP",
+                "adjustment": {
+                  "operation": "add",
+                  "amount": 1
+                },
+                "kind": "modify-stratagem-cost"
+              },
+              "kind": "grant-ability"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

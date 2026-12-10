@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "kind": "weapon-ability",
+  "id": "snagged",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "summary": "Whenever this weapon hits a unit with the **MONSTER** or **VEHICLE** keyword, if the bearer declares a charge against that unit later in the turn, the bearer gets +2 to its [Charge rolls](vsdata:core-rule/charge-step) and enemy units cannot shoot at it with the **[Fire Overwatch](vsdata:core-rule/fire-overwatch)** Stratagem.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-keyword",
+          "trigger": {
+            "event": "hit-scored-by-this-weapon",
+            "targetUnitAnyKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "duration": "until-end-of-turn",
+          "condition": "bearer declares a charge against that unit",
+          "effects": {
+            "chargeRollModifier": 2,
+            "appliesToChargeRollsFor": "bearer",
+            "enemyFireOverwatchAgainstBearer": false
+          }
+        }
+      }
+    }
+  }
+}

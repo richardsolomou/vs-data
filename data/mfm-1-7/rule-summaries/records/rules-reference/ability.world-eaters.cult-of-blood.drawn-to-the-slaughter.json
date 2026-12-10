@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.cult-of-blood.drawn-to-the-slaughter",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Cult of Blood",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.cult-of-blood"
+    },
+    "cp": 2,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "Any phase, after a **JAKHALS** unit of yours is **destroyed**.",
+      "target": "That **JAKHALS** unit, even though it is **destroyed**.",
+      "effect": "Add to your army a new unit identical to the destroyed one, at its **Starting Strength**, in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.",
+      "restrictions": "Destroyed **CHARACTER** units cannot come back to **Attached units** this way."
+    },
+    "summary": "**When:** Any phase, after a **JAKHALS** unit of yours is **destroyed**.\n\n**Target:** That **JAKHALS** unit, even though it is **destroyed**.\n\n**Effect:** Add to your army a new unit identical to the destroyed one, at its **Starting Strength**, in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n\n**Restrictions:** Destroyed **CHARACTER** units cannot come back to **Attached units** this way.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "JAKHALS"
+            ],
+            "conditions": [
+              "just-destroyed"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "any"
+            ],
+            "event": "friendly-unit-destroyed"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "JAKHALS"
+            ],
+            "destroyed": true
+          },
+          "effects": [
+            {
+              "kind": "add-identical-unit-to-army",
+              "from": "selected-destroyed-unit",
+              "where": "strategic-reserves",
+              "startingStrength": true
+            }
+          ],
+          "restrictions": {
+            "excludeDestroyedAttachedCharacterUnits": true
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.possessed-slaughterband.rapid-manifestation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Possessed Slaughterband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.possessed-slaughterband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **EXALTED EIGHTBOUND** unit of yours arriving with **[Deep Strike](vsdata:core-ability/deep-strike)** in this phase.",
+      "effect": "You can set the unit up anywhere over 6\" horizontally from every enemy unit.",
+      "restrictions": "The unit cannot declare a charge this turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **EXALTED EIGHTBOUND** unit of yours arriving with **[Deep Strike](vsdata:core-ability/deep-strike)** in this phase.\n\n**Effect:** You can set the unit up anywhere over 6\" horizontally from every enemy unit.\n\n**Restrictions:** The unit cannot declare a charge this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EXALTED EIGHTBOUND"
+            ],
+            "conditions": [
+              "arriving-by-deep-strike"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Possessed Slaughterband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "EXALTED EIGHTBOUND"
+            ],
+            "arrivingByDeepStrikeThisPhase": true
+          },
+          "effects": [
+            {
+              "setUp": {
+                "anywhere": true,
+                "moreThanInchesHorizontallyFromEnemy": 6
+              }
+            }
+          ],
+          "duration": "instant",
+          "restrictions": [
+            "target-cannot-declare-charge-this-turn"
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "precision",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "24. Core Abilities",
+    "ruleNumber": "24.28",
+    "order": 288,
+    "anchor": "24.28",
+    "summary": "While attacks from **[[PRECISION]](vsdata:weapon-ability/precision)** weapons resolve, the active player may, as the Allocation Order step of **[Save Rolls](vsdata:core-rule/save-rolls)** (05.03) starts, pick an allocation group holding a **CHARACTER** model that at least 1 attacking model can see.\n\nThat group stays the current allocation group until those attacks finish or it is **destroyed**, whichever comes first.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "weapon-ability",
+          "ruleNumber": "24.28",
+          "keyword": "[PRECISION]",
+          "timing": {
+            "step": "05.03",
+            "point": "start-of-allocation-order"
+          },
+          "chooser": "active-player",
+          "optional": true,
+          "select": {
+            "count": 1,
+            "group": "allocation-group-with-CHARACTER-visible-to-attacker"
+          },
+          "effect": {
+            "currentAllocationGroup": "selected-CHARACTER-group",
+            "until": [
+              "those-attacks-resolved",
+              "selected-group-destroyed"
+            ],
+            "whicheverFirst": true
+          }
+        }
+      }
+    }
+  }
+}

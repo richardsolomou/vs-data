@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-skyreavers.raid-and-run",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Corsair Skyreavers",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) ends, provided this unit has been **eligible to fight** in the phase, it can move up to D3+3\":\n\n- as a [Normal move](vsdata:core-rule/normal-move), if it is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit\n- as a [Fall Back move](vsdata:core-rule/fall-back), if not",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "when": {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "end-of-phase"
+            },
+            "condition": "this-unit-was-eligible-to-fight-this-phase",
+            "effects": [
+              {
+                "condition": "not-within-engagement-range",
+                "move": "normal",
+                "maxInches": "D3+3",
+                "optional": true
+              },
+              {
+                "condition": "within-engagement-range",
+                "move": "fall-back",
+                "maxInches": "D3+3",
+                "optional": true
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

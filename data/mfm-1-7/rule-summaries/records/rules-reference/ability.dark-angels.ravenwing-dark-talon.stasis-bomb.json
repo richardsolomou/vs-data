@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.ravenwing-dark-talon.stasis-bomb",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Ravenwing Dark Talon",
+    "summary": "As [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, pick 1 enemy unit that is **visible** to this unit and up to 24\" from it, other than an **AIRCRAFT** or **[Lone Operative](vsdata:core-ability/lone-operative)** unit. That unit is **slowed** until [your opponent's next Movement phase](vsdata:core-rule/movement-phase) ends.\n\nWhenever a **slowed** unit is picked to move during [your opponent's Movement phase](vsdata:core-rule/movement-phase), roll a D6 unless it **[remains stationary](vsdata:core-rule/remain-stationary)**:\n\n- 1-4: it takes D3 **[mortal wounds](vsdata:core-rule/mortal-wounds)** and gets -2\" M\n- 5-6: it takes 2D3 mortal wounds and gets -3\" M",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "recipient": {
+              "target": {}
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          },
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "remain-stationary"
+          }
+        ],
+        "detail": {
+          "actor": "this unit",
+          "trigger": "end of opponent's Fight phase",
+          "target": {
+            "count": 1,
+            "side": "enemy",
+            "visible": true,
+            "withinInches": 24,
+            "excludes": [
+              "AIRCRAFT",
+              "Lone Operative"
+            ]
+          },
+          "state": "slowed",
+          "until": "end of opponent's next Movement phase",
+          "effect": {
+            "phase": "opponent's Movement phase",
+            "when": "slowed unit selected to move",
+            "unless": "it remains stationary",
+            "roll": "one D6",
+            "branches": [
+              {
+                "results": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "mortalWounds": "D3",
+                "moveCharacteristicReductionInches": 2
+              },
+              {
+                "results": [
+                  5,
+                  6
+                ],
+                "mortalWounds": "2D3",
+                "moveCharacteristicReductionInches": 3
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

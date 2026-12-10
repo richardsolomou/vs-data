@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "thousand-sons.daemon-prince-of-tzeentch.spirit-snare",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Daemon Prince of Tzeentch",
+    "summary": "Whenever a **THOUSAND SONS PSYKER** model of yours with [Cabal of Sorcerers](vsdata:ability/thousand-sons.cabal-of-sorcerers) is **destroyed** while up to 9\" from any models with this ability, pick one of those models. Whenever the picked model attempts a Ritual, its Psychic test result gets +1, up to +2 in total. This lasts for the rest of the battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "ritual-test-bonus-from-destroyed-psyker",
+          "trigger": {
+            "when": "model-destroyed",
+            "side": "friendly",
+            "modelKeywordsAll": [
+              "THOUSAND SONS",
+              "PSYKER"
+            ],
+            "requiresAbility": "Cabal of Sorcerers"
+          },
+          "selection": {
+            "models": 1,
+            "requiresAbility": "Spirit Snare",
+            "maxInchesFromDestroyedModel": 9,
+            "requiresEligibleModel": true
+          },
+          "resolution": {
+            "duration": "until-battle-end",
+            "when": "selected-model-attempts-ritual",
+            "appliesTo": "psychic-test-result",
+            "addPerSelection": 1,
+            "maxCumulativeBonus": 2
+          }
+        }
+      }
+    }
+  }
+}

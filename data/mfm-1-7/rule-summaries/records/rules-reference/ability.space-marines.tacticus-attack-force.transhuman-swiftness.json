@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.tacticus-attack-force.transhuman-swiftness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tacticus Attack Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.tacticus-attack-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes fighting.",
+      "target": "A **TACTICUS** unit of yours that is **eligible to fight** and in range of an **objective**.",
+      "effect": "The unit gets [Fights First](vsdata:core-ability/fights-first), and you must pick it to fight next."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit finishes fighting.\n\n**Target:** A **TACTICUS** unit of yours that is **eligible to fight** and in range of an **objective**.\n\n**Effect:** The unit gets [Fights First](vsdata:core-ability/fights-first), and you must pick it to fight next.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-fought"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TACTICUS"
+            ],
+            "more": true
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "unit",
+              "named": true
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants Fights First, which changes the fight order the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Tacticus Attack Force",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-unit-has-fought"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "TACTICUS"
+            ],
+            "withinRangeOf": "objective",
+            "eligibleToFight": true
+          },
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Fights First"
+            },
+            {
+              "kind": "must-be-next-selected-to-fight"
+            }
+          ],
+          "restrictions": []
+        }
+      }
+    }
+  }
+}

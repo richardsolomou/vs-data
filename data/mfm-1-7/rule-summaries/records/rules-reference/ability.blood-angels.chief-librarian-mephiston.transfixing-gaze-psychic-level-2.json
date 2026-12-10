@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.chief-librarian-mephiston.transfixing-gaze-psychic-level-2",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chief Librarian Mephiston",
+    "summary": "This is a level 2 psychic ability. As [your opponent's Movement phase](vsdata:core-rule/movement-phase) begins, you can roll a D6 for this unit as a [psychic roll](vsdata:core-rule/psychic-abilities), unless it is **[battle-shocked](vsdata:core-rule/battle-shock)**. On a 1, the unit becomes **battle-shocked**. Whatever the result, whenever an enemy unit up to 6\" from this unit makes its **[fall-back move](vsdata:core-rule/fall-back)**, it has to make a **[leadership roll](vsdata:core-rule/leadership-rolls)** and, on a fail, **[Remain Stationary](vsdata:core-rule/remain-stationary)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          },
+          {
+            "kind": "core-rule",
+            "id": "remain-stationary"
+          }
+        ],
+        "detail": {
+          "psychicLevel": 2,
+          "trigger": {
+            "turn": "opponent",
+            "phase": "movement",
+            "at": "start"
+          },
+          "optional": true,
+          "requires": {
+            "battleShocked": false
+          },
+          "psychicRoll": {
+            "dice": "D6",
+            "onNatural": {
+              "value": 1,
+              "effect": "owning-unit-becomes-battle-shocked"
+            }
+          },
+          "effect": {
+            "when": "psychic-roll-made",
+            "trigger": {
+              "event": "enemy-fall-back-move",
+              "withinInches": 6
+            },
+            "test": "leadership",
+            "onFail": "remain-stationary",
+            "coreReference": "09.04",
+            "expires": "not printed; Core Rules 01.02.02 governs"
+          }
+        }
+      }
+    }
+  }
+}

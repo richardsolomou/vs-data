@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.hallowed-martyrs.suffering-and-sacrifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hallowed Martyrs",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.hallowed-martyrs"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.",
+      "target": "An **ADEPTA SORORITAS INFANTRY** or **ADEPTA SORORITAS WALKER** unit of yours.",
+      "effect": "Whenever an enemy model in [Engagement Range](vsdata:core-rule/engagement-range) of the unit picks its targets, all its attacks must target the unit, for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it begins.\n\n**Target:** An **ADEPTA SORORITAS INFANTRY** or **ADEPTA SORORITAS WALKER** unit of yours.\n\n**Effect:** Whenever an enemy model in [Engagement Range](vsdata:core-rule/engagement-range) of the unit picks its targets, all its attacks must target the unit, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ADEPTA SORORITAS",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTA SORORITAS",
+                  "WALKER"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Hallowed Martyrs",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either",
+                "step": "start-of-phase"
+              }
+            ]
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAnyOf": [
+              [
+                "ADEPTA SORORITAS",
+                "INFANTRY"
+              ],
+              [
+                "ADEPTA SORORITAS",
+                "WALKER"
+              ]
+            ]
+          },
+          "effects": [
+            {
+              "kind": "forced-targeting",
+              "who": "enemy-models-within-engagement-range-of-target",
+              "mustTarget": "target",
+              "duration": "phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

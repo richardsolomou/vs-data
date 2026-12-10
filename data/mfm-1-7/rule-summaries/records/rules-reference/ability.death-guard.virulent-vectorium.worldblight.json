@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.virulent-vectorium.worldblight",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Virulent Vectorium",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.virulent-vectorium"
+    },
+    "summary": "As [your Command phase](vsdata:core-rule/command-phase) ends, every [objective](vsdata:core-rule/objectives) that a **DEATH GUARD** unit of yours controls becomes **[secured](vsdata:core-rule/secured-objectives)**. While you keep control of an objective secured this way, enemy units in range of it are Afflicted.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "behavior": "reactive",
+          "trigger": {
+            "event": "phase-ended",
+            "condition": {
+              "operator": "and",
+              "operands": [
+                {
+                  "type": "phase-is",
+                  "parameters": {
+                    "phase": "command"
+                  }
+                },
+                {
+                  "type": "player-turn-is",
+                  "parameters": {
+                    "turn": "your-turn"
+                  }
+                }
+              ]
+            }
+          },
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "for-each-unit",
+                "selector": {
+                  "filter": {
+                    "owner": "friendly",
+                    "all_of": [
+                      "DEATH GUARD"
+                    ]
+                  }
+                },
+                "effect": {
+                  "type": "sequence",
+                  "steps": [
+                    {
+                      "type": "objective-sticky",
+                      "target": "recipient"
+                    },
+                    {
+                      "type": "designate",
+                      "target": "recipient",
+                      "modifier": {
+                        "subject": {
+                          "objective": {
+                            "controlled_by_unit": "recipient"
+                          }
+                        },
+                        "tag": "secured"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "ability-part",
+                "effect": {
+                  "type": "for-each-unit",
+                  "selector": {
+                    "filter": {
+                      "owner": "enemy"
+                    }
+                  },
+                  "effect": {
+                    "type": "conditional",
+                    "condition": {
+                      "type": "matches",
+                      "parameters": {
+                        "subject": "recipient",
+                        "filter": {
+                          "within": {
+                            "of": {
+                              "objective": {
+                                "controlled_by": "friendly",
+                                "designated": "secured"
+                              }
+                            },
+                            "range": "objective-control"
+                          }
+                        }
+                      }
+                    },
+                    "effect": {
+                      "type": "designate",
+                      "target": "recipient",
+                      "modifier": {
+                        "tag": "afflicted"
+                      }
+                    }
+                  }
+                },
+                "duration": "control-lost"
+              }
+            ]
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.shield-captain-on-dawneagle-jetbike.sweeping-advance-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Shield-Captain on Dawneagle Jetbike",
+    "summary": "Once per battle, as [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if it was **eligible to fight** in the phase, this unit can make either:\n\n- a [normal move](vsdata:core-rule/normal-move), if it is **unengaged**\n- a [fall-back move](vsdata:core-rule/fall-back), if it is **engaged**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "datasheet": "Shield-Captain on Dawneagle Jetbike",
+            "usage": {
+              "count": 1,
+              "per": "battle",
+              "scope": "unit"
+            },
+            "window": {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "end-of-phase"
+            },
+            "condition": "this-unit-was-eligible-to-fight-this-phase",
+            "optional": true,
+            "options": [
+              {
+                "if": "unengaged",
+                "move": "normal"
+              },
+              {
+                "if": "engaged",
+                "move": "fall-back"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

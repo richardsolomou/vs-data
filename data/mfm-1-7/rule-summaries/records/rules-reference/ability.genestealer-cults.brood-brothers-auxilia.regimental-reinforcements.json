@@ -1,0 +1,177 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.brood-brothers-auxilia.regimental-reinforcements",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brood Brothers Auxilia",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.brood-brothers-auxilia"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **ASTRA MILITARUM INFANTRY REGIMENT** units is **destroyed**, unless it is an **ARTILLERY** or **CHARACTER** unit.",
+      "target": "That **INFANTRY** unit. It can be targeted despite being destroyed.",
+      "effect": "Roll a D6. If you roll a 3+:\n\n- put a [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker at any spot on the battlefield more than 8\" horizontally from every enemy unit, or none if no spot qualifies\n- add to your army, in [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush), a new copy of the destroyed unit at full **Starting Strength** with no wounds lost, whose models' **[[ONE SHOT]](vsdata:weapon-ability/one-shot)** weapons count as not yet shot",
+      "restrictions": "Once per battle."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **ASTRA MILITARUM INFANTRY REGIMENT** units is **destroyed**, unless it is an **ARTILLERY** or **CHARACTER** unit.\n\n**Target:** That **INFANTRY** unit. It can be targeted despite being destroyed.\n\n**Effect:** Roll a D6. If you roll a 3+:\n\n- put a [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush) marker at any spot on the battlefield more than 8\" horizontally from every enemy unit, or none if no spot qualifies\n- add to your army, in [Cult Ambush](vsdata:ability/genestealer-cults.cult-ambush), a new copy of the destroyed unit at full **Starting Strength** with no wounds lost, whose models' **[[ONE SHOT]](vsdata:weapon-ability/one-shot)** weapons count as not yet shot\n\n**Restrictions:** Once per battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "INFANTRY"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Changes how another rule's attacks resolve or how often an ability is used (a reused ability, spent One Shot weapons, snap shooting), which the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "genestealer-cults.cult-ambush"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "one-shot"
+          }
+        ],
+        "detail": {
+          "detachment": "Brood Brothers Auxilia",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "shooting"
+            },
+            {
+              "turn": "either",
+              "phase": "fight"
+            }
+          ],
+          "trigger": {
+            "event": "friendly-unit-destroyed",
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "INFANTRY",
+              "REGIMENT"
+            ],
+            "excludedKeywords": [
+              "ARTILLERY",
+              "CHARACTER"
+            ],
+            "timing": "just-after"
+          },
+          "target": {
+            "unit": "that-destroyed-unit",
+            "keywordsAll": [
+              "INFANTRY"
+            ],
+            "targetableDespiteDestroyed": true
+          },
+          "effects": [
+            {
+              "roll": "D6",
+              "threshold": "3+",
+              "onSuccess": [
+                {
+                  "placeMarker": "Cult Ambush",
+                  "count": 1,
+                  "anywhereOnBattlefield": true,
+                  "moreThanInchesHorizontally": 8,
+                  "fromAll": "enemy-units",
+                  "ifImpossible": "no-marker"
+                },
+                {
+                  "addUnit": "identical-to-destroyed-unit",
+                  "location": "Cult Ambush",
+                  "startingStrength": "full",
+                  "woundsRemaining": "all",
+                  "oneShotWeapons": "not-yet-shot",
+                  "regardlessOfMarker": true
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "limit": 1,
+            "period": "battle"
+          }
+        }
+      }
+    }
+  }
+}

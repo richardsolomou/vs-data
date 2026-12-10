@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.drop-pod.drop-pod-assault",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Drop Pod",
+    "summary": "This unit follows 3 deployment rules:\n\n- It always begins in **[Strategic Reserves](vsdata:core-rule/strategic-reserves)**.\n- It can arrive with an **[Ingress Move](vsdata:core-rule/ingress-move)** even during your first Movement phase.\n- When it is set up, each unit embarked within it must make a [Disembark Move](vsdata:core-rule/disembark-move) or [Assault Disembark Move](vsdata:core-rule/assault-disembark-move) and be placed more than 8\" from every enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own",
+              "firstRoundOnly": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "assault-disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "disembark-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "startsInStrategicReserves": true,
+            "ingressMove": {
+              "when": "your first Movement phase",
+              "optional": true
+            },
+            "onSetUp": {
+              "embarkedUnits": "all",
+              "mustMake": [
+                "disembark move",
+                "assault disembark move"
+              ],
+              "setUpMoreThanInchesFromEnemy": 8,
+              "referencePage": 157
+            }
+          }
+        }
+      }
+    }
+  }
+}

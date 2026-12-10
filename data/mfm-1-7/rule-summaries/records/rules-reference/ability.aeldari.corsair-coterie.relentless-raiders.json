@@ -1,0 +1,210 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-coterie.relentless-raiders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Corsair Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.corsair-coterie"
+    },
+    "summary": "Whenever an enemy unit finishes a [Charge move](vsdata:core-rule/charge-move), [Fall Back](vsdata:core-rule/fall-back), [Advance](vsdata:core-rule/advance-move) or [Normal move](vsdata:core-rule/normal-move) in an [objective marker](vsdata:core-rule/objectives)'s range while you control that marker, roll a D6: on a 2+, the enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).\n\nYour **ANHRATHE** units get this ability:\n\n**Void Thieves**: as a phase ends, each objective marker under your control whose range this unit is in stays yours until, as a phase ends, the [Level of Control](vsdata:core-rule/level-of-control) your opponent has over it is higher than yours.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Void Thieves",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "ANHRATHE"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The rule's mortal wounds come from no unit of the army, and the format's mortal-wounds effect belongs to the unit a reading is for; withheld until the format has an army-level kind."
+        },
+        "detail": {
+          "behavior": "reactive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "ability-part",
+                "trigger": {
+                  "event": "move-ended",
+                  "filter": {
+                    "move_types": [
+                      "normal",
+                      "advance",
+                      "fall-back",
+                      "charge"
+                    ]
+                  },
+                  "subject": {
+                    "owner": "enemy"
+                  }
+                },
+                "effect": {
+                  "type": "conditional",
+                  "condition": {
+                    "operator": "and",
+                    "operands": [
+                      {
+                        "type": "controls",
+                        "parameters": {
+                          "by": "friendly",
+                          "count": {
+                            "min": 1
+                          }
+                        }
+                      },
+                      {
+                        "type": "matches",
+                        "parameters": {
+                          "subject": "event-subject",
+                          "filter": {
+                            "within": {
+                              "of": {
+                                "objective": {
+                                  "controlled_by": "friendly"
+                                }
+                              },
+                              "range": "objective-control"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "effect": {
+                    "type": "dice-gated",
+                    "dice": "D6",
+                    "threshold": 2,
+                    "comparison": "gte",
+                    "on_success": {
+                      "type": "mortal-wounds",
+                      "target": "event-subject",
+                      "modifier": {
+                        "count": "D3"
+                      }
+                    },
+                    "on_fail": null
+                  }
+                }
+              },
+              {
+                "type": "ability-grant",
+                "target": {
+                  "owner": "friendly",
+                  "all_of": [
+                    "ANHRATHE"
+                  ]
+                },
+                "modifier": {
+                  "ability": {
+                    "ability_id": "relentless-raiders-aeldari",
+                    "definition_id": "void-thieves"
+                  },
+                  "definition": {
+                    "type": "ability-part",
+                    "name": "Void Thieves",
+                    "effect": {
+                      "type": "conditional",
+                      "condition": {
+                        "type": "matches",
+                        "parameters": {
+                          "filter": {
+                            "within": {
+                              "of": {
+                                "objective": {
+                                  "controlled_by": "friendly"
+                                }
+                              },
+                              "range": "objective-control"
+                            }
+                          }
+                        }
+                      },
+                      "effect": {
+                        "type": "objective-sticky",
+                        "target": "this-unit"
+                      }
+                    },
+                    "trigger": {
+                      "event": "phase-ended"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.talons-of-the-norn-queen.higher-imperatives",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Talons of the Norn Queen",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.talons-of-the-norn-queen"
+    },
+    "summary": "Your **NORN EMISSARY** and **NORN ASSIMILATOR** units get the **Protean Purpose** ability: once per battle for each of those units, during [your Command phase](vsdata:core-rule/command-phase), the unit can pick again for its **Singular Purpose**, and the new pick replaces the earlier one.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Protean Purpose",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "NORN EMISSARY",
+                "NORN ASSIMILATOR"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Talons of the Norn Queen",
+          "ability": {
+            "name": "Protean Purpose",
+            "bearer": {
+              "side": "friendly",
+              "keywordsAny": [
+                "NORN EMISSARY",
+                "NORN ASSIMILATOR"
+              ]
+            },
+            "limit": {
+              "uses": 1,
+              "per": "battle",
+              "scope": "unit"
+            },
+            "when": {
+              "turn": "own",
+              "phase": "command"
+            },
+            "optional": true,
+            "effect": {
+              "newSelectionFor": "Singular Purpose",
+              "replacesPreviousSelection": true
+            }
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

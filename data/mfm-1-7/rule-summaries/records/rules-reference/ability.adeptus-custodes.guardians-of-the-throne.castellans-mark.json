@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.guardians-of-the-throne.castellans-mark",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Guardians of the Throne",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.guardians-of-the-throne"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES** model.\n\nOnce both armies are deployed, you can redeploy as many as 3 **ADEPTUS CUSTODES** units of yours. As you do, you can set any of them up in [Strategic Reserves](vsdata:core-rule/strategic-reserves), however many units are already there.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Guardians of the Throne",
+          "effects": [
+            {
+              "when": "after-both-players-deploy",
+              "optional": true,
+              "redeploy": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "ADEPTUS CUSTODES"
+                ],
+                "maxUnits": 3
+              },
+              "mayGoToStrategicReserves": true,
+              "ignoresUnitsAlreadyInStrategicReserves": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

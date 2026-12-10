@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.guardians-of-the-throne.superhuman-focus",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Guardians of the Throne",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.guardians-of-the-throne"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, as it ends.",
+      "target": "An **ADEPTUS CUSTODES** unit of yours that is not **[readied](vsdata:ability/adeptus-custodes.martial-katah)**.",
+      "effect": "The unit becomes **[readied](vsdata:ability/adeptus-custodes.martial-katah)**.",
+      "restrictions": "Each unit can be targeted by this Stratagem only once in a battle round."
+    },
+    "summary": "**When:** Any phase, as it ends.\n\n**Target:** An **ADEPTUS CUSTODES** unit of yours that is not **[readied](vsdata:ability/adeptus-custodes.martial-katah)**.\n\n**Effect:** The unit becomes **[readied](vsdata:ability/adeptus-custodes.martial-katah)**.\n\n**Restrictions:** Each unit can be targeted by this Stratagem only once in a battle round.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "perTarget": "battle-round",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS CUSTODES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "detail": {
+          "detachment": "Guardians of the Throne",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "any",
+              "timing": "end-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES"
+            ],
+            "readied": false
+          },
+          "effects": [
+            {
+              "becomes": "readied"
+            }
+          ],
+          "limits": {
+            "sameUnitPerBattleRound": 1
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adeptus-custodes.martial-katah"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.cadian-recon-squad.vox-caster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Astra Militarum Faction Pack: Version 1.3",
+    "page": "12",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=12"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cadian Recon Squad",
+    "summary": "Whenever you use a [Stratagem](vsdata:core-rule/using-stratagems) on the bearer's unit, roll a D6, with +1 to the roll if any **OFFICER** models of yours are up to 6\" from that unit. On a 5+, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Astra Militarum Faction Pack: Version 1.3",
+        "page": "12",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_astra_militarum-1hevkhdpmv-stfkch2tsz.pdf#page=12"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "trigger": {
+            "event": "target with a Stratagem",
+            "actor": "you",
+            "target": "bearer’s unit",
+            "frequency": "every occurrence"
+          },
+          "check": {
+            "dice": {
+              "count": 1,
+              "faces": 6
+            },
+            "modifier": {
+              "amount": 1,
+              "operation": "add",
+              "when": {
+                "from": "bearer’s unit",
+                "range": {
+                  "inches": 6
+                },
+                "to": "friendly OFFICER models",
+                "minimum": 1
+              }
+            },
+            "success": "5+"
+          },
+          "effect": {
+            "action": "gain CP",
+            "recipient": "you",
+            "amount": 1
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "astra-militarum.cadian-recon-squad.vox-caster"
+      }
+    ]
+  }
+}

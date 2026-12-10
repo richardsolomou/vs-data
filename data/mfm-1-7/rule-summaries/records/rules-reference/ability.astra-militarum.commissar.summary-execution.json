@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.commissar.summary-execution",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Commissar",
+    "summary": "Once per battle round, as any phase begins, you can pick a [battle-shocked](vsdata:core-rule/battle-shock) **ASTRA MILITARUM INFANTRY** unit of yours up to 12\" from this model. One of its models is then **destroyed**, and the unit stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "usageLimit": {
+            "uses": 1,
+            "per": "battle-round"
+          },
+          "timing": "start-of-any-phase",
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "INFANTRY"
+            ],
+            "battleShocked": true,
+            "withinInches": 12
+          },
+          "effects": [
+            {
+              "destroyModelsInSelectedUnit": 1
+            },
+            "selected-unit-no-longer-battle-shocked"
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    }
+  }
+}

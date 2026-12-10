@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.toxicrene.grasping-tendrils",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Toxicrene",
+    "summary": "Whenever an enemy unit (other than a **TITANIC** unit) is picked to **[Fall Back](vsdata:core-rule/fall-back)** while in [Engagement Range](vsdata:core-rule/engagement-range) of any of your units with this ability, you can roll a D6: on a 3+, it has to **[Remain Stationary](vsdata:core-rule/remain-stationary)** rather than Fall Back.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Toxicrene",
+          "trigger": {
+            "event": "enemy-unit-selected-to-fall-back",
+            "condition": "within-engagement-range-of-unit-with-this-ability",
+            "excludeKeywords": [
+              "TITANIC"
+            ]
+          },
+          "roll": {
+            "dice": "D6",
+            "success": "3+",
+            "optional": true
+          },
+          "onSuccess": {
+            "mustRemainStationary": true
+          }
+        }
+      }
+    }
+  }
+}

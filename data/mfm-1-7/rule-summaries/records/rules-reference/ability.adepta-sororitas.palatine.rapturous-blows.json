@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.palatine.rapturous-blows",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Palatine",
+    "summary": "Whenever this model's unit gets **selected to fight**, a Miracle die can be discarded so that, whenever this model wounds with a melee attack, the attack's target also takes a [mortal wound](vsdata:core-rule/mortal-wounds) on top of any normal damage, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Palatine",
+          "trigger": {
+            "event": "unit-selected-to-fight"
+          },
+          "cost": {
+            "discardMiracleDice": 1
+          },
+          "optional": true,
+          "effects": [
+            {
+              "kind": "extra-mortal-wounds",
+              "attackType": "melee",
+              "attacker": "this-model",
+              "onEvent": "wound-scored",
+              "amount": 1,
+              "inAdditionToNormalDamage": true,
+              "duration": "phase"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

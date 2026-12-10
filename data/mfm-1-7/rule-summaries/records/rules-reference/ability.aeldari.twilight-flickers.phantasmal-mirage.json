@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.twilight-flickers.phantasmal-mirage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Aeldari Faction Pack: Version 1.4",
+    "page": "5",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=5"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Twilight Flickers",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.twilight-flickers"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **HARLEQUINS VEHICLE** units has shot.",
+      "target": "That **HARLEQUINS VEHICLE** unit.",
+      "effect": "The unit can move up to D6\" as a **[normal move](vsdata:core-rule/normal-move)**. It cannot **declare a charge** for the rest of the turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **HARLEQUINS VEHICLE** units has shot.\n\n**Target:** That **HARLEQUINS VEHICLE** unit.\n\n**Effect:** The unit can move up to D6\" as a **[normal move](vsdata:core-rule/normal-move)**. It cannot **declare a charge** for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Aeldari Faction Pack: Version 1.4",
+        "page": "5",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=5"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "HARLEQUINS",
+              "VEHICLE"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Twilight Flickers",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting"
+            }
+          ],
+          "trigger": {
+            "event": "friendly-unit-has-shot"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "HARLEQUINS",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maximumInches": {
+                "dice": "D6"
+              }
+            },
+            {
+              "eligibleToDeclareCharge": false,
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

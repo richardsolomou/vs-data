@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.gate-of-infinity",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "With **GREY KNIGHTS** as your [Army Faction](vsdata:core-rule/select-army-faction), as [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, you can pick units of yours on the battlefield whose models all have this ability, other than units in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit. The most you can pick depends on [battle size](vsdata:core-rule/select-battle-size): 2 in Incursion, 3 in Strike Force or 4 in Onslaught. Then:\n\n- put those units into [Strategic Reserves](vsdata:core-rule/strategic-reserves)\n- during [your next Movement phase](vsdata:core-rule/movement-phase), they can arrive with an [ingress move](vsdata:core-rule/ingress-move), even if it is your first turn",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-army-faction"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-battle-size"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "reserve-redeployment",
+          "armyFaction": "GREY KNIGHTS",
+          "optional": true,
+          "selectAt": {
+            "owner": "opponent",
+            "phase": "fight",
+            "step": "end"
+          },
+          "caps": {
+            "incursion": 2,
+            "strikeForce": 3,
+            "onslaught": 4
+          },
+          "subjects": {
+            "owner": "self",
+            "location": "battlefield",
+            "excludeEnemyEngagement": true,
+            "allModelsRequire": "Gate of Infinity"
+          },
+          "relocateTo": "strategic-reserves",
+          "arrival": {
+            "owner": "self",
+            "phase": "movement",
+            "occurrence": "next",
+            "move": "ingress",
+            "firstTurnAllowed": true,
+            "optional": true
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

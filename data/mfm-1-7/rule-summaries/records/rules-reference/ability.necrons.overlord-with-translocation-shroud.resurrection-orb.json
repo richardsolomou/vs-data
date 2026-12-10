@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.overlord-with-translocation-shroud.resurrection-orb",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Overlord with Translocation Shroud",
+    "summary": "Once per battle for this unit, as any phase ends, you can have this unit **resurrect**: its [Reanimation Protocols](vsdata:ability/necrons.reanimation-protocols) activate, but it **heals** D6 wounds rather than D3.\n\nYou can make only one unit **resurrect** per turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": "end of any phase",
+          "usage": {
+            "maximum": 1,
+            "scope": "unit",
+            "reset": "battle"
+          },
+          "optional": true,
+          "recipient": "owning unit",
+          "action": "resurrect via Reanimation Protocols",
+          "heals": "D6",
+          "replacesHealing": "D3",
+          "maximumResurrectingUnitsPerTurn": 1
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "necrons.reanimation-protocols"
+          }
+        ]
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "necrons.overlord-with-translocation-shroud.resurrection-orb"
+      }
+    ]
+  }
+}

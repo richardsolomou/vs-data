@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.insane-bravery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-stratagem",
+    "group": "Core",
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), before a **[battle-shock roll](vsdata:core-rule/battle-shock)** is made for a unit of yours.",
+      "target": "That unit.",
+      "effect": "The roll succeeds without being made.",
+      "restrictions": "This Stratagem can be used only once per battle."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), before a **[battle-shock roll](vsdata:core-rule/battle-shock)** is made for a unit of yours.\n\n**Target:** That unit.\n\n**Effect:** The roll succeeds without being made.\n\n**Restrictions:** This Stratagem can be used only once per battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "battle",
+          "when": {
+            "unresolved": "not typed yet; see the summary"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit"
+          }
+        },
+        "combat": {
+          "unresolved": "Keeps a friendly unit from becoming Battle-shocked, a status that other rules' combat modifiers and Fall Back losses depend on; withheld, as Mob Mentality is."
+        },
+        "detail": {
+          "kind": "core-stratagem",
+          "when": {
+            "turn": "yours",
+            "phase": "command",
+            "step": "battle-shock",
+            "point": "just-before-battle-shock-roll"
+          },
+          "target": {
+            "count": 1,
+            "subject": "the-unit-being-tested",
+            "side": "friendly"
+          },
+          "effect": {
+            "roll": "battle-shock",
+            "result": "passed-automatically"
+          },
+          "frequency": {
+            "printedOnRecord": "once-per-battle",
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

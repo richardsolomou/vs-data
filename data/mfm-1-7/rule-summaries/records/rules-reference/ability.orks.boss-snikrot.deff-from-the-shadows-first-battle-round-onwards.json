@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.boss-snikrot.deff-from-the-shadows-first-battle-round-onwards",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Boss Snikrot",
+    "summary": "From the first battle round onwards, as [your opponent's Movement phase](vsdata:core-rule/movement-phase) ends, if this unit is held in [Strategic Reserves](vsdata:core-rule/strategic-reserves), it can carry out an [Ingress move](vsdata:core-rule/ingress-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "ingress-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ],
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Boss Snikrot",
+          "fromBattleRound": 1,
+          "trigger": {
+            "phase": "movement",
+            "turn": "opponent",
+            "timing": "end-of-phase",
+            "condition": "in-strategic-reserves"
+          },
+          "effects": [
+            {
+              "mayMake": "ingress-move"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.bully-boyz.too-arrogant-to-die",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Bully Boyz",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.bully-boyz"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **MEGANOBZ** or **NOBZ** units.",
+      "target": "That **MEGANOBZ** or **NOBZ** unit.",
+      "effect": "Whenever a model in the unit is **destroyed**, if the unit has not yet been **selected to fight** in the phase, roll a D6, with +1 to it if the unit is **riled up**. A result of 4+ keeps the model on the battlefield until the unit has fought or the phase ends, whichever comes first; then it is removed."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as an enemy unit targets one of your **MEGANOBZ** or **NOBZ** units.\n\n**Target:** That **MEGANOBZ** or **NOBZ** unit.\n\n**Effect:** Whenever a model in the unit is **destroyed**, if the unit has not yet been **selected to fight** in the phase, roll a D6, with +1 to it if the unit is **riled up**. A result of 4+ keeps the model on the battlefield until the unit has fought or the phase ends, whichever comes first; then it is removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MEGANOBZ"
+                ]
+              },
+              {
+                "keywords": [
+                  "NOBZ"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "enemy-targets-friendly-unit",
+            "actor": "enemy-unit",
+            "recipient": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Meganobz/Nobz"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "delay-destroyed-model-removal",
+              "recipient": "model-in-target-unit",
+              "trigger": {
+                "event": "model-destroyed",
+                "targetUnitSelection": "not-selected-to-fight-this-phase"
+              },
+              "roll": {
+                "die": "D6",
+                "sides": 6,
+                "count": 1,
+                "success": {
+                  "atLeast": 4
+                },
+                "modifier": {
+                  "delta": 1,
+                  "condition": {
+                    "targetState": "riled up"
+                  }
+                }
+              },
+              "duration": {
+                "untilFirst": [
+                  "target-unit-finishes-fighting",
+                  "current-phase-ends"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

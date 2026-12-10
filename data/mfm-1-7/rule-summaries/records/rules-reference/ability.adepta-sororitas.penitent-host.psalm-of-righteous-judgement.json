@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.penitent-host.psalm-of-righteous-judgement",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Penitent Host",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.penitent-host"
+    },
+    "summary": "Bearer: an **ADEPTA SORORITAS** model.\n\nWhenever a **PENITENT** unit of yours **destroys** an enemy unit while the bearer is still on the battlefield, you can discard a Miracle die, then get a Miracle die showing 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "ADEPTA SORORITAS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Penitent Host",
+          "effects": [
+            {
+              "kind": "miracle-dice-swap",
+              "trigger": "friendly-penitent-unit-destroys-enemy-unit",
+              "condition": "bearer-on-battlefield",
+              "optional": true,
+              "discard": 1,
+              "gain": {
+                "count": 1,
+                "value": 6
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

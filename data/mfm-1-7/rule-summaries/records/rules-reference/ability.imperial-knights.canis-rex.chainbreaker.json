@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.canis-rex.chainbreaker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Canis Rex",
+    "summary": "Once per battle, as any phase begins, you can pick a **[battle-shocked](vsdata:core-rule/battle-shock)** **IMPERIUM** unit of yours up to 12\" from this model. That unit stops being battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Canis Rex",
+          "usage": {
+            "oncePer": "battle"
+          },
+          "trigger": {
+            "timing": "start-of-any-phase"
+          },
+          "optional": true,
+          "selection": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "IMPERIUM"
+            ],
+            "battleShocked": true,
+            "withinInches": 12
+          },
+          "effects": [
+            {
+              "kind": "clear-battle-shock"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    }
+  }
+}

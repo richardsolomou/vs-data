@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-action",
+  "id": "chapter-approved-2026-2027.cleanse.cleanse",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "In your [Shooting phase](vsdata:core-rule/shooting-phase), any number of your units can start this **[action](vsdata:core-rule/performing-actions)**, each in range of an **[objective](vsdata:core-rule/objectives)** other than your **home objective**, no 2 at the same one.\n\nIf a unit still controls its objective as your turn ends, your army has **cleansed** that objective.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "starts": {
+            "player": "acting-player",
+            "phase": "shooting"
+          },
+          "eligibleUnit": {
+            "side": "friendly",
+            "countPerStart": 1,
+            "position": {
+              "relation": "within-range",
+              "selector": "objective",
+              "exclude": "own-home-objective"
+            }
+          },
+          "useLimit": {
+            "starts": "unlimited",
+            "distinctSelectorsAmongStarts": {
+              "window": "same-phase",
+              "selector": "objective"
+            }
+          },
+          "completes": {
+            "window": "end-of-own-turn",
+            "requires": {
+              "subject": "acting-unit",
+              "predicate": "controls",
+              "object": "selected-objective"
+            }
+          },
+          "effects": [
+            {
+              "kind": "mark-objective",
+              "objective": "selected-objective",
+              "state": "cleansed",
+              "attributedTo": "acting-army"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

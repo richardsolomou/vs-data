@@ -1,0 +1,319 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.champions-of-faith.shield-of-denial",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Champions of Faith",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.champions-of-faith"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **ADEPTA SORORITAS** units has a [mortal wound](vsdata:core-rule/mortal-wounds) allocated to it.",
+      "target": "That **ADEPTA SORORITAS** unit.",
+      "effect": "Models in the unit get [Feel No Pain 6+](vsdata:core-ability/feel-no-pain) against mortal wounds for the rest of the phase. If the unit is [Righteous](vsdata:ability/adepta-sororitas.champions-of-faith.righteous-purpose), they get [Feel No Pain 5+](vsdata:core-ability/feel-no-pain) against mortal wounds instead, for the rest of the phase."
+    },
+    "summary": "**When:** Any phase, after one of your **ADEPTA SORORITAS** units has a [mortal wound](vsdata:core-rule/mortal-wounds) allocated to it.\n\n**Target:** That **ADEPTA SORORITAS** unit.\n\n**Effect:** Models in the unit get [Feel No Pain 6+](vsdata:core-ability/feel-no-pain) against mortal wounds for the rest of the phase. If the unit is [Righteous](vsdata:ability/adepta-sororitas.champions-of-faith.righteous-purpose), they get [Feel No Pain 5+](vsdata:core-ability/feel-no-pain) against mortal wounds instead, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS"
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Feel No Pain 6+",
+              "to": "unit",
+              "named": true,
+              "against": [
+                "mortal-wounds"
+              ]
+            },
+            {
+              "ability": "Feel No Pain 5+",
+              "to": "unit",
+              "named": true,
+              "against": [
+                "mortal-wounds"
+              ],
+              "conditional": true
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ADEPTA SORORITAS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalFeelNoPain": 6
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "own-status",
+                      "status": "RIGHTEOUS"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalFeelNoPain": 6
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "own-status",
+                      "status": "RIGHTEOUS"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalFeelNoPain": 6
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "own-status",
+                      "status": "RIGHTEOUS"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalFeelNoPain": 5
+                    }
+                  ]
+                }
+              ],
+              "default": 1,
+              "roles": [
+                "defender"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0,
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0,
+            "aura.one.known": 0,
+            "aura.one.unknown": 0,
+            "aura.many.known": 0,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 0,
+            "army.one.unknown": 0,
+            "army.many.known": 0,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "detachment": "Champions of Faith",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "any",
+                "turn": "either"
+              }
+            ],
+            "event": "mortal-wound-allocated-to-friendly-adepta-sororitas-unit"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "ADEPTA SORORITAS"
+            ],
+            "is": "that-unit"
+          },
+          "effects": [
+            {
+              "kind": "grant-ability",
+              "ability": "Feel No Pain",
+              "value": "6+",
+              "against": "mortal-wounds",
+              "duration": "phase"
+            },
+            {
+              "kind": "grant-ability",
+              "ability": "Feel No Pain",
+              "value": "5+",
+              "against": "mortal-wounds",
+              "duration": "phase",
+              "condition": "unit-is-righteous",
+              "replacesPrevious": true
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adepta-sororitas.champions-of-faith.righteous-purpose"
+          },
+          {
+            "kind": "core-ability",
+            "id": "feel-no-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

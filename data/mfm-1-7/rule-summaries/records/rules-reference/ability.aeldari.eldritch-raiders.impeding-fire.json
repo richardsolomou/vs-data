@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.eldritch-raiders.impeding-fire",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Aeldari Faction Pack: Version 1.4",
+    "page": "9",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=9"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Eldritch Raiders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.eldritch-raiders"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "opponent",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.",
+      "target": "A **RANGERS**, **SHROUD RUNNERS** or **STARFANG** unit of yours.",
+      "effect": "Pick an enemy unit, other than a **TITANIC** unit, that is [visible](vsdata:core-rule/visibility) to the unit and up to 36\" from it. Whenever the picked unit declares a charge, its [Charge roll](vsdata:core-rule/charge-step) gets -2, for the rest of the phase. This penalty does not combine with other penalties to that roll."
+    },
+    "summary": "**When:** [Opponent's Charge phase](vsdata:core-rule/charge-phase), as it begins.\n\n**Target:** A **RANGERS**, **SHROUD RUNNERS** or **STARFANG** unit of yours.\n\n**Effect:** Pick an enemy unit, other than a **TITANIC** unit, that is [visible](vsdata:core-rule/visibility) to the unit and up to 36\" from it. Whenever the picked unit declares a charge, its [Charge roll](vsdata:core-rule/charge-step) gets -2, for the rest of the phase. This penalty does not combine with other penalties to that roll.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Aeldari Faction Pack: Version 1.4",
+        "page": "9",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_aeldari-seqmcs1mu0-g8gzewikcm.pdf#page=9"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "RANGERS"
+                ]
+              },
+              {
+                "keywords": [
+                  "SHROUD RUNNERS"
+                ]
+              },
+              {
+                "keywords": [
+                  "STARFANG"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Eldritch Raiders",
+          "type": "Wargear",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "charge",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAny": [
+              "RANGERS",
+              "SHROUD RUNNERS",
+              "STARFANG"
+            ]
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "keywordsNone": [
+                  "TITANIC"
+                ],
+                "visibleToTarget": true,
+                "withinInches": 36
+              },
+              "roll": "charge",
+              "on": "each-charge-the-selected-enemy-declares",
+              "operation": "subtract",
+              "amount": 2,
+              "cumulativeWithOtherNegativeModifiers": false
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-chaos-knights.errata.knight-abominant-warp-storms-ability",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Chaos Knights",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "chaos-knights.knight-abominant"
+      }
+    ],
+    "summary": "[Warp Storms](vsdata:ability/chaos-knights.knight-abominant.warp-storms) checks all enemies within 9″ of the Knight Abominant as your Movement phase ends. Give each such unit its own D6 roll. A result of 3+ deals D3 **mortal wounds** to that enemy.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "47cc2382-dce6-450a-9267-dd4160948007",
+            "typedMechanics": {
+              "field": "description",
+              "componentQid": "ability:chaos-knights.knight-abominant.warp-storms",
+              "change": {
+                "trigger": {
+                  "turn": "own",
+                  "phase": "movement",
+                  "window": "end"
+                },
+                "recipients": {
+                  "entity": "unit",
+                  "side": "enemy",
+                  "maxDistanceInches": 9,
+                  "rangeOrigin": "Knight Abominant"
+                },
+                "test": {
+                  "per": "eligible-enemy-unit",
+                  "dice": "D6",
+                  "minimum": 3
+                },
+                "onPass": {
+                  "mortalWounds": "D3",
+                  "recipient": "tested-unit"
+                }
+              },
+              "kind": "replace-current-field"
+            },
+            "statedValues": [
+              {
+                "role": "maximum-range-inches",
+                "value": 9
+              },
+              {
+                "role": "test-die-sides",
+                "value": 6
+              },
+              {
+                "role": "success-minimum",
+                "value": 3
+              },
+              {
+                "role": "mortal-wounds-die-sides",
+                "value": 3
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

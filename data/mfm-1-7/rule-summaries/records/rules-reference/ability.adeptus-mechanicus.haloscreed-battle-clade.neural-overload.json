@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.haloscreed-battle-clade.neural-overload",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Adeptus Mechanicus Faction Pack: Version 1.4",
+    "page": "8",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adeptus-mechanicus-g0jwiuyz3x-f5itnst9j9.pdf#page=8"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Haloscreed Battle Clade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.haloscreed-battle-clade"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **ADEPTUS MECHANICUS** unit of yours.",
+      "effect": "If the unit is one of your **HALO OVERRIDE** units, it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds). Pick an [Override ability](vsdata:ability/adeptus-mechanicus.haloscreed-battle-clade.noospheric-transference); it is active for the unit until [your next Command phase](vsdata:core-rule/command-phase).\n\n**Designer's Note**: so a unit with **HALO OVERRIDE** can have several Override abilities active at once, at the cost of mortal wounds. A unit without **HALO OVERRIDE** instead has only the picked Override ability until your next Command phase, and benefits from no other active Override abilities."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **ADEPTUS MECHANICUS** unit of yours.\n\n**Effect:** If the unit is one of your **HALO OVERRIDE** units, it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds). Pick an [Override ability](vsdata:ability/adeptus-mechanicus.haloscreed-battle-clade.noospheric-transference); it is active for the unit until [your next Command phase](vsdata:core-rule/command-phase).\n\n**Designer's Note**: so a unit with **HALO OVERRIDE** can have several Override abilities active at once, at the cost of mortal wounds. A unit without **HALO OVERRIDE** instead has only the picked Override ability until your next Command phase, and benefits from no other active Override abilities.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Adeptus Mechanicus Faction Pack: Version 1.4",
+        "page": "8",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_adeptus-mechanicus-g0jwiuyz3x-f5itnst9j9.pdf#page=8"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS MECHANICUS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "window": [
+            "your Movement phase"
+          ],
+          "target": {
+            "unit": "ADEPTUS MECHANICUS",
+            "count": 1
+          },
+          "effect": {
+            "expiry": "start of your next Command phase",
+            "choice": "one Override ability",
+            "branches": [
+              {
+                "hasKeyword": "HALO OVERRIDE",
+                "selfMortalWounds": "D3",
+                "canStackWithOtherOverrides": true,
+                "alreadyTargetedAllowed": true
+              },
+              {
+                "lacksKeyword": "HALO OVERRIDE",
+                "grantKeyword": false,
+                "mortalWounds": 0,
+                "canBenefitFromOtherOverrides": false
+              }
+            ]
+          },
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "adeptus-mechanicus.haloscreed-battle-clade.noospheric-transference"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

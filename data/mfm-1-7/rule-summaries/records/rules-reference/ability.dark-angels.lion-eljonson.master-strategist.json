@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.lion-eljonson.master-strategist",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lion El'Jonson",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), this unit can have a [combat doctrine](vsdata:ability/space-marines.combat-doctrines) made active until your next Command phase, on top of any it already has.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": "own-command-phase",
+          "optional": true,
+          "effect": {
+            "count": 1,
+            "recipient": "owning-unit",
+            "stacksWithOtherDoctrines": true,
+            "durationEnd": "start-of-next-own-command-phase",
+            "kind": "assign-combat-doctrine"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "space-marines.combat-doctrines"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

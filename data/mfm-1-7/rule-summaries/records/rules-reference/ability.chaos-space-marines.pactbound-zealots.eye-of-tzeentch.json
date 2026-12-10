@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.pactbound-zealots.eye-of-tzeentch",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Pactbound Zealots",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.pactbound-zealots"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES TZEENTCH** model.\n\nWhenever the bearer's unit passes a [Dark Pact](vsdata:ability/chaos-space-marines.dark-pacts)'s [Leadership test](vsdata:core-rule/leadership-rolls) with a result of 8 or more, you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "TZEENTCH"
+                ],
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "gain-resource",
+              "target": "own-player",
+              "resource": "CP",
+              "amount": 1
+            }
+          ],
+          "trigger": {
+            "event": "bearer-unit-dark-pact-leadership-test",
+            "minimum": 8
+          }
+        }
+      }
+    }
+  }
+}

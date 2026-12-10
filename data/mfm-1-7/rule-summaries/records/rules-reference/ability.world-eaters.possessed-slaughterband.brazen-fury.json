@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.possessed-slaughterband.brazen-fury",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Possessed Slaughterband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.possessed-slaughterband"
+    },
+    "summary": "Your **WORLD EATERS POSSESSED** units get this ability:\n\n**Brazen Fury**: After an enemy unit finishes shooting during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), if those attacks **destroyed** a model of this unit, the unit can carry out a **[surge move](vsdata:core-rule/surge-move)** of at most D6\". That move counts as a **Brazen Fury** move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Brazen Fury",
+              "to": "unit",
+              "named": true,
+              "recipientKeywords": [
+                "WORLD EATERS POSSESSED"
+              ]
+            }
+          ]
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          }
+        ],
+        "detail": {
+          "recipient": {
+            "owner": "friendly",
+            "level": "unit",
+            "allOf": [
+              "WORLD EATERS POSSESSED"
+            ]
+          },
+          "trigger": {
+            "event": "enemy-unit-finished-shooting",
+            "phase": "shooting",
+            "player": "opponent",
+            "destroyedModels": {
+              "minimum": 1,
+              "source": "enemy-unit-attacks",
+              "owner": "friendly",
+              "fromAbilityUnit": true
+            }
+          },
+          "effect": {
+            "type": "reactive-move",
+            "moveType": "surge",
+            "distance": "D6",
+            "unit": "inches",
+            "optional": true,
+            "designation": "Brazen Fury move"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "core-rules.faq.resolve-attacks-and-weapons",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Core Rules",
+    "amends": [
+      {
+        "kind": "core-rule",
+        "id": "resolve-attacks"
+      },
+      {
+        "kind": "core-rule",
+        "id": "weapons"
+      }
+    ],
+    "summary": "Apply +1 to the Attacks (A) characteristic on every ranged profile under [Weapons](vsdata:core-rule/weapons) for that unit. At [Resolve Attacks](vsdata:core-rule/resolve-attacks), gather dice using the adjusted weapon profile. Individual attacks gain no extra die.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "qa",
+            "publicationId": "4cdf7a87-0914-49e8-b5df-b9f8be4d13c6",
+            "orderedRuleRelationships": [
+              {
+                "role": "profileModifier",
+                "ruleNumber": "02.04",
+                "qid": "core-rule:weapons",
+                "declaredByFaq": true
+              },
+              {
+                "role": "diceGathering",
+                "ruleNumber": "04.03",
+                "qid": "core-rule:resolve-attacks",
+                "declaredByFaq": true
+              }
+            ],
+            "typedMechanics": {
+              "modifier": {
+                "target": "each-ranged-weapon-in-unit",
+                "characteristic": "A",
+                "add": 1
+              },
+              "resolution": {
+                "diceCountFromAdjustedWeaponA": true,
+                "extraDicePerIndividualAttack": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

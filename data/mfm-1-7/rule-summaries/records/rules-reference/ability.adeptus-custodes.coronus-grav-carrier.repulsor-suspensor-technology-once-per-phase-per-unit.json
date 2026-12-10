@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.coronus-grav-carrier.repulsor-suspensor-technology-once-per-phase-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Coronus Grav-Carrier",
+    "summary": "Once per phase, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit finishes shooting, if those attacks made this unit lose a wound and it is **unengaged**, it can move up to D6\" with a [normal move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "usage": {
+              "count": 1,
+              "per": "phase",
+              "scope": "unit"
+            },
+            "when": {
+              "turn": "opponent",
+              "phase": "shooting"
+            },
+            "trigger": "an enemy unit has shot",
+            "condition": {
+              "lostWoundsFromThoseAttacksAtLeast": 1,
+              "unengaged": true
+            },
+            "effect": {
+              "move": "normal",
+              "maxInches": "D6"
+            }
+          }
+        }
+      }
+    }
+  }
+}

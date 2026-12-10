@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.sanctifiers.atttached-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Sanctifiers",
+    "summary": "A **MINISTORUM PRIEST** or **INQUISITOR** model of yours with the **[Leader](vsdata:core-ability/leader)** ability that is able to attach to a **SISTERS OF BATTLE SQUAD** can instead attach to this unit. Any **MINISTORUM PRIEST** or **INQUISITOR** model of yours attached to this unit in the Declare Battle Formations step gets **[Scouts](vsdata:core-ability/scouts)** 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Scouts 6\"",
+              "to": "leader",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "MINISTORUM PRIEST",
+                "INQUISITOR"
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "datasheet": "Sanctifiers",
+            "effects": [
+              {
+                "alternativeAttachment": {
+                  "leader": {
+                    "keywordsAny": [
+                      "MINISTORUM PRIEST",
+                      "INQUISITOR"
+                    ],
+                    "ability": "core-ability:leader",
+                    "mustBeAbleToAttachTo": "SISTERS OF BATTLE SQUAD"
+                  },
+                  "bodyguard": "this-unit"
+                }
+              },
+              {
+                "trigger": "attached-to-this-unit-during-declare-battle-formations",
+                "select": {
+                  "keywordsAny": [
+                    "MINISTORUM PRIEST",
+                    "INQUISITOR"
+                  ]
+                },
+                "grant": "core-ability:scouts",
+                "inches": 6
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "leader"
+          },
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          }
+        ]
+      }
+    }
+  }
+}

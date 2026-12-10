@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.pactbound-zealots.skinshift",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Pactbound Zealots",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.pactbound-zealots"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **HERETIC ASTARTES** unit of yours.",
+      "effect": "A model in the unit **heals** up to 3 wounds it has lost. If that unit is **TZEENTCH** and under its **Starting Strength**, a **destroyed** model (not a **CHARACTER** model) also returns to it with full wounds."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **HERETIC ASTARTES** unit of yours.\n\n**Effect:** A model in the unit **heals** up to 3 wounds it has lost. If that unit is **TZEENTCH** and under its **Starting Strength**, a **destroyed** model (not a **CHARACTER** model) also returns to it with full wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants or depends on a keyword or ability that conditions combat effects, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Pactbound Zealots",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ]
+          },
+          "effects": [
+            {
+              "heal": {
+                "models": 1,
+                "upToWounds": 3
+              }
+            },
+            {
+              "condition": "unit-is-tzeentch-and-below-starting-strength",
+              "returnDestroyedModel": {
+                "count": 1,
+                "excludeKeywords": [
+                  "CHARACTER"
+                ],
+                "wounds": "full"
+              }
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

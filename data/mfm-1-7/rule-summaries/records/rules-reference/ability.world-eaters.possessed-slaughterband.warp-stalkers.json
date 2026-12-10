@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.possessed-slaughterband.warp-stalkers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Possessed Slaughterband",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.possessed-slaughterband"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement",
+        "charge"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **WORLD EATERS POSSESSED** unit of yours that is yet to be picked to move or to declare a charge in this phase.",
+      "effect": "Whenever a model of the unit makes a **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)**, **[Fall Back move](vsdata:core-rule/fall-back)** or **[Charge move](vsdata:core-rule/charge-move)** during the rest of the phase, it can pass over enemy models other than **MONSTERS** and **VEHICLES**. It can enter [Engagement Range](vsdata:core-rule/engagement-range) of those models during the move, but only a Charge move can finish there, and it passes any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase) or [your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **WORLD EATERS POSSESSED** unit of yours that is yet to be picked to move or to declare a charge in this phase.\n\n**Effect:** Whenever a model of the unit makes a **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)**, **[Fall Back move](vsdata:core-rule/fall-back)** or **[Charge move](vsdata:core-rule/charge-move)** during the rest of the phase, it can pass over enemy models other than **MONSTERS** and **VEHICLES**. It can enter [Engagement Range](vsdata:core-rule/engagement-range) of those models during the move, but only a Charge move can finish there, and it passes any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "WORLD EATERS",
+              "POSSESSED"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            },
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Possessed Slaughterband",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              },
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "WORLD EATERS",
+              "POSSESSED"
+            ],
+            "notYetSelectedToMoveOrChargeThisPhase": true,
+            "selectedToMoveIncludesRemainStationary": "core rule 09.02.01"
+          },
+          "effects": [
+            {
+              "moves": [
+                "normal",
+                "advance",
+                "fall-back",
+                "charge"
+              ],
+              "moveThroughEnemyModels": {
+                "keywordsNone": [
+                  "MONSTER",
+                  "VEHICLE"
+                ]
+              },
+              "mayEnterEngagementRange": true,
+              "mayEndInEngagementRange": "charge-move-only",
+              "desperateEscapeAutoPass": true
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

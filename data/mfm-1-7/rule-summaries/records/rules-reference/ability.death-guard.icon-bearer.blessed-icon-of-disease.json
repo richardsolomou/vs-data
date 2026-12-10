@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.icon-bearer.blessed-icon-of-disease",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Icon Bearer",
+    "summary": "Once per battle, as any phase begins, you can pick a [Battle-shocked](vsdata:core-rule/battle-shock) **DEATH GUARD** unit of yours up to 12\" from this model. It stops being Battle-shocked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "datasheet": "Icon Bearer",
+          "usage": {
+            "oncePerBattle": true
+          },
+          "trigger": {
+            "when": "start-of-any-phase"
+          },
+          "effect": {
+            "optional": true,
+            "select": {
+              "side": "friendly",
+              "count": 1,
+              "keywordsAll": [
+                "DEATH GUARD"
+              ],
+              "battleShocked": true,
+              "withinInches": 12
+            },
+            "clearBattleShock": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ]
+      }
+    }
+  }
+}

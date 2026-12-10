@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.iconoclast-fiefdom.dark-sacrifice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Iconoclast Fiefdom",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.iconoclast-fiefdom"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "A **DAMNED** unit of yours (not an **ACCURSED CULTISTS** unit) up to 9\" from a **CHAOS KNIGHTS** model of yours.",
+      "effect": "Pick a **CHAOS KNIGHTS** model up to 9\" from the unit, then roll D3+3:\n\n- the **DAMNED** unit takes that many [mortal wounds](vsdata:core-rule/mortal-wounds)\n- the picked **CHAOS KNIGHTS** model **heals** the same number of wounds"
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** A **DAMNED** unit of yours (not an **ACCURSED CULTISTS** unit) up to 9\" from a **CHAOS KNIGHTS** model of yours.\n\n**Effect:** Pick a **CHAOS KNIGHTS** model up to 9\" from the unit, then roll D3+3:\n\n- the **DAMNED** unit takes that many [mortal wounds](vsdata:core-rule/mortal-wounds)\n- the picked **CHAOS KNIGHTS** model **heals** the same number of wounds",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "DAMNED"
+            ],
+            "excludedKeywords": [
+              "ACCURSED CULTISTS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ],
+        "detail": {
+          "detachment": "Iconoclast Fiefdom",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "command"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "entity": "unit",
+            "keywordsAll": [
+              "DAMNED"
+            ],
+            "excludedKeywords": [
+              "ACCURSED CULTISTS"
+            ],
+            "requires": {
+              "friendlyModelKeywords": [
+                "CHAOS KNIGHTS"
+              ],
+              "withinInches": 9
+            }
+          },
+          "effects": [
+            {
+              "select": {
+                "entity": "model",
+                "count": 1,
+                "keywordsAll": [
+                  "CHAOS KNIGHTS"
+                ],
+                "withinInchesOfTarget": 9
+              }
+            },
+            {
+              "roll": "D3+3",
+              "targetSuffersMortalWounds": "roll",
+              "selectedModelHeals": "roll"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

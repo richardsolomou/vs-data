@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.khorne-daemonkin.icon-of-war",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Khorne Daemonkin",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.khorne-daemonkin"
+    },
+    "summary": "Bearer: a **WORLD EATERS** model.\n\nWhile a **BLOOD LEGIONS** unit of yours is up to 6\" from the bearer, it gets [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne). While your army also has Might of Khorne active, you can re-roll that unit's [Battle-shock tests](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "WORLD EATERS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Khorne Daemonkin",
+          "effects": [
+            {
+              "aura": {
+                "rangeInches": 6,
+                "recipients": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "BLOOD LEGIONS"
+                  ]
+                }
+              },
+              "grantAbility": "Blessings of Khorne"
+            },
+            {
+              "condition": "might-of-khorne-active",
+              "aura": {
+                "rangeInches": 6,
+                "recipients": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "BLOOD LEGIONS"
+                  ]
+                }
+              },
+              "reroll": [
+                "battle-shock-test"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

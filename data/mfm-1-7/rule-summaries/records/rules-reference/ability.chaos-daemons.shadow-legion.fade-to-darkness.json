@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.shadow-legion.fade-to-darkness",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Shadow Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.shadow-legion"
+    },
+    "summary": "Bearer: a **SHADOW LEGION** model.\n\nAs [either player's Fight phase](vsdata:core-rule/fight-phase) ends, if any enemy units were destroyed by the bearer's unit in that phase, and that unit is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy units, you can take it off the battlefield and set it in [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SHADOW LEGION"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Shadow Legion",
+            "points": 30,
+            "eligibility": {
+              "keywordsAll": [
+                "SHADOW LEGION"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "to-strategic-reserves",
+                "when": "end of the Fight phase",
+                "optional": true,
+                "condition": [
+                  "bearer unit destroyed one or more enemy units this phase",
+                  "bearer unit not within Engagement Range of any enemy unit"
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.spearpoint-task-force.hunters-instincts",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Spearpoint Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "white-scars.spearpoint-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from an **unengaged** **ADEPTUS ASTARTES INFANTRY**, **MOUNTED** or **SPEEDER** unit of yours.",
+      "target": "That unit.",
+      "effect": "The unit can move up to D3+3\" with a [Normal Move](vsdata:core-rule/normal-move)."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a move up to 8\" from an **unengaged** **ADEPTUS ASTARTES INFANTRY**, **MOUNTED** or **SPEEDER** unit of yours.\n\n**Target:** That unit.\n\n**Effect:** The unit can move up to D3+3\" with a [Normal Move](vsdata:core-rule/normal-move).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ADEPTUS ASTARTES",
+                  "INFANTRY"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTUS ASTARTES",
+                  "MOUNTED"
+                ]
+              },
+              {
+                "keywords": [
+                  "ADEPTUS ASTARTES",
+                  "SPEEDER"
+                ]
+              }
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ],
+        "detail": {
+          "detachment": "Spearpoint Task Force",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponents"
+              }
+            ],
+            "event": "enemy-unit-finishes-move",
+            "distanceInches": 8,
+            "boundary": "at-most",
+            "relativeTo": "chosen-unit"
+          },
+          "target": {
+            "controller": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "allKeywords": [
+              "ADEPTUS ASTARTES"
+            ],
+            "anyKeywords": [
+              "INFANTRY",
+              "MOUNTED",
+              "SPEEDER"
+            ],
+            "condition": "unengaged"
+          },
+          "effects": [
+            {
+              "action": "normal-move",
+              "actor": "chosen-unit",
+              "optional": true,
+              "maximumInches": "D3+3"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null
+      }
+    }
+  }
+}

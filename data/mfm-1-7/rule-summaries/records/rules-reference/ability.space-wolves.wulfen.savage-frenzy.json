@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.wulfen.savage-frenzy",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Wulfen",
+    "summary": "Unless it is a **MONSTER** or **VEHICLE**, an enemy **[engaged](vsdata:core-rule/engagement-range)** with the Wulfen must use **[Desperate Escape](vsdata:core-rule/desperate-escape-2)** when falling back. For a **Battle-shocked** enemy, apply −1 to every **[Hazard Roll](vsdata:core-rule/hazard-rolls)** made for that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          }
+        ],
+        "detail": {
+          "kind": "force-desperate-escape",
+          "trigger": {
+            "event": "enemy-makes-fall-back-move",
+            "engagedWith": "this-unit",
+            "excludeKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          },
+          "effect": {
+            "requiredMoveMode": "desperate-escape",
+            "conditionalRollAdjustment": {
+              "ifEnemyBattleShocked": true,
+              "appliesTo": "each-hazard-roll-for-this-escape",
+              "subtract": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

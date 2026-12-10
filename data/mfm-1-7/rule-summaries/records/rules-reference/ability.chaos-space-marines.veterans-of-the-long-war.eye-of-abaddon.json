@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.veterans-of-the-long-war.eye-of-abaddon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Veterans of the Long War",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.veterans-of-the-long-war"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model, not a **DAMNED** model.\n\nWith the bearer on the battlefield, whenever your [focus of hatred](vsdata:ability/chaos-space-marines.veterans-of-the-long-war.focus-of-hatred) gets **destroyed**, roll a D6, and on a 4+ you get 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Veterans of the Long War",
+          "effects": [
+            {
+              "when": "focus-of-hatred-destroyed",
+              "condition": "bearer-on-battlefield",
+              "roll": "D6",
+              "success": "4+",
+              "gainCP": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

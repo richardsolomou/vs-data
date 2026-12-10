@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-astra-militarum.errata.recon-element-detachment-tanglefoot-grenades-stratagem-effect",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Astra Militarum",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "astra-militarum.recon-element.tanglefoot-grenades"
+      }
+    ],
+    "summary": "With [Tanglefoot Grenades](vsdata:ability/astra-militarum.recon-element.tanglefoot-grenades), choose a **visible** enemy no farther than 12″ from your selected unit. The enemy subtracts 1 from its **Charge roll** if it declares a charge.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "9d9e408a-a55e-453a-8f70-178801cef1a4",
+            "typedMechanics": {
+              "field": "effect",
+              "componentQid": "ability:astra-militarum.recon-element.tanglefoot-grenades",
+              "change": {
+                "select": {
+                  "side": "enemy",
+                  "count": 1,
+                  "visibleFrom": "selected-unit",
+                  "distance": {
+                    "max": 12,
+                    "unit": "inch",
+                    "origin": "selected-unit"
+                  }
+                },
+                "upon": "selected-enemy-declares-charge",
+                "modifier": {
+                  "roll": "charge",
+                  "delta": -1
+                }
+              },
+              "kind": "replace-current-field"
+            },
+            "statedValues": [
+              {
+                "role": "maximum-range-inches",
+                "value": 12
+              },
+              {
+                "role": "charge-penalty",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

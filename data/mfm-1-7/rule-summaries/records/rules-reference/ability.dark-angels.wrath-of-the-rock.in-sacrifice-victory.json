@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "dark-angels.wrath-of-the-rock.in-sacrifice-victory",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Wrath of the Rock",
+    "detachment": {
+      "kind": "detachment",
+      "id": "dark-angels.wrath-of-the-rock"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, as one of your **DEATHWING** or **RAVENWING** units is **destroyed** while in range of an **[objective](vsdata:core-rule/objectives)**.",
+      "target": "That **DEATHWING** or **RAVENWING** unit, despite it being **destroyed**.",
+      "effect": "Pick 1 objective that meets both conditions:\n\n- no enemy units other than **AIRCRAFT** units are in range of it\n- the unit controlled it as the previous phase ended\n\nThat objective becomes **[secured](vsdata:core-rule/secured-objectives)**."
+    },
+    "summary": "**When:** Any phase, as one of your **DEATHWING** or **RAVENWING** units is **destroyed** while in range of an **[objective](vsdata:core-rule/objectives)**.\n\n**Target:** That **DEATHWING** or **RAVENWING** unit, despite it being **destroyed**.\n\n**Effect:** Pick 1 objective that meets both conditions:\n\n- no enemy units other than **AIRCRAFT** units are in range of it\n- the unit controlled it as the previous phase ended\n\nThat objective becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DEATHWING"
+                ]
+              },
+              {
+                "keywords": [
+                  "RAVENWING"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "any",
+            "turn": "either",
+            "event": "unit-destroyed",
+            "subject": {
+              "owner": "friendly",
+              "keywordsAnyOf": [
+                "DEATHWING",
+                "RAVENWING"
+              ],
+              "inRangeOf": "an-objective"
+            }
+          },
+          "target": {
+            "bind": "triggering-unit",
+            "allowDestroyed": true
+          },
+          "effects": [
+            {
+              "action": "choose-objective",
+              "count": 1,
+              "bind": "selected-objective",
+              "controlledBy": "triggering-unit",
+              "controlCheckedAt": "previous-phase-end",
+              "occupancyCheckedAt": "resolution",
+              "prohibitedOccupants": {
+                "owner": "enemy",
+                "exceptKeywords": [
+                  "AIRCRAFT"
+                ]
+              }
+            },
+            {
+              "action": "secure-objective",
+              "recipient": "selected-objective"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

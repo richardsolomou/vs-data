@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.seer-council.psychic-shield",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Seer Council",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.seer-council"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit picks its targets.",
+      "target": "An **ASURYANI INFANTRY** unit of yours, not a **WRAITH CONSTRUCT** unit, that is up to 9\" from any **ASURYANI PSYKER** model of yours and is a target of any of that enemy unit's attacks.",
+      "effect": "Only models up to 18\" from the unit can pick it as a target for ranged attacks, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit picks its targets.\n\n**Target:** An **ASURYANI INFANTRY** unit of yours, not a **WRAITH CONSTRUCT** unit, that is up to 9\" from any **ASURYANI PSYKER** model of yours and is a target of any of that enemy unit's attacks.\n\n**Effect:** Only models up to 18\" from the unit can pick it as a target for ranged attacks, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASURYANI",
+              "INFANTRY"
+            ],
+            "excludedKeywords": [
+              "WRAITH CONSTRUCT"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Seer Council",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "opponent",
+              "phase": "shooting",
+              "timing": "after-enemy-unit-selects-targets"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASURYANI",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "WRAITH CONSTRUCT"
+            ],
+            "targetedByThatEnemyUnit": true,
+            "withinInchesOfFriendly": {
+              "inches": 9,
+              "keywordsAll": [
+                "ASURYANI",
+                "PSYKER"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "rangedAttacksAgainstUnitOnlyFromWithinInches": 18
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

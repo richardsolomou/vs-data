@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.mechanised-assault.vox-relay",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Mechanised Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.mechanised-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase).",
+      "target": "An **INFANTRY OFFICER** unit of yours [embarked](vsdata:core-rule/embarking) in a **TRANSPORT**, despite being embarked.",
+      "effect": "The unit can give [Orders](vsdata:ability/astra-militarum.voice-of-command) while off the battlefield, and can give them to your **ASTRA MILITARUM TRANSPORT** units, other than **TITANIC** units, whatever the distance to or from its own **TRANSPORT**, for the rest of the phase."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase).\n\n**Target:** An **INFANTRY OFFICER** unit of yours [embarked](vsdata:core-rule/embarking) in a **TRANSPORT**, despite being embarked.\n\n**Effect:** The unit can give [Orders](vsdata:ability/astra-militarum.voice-of-command) while off the battlefield, and can give them to your **ASTRA MILITARUM TRANSPORT** units, other than **TITANIC** units, whatever the distance to or from its own **TRANSPORT**, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "INFANTRY",
+              "OFFICER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends or shares combat effects with more units or over a wider range, which changes the attacks they apply to; the format can't state that coverage, so it is withheld."
+        },
+        "detail": {
+          "detachment": "Mechanised Assault",
+          "type": "Wargear",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "command"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "INFANTRY",
+              "OFFICER"
+            ],
+            "embarkedWithin": "TRANSPORT",
+            "usableWhileEmbarked": true
+          },
+          "effects": [
+            {
+              "mayIssueOrdersWhileNotOnBattlefield": true
+            },
+            {
+              "mayIssueOrdersTo": {
+                "side": "friendly",
+                "keywordsAll": [
+                  "ASTRA MILITARUM",
+                  "TRANSPORT"
+                ],
+                "keywordsNone": [
+                  "TITANIC"
+                ]
+              },
+              "ignoreDistanceToAndFrom": "the-target-units-TRANSPORT"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          }
+        ]
+      }
+    }
+  }
+}

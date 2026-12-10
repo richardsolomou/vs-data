@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.canoptek-tomb-crawlers.canoptek-retinue",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Canoptek Tomb Crawlers",
+    "summary": "As the step of declaring battle formations begins, this unit can join another unit of yours that a **CRYPTEK** model is leading. A unit can take at most one Tomb Crawlers unit, and cannot take a **CRYPTOTHRALLS** unit as well as a **TOMB CRAWLERS** unit.\n\nIf this unit joins, each of its models belongs to that Bodyguard unit for the rest of the battle, and the **Starting Strength** of that unit rises to match.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "Canoptek Tomb Crawlers",
+          "trigger": "start of Declare Battle Formations step",
+          "optional": true,
+          "target": {
+            "count": 1,
+            "otherThan": "this unit",
+            "side": "own army",
+            "ledByModelKeyword": "CRYPTEK",
+            "limits": {
+              "TOMB CRAWLERS": 1,
+              "TOMB CRAWLERS with CRYPTOTHRALLS": "mutually exclusive"
+            }
+          },
+          "effect": {
+            "duration": "end of battle",
+            "eachCrawler": "counts as part of Bodyguard",
+            "adjustStartingStrength": true
+          }
+        }
+      }
+    }
+  }
+}

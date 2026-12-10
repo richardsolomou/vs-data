@@ -1,0 +1,172 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.annihilation-legion.blood-fuelled-cruelty",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Annihilation Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.annihilation-legion"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [fall-back move](vsdata:core-rule/fall-back).",
+      "target": "A **DESTROYER CULT** or **FLAYED ONES** unit of yours that began the phase in that enemy unit's [Engagement Range](vsdata:core-rule/engagement-range).",
+      "effect": "Roll a D6. On a result of 2-5, the enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), and on a 6 it takes 3 instead. After that, the unit can make a [normal move](vsdata:core-rule/normal-move), and has to end it as close as it can get to the enemy unit."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** A **DESTROYER CULT** or **FLAYED ONES** unit of yours that began the phase in that enemy unit's [Engagement Range](vsdata:core-rule/engagement-range).\n\n**Effect:** Roll a D6. On a result of 2-5, the enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), and on a 6 it takes 3 instead. After that, the unit can make a [normal move](vsdata:core-rule/normal-move), and has to end it as close as it can get to the enemy unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DESTROYER CULT"
+                ]
+              },
+              {
+                "keywords": [
+                  "FLAYED ONES"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "type": "battle-tactic",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-ends-fall-back"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "keywords": [],
+            "count": 1,
+            "keywordsAny": [
+              "DESTROYER CULT",
+              "FLAYED ONES"
+            ],
+            "state": "started-phase-within-engagement-range-of-enemy-that-fell-back"
+          },
+          "effects": [
+            {
+              "action": "roll",
+              "dice": "D6",
+              "quantity": 1,
+              "bind": "pursuit-roll"
+            },
+            {
+              "action": "inflict-mortal-wounds",
+              "recipient": "enemy-that-fell-back",
+              "roll": "pursuit-roll",
+              "outcomes": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "amount": 0
+                },
+                {
+                  "min": 2,
+                  "max": 5,
+                  "amount": {
+                    "dice": "D3"
+                  }
+                },
+                {
+                  "min": 6,
+                  "max": 6,
+                  "amount": 3
+                }
+              ]
+            },
+            {
+              "action": "permit-move",
+              "move": "normal",
+              "recipient": "target-unit",
+              "optional": true,
+              "when": "after-mortal-wound-roll-resolves",
+              "endpoint": "as-close-as-possible-to-enemy-that-fell-back"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

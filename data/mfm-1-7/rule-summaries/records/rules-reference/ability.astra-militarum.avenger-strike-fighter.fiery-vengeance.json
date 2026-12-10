@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.avenger-strike-fighter.fiery-vengeance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Avenger Strike Fighter",
+    "summary": "Once per turn, during [your opponent's Shooting phase](vsdata:core-rule/shooting-phase), if an attack by a **FLY** unit **destroys** another **ASTRA MILITARUM** unit of yours up to 6\" from this model, one of your models that has this ability can respond. Once the attacking unit finishes its attacks, the responding model can shoot as though it were your own Shooting phase, but only at that enemy unit, provided that unit is an eligible target.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "usageLimit": {
+            "uses": 1,
+            "per": "turn",
+            "scope": "all-models-with-this-ability"
+          },
+          "timing": {
+            "turn": "opponent",
+            "phase": "shooting"
+          },
+          "trigger": {
+            "event": "other-friendly-unit-destroyed",
+            "victimKeywordsAll": [
+              "ASTRA MILITARUM"
+            ],
+            "victimWithinInches": 6,
+            "attackerCan": "FLY"
+          },
+          "effect": {
+            "afterAttackingUnitFinishes": true,
+            "shootAsIf": "your-shooting-phase",
+            "onlyTarget": "that-enemy-unit-if-eligible"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

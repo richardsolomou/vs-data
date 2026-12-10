@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.kastelan-robots.repulsor-grid",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kastelan Robots",
+    "summary": "Whenever an enemy unit picks this unit as a target of its ranged attacks, count each unmodified 6 this unit rolls on a [save roll](vsdata:core-rule/save-rolls) before that enemy unit finishes shooting. Once it has shot, that enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each of them.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Kastelan Robots",
+          "trigger": {
+            "event": "targeted-by-enemy-ranged-attacks"
+          },
+          "effects": [
+            {
+              "kind": "retaliate-mortal-wounds",
+              "onUnmodifiedSaveRoll": 6,
+              "amount": 1,
+              "timing": "after-enemy-unit-has-shot",
+              "duration": "until-that-enemy-unit-has-shot"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

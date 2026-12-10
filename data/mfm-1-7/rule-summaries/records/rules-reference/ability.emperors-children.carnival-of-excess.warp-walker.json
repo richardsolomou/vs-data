@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.carnival-of-excess.warp-walker",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Carnival of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.carnival-of-excess"
+    },
+    "summary": "Bearer: an **EMPEROR’S CHILDREN** or **KEEPER OF SECRETS** model.\n\nWhenever it makes an **[advance move](vsdata:core-rule/advance-move)**, the bearer's unit skips its Advance roll; its models get +6\" M instead, for the rest of the phase.\n\nWhenever they make a **[normal move](vsdata:core-rule/normal-move)**, **[advance move](vsdata:core-rule/advance-move)** or **[fall-back move](vsdata:core-rule/fall-back)**, models of the bearer's unit can pass through enemy models. While doing so, a model can enter [Engagement Range](vsdata:core-rule/engagement-range) of those enemy models but cannot end the move there, and passes any **[Desperate Escape test](vsdata:core-rule/desperate-escape)** automatically.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ]
+              },
+              {
+                "keywords": [
+                  "KEEPER OF SECRETS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Carnival of Excess",
+          "effects": [
+            {
+              "kind": "fixed-advance",
+              "noAdvanceRoll": true,
+              "moveBonusInches": 6,
+              "duration": "end-of-phase"
+            },
+            {
+              "kind": "move-through-models",
+              "models": "enemy",
+              "moves": [
+                "normal",
+                "advance",
+                "fall-back"
+              ],
+              "appliesTo": "models-in-bearer-unit",
+              "mayEnterEngagementRange": true,
+              "mayEndInEngagementRange": false,
+              "desperateEscapeTests": "auto-pass"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

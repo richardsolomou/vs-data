@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.auric-champions.gilded-champion",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Auric Champions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.auric-champions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "Any phase, after one of your **ADEPTUS CUSTODES CHARACTER** models has used a datasheet ability limited to once per battle for each unit.",
+      "target": "That model.",
+      "effect": "The model can use that ability one more time, though in a different phase.",
+      "restrictions": "Each **ADEPTUS CUSTODES CHARACTER** model can be targeted by this Stratagem only once in a battle."
+    },
+    "summary": "**When:** Any phase, after one of your **ADEPTUS CUSTODES CHARACTER** models has used a datasheet ability limited to once per battle for each unit.\n\n**Target:** That model.\n\n**Effect:** The model can use that ability one more time, though in a different phase.\n\n**Restrictions:** Each **ADEPTUS CUSTODES CHARACTER** model can be targeted by this Stratagem only once in a battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "perTarget": "battle",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "model",
+            "keywords": [
+              "ADEPTUS CUSTODES",
+              "CHARACTER"
+            ]
+          }
+        },
+        "combat": {
+          "unresolved": "Changes how another rule's attacks resolve or how often an ability is used (a reused ability, spent One Shot weapons, snap shooting), which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Auric Champions",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "any"
+            }
+          ],
+          "trigger": "a friendly model has used a datasheet ability limited to once per battle, per unit",
+          "target": {
+            "side": "friendly",
+            "scope": "model",
+            "count": 1,
+            "keywordsAll": [
+              "ADEPTUS CUSTODES",
+              "CHARACTER"
+            ],
+            "is": "the model that used the ability"
+          },
+          "effects": [
+            {
+              "additionalUsesOfThatAbility": 1,
+              "notInSamePhase": true
+            }
+          ],
+          "limits": {
+            "sameModelPerBattle": 1
+          }
+        }
+      }
+    }
+  }
+}

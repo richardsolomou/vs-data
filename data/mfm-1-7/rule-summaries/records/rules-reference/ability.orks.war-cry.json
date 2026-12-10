@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.war-cry",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "army-rule",
+    "summary": "Once per battle, for your whole army, as [either player's Command phase](vsdata:core-rule/command-phase) begins, you can make every **ORKS** unit of yours with the **Waaagh!** ability **riled up** until the next turn ends.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "orks.waaagh"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ],
+        "detail": {
+          "kind": "army-rule",
+          "faction": "Orks",
+          "usage": {
+            "maximum": 1,
+            "period": "battle",
+            "scope": "army",
+            "optional": true
+          },
+          "when": {
+            "phase": "command",
+            "timing": "start-of-phase",
+            "turn": "unstated"
+          },
+          "recipients": {
+            "side": "friendly",
+            "keywordsAll": [
+              "ORKS"
+            ],
+            "hasAbility": "Waaagh!"
+          },
+          "effect": {
+            "grantState": "riled up",
+            "duration": "until-end-of-next-turn"
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

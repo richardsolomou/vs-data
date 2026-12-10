@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "insane-bravery",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.04",
+    "order": 199,
+    "anchor": "15.04",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.insane-bravery"
+    },
+    "summary": "Spend 1 CP during the [Battle-shock step](vsdata:core-rule/battle-shock-step) in your Command phase, just ahead of a **[Battle-shock roll](vsdata:core-rule/battle-shock)** for one of your units, targeting that unit. That roll counts as passed with no dice needed. Once per battle.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "category": "Core Stratagem",
+          "when": {
+            "turn": "yours",
+            "phase": "command",
+            "step": "battle-shock",
+            "point": "just-before-battle-shock-roll"
+          },
+          "target": {
+            "count": 1,
+            "subject": "the-unit-being-tested",
+            "side": "friendly"
+          },
+          "effect": {
+            "roll": "battle-shock",
+            "result": "passed-automatically"
+          },
+          "frequency": {
+            "printedOnRecord": "once-per-battle",
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          },
+          "cost": {
+            "cp": 1
+          }
+        }
+      }
+    }
+  }
+}

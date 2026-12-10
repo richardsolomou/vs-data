@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.warpstrike-champions.portal-of-spite",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warpstrike Champions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.warpstrike-champions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase).",
+      "target": "A **HERETIC ASTARTES** unit of yours that arrived through [Deep Strike](vsdata:core-ability/deep-strike) this turn and has yet to declare a charge in the phase.",
+      "effect": "The unit gets +2 to its [Charge rolls](vsdata:core-rule/charge-step)."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase).\n\n**Target:** A **HERETIC ASTARTES** unit of yours that arrived through [Deep Strike](vsdata:core-ability/deep-strike) this turn and has yet to declare a charge in the phase.\n\n**Effect:** The unit gets +2 to its [Charge rolls](vsdata:core-rule/charge-step).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warpstrike Champions",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ],
+            "setUpWithDeepStrikeThisTurn": true,
+            "notYetDeclaredChargeThisPhase": true
+          },
+          "effects": [
+            {
+              "chargeRollModifier": 2,
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: the card states no duration, so the effect lasts for the phase in which it was applied"
+            }
+          ],
+          "duration": "end-of-phase",
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

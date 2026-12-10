@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "mission-twist",
+  "id": "chapter-approved-2026-2027.martial-pride",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "pack": "Chapter Approved 2026-2027",
+    "summary": "Making an **[advance move](vsdata:core-rule/advance-move)** does not stop a **BATTLELINE** unit from starting an [action](vsdata:core-rule/actions) that turn. A **BATTLELINE** unit can also shoot on the turn it began an [action](vsdata:core-rule/actions).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "items": [
+            {
+              "kind": "allow-start-action",
+              "unit": {
+                "requiresKeywords": [
+                  "BATTLELINE"
+                ]
+              },
+              "after": {
+                "event": "advance-move",
+                "window": "same-turn"
+              }
+            },
+            {
+              "kind": "allow-shoot",
+              "unit": {
+                "requiresKeywords": [
+                  "BATTLELINE"
+                ]
+              },
+              "after": {
+                "event": "start-action",
+                "window": "same-turn"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

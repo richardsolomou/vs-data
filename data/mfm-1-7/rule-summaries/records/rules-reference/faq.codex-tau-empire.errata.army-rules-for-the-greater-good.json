@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-tau-empire.errata.army-rules-for-the-greater-good",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: T’au Empire",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "tau-empire.for-the-greater-good"
+      }
+    ],
+    "summary": "Errata replacing the [For the Greater Good](vsdata:ability/tau-empire.for-the-greater-good) army rule. With a **T'AU EMPIRE** Army Faction, as your [Shooting phase](vsdata:core-rule/shooting-phase) starts you may make units of yours that have this ability Observers.\n\nIn that Shooting phase:\n\n- Each Observer that is **eligible to shoot** and not yet **selected to shoot** tags 1 **visible** enemy unit as its Spotted unit until the phase ends.\n- **Battle-shocked** and **FORTIFICATION** units cannot tag.\n- Each enemy unit can be Spotted only once per phase.\n- Your units with [For the Greater Good](vsdata:ability/tau-empire.for-the-greater-good) that are not Observers are Guided while targeting at least 1 Spotted unit.\n\nUntil the phase ends, each attack a Guided unit's model makes against a Spotted unit:\n\n- improves its Ballistic Skill by 1\n- has **[[IGNORES COVER]](vsdata:weapon-ability/ignores-cover)** if an Observer with the Markerlight keyword did the spotting",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1e7879a0-7da5-4c68-ae93-ada19f02a2de",
+            "replacesRule": {
+              "armyFaction": "T'AU EMPIRE",
+              "observers": {
+                "when": {
+                  "turn": "own",
+                  "phase": "shooting",
+                  "timing": "start-of-phase"
+                },
+                "optional": true,
+                "eligible": "own-units-with-this-ability"
+              },
+              "spotting": {
+                "when": {
+                  "turn": "own",
+                  "phase": "shooting"
+                },
+                "perObserver": 1,
+                "observerMust": [
+                  "eligible-to-shoot",
+                  "not-selected-to-shoot-this-phase"
+                ],
+                "excludedObservers": [
+                  "FORTIFICATION",
+                  "battle-shocked"
+                ],
+                "target": "visible-enemy-unit",
+                "duration": "end-of-phase",
+                "marksPerEnemyUnitPerPhase": 1
+              },
+              "guided": {
+                "units": "own-units-with-For-the-Greater-Good",
+                "excludes": "Observer units",
+                "while": "targeting-one-or-more-Spotted-units"
+              },
+              "guidedAttackVsSpotted": {
+                "ballisticSkillImprove": 1,
+                "duration": "end-of-phase",
+                "grantIfMarkedByObserverWithKeyword": {
+                  "keyword": "Markerlight",
+                  "ability": "IGNORES COVER"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

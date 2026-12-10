@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.angron.reborn-in-blood",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Angron",
+    "summary": "As a [battle round](vsdata:core-rule/start-of-battle-round) begins, while this model is **destroyed**, a triple 6 in your [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) roll can go to this ability, in place of activating [Blessings of Khorne](vsdata:ability/world-eaters.blessings-of-khorne) that round. Then it counts as no longer **destroyed**, and when Reinforcements arrive in [your next Movement phase](vsdata:core-rule/movement-phase), you set it up via **[Deep Strike](vsdata:core-ability/deep-strike)**, anywhere on the battlefield, with 8 wounds left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "round-start",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "actor": "controlling player",
+          "prerequisites": [
+            "Angron destroyed",
+            "triple 6 on Blessings of Khorne roll"
+          ],
+          "trigger": "start of battle round",
+          "optional": true,
+          "replaces": "activating a Blessing of Khorne",
+          "return": {
+            "actor": "Angron",
+            "timing": "Reinforcements step of next own Movement phase",
+            "method": "Deep Strike",
+            "remainingWounds": 8
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "world-eaters.blessings-of-khorne"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "start-of-battle-round"
+          }
+        ]
+      }
+    }
+  }
+}

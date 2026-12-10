@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-agents.veiled-blade-elimination-force.orbital-oversight",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Veiled Blade Elimination Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-agents.veiled-blade-elimination-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit picks its targets.",
+      "target": "An **AGENTS OF THE IMPERIUM INFANTRY** unit of yours that is a target of at least one of that enemy unit's attacks.",
+      "effect": "Only models up to 18\" from the unit, or up to 6\" if it has [Lone Operative](vsdata:core-ability/lone-operative), can make ranged attacks against it, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit picks its targets.\n\n**Target:** An **AGENTS OF THE IMPERIUM INFANTRY** unit of yours that is a target of at least one of that enemy unit's attacks.\n\n**Effect:** Only models up to 18\" from the unit, or up to 6\" if it has [Lone Operative](vsdata:core-ability/lone-operative), can make ranged attacks against it, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "AGENTS OF THE IMPERIUM",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes which units can be seen, targeted or attacked (detection range, hidden, attack range or forced targets), which the format can't state; withheld."
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-selects-attack-targets",
+            "actor": "enemy-attacking-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "AGENTS OF THE IMPERIUM"
+            ],
+            "allKeywords": [
+              "INFANTRY"
+            ],
+            "triggerRelation": {
+              "event": "selected-as-target-of-triggering-attacks",
+              "minimum": 1
+            }
+          },
+          "effects": [
+            {
+              "kind": "restrict-ranged-attack-targeting",
+              "recipient": "target-unit",
+              "actor": "attacking-model",
+              "rangeLimit": {
+                "unit": "inch",
+                "amount": 18,
+                "comparator": "at-most",
+                "from": "target-unit"
+              },
+              "replacement": {
+                "condition": {
+                  "targetAbility": "Lone Operative"
+                },
+                "rangeLimit": {
+                  "unit": "inch",
+                  "amount": 6,
+                  "comparator": "at-most",
+                  "from": "target-unit"
+                }
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "lone-operative"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

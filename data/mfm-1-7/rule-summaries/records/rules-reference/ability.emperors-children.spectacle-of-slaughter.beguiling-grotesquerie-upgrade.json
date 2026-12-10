@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.spectacle-of-slaughter.beguiling-grotesquerie-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Spectacle of Slaughter",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.spectacle-of-slaughter"
+    },
+    "summary": "Bearer: a **FLAWLESS BLADES** unit (Upgrade).\n\nEnemy units cannot make **[snap shooting](vsdata:core-rule/snap-shooting)** attacks that target the bearer.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 15,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "EMPEROR’S CHILDREN"
+                ],
+                "unit": {
+                  "kind": "unit",
+                  "id": "emperors-children.flawless-blades"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Spectacle of Slaughter",
+          "effects": [
+            {
+              "kind": "targeting-restriction",
+              "enemyAttacks": "snap-shooting",
+              "cannotTarget": "this-unit"
+            }
+          ],
+          "upgrade": true
+        }
+      }
+    }
+  }
+}

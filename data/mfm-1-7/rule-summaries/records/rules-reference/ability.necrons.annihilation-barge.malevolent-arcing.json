@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.annihilation-barge.malevolent-arcing",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Annihilation Barge",
+    "summary": "After this model shoots in [your Shooting phase](vsdata:core-rule/shooting-phase), you can pick an enemy unit that its Twin Tesla Destructor hit in the phase. Roll a D6 for that unit and a D6 for each other enemy unit up to 3\" from it; each unit rolling 5+ counts as struck by arcing energies. Once every attack this model makes against that unit is resolved, each struck unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "trigger": {
+              "phase": "shooting",
+              "turn": "own",
+              "event": "this-model-has-shot"
+            },
+            "pick": {
+              "upTo": 1,
+              "target": "enemy-unit-hit-by-twin-tesla-destructor-this-phase"
+            },
+            "rolls": {
+              "dice": "D6",
+              "for": [
+                "picked-unit",
+                "each-other-enemy-unit-within"
+              ],
+              "distance": {
+                "unit": "inch",
+                "amount": 3
+              },
+              "threshold": 5
+            },
+            "effect": {
+              "mortalWounds": "D3",
+              "timing": "after-resolving-this-models-attacks-against-picked-unit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

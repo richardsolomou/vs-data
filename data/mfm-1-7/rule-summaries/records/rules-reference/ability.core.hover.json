@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "core.hover",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "core-ability",
+    "group": "Core",
+    "summary": "Whenever it [takes to the skies](vsdata:core-rule/flying-models), this unit's maximum distance does not lose the usual 2\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "datasheet-ability",
+          "holder": "the unit whose datasheet has the ability ('this unit')",
+          "trigger": {
+            "event": "takes to the skies",
+            "rule": "21.03",
+            "everyTime": true
+          },
+          "effect": {
+            "removes": "the 2\" reduction to the move's maximum distance",
+            "reductionInches": 2
+          },
+          "scope": {
+            "onlyTheReduction": true,
+            "otherTakeToTheSkiesEffectsUnchanged": true,
+            "makesTakingToTheSkiesMandatory": false,
+            "grantsFly": false,
+            "keywordGate": false,
+            "namesMoveTypes": false,
+            "movesCovered": {
+              "via": "21.03",
+              "moves": [
+                "Normal",
+                "Advance",
+                "Fall Back",
+                "Charge"
+              ],
+              "ingress": false
+            }
+          },
+          "chargeInteraction": {
+            "rule": "11.04",
+            "maximumDistanceThere": "the Charge roll (existing 11.04 draft)",
+            "orderQuestionArises": false,
+            "why": "21.03 and 11.04 do not say whether the 2\" cut applies before charge targets are chosen within the maximum distance; a Hover unit has no cut, so the question does not arise for it"
+          },
+          "descriptiveSentence": {
+            "printed": true,
+            "normative": false
+          },
+          "faq": "silent",
+          "attachment": {
+            "kind": "core-ability",
+            "keywordId": "hover",
+            "role": "abilities"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.carnival-of-excess.ecstatic-slaughter",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Carnival of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.carnival-of-excess"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **LEGIONS OF EXCESS** units **destroys** an enemy unit.",
+      "target": "Your **LEGIONS OF EXCESS** unit that made the kill, plus an **unengaged** **EMPEROR’S CHILDREN** unit of yours up to 6\" from it.",
+      "effect": "The picked **EMPEROR’S CHILDREN** unit gets to declare a charge. Should it charge after being **selected to fight** earlier in the phase, it does not fight a second time in that phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **LEGIONS OF EXCESS** units **destroys** an enemy unit.\n\n**Target:** Your **LEGIONS OF EXCESS** unit that made the kill, plus an **unengaged** **EMPEROR’S CHILDREN** unit of yours up to 6\" from it.\n\n**Effect:** The picked **EMPEROR’S CHILDREN** unit gets to declare a charge. Should it charge after being **selected to fight** earlier in the phase, it does not fight a second time in that phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-destroyed-enemy"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "LEGIONS OF EXCESS"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Lets a unit charge outside its own Charge phase and keep the Charge bonus, which changes when that bonus applies; withheld."
+        },
+        "detail": {
+          "detachment": "Carnival of Excess",
+          "trigger": {
+            "turn": "either",
+            "phases": [
+              "fight"
+            ],
+            "timing": "after-unit-destroys-enemy-unit"
+          },
+          "target": {
+            "side": "friendly",
+            "units": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "LEGIONS OF EXCESS"
+                ],
+                "is": "unit-that-destroyed-enemy"
+              },
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "EMPEROR'S CHILDREN"
+                ],
+                "withinInchesOfFirst": 6,
+                "notInEngagementRange": true
+              }
+            ]
+          },
+          "effects": [
+            {
+              "kind": "declare-charge",
+              "unit": "EMPEROR'S CHILDREN unit",
+              "optional": true,
+              "restriction": "if-already-selected-to-fight-this-phase-cannot-fight-again-this-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

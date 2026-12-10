@@ -1,0 +1,108 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.fist-of-the-god-emperor.purge-and-sanctify",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Fist of the God-Emperor",
+    "detachment": {
+      "kind": "detachment",
+      "id": "black-templars.fist-of-the-god-emperor"
+    },
+    "summary": "Whenever a **CRUSADER SQUAD** unit of yours makes a [surge move](vsdata:core-rule/surge-move), you can pick the [objective](vsdata:core-rule/objectives) nearest to it in place of a [surge target](vsdata:core-rule/surge-moves). If you do, every model in the unit ends that move as near as it can to that objective.\n\nYour army can contain **BLACK TEMPLARS** units, and no **ADEPTUS ASTARTES** units of any other Chapter.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "surge-moves"
+          }
+        ],
+        "detail": {
+          "scope": {
+            "factionId": "28162de0-fd36-450b-87ee-39e973ead32d",
+            "faction": "Black Templars",
+            "detachmentId": "c7cef828-bc60-4501-9309-dd7a1bb6d0b9",
+            "detachment": "Fist of the God-Emperor",
+            "uniqueTags": [],
+            "sourceId": "c7cef828-bc60-4501-9309-dd7a1bb6d0b9:purge-and-sanctify",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "trigger": {
+            "event": "move-performed",
+            "move": "surge",
+            "actor": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "CRUSADER SQUAD"
+              ]
+            }
+          },
+          "selection": {
+            "type": "replace-surge-target",
+            "optional": true,
+            "target": {
+              "kind": "objective",
+              "nearestTo": "triggering-unit"
+            }
+          },
+          "effect": {
+            "type": "move-end-position",
+            "subject": "each-model-in-triggering-unit",
+            "asCloseAsPossibleTo": "selected-objective"
+          },
+          "roster": {
+            "type": "roster-restriction",
+            "permits": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "Black Templars"
+              ]
+            },
+            "excludes": {
+              "owner": "friendly",
+              "level": "unit",
+              "allOf": [
+                "Adeptus Astartes"
+              ],
+              "chapter": {
+                "otherThan": "Black Templars"
+              }
+            }
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

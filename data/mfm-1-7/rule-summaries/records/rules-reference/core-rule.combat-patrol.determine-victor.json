@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "combat-patrol.determine-victor",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Combat Patrol",
+    "section": "01. Combat Patrol Mission Sequence",
+    "ruleNumber": "01.11",
+    "order": 12,
+    "anchor": "01.11",
+    "summary": "When the battle ends, the player with more VP wins; equal VP is a draw.\n\nEach player scores VP for:\n\n- their own Combat Patrol mission\n- 10 VP for painting their army to Battle Ready standard\n\nFor a new player’s first few games with their Combat Patrol, ignoring the painting VP is recommended, but Combat Patrol events still award it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "procedure": "decide-combat-patrol-result",
+          "timing": "battle-end",
+          "winner": "highest-vp",
+          "equalVP": "draw",
+          "victoryPointSources": [
+            {
+              "kind": "mission",
+              "scope": "each-players-own-combat-patrol-mission"
+            },
+            {
+              "kind": "painting-bonus",
+              "points": 10,
+              "condition": "own-army-battle-ready"
+            }
+          ],
+          "paintingAdvice": {
+            "kind": "recommendation",
+            "for": "new-player-in-early-outings-with-patrol",
+            "recommendation": "ignore-battle-ready-vp",
+            "battleReadyBonusAppliesAtCombatPatrolEvents": true
+          }
+        }
+      }
+    }
+  }
+}

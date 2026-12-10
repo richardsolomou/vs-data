@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.talos.mindless-killing-machines",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Talos",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) begins, you can Empower this unit by paying a [Pain token](vsdata:ability/drukhari.power-from-pain). While it remains Empowered, whenever a melee attack **destroys** one of its models that has yet to fight this phase, roll a D6. On a 2+, the model stays on the battlefield: once the attacking unit finishes its attacks, it can fight, and is then removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-unit",
+          "recipient": "datasheet-unit",
+          "trigger": {
+            "phase": "Fight",
+            "turnOwner": "either",
+            "edge": "start"
+          },
+          "optional": true,
+          "cost": {
+            "resource": "Pain token",
+            "amount": 1
+          },
+          "designation": "Empowered",
+          "effect": {
+            "requires": "Empowered",
+            "trigger": "each model in recipient destroyed by melee attack",
+            "requiresModelHasFoughtThisPhase": false,
+            "check": {
+              "dice": 1,
+              "sides": 6,
+              "atLeast": 2
+            },
+            "success": {
+              "deferRemoval": true,
+              "actor": "destroyed-model",
+              "mayFight": true,
+              "timing": "after attacker unit finishes its attacks",
+              "removeAfterward": true
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

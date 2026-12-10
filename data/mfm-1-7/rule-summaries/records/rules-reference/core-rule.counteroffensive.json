@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "counteroffensive",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "15. Stratagems",
+    "ruleNumber": "15.12",
+    "order": 207,
+    "anchor": "15.12",
+    "stratagem": {
+      "kind": "ability",
+      "id": "core.counteroffensive"
+    },
+    "summary": "Spend 2 CP during the opponent's [Fight phase](vsdata:core-rule/fight-phase), in its [Fight step](vsdata:core-rule/fight-step), right after an enemy unit finishes its attacks, on a friendly unit **[eligible to fight](vsdata:core-rule/fight-step)**. Until the phase ends it has **[Fights First](vsdata:core-ability/fights-first)**, and you must pick it as your next unit to fight.\n\nLike any Stratagem, it can be used only [once per phase](vsdata:core-rule/using-stratagems).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-stratagem",
+          "category": "Core Stratagem",
+          "when": {
+            "turn": "opponent",
+            "phase": "fight",
+            "step": "fight",
+            "stepRule": "12.04",
+            "point": "just-after-enemy-unit-resolved-attacks"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "eligibleToFight": true,
+            "eligibilityRule": "12.04"
+          },
+          "effect": {
+            "duration": "end-of-phase",
+            "grant": {
+              "ability": "Fights First",
+              "rule": "24.13"
+            },
+            "selection": {
+              "mustBeNextSelectedToFight": true,
+              "rule": "12.04"
+            }
+          },
+          "frequency": {
+            "printedOnRecord": null,
+            "general": {
+              "rule": "15.01",
+              "limit": "once-per-phase",
+              "scope": "same Stratagem"
+            }
+          },
+          "cost": {
+            "cp": 2
+          }
+        }
+      }
+    }
+  }
+}

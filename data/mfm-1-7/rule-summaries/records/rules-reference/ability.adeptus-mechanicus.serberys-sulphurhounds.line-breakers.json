@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.serberys-sulphurhounds.line-breakers",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Serberys Sulphurhounds",
+    "summary": "Whenever this unit finishes a [Charge move](vsdata:core-rule/charge-move), pick an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of it. Roll a D6 for each of this unit's models in Engagement Range of the picked unit, with +2 to each roll if this unit began that Charge move up to 6\" from an **ADEPTUS MECHANICUS BATTLELINE** unit of yours. The picked unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Serberys Sulphurhounds",
+          "trigger": {
+            "event": "ends-charge-move"
+          },
+          "selection": {
+            "count": 1,
+            "side": "enemy",
+            "withinEngagementRange": true
+          },
+          "roll": {
+            "dice": "D6",
+            "diceSides": 6,
+            "perModelInEngagementRange": true,
+            "bonus": {
+              "add": 2,
+              "condition": {
+                "chargeStartedWithinInches": 6,
+                "of": {
+                  "side": "friendly",
+                  "keywordsAll": [
+                    "ADEPTUS MECHANICUS",
+                    "BATTLELINE"
+                  ]
+                }
+              }
+            },
+            "success": "4+",
+            "mortalWoundsPerSuccess": 1
+          }
+        }
+      }
+    }
+  }
+}

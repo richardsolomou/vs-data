@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.skull-altar.shadow-of-khorne",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Skull Altar",
+    "summary": "Every part of the battlefield up to 6\" from this **FORTIFICATION** is in the [Shadow of Chaos](vsdata:ability/chaos-daemons.the-shadow-of-chaos) of your army. Also, while a **KHORNE LEGIONES DAEMONICA** unit of yours is up to 6\" from this **FORTIFICATION**, you can re-roll its [Battle-shock tests](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.skull-altar.fortification"
+          },
+          {
+            "kind": "ability",
+            "id": "chaos-daemons.the-shadow-of-chaos"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          }
+        ],
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-fortification",
+          "effects": [
+            {
+              "kind": "counts-as",
+              "recipient": "battlefield area",
+              "withinInches": 6,
+              "origin": "source",
+              "designation": "your army Shadow of Chaos"
+            },
+            {
+              "kind": "re-roll",
+              "recipient": "friendly unit",
+              "requiresKeyword": "KHORNE LEGIONES DAEMONICA",
+              "withinInches": 6,
+              "origin": "source",
+              "roll": "Battle-shock test",
+              "optional": true,
+              "perTest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

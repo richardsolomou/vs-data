@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.corsair-coterie.infamy-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Corsair Coterie",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.corsair-coterie"
+    },
+    "summary": "Bearer: an **ANHRATHE** unit.\n\n**Aura (3\")**: models in enemy units in range get -1 OC, but never below 1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "unit",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ANHRATHE"
+                ]
+              }
+            ],
+            "epicHeroes": true,
+            "nonCharacters": true
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Corsair Coterie",
+          "aura": true,
+          "effects": [
+            {
+              "appliesTo": {
+                "side": "enemy",
+                "withinInches": 3
+              },
+              "characteristic": "OC",
+              "subtract": 1,
+              "minimum": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

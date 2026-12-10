@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.spectacle-of-spite.pharmacophex",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Spectacle of Spite",
+    "detachment": {
+      "kind": "detachment",
+      "id": "drukhari.spectacle-of-spite"
+    },
+    "summary": "Bearer: a **SUCCUBUS** model.\n\nAs [your Command phase](vsdata:core-rule/command-phase) begins, once you have picked your army's active [Combat Drugs](vsdata:ability/drukhari.spectacle-of-spite.combat-drugs), roll a D6 and find the result in the Combat Drugs list. The bearer's unit gets that drug as well as your army's other active Combat Drugs until [your next Command phase](vsdata:core-rule/command-phase). A drug your army already has active adds nothing more.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SUCCUBUS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "command",
+            "player": "self",
+            "timing": "start",
+            "after": "army-wide-drug-selection"
+          },
+          "roll": {
+            "diceCount": 1,
+            "die": "D6",
+            "table": "Combat Drugs"
+          },
+          "application": {
+            "recipient": "bearers-unit",
+            "selection": "rolled-result",
+            "stacksWithArmyEffect": true,
+            "duplicate": {
+              "condition": "rolled-result-already-active-for-army",
+              "additionalEffect": false
+            },
+            "expires": {
+              "point": "start",
+              "phase": "command",
+              "player": "self",
+              "occurrence": "next"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.spectacle-of-spite.combat-drugs"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.blood-legion.gateway-unto-damnation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Blood Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.blood-legion"
+    },
+    "summary": "Bearer: **LEGIONES DAEMONICA KHORNE MONSTER** model.\n\nThe bearer's **[Deadly Demise](vsdata:core-ability/deadly-demise)** roll succeeds on a 2+ instead of a 6. After the bearer has destroyed at least 1 enemy unit this battle, it gets Deadly Demise D3+3, replacing any other Deadly Demise its datasheet gives it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "KHORNE",
+                  "MONSTER"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deadly Demise D3+3",
+              "to": "bearer",
+              "named": true,
+              "conditional": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Blood Legion",
+          "effects": [
+            {
+              "ability": "core-ability:deadly-demise",
+              "roll": "D6",
+              "mortalWoundsOn": "2+",
+              "mortalWoundsOnValue": 2,
+              "insteadOf": 6
+            },
+            {
+              "condition": {
+                "bearerDestroyedEnemyUnitsThisBattleAtLeast": 1
+              },
+              "deadlyDemise": "D3+3",
+              "replacesDatasheetDeadlyDemise": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          }
+        ]
+      }
+    }
+  }
+}

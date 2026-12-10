@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.stormlord.mount-up",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Stormlord",
+    "summary": "As [your opponent's Movement phase](vsdata:core-rule/movement-phase) ends, if no models are [embarked](vsdata:core-rule/embarking) in this **TRANSPORT**, you can pick an **ASTRA MILITARUM INFANTRY** unit of yours, other than an **ARTILLERY** unit, wholly within 6\" of it. Unless that unit is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, it can embark in this **TRANSPORT**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.stormlord.transport"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "timing": {
+            "turn": "opponent",
+            "phase": "movement",
+            "point": "end"
+          },
+          "condition": "no-models-embarked",
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "ASTRA MILITARUM",
+              "INFANTRY"
+            ],
+            "excludesKeywords": [
+              "ARTILLERY"
+            ],
+            "whollyWithinInches": 6
+          },
+          "effect": {
+            "mayEmbark": true,
+            "unless": "selected-unit-within-engagement-range-of-enemy"
+          }
+        }
+      }
+    }
+  }
+}

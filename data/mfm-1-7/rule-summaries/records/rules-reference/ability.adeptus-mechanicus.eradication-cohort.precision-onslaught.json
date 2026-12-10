@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-mechanicus.eradication-cohort.precision-onslaught",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Eradication Cohort",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-mechanicus.eradication-cohort"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "charge"
+      ],
+      "turn": "own",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "[Your Charge phase](vsdata:core-rule/charge-phase), after a **SICARIAN** unit of yours declares a charge.",
+      "target": "That **SICARIAN** unit.",
+      "effect": "Whenever the unit finishes a [Charge move](vsdata:core-rule/charge-move) in the phase, pick an enemy unit it is in [Engagement Range](vsdata:core-rule/engagement-range) of, and roll a D6 for each of its models in Engagement Range of the picked unit. The picked unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+."
+    },
+    "summary": "**When:** [Your Charge phase](vsdata:core-rule/charge-phase), after a **SICARIAN** unit of yours declares a charge.\n\n**Target:** That **SICARIAN** unit.\n\n**Effect:** Whenever the unit finishes a [Charge move](vsdata:core-rule/charge-move) in the phase, pick an enemy unit it is in [Engagement Range](vsdata:core-rule/engagement-range) of, and roll a D6 for each of its models in Engagement Range of the picked unit. The picked unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-declared-charge"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "SICARIAN"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Deals mortal wounds outside attacks, which the format's mortal-wounds effect is for but the reader does not read in this wording; withheld until it does."
+        },
+        "detail": {
+          "detachment": "Eradication Cohort",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "charge",
+                "turn": "own"
+              }
+            ],
+            "event": "friendly-sicarian-unit-declares-charge"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "SICARIAN"
+            ],
+            "is": "that-unit"
+          },
+          "effects": [
+            {
+              "kind": "on-charge-move-end",
+              "duration": "phase",
+              "selectEnemy": {
+                "count": 1,
+                "withinEngagementRange": true
+              },
+              "rollPerModelInEngagementRange": {
+                "dice": "D6",
+                "diceSides": 6,
+                "success": "4+",
+                "mortalWoundsPerSuccess": 1
+              }
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          }
+        ]
+      }
+    }
+  }
+}

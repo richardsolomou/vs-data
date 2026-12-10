@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.runt-swarm.sneaky-little-gitz",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Runt Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.runt-swarm"
+    },
+    "summary": "Your **GRETCHIN** units get **BATTLELINE**.\n\nWhenever a **GRETCHIN** unit of yours is picked for an [Advance move](vsdata:core-rule/advance-move) or [Fall-back move](vsdata:core-rule/fall-back), it is not made ineligible to [start an Action](vsdata:core-rule/actions) by that move.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "keywords": [
+            {
+              "keyword": "BATTLELINE",
+              "to": "unit",
+              "recipientKeywords": [
+                "GRETCHIN"
+              ]
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "actions"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          }
+        ],
+        "detail": {
+          "target": {
+            "owner": "friendly",
+            "level": "unit",
+            "allOf": [
+              "Gretchin"
+            ]
+          },
+          "effects": [
+            {
+              "type": "keyword-grant",
+              "keyword": "Battleline",
+              "target": {
+                "owner": "friendly",
+                "level": "unit",
+                "allOf": [
+                  "Gretchin"
+                ]
+              }
+            },
+            {
+              "type": "eligibility-exception",
+              "action": "start-action",
+              "ignores": "triggering-move-only",
+              "target": {
+                "owner": "friendly",
+                "level": "unit",
+                "allOf": [
+                  "Gretchin"
+                ]
+              },
+              "trigger": {
+                "event": "selected-to-move",
+                "moveTypes": [
+                  "advance",
+                  "fall-back"
+                ]
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

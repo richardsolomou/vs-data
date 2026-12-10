@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.wraithknight.titanic-strides",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Wraithknight",
+    "summary": "During each [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [fall-back move](vsdata:core-rule/fall-back) of this model, it can pass through models other than **TITANIC** models, and through terrain feature sections up to 4\" tall. While doing so:\n\n- it can enter enemy models' [Engagement Range](vsdata:core-rule/engagement-range), but must finish the move outside it\n- it can also pass through terrain feature sections taller than 4\"; if it does, roll a D6 after the move, and a 1 makes this model [battle-shocked](vsdata:core-rule/battle-shock)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "during": [
+              "normal-move",
+              "advance-move",
+              "fall-back-move"
+            ],
+            "effects": [
+              {
+                "moveThrough": {
+                  "models": {
+                    "keywordsNone": [
+                      "TITANIC"
+                    ]
+                  },
+                  "terrainSectionsMaxHeightInches": 4
+                }
+              },
+              {
+                "mayCrossEngagementRange": true,
+                "cannotEndWithinEngagementRange": true
+              },
+              {
+                "moveThroughTallerTerrain": {
+                  "overHeightInches": 4,
+                  "afterMove": {
+                    "roll": "D6",
+                    "onResult": 1,
+                    "becomes": "battle-shocked"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

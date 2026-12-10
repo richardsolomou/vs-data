@@ -1,0 +1,631 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.madcap-meks.unpredictable-genius",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Madcap Meks",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.madcap-meks"
+    },
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), whenever all the ranged attacks of a **BIG MEK**, **MEK GUNZ**, **MORKANAUT** or **WAZBOM BLASTAJET** unit of yours target one enemy unit, roll a D6. Each D6 result gives an effect:\n\n- **Dat's Weird** (1): the target gets a 4+ [invulnerable save](vsdata:core-rule/save-rolls) until your unit finishes shooting.\n- **Hop Splat** (2-3): pick another enemy unit up to 3\" from the target; that other unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).\n- **Seekerz** (4): those attacks get +1 to [Hit](vsdata:core-rule/hit-rolls).\n- **Lifted** (5): the target gets **FLY** and is denied the [benefit of cover](vsdata:core-rule/benefit-of-cover), both until your unit finishes shooting.\n- **Runtified** (6): the target gets -1 T, lasting until your unit finishes shooting.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "BIG MEK"
+                ],
+                [
+                  "MEK GUNZ"
+                ],
+                [
+                  "MORKANAUT"
+                ],
+                [
+                  "WAZBOM BLASTAJET"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "option": "4: Seekerz",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "5: Lifted",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                },
+                {
+                  "option": "6: Runtified",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetToughness": -1
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "1: Dat's Weird",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "2–3: Hop Splat",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "4: Seekerz",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "5: Lifted",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "IGNORES COVER"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "6: Runtified",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "targetToughness": -1
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "option": "4: Seekerz",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BIG MEK",
+                        "MEK GUNZ",
+                        "MORKANAUT",
+                        "WAZBOM BLASTAJET"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "5: Lifted",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BIG MEK",
+                        "MEK GUNZ",
+                        "MORKANAUT",
+                        "WAZBOM BLASTAJET"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                },
+                {
+                  "option": "6: Runtified",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "BIG MEK",
+                        "MEK GUNZ",
+                        "MORKANAUT",
+                        "WAZBOM BLASTAJET"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "targetToughness": -1
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "1: Dat's Weird",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "2–3: Hop Splat",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  },
+                  {
+                    "option": "4: Seekerz",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BIG MEK",
+                          "MEK GUNZ",
+                          "MORKANAUT",
+                          "WAZBOM BLASTAJET"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "rolls": {
+                          "hitModifier": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "5: Lifted",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BIG MEK",
+                          "MEK GUNZ",
+                          "MORKANAUT",
+                          "WAZBOM BLASTAJET"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "IGNORES COVER"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "6: Runtified",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "BIG MEK",
+                          "MEK GUNZ",
+                          "MORKANAUT",
+                          "WAZBOM BLASTAJET"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "targetToughness": -1
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "ask": {
+                  "unitHas": "BIG MEK"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "MEK GUNZ"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "MORKANAUT"
+                },
+                "yes": 5,
+                "no": 6
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "WAZBOM BLASTAJET"
+                },
+                "yes": 7,
+                "no": 8
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 1,
+            "own.many.known": 0,
+            "own.many.unknown": 1,
+            "leading.one.known": 0,
+            "leading.one.unknown": 1,
+            "leading.many.known": 0,
+            "leading.many.unknown": 1,
+            "aura.one.known": 0,
+            "aura.one.unknown": 1,
+            "aura.many.known": 0,
+            "aura.many.unknown": 1,
+            "stratagem-shooting.one.known": 0,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 0,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 0,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 0,
+            "stratagem-fight.many.unknown": 1,
+            "stratagem-both.one.known": 0,
+            "stratagem-both.one.unknown": 1,
+            "stratagem-both.many.known": 0,
+            "stratagem-both.many.unknown": 1,
+            "army.one.known": 0,
+            "army.one.unknown": 1,
+            "army.many.known": 0,
+            "army.many.unknown": 1
+          },
+          "optionSummaries": {
+            "1: Dat's Weird": "On a 1, the target gets a 4+ invulnerable save while your unit is shooting.",
+            "2–3: Hop Splat": "On a 2 or 3, pick another enemy unit up to 3\" from the target: it takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds).",
+            "4: Seekerz": "On a 4, those attacks get +1 to Hit.",
+            "5: Lifted": "On a 5, while your unit is shooting, the target gets **FLY** and the [Benefit of Cover](vsdata:core-rule/benefit-of-cover) does not apply to it.",
+            "6: Runtified": "On a 6, the target gets -1 T while your unit is shooting."
+          }
+        },
+        "detail": {
+          "target": {
+            "owner": "friendly",
+            "level": "unit",
+            "anyOf": [
+              "Big Mek",
+              "Mek Gunz",
+              "Morkanaut",
+              "Wazbom Blastajet"
+            ]
+          },
+          "trigger": {
+            "event": "target-selection",
+            "phase": "shooting",
+            "owner": "self"
+          },
+          "condition": {
+            "type": "single-enemy-target",
+            "attackType": "ranged",
+            "quantifier": "all"
+          },
+          "roll": {
+            "dice": "D6",
+            "count": 1
+          },
+          "effect": {
+            "type": "roll-table",
+            "results": [
+              {
+                "range": [
+                  1
+                ],
+                "name": "Dat’s Weird",
+                "effect": {
+                  "type": "set-invulnerable-save",
+                  "threshold": 4,
+                  "recipient": "attack-target",
+                  "expires": {
+                    "event": "unit-finished-shooting",
+                    "subject": "triggering-unit"
+                  }
+                }
+              },
+              {
+                "range": [
+                  2,
+                  3
+                ],
+                "name": "Hop Splat",
+                "selection": {
+                  "owner": "enemy",
+                  "level": "unit",
+                  "count": 1,
+                  "excludes": "attack-target",
+                  "distance": {
+                    "maximum": 3,
+                    "unit": "inches",
+                    "from": "attack-target"
+                  }
+                },
+                "effect": {
+                  "type": "mortal-wounds",
+                  "dice": "D3",
+                  "count": 1,
+                  "recipient": "selected-other-unit"
+                }
+              },
+              {
+                "range": [
+                  4
+                ],
+                "name": "Seekerz",
+                "effect": {
+                  "type": "roll-modifier",
+                  "roll": "hit",
+                  "operation": "add",
+                  "value": 1,
+                  "recipient": "triggering-attacks"
+                }
+              },
+              {
+                "range": [
+                  5
+                ],
+                "name": "Lifted",
+                "recipient": "attack-target",
+                "expires": {
+                  "event": "unit-finished-shooting",
+                  "subject": "triggering-unit"
+                },
+                "effects": [
+                  {
+                    "type": "keyword-grant",
+                    "keyword": "Fly"
+                  },
+                  {
+                    "type": "deny-benefit-of-cover"
+                  }
+                ]
+              },
+              {
+                "range": [
+                  6
+                ],
+                "name": "Runtified",
+                "effect": {
+                  "type": "stat-modifier",
+                  "stat": "toughness",
+                  "operation": "add",
+                  "value": -1,
+                  "recipient": "attack-target",
+                  "expires": {
+                    "event": "unit-finished-shooting",
+                    "subject": "triggering-unit"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "benefit-of-cover"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "save-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

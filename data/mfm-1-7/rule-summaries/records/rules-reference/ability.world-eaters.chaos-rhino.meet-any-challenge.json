@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.chaos-rhino.meet-any-challenge",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Chaos Rhino",
+    "summary": "During [your opponent's Movement phase](vsdata:core-rule/movement-phase), whenever an enemy unit gets set up, or finishes a **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)** or **[Fall Back move](vsdata:core-rule/fall-back)**, up to 8\" from this model, the units embarked in it can disembark.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Chaos Rhino",
+          "when": {
+            "phase": "movement",
+            "turn": "opponent",
+            "event": "enemy-unit-set-up-or-ends-normal-advance-or-fall-back-move"
+          },
+          "rangeInches": 8,
+          "effect": "embarked-units-may-disembark"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

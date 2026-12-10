@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.pactbound-zealots.torpefying-refrain",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Pactbound Zealots",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.pactbound-zealots"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **HERETIC ASTARTES** unit of yours.",
+      "effect": "The unit can declare a charge even after making a [fall-back move](vsdata:core-rule/fall-back) that turn, for the rest of the turn. If it is a **SLAANESH** unit, it can instead shoot as well as declare a charge even after making an [advance move](vsdata:core-rule/advance-move) or a fall-back move that turn, for the rest of the turn."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **HERETIC ASTARTES** unit of yours.\n\n**Effect:** The unit can declare a charge even after making a [fall-back move](vsdata:core-rule/fall-back) that turn, for the rest of the turn. If it is a **SLAANESH** unit, it can instead shoot as well as declare a charge even after making an [advance move](vsdata:core-rule/advance-move) or a fall-back move that turn, for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Grants or depends on a keyword or ability that conditions combat effects, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Pactbound Zealots",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "own"
+              }
+            ],
+            "event": "phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES"
+            ]
+          },
+          "effects": [
+            {
+              "canChargeAfterFallingBack": true
+            },
+            {
+              "condition": "unit-is-slaanesh",
+              "canShootAfterAdvancingOrFallingBack": true,
+              "canChargeAfterAdvancingOrFallingBack": true
+            }
+          ],
+          "duration": "end-of-turn",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

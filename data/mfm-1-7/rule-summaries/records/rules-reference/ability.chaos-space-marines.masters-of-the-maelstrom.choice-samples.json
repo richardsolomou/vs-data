@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.masters-of-the-maelstrom.choice-samples",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Masters of the Maelstrom",
+    "summary": "In [your Command phase](vsdata:core-rule/command-phase), while **Garreon the Corpsemaster** of this unit stays on the battlefield, pick one of these:\n\n- return a **destroyed** model (not a **CHARACTER** model) to this unit\n- if any of your **HERETIC ASTARTES INFANTRY** units below their **Starting Strength** are up to 3\" from this unit, gain 1CP",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "source": "this-unit",
+          "trigger": {
+            "event": "phase",
+            "phase": "command",
+            "timing": "during",
+            "turn": "your-turn"
+          },
+          "condition": {
+            "model": "Garreon the Corpsemaster",
+            "owner": "this-unit",
+            "location": "battlefield"
+          },
+          "optional": false,
+          "effect": {
+            "options": [
+              {
+                "optional": true,
+                "effect": {
+                  "recipient": "this-unit",
+                  "quantity": 1,
+                  "excludeAnyKeywords": [
+                    "CHARACTER"
+                  ],
+                  "kind": "return-destroyed-models"
+                }
+              },
+              {
+                "condition": {
+                  "exists": {
+                    "origin": "this-unit",
+                    "comparison": "within",
+                    "inclusive": true,
+                    "distanceInches": 3,
+                    "scope": "unit",
+                    "owner": "you",
+                    "minimum": 1,
+                    "requireAllKeywords": [
+                      "HERETIC ASTARTES",
+                      "INFANTRY"
+                    ],
+                    "strength": "below-starting-strength"
+                  }
+                },
+                "effect": {
+                  "recipient": "you",
+                  "quantity": 1,
+                  "kind": "gain-cp"
+                }
+              }
+            ],
+            "kind": "choose-one"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          }
+        ]
+      }
+    }
+  }
+}

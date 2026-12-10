@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "chapter-approved.deploy-armies",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Chapter Approved",
+    "section": "Mission Sequence",
+    "order": 13,
+    "anchor": "8-deploy-armies",
+    "summary": "The Defender places first; then players alternate, each placing one unit wholly within their own deployment zone.\n\n- Leave units in **strategic reserves** (chosen during [formation declarations](vsdata:core-rule/chapter-approved.declare-battle-formations)) off the battlefield.\n- Deploying a **TITANIC** unit makes you skip your next placement.\n- Once you have placed all your units, your opponent sets up any they have left.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "step": 8,
+          "firstPlayer": "defender",
+          "alternating": true,
+          "unitsPerPlacement": 1,
+          "position": "wholly within own deployment zone",
+          "excludes": "strategic-reserves",
+          "skipNextPlacementAfter": "TITANIC unit",
+          "afterOneFinishes": "other player deploys remaining eligible units",
+          "references": [
+            {
+              "target": {
+                "kind": "core-section",
+                "id": "0f10beea-e594-4a21-9c0a-67d59f07ccce.8cd8e655-721e-4f11-81ce-6727e52eb209"
+              },
+              "relationship": "same mission sequence reserves declaration"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

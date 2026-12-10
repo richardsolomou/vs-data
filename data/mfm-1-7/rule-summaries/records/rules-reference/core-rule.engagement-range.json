@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "engagement-range",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "03. Moving",
+    "ruleNumber": "03.04",
+    "order": 73,
+    "anchor": "03.04",
+    "summary": "**Engagement Range** covers everything within 2\" of a model horizontally and 5\" vertically, measured per [Measuring Distances](vsdata:core-rule/measuring-distances) from the nearest point of its base, or of the model itself for a **[FRAME](vsdata:core-rule/frame)** model.\n\n- A friendly model inside the Engagement Range of any enemy models is **engaged** with them, and so are all their units.\n- A unit with no engaged models is **unengaged**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "core-concept",
+          "engagementRange": {
+            "of": "each model",
+            "horizontalInches": 2,
+            "verticalInches": 5
+          },
+          "measuredFrom": {
+            "rule": "01.04",
+            "standardModel": "closest point of the base",
+            "frameModel": {
+              "rule": "17.02",
+              "point": "closest point of the model itself",
+              "unlessStatedOtherwise": true
+            }
+          },
+          "engaged": {
+            "trigger": "a friendly model within Engagement Range of one or more enemy models",
+            "receiving": [
+              "that friendly model",
+              "those enemy models",
+              "the units each of them belongs to"
+            ],
+            "mutual": true
+          },
+          "unengaged": {
+            "unitWhen": "no engaged models"
+          },
+          "gdcOnly": {
+            "extraClauses": false,
+            "adopted": false
+          }
+        }
+      }
+    }
+  }
+}

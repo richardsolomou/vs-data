@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.blue-horrors.exploding-horrors",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Blue Horrors",
+    "summary": "Whenever this unit gets **selected to fight**, it can pick an enemy unit it is in [Engagement Range](vsdata:core-rule/engagement-range) of, and then at least one of its **BRIMSTONE HORROR** models. Roll a D6 for each picked model: if it rolls 4+, the model is **destroyed**, and the enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "datasheet": "Blue Horrors",
+          "trigger": {
+            "event": "unit-selected-to-fight"
+          },
+          "effect": {
+            "optional": true,
+            "select": {
+              "side": "enemy",
+              "count": 1,
+              "within": "engagement-range"
+            },
+            "sacrifice": {
+              "models": "one or more BRIMSTONE HORROR models in this unit",
+              "die": "D6",
+              "success": "4+",
+              "onSuccess": {
+                "modelDestroyed": true,
+                "mortalWoundsToEnemy": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.legion-of-excess.avatar-of-perfection",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Legion of Excess",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.legion-of-excess"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA SLAANESH MONSTER** model.\n\nAs each phase begins, if no other units of yours are up to 6\" from the bearer, you can do any of these:\n\n- re-roll the bearer's [Advance rolls](vsdata:core-rule/advance-move)\n- re-roll the bearer's [Charge rolls](vsdata:core-rule/charge-step)\n- ignore some or all modifiers to the bearer's M and to its Advance and Charge rolls",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 15,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MONSTER",
+                  "SLAANESH"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "enhancement": {
+            "detachment": "Legion of Excess",
+            "points": 15,
+            "eligibility": {
+              "keywordsAll": [
+                "LEGIONES DAEMONICA",
+                "SLAANESH",
+                "MONSTER"
+              ]
+            },
+            "effects": [
+              {
+                "kind": "conditional-benefits",
+                "check": "start of each phase",
+                "condition": {
+                  "noOtherFriendlyUnitsWithinInches": 6
+                },
+                "options": [
+                  {
+                    "kind": "re-roll",
+                    "roll": "advance"
+                  },
+                  {
+                    "kind": "re-roll",
+                    "roll": "charge"
+                  },
+                  {
+                    "kind": "ignore-modifiers",
+                    "to": [
+                      "Move characteristic",
+                      "advance rolls",
+                      "charge rolls"
+                    ],
+                    "which": "any or all"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
+      }
+    }
+  }
+}

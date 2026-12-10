@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.unending-swarm.preservation-imperative",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Unending Swarm",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.unending-swarm"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit picks its targets.",
+      "target": "An **ENDLESS MULTITUDE** unit of yours that is a target of any of that enemy unit's attacks.",
+      "effect": "For the **[[BLAST]](vsdata:weapon-ability/blast)** ability, the unit counts as having fewer than 5 models, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase), after an enemy unit picks its targets.\n\n**Target:** An **ENDLESS MULTITUDE** unit of yours that is a target of any of that enemy unit's attacks.\n\n**Effect:** For the **[[BLAST]](vsdata:weapon-ability/blast)** ability, the unit counts as having fewer than 5 models, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ENDLESS MULTITUDE"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Changes the unit's model count for the Blast ability, which the format's combat effects can't state; withheld until the format has a kind for it."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "blast"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              }
+            ],
+            "event": "enemy-unit-selects-attack-targets",
+            "proximity": "immediate"
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "ENDLESS MULTITUDE"
+            ],
+            "selection": "target-of-one-or-more-triggering-enemy-attacks"
+          },
+          "effects": [
+            {
+              "kind": "treat-unit-size-as-below",
+              "threshold": 5,
+              "subject": "selected-unit",
+              "appliesFor": "blast-only",
+              "until": "end-of-phase"
+            }
+          ],
+          "type": "strategic-ploy"
+        }
+      }
+    }
+  }
+}

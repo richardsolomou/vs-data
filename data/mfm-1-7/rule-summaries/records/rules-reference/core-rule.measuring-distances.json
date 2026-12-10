@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "measuring-distances",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "01. Core Concepts",
+    "ruleNumber": "01.04",
+    "order": 20,
+    "anchor": "01.04",
+    "summary": "Distances are in inches and can be checked whenever you like. Unless stated otherwise, a model’s position relative to other things on the battlefield is measured from or to the nearest point of its base.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "distance-measurement",
+          "units": "inches",
+          "measurementTiming": "any-time",
+          "defaultMeasureFrom": "closest-part-of-base",
+          "within": {
+            "inclusive": true,
+            "model": "any-part-of-base",
+            "unit": "at-least-one-model"
+          },
+          "whollyWithin": {
+            "inclusive": true,
+            "model": "entire-base",
+            "frame": "entire-model",
+            "unit": "all-models"
+          },
+          "nearestTieChosenBy": "controller-of-rule-user",
+          "asCloseAsPossible": {
+            "toModelOrUnit": {
+              "goal": "base-contact-if-legal-and-reachable",
+              "fallback": "nearest-legal-position",
+              "alreadyClosest": "stay-but-count-as-moving"
+            },
+            "toObjective": {
+              "goal": "in-objective-range-if-legal-and-reachable",
+              "fallback": "nearest-legal-position",
+              "alreadyInRange": "may-move-within-allowance-and-end-in-range"
+            }
+          },
+          "baseContact": {
+            "default": "bases-touch",
+            "enemyOverhangException": {
+              "until": "turn-end",
+              "mustReachWithoutOverhang": true,
+              "endAsCloseAsPossible": true,
+              "modelPartsAtMostInchesApart": 1
+            }
+          },
+          "tableQuarters": {
+            "shape": "four-equal-rectangles",
+            "dividerThicknessMm": 1,
+            "axes": [
+              "lengthwise-through-centre",
+              "widthwise-through-centre"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

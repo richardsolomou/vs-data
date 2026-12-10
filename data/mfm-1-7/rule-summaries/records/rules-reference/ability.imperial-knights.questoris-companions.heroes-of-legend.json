@@ -1,0 +1,141 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.heroes-of-legend",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "summary": "As your turn begins, if you have fulfilled your current Oath, set up an extra Oath as [Code Chivalric](vsdata:ability/imperial-knights.code-chivalric) describes, except:\n\n- you cannot pick any Deed or Quality picked before; if a random roll gives you one of those, pick one you have not picked instead\n- once you have picked every Deed and every Quality, you set up no more extra Oaths\n\nQualities of the Oaths you have fulfilled keep applying to every model of yours with [Code Chivalric](vsdata:ability/imperial-knights.code-chivalric). Completing the Deed of an extra Oath gives you 1CP instead, however you picked its Deed or Quality.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "turn-start",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "behavior": "reactive",
+          "scope": {
+            "duration": "permanent"
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "ability-part",
+                "trigger": {
+                  "event": "turn-started",
+                  "condition": {
+                    "type": "player-turn-is",
+                    "parameters": {
+                      "turn": "your-turn"
+                    }
+                  }
+                },
+                "effect": {
+                  "type": "conditional",
+                  "condition": {
+                    "type": "oath-state",
+                    "parameters": {
+                      "ability": "code-chivalric-imperial-knights",
+                      "state": "fulfilled"
+                    }
+                  },
+                  "effect": {
+                    "type": "ability-activate",
+                    "target": "this-unit",
+                    "modifier": {
+                      "ability": "code-chivalric-imperial-knights",
+                      "procedure": "oath"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "oath-modifier",
+                "target": "this-unit",
+                "modifier": {
+                  "ability": "code-chivalric-imperial-knights",
+                  "aspect": "selection",
+                  "domains": [
+                    "deed",
+                    "quality"
+                  ],
+                  "exclude_previously_selected": true,
+                  "duplicate_roll": "choose-unselected",
+                  "stop_when": "all-domains-exhausted"
+                }
+              },
+              {
+                "type": "oath-modifier",
+                "target": {
+                  "owner": "friendly",
+                  "level": "model",
+                  "has_ability": [
+                    "code-chivalric-imperial-knights"
+                  ]
+                },
+                "modifier": {
+                  "ability": "code-chivalric-imperial-knights",
+                  "aspect": "quality-persistence",
+                  "from": "fulfilled"
+                }
+              },
+              {
+                "type": "oath-modifier",
+                "target": "this-unit",
+                "modifier": {
+                  "ability": "code-chivalric-imperial-knights",
+                  "aspect": "deed-reward",
+                  "applies_to": "additional",
+                  "operation": "replace",
+                  "selection_method": "any",
+                  "effect": {
+                    "type": "cp-gain",
+                    "target": "this-model",
+                    "modifier": {
+                      "amount": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "ability",
+            "id": "imperial-knights.code-chivalric"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.warhost.skyborne-sanctuary",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warhost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.warhost"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.",
+      "target": "An **unengaged** **ASURYANI** unit of yours that has been **eligible to fight** in the phase, and a **TRANSPORT** of yours that could carry it.",
+      "effect": "The **ASURYANI** unit can [embark](vsdata:core-rule/embarking) in the **TRANSPORT** if it lies wholly within 6\" of it."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as it ends.\n\n**Target:** An **unengaged** **ASURYANI** unit of yours that has been **eligible to fight** in the phase, and a **TRANSPORT** of yours that could carry it.\n\n**Effect:** The **ASURYANI** unit can [embark](vsdata:core-rule/embarking) in the **TRANSPORT** if it lies wholly within 6\" of it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ASURYANI"
+            ],
+            "conditions": [
+              "unengaged"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Warhost",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "fight",
+              "timing": "end-of-phase"
+            }
+          ],
+          "targets": [
+            {
+              "side": "friendly",
+              "count": 1,
+              "keywordsAll": [
+                "ASURYANI"
+              ],
+              "unengaged": true,
+              "wasEligibleToFightThisPhase": true
+            },
+            {
+              "side": "friendly",
+              "count": 1,
+              "keywordsAll": [
+                "TRANSPORT"
+              ],
+              "canCarryFirstTarget": true
+            }
+          ],
+          "effects": [
+            {
+              "condition": {
+                "whollyWithinInchesOfTransport": 6
+              },
+              "embark": true,
+              "optional": true
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

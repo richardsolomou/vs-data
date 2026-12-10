@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.tesseract-vault.powers-of-the-ctan",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tesseract Vault",
+    "summary": "In [your Shooting phase](vsdata:core-rule/shooting-phase), as this model gets **selected to shoot**, first pick up to 2 of its C’tan Powers weapons, all different. It gets those weapons on top of its other weapons for the rest of the phase, and cannot attack with any C’tan Powers weapon left unpicked.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "ability": {
+            "window": {
+              "turn": "own",
+              "phase": "shooting",
+              "timing": "when-selected-to-shoot"
+            },
+            "pick": {
+              "from": "C’tan Powers weapons",
+              "upTo": 2,
+              "distinct": true
+            },
+            "effects": [
+              {
+                "equippedWithPicked": true,
+                "inAdditionToOtherWeapons": true
+              },
+              {
+                "cannotAttackWith": "C’tan Powers weapons not picked"
+              }
+            ],
+            "duration": "end-of-phase"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

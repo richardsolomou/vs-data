@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.cursed-legion.cold-fervour",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Cursed Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.cursed-legion"
+    },
+    "summary": "Weapons of your **DESTROYER CULT** models get +2 S.\n\nThe first time in a turn that attacks by a **DESTROYER CULT** unit of yours destroy a unit, or drop a unit that was not yet Below Half-strength to Below Half-strength, once that unit has resolved all its attacks, weapons of your **NECRONS** models, other than **DESTROYER CULT**, **MONSTER** and **TITANIC** models, get +2 S for the rest of the turn.\n\nYour **NEKROSOR AMMENTAR** models get Strategic Commander.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "detachmentRule": {
+            "strength": [
+              {
+                "models": {
+                  "entity": "model",
+                  "keywords": [
+                    "DESTROYER CULT"
+                  ]
+                },
+                "weapons": "equipped-by-those-models",
+                "strengthModifier": 2
+              },
+              {
+                "trigger": {
+                  "event": "first-time-each-turn-destroyer-cult-unit-attacks-destroy-or-newly-below-half",
+                  "outcomes": [
+                    {
+                      "targetUnit": "destroyed"
+                    },
+                    {
+                      "targetUnit": "becomes-below-half-strength",
+                      "wasBelowHalfStrength": false
+                    }
+                  ],
+                  "after": "that-unit-finished-resolving-its-attacks"
+                },
+                "models": {
+                  "entity": "model",
+                  "keywords": [
+                    "NECRONS"
+                  ],
+                  "excluding": [
+                    "DESTROYER CULT",
+                    "MONSTER",
+                    "TITANIC"
+                  ]
+                },
+                "weapons": "equipped-by-those-models",
+                "strengthModifier": 2,
+                "duration": "end-of-turn"
+              }
+            ],
+            "grantsAbility": {
+              "to": {
+                "keywords": [
+                  "NEKROSOR AMMENTAR"
+                ],
+                "entity": "model"
+              },
+              "ability": "Strategic Commander"
+            }
+          }
+        }
+      }
+    }
+  }
+}

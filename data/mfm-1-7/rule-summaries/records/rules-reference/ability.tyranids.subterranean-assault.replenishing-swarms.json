@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.subterranean-assault.replenishing-swarms",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Tyranids Faction Pack: Version 1.3",
+    "page": "6",
+    "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_tyranids-an12izciwp-np2hnkcsje.pdf#page=6"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Subterranean Assault",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.subterranean-assault"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "wargear"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "A **TYRANIDS** unit of yours wholly within 9\" of any Tunnel Marker you placed.",
+      "effect": "Pick one of these:\n\n- a model in the unit gets back as many as D3+1 lost wounds\n- as many as D3+1 **destroyed** models whose W is 1 return to the unit, at full wounds"
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** A **TYRANIDS** unit of yours wholly within 9\" of any Tunnel Marker you placed.\n\n**Effect:** Pick one of these:\n\n- a model in the unit gets back as many as D3+1 lost wounds\n- as many as D3+1 **destroyed** models whose W is 1 return to the unit, at full wounds",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      },
+      {
+        "type": "publisher",
+        "title": "Tyranids Faction Pack: Version 1.3",
+        "page": "6",
+        "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_faction_pack_tyranids-an12izciwp-np2hnkcsje.pdf#page=6"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "TYRANIDS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "window": [
+            "your Movement phase"
+          ],
+          "target": {
+            "unit": "TYRANIDS",
+            "count": 1,
+            "marker": "Tunnel marker you placed",
+            "maxDistanceInches": 9,
+            "whollyWithin": true
+          },
+          "effect": {
+            "heal": {
+              "models": 1,
+              "maxLostWoundsRestored": "D3+1"
+            },
+            "alternative": {
+              "returnAtFullWounds": true,
+              "maxReturned": "D3+1",
+              "returnIfWoundsCharacteristic": 1
+            }
+          },
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

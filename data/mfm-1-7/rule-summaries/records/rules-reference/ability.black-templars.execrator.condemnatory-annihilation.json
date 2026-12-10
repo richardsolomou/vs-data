@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "black-templars.execrator.condemnatory-annihilation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Execrator",
+    "summary": "After this unit fights, if it destroyed at least 1 enemy model in that phase, each enemy unit in Engagement Range of it must roll for Battle-shock, with -1 to that roll.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "ability": {
+            "trigger": "after this unit has fought",
+            "condition": "this unit destroyed 1 or more enemy models this phase",
+            "appliesTo": "each enemy unit engaged with this unit",
+            "effect": {
+              "test": "battle-shock",
+              "rollModifier": -1,
+              "amount": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

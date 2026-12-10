@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.da-big-hunt.where-dya-fink-youre-going",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Da Big Hunt",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.da-big-hunt"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of one of your **BEAST SNAGGA** units is picked for a [Fall-back move](vsdata:core-rule/fall-back).",
+      "target": "That **BEAST SNAGGA** unit.",
+      "effect": "Whenever an enemy unit in Engagement Range of the unit is picked for a Fall-back move, it must pick [Desperate Escape](vsdata:core-rule/desperate-escape-2) as its mode. A **MONSTER** or **VEHICLE** unit escaping this way also makes 3 extra [hazard rolls](vsdata:core-rule/hazard-rolls) per **BEAST SNAGGA** unit in Engagement Range of it, with -1 to those rolls while it is **battle-shocked**."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit in [Engagement Range](vsdata:core-rule/engagement-range) of one of your **BEAST SNAGGA** units is picked for a [Fall-back move](vsdata:core-rule/fall-back).\n\n**Target:** That **BEAST SNAGGA** unit.\n\n**Effect:** Whenever an enemy unit in Engagement Range of the unit is picked for a Fall-back move, it must pick [Desperate Escape](vsdata:core-rule/desperate-escape-2) as its mode. A **MONSTER** or **VEHICLE** unit escaping this way also makes 3 extra [hazard rolls](vsdata:core-rule/hazard-rolls) per **BEAST SNAGGA** unit in Engagement Range of it, with -1 to those rolls while it is **battle-shocked**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fall-back"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "BEAST SNAGGA"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "unit-selected-to-move",
+            "actingUnitOwner": "enemy",
+            "move": "fall-back",
+            "condition": "acting-unit-engaged-with-target-unit"
+          },
+          "target": {
+            "owner": "friendly",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "BEAST SNAGGA"
+            ],
+            "condition": "engaged-with-acting-enemy-unit"
+          },
+          "effects": [
+            {
+              "action": "require-move-mode",
+              "recipient": "acting-enemy-unit",
+              "move": "fall-back",
+              "mode": "desperate-escape"
+            },
+            {
+              "action": "add-hazard-rolls",
+              "recipient": "acting-enemy-unit",
+              "condition": {
+                "anyKeyword": [
+                  "MONSTER",
+                  "VEHICLE"
+                ]
+              },
+              "countPerUnit": 3,
+              "perUnit": {
+                "relation": "engaged-with-acting-enemy-unit",
+                "keywords": [
+                  "BEAST SNAGGA"
+                ]
+              },
+              "modifier": {
+                "value": -1,
+                "condition": "acting-enemy-unit-battle-shocked",
+                "scope": "additional-hazard-rolls"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

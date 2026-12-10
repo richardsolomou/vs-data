@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "combat-patrol.determine-deployment",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Combat Patrol",
+    "section": "01. Combat Patrol Mission Sequence",
+    "ruleNumber": "01.02",
+    "order": 3,
+    "anchor": "01.02",
+    "summary": "Roll one D6 to pick the deployment map, which shows where **terrain features**, objectives and both armies go:\n\n- Layout A on a 1–2\n- Layout B on a 3–4\n- Layout C on a 5–6",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "step": "01.02",
+          "selection": {
+            "method": "roll-table",
+            "dice": "D6",
+            "quantity": 1,
+            "table": [
+              {
+                "rolls": [
+                  1,
+                  2
+                ],
+                "component": 2
+              },
+              {
+                "rolls": [
+                  3,
+                  4
+                ],
+                "component": 4
+              },
+              {
+                "rolls": [
+                  5,
+                  6
+                ],
+                "component": 6
+              }
+            ]
+          },
+          "provides": [
+            "terrain-feature-positions",
+            "objective-positions",
+            "deployment-zones"
+          ],
+          "mapSlots": [
+            {
+              "slot": "Layout A",
+              "selector": "/sections/0/containers/2/components/2",
+              "rolls": [
+                1,
+                2
+              ],
+              "type": "PNG",
+              "width": 1535,
+              "height": 1961,
+              "historicalPixelPin": false
+            },
+            {
+              "slot": "Layout B",
+              "selector": "/sections/0/containers/2/components/4",
+              "rolls": [
+                3,
+                4
+              ],
+              "type": "PNG",
+              "width": 1535,
+              "height": 1961,
+              "historicalPixelPin": false
+            },
+            {
+              "slot": "Layout C",
+              "selector": "/sections/0/containers/2/components/6",
+              "rolls": [
+                5,
+                6
+              ],
+              "type": "PNG",
+              "width": 1535,
+              "height": 1961,
+              "historicalPixelPin": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

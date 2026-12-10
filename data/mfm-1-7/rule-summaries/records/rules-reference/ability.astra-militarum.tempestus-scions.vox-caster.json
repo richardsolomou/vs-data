@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.tempestus-scions.vox-caster",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Tempestus Scions",
+    "summary": "Whenever the bearer's unit is the target of a [Stratagem](vsdata:core-rule/using-stratagems) you use, roll a D6. The roll gets +1 if any **OFFICER** models of yours are up to 6\" from that unit. A result of 5+ earns you 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "source": "wargear-bearer",
+          "trigger": {
+            "event": "target-with-stratagem",
+            "actor": "controlling-player",
+            "recipient": "bearers-unit",
+            "frequency": "each-occurrence"
+          },
+          "roll": {
+            "dice": {
+              "count": 1,
+              "sides": 6
+            },
+            "modifier": {
+              "operation": "add",
+              "amount": 1,
+              "condition": {
+                "minimumCount": 1,
+                "side": "friendly",
+                "entity": "model",
+                "keyword": "OFFICER",
+                "comparison": "within",
+                "distanceInches": 6,
+                "origin": "bearers-unit"
+              }
+            },
+            "successMinimum": 5
+          },
+          "effect": {
+            "recipient": "controlling-player",
+            "amount": 1,
+            "kind": "gain-command-points"
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "astra-militarum.tempestus-scions.vox-caster"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "placing-units-in-strategic-reserves",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "20. Strategic Reserves",
+    "ruleNumber": "20.01",
+    "order": 233,
+    "anchor": "20.01",
+    "summary": "When declaring battle formations, you can put 1 or more of your units, except **FORTIFICATIONS**, into **strategic reserves**. They are set aside instead of deployed and enter play later.\n\nUnless a rule says otherwise, your strategic reserves units may total at most 50% of your battle size's points limit, counting units embarked in **TRANSPORTS** that are themselves in reserves.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "deployment-rule",
+          "ruleNumber": "20.01",
+          "step": "Declare Battle Formations",
+          "optional": true,
+          "select": {
+            "side": "friendly",
+            "count": "one-or-more",
+            "excludeKeywords": [
+              "FORTIFICATIONS"
+            ]
+          },
+          "pointsCap": {
+            "percentOfBattleSizeLimit": 50,
+            "includesEmbarkedInReservedTransports": true,
+            "unlessOtherwiseStated": true
+          }
+        }
+      }
+    }
+  }
+}

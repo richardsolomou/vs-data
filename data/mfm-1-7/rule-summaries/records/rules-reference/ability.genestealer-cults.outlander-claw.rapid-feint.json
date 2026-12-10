@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.outlander-claw.rapid-feint",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Outlander Claw",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.outlander-claw"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall Back move](vsdata:core-rule/fall-back).",
+      "target": "An **ACHILLES RIDGERUNNERS** or **ATALAN JACKALS** unit of yours that is up to 8\" from that enemy unit.",
+      "effect": "The unit can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\"."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), after an enemy unit finishes a [Normal move](vsdata:core-rule/normal-move), [Advance move](vsdata:core-rule/advance-move) or [Fall Back move](vsdata:core-rule/fall-back).\n\n**Target:** An **ACHILLES RIDGERUNNERS** or **ATALAN JACKALS** unit of yours that is up to 8\" from that enemy unit.\n\n**Effect:** The unit can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-ended-move"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ACHILLES RIDGERUNNERS"
+                ]
+              },
+              {
+                "keywords": [
+                  "ATALAN JACKALS"
+                ]
+              }
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Outlander Claw",
+          "when": {
+            "phase": "movement",
+            "turn": "opponent",
+            "event": "enemy-unit-ended-move",
+            "moveTypes": [
+              "normal",
+              "advance",
+              "fall-back"
+            ]
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "ACHILLES RIDGERUNNERS",
+              "ATALAN JACKALS"
+            ],
+            "withinInchesOfEnemyUnit": 8
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": 6
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

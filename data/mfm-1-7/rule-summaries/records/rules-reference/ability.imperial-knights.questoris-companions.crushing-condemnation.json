@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.crushing-condemnation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "summary": "Bearer: an **IMPERIAL KNIGHTS** model.\n\nWhenever the bearer gets **selected to fight**, once it has resolved its attacks, if they **destroyed** any enemy units, you can activate this Enhancement for it. Doing so makes the Enhancement expended: pick an enemy unit not in [Engagement Range](vsdata:core-rule/engagement-range) of any unit of yours, up to 12\" from the bearer and **visible** to it, and roll 6D6. That enemy unit takes a [mortal wound](vsdata:core-rule/mortal-wounds) for each 4+.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "IMPERIAL KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Questoris Companions",
+          "effects": [
+            {
+              "kind": "mortal-wound-roll",
+              "trigger": "after-bearer-resolves-fight-attacks",
+              "condition": "one-or-more-enemy-units-destroyed-by-those-attacks",
+              "usage": {
+                "singleUse": true
+              },
+              "selection": {
+                "count": 1,
+                "side": "enemy",
+                "withinInches": 12,
+                "visibleToBearer": true,
+                "notWithinEngagementRangeOfFriendlyUnits": true
+              },
+              "roll": {
+                "count": 6,
+                "dice": "D6",
+                "diceSides": 6,
+                "success": "4+",
+                "mortalWoundsPerSuccess": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

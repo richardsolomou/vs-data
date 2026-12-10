@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.mandrakes.fade-away",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Mandrakes",
+    "summary": "As [your opponent's Fight phase](vsdata:core-rule/fight-phase) ends, provided this unit is outside [Engagement Range](vsdata:core-rule/engagement-range) of every enemy unit, you can Empower it by paying a [Pain token](vsdata:ability/drukhari.power-from-pain). Whenever you do, take this unit off the battlefield and put it into [Strategic Reserves](vsdata:core-rule/strategic-reserves).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-unit",
+          "recipient": "datasheet-unit",
+          "optional": true,
+          "cost": {
+            "resource": "Pain token",
+            "amount": 1
+          },
+          "designation": "Empowered",
+          "trigger": {
+            "phase": "Fight",
+            "turnOwner": "opponent",
+            "edge": "end"
+          },
+          "requires": {
+            "unitWithinEngagementRangeOfEnemyUnit": false
+          },
+          "effect": {
+            "trigger": "this spend",
+            "removeFrom": "battlefield",
+            "placeIn": "Strategic Reserves"
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "strategic-reserves"
+          }
+        ]
+      }
+    }
+  }
+}

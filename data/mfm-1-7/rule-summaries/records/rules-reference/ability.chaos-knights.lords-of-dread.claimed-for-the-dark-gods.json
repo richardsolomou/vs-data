@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.lords-of-dread.claimed-for-the-dark-gods",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Lords of Dread",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.lords-of-dread"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Command phase](vsdata:core-rule/command-phase), as it begins.",
+      "target": "A **CHAOS KNIGHTS CHARACTER** unit of yours in range of any objective marker you control.",
+      "effect": "Pick an objective marker among those. You keep control of it, at a [Level of Control](vsdata:core-rule/level-of-control) no lower than 5, until a phase ends with your Level of Control over it lower than your opponent's."
+    },
+    "summary": "**When:** [Your Command phase](vsdata:core-rule/command-phase), as it begins.\n\n**Target:** A **CHAOS KNIGHTS CHARACTER** unit of yours in range of any objective marker you control.\n\n**Effect:** Pick an objective marker among those. You keep control of it, at a [Level of Control](vsdata:core-rule/level-of-control) no lower than 5, until a phase ends with your Level of Control over it lower than your opponent's.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "CHAOS KNIGHTS",
+              "CHARACTER"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Lords of Dread",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "at": "phase-start"
+          },
+          "target": {
+            "selections": [
+              {
+                "entity": "unit",
+                "controller": "friendly",
+                "count": 1,
+                "allKeywords": [
+                  "CHAOS KNIGHTS",
+                  "CHARACTER"
+                ],
+                "bind": "chosen-unit",
+                "condition": "within-range-of-one-or-more-controlled-objectives"
+              },
+              {
+                "entity": "objective-marker",
+                "count": 1,
+                "bind": "chosen-objective",
+                "controller": "friendly",
+                "withinRangeOf": "chosen-unit"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "action": "retain-objective-control",
+              "recipient": "chosen-objective",
+              "controlLevelFloor": 5,
+              "until": {
+                "at": "phase-end",
+                "condition": "opponent-control-level-greater-than-own"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "level-of-control"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "select-weapons",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "04. Making Attacks",
+    "ruleNumber": "04.01",
+    "order": 76,
+    "anchor": "04.01",
+    "summary": "Every model in a unit that attacks picks its weapons; ranged weapons make ranged attacks and melee weapons make melee attacks.\n\n- Shooting: pick 1 or more of the model's ranged weapons.\n- Fighting: pick exactly 1 of its melee weapons.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "select-weapons",
+          "selectionUnit": "each-attacking-model",
+          "duringShooting": {
+            "weaponType": "ranged",
+            "minimumIfEquipped": 1,
+            "maximum": "all-eligible"
+          },
+          "duringFighting": {
+            "weaponType": "melee",
+            "countIfEquipped": 1
+          }
+        }
+      }
+    }
+  }
+}

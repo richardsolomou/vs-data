@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.cadian-recon-squad.vox-relay-beacon",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Cadian Recon Squad",
+    "summary": "As the battle begins, you can place this unit's Vox‑relay Beacon token at any point on the battlefield outside the deployment zone of your opponent.\n\nWhile an **ASTRA MILITARUM REGIMENT** unit of yours is up to 6\" from that token, your **OFFICER** units can issue [Orders](vsdata:ability/astra-militarum.voice-of-command) to it as if they were up to 6\" from it.\n\nAs each phase ends, remove any Vox‑relay Beacon token of yours that has an enemy unit up to 1\" from it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "Cadian Recon Squad with Vox-relay Beacon",
+          "setup": {
+            "optional": true,
+            "when": "start of battle",
+            "token": "Vox‑relay Beacon",
+            "count": 1,
+            "where": "on battlefield outside opponent deployment zone"
+          },
+          "orders": {
+            "officer": "own OFFICER unit",
+            "recipient": "friendly ASTRA MILITARUM REGIMENT unit",
+            "atMostInchesFromMarker": 6,
+            "treatOfficerAsWithinInchesOfRecipient": 6
+          },
+          "removeMarker": {
+            "when": "end of every phase",
+            "condition": "an enemy unit is within 1\" of the token",
+            "rangeInches": 1
+          }
+        }
+      }
+    },
+    "wargear": [
+      {
+        "kind": "wargear",
+        "id": "astra-militarum.cadian-recon-squad.vox-relay-beacon"
+      }
+    ]
+  }
+}

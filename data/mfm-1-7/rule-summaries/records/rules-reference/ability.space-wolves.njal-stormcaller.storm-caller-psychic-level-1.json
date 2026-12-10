@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.njal-stormcaller.storm-caller-psychic-level-1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Njal Stormcaller",
+    "summary": "Whenever an enemy unit picks this unit as a target, unless this unit is currently **[battle-shocked](vsdata:core-rule/battle-shock)**, you can roll a D6 for it as a **[psychic roll](vsdata:core-rule/psychic-abilities)**, and then:\n\n- on a 1, the unit becomes **battle-shocked**\n- the unit gets -3\" detection range for the rest of the phase",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "psychicLevel": 1,
+          "trigger": "enemy-unit-targets-owning-unit",
+          "actor": "owning-unit",
+          "optional": true,
+          "requires": {
+            "battleShocked": false
+          },
+          "psychicRoll": {
+            "dice": "D6",
+            "onNatural": {
+              "value": 1,
+              "effect": "owning-unit-becomes-battle-shocked"
+            }
+          },
+          "effect": {
+            "modifier": {
+              "operation": "subtract",
+              "distanceInches": 3
+            },
+            "recipient": "owning-unit",
+            "durationEnd": "end-of-phase",
+            "kind": "modify-detection-range"
+          }
+        }
+      }
+    }
+  }
+}

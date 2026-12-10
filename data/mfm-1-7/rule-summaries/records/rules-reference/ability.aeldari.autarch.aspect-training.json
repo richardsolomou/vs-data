@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.autarch.aspect-training",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Autarch",
+    "summary": "While this model leads a unit, it gets these abilities, depending on that unit:\n\n- a **HOWLING BANSHEES** unit: [Fights First](vsdata:core-ability/fights-first)\n- a **STRIKING SCORPIONS** unit: [Infiltrators](vsdata:core-ability/infiltrators), [Scouts 7\"](vsdata:core-ability/scouts) and [Stealth](vsdata:core-ability/stealth)",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Fights First",
+              "to": "bearer",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "HOWLING BANSHEES"
+              ]
+            },
+            {
+              "ability": "Infiltrators",
+              "to": "bearer",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "STRIKING SCORPIONS"
+              ]
+            },
+            {
+              "ability": "Scouts 7\"",
+              "to": "bearer",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "STRIKING SCORPIONS"
+              ]
+            },
+            {
+              "ability": "Stealth",
+              "to": "bearer",
+              "named": true,
+              "whileAttached": true,
+              "counterpart": [
+                "STRIKING SCORPIONS"
+              ]
+            }
+          ]
+        },
+        "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "HOWLING BANSHEES"
+                ],
+                [
+                  "STRIKING SCORPIONS"
+                ]
+              ]
+            }
+          },
+          "readings": [
+            {
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [],
+              "default": 0
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "HOWLING BANSHEES"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 0
+              },
+              {
+                "ask": {
+                  "unitHas": "STRIKING SCORPIONS"
+                },
+                "yes": 3,
+                "no": 4
+              },
+              {
+                "reading": 0
+              },
+              {
+                "reading": 1
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 1,
+            "own.one.unknown": 0,
+            "own.many.known": 1,
+            "own.many.unknown": 0,
+            "leading.one.known": 1,
+            "leading.one.unknown": 0,
+            "leading.many.known": 1,
+            "leading.many.unknown": 0,
+            "aura.one.known": 1,
+            "aura.one.unknown": 0,
+            "aura.many.known": 1,
+            "aura.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 0,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 0,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 0,
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 0,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 0,
+            "army.one.known": 1,
+            "army.one.unknown": 0,
+            "army.many.known": 1,
+            "army.many.unknown": 0
+          }
+        },
+        "detail": {
+          "ability": {
+            "effects": [
+              {
+                "condition": {
+                  "thisModelLeading": {
+                    "keywordsAll": [
+                      "HOWLING BANSHEES"
+                    ]
+                  }
+                },
+                "grantAbility": "Fights First",
+                "to": "this-model"
+              },
+              {
+                "condition": {
+                  "thisModelLeading": {
+                    "keywordsAll": [
+                      "STRIKING SCORPIONS"
+                    ]
+                  }
+                },
+                "grantAbilities": [
+                  "Infiltrators",
+                  {
+                    "ability": "Scouts",
+                    "inches": 7
+                  },
+                  "Stealth"
+                ],
+                "to": "this-model"
+              }
+            ]
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-ability",
+            "id": "scouts"
+          },
+          {
+            "kind": "core-ability",
+            "id": "stealth"
+          }
+        ]
+      }
+    }
+  }
+}

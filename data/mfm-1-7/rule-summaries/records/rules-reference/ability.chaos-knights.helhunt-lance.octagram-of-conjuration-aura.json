@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.helhunt-lance.octagram-of-conjuration-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Helhunt Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.helhunt-lance"
+    },
+    "summary": "**Aura (9\")**: after a **WAR DOG** model of yours in range has shot, you can pick an enemy unit hit by any of those attacks; it takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "enhancement-ability",
+          "grantedBy": "Octagram of Conjuration",
+          "detachment": "Helhunt Lance",
+          "aura": true,
+          "trigger": {
+            "event": "friendly-model-has-shot",
+            "keywordsAll": [
+              "WAR DOG"
+            ],
+            "withinInches": 9
+          },
+          "optional": true,
+          "select": {
+            "side": "enemy",
+            "count": 1,
+            "hitByThoseAttacks": true
+          },
+          "effect": {
+            "battleShockTest": true
+          }
+        },
+        "combat": null
+      }
+    }
+  }
+}

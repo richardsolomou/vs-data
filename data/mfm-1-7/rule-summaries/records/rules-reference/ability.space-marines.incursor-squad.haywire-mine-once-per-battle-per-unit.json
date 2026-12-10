@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.incursor-squad.haywire-mine-once-per-battle-per-unit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Incursor Squad",
+    "summary": "Once per battle, in [your Shooting phase](vsdata:core-rule/shooting-phase), this unit can pick a **[visible](vsdata:core-rule/visibility)** enemy unit up to 6\" from it; roll a D6. On a 2+, the picked unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds), or 2D3 if it is a **VEHICLE** unit.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading's numbered options carry no effects."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "mortal-wounds"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ],
+        "detail": {
+          "source": "this-unit",
+          "requiresEquipment": null,
+          "limit": {
+            "period": "battle",
+            "scope": "unit",
+            "count": 1
+          },
+          "trigger": {
+            "event": "phase",
+            "phase": "shooting",
+            "timing": "during",
+            "turn": "controlling-player"
+          },
+          "selection": {
+            "count": 1,
+            "optional": true,
+            "side": "enemy",
+            "entity": "unit",
+            "visibleTo": "this-unit",
+            "comparison": "within",
+            "inclusive": true,
+            "distanceInches": 6,
+            "origin": "this-unit"
+          },
+          "effect": {
+            "recipient": "selected-unit",
+            "test": {
+              "dice": {
+                "count": 1,
+                "sides": 6,
+                "additive": 0
+              },
+              "minimum": 2
+            },
+            "default": {
+              "count": 1,
+              "sides": 3,
+              "additive": 0
+            },
+            "override": {
+              "keyword": "VEHICLE",
+              "amount": {
+                "count": 2,
+                "sides": 3,
+                "additive": 0
+              }
+            },
+            "kind": "deal-mortal-wounds"
+          }
+        }
+      }
+    }
+  }
+}

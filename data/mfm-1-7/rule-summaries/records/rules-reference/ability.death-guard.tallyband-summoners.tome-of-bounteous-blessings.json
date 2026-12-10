@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.tallyband-summoners.tome-of-bounteous-blessings",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Tallyband Summoners",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.tallyband-summoners"
+    },
+    "summary": "Bearer: a **MALIGNANT PLAGUECASTER** model.\n\nWhenever a **PLAGUE LEGIONS** unit up to 12\" from the bearer is tested for [Battle-shock](vsdata:core-rule/battle-shock), that test gets +1. If the test is passed, one of its models regains as many as D3 lost wounds, or, for a **BATTLELINE** unit, as many as D3 **destroyed** models can return to it instead.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MALIGNANT PLAGUECASTER"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Tallyband Summoners",
+          "effects": [
+            {
+              "trigger": "battle-shock-test",
+              "select": {
+                "keywordsAll": [
+                  "PLAGUE LEGIONS"
+                ],
+                "withinInches": 12,
+                "of": "bearer"
+              },
+              "testModifier": 1,
+              "onPass": {
+                "regainLostWounds": {
+                  "models": 1,
+                  "upTo": "D3"
+                },
+                "ifBattleline": {
+                  "optional": true,
+                  "instead": true,
+                  "returnDestroyedModels": {
+                    "upTo": "D3"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

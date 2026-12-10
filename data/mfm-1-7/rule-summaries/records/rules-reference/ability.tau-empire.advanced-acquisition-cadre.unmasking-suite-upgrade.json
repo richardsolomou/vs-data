@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tau-empire.advanced-acquisition-cadre.unmasking-suite-upgrade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Advanced Acquisition Cadre",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tau-empire.advanced-acquisition-cadre"
+    },
+    "summary": "Bearer: a **GHOSTKEEL BATTLESUIT**, **PATHFINDER TEAM** or **STEALTH BATTLESUITS** unit (Upgrade).\n\nWhenever the bearer is **selected to shoot**, the bearer can pick an enemy unit up to 24\" from it. That enemy unit gets +9\" **detection range** until the bearer has shot.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "upgrade",
+          "points": 15,
+          "perRoster": 3,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "GHOSTKEEL"
+                ]
+              },
+              {
+                "keywords": [
+                  "PATHFINDER TEAM"
+                ]
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "tau-empire.stealth-battlesuits"
+                }
+              }
+            ],
+            "nonCharacters": true
+          }
+        },
+        "detail": {
+          "detachment": "Advanced Acquisition Cadre",
+          "effects": [
+            {
+              "kind": "detection-range-modifier",
+              "inches": 9,
+              "trigger": "this-unit-selected-to-shoot",
+              "on": {
+                "side": "enemy",
+                "count": 1,
+                "withinInches": 24
+              },
+              "optional": true,
+              "duration": "until-this-unit-has-shot"
+            }
+          ],
+          "tags": [
+            "Upgrade"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.crusher-stampede.enraged-reserves",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Crusher Stampede",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.crusher-stampede"
+    },
+    "summary": "Bearer: a **TYRANIDS MONSTER** model.\n\nIf a melee attack **destroys** the bearer before it has fought in the phase, roll a D6. On a 3+, leave it on the battlefield: once the attacking unit has finished its attacks, the bearer can fight, and it is then removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MONSTER"
+                ],
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [],
+          "whileDestroyed": true
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "bearer",
+              "trigger": {
+                "event": "bearer destroyed",
+                "cause": "melee attack",
+                "condition": "bearer has not fought this phase"
+              },
+              "roll": {
+                "count": 1,
+                "sides": 6,
+                "minimum": 3
+              },
+              "onSuccess": {
+                "deferRemoval": true,
+                "fightAfter": "attacking model’s unit finishes its attacks",
+                "canFight": true,
+                "removeAfter": "bearer fights"
+              },
+              "onFailure": "normal removal",
+              "kind": "fight-on-destruction"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

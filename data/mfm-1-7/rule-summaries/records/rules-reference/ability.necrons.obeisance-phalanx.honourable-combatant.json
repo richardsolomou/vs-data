@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.obeisance-phalanx.honourable-combatant",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Obeisance Phalanx",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.obeisance-phalanx"
+    },
+    "summary": "Bearer: an **OVERLORD** model.\n\nWhenever an enemy **CHARACTER** unit is **destroyed** by the bearer's unit, your opponent, if they have any CP, loses 1CP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "OVERLORD"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "lose-resource",
+              "target": "opponent",
+              "resource": "CP",
+              "amount": 1
+            }
+          ],
+          "trigger": "bearer-unit-destroys-unit-containing-character"
+        }
+      }
+    }
+  }
+}

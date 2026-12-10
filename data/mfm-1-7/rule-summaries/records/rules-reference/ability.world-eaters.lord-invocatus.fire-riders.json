@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.lord-invocatus.fire-riders",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Lord Invocatus",
+    "summary": "While this model leads a unit, that unit's models get **[Deep Strike](vsdata:core-ability/deep-strike)**, and:\n\n- whenever one of them makes a **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)**, **[Fall Back move](vsdata:core-rule/fall-back)** or **[Charge move](vsdata:core-rule/charge-move)**, that model can pass horizontally over models and terrain features\n- during a **[Normal move](vsdata:core-rule/normal-move)**, **[Advance move](vsdata:core-rule/advance-move)** or **[Fall Back move](vsdata:core-rule/fall-back)**, they can enter [Engagement Range](vsdata:core-rule/engagement-range) of an enemy model but cannot finish the move there, and they pass any [Desperate Escape test](vsdata:core-rule/desperate-escape) automatically",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Deep Strike",
+              "to": "unit",
+              "named": true,
+              "whileAttached": true
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Lord Invocatus",
+          "condition": "this-model-leading-a-unit",
+          "for": "led-unit-models",
+          "grantAbility": "Deep Strike",
+          "movement": {
+            "moves": [
+              "normal",
+              "advance",
+              "fall-back",
+              "charge"
+            ],
+            "moveThroughModelsAndTerrainHorizontally": true
+          },
+          "nonChargeMoves": {
+            "mayEnterEngagementRange": true,
+            "mayEndInEngagementRange": false,
+            "desperateEscapeAutoPass": true
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "blood-angels.astorath.redeemer-of-the-lost",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Astorath",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), whenever a model of this unit is **destroyed** before the unit has been **selected to fight** in that phase, roll a D6, with +1 to the roll if the destroyed model was in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit whose T is at least as high as this unit's. On a 4+, that model stays on the battlefield until the phase ends or this unit has fought, whichever comes first, and is then removed.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            },
+            {
+              "at": "phase-end",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "inflict-damage.destroyed"
+          }
+        ],
+        "detail": {
+          "kind": "delayed-removal-on-destruction",
+          "trigger": {
+            "phase": "fight",
+            "event": "model-in-own-unit-destroyed",
+            "ownUnitSelectedToFightThisPhase": false
+          },
+          "roll": {
+            "die": "D6",
+            "modifier": {
+              "add": 1,
+              "requires": {
+                "destroyedModelEngagedWithEnemyUnit": true,
+                "enemyUnitToughness": "at-least-own-unit-toughness"
+              }
+            }
+          },
+          "success": {
+            "modifiedRollAtLeast": 4,
+            "leaveDestroyedModelOnBattlefield": true,
+            "removeAtFirstOf": [
+              "own-unit-finishes-fighting",
+              "phase-ends"
+            ]
+          },
+          "failure": "normal-removal"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-knight-styrix.styrixs-duty",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Questoris Knight Styrix",
+    "summary": "While this ability affects a model, whenever it gets **selected to shoot** or **selected to fight**, after it resolves all its attacks, pick an enemy unit that any of those attacks hit. That unit takes a [Battle-shock test](vsdata:core-rule/battle-shock), with -1 to it.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Questoris Knight Styrix",
+          "bondsman": true,
+          "condition": "model-affected-by-this-ability",
+          "effects": [
+            {
+              "kind": "battle-shock-test",
+              "trigger": "after-resolving-attacks-when-selected-to-shoot-or-fight",
+              "selection": {
+                "count": 1,
+                "side": "enemy",
+                "condition": "hit-by-those-attacks"
+              },
+              "modifier": {
+                "subtract": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

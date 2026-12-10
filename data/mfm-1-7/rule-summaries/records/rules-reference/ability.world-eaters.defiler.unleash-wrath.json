@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.defiler.unleash-wrath",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Defiler",
+    "summary": "As [your opponent's Movement phase](vsdata:core-rule/movement-phase) ends, you can pick an enemy unit that was placed on the battlefield up to 12\" from this model, and then have this model either:\n\n- shoot the picked unit, provided it is eligible as a target\n- declare a charge; its **[charge move](vsdata:core-rule/charge-move)** must finish in [Engagement Range](vsdata:core-rule/engagement-range) of the picked unit, and it gets no Charge bonus this turn, even if the charge succeeds",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "phase": "Movement",
+            "side": "opponent",
+            "timing": "end"
+          },
+          "target": {
+            "count": 1,
+            "side": "enemy",
+            "enteredBattlefieldThisPhase": true,
+            "withinInches": 12
+          },
+          "options": [
+            {
+              "shoot": true,
+              "target": "selected unit",
+              "onlyIfEligibleTarget": true
+            },
+            {
+              "charge": true,
+              "mustEndChargeMoveEngagedWithSelectedUnit": true,
+              "noChargeBonusThisTurn": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

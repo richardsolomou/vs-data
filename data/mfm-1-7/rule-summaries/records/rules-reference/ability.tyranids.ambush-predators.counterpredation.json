@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.ambush-predators.counterpredation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Ambush Predators",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.ambush-predators"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **DEATHLEAPER**, **LICTOR**, **NEUROLICTOR** or **VON RYAN'S LEAPERS** units is **selected to fight**.",
+      "target": "That **DEATHLEAPER**, **LICTOR**, **NEUROLICTOR** or **VON RYAN'S LEAPERS** unit.",
+      "effect": "The unit's attacks against a [hidden](vsdata:core-rule/hidden) unit get +1 S and +1 AP."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), as one of your **DEATHLEAPER**, **LICTOR**, **NEUROLICTOR** or **VON RYAN'S LEAPERS** units is **selected to fight**.\n\n**Target:** That **DEATHLEAPER**, **LICTOR**, **NEUROLICTOR** or **VON RYAN'S LEAPERS** unit.\n\n**Effect:** The unit's attacks against a [hidden](vsdata:core-rule/hidden) unit get +1 S and +1 AP.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-selected-to-fight"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "DEATHLEAPER"
+                ]
+              },
+              {
+                "keywords": [
+                  "LICTOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "NEUROLICTOR"
+                ]
+              },
+              {
+                "keywords": [
+                  "VON RYAN’S LEAPERS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "A selector in the reading names no keyword of the build."
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hidden"
+          }
+        ],
+        "detail": {
+          "detachment": "Ambush Predators",
+          "when": {
+            "phase": "fight",
+            "turn": "either",
+            "event": "friendly-unit-selected-to-fight"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "DEATHLEAPER",
+              "LICTOR",
+              "NEUROLICTOR",
+              "VON RYAN'S LEAPERS"
+            ]
+          },
+          "effects": [
+            {
+              "condition": "target-is-hidden",
+              "characteristic": "S",
+              "modifier": 1,
+              "duration": "end-of-phase",
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: no stated duration, so it lasts for the phase it was applied in"
+            },
+            {
+              "condition": "target-is-hidden",
+              "characteristic": "AP",
+              "modifier": 1,
+              "duration": "end-of-phase",
+              "durationBasis": "core rule 01.02.02 Persisting Rules Effects: no stated duration, so it lasts for the phase it was applied in"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-knights.houndpack-lance.animalistic-rage",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Houndpack Lance",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-knights.houndpack-lance"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "battle-tactic",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **WAR DOG** units that has not yet been **selected to attack** in the phase is **destroyed**.",
+      "target": "That **WAR DOG** unit, despite its destruction.",
+      "effect": "Before its **[Deadly Demise](vsdata:core-ability/deadly-demise)** is resolved, the unit can shoot or fight, but its attacks can target nothing except the enemy unit that destroyed it, and only while that unit can be targeted. Then, once any [Consolidation moves](vsdata:core-rule/consolidation-move) are made, resolve its Deadly Demise as normal."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after one of your **WAR DOG** units that has not yet been **selected to attack** in the phase is **destroyed**.\n\n**Target:** That **WAR DOG** unit, despite its destruction.\n\n**Effect:** Before its **[Deadly Demise](vsdata:core-ability/deadly-demise)** is resolved, the unit can shoot or fight, but its attacks can target nothing except the enemy unit that destroyed it, and only while that unit can be targeted. Then, once any [Consolidation moves](vsdata:core-rule/consolidation-move) are made, resolve its Deadly Demise as normal.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "WAR DOG"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ],
+          "whileDestroyed": true
+        },
+        "combat": {
+          "unresolved": "Changes the mortal wounds another rule inflicts outside attacks, which the format can't state for this Stratagem; withheld."
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "deadly-demise"
+          },
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "select-weapons.selected-to-attack"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "type": "battle-tactic",
+          "detachment": "Houndpack Lance",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "after": "enemy-attack-destroys-friendly-war-dog"
+          },
+          "target": {
+            "entity": "unit",
+            "controller": "friendly",
+            "count": 1,
+            "allKeywords": [
+              "WAR DOG"
+            ],
+            "notSelectedToAttackThisPhase": true,
+            "condition": "unit-destroyed-by-triggering-attack",
+            "eligibleImmediatelyAfterDestruction": true
+          },
+          "effects": [
+            {
+              "action": "optional-out-of-sequence-activation",
+              "recipient": "chosen-unit",
+              "choices": [
+                "shoot",
+                "fight"
+              ],
+              "before": "deadly-demise",
+              "onlyTarget": "destroying-enemy-unit",
+              "condition": "destroyer-eligible-target"
+            },
+            {
+              "action": "resolve-deadly-demise-normally",
+              "recipient": "chosen-unit",
+              "after": [
+                "retaliation",
+                "any-consolidation-moves"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "world-eaters.goretrack-onslaught.murderous-onslaught",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Goretrack Onslaught",
+    "detachment": {
+      "kind": "detachment",
+      "id": "world-eaters.goretrack-onslaught"
+    },
+    "summary": "Bearer: a **WORLD EATERS** model.\n\nAfter the bearer's unit disembarks from a **TRANSPORT**, enemy units cannot shoot at it with the **[Fire Overwatch](vsdata:ability/core.fire-overwatch)** Stratagem for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 5,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "WORLD EATERS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "trigger": {
+            "event": "disembark-from-transport",
+            "actor": "bearers-unit"
+          },
+          "duration": "through-end-of-turn",
+          "effect": {
+            "type": "prohibit-stratagem-target",
+            "actor": "enemy-units",
+            "recipient": "bearers-unit",
+            "stratagem": "Fire Overwatch"
+          }
+        }
+      }
+    }
+  }
+}

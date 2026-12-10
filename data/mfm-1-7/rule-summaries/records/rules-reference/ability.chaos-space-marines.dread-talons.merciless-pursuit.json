@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.dread-talons.merciless-pursuit",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Dread Talons",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.dread-talons"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "A **HERETIC ASTARTES INFANTRY** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.",
+      "effect": "Pick an enemy unit up to 6\" from the unit that has [Fallen Back](vsdata:core-rule/fall-back) this turn. You can declare a charge with the unit, as though in [your Charge phase](vsdata:core-rule/charge-phase), but only that enemy unit can be the charge's target, and only if that enemy unit is eligible as a target. Even if the charge succeeds, the unit gets no Charge bonus this turn."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** A **HERETIC ASTARTES INFANTRY** unit of yours that is not in [Engagement Range](vsdata:core-rule/engagement-range) of any enemy unit.\n\n**Effect:** Pick an enemy unit up to 6\" from the unit that has [Fallen Back](vsdata:core-rule/fall-back) this turn. You can declare a charge with the unit, as though in [your Charge phase](vsdata:core-rule/charge-phase), but only that enemy unit can be the charge's target, and only if that enemy unit is eligible as a target. Even if the charge succeeds, the unit gets no Charge bonus this turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "HERETIC ASTARTES",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "not-in-engagement-range"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Can trigger another rule's attack effects or mortal wounds, which the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Dread Talons",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "end-of-phase"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "side": "friendly",
+            "keywordsAll": [
+              "HERETIC ASTARTES",
+              "INFANTRY"
+            ],
+            "notInEngagementRange": true
+          },
+          "effects": [
+            {
+              "select": {
+                "side": "enemy",
+                "count": 1,
+                "fellBackThisTurn": true,
+                "withinInches": 6
+              }
+            },
+            {
+              "declareChargeOutOfPhase": true,
+              "onlyTarget": "selected-enemy-unit-if-eligible",
+              "noChargeBonusThisTurn": true
+            }
+          ],
+          "duration": "instant",
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

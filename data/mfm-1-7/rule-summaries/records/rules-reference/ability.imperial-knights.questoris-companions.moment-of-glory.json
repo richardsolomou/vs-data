@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "imperial-knights.questoris-companions.moment-of-glory",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Questoris Companions",
+    "detachment": {
+      "kind": "detachment",
+      "id": "imperial-knights.questoris-companions"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "fight"
+      ],
+      "turn": "any",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Either player's Fight phase](vsdata:core-rule/fight-phase), before one of your **IMPERIAL KNIGHTS TITANIC** units makes a [Consolidation move](vsdata:core-rule/consolidation-move).",
+      "target": "That same **IMPERIAL KNIGHTS TITANIC** unit.",
+      "effect": "Whenever the unit makes a Consolidation move, its models can move an extra 3\" if the unit is able to finish that move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, for the rest of the phase."
+    },
+    "summary": "**When:** [Either player's Fight phase](vsdata:core-rule/fight-phase), before one of your **IMPERIAL KNIGHTS TITANIC** units makes a [Consolidation move](vsdata:core-rule/consolidation-move).\n\n**Target:** That same **IMPERIAL KNIGHTS TITANIC** unit.\n\n**Effect:** Whenever the unit makes a Consolidation move, its models can move an extra 3\" if the unit is able to finish that move in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "type": "epic-deed",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-before-friendly-unit-consolidates"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "IMPERIAL KNIGHTS",
+              "TITANIC"
+            ],
+            "binding": "unit-about-to-consolidate"
+          },
+          "effects": [
+            {
+              "action": "extend-consolidation",
+              "recipient": "target-unit-models",
+              "additionalMaximumDistance": {
+                "unit": "inch",
+                "amount": 3
+              },
+              "condition": {
+                "requiredEndpoint": {
+                  "entity": "target-unit",
+                  "within": "engagement-range",
+                  "minimumEnemyUnits": 1
+                }
+              },
+              "duration": {
+                "until": "end-of-this-phase"
+              }
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "consolidation-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

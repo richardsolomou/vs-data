@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.deathleaper.fear-of-the-unseen",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Deathleaper",
+    "summary": "Models in enemy units up to 6\" from this model get -1 Ld. In addition, in [your opponent's Command phase](vsdata:core-rule/command-phase), at its [Battle-shock step](vsdata:core-rule/battle-shock-step), every enemy unit up to 6\" from this model that is under its [Starting Strength](vsdata:core-rule/units-and-models) takes a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "command",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "this-model",
+          "area": {
+            "side": "enemy",
+            "entity": "unit",
+            "rangeInches": 6
+          },
+          "effects": [
+            {
+              "recipient": "models-in-affected-unit",
+              "characteristic": "leadership",
+              "modifier": -1
+            },
+            {
+              "recipient": "affected-unit",
+              "condition": "below-starting-strength",
+              "timing": "battle-shock-step-of-opponent-command-phase",
+              "test": "battle-shock",
+              "required": true
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "battle-shock-step"
+          },
+          {
+            "kind": "core-rule",
+            "id": "command-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "units-and-models"
+          }
+        ]
+      }
+    }
+  }
+}

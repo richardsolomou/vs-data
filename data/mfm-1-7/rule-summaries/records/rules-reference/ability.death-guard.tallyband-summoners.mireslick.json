@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.tallyband-summoners.mireslick",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Tallyband Summoners",
+    "detachment": {
+      "kind": "detachment",
+      "id": "death-guard.tallyband-summoners"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit other than **MONSTERS** and **VEHICLES** is picked to **[Fall Back](vsdata:core-rule/fall-back)**.",
+      "target": "A **PLAGUE LEGIONS** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of the enemy unit.",
+      "effect": "Whenever an enemy unit in Engagement Range of the unit is picked to Fall Back, it takes a [Leadership test](vsdata:core-rule/leadership-rolls), and must [Remain Stationary](vsdata:core-rule/remain-stationary) in that phase instead if it fails, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), as an enemy unit other than **MONSTERS** and **VEHICLES** is picked to **[Fall Back](vsdata:core-rule/fall-back)**.\n\n**Target:** A **PLAGUE LEGIONS** unit of yours in [Engagement Range](vsdata:core-rule/engagement-range) of the enemy unit.\n\n**Effect:** Whenever an enemy unit in Engagement Range of the unit is picked to Fall Back, it takes a [Leadership test](vsdata:core-rule/leadership-rolls), and must [Remain Stationary](vsdata:core-rule/remain-stationary) in that phase instead if it fails, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "PLAGUE LEGIONS"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "opponent"
+            }
+          ]
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "turn": "opponent",
+            "phases": [
+              "movement"
+            ],
+            "event": "enemy-unit-selected-to-fall-back",
+            "excludingKeywords": [
+              "MONSTERS",
+              "VEHICLES"
+            ]
+          },
+          "target": {
+            "owner": "your-army",
+            "count": 1,
+            "keywords": [
+              "PLAGUE LEGIONS"
+            ],
+            "inEngagementRangeOf": "triggering-unit"
+          },
+          "effects": [
+            {
+              "kind": "require-leadership-test",
+              "subject": "enemy-unit-selected-to-fall-back-while-engaged-with-selected-unit",
+              "onFailure": {
+                "kind": "prevent-move",
+                "move": "fall-back",
+                "replacement": "remain-stationary"
+              }
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "remain-stationary"
+          }
+        ]
+      }
+    }
+  }
+}

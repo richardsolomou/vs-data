@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.kommandos.found-em",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Kommandos",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), this unit can pick an enemy unit up to 12\" from it. That unit gets +3\" **detection range** for the rest of the turn.\n\n**Designer's Note**: put a Kommando Grot token beside that enemy unit as a reminder.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "kind": "unit-ability",
+          "datasheet": "Kommandos",
+          "trigger": {
+            "phase": "movement",
+            "turn": "own"
+          },
+          "select": {
+            "count": 1,
+            "side": "enemy",
+            "withinInches": 12,
+            "optional": true
+          },
+          "effects": [
+            {
+              "detectionRange": {
+                "changeInches": 3,
+                "direction": "increase"
+              },
+              "duration": "end-of-turn"
+            }
+          ],
+          "tokens": "Kommando Grot"
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

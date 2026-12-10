@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-daemons.plague-legion.droning-shroud-aura",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Plague Legion",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-daemons.plague-legion"
+    },
+    "summary": "Bearer: a **LEGIONES DAEMONICA NURGLE MONSTER** model.\n\n**Aura (6\")**: your **LEGIONES DAEMONICA NURGLE** units in range can be targeted by ranged attacks only from models up to 18\" from them.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 35,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "MONSTER",
+                  "NURGLE"
+                ],
+                "factionKeywords": [
+                  "LEGIONES DAEMONICA"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "recipient": "friendly LEGIONES DAEMONICA NURGLE unit",
+              "actor": "attacking model",
+              "aura": {
+                "withinInches": 6,
+                "measuredFrom": "bearer"
+              },
+              "maximumTargetingDistanceInches": 18,
+              "comparison": "within",
+              "kind": "limit-ranged-targeting"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

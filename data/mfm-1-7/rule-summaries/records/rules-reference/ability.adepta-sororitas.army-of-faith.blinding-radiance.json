@@ -1,0 +1,198 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.army-of-faith.blinding-radiance",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Army of Faith",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adepta-sororitas.army-of-faith"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting",
+        "fight"
+      ],
+      "turn": "any",
+      "type": "strategic-ploy",
+      "windows": [
+        {
+          "phase": "shooting",
+          "turn": "opponent"
+        },
+        {
+          "phase": "fight",
+          "turn": "any"
+        }
+      ]
+    },
+    "parts": {
+      "when": "[Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.",
+      "target": "An **ADEPTA SORORITAS INFANTRY** unit of yours that is a target of any of that enemy unit's attacks, or else one of your **ADEPTA SORORITAS JUMP PACK** units up to 3\" from such a unit.",
+      "effect": "Attacks against the unit get -1 to [Hit](vsdata:core-rule/hit-rolls) for the rest of the phase. If the target is a **JUMP PACK** unit, attacks against your **ADEPTA SORORITAS INFANTRY** units also get -1 to Hit while those units are up to 3\" from it, for the rest of the phase."
+    },
+    "summary": "**When:** [Opponent's Shooting phase](vsdata:core-rule/shooting-phase) or [either player's Fight phase](vsdata:core-rule/fight-phase), after an enemy unit picks its targets.\n\n**Target:** An **ADEPTA SORORITAS INFANTRY** unit of yours that is a target of any of that enemy unit's attacks, or else one of your **ADEPTA SORORITAS JUMP PACK** units up to 3\" from such a unit.\n\n**Effect:** Attacks against the unit get -1 to [Hit](vsdata:core-rule/hit-rolls) for the rest of the phase. If the target is a **JUMP PACK** unit, attacks against your **ADEPTA SORORITAS INFANTRY** units also get -1 to Hit while those units are up to 3\" from it, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "enemy-selected-targets"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTA SORORITAS",
+              "INFANTRY"
+            ],
+            "conditions": [
+              "targeted-by-the-attacking-unit"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "opponent"
+            },
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "The reading gives one unit the same effect twice, which the rule does not."
+        },
+        "detail": {
+          "activation": {
+            "phaseAnyOf": [
+              {
+                "phase": "shooting",
+                "turn": "opponent"
+              },
+              {
+                "phase": "fight",
+                "turn": "either"
+              }
+            ],
+            "event": "immediately-after-targets-selected",
+            "actor": "enemy-unit"
+          },
+          "target": {
+            "entity": "unit",
+            "count": 1,
+            "anyOf": [
+              {
+                "controller": "you",
+                "allKeywords": [
+                  "ADEPTA SORORITAS",
+                  "INFANTRY"
+                ],
+                "selectedAsTargetOfAtLeastOneAttackBy": "triggering-enemy-unit"
+              },
+              {
+                "controller": "friendly",
+                "allKeywords": [
+                  "ADEPTA SORORITAS",
+                  "JUMP PACK"
+                ],
+                "within": {
+                  "inches": 3,
+                  "atSelection": true,
+                  "unitMeeting": {
+                    "controller": "you",
+                    "allKeywords": [
+                      "ADEPTA SORORITAS",
+                      "INFANTRY"
+                    ],
+                    "selectedAsTargetOfAtLeastOneAttackBy": "triggering-enemy-unit"
+                  }
+                }
+              }
+            ]
+          },
+          "effect": {
+            "expires": "end-of-triggering-phase",
+            "chosenUnit": {
+              "event": "attack-targets-chosen-unit",
+              "repeat": "each",
+              "statistic": "hit-roll",
+              "modifier": -1
+            },
+            "jumpPackBranch": {
+              "condition": {
+                "chosenUnitController": "you",
+                "chosenUnitAllKeywords": [
+                  "ADEPTA SORORITAS",
+                  "JUMP PACK"
+                ]
+              },
+              "recipient": {
+                "controller": "friendly",
+                "entity": "unit",
+                "allKeywords": [
+                  "ADEPTA SORORITAS",
+                  "INFANTRY"
+                ],
+                "within": {
+                  "inches": 3,
+                  "of": "chosen-unit",
+                  "checked": "while-attack-targets-recipient"
+                }
+              },
+              "effect": {
+                "event": "attack-targets-recipient",
+                "repeat": "each",
+                "statistic": "hit-roll",
+                "modifier": -1
+              }
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hit-rolls"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ]
+      }
+    }
+  }
+}

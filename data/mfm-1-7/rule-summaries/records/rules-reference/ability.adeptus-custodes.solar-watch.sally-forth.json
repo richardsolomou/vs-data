@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.solar-watch.sally-forth",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Solar Watch",
+    "detachment": {
+      "kind": "detachment",
+      "id": "adeptus-custodes.solar-watch"
+    },
+    "summary": "Bearer: an **ADEPTUS CUSTODES SHIELD-CAPTAIN** model.\n\nAs [your Charge phase](vsdata:core-rule/charge-phase) begins, pick an **ADEPTUS CUSTODES INFANTRY** unit of yours up to 6\" from the bearer. That unit can still declare a charge in the phase if it made an [advance move](vsdata:core-rule/advance-move) earlier in the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SHIELD-CAPTAIN"
+                ],
+                "factionKeywords": [
+                  "ADEPTUS CUSTODES"
+                ]
+              },
+              {
+                "unit": {
+                  "kind": "unit",
+                  "id": "adeptus-custodes.shield-captain"
+                }
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "charge",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-phase"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Solar Watch",
+          "effects": [
+            {
+              "when": {
+                "turn": "own",
+                "phase": "charge",
+                "timing": "start-of-phase"
+              },
+              "select": {
+                "side": "friendly",
+                "count": 1,
+                "keywordsAll": [
+                  "ADEPTUS CUSTODES",
+                  "INFANTRY"
+                ],
+                "withinInches": 6
+              },
+              "advanceThisTurnDoesNotBlockCharge": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "drukhari.scourges-with-shardcarbines.swooping-descent",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Scourges with Shardcarbines",
+    "summary": "During [your Movement phase](vsdata:core-rule/movement-phase), paying a [Pain token](vsdata:ability/drukhari.power-from-pain) lets you Empower this unit. While it remains Empowered, whenever one of its models arrives through [Deep Strike](vsdata:core-ability/deep-strike), you can place it at any spot of the battlefield over 6\" horizontally from every enemy unit. If this unit ends up placed up to 8\" from any enemy unit when it does, it cannot declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "actor": "controlling-player",
+          "source": "datasheet-unit",
+          "recipient": "datasheet-unit",
+          "trigger": {
+            "phase": "Movement",
+            "turnOwner": "self"
+          },
+          "optional": true,
+          "cost": {
+            "resource": "Pain token",
+            "amount": 1
+          },
+          "designation": "Empowered",
+          "effect": {
+            "requires": "Empowered",
+            "setup": {
+              "trigger": "each model using Deep Strike",
+              "destination": "battlefield",
+              "optional": true,
+              "distanceFromAllEnemyUnits": {
+                "comparison": "greater-than",
+                "inches": 6,
+                "axis": "horizontal"
+              }
+            },
+            "restriction": {
+              "trigger": "using that setup option",
+              "recipient": "this unit",
+              "distanceFromAnyEnemyUnit": {
+                "comparison": "within",
+                "inches": 8,
+                "axis": "unspecified"
+              },
+              "cannotDeclareCharge": true,
+              "expires": "turn end"
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "drukhari.power-from-pain"
+          },
+          {
+            "kind": "core-ability",
+            "id": "deep-strike"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

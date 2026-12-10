@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adepta-sororitas.immolator.transport",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Immolator",
+    "summary": "This model's [transport capacity](vsdata:core-rule/transport-capacity) is 6 models, and only **ADEPTA SORORITAS INFANTRY** models can embark. Neither **JUMP PACK** models nor a **TRIUMPH OF SAINT KATHERINE** can embark in it.\n\nAs [Declare Battle Formations](vsdata:core-rule/chapter-approved.declare-battle-formations) begins, you can pick a **BATTLE SISTERS SQUAD**, **DOMINION SQUAD** or **SISTERS NOVITIATE SQUAD** of yours and split it into 2 units, with model counts as equal as possible, noting which models form each. Then:\n\n- if the split unit had **Cherub**, note which of the 2 keeps it; only that one can use it in the battle\n- one of the 2 must begin the battle [embarked](vsdata:core-rule/embarking) in this **TRANSPORT**\n- the second one can begin the battle in a different **TRANSPORT**, or be set up as a unit of its own",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "roster": {
+          "splitsUnit": {
+            "selectors": [
+              "BATTLE SISTERS SQUAD",
+              "DOMINION SQUAD",
+              "SISTERS NOVITIATE SQUAD"
+            ],
+            "oneHalfKeeps": [
+              "Cherub"
+            ]
+          }
+        },
+        "detail": {
+          "transport": {
+            "capacity": {
+              "models": 6,
+              "keywordsAny": [
+                "ADEPTA SORORITAS INFANTRY"
+              ]
+            },
+            "excludedKeywords": [
+              "JUMP PACK",
+              "TRIUMPH OF SAINT KATHERINE"
+            ]
+          },
+          "splitUnit": {
+            "when": "start of the Declare Battle Formations step",
+            "optional": true,
+            "count": 1,
+            "unitsAny": [
+              "BATTLE SISTERS SQUAD",
+              "DOMINION SQUAD",
+              "SISTERS NOVITIATE SQUAD"
+            ],
+            "into": 2,
+            "sizes": "as equal as possible",
+            "recordModels": true,
+            "embarked": {
+              "oneMustStartEmbarkedIn": "this model",
+              "otherMay": [
+                "start embarked in another TRANSPORT",
+                "be deployed as a separate unit"
+              ]
+            },
+            "cherubAbility": {
+              "usableBy": 1,
+              "recordWhich": true
+            }
+          }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "transport-capacity"
+          }
+        ]
+      }
+    }
+  }
+}

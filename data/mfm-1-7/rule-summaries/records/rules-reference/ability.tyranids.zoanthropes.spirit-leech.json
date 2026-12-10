@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.zoanthropes.spirit-leech",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Zoanthropes",
+    "summary": "While a Neurothrope is part of this unit, whenever an enemy unit up to 6\" from this unit fails its [Battle-shock test](vsdata:core-rule/battle-shock), that enemy unit takes D3 [mortal wounds](vsdata:core-rule/mortal-wounds) and a model in this unit heals up to D3 of its lost wounds.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "aura": true,
+            "psychic": true,
+            "condition": {
+              "thisUnitContains": "Neurothrope"
+            },
+            "trigger": {
+              "event": "enemy unit fails Battle-shock test",
+              "withinInches": 6,
+              "of": "this-unit"
+            },
+            "effects": [
+              {
+                "mortalWounds": "D3",
+                "subject": "that enemy unit"
+              },
+              {
+                "regainLostWoundsUpTo": "D3",
+                "subject": "1 model in this unit"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

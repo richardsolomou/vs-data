@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.foul-blightspawn.blinding-spray",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Foul Blightspawn",
+    "summary": "In [either player's Fight phase](vsdata:core-rule/fight-phase), you can pick a model of yours with this ability that has not yet been picked for it in the battle. Its unit gets **[Fights First](vsdata:core-ability/fights-first)** for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "fight",
+              "turn": "any"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": "fight-phase",
+          "optional": true,
+          "selection": {
+            "count": 1,
+            "side": "friendly",
+            "requiresAbility": "Blinding Spray"
+          },
+          "effect": {
+            "abilityId": "fights-first",
+            "recipient": "selected-unit",
+            "durationEnd": "end-of-phase",
+            "kind": "grant-core-ability"
+          },
+          "limit": {
+            "count": 1,
+            "period": "battle",
+            "scope": "selected-unit"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "fights-first"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fight-phase"
+          }
+        ]
+      }
+    }
+  }
+}

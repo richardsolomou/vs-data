@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-drukhari.errata.venom",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Drukhari",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "drukhari.venom"
+      }
+    ],
+    "summary": "Errata to the Venom, rewriting 2 sections.\n\n[Aerialists](vsdata:ability/drukhari.venom.aerialists): as the Fight phase ends, if this **TRANSPORT** has no models embarked within it, you may pick 1 friendly **DRUKHARI INFANTRY** unit of 6 or fewer models wholly within 6\" of it (units that can **FLY** are excluded). If that unit is outside **Engagement Range** of all enemy units, it may embark within this **TRANSPORT**, even if it left a **TRANSPORT** by disembarking earlier that turn.\n\nIts Transport section now says this model can carry 6 **DRUKHARI INFANTRY** models, but no **JUMP PACK** models. As the Declare Battle Formations step begins, before the battle, you may pick 1 **KABALITE WARRIORS**, **HAND OF THE ARCHON** or **WYCHES** unit of yours not split before and split it into 2 units with model counts as equal as possible, noting which models form each. After the split:\n\n- 1 new unit must begin the battle inside this model\n- the other may begin inside another **TRANSPORT** or be deployed on its own",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "ac31baaa-cd6b-40c0-9667-ad13cb87d2c4",
+            "typedMechanics": {
+              "changes": [
+                {
+                  "abilityQid": "ability:drukhari.venom.aerialists",
+                  "trigger": {
+                    "phase": "fight",
+                    "timing": "end",
+                    "transportEmpty": true
+                  },
+                  "selection": {
+                    "optional": true,
+                    "friendly": true,
+                    "units": 1,
+                    "keywordsAll": [
+                      "DRUKHARI",
+                      "INFANTRY"
+                    ],
+                    "maximumModels": 6,
+                    "whollyWithinInches": 6,
+                    "cannotSelectFly": true
+                  },
+                  "effect": {
+                    "canEmbarkInThisTransport": true,
+                    "unlessWithinEngagementRangeOfEnemy": true,
+                    "allowedAfterDisembarkingThisTurn": true
+                  }
+                },
+                {
+                  "field": "transport",
+                  "capacity": {
+                    "models": 6,
+                    "keywordsAll": [
+                      "DRUKHARI",
+                      "INFANTRY"
+                    ],
+                    "excludeKeywords": [
+                      "JUMP PACK"
+                    ]
+                  },
+                  "split": {
+                    "optional": true,
+                    "timing": "start-of-declare-battle-formations-before-battle",
+                    "unitsSelectable": 1,
+                    "eligibleOwnUnitNames": [
+                      "Kabalite Warriors",
+                      "Hand of the Archon",
+                      "Wyches"
+                    ],
+                    "resultUnits": 2,
+                    "distributeModelsAsEvenlyAsPossible": true,
+                    "recordMembership": true,
+                    "mandatoryStartEmbarkedInThisVenom": 1,
+                    "otherUnitDeploymentOptions": [
+                      "embarked-in-another-transport",
+                      "deploy-separately"
+                    ],
+                    "onlyUnitsNotAlreadySplit": true
+                  }
+                }
+              ],
+              "targetQids": [],
+              "kind": "replace-ability-and-transport"
+            },
+            "statedValues": [
+              {
+                "kind": "selection-model-cap",
+                "value": 6
+              },
+              {
+                "kind": "distance",
+                "value": 6,
+                "unit": "inch"
+              },
+              {
+                "kind": "transport-capacity",
+                "value": 6
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

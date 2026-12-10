@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "genestealer-cults.brood-brothers-auxilia.a-dark-network",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Brood Brothers Auxilia",
+    "detachment": {
+      "kind": "detachment",
+      "id": "genestealer-cults.brood-brothers-auxilia"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "opponent",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Opponent's Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step, after an enemy unit arrives from Reserves.",
+      "target": "An **ASTRA MILITARUM** or **GENESTEALER CULTS** unit of yours that is not a **MONSTER** or **VEHICLE** unit and is up to 12\" from that enemy unit.",
+      "effect": "The unit can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\"."
+    },
+    "summary": "**When:** [Opponent's Movement phase](vsdata:core-rule/movement-phase), in its Reinforcements step, after an enemy unit arrives from Reserves.\n\n**Target:** An **ASTRA MILITARUM** or **GENESTEALER CULTS** unit of yours that is not a **MONSTER** or **VEHICLE** unit and is up to 12\" from that enemy unit.\n\n**Effect:** The unit can carry out a [Normal move](vsdata:core-rule/normal-move) of at most 6\".",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "reinforcements-step",
+            "after": "enemy-set-up"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "ASTRA MILITARUM"
+                ]
+              },
+              {
+                "keywords": [
+                  "GENESTEALER CULTS"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "more": true
+          }
+        },
+        "detail": {
+          "type": "strategic-ploy",
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "opponent"
+              }
+            ],
+            "event": "immediately-after-enemy-unit-set-up-from-reserves"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [],
+            "anyKeyword": [
+              "ASTRA MILITARUM",
+              "GENESTEALER CULTS"
+            ],
+            "excludingKeywords": [
+              "MONSTERS",
+              "VEHICLES"
+            ],
+            "distance": {
+              "unit": "inch",
+              "amount": 12,
+              "from": "trigger-enemy-unit",
+              "comparator": "at-most"
+            }
+          },
+          "effects": [
+            {
+              "action": "make-move",
+              "actor": "target-unit",
+              "moveType": "normal",
+              "optional": true,
+              "distanceCap": {
+                "unit": "inch",
+                "amount": 6,
+                "from": "move-start",
+                "comparator": "at-most"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

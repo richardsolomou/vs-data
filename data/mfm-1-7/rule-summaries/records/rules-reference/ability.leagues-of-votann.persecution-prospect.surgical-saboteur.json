@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "leagues-of-votann.persecution-prospect.surgical-saboteur",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000 rules, release 1.7",
+    "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Persecution Prospect",
+    "detachment": {
+      "kind": "detachment",
+      "id": "leagues-of-votann.persecution-prospect"
+    },
+    "summary": "Bearer: a **LEAGUES OF VOTANN** model.\n\nIn [your Shooting phase](vsdata:core-rule/shooting-phase), once the bearer's unit shoots, pick an enemy unit that those attacks hit; that unit becomes assailed.",
+    "citations": [
+      {
+        "type": "publisher",
+        "title": "Warhammer 40,000 rules, release 1.7",
+        "url": "https://40k-rules.warhammer-community.com/en/update-log/1.7"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 10,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "LEAGUES OF VOTANN"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "enhancement": {
+            "eligibility": {
+              "keywords": [
+                "LEAGUES OF VOTANN"
+              ],
+              "entity": "model"
+            },
+            "trigger": {
+              "phase": "shooting",
+              "turn": "own",
+              "event": "bearer-unit-has-shot"
+            },
+            "effects": [
+              {
+                "action": "apply-condition",
+                "condition": "assailed",
+                "target": "enemy-unit-hit-by-those-attacks"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

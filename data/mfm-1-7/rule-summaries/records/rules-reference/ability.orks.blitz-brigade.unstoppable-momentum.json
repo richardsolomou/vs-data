@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "orks.blitz-brigade.unstoppable-momentum",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "detachment-rule",
+    "group": "Blitz Brigade",
+    "detachment": {
+      "kind": "detachment",
+      "id": "orks.blitz-brigade"
+    },
+    "summary": "You can re-roll any [Charge roll](vsdata:core-rule/charge-step) made for your **WAGON** units.\n\nWhenever you pick a **WAGON** unit of yours for an [Advance move](vsdata:core-rule/advance-move), it can set its Advance rolls to 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ],
+        "detail": {
+          "scope": {
+            "factionId": "0b30f1e3-1e5c-4823-afa1-07951433a270",
+            "faction": "Orks",
+            "detachmentId": "0e5059d2-a59b-4e2f-bb95-ac173b814600",
+            "detachment": "Blitz Brigade",
+            "uniqueTags": [],
+            "sourceId": "0e5059d2-a59b-4e2f-bb95-ac173b814600:unstoppable-momentum",
+            "cardType": "detachmentRule",
+            "cardEdition": "40k-11e"
+          },
+          "target": {
+            "owner": "friendly",
+            "level": "unit",
+            "allOf": [
+              "Wagon"
+            ]
+          },
+          "effects": [
+            {
+              "type": "re-roll",
+              "roll": "charge",
+              "optional": true
+            },
+            {
+              "type": "roll-result-override",
+              "roll": "advance",
+              "result": 6,
+              "optional": true,
+              "trigger": {
+                "event": "selected-to-move",
+                "moveTypes": [
+                  "advance"
+                ]
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.synaptic-nexus.psychostatic-disruption",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Synaptic Nexus",
+    "detachment": {
+      "kind": "detachment",
+      "id": "tyranids.synaptic-nexus"
+    },
+    "summary": "Bearer: a **TYRANIDS SYNAPSE** model.\n\nEnemy units that arrive from Reserves must be set up more than 12\" from the bearer.\n\nOnce per battle, in battle round 1 or 2, as your opponent declares a unit's arrival from [Strategic Reserves](vsdata:core-rule/strategic-reserves), you can have the bearer use this Enhancement. Roll a D6: on a 4+, the declared unit cannot arrive in that turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 30,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "keywords": [
+                  "SYNAPSE"
+                ],
+                "factionKeywords": [
+                  "TYRANIDS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Synaptic Nexus",
+          "effects": [
+            {
+              "enemyReservesArrival": {
+                "minDistanceInchesFromBearer": 12
+              }
+            },
+            {
+              "usage": "once-per-battle",
+              "battleRounds": [
+                1,
+                2
+              ],
+              "trigger": "opponent-declares-strategic-reserves-arrival",
+              "roll": "D6",
+              "success": "4+",
+              "onSuccess": "unit-cannot-arrive-this-turn"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

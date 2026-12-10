@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.combined-arms.coordinated-action",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Combined Arms",
+    "detachment": {
+      "kind": "detachment",
+      "id": "astra-militarum.combined-arms"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "command",
+        "movement",
+        "shooting",
+        "charge",
+        "fight",
+        "end-of-turn"
+      ],
+      "turn": "any",
+      "type": "battle-tactic"
+    },
+    "parts": {
+      "when": "Any phase, as it begins.",
+      "target": "A **REGIMENT** unit of yours and a **SQUADRON** unit of yours that is up to 6\" from that **REGIMENT** unit and [visible](vsdata:core-rule/visibility) to it.",
+      "effect": "[Orders](vsdata:ability/astra-militarum.voice-of-command) affecting either unit also affect the other, for the rest of the phase."
+    },
+    "summary": "**When:** Any phase, as it begins.\n\n**Target:** A **REGIMENT** unit of yours and a **SQUADRON** unit of yours that is up to 6\" from that **REGIMENT** unit and [visible](vsdata:core-rule/visibility) to it.\n\n**Effect:** [Orders](vsdata:ability/astra-militarum.voice-of-command) affecting either unit also affect the other, for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-start"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "REGIMENT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "any",
+              "turn": "any"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Extends or shares combat effects with more units or over a wider range, which changes the attacks they apply to; the format can't state that coverage, so it is withheld."
+        },
+        "detail": {
+          "detachment": "Combined Arms",
+          "type": "Battle Tactic",
+          "windows": [
+            {
+              "turn": "either",
+              "phase": "any",
+              "timing": "start-of-phase"
+            }
+          ],
+          "target": {
+            "side": "friendly",
+            "units": [
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "REGIMENT"
+                ]
+              },
+              {
+                "count": 1,
+                "keywordsAll": [
+                  "SQUADRON"
+                ],
+                "withinInches": 6,
+                "visibleTo": "the-REGIMENT-unit"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "ordersShared": "both-ways",
+              "between": "the-two-target-units"
+            }
+          ],
+          "duration": "end-of-phase"
+        },
+        "references": [
+          {
+            "kind": "ability",
+            "id": "astra-militarum.voice-of-command"
+          },
+          {
+            "kind": "core-rule",
+            "id": "visibility"
+          }
+        ]
+      }
+    }
+  }
+}

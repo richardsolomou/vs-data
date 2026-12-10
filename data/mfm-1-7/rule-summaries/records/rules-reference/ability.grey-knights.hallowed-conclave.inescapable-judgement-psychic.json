@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "grey-knights.hallowed-conclave.inescapable-judgement-psychic",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Hallowed Conclave",
+    "detachment": {
+      "kind": "detachment",
+      "id": "grey-knights.hallowed-conclave"
+    },
+    "summary": "Bearer: a **GREY KNIGHTS** model.\n\nWhenever the bearer's unit is in [Engagement Range](vsdata:core-rule/engagement-range) of an enemy unit and that enemy unit makes a **[fall-back move](vsdata:core-rule/fall-back)**, the bearer can trigger this Enhancement: roll a D6. On a 2+, that enemy unit takes **[mortal wounds](vsdata:core-rule/mortal-wounds)** that count as [Psychic Attacks](vsdata:core-rule/psychic-abilities): D3 on a 2-5, or D3+3 on a 6.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 20,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "GREY KNIGHTS"
+                ]
+              }
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "roll-for-mortal-wounds",
+              "target": "triggering-enemy-unit",
+              "roll": {
+                "dice": "D6",
+                "count": 1
+              },
+              "outcomes": [
+                {
+                  "result": 1,
+                  "kind": "no-listed-effect"
+                },
+                {
+                  "minimum": 2,
+                  "maximum": 5,
+                  "mortalWounds": "D3"
+                },
+                {
+                  "result": 6,
+                  "mortalWounds": "D3+3"
+                }
+              ],
+              "attackType": "psychic",
+              "optional": true
+            }
+          ],
+          "trigger": {
+            "event": "enemy-unit-falls-back",
+            "requires": "enemy-within-engagement-range-of-bearer-unit",
+            "actor": "bearer"
+          }
+        }
+      }
+    }
+  }
+}

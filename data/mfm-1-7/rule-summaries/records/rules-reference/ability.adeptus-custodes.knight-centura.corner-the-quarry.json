@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "adeptus-custodes.knight-centura.corner-the-quarry",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Knight-Centura",
+    "summary": "Whenever an enemy unit that is not a **MONSTER** or **VEHICLE** unit carries out a [fall-back move](vsdata:core-rule/fall-back) while **engaged** with this unit, it has to make it in [desperate escape](vsdata:core-rule/desperate-escape-2) mode, and if that unit is **[battle-shocked](vsdata:core-rule/battle-shock)**, its [hazard rolls](vsdata:core-rule/hazard-rolls) for the move get -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape-2"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "hazard-rolls"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "event": "enemy-unit-makes-fall-back-move",
+            "enemyEngagedWith": "this-unit",
+            "enemyExcludesKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ]
+          },
+          "effects": [
+            {
+              "enemyMustUse": "desperate-escape-mode"
+            },
+            {
+              "ifEnemyBattleShocked": true,
+              "hazardRollModifier": {
+                "direction": "subtract",
+                "amount": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

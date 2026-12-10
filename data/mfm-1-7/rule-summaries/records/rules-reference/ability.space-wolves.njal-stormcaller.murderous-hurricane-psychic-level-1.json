@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-wolves.njal-stormcaller.murderous-hurricane-psychic-level-1",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Njal Stormcaller",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), unless this unit is currently **[battle-shocked](vsdata:core-rule/battle-shock)**, you can roll a D6 for it as a **[psychic roll](vsdata:core-rule/psychic-abilities)**, and then:\n\n- on a 1, the unit becomes **battle-shocked**\n- pick 1 **visible** enemy unit up to 12\" from this unit; it cannot use **[Snap Shooting](vsdata:core-rule/snap-shooting)**",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "psychic-abilities"
+          },
+          {
+            "kind": "core-rule",
+            "id": "snap-shooting"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "phase": "movement",
+            "turn": "controlling-player",
+            "optional": true,
+            "requiresOwningUnitNotBattleShocked": true
+          },
+          "psychicRoll": {
+            "level": 1,
+            "dice": 1,
+            "sides": 6,
+            "onResult": {
+              "value": 1,
+              "effect": "battle-shock-owning-unit"
+            }
+          },
+          "selection": {
+            "count": 1,
+            "side": "enemy",
+            "entity": "unit",
+            "visible": true,
+            "maxDistanceInches": 12,
+            "afterAnyRoll": true
+          },
+          "effect": {
+            "action": "snap-shooting-attacks",
+            "recipient": "selected-enemy-unit",
+            "expires": "end-of-triggering-movement-phase",
+            "kind": "prohibit"
+          }
+        }
+      }
+    }
+  }
+}

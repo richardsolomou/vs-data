@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "chaos-space-marines.hurons-marauders.dread-reputation",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "enhancement",
+    "group": "Huron’s Marauders",
+    "detachment": {
+      "kind": "detachment",
+      "id": "chaos-space-marines.hurons-marauders"
+    },
+    "summary": "Bearer: a **HERETIC ASTARTES** model, not a **DAMNED** model.\n\nWhenever you set up the bearer's unit on the battlefield, every enemy unit up to 6\" from it (or up to 12\" if it arrived by [Deep Strike](vsdata:core-ability/deep-strike)) has to make a [Battle-shock test](vsdata:core-rule/battle-shock).",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "enhancement": {
+          "type": "model",
+          "points": 25,
+          "eligibility": {
+            "basis": "app-eligibility-rows",
+            "anyOf": [
+              {
+                "factionKeywords": [
+                  "HERETIC ASTARTES"
+                ]
+              }
+            ],
+            "excludedKeywords": [
+              "DAMNED"
+            ]
+          }
+        },
+        "detail": {
+          "effects": [
+            {
+              "type": "force-test",
+              "target": "each-enemy-unit",
+              "test": "Battle-shock",
+              "rangeInches": 6,
+              "rangeOrigin": "bearer-unit",
+              "rangeOverride": {
+                "condition": "setup-using-Deep-Strike",
+                "inches": 12
+              }
+            }
+          ],
+          "trigger": "bearer-unit-set-up-on-battlefield"
+        }
+      }
+    }
+  }
+}

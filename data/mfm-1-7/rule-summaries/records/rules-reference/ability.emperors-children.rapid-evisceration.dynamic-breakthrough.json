@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "emperors-children.rapid-evisceration.dynamic-breakthrough",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Rapid Evisceration",
+    "detachment": {
+      "kind": "detachment",
+      "id": "emperors-children.rapid-evisceration"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own",
+      "type": "epic-deed"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase).",
+      "target": "An **EMPEROR’S CHILDREN VEHICLE** unit of yours that has not yet been **selected to move** in this phase.",
+      "effect": "Whenever a model in the unit moves, for the rest of the phase:\n\n- it can pass through enemy models, except **MONSTERS** and **VEHICLES**\n- while doing so, it can enter their [Engagement Range](vsdata:core-rule/engagement-range) but cannot end the move there\n- it passes any **[Desperate Escape test](vsdata:core-rule/desperate-escape)** automatically"
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase).\n\n**Target:** An **EMPEROR’S CHILDREN VEHICLE** unit of yours that has not yet been **selected to move** in this phase.\n\n**Effect:** Whenever a model in the unit moves, for the rest of the phase:\n\n- it can pass through enemy models, except **MONSTERS** and **VEHICLES**\n- while doing so, it can enter their [Engagement Range](vsdata:core-rule/engagement-range) but cannot end the move there\n- it passes any **[Desperate Escape test](vsdata:core-rule/desperate-escape)** automatically",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "EMPEROR’S CHILDREN",
+              "VEHICLE"
+            ],
+            "conditions": [
+              "not-selected-to-move"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "combat": {
+          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
+        },
+        "detail": {
+          "detachment": "Rapid Evisceration",
+          "trigger": {
+            "turn": "own",
+            "phases": [
+              "movement"
+            ],
+            "timing": "during-phase"
+          },
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "keywordsAll": [
+              "EMPEROR’S CHILDREN",
+              "VEHICLE"
+            ],
+            "notYetSelectedToMoveThisPhase": true
+          },
+          "effects": [
+            {
+              "kind": "move-through-models",
+              "models": "enemy",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "mayEnterEngagementRange": true,
+              "mayEndInEngagementRange": false,
+              "desperateEscapeTests": "auto-pass",
+              "duration": "end-of-phase"
+            }
+          ],
+          "restrictions": []
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "desperate-escape"
+          },
+          {
+            "kind": "core-rule",
+            "id": "engagement-range"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          }
+        ]
+      }
+    }
+  }
+}

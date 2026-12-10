@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "astra-militarum.death-korps-of-krieg.unit-composition",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Death Korps of Krieg",
+    "summary": "As many as 2 [Leader](vsdata:core-ability/leader) units can join this unit, but at most one of them can be a **COMMAND SQUAD** unit. Should this Bodyguard unit be **destroyed** while they are attached, each of those Leader units becomes a separate unit again, with its original **Starting Strength**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "ability": {
+            "composition": {
+              "options": [
+                {
+                  "Death Korps Watchmaster": 1,
+                  "Death Korps Trooper": 9
+                },
+                {
+                  "Death Korps Watchmaster": 2,
+                  "Death Korps Trooper": 18
+                }
+              ]
+            },
+            "leaders": {
+              "maxAttached": 2,
+              "maxWithKeyword": {
+                "COMMAND SQUAD": 1
+              }
+            },
+            "onBodyguardDestroyed": {
+              "attachedLeaders": "become-separate-units",
+              "startingStrength": "original"
+            }
+          }
+        }
+      }
+    }
+  }
+}

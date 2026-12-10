@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-drukhari.errata.voidraven-bomber-void-mine-ability",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Drukhari",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "drukhari.voidraven-bomber"
+      }
+    ],
+    "summary": "[Void Mine](vsdata:ability/drukhari.voidraven-bomber.void-mine) on the Voidraven Bomber is rewritten. As your opponent's Fight phase ends:\n\n1. Pick 1 **visible** enemy model (not from a **[Lone Operative](vsdata:core-ability/lone-operative)** unit) no more than 24\" from this unit.\n2. Roll a D6 for every enemy unit no more than D6\" from that model.\n3. On each 4+, the unit rolled for suffers D6 **mortal wounds**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "ac31baaa-cd6b-40c0-9667-ad13cb87d2c4",
+            "typedMechanics": {
+              "timing": "end of opponent Fight phase",
+              "select": {
+                "enemyModels": 1,
+                "visible": true,
+                "excludedAbility": "Lone Operative",
+                "maxInchesFromBearer": 24
+              },
+              "affected": {
+                "units": "enemy",
+                "withinInchesOfSelectedModel": "D6"
+              },
+              "resolution": {
+                "dicePerUnit": 1,
+                "die": "D6",
+                "threshold": "4+",
+                "damage": {
+                  "amount": "D6",
+                  "kind": "mortal wounds"
+                }
+              },
+              "kind": "replace-datasheet-ability"
+            },
+            "statedValues": [
+              {
+                "role": "maxSelectionInches",
+                "value": 24
+              },
+              {
+                "role": "rollsPerAffectedUnit",
+                "value": 1
+              },
+              {
+                "role": "die",
+                "value": "D6"
+              },
+              {
+                "role": "threshold",
+                "value": "4+"
+              },
+              {
+                "role": "damage",
+                "value": "D6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.gravis-linebreaker-force.purgation-push",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Gravis Linebreaker Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.gravis-linebreaker-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **GRAVIS** units has shot.",
+      "target": "That **GRAVIS** unit.",
+      "effect": "If the unit is **unengaged**, it can move up to 5\" as a [normal move](vsdata:core-rule/normal-move), which has to end in range of an [objective](vsdata:core-rule/objectives). The unit cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** or declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **GRAVIS** units has shot.\n\n**Target:** That **GRAVIS** unit.\n\n**Effect:** If the unit is **unengaged**, it can move up to 5\" as a [normal move](vsdata:core-rule/normal-move), which has to end in range of an [objective](vsdata:core-rule/objectives). The unit cannot [embark](vsdata:core-rule/embarking) in a **TRANSPORT** or declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase",
+            "after": "friendly-shot"
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "GRAVIS"
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "shooting",
+                "turn": "your"
+              }
+            ],
+            "event": "after-unit-shoots",
+            "actor": "target-unit"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "mode": "trigger-unit",
+            "keywords": [
+              "Gravis"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "conditional",
+              "condition": {
+                "targetState": "unengaged"
+              },
+              "effects": [
+                {
+                  "kind": "move",
+                  "recipient": "target-unit",
+                  "move": "normal",
+                  "maximum": {
+                    "amount": 5,
+                    "unit": "inches",
+                    "comparison": "at-most"
+                  },
+                  "optional": true,
+                  "endPosition": "within-range-of-an-objective"
+                }
+              ]
+            },
+            {
+              "kind": "prohibit",
+              "recipient": "target-unit",
+              "action": "declare-charge",
+              "duration": {
+                "until": "end-of-this-turn"
+              }
+            },
+            {
+              "kind": "prohibit",
+              "recipient": "target-unit",
+              "action": "embark",
+              "transportKeyword": "Transport",
+              "duration": {
+                "until": "end-of-this-turn"
+              }
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

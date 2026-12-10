@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "necrons.hand-of-the-dynasty.will-of-the-conqueror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Hand of the Dynasty",
+    "detachment": {
+      "kind": "detachment",
+      "id": "necrons.hand-of-the-dynasty"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **IMMORTALS** or **NECRON WARRIORS** unit of yours.",
+      "effect": "Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective becomes **[secured](vsdata:core-rule/secured-objectives)**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **IMMORTALS** or **NECRON WARRIORS** unit of yours.\n\n**Effect:** Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "anyOf": [
+              {
+                "keywords": [
+                  "IMMORTALS"
+                ]
+              },
+              {
+                "keywords": [
+                  "NECRON WARRIORS"
+                ]
+              }
+            ]
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "detachment": "Hand of the Dynasty",
+          "when": [
+            {
+              "phase": "movement",
+              "turn": "own",
+              "timing": "end"
+            }
+          ],
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "keywordsAny": [
+              "Immortals",
+              "Necron Warriors"
+            ]
+          },
+          "effects": [
+            {
+              "kind": "secure-objective",
+              "objective": "one-controlled-by-your-unit"
+            }
+          ],
+          "restrictions": []
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-tau-empire.errata.the-twin-lance-neocapacitor-shields-ability",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: T’au Empire",
+    "amends": [
+      {
+        "kind": "unit",
+        "id": "tau-empire.the-twin-lance"
+      }
+    ],
+    "summary": "When the opposing Charge phase begins, The Twin Lance can activate [Neocapacitor Shields](vsdata:ability/tau-empire.the-twin-lance.neocapacitor-shields). Pick one enemy it can see no more than 12″ away. Skip **MONSTER** and **VEHICLE** units. Make the target test for Battle-shock and penalize its **charge rolls** by 1 through turn end.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "1e7879a0-7da5-4c68-ae93-ada19f02a2de",
+            "typedMechanics": {
+              "abilityQid": "ability:tau-empire.the-twin-lance.neocapacitor-shields",
+              "trigger": {
+                "side": "opponent",
+                "phase": "charge",
+                "timing": "start"
+              },
+              "select": {
+                "optional": true,
+                "side": "enemy",
+                "unitCount": 1,
+                "visible": true,
+                "rangeInches": 12,
+                "excludeAnyKeywords": [
+                  "MONSTER",
+                  "VEHICLE"
+                ]
+              },
+              "effects": [
+                {
+                  "requiredTest": "battle-shock"
+                },
+                {
+                  "roll": "charge",
+                  "modifier": -1,
+                  "expires": "end-of-turn"
+                }
+              ],
+              "targetQids": [],
+              "kind": "replace-ability"
+            },
+            "statedValues": [
+              {
+                "kind": "distance",
+                "value": 12,
+                "unit": "inch"
+              },
+              {
+                "kind": "modifier-magnitude",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

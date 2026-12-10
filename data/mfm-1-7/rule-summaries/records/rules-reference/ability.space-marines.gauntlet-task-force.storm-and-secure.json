@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "space-marines.gauntlet-task-force.storm-and-secure",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Gauntlet Task Force",
+    "detachment": {
+      "kind": "detachment",
+      "id": "space-marines.gauntlet-task-force"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "movement"
+      ],
+      "turn": "own"
+    },
+    "parts": {
+      "when": "[Your Movement phase](vsdata:core-rule/movement-phase), as it ends.",
+      "target": "An **ADEPTUS ASTARTES TRANSPORT** unit of yours carrying an [embarked](vsdata:core-rule/embarking) **ADEPTUS ASTARTES BATTLELINE** unit.",
+      "effect": "Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective becomes **[secured](vsdata:core-rule/secured-objectives)**."
+    },
+    "summary": "**When:** [Your Movement phase](vsdata:core-rule/movement-phase), as it ends.\n\n**Target:** An **ADEPTUS ASTARTES TRANSPORT** unit of yours carrying an [embarked](vsdata:core-rule/embarking) **ADEPTUS ASTARTES BATTLELINE** unit.\n\n**Effect:** Pick an [objective](vsdata:core-rule/objectives) the unit controls. That objective becomes **[secured](vsdata:core-rule/secured-objectives)**.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "when": {
+            "at": "phase-end"
+          },
+          "target": {
+            "count": 1,
+            "side": "friendly",
+            "entity": "unit",
+            "keywords": [
+              "ADEPTUS ASTARTES",
+              "TRANSPORT"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-end",
+              "phase": "movement",
+              "turn": "own"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "windows": [
+              {
+                "phase": "movement",
+                "turn": "your"
+              }
+            ],
+            "event": "phase-end"
+          },
+          "target": {
+            "owner": "your-army",
+            "entity": "unit",
+            "count": 1,
+            "keywords": [
+              "Adeptus Astartes Transport"
+            ],
+            "requiresEmbarkedFriendly": {
+              "keywords": [
+                "Adeptus Astartes Battleline"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "action": "secure-objective",
+              "actor": "you",
+              "recipient": "one-objective-controlled-by-target-unit",
+              "count": 1
+            }
+          ]
+        },
+        "combat": null,
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "movement-phase"
+          },
+          {
+            "kind": "core-rule",
+            "id": "objectives"
+          },
+          {
+            "kind": "core-rule",
+            "id": "secured-objectives"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "aeldari.warhost.fire-and-fade",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "stratagem",
+    "group": "Warhost",
+    "detachment": {
+      "kind": "detachment",
+      "id": "aeldari.warhost"
+    },
+    "cp": 1,
+    "stratagem": {
+      "phases": [
+        "shooting"
+      ],
+      "turn": "own",
+      "type": "strategic-ploy"
+    },
+    "parts": {
+      "when": "[Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **ASURYANI INFANTRY** units has shot, other than an **AIRCRAFT**, **ASURMEN** or **WRAITH CONSTRUCT** unit.",
+      "target": "That **ASURYANI** unit.",
+      "effect": "The unit can move up to D6+1\" as a [Normal move](vsdata:core-rule/normal-move).",
+      "restrictions": "The unit cannot [embark](vsdata:core-rule/embarking) within a **TRANSPORT** or declare a charge for the rest of the turn."
+    },
+    "summary": "**When:** [Your Shooting phase](vsdata:core-rule/shooting-phase), after one of your **ASURYANI INFANTRY** units has shot, other than an **AIRCRAFT**, **ASURMEN** or **WRAITH CONSTRUCT** unit.\n\n**Target:** That **ASURYANI** unit.\n\n**Effect:** The unit can move up to D6+1\" as a [Normal move](vsdata:core-rule/normal-move).\n\n**Restrictions:** The unit cannot [embark](vsdata:core-rule/embarking) within a **TRANSPORT** or declare a charge for the rest of the turn.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "stratagem": {
+          "limit": "phase",
+          "restricted": true,
+          "when": {
+            "at": "phase",
+            "after": {
+              "unresolved": "not typed yet; see the summary"
+            }
+          },
+          "target": {
+            "triggering": true,
+            "entity": "unit",
+            "keywords": [
+              "ASURYANI"
+            ],
+            "more": true
+          }
+        },
+        "reminder": {
+          "timings": [
+            {
+              "at": "phase-start",
+              "phase": "shooting",
+              "turn": "own"
+            }
+          ]
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "aircraft"
+          },
+          {
+            "kind": "core-rule",
+            "id": "embarking"
+          },
+          {
+            "kind": "core-rule",
+            "id": "normal-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "shooting-phase"
+          }
+        ],
+        "detail": {
+          "detachment": "Warhost",
+          "type": "Strategic Ploy",
+          "windows": [
+            {
+              "turn": "own",
+              "phase": "shooting"
+            }
+          ],
+          "timing": "after-friendly-unit-has-shot",
+          "target": {
+            "side": "friendly",
+            "count": 1,
+            "sameAs": "triggering-unit",
+            "keywordsAll": [
+              "ASURYANI",
+              "INFANTRY"
+            ],
+            "keywordsNone": [
+              "AIRCRAFT",
+              "ASURMEN",
+              "WRAITH CONSTRUCT"
+            ]
+          },
+          "effects": [
+            {
+              "move": "normal",
+              "maxInches": "D6+1",
+              "optional": true
+            }
+          ],
+          "restrictions": [
+            {
+              "cannotDeclareCharge": true,
+              "cannotEmbark": true,
+              "duration": "end-of-turn"
+            }
+          ]
+        },
+        "combat": null
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "dice",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "01. Core Concepts",
+    "ruleNumber": "01.05",
+    "order": 27,
+    "anchor": "01.05",
+    "summary": "Dice are six-sided (D6) and rolls are written as:\n\n- **2+**: 2 or higher.\n- **1-3**: any result in that range, both ends included.\n- **2D6**: roll 2 D6 and add them up.\n- **D3**: roll 1 D6, halve it and round up.\n- **D6+1**: roll the dice, then add the number after the plus.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "dice-resolution",
+          "notation": {
+            "defaultDie": "D6",
+            "threshold": "inclusive-minimum",
+            "range": "inclusive-interval",
+            "countPrefix": "sum-that-many-dice",
+            "d3": {
+              "roll": "D6",
+              "kind": "halve-and-ceil"
+            },
+            "bonusSuffix": "add-to-total"
+          },
+          "automatic": {
+            "skipRoll": true,
+            "advanceSequence": true,
+            "suppliesSpecificDieValue": false,
+            "hitAdvancesTo": "wound-roll",
+            "woundAdvancesTo": "saving-throw",
+            "critical": false
+          },
+          "reroll": {
+            "wholeRollRepeatsAllDice": true,
+            "selectedDiceCanBeGranted": true,
+            "repeatLimitPerDie": 1,
+            "beforeModifiers": true,
+            "retainsRollType": true,
+            "rerolledValueStillQualifiesForTriggeredRules": true
+          },
+          "rollOff": {
+            "dicePerPlayer": "D6",
+            "winner": "higher-face",
+            "ties": "repeat"
+          },
+          "repeatedFace": {
+            "double": 2,
+            "triple": 3,
+            "inSameRoll": true
+          },
+          "extremeTie": {
+            "choiceBy": "active-player",
+            "chooseAmong": "dice-tied-at-relevant-extreme"
+          },
+          "setResult": {
+            "treatAssignedValueAsRolled": true,
+            "valueMayBeOutsideDieFaces": true
+          }
+        }
+      }
+    }
+  }
+}

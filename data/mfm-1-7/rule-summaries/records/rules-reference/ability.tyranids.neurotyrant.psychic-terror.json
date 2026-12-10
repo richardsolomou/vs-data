@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "tyranids.neurotyrant.psychic-terror",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Neurotyrant",
+    "summary": "Whenever you unleash [Shadow in the Warp](vsdata:ability/tyranids.shadow-in-the-warp) while a Neurotyrant of yours is on the battlefield, the [Battle-shock tests](vsdata:core-rule/battle-shock) it forces on enemy units get -1.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "role": "psychic",
+          "condition": {
+            "entity": "NEUROTYRANT-model",
+            "minimumCount": 1,
+            "army": "controlling-player",
+            "placement": "battlefield"
+          },
+          "trigger": {
+            "event": "test",
+            "test": "battle-shock",
+            "causedBy": "Shadow in the Warp",
+            "ruleUsedBy": "controlling-player",
+            "actor": "enemy-unit"
+          },
+          "effect": {
+            "operation": "modify",
+            "characteristic": "battle-shock-test-result",
+            "amount": 1,
+            "direction": "decrease",
+            "recipient": "test-taker"
+          }
+        }
+      }
+    }
+  }
+}

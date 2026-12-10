@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "kind": "core-rule",
+  "id": "active-player-and-opposing-player.rules-sequencing",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "document": "Core Rules",
+    "section": "01. Core Concepts",
+    "ruleNumber": "01.03.02",
+    "order": 19,
+    "anchor": "01.03.02",
+    "parent": {
+      "kind": "core-rule",
+      "id": "active-player-and-opposing-player"
+    },
+    "summary": "When rules of both players can or must be used at the same moment, unless stated otherwise they are resolved in this order, each player ordering their own:\n\n1. the active player’s mandatory rules\n2. the active player’s optional rules they choose to use\n3. the opposing player’s mandatory rules\n4. the opposing player’s optional rules they choose to use\n\nA rule that becomes usable partway through this sequence waits until every other rule of that same timing has been resolved.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "kind": "clarification",
+          "ruleNumber": "01.03.02",
+          "ruleNumberParts": [
+            1,
+            3,
+            2
+          ],
+          "appliesTo": "rules-of-both-players-usable-at-same-time",
+          "unlessOtherwiseStated": true,
+          "order": [
+            {
+              "step": 1,
+              "player": "active",
+              "rules": "mandatory",
+              "orderChosenBy": "that-player"
+            },
+            {
+              "step": 2,
+              "player": "active",
+              "rules": "optional-chosen-to-use",
+              "orderChosenBy": "that-player"
+            },
+            {
+              "step": 3,
+              "player": "opposing",
+              "rules": "mandatory",
+              "orderChosenBy": "that-player"
+            },
+            {
+              "step": 4,
+              "player": "opposing",
+              "rules": "optional-chosen-to-use",
+              "orderChosenBy": "that-player"
+            }
+          ],
+          "newlyUsableDuringSequence": "waits-until-all-rules-of-that-timing-resolved",
+          "example": {
+            "first": "active-player-move-after-shooting",
+            "then": "opposing-player-shoot-back"
+          }
+        }
+      }
+    }
+  }
+}

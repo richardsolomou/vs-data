@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "kind": "faq",
+  "id": "codex-genestealer-cults.errata.final-day-detachment-divine-imperative-stratagem",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.8.1, data build 995, released 2026-10-16",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "publication": "Codex: Genestealer Cults",
+    "amends": [
+      {
+        "kind": "ability",
+        "id": "genestealer-cults.final-day.divine-imperative"
+      }
+    ],
+    "summary": "Errata rewriting [Divine Imperative](vsdata:ability/genestealer-cults.final-day.divine-imperative). Use it in your Charge phase when a **GENESTEALER CULTS** unit of yours declares a charge while within 12″ of an **engaged** **TYRANIDS** unit of yours. The charging unit has +1 to its **charge rolls**.\n\nYou may also use the second part. If you do:\n\n- the charging unit may re-roll its charge rolls\n- it must finish its **charge move** engaged with some enemy unit that is engaged with the **TYRANIDS** unit",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.8.1",
+        "dataBuild": 995,
+        "releaseDate": "2026-10-16"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "faq": {
+            "entryType": "errata",
+            "publicationId": "bd36dee6-ca32-4d97-8800-ba67cd90e669",
+            "typedMechanics": {
+              "timing": {
+                "turn": "own",
+                "phase": "charge",
+                "trigger": "declares-charge"
+              },
+              "target": {
+                "ownership": "friendly",
+                "keyword": "genestealer-cults",
+                "withinInches": 12,
+                "from": {
+                  "ownership": "friendly",
+                  "keyword": "tyranids",
+                  "engaged": true
+                }
+              },
+              "effect": {
+                "rollModifier": {
+                  "roll": "charge",
+                  "add": 1
+                },
+                "optionalBranch": {
+                  "reroll": "charge-rolls",
+                  "requiredEndOfCharge": "engage-an-enemy-engaged-with-referenced-tyranids-unit"
+                }
+              },
+              "kind": "replace-stratagem"
+            }
+          }
+        }
+      }
+    }
+  }
+}
