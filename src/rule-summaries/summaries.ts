@@ -177,6 +177,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   if (!identityResult.ok) return { ok: false, errors: identityResult.errors.map((e) => `identity ${e}`) };
   const identity: Release = identityResult.release;
   const entries = new Map(identity.entries.map((entry) => [key(entry), entry]));
+  const abilitiesNamed = new Map<string, number>();
+  for (const e of identity.entries) if (e.kind === "ability" && !e.retired && !e.absent) abilitiesNamed.set(e.name, (abilitiesNamed.get(e.name) ?? 0) + 1);
   const errors: string[] = [];
   const byKey = new Map<string, Summary>();
 
@@ -293,15 +295,18 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             given?.forEach((g, i) => {
               if (g.option !== undefined && !named.has(g.option)) errors.push(`${at} facts/grants/${list}/${i}/option names no option of its combat choices`);
             });
-        // A grant's record is the current ability of the grant's name, so a consumer joins the two by ID.
+        // A grant's record is the one current ability of the grant's name, so a consumer joins the two by ID.
         if (grants && !("unresolved" in grants)) {
           const given = (list: string, abilities?: { ability: string; record?: string }[]) =>
             abilities?.forEach((g, i) => {
               if (g.record === undefined) return;
-              const target = entries.get(`ability:${g.record}`);
-              const where = `${at} facts/grants/${list}/${i}/record names ability:${g.record}`;
-              if (!target || target.retired) errors.push(`${where}, which is not current in the identity release`);
+              const ref = `ability:${g.record}`;
+              const target = entries.get(ref);
+              const where = `${at} facts/grants/${list}/${i}/record names ${ref}`;
+              if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
               else if (target.name !== g.ability) errors.push(`${where}, which is not named ${g.ability}`);
+              else if (abilitiesNamed.get(g.ability)! > 1) errors.push(`${where}, though more than one current ability is named ${g.ability}`);
+              else if (ref !== at && !entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
             });
           given("abilities", grants.abilities);
           given("normalized/abilities", grants.normalized?.abilities);
