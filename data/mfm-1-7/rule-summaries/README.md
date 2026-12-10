@@ -13,7 +13,7 @@ Every summary is original wording, checked against the official sources it cites
 
 Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 201 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 3187, `grants` 463, `weaponAbilities` 136, `reminder` 2235, `reserves` 1, `invulnerableSave` 127, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 37, `options` 13, `attachment` 90, `references` 3938 (4,663 records with at least one). 144 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
 
-The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,061 units with roster definitions (1,314 wargear options), 1,123 stat lines and 5,170 weapon profiles, and the `mfm-1-7` points snapshot of 1,062 units, 256 Detachments and 817 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it. 817 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 341 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `mfm-1-7-legends` snapshot, the costs of 331 of them from the Munitorum Field Manual's Legends section. 329 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (33 of them with options left out, listed below), and their weapon profiles name that wargear. 97 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 12 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `mfm-1-7-extra` and `mfm-1-7-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields.  A characteristic another of these units' choices changes is a gap.
+The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,061 units with roster definitions (1,314 wargear options), 1,123 stat lines and 5,170 weapon profiles, and the `mfm-1-7` points snapshot of 1,062 units, 256 Detachments and 817 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it. 817 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 341 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `mfm-1-7-legends` snapshot, the costs of 331 of them from the Munitorum Field Manual's Legends section. 329 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (9 of them with options left out, listed below), and their weapon profiles name that wargear. 97 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 12 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `mfm-1-7-extra` and `mfm-1-7-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields.  A characteristic another of these units' choices changes is a gap, except on the Inspiring Devotee, Militant Commander, Kinhost Commander, Living Ancestor, Champion of the Chapter, Librarius Adept, Venerable Battle-Brother, Cohort Commander, Magos, Craftworld Warleader, Plague Lord, Plague Sorcerer, Dynastic Conqueror, Soul Forge Tyrant, Crucible Exalted Champion, Sorcerous Champion, Archtormentor, Flesh Crafter, Champion of Excess, Excruciator, Flawless Champion, Brayherd Chieftain, Brayherd Shaman, Magister, Node Organism, Bloodcult Champion and Butcherlord, whose stat lines give the printed value while the rule each such choice gives states the change.
 
 The `mission-packs` category holds the [mission pack](../../../docs/mission-packs.md) Chapter Approved 2026-2027, built from the app build's mission tables: 5 force dispositions, 6 deployments, 45 layouts, 25 primary missions, 18 secondary cards and 6 twists. Award criteria and twist effects are the summaries above. Each member lists its app ID, in the catalogue's alias form, as `aliases`.
 
@@ -633,52 +633,23 @@ Active entries without a record, by reason. An entry with several reasons is lis
 Options a source gives that are not stated: from the app build, structures the roster format cannot express exactly; from a Legends PDF (marked so), option text not of a typed form. `checkRoster` refuses them rather than accept a choice the source forbids.
 
 - `adeptus-mechanicus.secutarii-peltasts`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `aeldari-2.skathach-wraithknight`: option not typed: its choices did not read as wargear (Legends PDF)
-- `astra-militarum.griffon-mortar-carrier`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `astra-militarum.sabre-weapons-battery`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `blood-angels.death-company-dreadnought-with-magna-grapple`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-daemons.pox-riders`: option not typed: its choices did not read as wargear (Legends PDF)
-- `chaos-daemons.pox-riders`: option not typed: its choices did not read as wargear (Legends PDF)
 - `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
 - `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
 - `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
 - `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.decimator`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `chaos-space-marines.renegade-heavy-weapons-squad`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `dark-angels.deathwing-command-squad`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `dark-angels.deathwing-command-squad`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `dark-angels.deathwing-strikemaster`: option not typed: its choices did not read as wargear (Legends PDF)
 - `imperial-agents.deathwatch-terminator-squad`: option not typed: its choices did not read as wargear (Legends PDF)
 - `imperial-agents.fortis-kill-team`: option not typed: its wording is none of the typed forms (Legends PDF)
 - `imperial-agents.indomitor-kill-team`: option not typed: it names no model of the unit (Legends PDF)
 - `imperial-agents.indomitor-kill-team`: option not typed: it names no model of the unit (Legends PDF)
 - `imperial-agents.indomitor-kill-team`: option not typed: its wording is none of the typed forms (Legends PDF)
 - `imperial-agents.indomitor-kill-team`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `imperial-agents.inquisitor-in-terminator-armour`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `imperial-agents.inquisitor-in-terminator-armour`: option not typed: its wording is none of the typed forms (Legends PDF)
 - `imperial-agents.proteus-kill-team`: option not typed: its choices did not read as wargear (Legends PDF)
 - `imperial-agents.proteus-kill-team`: option not typed: its wording is none of the typed forms (Legends PDF)
 - `imperial-agents.proteus-kill-team`: option not typed: its wording is none of the typed forms (Legends PDF)
 - `imperial-agents.spectrus-kill-team`: option not typed: it names no model of the unit (Legends PDF)
 - `imperial-agents.spectrus-kill-team`: option not typed: it names no model of the unit (Legends PDF)
 - `imperial-agents.spectrus-kill-team`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-marines.assault-squad-with-jump-packs`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-marines.assault-squad`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-marines.company-veterans-on-bikes`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-marines.company-veterans-on-bikes`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-marines.fire-raptor-gunship`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `space-marines.relic-terminator-squad`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-marines.scout-sniper-squad`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `space-marines.storm-eagle-gunship`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `space-marines.techmarine-on-bike`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-wolves.stormwolf`: option not typed: its wording is none of the typed forms (Legends PDF)
-- `space-wolves.wolf-guard-pack-leader-in-terminator-armour`: option not typed: its choices did not read as wargear (Legends PDF)
-- `space-wolves.wolf-guard-pack-leader-with-jump-pack`: option not typed: its choices did not read as wargear (Legends PDF)
-- `space-wolves.wolf-guard-pack-leader`: option not typed: its choices did not read as wargear (Legends PDF)
-- `tau-empire.commander-in-crisis-battlesuit`: option not typed: its choices did not read as wargear (Legends PDF)
-- `tau-empire.commander-in-crisis-battlesuit`: option not typed: its choices did not read as wargear (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
-- `tau-empire.xv9-hazard-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
 - `unaligned-forces.castellum-stronghold`: option not typed: its choices did not read as wargear (Legends PDF)
 - chaos-space-marines allies that take the roster's faction keyword in place of their own

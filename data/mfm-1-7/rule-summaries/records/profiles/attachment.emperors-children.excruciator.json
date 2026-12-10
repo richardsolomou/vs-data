@@ -4,7 +4,7 @@
   "id": "emperors-children.excruciator",
   "rulesVersion": {
     "edition": "11th",
-    "update": "MFM 1.7"
+    "update": "MFM 1.6"
   },
   "source": {
     "title": "Crucible of Champions",
@@ -12,10 +12,31 @@
   },
   "data": {
     "unit": "emperors-children.excruciator",
-    "leads": [
-      "emperors-children.infractors",
-      "emperors-children.noise-marines",
-      "emperors-children.tormentors"
+    "conditional": [
+      {
+        "role": "leads",
+        "units": [
+          "emperors-children.infractors",
+          "emperors-children.noise-marines",
+          "emperors-children.tormentors"
+        ],
+        "when": {
+          "withoutWargear": [
+            "emperors-children.excruciator.terminator-armour"
+          ]
+        }
+      },
+      {
+        "role": "leads",
+        "units": [
+          "emperors-children.chaos-terminators"
+        ],
+        "when": {
+          "withWargear": [
+            "emperors-children.excruciator.terminator-armour"
+          ]
+        }
+      }
     ]
   }
 }
