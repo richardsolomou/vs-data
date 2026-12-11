@@ -409,6 +409,47 @@
         "givenWeapon": [
           "upgradesWeapon"
         ]
+      },
+      "if": {
+        "required": [
+          "stratagem"
+        ],
+        "properties": {
+          "stratagem": {
+            "properties": {
+              "when": {
+                "required": [
+                  "at"
+                ],
+                "properties": {
+                  "after": {
+                    "not": {
+                      "type": "object",
+                      "required": [
+                        "unresolved"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "battleShock": {
+            "if": {
+              "type": "object",
+              "required": [
+                "unresolved"
+              ]
+            },
+            "else": {
+              "$ref": "#/$defs/battle-shock-triggered"
+            }
+          }
+        }
       }
     },
     "enhancement-fields": {
@@ -618,7 +659,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/battle-shock"
+            "$ref": "#/$defs/battle-shock-triggered"
           }
         },
         "restores": {
@@ -3310,7 +3351,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/battle-shock"
+            "$ref": "#/$defs/battle-shock-triggered"
           }
         },
         "restores": {
@@ -3648,6 +3689,27 @@
           "required": [
             "battleShockStep"
           ]
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "timing"
+                ]
+              },
+              {
+                "required": [
+                  "after"
+                ]
+              },
+              {
+                "required": [
+                  "battleShockStep"
+                ]
+              }
+            ]
+          }
         }
       ],
       "properties": {
@@ -3833,6 +3895,27 @@
           "required": [
             "battleShockStep"
           ]
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "timing"
+                ]
+              },
+              {
+                "required": [
+                  "after"
+                ]
+              },
+              {
+                "required": [
+                  "battleShockStep"
+                ]
+              }
+            ]
+          }
         }
       ],
       "properties": {
@@ -3893,6 +3976,40 @@
         "required": [
           "withinInches"
         ]
+      }
+    },
+    "battle-shock-trigger": {
+      "anyOf": [
+        {
+          "required": [
+            "timing"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        },
+        {
+          "required": [
+            "battleShockStep"
+          ]
+        }
+      ]
+    },
+    "battle-shock-triggered": {
+      "$ref": "#/$defs/battle-shock",
+      "properties": {
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/battle-shock-trigger"
+          }
+        },
+        "clears": {
+          "items": {
+            "$ref": "#/$defs/battle-shock-trigger"
+          }
+        }
       }
     },
     "restores": {
