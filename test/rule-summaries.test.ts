@@ -636,13 +636,21 @@ test("a Stratagem's Battle-shock entry gives its own trigger where the Stratagem
     assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/tests/0 must match a schema in anyOf`), found.join("\n"));
     assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/clears/0 must match a schema in anyOf`), found.join("\n"));
     // An entry that gives its own trigger needs no typed When.
-    assert.deepEqual(stratagemShock((f) => (change(f), (f.battleShock = BATTLE_SHOCK.fields.battleShock))), []);
+    const { tests, clears } = BATTLE_SHOCK.fields.battleShock;
+    assert.deepEqual(stratagemShock((f) => (change(f), (f.battleShock = { tests, clears }))), []);
   }
 });
 
 test("a Stratagem's Battle-shock entry has at most one trigger", () => {
   const found = stratagemShock((f) => Object.assign(f.battleShock.tests[0]!, { after: "fighting", battleShockStep: "own" }));
   assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/tests/0 must match exactly one schema in oneOf`), found.join("\n"));
+});
+
+test("a Stratagem's Battle-shock modifier reaches no unit the rule's model leads", () => {
+  const modifier = (to: string) => stratagemShock((f) => Object.assign(f.battleShock, { modifiers: [{ tests: ["leadership"], to, reroll: true }] }));
+  assert.deepEqual(modifier("unit"), []);
+  const found = modifier("led-unit");
+  assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/modifiers/0/to must be equal to one of the allowed values`), found.join("\n"));
 });
 
 test("a Battle-shock test modifier adds to tests or re-rolls them, not both", () => {
@@ -675,9 +683,8 @@ const RESTORES = {
           instead: [{ conditions: [{ kind: "on-objective" }], models: 3 }],
         },
         { kind: "return", after: "kill", to: "friendly", select: "one", withinInches: 12, recipientKeywords: ["PLAGUEBEARERS"], excludedKeywords: ["CHARACTER"], models: 1, modelNames: ["Plaguebearer"], wounds: "full", limit: "once-per-phase" },
-        { kind: "return", to: "target", all: true, modelKeywords: ["GUARDIANS"] },
+        { kind: "return", to: "unit", all: true, modelKeywords: ["GUARDIANS"] },
         { kind: "revive", destroyed: true, to: "self", roll: { min: 2 }, wounds: 3, limit: "once-per-battle" },
-        { kind: "new-unit", to: "target" },
       ],
     },
   },
@@ -688,6 +695,37 @@ const entry = (facts: typeof RESTORES, i: number) => facts.fields.restores.entri
 
 test("a restores block gives the destroyed models a rule returns, revives or replaces", () => {
   assert.deepEqual(restoresErrors(RESTORES), []);
+});
+
+test("only a Stratagem's restore goes to its target", () => {
+  const targeted = structuredClone(RESTORES);
+  Object.assign(entry(targeted, 2), { to: "target" });
+  for (const ruleType of ["unit-ability", "detachment-rule", "enhancement"]) {
+    const found = errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType, facts: targeted }));
+    assert.ok(found.includes(`ability:${OATH.id} facts/restores/entries/2/to must be equal to one of the allowed values`), found.join("\n"));
+  }
+});
+
+// A Stratagem's restores: to the unit its Target names, a new unit in its place, or a friendly unit near it.
+const STRATAGEM_RESTORES = {
+  entries: [
+    { kind: "return", to: "target", all: true, modelKeywords: ["GUARDIANS"] },
+    { kind: "new-unit", to: "target" },
+    { kind: "return", to: "friendly", withinInches: 6, models: 1 },
+  ] as Record<string, unknown>[],
+};
+const stratagemRestores = (change: (entries: Record<string, unknown>[]) => void = () => {}) => {
+  const fields = structuredClone({ ...STRATAGEM.fields, restores: STRATAGEM_RESTORES });
+  change(fields.restores.entries);
+  return errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields }));
+};
+
+test("a Stratagem's restore goes to its target or a friendly unit, not to a unit or model of the rule's own", () => {
+  assert.deepEqual(stratagemRestores(), []);
+  for (const own of [{ ...STRATAGEM_RESTORES.entries[0], to: "unit" }, { ...STRATAGEM_RESTORES.entries[0], to: "led-unit" }, { kind: "revive", destroyed: true, to: "self" }]) {
+    const found = stratagemRestores((e) => (e[0] = own));
+    assert.ok(found.includes(`ability:${VOLLEY} facts/restores/entries/0/to must be equal to one of the allowed values`), found.join("\n"));
+  }
 });
 
 test("a restore has at most one trigger", () => {
@@ -1523,7 +1561,10 @@ test("a unit split states a bar on units already split only as true", () => {
 const LATER_EFFECTS = { battleShock: BATTLE_SHOCK.fields.battleShock, restores: RESTORES.fields.restores, coreStratagems: CORE_STRATAGEMS.fields.coreStratagems };
 
 test("a Stratagem's facts take the Battle-shock, restores and core Stratagem effect blocks", () => {
-  assert.deepEqual(errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, ...LATER_EFFECTS } })), []);
+  const { battleShock } = BATTLE_SHOCK.fields;
+  // A Stratagem's restores and Battle-shock modifiers reach its target, never a unit the rule's model leads.
+  const effects = { ...LATER_EFFECTS, battleShock: { ...battleShock, modifiers: battleShock.modifiers.filter((m) => m.to !== "led-unit") }, restores: STRATAGEM_RESTORES };
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, ...effects } })), []);
 });
 
 test("an Enhancement's facts take the Battle-shock, restores and core Stratagem effect blocks", () => {
