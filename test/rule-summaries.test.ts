@@ -603,6 +603,48 @@ test("a forced Battle-shock test has one trigger", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = both)).includes(`ability:${OATH.id} facts/battleShock/tests/0 must match exactly one schema in oneOf`));
 });
 
+test("an ability's or Enhancement's forced Battle-shock test or clear gives its trigger", () => {
+  const untriggered = structuredClone(BATTLE_SHOCK);
+  delete (untriggered.fields.battleShock.tests[1] as Record<string, unknown>).after;
+  delete (untriggered.fields.battleShock.clears[0] as Record<string, unknown>).timing;
+  for (const ruleType of ["unit-ability", "enhancement"]) {
+    const found = errors((_, recs) => Object.assign(data(recs, "ability", OATH.id), { ruleType, facts: untriggered }));
+    assert.ok(found.includes(`ability:${OATH.id} facts/battleShock/tests/1 must match a schema in anyOf`), found.join("\n"));
+    assert.ok(found.includes(`ability:${OATH.id} facts/battleShock/clears/0 must match a schema in anyOf`), found.join("\n"));
+  }
+});
+
+// A Stratagem's Battle-shock test and clear, with no trigger of their own.
+const STRATAGEM_SHOCK = { tests: [{ to: "engaged" }], clears: [{ to: "unit" }] };
+const stratagemShock = (change: (fields: { stratagem?: { when: Record<string, unknown> }; battleShock: typeof STRATAGEM_SHOCK }) => void = () => {}) => {
+  const fields = structuredClone({ ...STRATAGEM.fields, battleShock: STRATAGEM_SHOCK });
+  change(fields);
+  return errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields }));
+};
+
+test("a Stratagem's Battle-shock test or clear takes its moment from the Stratagem's typed When", () => {
+  assert.deepEqual(stratagemShock(), []);
+});
+
+test("a Stratagem's Battle-shock entry gives its own trigger where the Stratagem's When is not typed", () => {
+  for (const change of [
+    (f: { stratagem?: { when: Record<string, unknown> } }) => (f.stratagem!.when = { unresolved: "event not typed" }),
+    (f: { stratagem?: { when: Record<string, unknown> } }) => (f.stratagem!.when.after = { unresolved: "event not typed" }),
+    (f: { stratagem?: { when: Record<string, unknown> } }) => delete f.stratagem,
+  ]) {
+    const found = stratagemShock(change);
+    assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/tests/0 must match a schema in anyOf`), found.join("\n"));
+    assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/clears/0 must match a schema in anyOf`), found.join("\n"));
+    // An entry that gives its own trigger needs no typed When.
+    assert.deepEqual(stratagemShock((f) => (change(f), (f.battleShock = BATTLE_SHOCK.fields.battleShock))), []);
+  }
+});
+
+test("a Stratagem's Battle-shock entry has at most one trigger", () => {
+  const found = stratagemShock((f) => Object.assign(f.battleShock.tests[0]!, { after: "fighting", battleShockStep: "own" }));
+  assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/tests/0 must match exactly one schema in oneOf`), found.join("\n"));
+});
+
 test("a Battle-shock test modifier adds to tests or re-rolls them, not both", () => {
   const mixed = structuredClone(BATTLE_SHOCK);
   Object.assign(mixed.fields.battleShock.modifiers[0]!, { reroll: true });
