@@ -370,7 +370,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/battle-shock"
+            "$ref": "#/$defs/stratagem-battle-shock"
           }
         },
         "restores": {
@@ -384,7 +384,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/restores"
+            "$ref": "#/$defs/stratagem-restores"
           }
         },
         "coreStratagems": {
@@ -676,7 +676,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/restores"
+            "$ref": "#/$defs/rule-restores"
           }
         },
         "coreStratagems": {
@@ -3372,7 +3372,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/restores"
+            "$ref": "#/$defs/rule-restores"
           }
         },
         "coreStratagems": {
@@ -4023,6 +4023,27 @@
         }
       }
     },
+    "stratagem-battle-shock": {
+      "type": "object",
+      "$ref": "#/$defs/battle-shock",
+      "properties": {
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "enum": [
+                  "unit",
+                  "friendly",
+                  "enemy"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "restores": {
       "type": "object",
       "additionalProperties": false,
@@ -4035,6 +4056,48 @@
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/restore-entry"
+          }
+        }
+      }
+    },
+    "stratagem-restores": {
+      "type": "object",
+      "$ref": "#/$defs/restores",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "enum": [
+                  "target",
+                  "friendly"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "rule-restores": {
+      "type": "object",
+      "$ref": "#/$defs/restores",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "enum": [
+                  "unit",
+                  "led-unit",
+                  "friendly",
+                  "self"
+                ]
+              }
+            }
           }
         }
       }
