@@ -941,14 +941,23 @@ test("a normalized grant's record is checked as a grant's is", () => {
 test("a grant's record can be its Detachment's ability of the name, the label in parentheses aside", () => {
   const found = grantingWard((id) => (id.entries.find((e) => e.id === WARD)!.name = "Cinder Ward (Aura)"));
   assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${WARD}, which is not named Cinder Ward`), found.join("\n"));
-  const inDetachment = errors((id, recs) => {
-    id.entries.find((e) => e.id === WARD)!.name = "Cinder Ward (Aura)";
-    id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.push({ kind: "ability", id: WARD }, { kind: "detachment", id: "synthetic.ember-host.kindled-vow" });
-    const given = structuredClone(EFFECTS);
-    (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
-    Object.assign(data(recs, "ability", OATH.id), { facts: given, ruleType: "detachment-rule", detachment: { kind: "detachment", id: "synthetic.ember-host.kindled-vow" } });
-  });
-  assert.deepEqual(inDetachment, []);
+  // Membership is the Detachment a record declares, never its ID's prefix: Flare Up declares Kindled Vow, and Cinder Ward,
+  // whose ID Kindled Vow's prefixes, has no record that declares it.
+  const VOW = { kind: "detachment", id: "synthetic.ember-host.kindled-vow" };
+  const inDetachment = (record: string) =>
+    errors((id, recs) => {
+      for (const e of id.entries) if (e.id === WARD || e.id === "synthetic.core.flare-up") e.name = "Cinder Ward (Aura)";
+      const flare = id.entries.find((e) => e.kind === "ability" && e.id === "synthetic.core.flare-up")!;
+      flare.references = [...(flare.references ?? []), VOW];
+      Object.assign(data(recs, "ability", "synthetic.core.flare-up"), { detachment: VOW });
+      id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.push({ kind: "ability", id: record }, VOW);
+      const given = structuredClone(EFFECTS);
+      (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record }];
+      Object.assign(data(recs, "ability", OATH.id), { facts: given, ruleType: "detachment-rule", detachment: VOW });
+    });
+  // Flare Up stands in for a Detachment's ability, so only the granting rule's errors count.
+  assert.deepEqual(inDetachment("synthetic.core.flare-up").filter((e) => e.startsWith(`ability:${OATH.id} `)), []);
+  assert.ok(inDetachment(WARD).includes(`ability:${OATH.id} facts/grants/abilities/0/record names ability:${WARD}, which is not named Cinder Ward`));
 });
 
 const stating = (summary: string, grant: Record<string, unknown> = { statedIn: OATH.id }) => {
@@ -960,6 +969,7 @@ const stating = (summary: string, grant: Record<string, unknown> = { statedIn: O
 test("a grant whose ability has no record names the record whose summary states it", () => {
   assert.deepEqual(stating("Your **EMBER HOST** units get this ability:\n\n**Banked Embers (Aura)**: they get +1 OC."), []);
   assert.ok(stating("Your **EMBER HOST** units get the **Banked Embers** ability.").includes(`ability:${OATH.id} facts/grants/abilities/0/statedIn names ability:${OATH.id}, whose summary does not state Banked Embers`));
+  assert.ok(stating("Your **EMBER HOST** units get this ability: **Banked Embers**:").includes(`ability:${OATH.id} facts/grants/abilities/0/statedIn names ability:${OATH.id}, whose summary does not state Banked Embers`));
   assert.ok(stating("Your **EMBER HOST** units get **Banked Embers**.").includes(`ability:${OATH.id} facts/grants/abilities/0/statedIn names ability:${OATH.id}, whose summary does not state Banked Embers`));
   assert.ok(stating("**Banked Embers**: +1 OC.", { statedIn: OATH.id, record: WARD }).includes(`ability:${OATH.id} facts/grants/abilities/0 names both a record and the record that states it`));
 });

@@ -165,9 +165,9 @@ export const bareAbilityName = (name: string) =>
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
-/** The abilities a summary states: a bold name, any label after it, that opens the ability's text ("**Countercharge**:"). */
+/** The abilities a summary states: a bold name, any label after it, that opens the ability's text ("**Countercharge**: …"). */
 export const statedAbilities = (summary: string | undefined) =>
-  new Set([...(summary ?? "").matchAll(/\*\*([^*[\]]+?)\*\*(?=\s*(?:ability\b\s*)?:)/g)].map((m) => bareAbilityName(m[1]!)));
+  new Set([...(summary ?? "").matchAll(/\*\*([^*[\]]+?)\*\*(?=\s*(?:ability\b\s*)?:\s*\S)/g)].map((m) => bareAbilityName(m[1]!)));
 const STRATAGEMS = new Set<AbilityData["ruleType"]>(["stratagem", "core-stratagem"]);
 const PART_LABELS = { when: "When", target: "Target", effect: "Effect", restrictions: "Restrictions" } as const;
 
@@ -195,6 +195,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const byKey = new Map<string, Summary>();
   // Grants naming the record that states their ability, checked once every summary is read.
   const stated: { where: string; ref: string; ability: string }[] = [];
+  // The Detachment each ability declares: a Detachment's ID need not prefix its records' IDs.
+  const detachmentOf = new Map(records.map((r) => [key(r), (r.data as { detachment?: { id?: string } }).detachment?.id]));
 
   for (const record of records) {
     const at = key(record);
@@ -329,7 +331,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
               const ref = `ability:${g.record}`;
               const target = entries.get(ref);
               const where = `${at} facts/grants/${list}/${i}/record names ${ref}`;
-              const labelled = (e: { id: string; name: string }) => detachment !== undefined && e.id.startsWith(`${detachment}.`) && bareAbilityName(e.name) === bareAbilityName(g.ability);
+              const labelled = (e: Ref & { name: string }) => detachment !== undefined && detachmentOf.get(key(e)) === detachment && bareAbilityName(e.name) === bareAbilityName(g.ability);
               if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
               else if (target.name !== g.ability && !labelled(target)) errors.push(`${where}, which is not named ${g.ability}`);
               else if (target.name === g.ability && abilitiesNamed.get(g.ability)! > 1) errors.push(`${where}, though more than one current ability is named ${g.ability}`);
