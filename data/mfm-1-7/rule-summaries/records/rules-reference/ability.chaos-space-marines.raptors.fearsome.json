@@ -34,6 +34,19 @@
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "battleShock": {
+          "modifiers": [
+            {
+              "tests": [
+                "battle-shock",
+                "leadership"
+              ],
+              "to": "enemy",
+              "withinInches": 6,
+              "add": -1
+            }
+          ]
+        },
         "detail": {
           "aura": {
             "from": "this unit",
@@ -51,7 +64,17 @@
             "action": "subtract from result",
             "amount": -1
           }
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "battle-shock"
+          },
+          {
+            "kind": "core-rule",
+            "id": "leadership-rolls"
+          }
+        ]
       }
     }
   }
