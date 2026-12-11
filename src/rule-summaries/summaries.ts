@@ -156,6 +156,18 @@ function combatErrors(combat: CombatFacts): string[] {
   return errors;
 }
 const key = ({ kind, id }: Ref) => `${kind}:${id}`;
+/** An ability's name, whatever label in parentheses follows it: "Distortion Fields (Aura)" is granted as "Distortion Fields". */
+export const bareAbilityName = (name: string) =>
+  name
+    .normalize("NFKC")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s*\([^()]*\)\s*$/, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+/** The abilities a summary states: a bold name, any label after it, that opens the ability's text ("**Countercharge**:"). */
+export const statedAbilities = (summary: string | undefined) =>
+  new Set([...(summary ?? "").matchAll(/\*\*([^*[\]]+?)\*\*(?=\s*(?::|ability\b))/g)].map((m) => bareAbilityName(m[1]!)));
 const STRATAGEMS = new Set<AbilityData["ruleType"]>(["stratagem", "core-stratagem"]);
 const PART_LABELS = { when: "When", target: "Target", effect: "Effect", restrictions: "Restrictions" } as const;
 
@@ -181,6 +193,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   for (const e of identity.entries) if (e.kind === "ability" && !e.retired && !e.absent) abilitiesNamed.set(e.name, (abilitiesNamed.get(e.name) ?? 0) + 1);
   const errors: string[] = [];
   const byKey = new Map<string, Summary>();
+  // Grants naming the record that states their ability, checked once every summary is read.
+  const stated: { where: string; ref: string; ability: string }[] = [];
 
   for (const record of records) {
     const at = key(record);
@@ -285,7 +299,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
         }
         // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
-        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; to: string; option?: string; record?: string }[]; normalized?: { abilities?: { ability: string; record?: string }[] } | null };
+        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; to: string; option?: string; record?: string; statedIn?: string }[]; normalized?: { abilities?: { ability: string; record?: string; statedIn?: string }[] } | null };
         const removes = facts.fields.removes as Given | { unresolved: string } | undefined;
         const grants = facts.fields.grants as Given | { unresolved: string } | undefined;
         // A grant's option is one its rule's combat choices name, where they name any.
@@ -295,17 +309,32 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             given?.forEach((g, i) => {
               if (g.option !== undefined && !named.has(g.option)) errors.push(`${at} facts/grants/${list}/${i}/option names no option of its combat choices`);
             });
-        // A grant's record is the one current ability of the grant's name, so a consumer joins the two by ID.
+        // A grant's record is the one current ability of the grant's name, so a consumer joins the two by ID: the one of the
+        // whole rules version spelled exactly, or the one of the granting rule's own Detachment, a label in parentheses aside.
+        // A grant whose ability has no record of its own may name the record whose summary states it (`statedIn`).
         if (grants && !("unresolved" in grants)) {
-          const given = (list: string, abilities?: { ability: string; record?: string }[]) =>
+          const detachment = summary.kind === "ability" ? (summary.data as AbilityData).detachment?.id : undefined;
+          const given = (list: string, abilities?: { ability: string; record?: string; statedIn?: string }[]) =>
             abilities?.forEach((g, i) => {
+              if (g.record !== undefined && g.statedIn !== undefined) errors.push(`${at} facts/grants/${list}/${i} names both a record and the record that states it`);
+              if (g.statedIn !== undefined) {
+                const ref = `ability:${g.statedIn}`;
+                const target = entries.get(ref);
+                const where = `${at} facts/grants/${list}/${i}/statedIn names ${ref}`;
+                if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
+                else if (ref !== at && !entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
+                else stated.push({ where, ref, ability: g.ability });
+              }
               if (g.record === undefined) return;
               const ref = `ability:${g.record}`;
               const target = entries.get(ref);
               const where = `${at} facts/grants/${list}/${i}/record names ${ref}`;
+              const labelled = (e: { id: string; name: string }) => detachment !== undefined && e.id.startsWith(`${detachment}.`) && bareAbilityName(e.name) === bareAbilityName(g.ability);
               if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
-              else if (target.name !== g.ability) errors.push(`${where}, which is not named ${g.ability}`);
-              else if (abilitiesNamed.get(g.ability)! > 1) errors.push(`${where}, though more than one current ability is named ${g.ability}`);
+              else if (target.name !== g.ability && !labelled(target)) errors.push(`${where}, which is not named ${g.ability}`);
+              else if (target.name === g.ability && abilitiesNamed.get(g.ability)! > 1) errors.push(`${where}, though more than one current ability is named ${g.ability}`);
+              else if (target.name !== g.ability && identity.entries.filter((e) => e.kind === "ability" && !e.retired && !e.absent && labelled(e)).length > 1)
+                errors.push(`${where}, though more than one current ability of its Detachment is named ${g.ability}`);
               else if (ref !== at && !entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
             });
           given("abilities", grants.abilities);
@@ -366,6 +395,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     const ruleType = stratagem && (byKey.get(key(stratagem))?.data as AbilityData | undefined)?.ruleType;
     if (ruleType && ruleType !== "core-stratagem") errors.push(`${at} prints ${key(stratagem!)}, which is not a core Stratagem`);
   }
+  for (const { where, ref, ability } of stated)
+    if (!statedAbilities((byKey.get(ref)?.data as AbilityData | undefined)?.summary).has(bareAbilityName(ability))) errors.push(`${where}, whose summary does not state ${ability}`);
   if (errors.length > 0) return { ok: false, errors };
   const faqs = [...byKey.values()].filter((s): s is Summary<"faq"> => s.kind === "faq").sort((a, b) => (a.id < b.id ? -1 : 1));
   return {
