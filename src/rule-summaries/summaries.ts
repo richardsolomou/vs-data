@@ -196,7 +196,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   // Grants naming the record that states their ability, checked once every summary is read.
   const stated: { where: string; ref: string; ability: string }[] = [];
   // The Detachment each ability declares: a Detachment's ID need not prefix its records' IDs.
-  const detachmentOf = new Map(records.map((r) => [key(r), (r.data as { detachment?: { id?: string } }).detachment?.id]));
+  const detachmentOf = new Map(records.map((r) => [key(r), (r.data as { detachment?: { id?: string } } | null | undefined)?.detachment?.id]));
 
   for (const record of records) {
     const at = key(record);
