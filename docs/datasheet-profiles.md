@@ -96,7 +96,7 @@ Use a `capacity` gap when the complete transport capacity cannot be represented 
 
 ## Gaps
 
-A gap is `{ "field", "reason" }`. `unrepresentable` means the source prints a value this format has no form for, such as an invulnerable save that differs by model, and the field is left out. `no-source` means no official source in reach prints the value and VS Data gives none of its own. `no-target` means the source names something no catalogue ID identifies: a weapon whose wargear the unit neither carries nor offers, a unit profile that matches none of the unit's models, or an attachment target with no unit. An attachment keeps the targets that resolve and adds one `no-target` gap for each that does not. A converter records a gap instead of choosing a nearby value or target.
+A gap is `{ "field", "reason" }`. `unrepresentable` means the source prints a value this format has no form for, such as an invulnerable save that differs by model, and the field is left out. `no-source` means no official source in reach prints the value and VS Data gives none of its own. `no-target` means the source names something no catalogue ID identifies: a weapon whose wargear the unit neither carries nor offers, a unit profile that matches none of the unit's models, or an attachment target with no unit. An attachment keeps the targets that resolve and adds one `no-target` gap for each that does not. A `conditional` gap may give `entry`, the zero-based index in `conditional` of the entry whose targets the missing one belongs to, so it holds under that entry's `role`, `when` and `shared`. A target whose entry has no target that resolves has no entry to name, and its gap gives none; neither does a gap from before `entry` existed. A converter records a gap instead of choosing a nearby value or target.
 
 ## Local and qualified references
 
@@ -110,6 +110,7 @@ A profile's `unit` bounds what else it may name. Its `models` must belong to tha
 - Every ID a record names is current in the release and appears in its identity entry's `references`, so a release's `dependsOn` lists the roster category.
 - The local references above hold, and no unit attaches to itself.
 - A required characteristic is either stated or a gap, never both.
+- Only an attachment's `conditional` gap gives an `entry`, and only one its `conditional` has.
 - A conditional entry's `when` never both needs and excludes the same detachment, unit or wargear.
 - A list of invulnerable saves names each kind of attack once, and each save's `summary` parses with the summary grammar and has no links.
 - When a unit has several unit profiles, each names its models or has a `models` gap, and no model has two profiles.

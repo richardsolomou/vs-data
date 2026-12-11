@@ -5,8 +5,11 @@ import { links as summaryLinks, parseSummary } from "../rule-summaries/markdown.
 import schema from "./profiles.v1.schema.json" with { type: "json" };
 
 // Mirrors profiles.v1.schema.json, which is the contract consumers rely on.
-/** A field the record leaves out: no official source prints it, its target has no ID, or its value has no form here. */
-export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepresentable" };
+/**
+ * A field the record leaves out: no official source prints it, its target has no ID, or its value has no form here. On an
+ * attachment's `conditional` gap, `entry` is the zero-based index of the entry its missing target belongs to.
+ */
+export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepresentable"; entry?: number };
 /** A roll of this value or more, so `3` means 3+. */
 export type Roll = number;
 /** A fixed amount, or dice such as `D6`, `2D3` or `D6+1`. */
@@ -410,6 +413,11 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       } else if (kind !== "attachment" && data[field] !== undefined) {
         errors.push(`${at} states ${field} and also a gap for it`);
       }
+    }
+    for (const { field, entry } of profile.data.gaps ?? []) {
+      if (entry === undefined) continue;
+      if (kind !== "attachment" || field !== "conditional") errors.push(`${at} has a ${field} gap for an entry, which only a conditional gap names`);
+      else if (entry >= (data.conditional?.length ?? 0)) errors.push(`${at} has a conditional gap for entry ${entry}, which it does not have`);
     }
     for (const field of REQUIRED[kind]) {
       if (data[field] === undefined && !gapped.has(field)) errors.push(`${at} has no ${field} and no gap for it`);
