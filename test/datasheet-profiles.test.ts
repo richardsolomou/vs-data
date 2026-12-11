@@ -376,6 +376,20 @@ test("a conditional entry cannot attach a unit to itself", () => {
   assert.deepEqual(found, [`attachment:${KINDLER} attaches unit:${KINDLER} to itself`]);
 });
 
+const gapErrors = (gaps: object[]) => errors((_, recs) => (record(recs, "attachment", KINDLER).data.gaps = gaps));
+
+test("a conditional gap may name the entry its missing target belongs to", () => {
+  assert.deepEqual(gapErrors([{ field: "conditional", reason: "no-target", entry: 0 }]), []);
+});
+
+test("a gap names an entry only of conditional, and one the record has", () => {
+  const found = gapErrors([
+    { field: "conditional", reason: "no-target", entry: 1 },
+    { field: "leads", reason: "no-target", entry: 0 },
+  ]);
+  assert.deepEqual(found, [`attachment:${KINDLER} has a conditional gap for entry 1, which it does not have`, `attachment:${KINDLER} has a leads gap for an entry, which only a conditional gap names`]);
+});
+
 const STAFF = "synthetic.ember-staff";
 
 test("a conditional entry may need the joining unit to carry some wargear", () => {
