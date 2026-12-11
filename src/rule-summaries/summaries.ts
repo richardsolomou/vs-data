@@ -167,7 +167,7 @@ export const bareAbilityName = (name: string) =>
     .toLowerCase();
 /** The abilities a summary states: a bold name, any label after it, that opens the ability's text ("**Countercharge**:"). */
 export const statedAbilities = (summary: string | undefined) =>
-  new Set([...(summary ?? "").matchAll(/\*\*([^*[\]]+?)\*\*(?=\s*(?::|ability\b))/g)].map((m) => bareAbilityName(m[1]!)));
+  new Set([...(summary ?? "").matchAll(/\*\*([^*[\]]+?)\*\*(?=\s*(?:ability\b\s*)?:)/g)].map((m) => bareAbilityName(m[1]!)));
 const STRATAGEMS = new Set<AbilityData["ruleType"]>(["stratagem", "core-stratagem"]);
 const PART_LABELS = { when: "When", target: "Target", effect: "Effect", restrictions: "Restrictions" } as const;
 

@@ -959,6 +959,7 @@ const stating = (summary: string, grant: Record<string, unknown> = { statedIn: O
 
 test("a grant whose ability has no record names the record whose summary states it", () => {
   assert.deepEqual(stating("Your **EMBER HOST** units get this ability:\n\n**Banked Embers (Aura)**: they get +1 OC."), []);
+  assert.ok(stating("Your **EMBER HOST** units get the **Banked Embers** ability.").includes(`ability:${OATH.id} facts/grants/abilities/0/statedIn names ability:${OATH.id}, whose summary does not state Banked Embers`));
   assert.ok(stating("Your **EMBER HOST** units get **Banked Embers**.").includes(`ability:${OATH.id} facts/grants/abilities/0/statedIn names ability:${OATH.id}, whose summary does not state Banked Embers`));
   assert.ok(stating("**Banked Embers**: +1 OC.", { statedIn: OATH.id, record: WARD }).includes(`ability:${OATH.id} facts/grants/abilities/0 names both a record and the record that states it`));
 });
