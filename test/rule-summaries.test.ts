@@ -398,7 +398,7 @@ const EFFECTS = {
   format: "vs-data-facts",
   version: "1",
   fields: {
-    grants: { abilities: [{ ability: "Feel No Pain 5+", to: "unit", whileAttached: true, against: ["mortal-wounds"] }] },
+    grants: { abilities: [{ ability: "Feel No Pain 5+", core: { ability: "feel-no-pain", threshold: 5 }, to: "unit", whileAttached: true, against: ["mortal-wounds"] }] },
     weaponAbilities: [{ ability: "LETHAL HITS", attacks: ["melee"], to: "led-unit" }],
     reminder: { timings: [{ at: "phase-start", phase: "shooting", turn: "own" }] },
     combat: {
@@ -1103,6 +1103,18 @@ test("a granted core ability is typed as its label names it", () => {
   // A valued core ability carries its value, and a plain one none.
   assert.ok(withCore("Feel No Pain 5+", { ability: "feel-no-pain" }).some((e) => e.startsWith(`ability:${OATH.id} facts/grants/abilities/0/core`)));
   assert.ok(withCore("Deep Strike", { ability: "deep-strike", inches: 9 }).some((e) => e.startsWith(`ability:${OATH.id} facts/grants/abilities/0/core`)));
+});
+
+test("a granted core ability always carries its core, except in rules versions published before the field", () => {
+  const untyped = (update?: string) =>
+    errors((id, recs) => {
+      if (update) for (const r of [id, ...recs]) r.rulesVersion.update = update;
+      const given = structuredClone(EFFECTS);
+      delete (given.fields.grants.abilities[0] as { core?: unknown }).core;
+      data(recs, "ability", OATH.id).facts = given;
+    });
+  assert.ok(untyped().includes(`ability:${OATH.id} facts/grants/abilities/0 gives Feel No Pain 5+, a core ability, with no core`));
+  assert.deepEqual(untyped("MFM 1.6"), []);
 });
 
 test("a rule never takes away and gives the same ability to the same recipient", () => {
