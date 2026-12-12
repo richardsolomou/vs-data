@@ -966,6 +966,9 @@
         "ability": {
           "$ref": "#/$defs/text"
         },
+        "core": {
+          "$ref": "#/$defs/granted-core-ability"
+        },
         "record": {
           "type": "string",
           "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
@@ -1051,6 +1054,180 @@
           "conditional"
         ]
       }
+    },
+    "granted-core-ability": {
+      "type": "object",
+      "required": [
+        "ability"
+      ],
+      "properties": {
+        "ability": {
+          "enum": [
+            "damaged",
+            "deadly-demise",
+            "deep-strike",
+            "feel-no-pain",
+            "fights-first",
+            "hover",
+            "infiltrators",
+            "leader",
+            "lone-operative",
+            "scouts",
+            "stealth",
+            "super-heavy-walker",
+            "support"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ability": {
+                "const": "damaged"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "ability",
+              "wounds"
+            ],
+            "properties": {
+              "ability": true,
+              "wounds": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ability": {
+                "const": "deadly-demise"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "ability",
+              "mortalWounds"
+            ],
+            "properties": {
+              "ability": true,
+              "mortalWounds": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(?:[1-9][0-9]*)?D[1-9][0-9]*(?:\\+[1-9][0-9]*)?$"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ability": {
+                "const": "feel-no-pain"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "ability",
+              "threshold"
+            ],
+            "properties": {
+              "ability": true,
+              "threshold": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ability": {
+                "const": "lone-operative"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "ability"
+            ],
+            "properties": {
+              "ability": true,
+              "inches": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ability": {
+                "const": "scouts"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "ability",
+              "inches"
+            ],
+            "properties": {
+              "ability": true,
+              "inches": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ability": {
+                "enum": [
+                  "deep-strike",
+                  "fights-first",
+                  "hover",
+                  "infiltrators",
+                  "leader",
+                  "stealth",
+                  "super-heavy-walker",
+                  "support"
+                ]
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "ability": true
+            }
+          }
+        }
+      ]
     },
     "grant-pick": {
       "type": "object",
