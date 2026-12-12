@@ -129,6 +129,11 @@ export type UnitData = {
   legends?: true;
   /** A datasheet printed in the Crucible of Champions book; a roster holds `CRUCIBLE_UNITS_PER_ROSTER` such units at most. */
   crucible?: true;
+  /**
+   * Whether the release checked that the unit's definition accepts exactly the loadouts its datasheet allows (`true`), or
+   * could not (`false`); absent in a release published before the field existed. `checkRoster` does not read it.
+   */
+  exact?: boolean;
   /** The shelf a roster builder lists the unit on, from its keywords; absent in a release published before the field existed. */
   role?: UnitRole;
   /** The core abilities its datasheet gives it, each with its value where it takes one; absent where not recorded. */
