@@ -168,6 +168,38 @@ export const bareAbilityName = (name: string) =>
 /** The abilities a summary states: a bold name, any label after it, that opens the ability's text ("**Countercharge**: …"). */
 export const statedAbilities = (summary: string | undefined) =>
   new Set([...(summary ?? "").matchAll(/\*\*([^*[\]]+?)\*\*(?=\s*(?:ability\b\s*)?:\s*\S)/g)].map((m) => bareAbilityName(m[1]!)));
+const PLAIN_CORE: Record<string, string> = {
+  "deep strike": "deep-strike",
+  "fights first": "fights-first",
+  hover: "hover",
+  infiltrators: "infiltrators",
+  leader: "leader",
+  "lone operative": "lone-operative",
+  stealth: "stealth",
+  "super-heavy walker": "super-heavy-walker",
+  support: "support",
+};
+/**
+ * The core ability a grant's label names, with the value it prints, as a grant's `core` states it: "Feel No Pain 4+" is
+ * `{ ability: "feel-no-pain", threshold: 4 }` and `Scouts 6"` is `{ ability: "scouts", inches: 6 }`. Undefined for any
+ * other label.
+ */
+export function coreOfLabel(label: string): Record<string, unknown> | undefined {
+  // Inch marks become a plain quote before NFKC, which would turn ″ into two primes.
+  const name = label.replace(/[″“”]/g, '"').normalize("NFKC").replace(/\s+/g, " ").trim();
+  const plain = PLAIN_CORE[name.toLowerCase()];
+  if (plain) return { ability: plain };
+  const fnp = /^Feel No Pain ([2-6])\+$/i.exec(name);
+  if (fnp) return { ability: "feel-no-pain", threshold: Number(fnp[1]) };
+  const scouts = /^Scouts ([1-9][0-9]*)"$/i.exec(name);
+  if (scouts) return { ability: "scouts", inches: Number(scouts[1]) };
+  const lone = /^Lone Operative ([1-9][0-9]*)"$/i.exec(name);
+  if (lone) return { ability: "lone-operative", inches: Number(lone[1]) };
+  const demise = /^Deadly Demise ((?:[1-9][0-9]*)?D[1-9][0-9]*(?:\+[1-9][0-9]*)?|[1-9][0-9]*)$/i.exec(name);
+  if (demise) return { ability: "deadly-demise", mortalWounds: /^\d+$/.test(demise[1]!) ? Number(demise[1]) : demise[1]!.toUpperCase() };
+  return undefined;
+}
+const sameCore = (a: Record<string, unknown>, b: Record<string, unknown>) => Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v);
 const STRATAGEMS = new Set<AbilityData["ruleType"]>(["stratagem", "core-stratagem"]);
 const PART_LABELS = { when: "When", target: "Target", effect: "Effect", restrictions: "Restrictions" } as const;
 
@@ -316,8 +348,14 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         // A grant whose ability has no record of its own may name the record whose summary states it (`statedIn`).
         if (grants && !("unresolved" in grants)) {
           const detachment = summary.kind === "ability" ? (summary.data as AbilityData).detachment?.id : undefined;
-          const given = (list: string, abilities?: { ability: string; record?: string; statedIn?: string }[]) =>
+          const given = (list: string, abilities?: { ability: string; core?: Record<string, unknown>; record?: string; statedIn?: string }[]) =>
             abilities?.forEach((g, i) => {
+              // A grant's core ability is the one its label names, with the value the label prints.
+              if (g.core !== undefined) {
+                const named = coreOfLabel(g.ability);
+                if (!named) errors.push(`${at} facts/grants/${list}/${i}/core types ${g.ability}, which names no core ability`);
+                else if (!sameCore(named, g.core)) errors.push(`${at} facts/grants/${list}/${i}/core is not the ${g.ability} its ability names`);
+              }
               if (g.record !== undefined && g.statedIn !== undefined) errors.push(`${at} facts/grants/${list}/${i} names both a record and the record that states it`);
               if (g.statedIn !== undefined) {
                 const ref = `ability:${g.statedIn}`;

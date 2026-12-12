@@ -1085,6 +1085,26 @@ test("a rule can take keywords and abilities away and give another in their plac
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)), []);
 });
 
+const withCore = (ability: string, core: unknown) => {
+  const given = structuredClone(EFFECTS);
+  given.fields.grants.abilities = [{ ...given.fields.grants.abilities[0]!, ability, core } as (typeof given.fields.grants.abilities)[0]];
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a granted core ability is typed as its label names it", () => {
+  assert.deepEqual(withCore("Feel No Pain 5+", { ability: "feel-no-pain", threshold: 5 }), []);
+  assert.deepEqual(withCore('Scouts 6"', { ability: "scouts", inches: 6 }), []);
+  assert.deepEqual(withCore("Scouts 9″", { ability: "scouts", inches: 9 }), []);
+  assert.deepEqual(withCore("Deadly Demise D3", { ability: "deadly-demise", mortalWounds: "D3" }), []);
+  assert.deepEqual(withCore("Deep Strike", { ability: "deep-strike" }), []);
+  assert.ok(withCore("Feel No Pain 5+", { ability: "feel-no-pain", threshold: 4 }).includes(`ability:${OATH.id} facts/grants/abilities/0/core is not the Feel No Pain 5+ its ability names`));
+  assert.ok(withCore("Deep Strike", { ability: "infiltrators" }).includes(`ability:${OATH.id} facts/grants/abilities/0/core is not the Deep Strike its ability names`));
+  assert.ok(withCore("Shoot and Scoot", { ability: "stealth" }).includes(`ability:${OATH.id} facts/grants/abilities/0/core types Shoot and Scoot, which names no core ability`));
+  // A valued core ability carries its value, and a plain one none.
+  assert.ok(withCore("Feel No Pain 5+", { ability: "feel-no-pain" }).some((e) => e.startsWith(`ability:${OATH.id} facts/grants/abilities/0/core`)));
+  assert.ok(withCore("Deep Strike", { ability: "deep-strike", inches: 9 }).some((e) => e.startsWith(`ability:${OATH.id} facts/grants/abilities/0/core`)));
+});
+
 test("a rule never takes away and gives the same ability to the same recipient", () => {
   const given = structuredClone(EFFECTS);
   (given.fields as Record<string, unknown>).removes = { abilities: [{ ability: (given.fields.grants.abilities[0] as { ability: string }).ability, to: (given.fields.grants.abilities[0] as { to: string }).to }] };
