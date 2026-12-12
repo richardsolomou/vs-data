@@ -27,6 +27,22 @@
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "movement": [
+          {
+            "kind": "roll",
+            "to": "unit",
+            "conditional": true,
+            "roll": "advance",
+            "reroll": true
+          },
+          {
+            "kind": "roll",
+            "to": "unit",
+            "conditional": true,
+            "roll": "charge",
+            "reroll": true
+          }
+        ],
         "detail": {
           "effect": {
             "type": "conditional",
@@ -64,7 +80,17 @@
           },
           "optional": true,
           "behavior": "activated"
-        }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-step"
+          }
+        ]
       }
     }
   }
