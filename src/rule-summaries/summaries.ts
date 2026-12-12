@@ -199,6 +199,21 @@ export function coreOfLabel(label: string): Record<string, unknown> | undefined 
   if (demise) return { ability: "deadly-demise", mortalWounds: /^\d+$/.test(demise[1]!) ? Number(demise[1]) : demise[1]!.toUpperCase() };
   return undefined;
 }
+/**
+ * The rules versions published before a grant's `core` existed, whose grants name core abilities without it. Every
+ * other rules version types each granted core ability, so leaving one out fails validation instead of passing quietly.
+ */
+const BEFORE_TYPED_CORE = new Set([
+  "MFM 1.4",
+  "MFM 1.4 · 2 Sep 2026",
+  "MFM 1.5",
+  "MFM 1.5 · 2 Oct 2026",
+  "MFM 1.6",
+  "Space Marines codex · 3 Oct 2026",
+  "Space Marines codex · 12 Oct 2026",
+  "Space Marines codex · 13 Oct 2026",
+  "Custodes codex · 17 Oct 2026",
+]);
 const sameCore = (a: Record<string, unknown>, b: Record<string, unknown>) => Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v);
 const STRATAGEMS = new Set<AbilityData["ruleType"]>(["stratagem", "core-stratagem"]);
 const PART_LABELS = { when: "When", target: "Target", effect: "Effect", restrictions: "Restrictions" } as const;
@@ -223,6 +238,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const entries = new Map(identity.entries.map((entry) => [key(entry), entry]));
   const abilitiesNamed = new Map<string, number>();
   for (const e of identity.entries) if (e.kind === "ability" && !e.retired && !e.absent) abilitiesNamed.set(e.name, (abilitiesNamed.get(e.name) ?? 0) + 1);
+  const typesCore = !BEFORE_TYPED_CORE.has(identity.rulesVersion.update);
   const errors: string[] = [];
   const byKey = new Map<string, Summary>();
   // Grants naming the record that states their ability, checked once every summary is read.
@@ -356,6 +372,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
                 if (!named) errors.push(`${at} facts/grants/${list}/${i}/core types ${g.ability}, which names no core ability`);
                 else if (!sameCore(named, g.core)) errors.push(`${at} facts/grants/${list}/${i}/core is not the ${g.ability} its ability names`);
               }
+              else if (typesCore && coreOfLabel(g.ability)) errors.push(`${at} facts/grants/${list}/${i} gives ${g.ability}, a core ability, with no core`);
               if (g.record !== undefined && g.statedIn !== undefined) errors.push(`${at} facts/grants/${list}/${i} names both a record and the record that states it`);
               if (g.statedIn !== undefined) {
                 const ref = `ability:${g.statedIn}`;
