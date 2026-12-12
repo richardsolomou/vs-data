@@ -40,6 +40,21 @@ for (const version of versions) {
     if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
   });
 
+  // Apps read an Enhancement's effect blocks to price and check a list, such as Praetorium's Strategic Reserves
+  // check. An Enhancement whose facts hold only `enhancement`, `detail` and `references` reads as never read, as
+  // `references` only names rules. MFM 1.7 gives every Enhancement a block (vs-data-tools#386); add a rules
+  // version here once it does too.
+  if (version === "mfm-1-7")
+    test(`every ${version} Enhancement carries an effect block`, () => {
+      const unread = records()
+        .filter((r) => r.kind === "ability" && (r.data as { ruleType?: string }).ruleType === "enhancement")
+        .filter((r) => {
+          const fields = (r.data as { facts?: { fields?: Record<string, unknown> } }).facts?.fields ?? {};
+          return Object.keys(fields).every((key) => key === "enhancement" || key === "detail" || key === "references");
+        });
+      assert.deepEqual(unread.map((r) => r.id), []);
+    });
+
   test(`CommonMark reads every ${version} summary as the strict parser does`, () => {
     const differ = records()
       .filter((r) => SUMMARY_KINDS.has(r.kind) && (r.data as { text?: string }).text !== "none")
