@@ -11,7 +11,7 @@ Every summary is original wording, checked against the official sources it cites
 
 6,779 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09; 594 records that no app row carries cite only the dated Games Workshop page that prints it, and 8 records only the official rules site's page. 222 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 1,332 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 8 records cite the official rules site's `Warhammer 40,000 rules, release 1.7` page, a source of its own, which is their `source` where neither a PDF page nor an app row prints the rule: the release replaces it or prints it alone. 23 records rest on a reading the sources leave open and carry an `interpretation` flag.
 
-Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 203 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 3196, `grants` 468, `weaponAbilities` 137, `reminder` 2255, `reserves` 1, `invulnerableSave` 128, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 37, `options` 13, `attachment` 90, `battleShock` 54, `coreStratagems` 18, `restores` 21, `references` 3978 (4,710 records with at least one). 144 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
+Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 203 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 3197, `grants` 469, `weaponAbilities` 137, `reminder` 2255, `reserves` 1, `invulnerableSave` 128, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 37, `options` 13, `attachment` 90, `battleShock` 54, `coreStratagems` 18, `restores` 21, `references` 3979 (4,711 records with at least one). 144 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
 
 The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,063 units with roster definitions (1,318 wargear options), 1,125 stat lines and 5,182 weapon profiles, and the `mfm-1-7` points snapshot of 1,062 units, 256 Detachments and 817 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it. 817 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 340 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `mfm-1-7-legends` snapshot, the costs of 330 of them from the Munitorum Field Manual's Legends section. 328 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options (9 of them with options left out, listed below), and their weapon profiles name that wargear. 97 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 12 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `mfm-1-7-extra` and `mfm-1-7-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields.  A characteristic another of these units' choices changes is a gap, except on the Inspiring Devotee, Militant Commander, Kinhost Commander, Living Ancestor, Champion of the Chapter, Librarius Adept, Venerable Battle-Brother, Cohort Commander, Magos, Craftworld Warleader, Plague Lord, Plague Sorcerer, Dynastic Conqueror, Soul Forge Tyrant, Crucible Exalted Champion, Sorcerous Champion, Archtormentor, Flesh Crafter, Champion of Excess, Excruciator, Flawless Champion, Brayherd Chieftain, Brayherd Shaman, Magister, Node Organism, Bloodcult Champion and Butcherlord, whose stat lines give the printed value while the rule each such choice gives states the change.
 
@@ -586,6 +586,34 @@ Active entries without a record, by reason. An entry with several reasons is lis
 ### A wargear named by other records that has no record of its own (1)
 
 - `wargear` `imperial-agents.neural-shredder`
+
+## Units not marked exact
+
+Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,477 units of 1,500 are; these 23 units are not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), a Warhammer Legends sheet typed from its PDF whose second copy the roster format could not state exactly, so nothing confirms the typing, or no model typed.
+
+- `adeptus-mechanicus.secutarii-hoplites`: copy check failed
+- `adeptus-mechanicus.secutarii-peltasts`: options left out
+- `aeldari-2.corsair-cloud-dancer-band`: copy check failed
+- `aeldari-2.corsair-reaver-band`: copy check failed
+- `astra-militarum.death-korps-grenadier-squad`: copy check failed
+- `astra-militarum.munitorum-servitors`: copy check failed
+- `chaos-space-marines.chaos-lord-on-steed-of-slaanesh`: copy check failed
+- `chaos-space-marines.cultist-mob-with-firearms`: options left out
+- `death-guard.death-guard-cultists`: copy check failed
+- `grey-knights.servitors`: copy check failed
+- `imperial-agents.deathwatch-terminator-squad`: options left out
+- `imperial-agents.fortis-kill-team`: options left out
+- `imperial-agents.indomitor-kill-team`: options left out
+- `imperial-agents.proteus-kill-team`: options left out
+- `imperial-agents.spectrus-kill-team`: options left out
+- `imperial-agents.veteran-bike-squad`: copy check failed
+- `space-wolves.skyclaws`: copy check failed
+- `space-wolves.wolf-guard-pack-leader`: copy check failed
+- `space-wolves.wolf-guard-pack-leader-in-terminator-armour`: copy check failed
+- `space-wolves.wolf-guard-pack-leader-with-jump-pack`: copy check failed
+- `tau-empire.crisis-battlesuits`: options left out
+- `tyranids.sky-slasher-swarms`: copy check failed
+- `unaligned-forces.castellum-stronghold`: options left out
 
 ## Wargear options left out
 
