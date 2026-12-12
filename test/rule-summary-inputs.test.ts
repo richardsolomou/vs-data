@@ -20,10 +20,6 @@ const options = { release: "0.0.0", commit: "0".repeat(40) };
 // Inputs build without a previous release, as the first release of a rules version's line does.
 const SUMMARY_KINDS = new Set(["ability", "core-rule", "core-ability", "weapon-ability", "faq", "mission-award", "mission-card", "mission-action", "mission-twist"]);
 const versions = readdirSync(data).filter((v) => existsSync(join(data, v, "rule-summaries", "identity.json")));
-// Apps read an Enhancement's effect blocks to price and check a list, such as Praetorium's Strategic Reserves
-// check, and an Enhancement whose facts hold only `enhancement` and `detail` reads as never read. These rules
-// versions give every Enhancement a block (vs-data-tools#386); add a version once it does too.
-const ENHANCEMENT_FACTS_READ = new Set(["mfm-1-7"]);
 
 test("every rules version with rule summaries is found", () => {
   assert.ok(versions.includes("mfm-1-6"));
@@ -44,13 +40,17 @@ for (const version of versions) {
     if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
   });
 
-  if (ENHANCEMENT_FACTS_READ.has(version))
+  // Apps read an Enhancement's effect blocks to price and check a list, such as Praetorium's Strategic Reserves
+  // check. An Enhancement whose facts hold only `enhancement`, `detail` and `references` reads as never read, as
+  // `references` only names rules. MFM 1.7 gives every Enhancement a block (vs-data-tools#386); add a rules
+  // version here once it does too.
+  if (version === "mfm-1-7")
     test(`every ${version} Enhancement carries an effect block`, () => {
       const unread = records()
         .filter((r) => r.kind === "ability" && (r.data as { ruleType?: string }).ruleType === "enhancement")
         .filter((r) => {
           const fields = (r.data as { facts?: { fields?: Record<string, unknown> } }).facts?.fields ?? {};
-          return Object.keys(fields).every((key) => key === "enhancement" || key === "detail");
+          return Object.keys(fields).every((key) => key === "enhancement" || key === "detail" || key === "references");
         });
       assert.deepEqual(unread.map((r) => r.id), []);
     });
