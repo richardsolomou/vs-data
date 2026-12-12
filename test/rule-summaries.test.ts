@@ -417,6 +417,18 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = EFFECTS)), []);
 });
 
+test("an activated choice can last one phase, and phase is the only duration it takes", () => {
+  const lasting = (condition: unknown) => {
+    const facts = structuredClone(EFFECTS);
+    facts.fields.combat.readings[0].choices![0].conditions = [condition as { kind: string }];
+    return errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+  };
+  assert.deepEqual(lasting({ kind: "activated" }), []);
+  assert.deepEqual(lasting({ kind: "activated", lasts: "phase" }), []);
+  assert.notDeepEqual(lasting({ kind: "activated", lasts: "turn" }), []);
+  assert.notDeepEqual(lasting({ kind: "leading", lasts: "phase" }), []);
+});
+
 const withCpGain = (cpGain: unknown) =>
   errors((_, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { cpGain } }));
 
