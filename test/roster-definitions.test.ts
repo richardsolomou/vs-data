@@ -144,6 +144,23 @@ test("a unit may be marked as a Crucible datasheet", () => {
   assert.deepEqual(result.ok ? [] : result.errors, []);
 });
 
+/** Errors of the 1.2 definitions with the flame wardens' `exact` set to `exact`. */
+const exactErrors = (exact: unknown) => {
+  const { identity, records } = input("1.2");
+  (find(records, "unit", WARDENS).data as any).exact = exact;
+  const result = validateDefinitions(identity, records);
+  return result.ok ? [] : result.errors;
+};
+
+test("a unit may say whether its definition was checked to be exact", () => {
+  assert.deepEqual(exactErrors(true), []);
+  assert.deepEqual(exactErrors(false), []);
+});
+
+test("a unit's exact mark is a boolean", () => {
+  assert.ok(exactErrors("yes").includes(`unit:${WARDENS} data/exact must be boolean`));
+});
+
 /** Errors of the 1.2 definitions with the flame wardens' `role` set to `role`. */
 const roleErrors = (role: unknown) => {
   const { identity, records } = input("1.2");
