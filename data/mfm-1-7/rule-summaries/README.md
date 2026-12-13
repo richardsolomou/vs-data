@@ -6,10 +6,10 @@ Every summary is original wording, checked against the official sources it cites
 
 | Category | Active entries | Records | Unresolved |
 | --- | --- | --- | --- |
-| `rules-reference` | 7,348 | 7,344 | 4 |
+| `rules-reference` | 7,371 | 7,367 | 4 |
 | `mission-rules` | 294 | 294 | 0 |
 
-6,779 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09; 629 records that no app row carries cite only the dated Games Workshop page that prints it, and 8 records only the official rules site's page. 222 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 1,367 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 8 records cite the official rules site's `Warhammer 40,000 rules, release 1.7` page, a source of its own, which is their `source` where neither a PDF page nor an app row prints the rule: the release replaces it or prints it alone. 23 records rest on a reading the sources leave open and carry an `interpretation` flag.
+6,777 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09; 654 records that no app row carries cite only the dated Games Workshop page that prints it, and 8 records only the official rules site's page. 222 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 1,392 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 8 records cite the official rules site's `Warhammer 40,000 rules, release 1.7` page, a source of its own, which is their `source` where neither a PDF page nor an app row prints the rule: the release replaces it or prints it alone. 23 records rest on a reading the sources leave open and carry an `interpretation` flag.
 
 Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 203 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 3204, `grants` 471, `weaponAbilities` 137, `reminder` 2255, `reserves` 1, `invulnerableSave` 129, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 36, `options` 13, `attachment` 90, `movement` 64, `battleShock` 54, `coreStratagems` 18, `restores` 21, `references` 4028 (4,770 records with at least one). 149 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
 
@@ -517,7 +517,7 @@ Each row of the Base Size Guide in force that sizes no stat line of this release
 - `faq` `codex-chaos-space-marines.errata.abaddon-the-despoiler-dark-destiny-ability`, replaced by no named source
 - `faq` `codex-necrons.faq.cryptothralls`, replaced by no named source
 
-45 rule entries replaced by the record that now gives the rule:
+47 rule entries replaced by the record that now gives the rule:
 
 - `ability` `adepta-sororitas.canoness.sacred-command`, replaced by `adepta-sororitas.canoness.tactical-leader`
 - `ability` `adepta-sororitas.canoness-with-jump-pack.sacred-command`, replaced by `adepta-sororitas.canoness-with-jump-pack.tactical-leader`
@@ -543,11 +543,13 @@ Each row of the Base Size Guide in force that sizes no stat line of this release
 - `ability` `drukhari.exhibition-of-slaughter.acrobatic-display`, replaced by `drukhari.exhibition-of-slaughter.archdisruptor-darts`
 - `ability` `drukhari.exhibition-of-slaughter.periapt-of-torments`, replaced by `drukhari.exhibition-of-slaughter.prelude-performer`
 - `ability` `drukhari.archon.devious-mastermind`, replaced by `drukhari.archon.tactical-leader`
+- `ability` `grey-knights.grand-master.warrior-strategist`, replaced by `grey-knights.grand-master.tactical-leader`
 - `ability` `grey-knights.grand-master-in-nemesis-dreadknight.warrior-strategist`, replaced by `grey-knights.grand-master-in-nemesis-dreadknight.tactical-leader`
 - `ability` `genestealer-cults.nexos.battlefield-analysis`, replaced by `genestealer-cults.nexos.tactical-leader`
 - `ability` `imperial-knights.canis-rex.legendary-freeblade`, replaced by `imperial-knights.canis-rex.tactical-leader`
 - `ability` `necrons.imotekh-the-stormlord.grand-strategist`, replaced by `necrons.imotekh-the-stormlord.tactical-leader`
 - `ability` `necrons.overlord.my-will-be-done`, replaced by `necrons.overlord.tactical-leader`
+- `ability` `necrons.overlord-with-translocation-shroud.my-will-be-done`, replaced by `necrons.overlord-with-translocation-shroud.tactical-leader`
 - `ability` `tau-empire.commander-farsight.puretides-teachings`, replaced by `tau-empire.commander-farsight.tactical-leader`
 - `ability` `tau-empire.kroot-war-shaper.war-leader`, replaced by `tau-empire.kroot-war-shaper.tactical-leader`
 - `ability` `tyranids.crusher-stampede.massive-impact`, replaced by `tyranids.crusher-stampede.subdermal-cysts`
