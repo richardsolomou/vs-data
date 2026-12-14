@@ -18,7 +18,9 @@ const data = fileURLToPath(new URL("../data/", import.meta.url));
 const json = (path: string): any => JSON.parse(readFileSync(path, "utf8"));
 const options = { release: "0.0.0", commit: "0".repeat(40) };
 // Inputs build without a previous release, as the first release of a rules version's line does.
-const SUMMARY_KINDS = new Set(["ability", "core-rule", "core-ability", "weapon-ability", "faq", "mission-award", "mission-card", "mission-action", "mission-twist"]);
+// Every record of these categories is a rule summary. Reading them by category, not by a list of kinds, means a kind
+// a version's categories.json adds to them is validated, and fails until the summary format registers it.
+const SUMMARY_CATEGORIES = ["rules-reference", "mission-rules"];
 const versions = readdirSync(data).filter((v) => existsSync(join(data, v, "rule-summaries", "identity.json")));
 
 test("every rules version with rule summaries is found", () => {
@@ -31,11 +33,15 @@ for (const version of versions) {
 
   const records = (): CatalogueRecord[] =>
     readdirSync(join(summaries, "records")).flatMap((c) => readdirSync(join(summaries, "records", c)).map((f) => json(join(summaries, "records", c, f))));
+  const summaryRecords = (): CatalogueRecord[] =>
+    SUMMARY_CATEGORIES.filter((c) => existsSync(join(summaries, "records", c))).flatMap((c) =>
+      readdirSync(join(summaries, "records", c)).map((f) => json(join(summaries, "records", c, f))),
+    );
 
   test(`every ${version} rule summary validates against its identity release`, () => {
     const result = validateSummaries(
       json(join(summaries, "identity.json")),
-      records().filter((r) => SUMMARY_KINDS.has(r.kind)),
+      summaryRecords(),
     );
     if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
   });
@@ -56,8 +62,8 @@ for (const version of versions) {
     });
 
   test(`CommonMark reads every ${version} summary as the strict parser does`, () => {
-    const differ = records()
-      .filter((r) => SUMMARY_KINDS.has(r.kind) && (r.data as { text?: string }).text !== "none")
+    const differ = summaryRecords()
+      .filter((r) => (r.data as { text?: string }).text !== "none")
       .filter((r) => {
         const { summary } = r.data as { summary: string };
         const parsed = parseSummary(summary);

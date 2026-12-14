@@ -13,6 +13,7 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 | `rules-reference` | `ability` | `ruleType`, optional `group`, for a Stratagem, Enhancement or detachment rule an optional `detachment`, for a unit ability an optional `wargear`, and for a Stratagem `cp`, optional `stratagem` timing and optional `parts`. |
 | `rules-reference` | `core-rule` | `document`, optional `section`, `ruleNumber`, `order`, `anchor`, `parent` and `stratagem`. |
 | `rules-reference` | `core-ability`, `weapon-ability` | `parameterized: true` when the keyword takes values, such as Sustained Hits X. |
+| `rules-reference` | `core-keyword` | None. |
 | `rules-reference` | `faq` | `publication`, `amends`, optional `amendsUnlisted`. |
 | `mission-rules` | `mission-card` | `pack` and `card`. A card that prints no rules text beyond its awards and actions has `text: "none"` and a `reason` in place of `summary` (see [rules without text](#rules-without-text)). |
 | `mission-rules` | `mission-award` | `pack`, `card`, `vp` and optional `max`. |
@@ -31,6 +32,8 @@ A `unit-ability`'s identity entry references the `unit` entry of each datasheet 
 A clarification the core rules number beneath a rule, such as 01.02.06 under Units and Models, is a `core-rule` whose `parent` is that rule, by `{ kind: "core-rule", id }`. The parent is current, is a reference of the clarification's identity entry, and has no parent of its own.
 
 A core rule's `order` is its reading position in its `document`, a positive integer no other rule of the document holds: sections in the order the document prints them, rules in each section in order, and each numbered clarification directly after its parent. Sort a document's records by `order` to lay out its outline; numbers can skip where an entry has no record. `anchor` is the rule's permanent address in its document, unique within it: its `ruleNumber` where it prints one, else the slug of its name (lower case, each run of other characters as one hyphen), with `-2`, `-3` and so on for a later rule whose address an earlier rule of the document already holds, such as `09.07.01-2`. Anchors follow the identity rules: a rule keeps its anchor when it is renamed or renumbered, and no other rule of the document takes it, so a suffix reflects the order anchors were first assigned. Read `anchor` from the record rather than deriving it.
+
+A `core-keyword` is a keyword the core rules read that has no rule of its own, such as MOBILE. Its ID is the keyword's slug, such as `mobile`, and its display name the keyword. Its summary says what each core rule that reads the keyword does with it and links that rule, and its identity entry references each, so an app can open the rules behind a keyword it shows on a unit. A keyword with a rule of its own, such as AIRCRAFT, is that rule's `core-rule` instead.
 
 A core rule that prints a core Stratagem names it in `stratagem`, by `{ kind: "ability", id }`, so an app reads its CP cost and timing from that record. The Stratagem is current, is a reference of the rule's identity entry, and where it has a record, that record's `ruleType` is `core-stratagem`.
 

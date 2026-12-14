@@ -53,6 +53,12 @@ test("a mission card cannot carry both a summary and the no-text marker", () => 
   assert.ok(errors((_, recs) => Object.assign(data(recs, "mission-card", "synthetic-pack.hold-the-pyre"), { text: "none", reason: "None." })).length > 0);
 });
 
+// A core keyword's record carries the summary and its citations alone: the rules that read it are its summary's
+// links and its identity entry's references, never a field of its own.
+test("a core keyword's data takes no field beyond the common summary fields", () => {
+  assert.ok(errors((_, recs) => Object.assign(data(recs, "core-keyword", "synthetic.veiled"), { parameterized: true })).length > 0);
+});
+
 test("rules reference and mission rules build as categories, with undrafted entries unresolved", () => {
   const files = build();
   assert.ok(files.has("schema/rule-summaries/summaries.v2.schema.json"));

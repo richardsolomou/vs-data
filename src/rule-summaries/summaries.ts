@@ -68,6 +68,8 @@ type DataOf = {
   ability: AbilityData;
   "core-rule": CoreRuleData;
   "core-ability": KeywordData;
+  /** A keyword the core rules read that has no rule of its own, such as MOBILE; its summary links each rule that reads it. */
+  "core-keyword": SummaryData;
   "weapon-ability": KeywordData;
   faq: FaqData;
   "mission-award": MissionAwardData;
@@ -86,7 +88,7 @@ export type Summaries = {
 };
 export type SummariesValidation = { ok: true; summaries: Summaries } | { ok: false; errors: string[] };
 
-export const KINDS: SummaryKind[] = ["ability", "core-rule", "core-ability", "weapon-ability", "faq", "mission-award", "mission-card", "mission-action", "mission-twist"];
+export const KINDS: SummaryKind[] = ["ability", "core-rule", "core-ability", "core-keyword", "weapon-ability", "faq", "mission-award", "mission-card", "mission-action", "mission-twist"];
 
 const ajv = new Ajv2020({ allErrors: true }).addSchema(schema).addSchema(factsSchema);
 const checkData = new Map(KINDS.map((kind) => [kind, ajv.getSchema(`${schema.$id}#/$defs/${kind}`)!]));
