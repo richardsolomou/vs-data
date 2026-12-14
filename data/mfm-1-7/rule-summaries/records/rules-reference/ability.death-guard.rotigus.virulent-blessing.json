@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "kind": "ability",
+  "id": "death-guard.rotigus.virulent-blessing",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.7"
+  },
+  "source": {
+    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
+    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+  },
+  "data": {
+    "ruleType": "unit-ability",
+    "group": "Rotigus",
+    "summary": "As [either player's Fight phase](vsdata:core-rule/fight-phase) begins, you can pick an enemy unit up to 24\" from this model and [visible](vsdata:core-rule/visibility) to it. Whenever a model of that unit has an attack from any **PLAGUE LEGIONS** model allocated to it, the attack gets +1 D for the rest of the phase.",
+    "citations": [
+      {
+        "type": "app",
+        "title": "Warhammer 40,000: The App",
+        "appVersion": "2.9.0",
+        "dataBuild": 1008,
+        "releaseDate": "2026-12-09"
+      }
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "detail": {
+          "actor": "controlling-player",
+          "timing": "start-of-fight-phase-either-turn",
+          "selection": {
+            "count": 1,
+            "entity": "unit",
+            "side": "enemy",
+            "rangeInches": 24,
+            "origin": "this-model",
+            "visibleToOrigin": true,
+            "optional": true
+          },
+          "duration": "through-end-of-fight-phase",
+          "effect": {
+            "attacker": "model",
+            "allKeywords": [
+              "PLAGUE LEGIONS"
+            ],
+            "trigger": "attack-allocated-to-model-in-selected-enemy-unit",
+            "characteristic": "damage",
+            "modifier": 1
+          }
+        }
+      }
+    }
+  }
+}
