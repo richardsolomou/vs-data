@@ -15,7 +15,7 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | Record | `fields` |
 | --- | --- |
 | `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks), `detail` |
-| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `detail` |
+| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain` and `heals`, `detail` |
 | any other `ability`, `core-ability`, `weapon-ability` | the effect blocks, `detail` |
 | `mission-award` | `award` (required), `detail` |
 | any other summary kind | `detail` |
@@ -144,7 +144,7 @@ A change to a unit's Leadership characteristic is a `combat` effect's `unitStat`
 - `revive`: the rule's own model is set back up after it is destroyed.
 - `new-unit`: a new unit identical to the destroyed one is added to the army.
 
-Wounds a model regains are a `combat` effect's `regainWounds`, not part of this block.
+A unit that heals, and a model that regains lost wounds, outside attacks are the `heals` block's, not this block's.
 
 An entry has at most one trigger: `when` (the `phase` and `turn`, with `start: true` for the phase's start rather than any time during it), `after: "kill"` (each time the rule's weapon or attack destroys a model), or `destroyed: true`, which `revive` always has and no other kind does. A Stratagem's entry needs none, as its own **When** applies. `to` is the unit that gets them. A Stratagem's entry goes to:
 
@@ -159,6 +159,18 @@ Any other rule's entry goes to:
 So only a Stratagem returns a `new-unit`, and a Stratagem never has a `revive`.
 
 `recipientKeywords` and `excludedKeywords` narrow that unit as they do in `grants`. A `return` gives `models`, the number or dice of models returned (with `upTo: true` only when the rule says "up to"), or `all: true` when every destroyed model returns, never both. `modelKeywords`, `excludedModelKeywords` and `modelNames` (models named as the rule prints them, such as Geminae Superia) limit which destroyed models can return, and `bodyguard: true` limits them to the Bodyguard models of the unit the rule's model leads. `wounds` is how many wounds a returned or revived model has (`full`, or a number), given only where the rule states it. `conditions` are the conditions a `combat` choice gives under which the entry applies, with one more kind only this block has: `below-starting-strength`, the receiving unit is below its Starting Strength. `roll.min` is the D6 result needed (a `revive` on a 2+), `limit` is `once-per-phase` (a value only this block has), `once-per-turn`, `once-per-round` or `once-per-battle`, and `instead` lists a different count under further `conditions`, such as a larger return for a BATTLELINE unit.
+
+**`heals`**: the wounds a rule heals outside attacks, at a moment of the battle, as a list of `entries`. Each entry's `kind` is one of:
+
+- `unit`: the unit heals `wounds`, one wound at a time, as the core rules heal a unit: each wound goes back to a model of the unit that has lost wounds, and where none has, it returns a destroyed model of the unit with 1 wound remaining.
+- `model`: one model of the unit regains up to `wounds` lost wounds. It never returns a destroyed model.
+- `additional`: the unit heals `wounds` more each time the rule named by `activation` heals it, as an aura that adds to Reanimation Protocols does.
+
+`wounds` is a number or dice (`dice` × D`sides` + `bonus`), with `upTo: true` where the rule says "up to". A `unit` or `model` heal has `when`, the `phase` and `turn` it happens in (`any` for either), with `start: true` or `end: true` where it happens as that phase starts or ends rather than at any time during it; an `additional` heal has none, as it happens whenever the rule it adds to does. `activation` on a `unit` heal names the rule whose activation the heal is, as a unit's Reanimation Protocols activate: every `additional` heal for that rule then adds to it, and its own `wounds` replace that rule's own amount for this activation, as the Resurrection Orb heals D6 rather than D3. The rule `activation` names is one of the record's `references`.
+
+`to` is the unit that heals: the rule's `unit`, the unit its model is leading (`led-unit`), or a `friendly` unit within `withinInches` of the rule's model or unit. With `select: "one"`, the player picks one such unit (or, for a `model` heal, one such model); without it, every such unit heals, as an aura. `recipientKeywords` and `excludedKeywords` narrow the units it reaches, or the models a `model` heal picks, as they do in `grants`. `limit` is how often the rule heals: `once-per-turn`, `once-per-round` or `once-per-battle`, and `perTarget` how often the same unit or model can be picked (`turn`, `battle-round` or `battle`). `shared` is a limit every rule that makes a unit do the action `name` shares across the army, as only one unit can resurrect each turn, whichever rule makes it. `optional: true` when the player can choose not to use the rule.
+
+A `combat` effect's `regainWounds` states only an amount; a reader that resolves heals between attacks reads them from this block, and takes a record's heals from `heals` alone where it has one.
 
 **`coreStratagems`**: what a rule changes about using the Fire Overwatch or Heroic Intervention Stratagem, as a list of entries. Each names the `stratagem` (`fire-overwatch` or `heroic-intervention`) and its `target`: the rule's `unit` as the Stratagem's target, or a `selected-enemy` unit the rule selects. An entry holds only the changes its rule makes, and at least one:
 
@@ -235,7 +247,7 @@ An effect applies to one `role`, `attacker` or `defender`, for the `attacks` it 
 | `invulnerable`, `save` | An invulnerable save, or a Save characteristic, of this roll. |
 | `improveSave` | The Save characteristic improves `by`, never past `best`. |
 | `wounds` | A change to the Wounds characteristic of the models that gain the effect. |
-| `regainWounds` | Wounds a model regains: a number or dice (`dice` × D`sides` + `bonus`). |
+| `regainWounds` | Wounds a model regains: a number or dice (`dice` × D`sides` + `bonus`). When and to which units a heal happens is the [`heals`](#effect-blocks) block's. |
 | `toughness`, `targetToughness`, `targetSaveModifier` | Changes to the defender's Toughness, the target's Toughness, or the target's saving throws. |
 | `damageDivisor`, `damageReduction` | Damage is divided by, or reduced by, this number. |
 | `rolls` | `hitModifier`, `woundModifier` (added to the roll), `hitReroll`, `woundReroll`, `saveReroll` (`ones` or `failed`; `saveReroll` is the defender's saving throws), `cover` (the defender has cover) and `singleRerolls` (one `hit`, `wound`, `damage` or `save` roll may be re-rolled). |

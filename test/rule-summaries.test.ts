@@ -818,6 +818,54 @@ test("a unit below its own Starting Strength is a restores condition only", () =
   assert.ok(restoresErrors(elsewhere).includes(`ability:${OATH.id} facts/battleShock/tests/2/conditions/0 must match exactly one schema in oneOf`));
 });
 
+const HEALS = {
+  format: "vs-data-facts",
+  version: "1",
+  fields: {
+    heals: {
+      entries: [
+        { kind: "unit", wounds: { dice: 1, sides: 6, bonus: 0 }, when: { phase: "any", turn: "any", end: true }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["NECRONS INFANTRY"], activation: "Reanimation Protocols", limit: "once-per-battle", shared: { name: "resurrect", limit: "once-per-turn" }, optional: true },
+        { kind: "additional", wounds: 1, activation: "Reanimation Protocols", to: "friendly", withinInches: 3, recipientKeywords: ["NECRONS"], limit: "once-per-round" },
+        { kind: "model", wounds: { dice: 1, sides: 3, bonus: 0 }, upTo: true, when: { phase: "movement", turn: "own", end: true }, to: "unit", perTarget: "turn" },
+      ],
+    },
+  },
+};
+
+const healsErrors = (facts: unknown) => errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+const heal = (facts: typeof HEALS, i: number) => facts.fields.heals.entries[i] as Record<string, unknown>;
+
+test("a heals block gives the wounds a rule heals between attacks", () => {
+  assert.deepEqual(healsErrors(HEALS), []);
+});
+
+test("a heal happens at a moment, and an additional heal whenever the rule it adds to does", () => {
+  const untimed = structuredClone(HEALS);
+  delete heal(untimed, 2).when;
+  assert.ok(healsErrors(untimed).includes(`ability:${OATH.id} facts/heals/entries/2 must have required property 'when'`));
+  const timed = structuredClone(HEALS);
+  Object.assign(heal(timed, 1), { when: { phase: "command", turn: "own" } });
+  assert.ok(healsErrors(timed).includes(`ability:${OATH.id} facts/heals/entries/1 must NOT be valid`));
+  const unnamed = structuredClone(HEALS);
+  delete heal(unnamed, 1).activation;
+  assert.ok(healsErrors(unnamed).includes(`ability:${OATH.id} facts/heals/entries/1 must have required property 'activation'`));
+});
+
+test("a heal happens as its phase starts or as it ends, not both", () => {
+  const both = structuredClone(HEALS);
+  Object.assign(heal(both, 2).when as Record<string, unknown>, { start: true });
+  assert.ok(healsErrors(both).includes(`ability:${OATH.id} facts/heals/entries/2/when must NOT be valid`));
+});
+
+test("a heal to a friendly unit gives its range, and only such a heal has one", () => {
+  const unranged = structuredClone(HEALS);
+  delete heal(unranged, 1).withinInches;
+  assert.ok(healsErrors(unranged).includes(`ability:${OATH.id} facts/heals/entries/1 must have required property 'withinInches'`));
+  const ranged = structuredClone(HEALS);
+  Object.assign(heal(ranged, 2), { withinInches: 6 });
+  assert.ok(healsErrors(ranged).includes(`ability:${OATH.id} facts/heals/entries/2/to must be equal to constant`));
+});
+
 const CORE_STRATAGEMS = {
   format: "vs-data-facts",
   version: "1",
