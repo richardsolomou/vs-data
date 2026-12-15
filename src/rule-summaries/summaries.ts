@@ -424,6 +424,14 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         }
         const modes = ((facts.fields.givenWeapon as { profiles?: { mode?: string }[] } | undefined)?.profiles ?? []).flatMap((p) => (p.mode ? [p.mode] : []));
         for (const mode of new Set(modes.filter((m, i) => modes.indexOf(m) !== i))) errors.push(`${at} facts/givenWeapon names the mode ${mode} twice`);
+        // A heal's activation is the record's own rule or one it references, so a reader can join heals that add to it.
+        const heals = facts.fields.heals as { entries?: { activation?: Ref }[] } | undefined;
+        (heals?.entries ?? []).forEach((h, i) => {
+          if (!h.activation) return;
+          const target = entries.get(key(h.activation));
+          if (!target || target.retired) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)}, which is not current in the identity release`);
+          else if (key(h.activation) !== at && !entry.references?.some((r) => key(r) === key(h.activation!))) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)} but its identity entry does not reference it`);
+        });
         // Rules the facts name are references of the record, as its summary links are.
         for (const ref of (facts.fields.references as Ref[] | undefined) ?? []) {
           const target = entries.get(key(ref));

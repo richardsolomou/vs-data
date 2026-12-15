@@ -679,6 +679,20 @@
             "$ref": "#/$defs/rule-restores"
           }
         },
+        "heals": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/heals"
+          }
+        },
         "coreStratagems": {
           "if": {
             "type": "object",
@@ -3566,6 +3580,20 @@
             "$ref": "#/$defs/rule-restores"
           }
         },
+        "heals": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/heals"
+          }
+        },
         "coreStratagems": {
           "if": {
             "type": "object",
@@ -4749,6 +4777,216 @@
           "properties": {
             "kind": {
               "const": "below-starting-strength"
+            }
+          }
+        }
+      ]
+    },
+    "heals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/heal-entry"
+          }
+        }
+      }
+    },
+    "heal-entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "wounds",
+        "to"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "unit",
+            "model",
+            "additional"
+          ]
+        },
+        "wounds": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "$ref": "#/$defs/dice"
+            }
+          ]
+        },
+        "upTo": {
+          "const": true
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase",
+            "turn"
+          ],
+          "properties": {
+            "phase": {
+              "enum": [
+                "command",
+                "movement",
+                "shooting",
+                "charge",
+                "fight",
+                "any"
+              ]
+            },
+            "turn": {
+              "enum": [
+                "own",
+                "opponent",
+                "any"
+              ]
+            },
+            "start": {
+              "const": true
+            },
+            "end": {
+              "const": true
+            }
+          },
+          "not": {
+            "required": [
+              "start",
+              "end"
+            ]
+          }
+        },
+        "activation": {
+          "$ref": "#/$defs/ref"
+        },
+        "to": {
+          "enum": [
+            "unit",
+            "led-unit",
+            "friendly"
+          ]
+        },
+        "select": {
+          "const": "one"
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "limit": {
+          "enum": [
+            "once-per-turn",
+            "once-per-round",
+            "once-per-battle"
+          ]
+        },
+        "perTarget": {
+          "enum": [
+            "turn",
+            "battle-round",
+            "battle"
+          ]
+        },
+        "shared": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "limit"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "limit": {
+              "enum": [
+                "once-per-turn",
+                "once-per-round",
+                "once-per-battle"
+              ]
+            }
+          }
+        },
+        "optional": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "additional"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "activation"
+            ],
+            "not": {
+              "required": [
+                "when"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "when"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "withinInches"
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "withinInches"
+                ]
+              },
+              {
+                "required": [
+                  "select"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
             }
           }
         }
