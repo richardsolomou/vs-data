@@ -824,8 +824,8 @@ const HEALS = {
   fields: {
     heals: {
       entries: [
-        { kind: "unit", wounds: { dice: 1, sides: 6, bonus: 0 }, when: { phase: "any", turn: "any", end: true }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["NECRONS INFANTRY"], activation: "Reanimation Protocols", limit: "once-per-battle", shared: { name: "resurrect", limit: "once-per-turn" }, optional: true },
-        { kind: "additional", wounds: 1, activation: "Reanimation Protocols", to: "friendly", withinInches: 3, recipientKeywords: ["NECRONS"], limit: "once-per-round" },
+        { kind: "unit", wounds: { dice: 1, sides: 6, bonus: 0 }, when: { phase: "any", turn: "any", end: true }, to: "friendly", select: "one", withinInches: 6, recipientKeywords: ["NECRONS INFANTRY"], activation: { kind: "ability", id: OATH.id }, limit: "once-per-battle", shared: { name: "resurrect", limit: "once-per-turn" }, optional: true },
+        { kind: "additional", wounds: 1, activation: { kind: "ability", id: OATH.id }, to: "friendly", withinInches: 3, recipientKeywords: ["NECRONS"], limit: "once-per-round" },
         { kind: "model", wounds: { dice: 1, sides: 3, bonus: 0 }, upTo: true, when: { phase: "movement", turn: "own", end: true }, to: "unit", perTarget: "turn" },
       ],
     },
@@ -851,6 +851,17 @@ test("a heal happens at a moment, and an additional heal whenever the rule it ad
   assert.ok(healsErrors(unnamed).includes(`ability:${OATH.id} facts/heals/entries/1 must have required property 'activation'`));
 });
 
+test("a heal's activation is the record's own rule or one it references", () => {
+  const elsewhere = structuredClone(HEALS);
+  heal(elsewhere, 1).activation = { kind: "ability", id: "necrons.reanimation-protocols" };
+  assert.ok(healsErrors(elsewhere).some((e) => e.startsWith(`ability:${OATH.id} facts/heals/entries/1/activation names ability:necrons.reanimation-protocols`)), healsErrors(elsewhere).join("\n"));
+});
+
+test("a Stratagem never carries heals", () => {
+  const found = errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, heals: HEALS.fields.heals } }));
+  assert.ok(found.some((error) => error.includes("must NOT have additional properties")), found.join("\n"));
+});
+
 test("a heal happens as its phase starts or as it ends, not both", () => {
   const both = structuredClone(HEALS);
   Object.assign(heal(both, 2).when as Record<string, unknown>, { start: true });
@@ -864,6 +875,9 @@ test("a heal to a friendly unit gives its range, and only such a heal has one", 
   const ranged = structuredClone(HEALS);
   Object.assign(heal(ranged, 2), { withinInches: 6 });
   assert.ok(healsErrors(ranged).includes(`ability:${OATH.id} facts/heals/entries/2/to must be equal to constant`));
+  const selected = structuredClone(HEALS);
+  Object.assign(heal(selected, 2), { select: "one" });
+  assert.ok(healsErrors(selected).includes(`ability:${OATH.id} facts/heals/entries/2/to must be equal to constant`));
 });
 
 const CORE_STRATAGEMS = {
