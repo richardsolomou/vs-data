@@ -38,6 +38,8 @@ export type Ally = {
  * no detachment, their warlord is one of its `warlords`, and `dispositions` are their force dispositions.
  */
 export type FactionData = {
+  /** The rule summary entries (kind `ability`) of every army rule the version prints for the faction itself. */
+  armyRules?: string[];
   unitLimits?: UnitLimit[];
   parent?: string;
   excludedUnits?: string[];
@@ -343,6 +345,7 @@ function namedRefs(kind: DefinitionKind, data: any): Ref[] {
 /** The rule summaries a record names, which are ability entries rather than roster records. */
 function namedSummaries(kind: DefinitionKind, data: unknown): string[] {
   if (kind === "wargear") return (data as WargearData).rules ?? [];
+  if (kind === "faction") return (data as FactionData).armyRules ?? [];
   if (kind !== "detachment") return [];
   const { stratagems = [], enhancements = [] } = data as DetachmentData;
   return [...stratagems, ...enhancements];
@@ -413,7 +416,7 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
       if (!byKey.has(target)) errors.push(`${at} names ${target}, which has no record`);
       else if (!entry.references?.some((r) => r.kind === ref.kind && r.id === ref.id)) errors.push(`${at} names ${target} but its identity entry does not reference it`);
     }
-    // A detachment's cards and a piece of wargear's rules are rule summaries, outside the roster category, so they need
+    // A faction's army rules, a detachment's cards and a piece of wargear's rules are rule summaries, outside the roster category, so they need
     // a current entry, not a record.
     for (const id of namedSummaries(kind, definition.data)) {
       const target = key("ability", id);
