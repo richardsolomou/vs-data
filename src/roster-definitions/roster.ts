@@ -541,8 +541,10 @@ export function importUnit(definitions: Definitions, faction: string, printed: P
 
   const options = new Map<string, Record<string, number>>();
   const defaults = new Set([...models.flatMap((m) => Object.keys(m.data.wargear)), ...Object.keys(unit.data.wargear ?? {})]);
+  const open = definitions.optionsOf(unit.id).filter((o) => armyRequirements(o.data).every((requirement) => armyHolds(requirement, faction)));
   for (const [name, count] of Object.entries(printed.wargear ?? {})) {
-    const offers = definitions.optionsOf(unit.id).flatMap((o) => o.data.choices.filter((id) => same(definitions.get("wargear", id)?.name ?? "", name)).map((id) => ({ o, id })));
+    // An option the list's army closes offers nothing, so a choice another army's option also offers is not ambiguous.
+    const offers = open.flatMap((o) => o.data.choices.filter((id) => same(definitions.get("wargear", id)?.name ?? "", name)).map((id) => ({ o, id })));
     if (offers.length === 1) {
       const [{ o, id }] = offers as [typeof offers[number]];
       options.set(o.id, { ...options.get(o.id), [id]: count });

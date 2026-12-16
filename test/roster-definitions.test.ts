@@ -785,20 +785,24 @@ for (const [name, [roster, expected]] of Object.entries(construction)) {
 
 // The parent faction's Ash Seer with a relic only the army named by `requires` offers, which it must take there.
 const RELIC = `${SEER}.relic`;
-const seerRelic = (requires: object) => {
+// Each further `requires` adds another relic option offering the same shield, as `${RELIC}-2` and on.
+const seerRelic = (...requirements: object[]) => {
   const { identity, records } = input("1.2");
-  const factions = Object.values(requires).flat() as string[];
-  records.push({ ...find(records, "roster-option", `${LORD}.ward`), id: RELIC, data: { formatVersion: 2, unit: SEER, carrier: `${SEER}.seer`, choose: { min: 1, max: 1 }, choices: ["synthetic.ward-shield"], requires } });
-  identity.entries.push({
-    kind: "roster-option",
-    id: RELIC,
-    name: "Relic",
-    references: [
-      { kind: "unit", id: SEER },
-      { kind: "model", id: `${SEER}.seer` },
-      { kind: "wargear", id: "synthetic.ward-shield" },
-      ...factions.map((id) => ({ kind: "faction" as const, id })),
-    ],
+  requirements.forEach((requires, i) => {
+    const id = i ? `${RELIC}-${i + 1}` : RELIC;
+    const factions = Object.values(requires).flat() as string[];
+    records.push({ ...find(records, "roster-option", `${LORD}.ward`), id, data: { formatVersion: 2, unit: SEER, carrier: `${SEER}.seer`, choose: { min: 1, max: 1 }, choices: ["synthetic.ward-shield"], requires } });
+    identity.entries.push({
+      kind: "roster-option",
+      id,
+      name: "Relic",
+      references: [
+        { kind: "unit", id: SEER },
+        { kind: "model", id: `${SEER}.seer` },
+        { kind: "wargear", id: "synthetic.ward-shield" },
+        ...factions.map((id) => ({ kind: "faction" as const, id })),
+      ],
+    });
   });
   return validateDefinitions(identity, records);
 };
@@ -817,6 +821,16 @@ test("an option an army requirement closes takes nothing, and its minimum applie
     const found = [open(true), open(false), closed(true), closed(false)].map((roster) => codes(validated.definitions, roster));
     assert.deepEqual(found, [[], ["0 option-count"], ["0 option-unavailable"], []], JSON.stringify(requires));
   }
+});
+
+test("importing reads a printed choice from the one option the army opens, where another army's option offers it too", () => {
+  const validated = seerRelic({ factions: [EH] }, { excludedFactions: [EH] });
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const printed = { name: "Ash Seer", models: 1, wargear: { "Ward Shield": 1 } };
+  assert.deepEqual(importUnit(validated.definitions, "synthetic.cinder-court", printed), {
+    ok: true,
+    unit: { unit: SEER, models: { [`${SEER}.seer`]: 1 }, options: { [`${RELIC}-2`]: { "synthetic.ward-shield": 1 } } },
+  });
 });
 
 test("an army requirement names only factions whose rosters can hold the unit", () => {
