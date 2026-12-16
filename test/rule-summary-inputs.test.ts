@@ -152,14 +152,21 @@ test("the MFM 1.7 For the Greater Good offers its Guided choices off by default 
   assert.deepEqual([...reached], [0]);
   const reading = combat.readings[0];
   assert.equal(reading.default, 0);
-  const gives = (choice: any) =>
-    choice.effects.map((effect: any) => {
+  // A choice with no condition is one a reader can start on, so each choice names the conditions the player states.
+  const offers = (choice: any) => ({
+    when: choice.conditions.map((condition: any) => `${condition.kind}: ${condition.label}`),
+    gives: choice.effects.map((effect: any) => {
       assert.deepEqual([effect.role, effect.attacks], ["attacker", ["ranged"]]);
       return effect.characteristic?.name === "ballistic-skill" ? `BS ${effect.characteristic.add}` : effect.weaponAbility ?? JSON.stringify(effect.rolls);
-    });
-  assert.deepEqual(reading.choices?.map(gives), [
-    ["BS -1"],
-    ["BS -1", "IGNORES COVER"],
-    ["BS -1", "IGNORES COVER", '{"hitReroll":"ones","woundReroll":"ones"}'],
+    }),
+  });
+  const guided = "stated: Guided, against its Spotted unit";
+  assert.deepEqual(reading.choices?.map(offers), [
+    { when: [guided], gives: ["BS -1"] },
+    { when: [guided, "stated: Observer has MARKERLIGHT"], gives: ["BS -1", "IGNORES COVER"] },
+    {
+      when: [guided, "stated: Observer is STEALTH BATTLESUITS (Forward Observers)"],
+      gives: ["BS -1", "IGNORES COVER", '{"hitReroll":"ones","woundReroll":"ones"}'],
+    },
   ]);
 });
