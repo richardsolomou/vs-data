@@ -141,10 +141,13 @@ for (const version of versions) {
 // Spotted, and which Observer marked it. Its reading offers them as choices the player turns on, off by default, so a
 // reader calculates the rule rather than reporting it as not calculated (vs-data#382). Each choice adds the one before
 // it: the Guided +1 BS, Ignores Cover from a MARKERLIGHT Observer, and Forward Observers' re-rolls of 1 from a STEALTH
-// BATTLESUITS Observer, which always has MARKERLIGHT.
+// BATTLESUITS Observer, which always has MARKERLIGHT. A reader offers an army rule to every unit of the army, so the
+// reading names the T'au units whose datasheets lack the ability in the app build (every KROOT unit, Vespid Stingwings
+// and the Tidewall FORTIFICATIONS) as units it does not benefit.
 test("the MFM 1.7 For the Greater Good offers its Guided choices off by default in every context", () => {
   const record = json(join(data, "mfm-1-7/rule-summaries/records/rules-reference/ability.tau-empire.for-the-greater-good.json"));
   const combat = record.data.facts.fields.combat;
+  assert.deepEqual(combat.applies, { target: { excluded: ["FORTIFICATION", "KROOT", "VESPID STINGWINGS"] } });
   const reached = new Set(Object.values(combat.contexts).flatMap((tree: any) => combat.trees[tree].map((node: any) => node.reading)));
   assert.deepEqual([...reached], [0]);
   const reading = combat.readings[0];
