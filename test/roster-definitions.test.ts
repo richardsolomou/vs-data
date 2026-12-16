@@ -333,6 +333,31 @@ test("a detachment's card must be a current entry", () => {
   assert.ok(!result.ok && result.errors.includes("detachment:synthetic.kindled-vow names ability:synthetic.kindled-vow.flare-up, which is not a current entry"), JSON.stringify(result));
 });
 
+// The Ember Host listing one army rule, whose rule summary entry the identity holds unless `listed` is false.
+const listingArmyRules = (referenced: boolean, listed = true) => {
+  const { identity, records } = input("1.2");
+  const rule = "shared.kindled-command";
+  if (listed) identity.entries.push({ kind: "ability", id: rule, name: "Kindled Command" });
+  if (referenced) (identity.entries.find((e) => e.kind === "faction" && e.id === "synthetic.ember-host")!.references ??= []).push({ kind: "ability", id: rule });
+  Object.assign(find(records, "faction", "synthetic.ember-host").data, { armyRules: [rule] });
+  return validateDefinitions(identity, records);
+};
+
+test("a faction lists the rule summaries of its army rules", () => {
+  const result = listingArmyRules(true);
+  assert.ok(result.ok, JSON.stringify(result));
+});
+
+test("a faction's army rule must be referenced by its identity entry", () => {
+  const result = listingArmyRules(false);
+  assert.ok(!result.ok && result.errors.includes("faction:synthetic.ember-host names ability:shared.kindled-command but its identity entry does not reference it"), JSON.stringify(result));
+});
+
+test("a faction's army rule must be a current entry", () => {
+  const result = listingArmyRules(false, false);
+  assert.ok(!result.ok && result.errors.includes("faction:synthetic.ember-host names ability:shared.kindled-command, which is not a current entry"), JSON.stringify(result));
+});
+
 test("a legal roster has no problems", () => {
   assert.deepEqual(codes(v11, legal11), []);
 });
