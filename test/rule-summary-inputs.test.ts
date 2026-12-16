@@ -136,3 +136,27 @@ for (const version of versions) {
       if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
     });
 }
+
+// For the Greater Good's conditions are a pairing the battle does not track: which unit is Guided, which enemy unit is
+// Spotted, and which Observer marked it. Its reading offers them as choices the player turns on, off by default, so a
+// reader calculates the rule rather than reporting it as not calculated (vs-data#382). Each choice adds the one before
+// it: the Guided +1 BS, Ignores Cover from a MARKERLIGHT Observer, and Forward Observers' re-rolls of 1 from a STEALTH
+// BATTLESUITS Observer, which always has MARKERLIGHT.
+test("the MFM 1.7 For the Greater Good offers its Guided choices off by default in every context", () => {
+  const record = json(join(data, "mfm-1-7/rule-summaries/records/rules-reference/ability.tau-empire.for-the-greater-good.json"));
+  const combat = record.data.facts.fields.combat;
+  const reached = new Set(Object.values(combat.contexts).flatMap((tree: any) => combat.trees[tree].map((node: any) => node.reading)));
+  assert.deepEqual([...reached], [0]);
+  const reading = combat.readings[0];
+  assert.equal(reading.default, 0);
+  const gives = (choice: any) =>
+    choice.effects.map((effect: any) => {
+      assert.deepEqual([effect.role, effect.attacks], ["attacker", ["ranged"]]);
+      return effect.characteristic?.name === "ballistic-skill" ? `BS ${effect.characteristic.add}` : effect.weaponAbility ?? JSON.stringify(effect.rolls);
+    });
+  assert.deepEqual(reading.choices?.map(gives), [
+    ["BS -1"],
+    ["BS -1", "IGNORES COVER"],
+    ["BS -1", "IGNORES COVER", '{"hitReroll":"ones","woundReroll":"ones"}'],
+  ]);
+});
