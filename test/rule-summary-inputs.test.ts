@@ -61,6 +61,26 @@ for (const version of versions) {
       assert.deepEqual(unread.map((r) => r.id), []);
     });
 
+  // The converted reading showed Prototype Weapon System's two options with no effects, so apps reported it as not
+  // calculated (#378). The edit is VS Data's own; this keeps a converted update from dropping it.
+  if (version === "mfm-1-7")
+    test(`${version} Prototype Weapon System offers its two weapon abilities as executable choices`, () => {
+      const record = summaryRecords().find((r) => r.id === "tau-empire.retaliation-cadre.prototype-weapon-system");
+      const combat = (record?.data as { facts?: { fields?: { combat?: any } } }).facts?.fields?.combat;
+      const option = (name: string, weaponAbility: string) => ({
+        option: name,
+        conditions: [{ kind: "option" }],
+        effects: [{ role: "attacker", attacks: ["ranged"], bearerOnly: true, weaponAbility }],
+      });
+      assert.deepEqual(combat?.readings, [
+        {
+          choices: [option("LETHAL HITS", "LETHAL HITS"), option("SUSTAINED HITS 1", "SUSTAINED HITS 1")],
+          default: 0,
+          roles: ["attacker"],
+        },
+      ]);
+    });
+
   test(`CommonMark reads every ${version} summary as the strict parser does`, () => {
     const differ = summaryRecords()
       .filter((r) => (r.data as { text?: string }).text !== "none")
