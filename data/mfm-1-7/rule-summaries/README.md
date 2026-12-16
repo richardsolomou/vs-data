@@ -591,30 +591,16 @@ Active entries without a record, by reason. An entry with several reasons is lis
 
 ## Units not marked exact
 
-Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,477 units of 1,500 are; these 23 units are not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), a Warhammer Legends sheet typed from its PDF whose second copy the roster format could not state exactly, so nothing confirms the typing, or no model typed.
+Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,491 units of 1,500 are; these 9 units are not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), or no model typed.
 
-- `adeptus-mechanicus.secutarii-hoplites`: copy check failed
 - `adeptus-mechanicus.secutarii-peltasts`: options left out
-- `aeldari-2.corsair-cloud-dancer-band`: copy check failed
-- `aeldari-2.corsair-reaver-band`: copy check failed
-- `astra-militarum.death-korps-grenadier-squad`: copy check failed
-- `astra-militarum.munitorum-servitors`: copy check failed
-- `chaos-space-marines.chaos-lord-on-steed-of-slaanesh`: copy check failed
 - `chaos-space-marines.cultist-mob-with-firearms`: options left out
-- `death-guard.death-guard-cultists`: copy check failed
-- `grey-knights.servitors`: copy check failed
 - `imperial-agents.deathwatch-terminator-squad`: options left out
 - `imperial-agents.fortis-kill-team`: options left out
 - `imperial-agents.indomitor-kill-team`: options left out
 - `imperial-agents.proteus-kill-team`: options left out
 - `imperial-agents.spectrus-kill-team`: options left out
-- `imperial-agents.veteran-bike-squad`: copy check failed
-- `space-wolves.skyclaws`: copy check failed
-- `space-wolves.wolf-guard-pack-leader`: copy check failed
-- `space-wolves.wolf-guard-pack-leader-in-terminator-armour`: copy check failed
-- `space-wolves.wolf-guard-pack-leader-with-jump-pack`: copy check failed
 - `tau-empire.crisis-battlesuits`: options left out
-- `tyranids.sky-slasher-swarms`: copy check failed
 - `unaligned-forces.castellum-stronghold`: options left out
 
 ## Wargear options left out
