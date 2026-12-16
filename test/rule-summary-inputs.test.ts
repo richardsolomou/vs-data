@@ -156,3 +156,47 @@ for (const version of versions) {
       if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
     });
 }
+
+// For the Greater Good's conditions are a pairing the battle does not track: which unit is Guided, which enemy unit is
+// Spotted, and which Observer marked it. Its reading offers them as choices the player turns on, off by default, so a
+// reader calculates the rule rather than reporting it as not calculated (vs-data#382). Each choice adds the one before
+// it: the Guided +1 BS, Ignores Cover from a MARKERLIGHT Observer, and Forward Observers' re-rolls of 1 from a STEALTH
+// BATTLESUITS Observer, which always has MARKERLIGHT. A reader offers an army rule to every unit of the army, so the
+// reading excludes the T'au units whose datasheets lack the ability, by a keyword each one carries: the ability's
+// identity entry lists the units that have it, and the Kinband Champion is the one KROOT unit among them.
+test("the MFM 1.7 For the Greater Good offers its Guided choices off by default in every context", () => {
+  const record = json(join(data, "mfm-1-7/rule-summaries/records/rules-reference/ability.tau-empire.for-the-greater-good.json"));
+  const combat = record.data.facts.fields.combat;
+  const summaries = join(data, "mfm-1-7/rule-summaries");
+  const ability = json(join(summaries, "identity.json")).entries.find((entry: any) => entry.id === "tau-empire.for-the-greater-good");
+  const has = new Set(ability.references.filter((reference: any) => reference.kind === "unit").map((reference: any) => reference.id));
+  const rosters = join(summaries, "records/rosters");
+  const tau = readdirSync(rosters).filter((file) => file.startsWith("unit.tau-empire.")).map((file) => json(join(rosters, file)));
+  const excluded = (unit: any) => combat.applies.target.excluded.some((keyword: string) => unit.data.keywords.includes(keyword));
+  // Aun'va's datasheet carries no keyword of its own to exclude it by.
+  assert.deepEqual(
+    tau.filter((unit) => has.has(unit.id) === excluded(unit)).map((unit) => `${unit.id}: ${has.has(unit.id) ? "has the ability, excluded" : "lacks it, offered"}`),
+    ["tau-empire.aunva: lacks it, offered"],
+  );
+  const reached = new Set(Object.values(combat.contexts).flatMap((tree: any) => combat.trees[tree].map((node: any) => node.reading)));
+  assert.deepEqual([...reached], [0]);
+  const reading = combat.readings[0];
+  assert.equal(reading.default, 0);
+  // A choice with no condition is one a reader can start on, so each choice names the conditions the player states.
+  const offers = (choice: any) => ({
+    when: choice.conditions.map((condition: any) => `${condition.kind}: ${condition.label}`),
+    gives: choice.effects.map((effect: any) => {
+      assert.deepEqual([effect.role, effect.attacks], ["attacker", ["ranged"]]);
+      return effect.characteristic?.name === "ballistic-skill" ? `BS ${effect.characteristic.add}` : effect.weaponAbility ?? JSON.stringify(effect.rolls);
+    }),
+  });
+  const guided = "stated: Guided, against its Spotted unit";
+  assert.deepEqual(reading.choices?.map(offers), [
+    { when: [guided], gives: ["BS -1"] },
+    { when: [guided, "stated: Observer has MARKERLIGHT"], gives: ["BS -1", "IGNORES COVER"] },
+    {
+      when: [guided, "stated: Observer is STEALTH BATTLESUITS (Forward Observers)"],
+      gives: ["BS -1", "IGNORES COVER", '{"hitReroll":"ones","woundReroll":"ones"}'],
+    },
+  ]);
+});

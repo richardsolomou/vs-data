@@ -36,8 +36,125 @@
           ]
         },
         "combat": {
+          "applies": {
+            "target": {
+              "excluded": [
+                "AUN’SHI",
+                "FORTIFICATION",
+                "GREAT KNARLOC",
+                "HEAVY GUN DRONES",
+                "KNARLOC RIDERS",
+                "KROOT CARNIVORES",
+                "KROOT FARSTALKERS",
+                "KROOT FLESH SHAPER",
+                "KROOT HOUNDS",
+                "KROOT LONE-SPEAR",
+                "KROOT TRAIL SHAPER",
+                "KROOT WAR SHAPER",
+                "KROOTOX RAMPAGERS",
+                "KROOTOX RIDERS",
+                "TACTICAL DRONES",
+                "VESPID STINGWINGS"
+              ]
+            }
+          },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Guided, against its Spotted unit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Guided, against its Spotted unit"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Observer has MARKERLIGHT"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Guided, against its Spotted unit"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Observer is STEALTH BATTLESUITS (Forward Observers)"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "weaponAbility": "IGNORES COVER"
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitReroll": "ones",
+                        "woundReroll": "ones"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]
