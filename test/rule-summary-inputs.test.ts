@@ -142,12 +142,22 @@ for (const version of versions) {
 // reader calculates the rule rather than reporting it as not calculated (vs-data#382). Each choice adds the one before
 // it: the Guided +1 BS, Ignores Cover from a MARKERLIGHT Observer, and Forward Observers' re-rolls of 1 from a STEALTH
 // BATTLESUITS Observer, which always has MARKERLIGHT. A reader offers an army rule to every unit of the army, so the
-// reading names the T'au units whose datasheets lack the ability in the app build (every KROOT unit, Vespid Stingwings
-// and the Tidewall FORTIFICATIONS) as units it does not benefit.
+// reading excludes the T'au units whose datasheets lack the ability, by a keyword each one carries: the ability's
+// identity entry lists the units that have it, and the Kinband Champion is the one KROOT unit among them.
 test("the MFM 1.7 For the Greater Good offers its Guided choices off by default in every context", () => {
   const record = json(join(data, "mfm-1-7/rule-summaries/records/rules-reference/ability.tau-empire.for-the-greater-good.json"));
   const combat = record.data.facts.fields.combat;
-  assert.deepEqual(combat.applies, { target: { excluded: ["FORTIFICATION", "KROOT", "VESPID STINGWINGS"] } });
+  const summaries = join(data, "mfm-1-7/rule-summaries");
+  const ability = json(join(summaries, "identity.json")).entries.find((entry: any) => entry.id === "tau-empire.for-the-greater-good");
+  const has = new Set(ability.references.filter((reference: any) => reference.kind === "unit").map((reference: any) => reference.id));
+  const rosters = join(summaries, "records/rosters");
+  const tau = readdirSync(rosters).filter((file) => file.startsWith("unit.tau-empire.")).map((file) => json(join(rosters, file)));
+  const excluded = (unit: any) => combat.applies.target.excluded.some((keyword: string) => unit.data.keywords.includes(keyword));
+  // Aun'va's datasheet carries no keyword of its own to exclude it by.
+  assert.deepEqual(
+    tau.filter((unit) => has.has(unit.id) === excluded(unit)).map((unit) => `${unit.id}: ${has.has(unit.id) ? "has the ability, excluded" : "lacks it, offered"}`),
+    ["tau-empire.aunva: lacks it, offered"],
+  );
   const reached = new Set(Object.values(combat.contexts).flatMap((tree: any) => combat.trees[tree].map((node: any) => node.reading)));
   assert.deepEqual([...reached], [0]);
   const reading = combat.readings[0];
