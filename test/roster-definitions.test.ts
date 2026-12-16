@@ -783,6 +783,47 @@ for (const [name, [roster, expected]] of Object.entries(construction)) {
   });
 }
 
+// The parent faction's Ash Seer with a relic only the army named by `requires` offers, which it must take there.
+const RELIC = `${SEER}.relic`;
+const seerRelic = (requires: object) => {
+  const { identity, records } = input("1.2");
+  const factions = Object.values(requires).flat() as string[];
+  records.push({ ...find(records, "roster-option", `${LORD}.ward`), id: RELIC, data: { formatVersion: 2, unit: SEER, carrier: `${SEER}.seer`, choose: { min: 1, max: 1 }, choices: ["synthetic.ward-shield"], requires } });
+  identity.entries.push({
+    kind: "roster-option",
+    id: RELIC,
+    name: "Relic",
+    references: [
+      { kind: "unit", id: SEER },
+      { kind: "model", id: `${SEER}.seer` },
+      { kind: "wargear", id: "synthetic.ward-shield" },
+      ...factions.map((id) => ({ kind: "faction" as const, id })),
+    ],
+  });
+  return validateDefinitions(identity, records);
+};
+const withRelic = (roster: Roster, taken: boolean): Roster => ({ ...roster, units: [{ ...roster.units[0]!, ...(taken ? { options: { [RELIC]: { "synthetic.ward-shield": 1 } } } : {}) }] });
+const court = (taken: boolean) => withRelic({ faction: "synthetic.cinder-court", detachments: [RITE], battleSize: "synthetic.incursion", units: [{ unit: SEER, warlord: `${SEER}.seer` }] }, taken);
+const host = (taken: boolean) => withRelic(incursion([{ unit: SEER }]), taken);
+
+test("an option an army requirement closes takes nothing, and its minimum applies only where it is open", () => {
+  for (const [requires, open] of [
+    [{ factions: [EH] }, host],
+    [{ excludedFactions: [EH] }, court],
+  ] as const) {
+    const validated = seerRelic(requires);
+    if (!validated.ok) assert.fail(validated.errors.join("\n"));
+    const closed = open === host ? court : host;
+    const found = [open(true), open(false), closed(true), closed(false)].map((roster) => codes(validated.definitions, roster));
+    assert.deepEqual(found, [[], ["0 option-count"], ["0 option-unavailable"], []], JSON.stringify(requires));
+  }
+});
+
+test("an army requirement names only factions whose rosters can hold the unit", () => {
+  const result = seerRelic({ factions: ["synthetic.smoke-kin"] });
+  assert.ok(!result.ok && result.errors.includes(`roster-option:${RELIC} requires faction:synthetic.smoke-kin, whose rosters cannot hold unit:${SEER}`), JSON.stringify(result));
+});
+
 // Four datasheets of the 1.2 definitions marked Crucible, three of them the Ember Host's and one its parent's.
 const crucible = (() => {
   const { identity, records } = input("1.2");

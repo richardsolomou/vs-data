@@ -1,7 +1,7 @@
 import { resolve, type Ref } from "../catalogue-identity/identity.ts";
 import { lookupPoints, type Miss } from "../points/lookup.ts";
 import type { PointsSnapshot } from "../points/snapshot.ts";
-import { modelBounds, requirements, type Definition, type DefinitionKind, type Definitions, type Per, type UnitData, type When } from "./definitions.ts";
+import { armyHolds, armyRequirements, modelBounds, optionRequirements, type Definition, type DefinitionKind, type Definitions, type Per, type UnitData, type When } from "./definitions.ts";
 
 /** A saved list in catalogue IDs: model counts by model ID, wargear counts by option ID, the warlord's model ID, and the allegiance taken. */
 export type RosterUnit = {
@@ -318,8 +318,13 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
         .reduce((sum, [, n]) => sum + n, 0);
     for (const option of options) {
       const carriers = option.data.carrier ? (counts.get(option.data.carrier) ?? 0) : total;
-      const { min, max } = optionBounds(option, total, carriers);
       const taken = takenOf(option.id);
+      // An option the roster's army closes takes nothing, and its minimum does not apply.
+      if (armyRequirements(option.data).some((requirement) => !armyHolds(requirement, roster.faction))) {
+        if (taken > 0) add("option-unavailable", `${option.name} is not available to a roster of faction:${roster.faction}`);
+        continue;
+      }
+      const { min, max } = optionBounds(option, total, carriers);
       const substitutes = option.data.substitutes ?? [];
       const substituted = takenOf(option.id, substitutes);
       const kinds = Object.entries(picked.options?.[option.id] ?? {}).filter(([w, n]) => n > 0 && !substitutes.includes(w)).length;
@@ -333,7 +338,7 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
         const capped = takenOf(option.id, cap.choices);
         if (capped > most) add("option-cap", `${option.name} takes at most ${most} of ${cap.choices.map((w) => `wargear:${w}`).join(", ")}, has ${capped}`);
       }
-      for (const requirement of requirements(option.data)) {
+      for (const requirement of optionRequirements(option.data)) {
         if (taken > 0 && takenOf(requirement.option, requirement.choices) === 0) {
           add("option-unavailable", `${option.name} needs one of ${requirement.choices.map((w) => `wargear:${w}`).join(", ")} from roster-option:${requirement.option}`);
         }

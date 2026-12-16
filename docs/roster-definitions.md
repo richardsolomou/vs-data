@@ -50,6 +50,8 @@ A unit's `compositions` are the ways it may field its models when model bounds a
 
 An option with `requires` is closed until the unit takes one of `requires.choices` from the option `requires.option`, as when a character may take a relic only after swapping its default weapon. `requires` may instead list several such requirements, and the option opens only once every one holds, as when a weapon choice appears only after two earlier swaps.
 
+A requirement may instead name the army the unit is taken in, the roster's `faction`, matched exactly as a `when`'s is: `{ "factions": [...] }` holds in a roster of one of those factions, and `{ "excludedFactions": [...] }` in a roster of none of them, as when a Crucible character takes its vows only in a Black Templars army, or a Tyranids datasheet loses some choices in a Genestealer Cults army. An option an army requirement closes is not offered at all: the unit takes nothing from it and its minimum does not apply, so unlike an option that requires another option it may have one, as when a datasheet must take a choice in one army only. Where only some of an option's choices depend on the army, the option is split as for any other requirement: an option for the armies that offer every choice, and one with the others for the armies that offer fewer, each gated on its armies. A reader that validates records against an earlier copy of the version 2 schema refuses an army requirement, so it takes the schema an archive ships before reading a release that carries one.
+
 A unit's `defaults` and `defaultModels` state how it is first fielded, where its models alone cannot. `defaults` are selections in a saved roster unit's `options` shape, `{ <option ID>: { <wargear ID>: count } }`, given where models of one kind start with different wargear, as when one model in four carries a venom bolt: each model's `wargear` is then what those models start from, and the selections make up the rest. `defaultModels` gives model counts by model ID where the first fielding differs from the models' `min`, as when those minimums sum to less than the smallest size; a model it omits fields its `min`. Neither changes what a saved roster means: a roster lists every selection it takes, the defaults among them.
 
 ## Core abilities
@@ -126,7 +128,7 @@ A unit's `allegiances` entries offer it a choice of one of `choices`, which are 
 - A unit's `coreAbilities` name only its own models, and give no model one core ability twice.
 - A model's `min` is no more than its `max`, an option's `choose.min` no more than its `choose.max`, and an option group's `min` no more than its `max`.
 - An option's carrier belongs to its unit. It replaces no more of an item than one of its carriers carries, or for an option without one, than a model or the unit itself carries, and does not offer what it replaces.
-- An option caps only wargear it offers. Each of its requirements names another option of the same unit and choices that option offers, and an option with requirements has no minimum.
+- An option caps only wargear it offers. Each of its requirements on another option names an option of the same unit and choices that option offers, and an option with such a requirement has no minimum. Each faction its army requirements name can hold the unit: the unit's own faction, a faction whose parent that is, or one whose ally entries offer the unit.
 - An option with `substitutes` is `uniform`, offers them, and offers a choice besides them.
 - Every option a unit's `uniformOptions` entry names belongs to that unit, is `uniform`, has a carrier no other option of the entry has, and offers the same choices besides its substitutes as the others. No option is in two entries.
 - An option group scaled per carrier names a carrier of its unit, and only such a group names one.
@@ -164,7 +166,7 @@ A saved roster names a `faction`, one to three detachments as `detachment`, `det
 | `unit-model`, `model-count`, `unit-size` | A model, or a warlord, from another unit, a model count outside its bounds, or a total outside `sizes`. |
 | `model-group-count`, `unit-composition` | The named models' combined count is outside their shared bounds, or the model counts fit none of the unit's compositions. |
 | `unit-option`, `option-choice`, `option-count`, `option-uniform` | An option from another unit, wargear the option does not offer, a selection count outside its scaled bounds, a `uniform` option split between choices besides its substitutes or short of its maximum, or the options of a `uniformOptions` entry making different choices. |
-| `option-cap`, `option-unavailable` | More of some choices than a cap allows, or an option taken before a choice it `requires`. |
+| `option-cap`, `option-unavailable` | More of some choices than a cap allows, or an option taken before a choice it `requires` or in an army its `requires` closes it to. |
 | `option-group-count` | Fewer selections across an option group's members than its scaled `min`, or more than its `max`. |
 | `option-quantity` | A wargear choice with a negative, fractional or invalid count. |
 | `enhancement-detachment`, `enhancement-keywords`, `enhancement-repeated` | An enhancement from a detachment the roster does not have, on a unit its `eligibility` does not admit, or taken more often than its `perRoster`, or, without one, twice. |
