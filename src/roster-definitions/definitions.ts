@@ -146,6 +146,11 @@ export type UnitData = {
   defaults?: Record<string, Counts>;
   /** Its model counts when first fielded, where they differ from its models' `min`. */
   defaultModels?: Record<string, number>;
+  /**
+   * Every wargear any of its models, or the unit itself, may carry that its datasheet prints a weapon profile for, in the
+   * order the datasheet prints them; absent where the release does not record the order. `checkRoster` does not read it.
+   */
+  weapons?: string[];
 };
 export type Bounds = { min: number; max: number };
 /** Each selection of a member's choices counts `weight` (default 1) towards the group's bounds. */
@@ -187,7 +192,8 @@ export type OptionData = {
   /** The one place on the model or role in the unit that every choice fills, as a reader shows it: "Sponsons", "Special weapon". */
   slotLabel?: string;
 };
-export type WargearData = { includes?: Counts; rules?: string[] };
+/** `profiles` are its weapon profiles, in the order its datasheet prints their modes; absent where not recorded. */
+export type WargearData = { includes?: Counts; rules?: string[]; profiles?: string[] };
 
 type DataOf = {
   faction: FactionData;
@@ -314,6 +320,7 @@ function namedRefs(kind: DefinitionKind, data: any): Ref[] {
         ...refs("allegiance", unit.allegiances?.flatMap((offer) => offer.choices)),
         ...refs("detachment", unit.allegiances?.flatMap((offer) => (offer.detachment ? [offer.detachment] : []))),
         ...refs("wargear", unit.allegiances?.flatMap((offer) => Object.values(offer.requires ?? {}))),
+        ...refs("wargear", unit.weapons),
       ];
     }
     case "model":
@@ -340,6 +347,9 @@ function namedSummaries(kind: DefinitionKind, data: unknown): string[] {
   const { stratagems = [], enhancements = [] } = data as DetachmentData;
   return [...stratagems, ...enhancements];
 }
+
+/** The weapon profiles a record names, which are datasheet profile entries rather than roster records. */
+const namedProfiles = (kind: DefinitionKind, data: unknown): string[] => (kind === "wargear" ? ((data as WargearData).profiles ?? []) : []);
 
 /**
  * Validates the records of a rules version against its identity release. A record's data may only name
@@ -409,6 +419,11 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
       const target = key("ability", id);
       if (!entries.get(target) || entries.get(target)!.retired) errors.push(`${at} names ${target}, which is not a current entry`);
       else if (!entry.references?.some((r) => r.kind === "ability" && r.id === id)) errors.push(`${at} names ${target} but its identity entry does not reference it`);
+    }
+    for (const id of namedProfiles(kind, definition.data)) {
+      const target = key("weapon-profile", id);
+      if (!entries.get(target) || entries.get(target)!.retired) errors.push(`${at} names ${target}, which is not a current entry`);
+      else if (!entry.references?.some((r) => r.kind === "weapon-profile" && r.id === id)) errors.push(`${at} names ${target} but its identity entry does not reference it`);
     }
   }
 
@@ -481,6 +496,10 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
     for (const model of models)
       for (const keyword of model.data.keywords ?? []) if (unit.data.keywords.includes(keyword)) errors.push(`${key("model", model.id)} repeats its unit's keyword ${keyword}`);
     for (const keyword of unit.data.factionKeywords ?? []) if (!unit.data.keywords.includes(keyword)) errors.push(`${at} faction keyword ${keyword} is not one of its keywords`);
+    // A unit's weapons hold every weapon its models list, so a reader can order a model's from the unit's.
+    if (unit.data.weapons)
+      for (const model of models)
+        for (const id of model.data.weapons ?? []) if (!unit.data.weapons.includes(id)) errors.push(`${key("model", model.id)} lists wargear:${id} among its weapons, but its unit's weapons do not`);
     if (models.length === 0) errors.push(`${at} has no models`);
     for (const size of unit.data.sizes) {
       const bounds = models.map(({ data }) => modelBounds(data, size));
