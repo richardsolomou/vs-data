@@ -344,12 +344,18 @@ const listingArmyRules = (referenced: boolean, listed = true) => {
 };
 
 test("a faction lists the rule summaries of its army rules", () => {
-  const listed = listingArmyRules(true);
-  assert.ok(listed.ok, JSON.stringify(listed));
-  const unreferenced = listingArmyRules(false);
-  assert.ok(!unreferenced.ok && unreferenced.errors.includes("faction:synthetic.ember-host names ability:shared.kindled-command but its identity entry does not reference it"), JSON.stringify(unreferenced));
-  const missing = listingArmyRules(false, false);
-  assert.ok(!missing.ok && missing.errors.includes("faction:synthetic.ember-host names ability:shared.kindled-command, which is not a current entry"), JSON.stringify(missing));
+  const result = listingArmyRules(true);
+  assert.ok(result.ok, JSON.stringify(result));
+});
+
+test("a faction's army rule must be referenced by its identity entry", () => {
+  const result = listingArmyRules(false);
+  assert.ok(!result.ok && result.errors.includes("faction:synthetic.ember-host names ability:shared.kindled-command but its identity entry does not reference it"), JSON.stringify(result));
+});
+
+test("a faction's army rule must be a current entry", () => {
+  const result = listingArmyRules(false, false);
+  assert.ok(!result.ok && result.errors.includes("faction:synthetic.ember-host names ability:shared.kindled-command, which is not a current entry"), JSON.stringify(result));
 });
 
 test("a legal roster has no problems", () => {
