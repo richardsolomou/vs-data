@@ -242,6 +242,53 @@ test("a model's weapons are references of its identity entry", () => {
   assert.deepEqual(weaponErrors(["synthetic.ember-rifle", "synthetic.cinder-cannon"]), [`model:${WARDEN} names wargear:synthetic.cinder-cannon but its identity entry does not reference it`]);
 });
 
+/** Errors of the 1.2 definitions with the wardens listing `weapons`, the warden `modelWeapons`, the unit's identity referencing `references`. */
+const unitWeaponErrors = (weapons: string[], references: string[], modelWeapons?: string[]) => {
+  const { identity, records } = input("1.2");
+  (find(records, "unit", WARDENS).data as any).weapons = weapons;
+  if (modelWeapons) (find(records, "model", WARDEN).data as any).weapons = modelWeapons;
+  identity.entries.find((e) => e.kind === "unit" && e.id === WARDENS)!.references!.push(...references.map((id) => ({ kind: "wargear", id })));
+  identity.entries.find((e) => e.kind === "model" && e.id === WARDEN)!.references!.push({ kind: "wargear", id: "synthetic.cinder-cannon" });
+  const result = validateDefinitions(identity, records);
+  return result.ok ? [] : result.errors;
+};
+
+test("a unit lists every weapon its models may carry in printed order", () => {
+  const weapons = ["synthetic.cinder-cannon", "synthetic.ember-rifle"];
+  assert.deepEqual(unitWeaponErrors(weapons, weapons, ["synthetic.ember-rifle", "synthetic.cinder-cannon"]), []);
+});
+
+test("a unit's weapons are references of its identity entry", () => {
+  assert.deepEqual(unitWeaponErrors(["synthetic.ember-rifle"], []), [`unit:${WARDENS} names wargear:synthetic.ember-rifle but its identity entry does not reference it`]);
+});
+
+test("a unit's weapons hold every weapon its models list", () => {
+  assert.deepEqual(unitWeaponErrors(["synthetic.ember-rifle"], ["synthetic.ember-rifle"], ["synthetic.ember-rifle", "synthetic.cinder-cannon"]), [
+    `model:${WARDEN} lists wargear:synthetic.cinder-cannon among its weapons, but its unit's weapons do not`,
+  ]);
+});
+
+/** Errors of the 1.2 definitions with the ember rifle listing `profiles`, of which the identity holds `entries` and the rifle references `references`. */
+const profileErrors = (profiles: string[], entries: string[], references: string[]) => {
+  const { identity, records } = input("1.2");
+  (find(records, "wargear", "synthetic.ember-rifle").data as any).profiles = profiles;
+  identity.entries.push(...entries.map((id) => ({ kind: "weapon-profile", id, name: id })));
+  identity.entries.find((e) => e.kind === "wargear" && e.id === "synthetic.ember-rifle")!.references = references.map((id) => ({ kind: "weapon-profile", id }));
+  const result = validateDefinitions(identity, records);
+  return result.ok ? [] : result.errors;
+};
+const BURST = `${WARDENS}.ember-rifle-burst`;
+const BEAM = `${WARDENS}.ember-rifle-beam`;
+
+test("a piece of wargear lists its weapon profiles in the order its datasheet prints its modes", () => {
+  assert.deepEqual(profileErrors([BURST, BEAM], [BURST, BEAM], [BURST, BEAM]), []);
+});
+
+test("a piece of wargear's profiles are current weapon-profile entries it references", () => {
+  assert.deepEqual(profileErrors([BURST, BEAM], [BURST], [BURST]), [`wargear:synthetic.ember-rifle names weapon-profile:${BEAM}, which is not a current entry`]);
+  assert.deepEqual(profileErrors([BURST], [BURST], []), [`wargear:synthetic.ember-rifle names weapon-profile:${BURST} but its identity entry does not reference it`]);
+});
+
 /** Errors of the 1.2 definitions with the wardens' cannon option carrying `slotLabel`. */
 const slotLabelErrors = (slotLabel: unknown) => {
   const { identity, records } = input("1.2");
