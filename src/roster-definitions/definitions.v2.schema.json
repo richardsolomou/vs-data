@@ -1292,20 +1292,48 @@
       ]
     },
     "requirement": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "option",
-        "choices"
-      ],
-      "properties": {
-        "option": {
-          "$ref": "#/$defs/id"
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "option",
+            "choices"
+          ],
+          "properties": {
+            "option": {
+              "$ref": "#/$defs/id"
+            },
+            "choices": {
+              "$ref": "#/$defs/choices"
+            }
+          }
         },
-        "choices": {
-          "$ref": "#/$defs/choices"
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "factions"
+          ],
+          "properties": {
+            "factions": {
+              "$ref": "#/$defs/choices"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "excludedFactions"
+          ],
+          "properties": {
+            "excludedFactions": {
+              "$ref": "#/$defs/choices"
+            }
+          }
         }
-      }
+      ]
     }
   }
 }

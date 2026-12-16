@@ -151,7 +151,10 @@ export type Bounds = { min: number; max: number };
 /** Each selection of a member's choices counts `weight` (default 1) towards the group's bounds. */
 export type OptionGroup = { options: { option: string; choices?: string[]; weight?: number }[]; min?: number; max: number; carrier?: string; per?: Per; bySize?: SizeMaximum[] };
 /** Holds once the unit takes one of `choices` from `option`. */
-export type Requirement = { option: string; choices: string[] };
+export type OptionRequirement = { option: string; choices: string[] };
+/** Holds in a roster whose `faction`, the army the unit is taken in, is one of `factions`, or none of `excludedFactions`. */
+export type ArmyRequirement = { factions: string[] } | { excludedFactions: string[] };
+export type Requirement = OptionRequirement | ArmyRequirement;
 type SizeBounds = Bounds & { size: number };
 type SizeMaximum = { size: number; max: number };
 type ModelCountBounds = Bounds & { bySize?: SizeBounds[] };
@@ -179,7 +182,7 @@ export type OptionData = {
   choices: string[];
   /** Each cap limits how many of its `choices` the option takes together, scaled by its own `per`. */
   caps?: { choices: string[]; max: number; per?: Per; bySize?: SizeMaximum[] }[];
-  /** The option is closed until every requirement holds. */
+  /** The option is closed until every requirement holds; one closed by its army takes nothing, whatever its minimum. */
   requires?: Requirement | Requirement[];
   /** The one place on the model or role in the unit that every choice fills, as a reader shows it: "Sponsons", "Special weapon". */
   slotLabel?: string;
@@ -319,8 +322,9 @@ function namedRefs(kind: DefinitionKind, data: any): Ref[] {
       return [
         ...refs("unit", [data.unit]),
         ...refs("model", data.carrier ? [data.carrier] : []),
-        ...refs("wargear", [...Object.keys(data.replaces ?? {}), ...data.choices, ...requirements(data).flatMap((r) => r.choices)]),
-        ...refs("roster-option", requirements(data).map((r) => r.option)),
+        ...refs("wargear", [...Object.keys(data.replaces ?? {}), ...data.choices, ...optionRequirements(data).flatMap((r) => r.choices)]),
+        ...refs("roster-option", optionRequirements(data).map((r) => r.option)),
+        ...refs("faction", armyRequirements(data).flatMap(armyFactions)),
       ];
     case "wargear":
       return refs("wargear", Object.keys(data.includes ?? {}));
@@ -576,7 +580,7 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
   }
   for (const option of options) {
     const at = key("roster-option", option.id);
-    const { unit, carrier, choose, bySize, replaces = {}, choices, caps = [], requires, uniform, substitutes } = option.data;
+    const { unit, carrier, choose, bySize, replaces = {}, choices, caps = [], uniform, substitutes } = option.data;
     const carrierModel = carrier ? get("model", carrier) : undefined;
     if (choose.min > choose.max) errors.push(`${at} choose min is above max`);
     if (bySize) checkSizeBounds(`${at} bySize`, bySize, unit);
@@ -597,13 +601,22 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
       for (const id of substitutes) if (!choices.includes(id)) errors.push(`${at} substitutes wargear:${id}, which it does not offer`);
       if (choices.every((id) => substitutes.includes(id))) errors.push(`${at} has no choice besides its substitutes`);
     }
-    for (const requirement of requirements(option.data)) {
+    for (const requirement of optionRequirements(option.data)) {
       const required = get("roster-option", requirement.option);
       if (requirement.option === option.id) errors.push(`${at} requires itself`);
       else if (required && required.data.unit !== unit) errors.push(`${at} requires roster-option:${requirement.option}, which belongs to another unit`);
       for (const id of requirement.choices) if (required && !required.data.choices.includes(id)) errors.push(`${at} requires wargear:${id}, which roster-option:${requirement.option} does not offer`);
     }
-    if (requires && (choose.min > 0 || bySize?.some(({ min }) => min > 0))) errors.push(`${at} requires another option but has a minimum`);
+    if (optionRequirements(option.data).length && (choose.min > 0 || bySize?.some(({ min }) => min > 0))) errors.push(`${at} requires another option but has a minimum`);
+    // An army requirement names only armies that can hold the unit: its own faction, a faction whose parent that is, or
+    // one whose ally entries offer it.
+    const holder = get("unit", unit)?.data.faction;
+    for (const id of armyRequirements(option.data).flatMap(armyFactions)) {
+      const faction = get("faction", id);
+      if (faction && holder !== undefined && id !== holder && faction.data.parent !== holder && !faction.data.allies?.some((a) => a.units.includes(unit))) {
+        errors.push(`${at} requires faction:${id}, whose rosters cannot hold unit:${unit}`);
+      }
+    }
   }
   for (const wargear of all("wargear")) {
     const held = Object.values(wargear.data.includes ?? { [wargear.id]: 2 }).reduce((sum, n) => sum + n, 0);
@@ -630,3 +643,12 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
 
 /** An option's requirements, each of which must hold before it opens. */
 export const requirements = (option: OptionData): Requirement[] => (option.requires === undefined ? [] : [option.requires].flat());
+export const isArmyRequirement = (requirement: Requirement): requirement is ArmyRequirement => !("option" in requirement);
+/** An option's requirements on the unit's other options. */
+export const optionRequirements = (option: OptionData): OptionRequirement[] => requirements(option).filter((r): r is OptionRequirement => !isArmyRequirement(r));
+/** An option's requirements on the army the unit is taken in. */
+export const armyRequirements = (option: OptionData): ArmyRequirement[] => requirements(option).filter(isArmyRequirement);
+const armyFactions = (requirement: ArmyRequirement): string[] => ("factions" in requirement ? requirement.factions : requirement.excludedFactions);
+/** Whether an army requirement holds for a roster of `faction`. */
+export const armyHolds = (requirement: ArmyRequirement, faction: string): boolean =>
+  "factions" in requirement ? requirement.factions.includes(faction) : !requirement.excludedFactions.includes(faction);
