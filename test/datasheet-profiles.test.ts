@@ -229,6 +229,23 @@ test("several unit profiles each need models or a gap for them", () => {
   assert.deepEqual(found, [`unit:${WARDENS} has 2 unit profiles, so each needs models or a gap for them`]);
 });
 
+test("a keyword several weapon-ability records share names its record in keywordRules", () => {
+  const RIFLE = `${WARDENS}.ember-rifle`;
+  const found = (rules: Record<string, string> | undefined, referenced = true) =>
+    errors((id, recs) => {
+      id.entries.push({ kind: "weapon-ability", id: "searing-12", name: "Searing" }, { kind: "weapon-ability", id: "searing-18", name: "Searing" }, { kind: "weapon-ability", id: "blaze", name: "Blaze" });
+      const rifle = record(recs, "weapon-profile", RIFLE);
+      rifle.data.keywords = ["SEARING", "Rapid Fire 1"];
+      if (rules) rifle.data.keywordRules = rules;
+      if (referenced) entry(id, "weapon-profile", RIFLE).references!.push(...Object.values(rules ?? {}).map((ruleId) => ({ kind: "weapon-ability", id: ruleId })));
+    });
+  assert.deepEqual(found({ SEARING: "searing-18" }), []);
+  assert.deepEqual(found(undefined), [`weapon-profile:${RIFLE} has keyword SEARING, which several weapon-ability records share, without its record in keywordRules`]);
+  assert.deepEqual(found({ SEARING: "searing-18" }, false), [`weapon-profile:${RIFLE} names weapon-ability:searing-18 but its identity entry does not reference it`]);
+  assert.deepEqual(found({ SEARING: "searing-18", BLAZE: "blaze" }), [`weapon-profile:${RIFLE} links keyword BLAZE, which it does not have`]);
+  assert.deepEqual(found({ SEARING: "blaze" }), [`weapon-profile:${RIFLE} links keyword SEARING to weapon-ability:blaze, which has another name`]);
+});
+
 test("dice amounts must name a die", () => {
   const found = errors((_, recs) => (record(recs, "weapon-profile", `${UNIT}.pyre-lord.ember-staff`).data.damage = "D+3"));
   assert.ok(found.some((e) => e.startsWith(`weapon-profile:${UNIT}.pyre-lord.ember-staff data/damage`)), found.join("\n"));
