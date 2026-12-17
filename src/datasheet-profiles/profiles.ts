@@ -48,7 +48,8 @@ export type UnitProfileData = {
 };
 /**
  * `skill` is the ballistic or weapon skill; `null` means the weapon makes no hit roll. `onlyAgainst` limits the profile to
- * targets holding at least one of its keywords.
+ * targets holding at least one of its keywords. `keywordRules` maps a keyword to the ID of the `weapon-ability` record
+ * behind it, and names every keyword whose name several current weapon-ability records share, such as CONVERSION.
  */
 export type WeaponProfileData = {
   unit: string;
@@ -61,6 +62,7 @@ export type WeaponProfileData = {
   damage?: Amount;
   keywords?: string[];
   onlyAgainst?: string[];
+  keywordRules?: Record<string, string>;
   gaps?: Gap[];
 };
 /**
@@ -197,7 +199,7 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
   const refs = (k: string, ids: string[] = []) => ids.map((id) => ({ kind: k, id }));
   const unit = refs("unit", [data.unit]);
   if (kind === "unit-profile") return [...unit, ...refs("model", data.models), ...baseRefs(data.baseSize)];
-  if (kind === "weapon-profile") return [...unit, ...refs("wargear", data.wargear ? [data.wargear] : [])];
+  if (kind === "weapon-profile") return [...unit, ...refs("wargear", data.wargear ? [data.wargear] : []), ...refs("weapon-ability", Object.values(data.keywordRules ?? {}))];
   if (kind === "transport-profile") {
     const equipped = (data as TransportProfileData).capacity?.whenEquipped ?? [];
     return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", equipped.flatMap(({ model }) => model ?? []))];
@@ -390,6 +392,13 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
   // A Set visits members added while iterating it, so this adds what carried bundles include at any depth, each once.
   for (const carried of unitWargear.values()) for (const id of carried) for (const included of refsOf(entries.get(key("wargear", id)), "wargear")) carried.add(included);
 
+  // Weapon-ability names, in capitals, that more than one current record has: a keyword spelling one is ambiguous.
+  const abilityNames = Map.groupBy(
+    identity.entries.filter((entry) => entry.kind === "weapon-ability" && !entry.retired && !entry.absent),
+    (entry) => entry.name.toUpperCase(),
+  );
+  const sharedNames = new Set([...abilityNames].filter(([, named]) => named.length > 1).map(([name]) => name));
+
   const unitModels = new Map<string, string[]>();
   for (const entry of identity.entries) {
     if (entry.kind !== "model" || entry.retired) continue;
@@ -426,6 +435,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       if (!refsOf(entries.get(key("model", model)), "unit").includes(data.unit)) errors.push(`${at} names model:${model}, which belongs to another unit`);
     }
     if (kind === "unit-profile") errors.push(...baseSizeErrors(at, data as UnitProfileData, unitModels.get(data.unit) ?? []));
+    if (kind === "weapon-profile") errors.push(...keywordRuleErrors(at, data as WeaponProfileData, entries, sharedNames));
     if (kind === "transport-profile") {
       const gear = (data as TransportProfileData).capacity?.whenEquipped?.map(({ wargear, model }) => wargear ?? `model:${model}`) ?? [];
       if (new Set(gear).size !== gear.length) errors.push(`${at} has multiple capacities for the same wargear or model`);
@@ -481,6 +491,24 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       attachedBy: (unit, role) => (attached.get(`${role}:${unit}`) ?? []).map((link) => link.unit).toSorted(),
     },
   };
+}
+
+/**
+ * Each `keywordRules` key is one of the profile's keywords and names a weapon-ability record that keyword spells, by its
+ * name or its name and a parameter, and every keyword spelling a name several weapon-ability records share has one.
+ */
+function keywordRuleErrors(at: string, data: WeaponProfileData, entries: Map<string, Entry>, sharedNames: Set<string>): string[] {
+  const errors: string[] = [];
+  const keywords = data.keywords ?? [];
+  for (const [keyword, id] of Object.entries(data.keywordRules ?? {})) {
+    if (!keywords.includes(keyword)) errors.push(`${at} links keyword ${keyword}, which it does not have`);
+    const name = entries.get(key("weapon-ability", id))?.name.toUpperCase();
+    if (name !== undefined && keyword.toUpperCase() !== name && !keyword.toUpperCase().startsWith(`${name} `)) errors.push(`${at} links keyword ${keyword} to weapon-ability:${id}, which has another name`);
+  }
+  for (const keyword of keywords) {
+    if (sharedNames.has(keyword.toUpperCase()) && data.keywordRules?.[keyword] === undefined) errors.push(`${at} has keyword ${keyword}, which several weapon-ability records share, without its record in keywordRules`);
+  }
+  return errors;
 }
 
 /**

@@ -9,7 +9,7 @@ The [example profiles](../fixtures/datasheet-profiles/README.md) show how these 
 | Kind | `data` | Meaning |
 | --- | --- | --- |
 | `unit-profile` | `unit`, optional `models`, the unit characteristics, optional `gaps` | One stat line. With neither `models` nor a model gap, it describes every model of the unit. |
-| `weapon-profile` | `unit`, `wargear`, the weapon characteristics, optional `keywords`, `onlyAgainst` and `gaps` | One stat line of a weapon as this unit's datasheet prints it. A weapon with several modes has one profile per mode, all naming the same `wargear`. A profile with `onlyAgainst` may be used only against a target that holds at least one of those keywords, as a Hunter profile limited to MONSTER and VEHICLE targets; a reader picks another profile of the weapon against any other target. |
+| `weapon-profile` | `unit`, `wargear`, the weapon characteristics, optional `keywords`, `keywordRules`, `onlyAgainst` and `gaps` | One stat line of a weapon as this unit's datasheet prints it. A weapon with several modes has one profile per mode, all naming the same `wargear`. A profile with `onlyAgainst` may be used only against a target that holds at least one of those keywords, as a Hunter profile limited to MONSTER and VEHICLE targets; a reader picks another profile of the weapon against any other target. |
 | `attachment` | `unit`, optional `leads`, `supports`, `conditional`, `withAnotherLeader`, `joins`, `insteadOf`, `capacity` and `gaps` | The units this unit may join as a Leader (`leads`) or as a support attachment (`supports`) in any roster, those it may join only in some rosters (`conditional`), and the rules described under [attachment rules](#attachment-rules). |
 | `transport-profile` | `unit`, `capacity` or a capacity gap, optional `firingDeck` | The transport's alternative loads, passenger allowances, exceptions and equipment-dependent capacities, and its Firing Deck. |
 
@@ -30,6 +30,7 @@ A stat line's ID is scoped by its unit, as in `<unit ID>.<profile>`, because two
 | `skill` | The ballistic or weapon skill as a roll, or `null` when the weapon makes no hit roll. |
 | `armourPenetration` | Zero or a negative integer. |
 | `keywords` | Weapon keywords in capitals, one per item, including any parameter such as `RAPID FIRE 1`. A printed lower-case qualifier stays lower case (`ANTI-non-MONSTER/VEHICLE 2+`). A keyword is a name, never rules text. |
+| `keywordRules` | The [rule summary](rule-summaries.md) behind a keyword, by the keyword as `keywords` prints it and the ID of a `weapon-ability` record, such as `{ "CONVERSION": "conversion-12-without-success" }`. Where several weapon-ability records share a name, as the four Conversion records whose range and roll differ, the keyword alone does not say which applies, so every keyword spelling that name has an entry. Other keywords may have one. A reader reads the weapon's rule from the named record, and finds a keyword without an entry by its name. A reader that validates records against an earlier copy of the schema refuses a profile with `keywordRules`, so it takes the schema an archive ships before reading a release that carries them. |
 
 Unit profiles must state `movement`, `toughness`, `save`, `wounds`, `leadership` and `objectiveControl`, and weapon profiles `wargear`, `range`, `attacks`, `skill`, `strength`, `armourPenetration` and `damage`, unless a gap names the field.
 
@@ -108,6 +109,7 @@ A profile's `unit` bounds what else it may name. Its `models` must belong to tha
 
 - Every record uses the identity release's rules version, its entry is current, and an entry has at most one record.
 - Every ID a record names is current in the release and appears in its identity entry's `references`, so a release's `dependsOn` lists the roster category.
+- Each `keywordRules` key is one of the profile's `keywords`, and the record it names is named as the keyword is, alone or followed by a parameter. A keyword spelling a name that several current weapon-ability records share has an entry.
 - The local references above hold, and no unit attaches to itself.
 - A required characteristic is either stated or a gap, never both.
 - Only an attachment's `conditional` gap gives an `entry`, and only one its `conditional` has.
