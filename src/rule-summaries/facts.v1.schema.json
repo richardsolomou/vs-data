@@ -453,7 +453,64 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "battleShock"
+            ],
+            "properties": {
+              "battleShock": {
+                "type": "object",
+                "required": [
+                  "tests"
+                ],
+                "properties": {
+                  "tests": {
+                    "type": "array",
+                    "contains": {
+                      "type": "object",
+                      "required": [
+                        "to"
+                      ],
+                      "properties": {
+                        "to": {
+                          "const": "triggering"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stratagem"
+            ],
+            "properties": {
+              "stratagem": {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "required": [
+                      "after"
+                    ],
+                    "properties": {
+                      "after": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "enhancement-fields": {
       "type": "object",
@@ -1809,6 +1866,12 @@
             "terrainUpToInches": {
               "type": "integer",
               "minimum": 1
+            },
+            "anyModel": {
+              "const": true
+            },
+            "anyTerrain": {
+              "const": true
             }
           },
           "anyOf": [
@@ -1831,6 +1894,42 @@
               "required": [
                 "terrainUpToInches"
               ]
+            },
+            {
+              "required": [
+                "anyModel"
+              ]
+            },
+            {
+              "required": [
+                "anyTerrain"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "not": {
+                "required": [
+                  "anyModel",
+                  "models"
+                ]
+              }
+            },
+            {
+              "not": {
+                "required": [
+                  "anyModel",
+                  "excludedModels"
+                ]
+              }
+            },
+            {
+              "not": {
+                "required": [
+                  "anyTerrain",
+                  "terrainUpToInches"
+                ]
+              }
             }
           ]
         },
@@ -3962,7 +4061,8 @@
             "within",
             "hit",
             "moved-over",
-            "on-objective"
+            "on-objective",
+            "triggering"
           ]
         },
         "select": {
@@ -4016,7 +4116,52 @@
         "required": [
           "withinInches"
         ]
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "to"
+            ],
+            "properties": {
+              "to": {
+                "const": "triggering"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "timing"
+                  ]
+                },
+                {
+                  "required": [
+                    "after"
+                  ]
+                },
+                {
+                  "required": [
+                    "battleShockStep"
+                  ]
+                },
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "select"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "battle-shock-modifier": {
       "type": "object",
