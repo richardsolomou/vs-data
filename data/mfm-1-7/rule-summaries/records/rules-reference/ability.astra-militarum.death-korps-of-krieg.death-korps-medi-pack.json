@@ -36,6 +36,49 @@
             }
           ]
         },
+        "restores": {
+          "entries": [
+            {
+              "kind": "return",
+              "when": {
+                "phase": "command",
+                "turn": "own",
+                "start": true
+              },
+              "to": "unit",
+              "models": {
+                "dice": 1,
+                "sides": 3,
+                "bonus": 0
+              },
+              "upTo": true,
+              "modelNames": [
+                "Death Korps Trooper"
+              ],
+              "conditions": [
+                {
+                  "kind": "below-starting-strength"
+                }
+              ],
+              "instead": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Two models in this unit carry a Death Korps medi-pack"
+                    }
+                  ],
+                  "models": {
+                    "dice": 1,
+                    "sides": 3,
+                    "bonus": 1
+                  },
+                  "upTo": true
+                }
+              ]
+            }
+          ]
+        },
         "detail": {
           "actor": "wargear-bearer",
           "activation": "start-of-own-command-phase",
