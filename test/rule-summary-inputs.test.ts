@@ -11,7 +11,7 @@ import { KINDS as DEFINITION_KINDS, validateDefinitions } from "../src/roster-de
 import { buildRelease } from "../src/releases/release.ts";
 import type { TerrainRecord } from "../src/terrain/record.ts";
 import { joinBattlefields, verify, verifyDataset, type BattlefieldReferences } from "../src/terrain/verify.ts";
-import { parseSummary, validateSummaries } from "../src/rule-summaries/summaries.ts";
+import { links, parseSummary, validateSummaries } from "../src/rule-summaries/summaries.ts";
 import { commonmark } from "./commonmark.ts";
 
 const data = fileURLToPath(new URL("../data/", import.meta.url));
@@ -199,4 +199,83 @@ test("the MFM 1.7 For the Greater Good offers its Guided choices off by default 
       gives: ["BS -1", "IGNORES COVER", '{"hitReroll":"ones","woundReroll":"ones"}'],
     },
   ]);
+});
+
+const mfm17Record = (file: string) => json(join(data, "mfm-1-7/rule-summaries/records/rules-reference", file));
+
+// Forward Observers' re-rolls go to the Guided unit's attacks, which For the Greater Good's third choice carries, never
+// to the Stealth Battlesuits' own attacks. Its `combat` says so, so a reader shows it as no effect on their attacks
+// rather than not calculated (vs-data#408).
+test("the MFM 1.7 Forward Observers takes no part in the Stealth Battlesuits' own attacks", () => {
+  assert.equal(mfm17Record("ability.tau-empire.stealth-battlesuits.forward-observers.json").data.facts.fields.combat, null);
+});
+
+// A standalone summary states the rule it leans on: Strategic Commander gives no CP while the WARLORD is destroyed
+// (07.01.01, vs-data#381), and Core CP goes to both players in the Command phase of each player's turn (vs-data#380).
+test("the MFM 1.7 Strategic Commander and Gain Core CP summaries link the rules they lean on", () => {
+  const linked = (file: string) =>
+    [...mfm17Record(file).data.summary.matchAll(/\(vsdata:([a-z-]+)\/([^)]+)\)/g)].map(([, kind, id]) => `${kind}:${id}`);
+  assert.deepEqual(linked("ability.shared.strategic-commander.json"), ["core-rule:cp-generated-by-a-warlord"]);
+  // A core rule's facts hold only `detail`, so an ability alone names the rule in its `references` block too.
+  assert.deepEqual(mfm17Record("ability.shared.strategic-commander.json").data.facts.fields.references, [
+    { kind: "core-rule", id: "cp-generated-by-a-warlord" },
+  ]);
+  assert.deepEqual(linked("core-rule.gain-core-cp.json"), ["core-rule:command-phase"]);
+  assert.match(mfm17Record("core-rule.gain-core-cp.json").data.summary, /^In \[each player's Command phase\]\(vsdata:core-rule\/command-phase\), both players gain 1CP\.$/);
+});
+
+// Praetorium lists the rules a datasheet's texts name from each record's `references` block alone, so a rule a summary
+// links, or the MOBILE keyword a summary gives, drops off the datasheet when the block leaves it out (vs-data#417).
+// Core rules and FAQs take no block, as their facts hold only `detail`.
+// Abilities that give Stealth or Fights First in their own words, which link neither rule.
+const UNLINKED: Record<string, string[]> = {
+  "aeldari-2.craftworld-warleader.cameleoline-cloak": ["core-ability/stealth"],
+  "genestealer-cults.cult-guerrilla.dirtcycle": ["core-ability/stealth"],
+  "orks.upstart-gretchin.skulkin-grot": ["core-ability/stealth"],
+  "space-marines.champion-of-the-chapter.mk-x-phobos-armour": ["core-ability/stealth"],
+  "tau-empire.battlesuit-veteran.broadside-battlesuit": ["core-ability/stealth"],
+  "tyranids.node-organism.vanguard-beast": ["core-ability/stealth", "core-ability/fights-first"],
+  "space-marines.judiciar-xacharus.tempormortis": ["core-ability/fights-first"],
+};
+const parsed = (summary: string) => {
+  const result = parseSummary(summary);
+  if (!result.ok) assert.fail(`summary ${result.error}: ${summary}`);
+  return result.blocks;
+};
+
+test("every MFM 1.7 ability record's references name each rule its summary links, and MOBILE, Stealth or Fights First where it gives them", () => {
+  const dir = join(data, "mfm-1-7/rule-summaries/records/rules-reference");
+  const missing = readdirSync(dir)
+    .map((file) => json(join(dir, file)))
+    .filter((r) => r.kind === "ability" || r.kind === "core-ability" || r.kind === "weapon-ability")
+    .flatMap((r) => {
+      const fields = r.data.facts?.fields ?? {};
+      const texts = [r.data.summary, ...Object.values(fields.combat?.optionSummaries ?? {})] as string[];
+      const named = new Set(texts.flatMap((text) => links(parsed(text)).map((ref) => `${ref.kind}/${ref.id}`)));
+      if (r.data.summary.includes("**MOBILE**")) named.add("core-keyword/mobile");
+      for (const rule of UNLINKED[r.id] ?? []) named.add(rule);
+      named.delete(`${r.kind}/${r.id}`);
+      const referenced = new Set((fields.references ?? []).map((ref: any) => `${ref.kind}/${ref.id}`));
+      return [...named].filter((link) => !referenced.has(link)).map((link) => `${r.kind}:${r.id} -> ${link}`);
+    });
+  assert.deepEqual(missing, []);
+});
+
+// A Crucible datasheet that prints a rule another datasheet's record already holds joins that record by a `unit`
+// reference, as the Dreadknight Champion's Surge of Wrath does, so the Crucible unit's sheet shows it (vs-data#231).
+test("the MFM 1.7 Crucible datasheets' shared abilities reference the Crucible units that print them", () => {
+  const entries = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries;
+  const units = (id: string) =>
+    entries.find((e: any) => e.kind === "ability" && e.id === id).references.filter((r: any) => r.kind === "unit").map((r: any) => r.id);
+  const crucible: [string, string][] = [
+    ["thousand-sons.tzaangor-shaman.bestial-prophet", "thousand-sons.brayherd-shaman"],
+    ["grey-knights.grand-master-in-nemesis-dreadknight.surge-of-wrath", "grey-knights.dreadknight-champion"],
+    ["drukhari.haemonculus.pain-adept", "drukhari.flesh-crafter"],
+    ["death-guard.lord-of-poxes.gift-of-poxes", "death-guard.plague-lord"],
+    ["tau-empire.cadre-fireblade.volley-fire", "tau-empire.shasnel"],
+  ];
+  assert.deepEqual(
+    crucible.filter(([ability, unit]) => !units(ability).includes(unit)).map(([ability, unit]) => `${ability} -> ${unit}`),
+    [],
+  );
 });
