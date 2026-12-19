@@ -420,6 +420,11 @@ test("a gap names an entry only of conditional, and one the record has", () => {
   assert.deepEqual(found, [`attachment:${KINDLER} has a conditional gap for entry 1, which it does not have`, `attachment:${KINDLER} has a leads gap for an entry, which only a conditional gap names`]);
 });
 
+test("only an unrepresentable gap records what the source prints", () => {
+  const printed = (reason: string) => errors((_, recs) => (record(recs, "unit-profile", `${WARDENS}.warden`).data.gaps = [{ field: "invulnerableSave", reason, printed: "4+*" }]));
+  assert.deepEqual([printed("unrepresentable"), printed("no-source")], [[], [`unit-profile:${WARDENS}.warden has a printed value on a no-source gap, which only an unrepresentable gap records`]]);
+});
+
 const STAFF = "synthetic.ember-staff";
 
 test("a conditional entry may need the joining unit to carry some wargear", () => {
