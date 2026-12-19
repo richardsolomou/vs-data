@@ -358,8 +358,10 @@ const namedProfiles = (kind: DefinitionKind, data: unknown): string[] => (kind =
  * Validates the records of a rules version against its identity release. A record's data may only name
  * entries its identity entry references, so release coverage and dependency reports see every join.
  * Records carrying `formatVersion: 2` in their data are version 2; all records of one call share a version.
+ * `combatPatrol` holds the IDs of the Combat Patrol Detachments, which the Combat Patrol mission pack's primaries name
+ * and no army construction offers.
  */
-export function validateDefinitions(identityValue: unknown, records: CatalogueRecord[]): DefinitionsValidation {
+export function validateDefinitions(identityValue: unknown, records: CatalogueRecord[], { combatPatrol = new Set<string>() }: { combatPatrol?: ReadonlySet<string> } = {}): DefinitionsValidation {
   const identityResult = validateRelease(identityValue);
   if (!identityResult.ok) return { ok: false, errors: identityResult.errors.map((e) => `identity ${e}`) };
   const identity = identityResult.release;
@@ -650,11 +652,12 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
 
   if (errors.length > 0) return { ok: false, errors };
   const definitions: Definitions = { identity, formatVersion, get, all, modelsOf, optionsOf };
-  // A unit's first fielding must be one checkRoster accepts; roster-wide limits are not the unit's to meet.
+  // A unit's first fielding must be one checkRoster accepts under its faction's first Detachment army construction
+  // offers; roster-wide limits are not the unit's to meet.
   for (const unit of all("unit")) {
     const { defaults, defaultModels } = unit.data;
     if (!defaults && !defaultModels) continue;
-    const detachment = all("detachment").find((d) => d.data.faction === unit.data.faction)?.id ?? "";
+    const detachment = all("detachment").find((d) => d.data.faction === unit.data.faction && !combatPatrol.has(d.id))?.id ?? "";
     const roster = { faction: unit.data.faction, detachment, units: [{ unit: unit.id, ...(defaultModels ? { models: defaultModels } : {}), ...(defaults ? { options: defaults } : {}) }] };
     for (const problem of checkRoster(definitions, roster)) {
       if (problem.unit === 0 && !ROSTER_WIDE.has(problem.code)) errors.push(`unit:${unit.id} defaults are not a legal fielding: ${problem.message}`);

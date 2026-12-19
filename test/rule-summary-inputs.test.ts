@@ -173,9 +173,11 @@ for (const version of versions) {
     const identity = json(join(summaries, "identity.json"));
     const profiles = all.filter((r) => (PROFILE_KINDS as string[]).includes(r.kind));
     const definitions = all.filter((r) => (DEFINITION_KINDS as string[]).includes(r.kind));
+    const primaries = (all.find((r) => r.kind === "mission-pack" && r.id === "combat-patrol")?.data as any)?.primaries ?? [];
+    const combatPatrol = new Set<string>(primaries.flatMap((p: { detachment?: string }) => (p.detachment ? [p.detachment] : [])));
     const results = [
       ...(profiles.length ? [validateProfiles(identity, profiles)] : []),
-      ...(definitions.length ? [validateDefinitions(identity, definitions)] : []),
+      ...(definitions.length ? [validateDefinitions(identity, definitions, { combatPatrol })] : []),
       ...all.filter((r) => r.kind === "points-snapshot").map((r) => validateSnapshot(r.data)),
     ];
     for (const result of results) if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
