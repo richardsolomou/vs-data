@@ -659,6 +659,36 @@ test("a Stratagem's Battle-shock entry gives its own trigger where the Stratagem
   }
 });
 
+test("a Stratagem's Battle-shock test can go to the unit its When names, apart from its target", () => {
+  assert.deepEqual(stratagemShock((f) => (f.battleShock.tests[0]!.to = "triggering")), []);
+});
+
+test("a Battle-shock test for the unit a When names needs a Stratagem whose When names one", () => {
+  for (const change of [
+    (f: { stratagem?: { when: Record<string, unknown> } }) => delete f.stratagem!.when.after,
+    (f: { stratagem?: { when: Record<string, unknown> } }) => (f.stratagem!.when.after = { unresolved: "event not typed" }),
+    (f: { stratagem?: { when: Record<string, unknown> } }) => delete f.stratagem,
+  ]) {
+    const found = stratagemShock((f) => (change(f), (f.battleShock.tests[0]!.to = "triggering")));
+    assert.ok(found.length > 0, String(change));
+  }
+  const untyped = stratagemShock((f) => (delete f.stratagem!.when.after, (f.battleShock.tests[0]!.to = "triggering")));
+  assert.ok(untyped.includes(`ability:${VOLLEY} facts/stratagem/when must have required property 'after'`), untyped.join("\n"));
+  for (const ruleType of ["unit-ability", "enhancement"]) {
+    const found = errors((_, recs) =>
+      Object.assign(data(recs, "ability", OATH.id), { ruleType, facts: { format: "vs-data-facts", version: "1", fields: { battleShock: { tests: [{ to: "triggering" }] } } } }),
+    );
+    assert.ok(found.includes(`ability:${OATH.id} facts/battleShock/tests/0 must match a schema in anyOf`), found.join("\n"));
+  }
+});
+
+test("a Battle-shock test for the unit a When names takes no trigger, range or pick of its own", () => {
+  for (const own of [{ after: "fighting" }, { battleShockStep: "own" }, { withinInches: 6 }, { select: "one" }]) {
+    const found = stratagemShock((f) => Object.assign(f.battleShock.tests[0]!, { to: "triggering", ...own }));
+    assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/tests/0 must NOT be valid`), `${JSON.stringify(own)}\n${found.join("\n")}`);
+  }
+});
+
 test("a Stratagem's Battle-shock entry has at most one trigger", () => {
   const found = stratagemShock((f) => Object.assign(f.battleShock.tests[0]!, { after: "fighting", battleShockStep: "own" }));
   assert.ok(found.includes(`ability:${VOLLEY} facts/battleShock/tests/0 must match exactly one schema in oneOf`), found.join("\n"));
@@ -1609,6 +1639,23 @@ test("an extra move after an enemy move says how close that enemy ended", () => 
 
 test("moving over something names what it moves over", () => {
   assert.ok(moving([{ kind: "move-over", to: "unit" }]).includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`));
+});
+
+test("moving over something can name every model and terrain of any height", () => {
+  assert.deepEqual(moving([{ kind: "move-over", to: "unit", anyModel: true, anyTerrain: true }]), []);
+  assert.deepEqual(moving([{ kind: "move-over", to: "unit", anyModel: true, terrainUpToInches: 4 }]), []);
+  assert.deepEqual(moving([{ kind: "move-over", to: "unit", excludedModels: ["TITANIC"], anyTerrain: true }]), []);
+});
+
+test("moving over every model or terrain of any height names no models or height beside it", () => {
+  for (const entry of [
+    { anyModel: true, models: ["INFANTRY"] },
+    { anyModel: true, excludedModels: ["TITANIC"] },
+    { anyTerrain: true, terrainUpToInches: 4 },
+  ]) {
+    const found = moving([{ kind: "move-over", to: "unit", ...entry }]);
+    assert.ok(found.includes(`ability:${OATH.id} facts/movement/0 must match exactly one schema in oneOf`), JSON.stringify(entry));
+  }
 });
 
 test("a transport entry names the moves after which units can disembark", () => {
