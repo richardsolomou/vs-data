@@ -4,7 +4,7 @@ import type { Cost, PointsSnapshot, Unit } from "./snapshot.ts";
 /** `copy` is which copy of the unit this is in the army, counting from 1. */
 export type PointsRef =
   | { kind: "unit"; faction: string; unit: string; models: number; copy?: number; composition?: string; mix?: Record<string, number> }
-  | { kind: "wargear"; faction: string; unit: string; item: string }
+  | { kind: "wargear"; faction: string; unit: string; item: string; option?: string }
   | { kind: "detachment"; faction: string; detachment: string }
   | { kind: "enhancement"; faction: string; detachment: string; enhancement: string };
 
@@ -40,8 +40,10 @@ export function lookupPoints(snapshot: PointsSnapshot, ref: PointsRef): PointsLo
   const unit = faction.units.find((u) => u.id === ref.unit);
   if (!unit) return miss("unknown-unit");
   if (ref.kind === "wargear") {
-    const item = unit.wargear?.find((w) => w.item === ref.item);
-    return item ? value(item.points) : miss("unknown-wargear");
+    const rows = unit.wargear?.filter((w) => w.item === ref.item) ?? [];
+    const row = rows.find((w) => ref.option !== undefined && w.option === ref.option) ?? rows.find((w) => w.option === undefined);
+    // An item priced only in other option rows is free here, as the copies a unit carries by default.
+    return row ? value(row.points) : rows.length ? { ok: true, points: 0 } : miss("unknown-wargear");
   }
   return unitCost(unit, ref.models, ref.copy ?? 1, ref.composition, ref.mix);
 }

@@ -27,7 +27,7 @@ export function rows(snapshot: PointsSnapshot): Row[] {
         const copies = `${t.copies.from}-${t.copies.to ?? ""}`;
         for (const c of t.costs) add(`unit/${f.id}/${u.id}/${copies}/${c.models}${c.composition ? `/${c.composition}` : ""}`, c.points);
       }
-      for (const w of u.wargear ?? []) add(`wargear/${f.id}/${u.id}/${w.item}`, w.points);
+      for (const w of u.wargear ?? []) add(`wargear/${f.id}/${u.id}/${w.item}${w.option ? `/${w.option}` : ""}`, w.points);
     }
   }
   return out;

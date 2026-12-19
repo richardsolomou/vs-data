@@ -136,7 +136,8 @@ const holdsAll = (keywords: string[], wanted: string[]) => wanted.every((k) => k
  * Every reason the roster is not legal under these definitions, in roster order. With a points snapshot, it also
  * checks the roster's points and detachment points against its battle size. A unit costs its size, its enhancement and
  * each priced item it carries (its models' and its own wargear and a taken bundle's contents, less what its selections
- * replace, never below zero); a bundle costs only its contents, and an item the snapshot does not price costs nothing.
+ * replace, never below zero, the copies an option adds at that option row's price); a bundle costs only its contents,
+ * and an item the snapshot does not price costs nothing.
  */
 export function checkRoster(definitions: Definitions, roster: Roster, options: CheckOptions = {}): Problem[] {
   const problems: Problem[] = [];
@@ -421,7 +422,18 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
       price({ kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, mix: Object.fromEntries(counts) }) +
       [...held]
         .filter(([item]) => !definitions.get("wargear", item)?.data.includes)
-        .reduce((sum, [item, n]) => sum + Math.max(n, 0) * price({ kind: "wargear", faction: unit.data.faction, unit: unit.id, item }), 0);
+        .reduce((sum, [item, n]) => {
+          // The copies an option row adds cost that row's price, and the rest the item's price outside any row.
+          const ref = { kind: "wargear", faction: unit.data.faction, unit: unit.id, item } as const;
+          let rest = Math.max(n, 0);
+          let cost = 0;
+          for (const option of definitions.optionsOf(unit.id)) {
+            const added = Math.min(addedBy(definitions, picked, option.id).get(item) ?? 0, rest);
+            cost += added * price({ ...ref, option: option.id });
+            rest -= added;
+          }
+          return sum + cost + rest * price(ref);
+        }, 0);
   });
   // An automatic enhancement some unit has and the roster does not name counts towards the limit as a taken one would.
   for (const e of automatic) {
@@ -474,13 +486,23 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   return problems;
 }
 
+/** Adds `n` of the wargear, and of everything it bundles, to `into`. */
+function carryInto(definitions: Definitions, into: Map<string, number>, id: string, n: number) {
+  into.set(id, (into.get(id) ?? 0) + n);
+  for (const [inner, k] of Object.entries(definitions.get("wargear", id)?.data.includes ?? {})) carryInto(definitions, into, inner, n * k);
+}
+
+/** How many of each wargear the unit's selections of one option add, with bundles expanded. */
+function addedBy(definitions: Definitions, picked: RosterUnit, option: string): Map<string, number> {
+  const added = new Map<string, number>();
+  for (const [id, n] of Object.entries(picked.options?.[option] ?? {})) if (n > 0) carryInto(definitions, added, id, n);
+  return added;
+}
+
 /** How many of each wargear the unit carries: its models' and its own, changed by the options it takes, with bundles expanded. */
 function carried(definitions: Definitions, unit: Definition<"unit">, counts: Map<string, number>, picked: RosterUnit): Map<string, number> {
   const held = new Map<string, number>();
-  const carry = (id: string, n: number) => {
-    held.set(id, (held.get(id) ?? 0) + n);
-    for (const [inner, k] of Object.entries(definitions.get("wargear", id)?.data.includes ?? {})) carry(inner, n * k);
-  };
+  const carry = (id: string, n: number) => carryInto(definitions, held, id, n);
   for (const model of definitions.modelsOf(unit.id)) for (const [id, n] of Object.entries(model.data.wargear)) carry(id, n * (counts.get(model.id) ?? 0));
   for (const [id, n] of Object.entries(unit.data.wargear ?? {})) carry(id, n);
   for (const option of definitions.optionsOf(unit.id)) {

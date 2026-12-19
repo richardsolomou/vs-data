@@ -52,8 +52,9 @@ function structureErrors(snapshot: PointsSnapshot): string[] {
       tierErrors(errors, `${path}/tiers`, unit.tiers);
       const items = new Set<string>();
       unit.wargear?.forEach((w, i) => {
-        if (items.has(w.item)) errors.push(`${path}/wargear/${i}/item repeats "${w.item}"`);
-        items.add(w.item);
+        const key = JSON.stringify([w.item, w.option]);
+        if (items.has(key)) errors.push(w.option === undefined ? `${path}/wargear/${i}/item repeats "${w.item}"` : `${path}/wargear/${i} repeats "${w.item}" for option "${w.option}"`);
+        items.add(key);
       });
     });
   });
