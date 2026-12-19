@@ -9,7 +9,7 @@ import schema from "./profiles.v1.schema.json" with { type: "json" };
  * A field the record leaves out: no official source prints it, its target has no ID, or its value has no form here. On an
  * attachment's `conditional` gap, `entry` is the zero-based index of the entry its missing target belongs to.
  */
-export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepresentable"; entry?: number };
+export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepresentable"; entry?: number; printed?: string };
 /** A roll of this value or more, so `3` means 3+. */
 export type Roll = number;
 /** A fixed amount, or dice such as `D6`, `2D3` or `D6+1`. */
@@ -423,7 +423,8 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
         errors.push(`${at} states ${field} and also a gap for it`);
       }
     }
-    for (const { field, entry } of profile.data.gaps ?? []) {
+    for (const { field, entry, printed, reason } of profile.data.gaps ?? []) {
+      if (printed !== undefined && reason !== "unrepresentable") errors.push(`${at} has a printed value on a ${reason} gap, which only an unrepresentable gap records`);
       if (entry === undefined) continue;
       if (kind !== "attachment" || field !== "conditional") errors.push(`${at} has a ${field} gap for an entry, which only a conditional gap names`);
       else if (entry >= (data.conditional?.length ?? 0)) errors.push(`${at} has a conditional gap for entry ${entry}, which it does not have`);
