@@ -11,7 +11,7 @@ import { KINDS as DEFINITION_KINDS, validateDefinitions } from "../src/roster-de
 import { buildRelease } from "../src/releases/release.ts";
 import type { TerrainRecord } from "../src/terrain/record.ts";
 import { joinBattlefields, verify, verifyDataset, type BattlefieldReferences } from "../src/terrain/verify.ts";
-import { parseSummary, validateSummaries } from "../src/rule-summaries/summaries.ts";
+import { links, parseSummary, validateSummaries } from "../src/rule-summaries/summaries.ts";
 import { commonmark } from "./commonmark.ts";
 
 const data = fileURLToPath(new URL("../data/", import.meta.url));
@@ -222,4 +222,41 @@ test("the MFM 1.7 Strategic Commander and Gain Core CP summaries link the rules 
   ]);
   assert.deepEqual(linked("core-rule.gain-core-cp.json"), ["core-rule:command-phase"]);
   assert.match(mfm17Record("core-rule.gain-core-cp.json").data.summary, /^In \[each player's Command phase\]\(vsdata:core-rule\/command-phase\), both players gain 1CP\.$/);
+});
+
+// Praetorium lists the rules a datasheet's texts name from each record's `references` block alone, so a rule a summary
+// links, or the MOBILE keyword a summary gives, drops off the datasheet when the block leaves it out (vs-data#417).
+// Core rules and FAQs take no block, as their facts hold only `detail`.
+// Abilities that give Stealth or Fights First in their own words, which link neither rule.
+const UNLINKED: Record<string, string[]> = {
+  "aeldari-2.craftworld-warleader.cameleoline-cloak": ["core-ability/stealth"],
+  "genestealer-cults.cult-guerrilla.dirtcycle": ["core-ability/stealth"],
+  "orks.upstart-gretchin.skulkin-grot": ["core-ability/stealth"],
+  "space-marines.champion-of-the-chapter.mk-x-phobos-armour": ["core-ability/stealth"],
+  "tau-empire.battlesuit-veteran.broadside-battlesuit": ["core-ability/stealth"],
+  "tyranids.node-organism.vanguard-beast": ["core-ability/stealth", "core-ability/fights-first"],
+  "space-marines.judiciar-xacharus.tempormortis": ["core-ability/fights-first"],
+};
+const parsed = (summary: string) => {
+  const result = parseSummary(summary);
+  if (!result.ok) assert.fail(`summary ${result.error}: ${summary}`);
+  return result.blocks;
+};
+
+test("every MFM 1.7 ability record's references name each rule its summary links, and MOBILE, Stealth or Fights First where it gives them", () => {
+  const dir = join(data, "mfm-1-7/rule-summaries/records/rules-reference");
+  const missing = readdirSync(dir)
+    .map((file) => json(join(dir, file)))
+    .filter((r) => r.kind === "ability" || r.kind === "core-ability" || r.kind === "weapon-ability")
+    .flatMap((r) => {
+      const fields = r.data.facts?.fields ?? {};
+      const texts = [r.data.summary, ...Object.values(fields.combat?.optionSummaries ?? {})] as string[];
+      const named = new Set(texts.flatMap((text) => links(parsed(text)).map((ref) => `${ref.kind}/${ref.id}`)));
+      if (r.data.summary.includes("**MOBILE**")) named.add("core-keyword/mobile");
+      for (const rule of UNLINKED[r.id] ?? []) named.add(rule);
+      named.delete(`${r.kind}/${r.id}`);
+      const referenced = new Set((fields.references ?? []).map((ref: any) => `${ref.kind}/${ref.id}`));
+      return [...named].filter((link) => !referenced.has(link)).map((link) => `${r.kind}:${r.id} -> ${link}`);
+    });
+  assert.deepEqual(missing, []);
 });
