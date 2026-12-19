@@ -22,6 +22,54 @@
         "page": "16",
         "url": "https://assets.warhammer-community.com/eng_14-10_wh40k_-faction_pack_imperial_agents-5bv5lemlti-phvkqckp17.pdf#page=16"
       }
-    ]
+    ],
+    "facts": {
+      "format": "vs-data-facts",
+      "version": "1",
+      "fields": {
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Infiltrators",
+              "core": {
+                "ability": "infiltrators"
+              },
+              "to": "unit",
+              "named": true,
+              "whileAttached": true,
+              "conditional": true,
+              "record": "core.infiltrators"
+            }
+          ]
+        },
+        "detail": {
+          "trigger": {
+            "event": "declare-battle-formations"
+          },
+          "condition": "army-has-one-or-more-sources-and-source-will-lead-selected-unit",
+          "limit": {
+            "period": "declare-battle-formations",
+            "scope": "army",
+            "count": 1
+          },
+          "activationOptional": true,
+          "effect": {
+            "label": "Infiltrators",
+            "recipient": "models-in-selected-unit",
+            "kind": "grant-ability"
+          }
+        },
+        "references": [
+          {
+            "kind": "core-ability",
+            "id": "infiltrators"
+          },
+          {
+            "kind": "core-rule",
+            "id": "chapter-approved.declare-battle-formations"
+          }
+        ]
+      }
+    }
   }
 }
