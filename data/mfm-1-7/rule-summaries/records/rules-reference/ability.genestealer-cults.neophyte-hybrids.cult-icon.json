@@ -85,6 +85,42 @@
             "army.many.unknown": 0
           }
         },
+        "restores": {
+          "entries": [
+            {
+              "kind": "return",
+              "when": {
+                "phase": "command",
+                "turn": "own"
+              },
+              "to": "unit",
+              "models": 3,
+              "upTo": true,
+              "excludedModelKeywords": [
+                "CHARACTER"
+              ],
+              "instead": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "on-objective"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "You control that objective marker"
+                    }
+                  ],
+                  "models": {
+                    "dice": 1,
+                    "sides": 3,
+                    "bonus": 3
+                  },
+                  "upTo": true
+                }
+              ]
+            }
+          ]
+        },
         "references": [
           {
             "kind": "core-rule",
