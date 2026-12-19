@@ -13,8 +13,12 @@ export type Cost = { models: number; composition?: string; mix?: Record<string, 
 /** The price of the `from`th to `to`th copy of a unit in one army; no `to` means every later copy. */
 export type Tier = { copies: { from: number; to?: number }; costs: Cost[] };
 
-/** A wargear price is per item taken, on top of the unit's cost. */
-export type Wargear = { item: string; points: OrUnresolved<number> };
+/**
+ * A wargear price is per item taken, on top of the unit's cost. One with an `option` charges only the copies that option
+ * row adds; one without charges every copy no such row prices, and an item priced only in option rows costs nothing
+ * elsewhere, as a unit's default copies.
+ */
+export type Wargear = { item: string; option?: string; points: OrUnresolved<number> };
 
 export type Unit = { id: string; name: string; group?: string; legends?: true; tiers: Tier[]; wargear?: Wargear[] };
 export type Enhancement = { id: string; name: string; upgrade?: true; points: OrUnresolved<number> };

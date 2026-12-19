@@ -143,6 +143,52 @@ test("wargear is priced per item", () => {
   assert.deepEqual(lookupPoints(current, ref), { ok: true, points: 10 });
 });
 
+// The Ashen Herald's Ember Lance, priced only where its "extra-lance" option row adds one.
+const scopedLance = (rows: { option?: string; points: number }[]): PointsSnapshot => {
+  const scoped = structuredClone(current);
+  scoped.factions[0]!.units.find((u) => u.id === "ashen-herald")!.wargear = rows.map((row) => ({ item: "Ember Lance", ...row }));
+  const result = validateSnapshot(scoped);
+  if (!result.ok) assert.fail(result.errors.join("\n"));
+  return result.snapshot;
+};
+const lance = (option?: string): PointsRef => ({ kind: "wargear", faction: "ashen-choir", unit: "ashen-herald", item: "Ember Lance", ...(option ? { option } : {}) });
+
+test("a wargear price scoped to an option row charges only the copies that option adds", () => {
+  const snapshot = scopedLance([{ option: "extra-lance", points: 10 }]);
+  assert.deepEqual([lance("extra-lance"), lance(), lance("swap-lance")].map((ref) => lookupPoints(snapshot, ref)), [
+    { ok: true, points: 10 },
+    { ok: true, points: 0 },
+    { ok: true, points: 0 },
+  ]);
+});
+
+test("an item's unscoped price charges every copy no scoped row prices", () => {
+  const snapshot = scopedLance([{ option: "extra-lance", points: 10 }, { points: 5 }]);
+  assert.deepEqual([lance("extra-lance"), lance(), lance("swap-lance")].map((ref) => lookupPoints(snapshot, ref)), [
+    { ok: true, points: 10 },
+    { ok: true, points: 5 },
+    { ok: true, points: 5 },
+  ]);
+});
+
+test("one item priced twice for one option row fails validation", () => {
+  const scoped = structuredClone(current);
+  scoped.factions[0]!.units.find((u) => u.id === "ashen-herald")!.wargear = [
+    { item: "Ember Lance", option: "extra-lance", points: 10 },
+    { item: "Ember Lance", option: "extra-lance", points: 15 },
+  ];
+  const result = validateSnapshot(scoped);
+  assert.ok(!result.ok && result.errors.includes(`/factions/0/units/3/wargear/1 repeats "Ember Lance" for option "extra-lance"`), JSON.stringify(result));
+});
+
+test("comparing updates tells an item's option rows apart", () => {
+  const before = scopedLance([{ points: 10 }]);
+  const after = scopedLance([{ option: "extra-lance", points: 10 }]);
+  const comparison = compareSnapshots(after, before);
+  assert.deepEqual(comparison.missing, ["wargear/ashen-choir/ashen-herald/Ember Lance"]);
+  assert.deepEqual(comparison.extra, ["wargear/ashen-choir/ashen-herald/Ember Lance/extra-lance"]);
+});
+
 test("a retired update still recovers its own points", () => {
   assert.deepEqual(pointsAt([current, retired], "synthetic-1-0", unit("cinder-wardens", 5, { copy: 3 })), { ok: true, points: 75 });
 });
