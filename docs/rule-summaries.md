@@ -23,7 +23,7 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 
 - `phases` are `command`, `movement`, `shooting`, `charge`, `fight` and `end-of-turn`, the end of a turn after its Fight phase. A Stratagem usable in any phase lists all six, so it differs from one that names the five phases.
 - Where the phases' turns differ, such as your opponent's Shooting phase or either player's Fight phase, `windows` gives each phase its `turn`, as `[{ phase, turn }]` in the order of `phases`, and `turn` is `any`.
-- `type` is left out where the official source gives the Stratagem none; it is never inferred.
+- `type` is left out where the official source gives the Stratagem none; it is never inferred. It is the label the Stratagem's card prints, Battle Tactic, Strategic Ploy, Epic Deed or Wargear. The Core Rules define none of these labels, and no rule in VS Data names one, so a type has no rule to cite and no summary links one.
 
 A Stratagem's `parts` are its `when`, `target`, `effect` and optional `restrictions`, the four parts the official app gives it, each [summary text](#summary-text) that opens with a paragraph. Its `summary` is then `stratagemSummary(parts)`: the parts in that order, separated by a blank line, each opening with its bold label, such as `**When:**`. Show the parts where an app lays them out, or the summary as one block.
 
