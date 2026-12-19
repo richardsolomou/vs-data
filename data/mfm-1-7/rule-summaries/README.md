@@ -537,7 +537,7 @@ Each row of the Base Size Guide in force that sizes no stat line of this release
 - `ability` `chaos-space-marines.chaos-lord.lord-of-chaos`, replaced by `chaos-space-marines.chaos-lord.tactical-leader`
 - `ability` `chaos-space-marines.chaos-lord-in-terminator-armour.lord-of-chaos`, replaced by `chaos-space-marines.chaos-lord-in-terminator-armour.tactical-leader`
 - `ability` `chaos-space-marines.chaos-lord-with-jump-pack.lord-of-chaos`, replaced by `chaos-space-marines.chaos-lord-with-jump-pack.tactical-leader`
-- `ability` `chaos-daemons.kairos-fateweaver.one-head-looks-forward`, replaced by `chaos-daemons.kairos-fateweaver.tactical-leader`
+- `ability` `chaos-daemons.kairos-fateweaver.one-head-looks-forward`, replaced by `chaos-daemons.kairos-fateweaver.tactical-leader`, `thousand-sons.kairos-fateweaver.one-head-looks-forward`
 - `ability` `death-guard.daemon-prince-of-nurgle.fevered-strategist`, replaced by `death-guard.daemon-prince-of-nurgle.tactical-leader`
 - `ability` `drukhari.tools-of-torment.salting-the-wound`, replaced by `drukhari.tools-of-torment.sacrificial-sloughskin`
 - `ability` `drukhari.exhibition-of-slaughter.acrobatic-display`, replaced by `drukhari.exhibition-of-slaughter.archdisruptor-darts`
