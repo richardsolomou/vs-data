@@ -156,6 +156,18 @@ for (const version of versions) {
     for (const pack of all.filter((r) => r.kind === "mission-pack")) assert.deepEqual(joinBattlefields(pack.data as BattlefieldReferences, verified).errors, []);
   });
 
+  // A Combat Patrol primary names its Detachment by ID, and a reader takes the Detachment's name and faction from its
+  // record, so a primary without one shows no name (vs-data#428). Earlier rules versions predate these records.
+  if (version === "mfm-1-7")
+    test(`every ${version} Combat Patrol primary names a Detachment with a record`, () => {
+      const all = records();
+      const detachments = new Set(all.filter((r) => r.kind === "detachment").map((r) => r.id));
+      const primaries = (all.find((r) => r.kind === "mission-pack" && r.id === "combat-patrol")?.data as any).primaries;
+      const named = primaries.map((p: { detachment?: string }) => p.detachment);
+      assert.ok(named.length > 0 && named.every(Boolean));
+      assert.deepEqual(named.filter((id: string) => !detachments.has(id)), []);
+    });
+
   test(`every ${version} datasheet profile, roster definition and points snapshot validates`, () => {
     const all = records();
     const identity = json(join(summaries, "identity.json"));
