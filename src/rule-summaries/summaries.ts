@@ -119,6 +119,15 @@ function optionsOf(combat: CombatFacts): Set<string> {
   return new Set(choices.flatMap((c) => (c.option ? [c.option] : [])));
 }
 
+/** The wargear IDs every `carries` condition in a record's facts names, wherever the condition stands. */
+function carriedWargear(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(carriedWargear);
+  if (!value || typeof value !== "object") return [];
+  const node = value as { kind?: unknown; wargear?: unknown };
+  const own = node.kind === "carries" && Array.isArray(node.wargear) ? (node.wargear as string[]) : [];
+  return [...own, ...Object.values(node).flatMap(carriedWargear)];
+}
+
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {
   const errors: string[] = [];
@@ -432,6 +441,14 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           if (!target || target.retired) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)}, which is not current in the identity release`);
           else if (key(h.activation) !== at && !entry.references?.some((r) => key(r) === key(h.activation!))) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)} but its identity entry does not reference it`);
         });
+        // The wargear a `carries` condition names is current wargear the record references, so a reader can settle it
+        // from a unit's loadout by ID.
+        for (const id of carriedWargear(facts.fields)) {
+          const ref = `wargear:${id}`;
+          const target = entries.get(ref);
+          if (!target || target.retired) errors.push(`${at} facts carry ${ref}, which is not current in the identity release`);
+          else if (!entry.references?.some((r) => key(r) === ref)) errors.push(`${at} facts carry ${ref} but its identity entry does not reference it`);
+        }
         // Rules the facts name are references of the record, as its summary links are.
         for (const ref of (facts.fields.references as Ref[] | undefined) ?? []) {
           const target = entries.get(key(ref));
