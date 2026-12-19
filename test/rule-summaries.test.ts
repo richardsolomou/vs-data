@@ -435,6 +435,35 @@ test("an activated choice can last one phase, and phase is the only duration it 
   assert.notDeepEqual(lasting({ kind: "leading", lasts: "phase" }), []);
 });
 
+const SPEAR = "synthetic.ember-host.cinder-spear";
+const carrying = (wargear: string[], change: (identity: Release) => void = () => {}) => {
+  const facts = structuredClone(EFFECTS);
+  facts.fields.combat.readings[0].choices![0].conditions = [{ kind: "carries", wargear } as { kind: string }];
+  return errors((id, recs) => {
+    id.entries.push({ kind: "wargear", id: SPEAR, name: "Cinder spear" } as (typeof id.entries)[number]);
+    change(id);
+    data(recs, "ability", OATH.id).facts = facts;
+  });
+};
+const referencingSpear = (id: Release) => {
+  const oath = id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!;
+  oath.references = [...(oath.references ?? []), { kind: "wargear", id: SPEAR }];
+};
+
+test("a choice can hold while the model carries wargear the record references", () => {
+  assert.deepEqual(carrying([SPEAR], referencingSpear), []);
+});
+
+test("a carries condition names at least one piece of wargear, each once", () => {
+  assert.ok(carrying([], referencingSpear).some((e) => e.endsWith("/conditions/0/wargear must NOT have fewer than 1 items")));
+  assert.ok(carrying([SPEAR, SPEAR], referencingSpear).some((e) => e.endsWith("/conditions/0/wargear must NOT have duplicate items (items ## 1 and 0 are identical)")));
+});
+
+test("a carries condition names current wargear its identity entry references", () => {
+  assert.ok(carrying([SPEAR]).includes(`ability:${OATH.id} facts carry wargear:${SPEAR} but its identity entry does not reference it`));
+  assert.ok(carrying(["synthetic.ember-host.lost-spear"]).includes(`ability:${OATH.id} facts carry wargear:synthetic.ember-host.lost-spear, which is not current in the identity release`));
+});
+
 const withCpGain = (cpGain: unknown) =>
   errors((_, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { cpGain } }));
 
