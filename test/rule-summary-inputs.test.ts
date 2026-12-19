@@ -87,12 +87,12 @@ for (const version of versions) {
     test(`${version} grants the unit's make-up settles are not conditional`, () => {
       const grantOf = (id: string) =>
         (summaryRecords().find((r) => r.id === id)?.data as { facts?: { fields?: { grants?: any } } }).facts?.fields?.grants?.abilities;
-      for (const id of [
-        "astra-militarum.nork-deddog.ogryn-bodyguard",
-        "astra-militarum.ogryn-bodyguard.ogryn-bodyguard",
-        "chaos-space-marines.traitor-enforcer.mutated-bodyguard",
-      ])
-        assert.equal(grantOf(id)?.[0]?.conditional, undefined, id);
+      const bodyguard = (models: string) => [
+        { ability: "Feel No Pain 4+", core: { ability: "feel-no-pain", threshold: 4 }, to: "models", named: true, models },
+      ];
+      assert.deepEqual(grantOf("astra-militarum.nork-deddog.ogryn-bodyguard"), bodyguard("OFFICER"));
+      assert.deepEqual(grantOf("astra-militarum.ogryn-bodyguard.ogryn-bodyguard"), bodyguard("OFFICER"));
+      assert.deepEqual(grantOf("chaos-space-marines.traitor-enforcer.mutated-bodyguard"), bodyguard("CHARACTER"));
       assert.deepEqual(grantOf("aeldari-2.bonesinger.way-of-the-shaper-psychic"), [
         {
           ability: "Feel No Pain 6+",
