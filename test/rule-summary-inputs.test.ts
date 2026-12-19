@@ -243,3 +243,22 @@ test("every MFM 1.7 ability record's references name each rule its summary links
     });
   assert.deepEqual(missing, []);
 });
+
+// A Crucible datasheet that prints a rule another datasheet's record already holds joins that record by a `unit`
+// reference, as the Dreadknight Champion's Surge of Wrath does, so the Crucible unit's sheet shows it (vs-data#231).
+test("the MFM 1.7 Crucible datasheets' shared abilities reference the Crucible units that print them", () => {
+  const entries = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries;
+  const units = (id: string) =>
+    entries.find((e: any) => e.kind === "ability" && e.id === id).references.filter((r: any) => r.kind === "unit").map((r: any) => r.id);
+  const crucible: [string, string][] = [
+    ["thousand-sons.tzaangor-shaman.bestial-prophet", "thousand-sons.brayherd-shaman"],
+    ["grey-knights.grand-master-in-nemesis-dreadknight.surge-of-wrath", "grey-knights.dreadknight-champion"],
+    ["drukhari.haemonculus.pain-adept", "drukhari.flesh-crafter"],
+    ["death-guard.lord-of-poxes.gift-of-poxes", "death-guard.plague-lord"],
+    ["tau-empire.cadre-fireblade.volley-fire", "tau-empire.shasnel"],
+  ];
+  assert.deepEqual(
+    crucible.filter(([ability, unit]) => !units(ability).includes(unit)).map(([ability, unit]) => `${ability} -> ${unit}`),
+    [],
+  );
+});
