@@ -1184,6 +1184,23 @@ test("a roster pays for priced wargear a chosen bundle holds", () => {
   assert.deepEqual(problems.map((p) => p.code), ["roster-points"]);
 });
 
+// A Colossus that may add a third cinder cannon, which alone costs 800: its two default cannons are free.
+const extraCannon = (taken: number) => {
+  const { identity, records } = input("1.2");
+  records.push({ ...find(records, "roster-option", `${COLOSSUS}.cannons`), id: `${COLOSSUS}.extra-cannon`, data: { formatVersion: 2, unit: COLOSSUS, carrier: `${COLOSSUS}.colossus`, choose: { min: 0, max: 1 }, choices: ["synthetic.cinder-cannon"] } as any });
+  identity.entries.push({ kind: "roster-option", id: `${COLOSSUS}.extra-cannon`, name: "Extra cannon", references: [{ kind: "unit", id: COLOSSUS }, { kind: "model", id: `${COLOSSUS}.colossus` }, { kind: "wargear", id: "synthetic.cinder-cannon" }] });
+  const validated = validateDefinitions(identity, records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const points = wargearPriced("synthetic.cinder-cannon", 800);
+  points.factions.flatMap((f) => f.units).find((u) => u.id === COLOSSUS)!.wargear![0]!.option = `${COLOSSUS}.extra-cannon`;
+  const roster = incursion([{ unit: COLOSSUS, ...(taken ? { options: { [`${COLOSSUS}.extra-cannon`]: { "synthetic.cinder-cannon": taken } } } : {}) }]);
+  return checkRoster(validated.definitions, roster, { points }).map((p) => p.message);
+};
+
+test("a roster pays for wargear priced in an option row only for the copies that row adds", () => {
+  assert.deepEqual([extraCannon(0), extraCannon(1)], [[], ["a roster costs at most 1000 points, costs 1040"]]);
+});
+
 // The Cinder Pack priced at 6 models by its mix: 1100 as 3 hunters and 3 hounds, 120 as 6 hunters.
 const mixedPack = (): PointsSnapshot => {
   const snapshot = structuredClone(points12);
