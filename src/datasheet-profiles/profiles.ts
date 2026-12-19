@@ -145,7 +145,8 @@ export type AttachedMember = string | { unit: string; wargear?: string[] };
 /** A bodyguard unit and the units attached to or joined with it, with its Starting Strength where it matters. */
 export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: AttachedMember[]; supports?: AttachedMember[]; joined?: string[] };
 
-type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number };
+/** `upTo` caps the models matching its selectors that ride in the pool, each still taking its places in the pool. */
+type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number; upTo?: { limit: number; selectors: string[] }[] };
 export type TransportProfileData = {
   unit: string;
   capacity?: {
