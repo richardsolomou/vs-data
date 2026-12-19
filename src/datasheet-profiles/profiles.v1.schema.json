@@ -312,7 +312,14 @@
         "limit": { "$ref": "#/$defs/positive" },
         "count": { "enum": ["models", "units"] },
         "selectors": { "$ref": "#/$defs/selectors" },
-        "maxWounds": { "$ref": "#/$defs/positive" }
+        "maxWounds": { "$ref": "#/$defs/positive" },
+        "upTo": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["limit", "selectors"],
+            "properties": { "limit": { "$ref": "#/$defs/positive" }, "selectors": { "$ref": "#/$defs/selectors" } }
+          }
+        }
       }
     },
     "transport-profile": {
@@ -353,7 +360,7 @@
                 "properties": {
                   "selectors": { "$ref": "#/$defs/selectors" },
                   "moreWoundsThan": { "type": "integer", "minimum": 0 },
-                  "size": { "$ref": "#/$defs/positive" }
+                  "size": { "oneOf": [{ "$ref": "#/$defs/positive" }, { "const": "wounds" }] }
                 }
               }
             }

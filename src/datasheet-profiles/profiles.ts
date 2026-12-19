@@ -145,7 +145,8 @@ export type AttachedMember = string | { unit: string; wargear?: string[] };
 /** A bodyguard unit and the units attached to or joined with it, with its Starting Strength where it matters. */
 export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: AttachedMember[]; supports?: AttachedMember[]; joined?: string[] };
 
-type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number };
+/** `upTo` caps the models matching its selectors that ride in the pool, each still taking its places in the pool. */
+type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number; upTo?: { limit: number; selectors: string[] }[] };
 export type TransportProfileData = {
   unit: string;
   capacity?: {
@@ -153,7 +154,8 @@ export type TransportProfileData = {
     /** A pool that replaces the first load's first pool while the transport carries `wargear`, or its unit includes `model`. */
     whenEquipped?: (({ wargear: string; model?: never } | { model: string; wargear?: never }) & { pool: TransportPool })[];
     excluded?: (({ selectors: string[]; moreWoundsThan?: number } | { selectors?: string[]; moreWoundsThan: number }) & { except?: string[] })[];
-    space?: { selectors?: string[]; moreWoundsThan?: number; size: number }[];
+    /** The places a matching model takes: a number, or `"wounds"` for its Wounds characteristic. */
+    space?: { selectors?: string[]; moreWoundsThan?: number; size: number | "wounds" }[];
   };
   /** How many embarked models can shoot as if on the battlefield. */
   firingDeck?: number;
