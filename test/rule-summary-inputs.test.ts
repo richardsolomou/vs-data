@@ -200,3 +200,26 @@ test("the MFM 1.7 For the Greater Good offers its Guided choices off by default 
     },
   ]);
 });
+
+const mfm17Record = (file: string) => json(join(data, "mfm-1-7/rule-summaries/records/rules-reference", file));
+
+// Forward Observers' re-rolls go to the Guided unit's attacks, which For the Greater Good's third choice carries, never
+// to the Stealth Battlesuits' own attacks. Its `combat` says so, so a reader shows it as no effect on their attacks
+// rather than not calculated (vs-data#408).
+test("the MFM 1.7 Forward Observers takes no part in the Stealth Battlesuits' own attacks", () => {
+  assert.equal(mfm17Record("ability.tau-empire.stealth-battlesuits.forward-observers.json").data.facts.fields.combat, null);
+});
+
+// A standalone summary states the rule it leans on: Strategic Commander gives no CP while the WARLORD is destroyed
+// (07.01.01, vs-data#381), and Core CP goes to both players in the Command phase of each player's turn (vs-data#380).
+test("the MFM 1.7 Strategic Commander and Gain Core CP summaries link the rules they lean on", () => {
+  const linked = (file: string) =>
+    [...mfm17Record(file).data.summary.matchAll(/\(vsdata:([a-z-]+)\/([^)]+)\)/g)].map(([, kind, id]) => `${kind}:${id}`);
+  assert.deepEqual(linked("ability.shared.strategic-commander.json"), ["core-rule:cp-generated-by-a-warlord"]);
+  // A core rule's facts hold only `detail`, so an ability alone names the rule in its `references` block too.
+  assert.deepEqual(mfm17Record("ability.shared.strategic-commander.json").data.facts.fields.references, [
+    { kind: "core-rule", id: "cp-generated-by-a-warlord" },
+  ]);
+  assert.deepEqual(linked("core-rule.gain-core-cp.json"), ["core-rule:command-phase"]);
+  assert.match(mfm17Record("core-rule.gain-core-cp.json").data.summary, /^In \[each player's Command phase\]\(vsdata:core-rule\/command-phase\), both players gain 1CP\.$/);
+});
