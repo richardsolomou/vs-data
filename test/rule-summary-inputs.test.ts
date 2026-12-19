@@ -81,6 +81,30 @@ for (const version of versions) {
       ]);
     });
 
+  // These grants hold by the unit's own make-up, which a roster settles, so `conditional` would hide them from a
+  // reader that honours it (#274). The edit is VS Data's own; this keeps a converted update from marking them again.
+  if (version === "mfm-1-7")
+    test(`${version} grants the unit's make-up settles are not conditional`, () => {
+      const grantOf = (id: string) =>
+        (summaryRecords().find((r) => r.id === id)?.data as { facts?: { fields?: { grants?: any } } }).facts?.fields?.grants?.abilities;
+      for (const id of [
+        "astra-militarum.nork-deddog.ogryn-bodyguard",
+        "astra-militarum.ogryn-bodyguard.ogryn-bodyguard",
+        "chaos-space-marines.traitor-enforcer.mutated-bodyguard",
+      ])
+        assert.equal(grantOf(id)?.[0]?.conditional, undefined, id);
+      assert.deepEqual(grantOf("aeldari-2.bonesinger.way-of-the-shaper-psychic"), [
+        {
+          ability: "Feel No Pain 6+",
+          core: { ability: "feel-no-pain", threshold: 6 },
+          to: "models",
+          named: true,
+          models: "WRAITH CONSTRUCT",
+          whileAttached: true,
+        },
+      ]);
+    });
+
   test(`CommonMark reads every ${version} summary as the strict parser does`, () => {
     const differ = summaryRecords()
       .filter((r) => (r.data as { text?: string }).text !== "none")
