@@ -467,6 +467,11 @@ test("a carries condition names at least one piece of wargear, each once", () =>
 test("a carries condition names current wargear its identity entry references", () => {
   assert.ok(carrying([SPEAR]).includes(`ability:${OATH.id} facts carry wargear:${SPEAR} but its identity entry does not reference it`));
   assert.ok(carrying(["synthetic.ember-host.lost-spear"]).includes(`ability:${OATH.id} facts carry wargear:synthetic.ember-host.lost-spear, which is not current in the identity release`));
+  assert.ok(
+    carrying([SPEAR, "synthetic.ember-host.lost-spear"], referencingSpear).includes(
+      `ability:${OATH.id} facts carry wargear:synthetic.ember-host.lost-spear, which is not current in the identity release`,
+    ),
+  );
 });
 
 test("a carries condition in a shown choice names wargear its identity entry references", () => {
