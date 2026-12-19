@@ -125,7 +125,8 @@ function carriedWargear(value: unknown): string[] {
   if (!value || typeof value !== "object") return [];
   const node = value as { kind?: unknown; wargear?: unknown };
   const own = node.kind === "carries" && Array.isArray(node.wargear) ? (node.wargear as string[]) : [];
-  return [...own, ...Object.values(node).flatMap(carriedWargear)];
+  // `detail` is open vocabulary, so a `carries` object inside it is no typed condition and names no wargear ID.
+  return [...own, ...Object.entries(node).flatMap(([key, child]) => (key === "detail" ? [] : carriedWargear(child)))];
 }
 
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
@@ -443,7 +444,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         });
         // The wargear a `carries` condition names is current wargear the record references, so a reader can settle it
         // from a unit's loadout by ID.
-        for (const id of carriedWargear(facts.fields)) {
+        for (const id of new Set(carriedWargear(facts.fields))) {
           const ref = `wargear:${id}`;
           const target = entries.get(ref);
           if (!target || target.retired) errors.push(`${at} facts carry ${ref}, which is not current in the identity release`);

@@ -436,9 +436,14 @@ test("an activated choice can last one phase, and phase is the only duration it 
 });
 
 const SPEAR = "synthetic.ember-host.cinder-spear";
-const carrying = (wargear: string[], change: (identity: Release) => void = () => {}) => {
-  const facts = structuredClone(EFFECTS);
-  facts.fields.combat.readings[0].choices![0].conditions = [{ kind: "carries", wargear } as { kind: string }];
+type Facts = typeof EFFECTS & { fields: { detail?: unknown } };
+type Place = (facts: Facts, condition: { kind: string }) => void;
+const inFirstChoice: Place = (facts, condition) => {
+  facts.fields.combat.readings[0].choices![0].conditions = [condition];
+};
+const carrying = (wargear: string[], change: (identity: Release) => void = () => {}, place: Place = inFirstChoice) => {
+  const facts: Facts = structuredClone(EFFECTS);
+  place(facts, { kind: "carries", wargear } as { kind: string });
   return errors((id, recs) => {
     id.entries.push({ kind: "wargear", id: SPEAR, name: "Cinder spear" } as (typeof id.entries)[number]);
     change(id);
@@ -462,6 +467,21 @@ test("a carries condition names at least one piece of wargear, each once", () =>
 test("a carries condition names current wargear its identity entry references", () => {
   assert.ok(carrying([SPEAR]).includes(`ability:${OATH.id} facts carry wargear:${SPEAR} but its identity entry does not reference it`));
   assert.ok(carrying(["synthetic.ember-host.lost-spear"]).includes(`ability:${OATH.id} facts carry wargear:synthetic.ember-host.lost-spear, which is not current in the identity release`));
+});
+
+test("a carries condition in a shown choice names wargear its identity entry references", () => {
+  const inShownChoice: Place = (facts, condition) => {
+    facts.fields.combat.readings[1] = {
+      roles: ["attacker"],
+      shown: { choices: [{ conditions: [condition], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] }], default: 0 },
+    } as (typeof facts.fields.combat.readings)[1];
+  };
+  assert.deepEqual(carrying([SPEAR], referencingSpear, inShownChoice), []);
+  assert.ok(carrying([SPEAR], undefined, inShownChoice).includes(`ability:${OATH.id} facts carry wargear:${SPEAR} but its identity entry does not reference it`));
+});
+
+test("a carries object in an open detail block names no wargear ID", () => {
+  assert.deepEqual(carrying(["Cinder spear"], undefined, (facts, condition) => void (facts.fields.detail = { condition })), []);
 });
 
 const withCpGain = (cpGain: unknown) =>
