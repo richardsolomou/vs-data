@@ -341,6 +341,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     const parsed = parseSummary(text);
     if (!parsed.ok) errors.push(`${at} summary ${parsed.error}`);
     linked(at, [...(parsed.ok ? links(parsed.blocks) : []), ...((summary.data as FaqData).amends ?? [])]);
+    // byKey keeps a key's last record, so a pick's target is read only when that record's facts passed.
+    checkedFacts.delete(at);
     if (facts?.format === "vs-data-facts") {
       const check = checkFacts.get(factsShape(summary.kind, summary.data))!;
       if (facts.version !== "1") errors.push(`${at} facts use vs-data-facts version ${facts.version ?? "(none)"}, not 1`);

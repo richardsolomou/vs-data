@@ -1485,7 +1485,12 @@ test("a pick names a rule its record references", () => {
     id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.pop();
   });
   assert.deepEqual(unreferenced, [`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id} but its identity entry does not reference it`]);
-  // The identity release refuses a reference to a retired rule, so a pick of one is refused as a rule outside the release.
+  const retired = picksErrors("unit", (id, recs) => {
+    for (const e of id.entries) e.references = e.references?.filter((r) => r.kind !== PICKED.kind || r.id !== PICKED.id);
+    id.entries.find((e) => e.kind === PICKED.kind && e.id === PICKED.id)!.retired = { replacedBy: [], sources: [{ title: "Synthetic Faction Pack: Version 1.2", page: "5" }] };
+    recs.splice(recs.findIndex((r) => r.kind === PICKED.kind && r.id === PICKED.id), 1);
+  });
+  assert.ok(retired.includes(`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id}, which is not current in the identity release`), retired.join("\n"));
   const absent = picksErrors("unit", (_, recs) => {
     data(recs, OATH.kind, OATH.id).facts!.fields.options = { picks: [{ rule: { kind: "ability", id: "synthetic.core.nowhere" }, to: "unit" }] };
   });
@@ -1507,6 +1512,17 @@ test("a pick names a rule whose combat choices name its options", () => {
     data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: {} } };
   });
   assert.ok(malformed.includes(noOptions) && malformed.some((e) => e.startsWith(`ability:${PICKED.id} facts/combat`)), malformed.join("\n"));
+  // A second record of the target with malformed facts is the one read, so it too is refused, not read.
+  const duplicate = picksErrors("unit", (_, recs) => {
+    const copy = structuredClone(recs.find((r) => r.kind === PICKED.kind && r.id === PICKED.id)!);
+    (copy.data as any).facts = { format: "vs-data-facts", version: "1", fields: { combat: {} } };
+    recs.push(copy);
+  });
+  assert.ok(duplicate.includes(noOptions) && duplicate.includes(`ability:${PICKED.id} has more than one record`), duplicate.join("\n"));
+  const optionless = picksErrors("unit", (_, recs) => {
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: structuredClone(EFFECTS).fields.combat } };
+  });
+  assert.deepEqual(optionless, [noOptions]);
 });
 
 const effect = (fields: Record<string, unknown>) => {
