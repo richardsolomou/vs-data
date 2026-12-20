@@ -1461,6 +1461,70 @@ test("an allowance for a kind of option names exactly one way it widens it", () 
   );
 });
 
+const PICKED = { kind: "ability", id: "synthetic.core.flare-up" };
+// Smouldering Oath gives a unit its own pick of Flare Up's options, which Flare Up's combat choices name.
+function picksErrors(to: string, change: (identity: Release, records: CatalogueRecord[]) => void = () => {}) {
+  return errors((id, recs) => {
+    id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.push(PICKED);
+    const offered = structuredClone(EFFECTS);
+    offered.fields.combat.readings[0]!.choices = ["Blaze", "Smoulder"].map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] }));
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: offered.fields.combat } };
+    data(recs, OATH.kind, OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { options: { picks: [{ rule: PICKED, to }] } } };
+    change(id, recs);
+  });
+}
+
+test("a rule can give its unit, or one friendly unit it selects, a pick of another rule's options", () => {
+  assert.deepEqual(picksErrors("unit"), []);
+  assert.deepEqual(picksErrors("selected-friendly"), []);
+  assert.ok(picksErrors("enemy").includes(`ability:${OATH.id} facts/options/picks/0/to must be equal to one of the allowed values`), picksErrors("enemy").join("\n"));
+});
+
+test("a pick names a rule its record references", () => {
+  const unreferenced = picksErrors("unit", (id) => {
+    id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.pop();
+  });
+  assert.deepEqual(unreferenced, [`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id} but its identity entry does not reference it`]);
+  const retired = picksErrors("unit", (id, recs) => {
+    for (const e of id.entries) e.references = e.references?.filter((r) => r.kind !== PICKED.kind || r.id !== PICKED.id);
+    id.entries.find((e) => e.kind === PICKED.kind && e.id === PICKED.id)!.retired = { replacedBy: [], sources: [{ title: "Synthetic Faction Pack: Version 1.2", page: "5" }] };
+    recs.splice(recs.findIndex((r) => r.kind === PICKED.kind && r.id === PICKED.id), 1);
+  });
+  assert.ok(retired.includes(`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id}, which is not current in the identity release`), retired.join("\n"));
+  const absent = picksErrors("unit", (_, recs) => {
+    data(recs, OATH.kind, OATH.id).facts!.fields.options = { picks: [{ rule: { kind: "ability", id: "synthetic.core.nowhere" }, to: "unit" }] };
+  });
+  assert.deepEqual(absent, [`ability:${OATH.id} facts/options/picks/0/rule names ability:synthetic.core.nowhere, which is not current in the identity release`]);
+});
+
+test("a pick names a rule whose combat choices name its options", () => {
+  const unnamed = picksErrors("unit", (_, recs) => {
+    delete data(recs, PICKED.kind, PICKED.id).facts;
+  });
+  const noOptions = `ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id}, whose combat choices name no options`;
+  assert.deepEqual(unnamed, [noOptions]);
+  const unresolved = picksErrors("unit", (_, recs) => {
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: { unresolved: "Not read yet." } } };
+  });
+  assert.deepEqual(unresolved, [noOptions]);
+  // Facts that fail the schema are reported as such, and the pick that names them is refused, not read.
+  const malformed = picksErrors("unit", (_, recs) => {
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: {} } };
+  });
+  assert.ok(malformed.includes(noOptions) && malformed.some((e) => e.startsWith(`ability:${PICKED.id} facts/combat`)), malformed.join("\n"));
+  // A second record of the target with malformed facts is the one read, so it too is refused, not read.
+  const duplicate = picksErrors("unit", (_, recs) => {
+    const copy = structuredClone(recs.find((r) => r.kind === PICKED.kind && r.id === PICKED.id)!);
+    (copy.data as any).facts = { format: "vs-data-facts", version: "1", fields: { combat: {} } };
+    recs.push(copy);
+  });
+  assert.ok(duplicate.includes(noOptions) && duplicate.includes(`ability:${PICKED.id} has more than one record`), duplicate.join("\n"));
+  const optionless = picksErrors("unit", (_, recs) => {
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: structuredClone(EFFECTS).fields.combat } };
+  });
+  assert.deepEqual(optionless, [noOptions]);
+});
+
 const effect = (fields: Record<string, unknown>) => {
   const changed = structuredClone(EFFECTS);
   Object.assign(changed.fields.combat.readings[0]!.choices![0]!.effects[0] as Record<string, unknown>, fields);
