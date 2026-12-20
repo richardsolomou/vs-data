@@ -1461,6 +1461,39 @@ test("an allowance for a kind of option names exactly one way it widens it", () 
   );
 });
 
+const PICKED = { kind: "ability", id: "synthetic.core.flare-up" };
+// Smouldering Oath gives a unit its own pick of Flare Up's options, which Flare Up's combat choices name.
+function picksErrors(to: string, change: (identity: Release, records: CatalogueRecord[]) => void = () => {}) {
+  return errors((id, recs) => {
+    id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.push(PICKED);
+    const offered = structuredClone(EFFECTS);
+    offered.fields.combat.readings[0]!.choices = ["Blaze", "Smoulder"].map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] }));
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: offered.fields.combat } };
+    data(recs, OATH.kind, OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { options: { picks: [{ rule: PICKED, to }] } } };
+    change(id, recs);
+  });
+}
+
+test("a rule can give its unit, or one friendly unit it selects, a pick of another rule's options", () => {
+  assert.deepEqual(picksErrors("unit"), []);
+  assert.deepEqual(picksErrors("selected-friendly"), []);
+  assert.ok(picksErrors("enemy").includes(`ability:${OATH.id} facts/options/picks/0/to must be equal to one of the allowed values`), picksErrors("enemy").join("\n"));
+});
+
+test("a pick names a rule its record references", () => {
+  const unreferenced = picksErrors("unit", (id) => {
+    id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.pop();
+  });
+  assert.deepEqual(unreferenced, [`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id} but its identity entry does not reference it`]);
+});
+
+test("a pick names a rule whose combat choices name its options", () => {
+  const unnamed = picksErrors("unit", (_, recs) => {
+    delete data(recs, PICKED.kind, PICKED.id).facts;
+  });
+  assert.deepEqual(unnamed, [`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id}, whose combat choices name no options`]);
+});
+
 const effect = (fields: Record<string, unknown>) => {
   const changed = structuredClone(EFFECTS);
   Object.assign(changed.fields.combat.readings[0]!.choices![0]!.effects[0] as Record<string, unknown>, fields);

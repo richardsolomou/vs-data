@@ -255,6 +255,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const byKey = new Map<string, Summary>();
   // Grants naming the record that states their ability, checked once every summary is read.
   const stated: { where: string; ref: string; ability: string }[] = [];
+  // Picks of another rule's options, checked once every summary is read: that rule's combat choices name them.
+  const picked: { where: string; ref: string }[] = [];
   // The Detachment each ability declares: a Detachment's ID need not prefix its records' IDs.
   const detachmentOf = new Map(records.map((r) => [key(r), (r.data as { detachment?: { id?: string } } | null | undefined)?.detachment?.id]));
 
@@ -442,6 +444,15 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           if (!target || target.retired) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)}, which is not current in the identity release`);
           else if (key(h.activation) !== at && !entry.references?.some((r) => key(r) === key(h.activation!))) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)} but its identity entry does not reference it`);
         });
+        // A pick names a rule the record references, so a reader can join it to that rule's options.
+        const options = facts.fields.options as { picks?: { rule: Ref }[] } | { unresolved: string } | undefined;
+        (options && "picks" in options ? (options.picks ?? []) : []).forEach((p, i) => {
+          const where = `${at} facts/options/picks/${i}/rule names ${key(p.rule)}`;
+          const target = entries.get(key(p.rule));
+          if (!target || target.retired) errors.push(`${where}, which is not current in the identity release`);
+          else if (!entry.references?.some((r) => key(r) === key(p.rule))) errors.push(`${where} but its identity entry does not reference it`);
+          else picked.push({ where, ref: key(p.rule) });
+        });
         // The wargear a `carries` condition names is current wargear the record references, so a reader can settle it
         // from a unit's loadout by ID.
         for (const id of new Set(carriedWargear(facts.fields))) {
@@ -482,6 +493,11 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   }
   for (const { where, ref, ability } of stated)
     if (!statedAbilities((byKey.get(ref)?.data as AbilityData | undefined)?.summary).has(bareAbilityName(ability))) errors.push(`${where}, whose summary does not state ${ability}`);
+  for (const { where, ref } of picked) {
+    const facts = (byKey.get(ref)?.data as { facts?: { format?: string; fields?: { combat?: CombatFacts | { unresolved: string } | null } } } | undefined)?.facts;
+    const combat = facts?.format === "vs-data-facts" ? facts.fields?.combat : undefined;
+    if (!combat || "unresolved" in combat || optionsOf(combat).size === 0) errors.push(`${where}, whose combat choices name no options`);
+  }
   if (errors.length > 0) return { ok: false, errors };
   const faqs = [...byKey.values()].filter((s): s is Summary<"faq"> => s.kind === "faq").sort((a, b) => (a.id < b.id ? -1 : 1));
   return {
