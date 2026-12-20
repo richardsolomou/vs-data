@@ -257,6 +257,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const stated: { where: string; ref: string; ability: string }[] = [];
   // Picks of another rule's options, checked once every summary is read: that rule's combat choices name them.
   const picked: { where: string; ref: string }[] = [];
+  // The records whose facts pass their schema, the only ones a pick's target is read from.
+  const checkedFacts = new Set<string>();
   // The Detachment each ability declares: a Detachment's ID need not prefix its records' IDs.
   const detachmentOf = new Map(records.map((r) => [key(r), (r.data as { detachment?: { id?: string } } | null | undefined)?.detachment?.id]));
 
@@ -344,6 +346,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       if (facts.version !== "1") errors.push(`${at} facts use vs-data-facts version ${facts.version ?? "(none)"}, not 1`);
       else if (!check(facts.fields)) errors.push(...(check.errors ?? []).map((e) => `${at} facts${e.instancePath} ${e.message}`));
       else {
+        checkedFacts.add(at);
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
         // A threshold a condition makes better is a lower roll.
@@ -495,7 +498,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     if (!statedAbilities((byKey.get(ref)?.data as AbilityData | undefined)?.summary).has(bareAbilityName(ability))) errors.push(`${where}, whose summary does not state ${ability}`);
   for (const { where, ref } of picked) {
     const facts = (byKey.get(ref)?.data as { facts?: { format?: string; fields?: { combat?: CombatFacts | { unresolved: string } | null } } } | undefined)?.facts;
-    const combat = facts?.format === "vs-data-facts" ? facts.fields?.combat : undefined;
+    const combat = checkedFacts.has(ref) && facts?.format === "vs-data-facts" ? facts.fields?.combat : undefined;
     if (!combat || "unresolved" in combat || optionsOf(combat).size === 0) errors.push(`${where}, whose combat choices name no options`);
   }
   if (errors.length > 0) return { ok: false, errors };

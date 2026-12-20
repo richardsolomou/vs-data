@@ -1485,13 +1485,28 @@ test("a pick names a rule its record references", () => {
     id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.pop();
   });
   assert.deepEqual(unreferenced, [`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id} but its identity entry does not reference it`]);
+  // The identity release refuses a reference to a retired rule, so a pick of one is refused as a rule outside the release.
+  const absent = picksErrors("unit", (_, recs) => {
+    data(recs, OATH.kind, OATH.id).facts!.fields.options = { picks: [{ rule: { kind: "ability", id: "synthetic.core.nowhere" }, to: "unit" }] };
+  });
+  assert.deepEqual(absent, [`ability:${OATH.id} facts/options/picks/0/rule names ability:synthetic.core.nowhere, which is not current in the identity release`]);
 });
 
 test("a pick names a rule whose combat choices name its options", () => {
   const unnamed = picksErrors("unit", (_, recs) => {
     delete data(recs, PICKED.kind, PICKED.id).facts;
   });
-  assert.deepEqual(unnamed, [`ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id}, whose combat choices name no options`]);
+  const noOptions = `ability:${OATH.id} facts/options/picks/0/rule names ability:${PICKED.id}, whose combat choices name no options`;
+  assert.deepEqual(unnamed, [noOptions]);
+  const unresolved = picksErrors("unit", (_, recs) => {
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: { unresolved: "Not read yet." } } };
+  });
+  assert.deepEqual(unresolved, [noOptions]);
+  // Facts that fail the schema are reported as such, and the pick that names them is refused, not read.
+  const malformed = picksErrors("unit", (_, recs) => {
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: {} } };
+  });
+  assert.ok(malformed.includes(noOptions) && malformed.some((e) => e.startsWith(`ability:${PICKED.id} facts/combat`)), malformed.join("\n"));
 });
 
 const effect = (fields: Record<string, unknown>) => {
