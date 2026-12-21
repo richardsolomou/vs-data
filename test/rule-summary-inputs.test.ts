@@ -317,3 +317,38 @@ test("the MFM 1.7 Crucible datasheets' shared abilities reference the Crucible u
     [],
   );
 });
+
+// Build 1008 prints these abilities, word for word as the record's own sheet does, on datasheets the record didn't name,
+// so those sheets showed none of them (vs-data#432). Cabal of Sorcerers and Shadow in the Warp are army rules the sheet
+// names; the two Litanies are the Space Marines Chaplain with Jump Pack's.
+test("the MFM 1.7 shared abilities reference the other datasheets build 1008 prints them on", () => {
+  const entries = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries;
+  const units = (id: string) =>
+    entries.find((e: any) => e.kind === "ability" && e.id === id).references.filter((r: any) => r.kind === "unit").map((r: any) => r.id);
+  const printed: [string, string][] = [
+    ["space-marines.chaplain-with-jump-pack.litany-of-hate", "blood-angels.blood-angels-chaplain-with-jump-pack"],
+    ["space-marines.chaplain-with-jump-pack.exhortation-of-rage", "blood-angels.blood-angels-chaplain-with-jump-pack"],
+    ["thousand-sons.cabal-of-sorcerers", "thousand-sons.rubric-marines"],
+    ["thousand-sons.cabal-of-sorcerers", "thousand-sons.scarab-occult-terminators"],
+    ["tyranids.shadow-in-the-warp", "tyranids.hyperadapted-raveners"],
+  ];
+  assert.deepEqual(
+    printed.filter(([ability, unit]) => !units(ability).includes(unit)).map(([ability, unit]) => `${ability} -> ${unit}`),
+    [],
+  );
+});
+
+// The Thousand Sons Faction Pack's erratum changes the Thousand Sons Kairos Fateweaver's own One Head Looks Back, not the
+// Chaos Daemons one, which has a record of its own (vs-data#432).
+test("the MFM 1.7 Thousand Sons One Head Looks Back erratum amends the Thousand Sons record", () => {
+  const id = "codex-thousand-sons.errata.kairos-fateweaver-one-head-looks-back-ability";
+  const record = json(join(data, `mfm-1-7/rule-summaries/records/rules-reference/faq.${id}.json`));
+  const identity = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries.find((e: any) => e.kind === "faq" && e.id === id);
+  const abilities = (references: any[]) => references.filter((r) => r.kind === "ability").map((r) => r.id);
+  const linked = links(parsed(record.data.summary)).filter((r) => r.kind === "ability").map((r) => r.id);
+  const expected = ["thousand-sons.kairos-fateweaver.one-head-looks-back"];
+  assert.deepEqual(
+    { amends: abilities(record.data.amends), linked, identity: abilities(identity.references) },
+    { amends: expected, linked: expected, identity: expected },
+  );
+});
