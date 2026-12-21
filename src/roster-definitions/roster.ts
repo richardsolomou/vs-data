@@ -527,6 +527,15 @@ export type ImportResult = { ok: true; unit: RosterUnit } | { ok: false; misses:
 // Compared as the localisation resolver compares names, so a list's plain hyphen matches the typographic dash a release prints.
 const same = (a: string, b: string) => normalizeName(a) === normalizeName(b);
 
+const isCount = (n: number) => Number.isSafeInteger(n) && n >= 0;
+
+/**
+ * The count of a choice that two printed spellings name, such as with a plain and a typographic hyphen: their sum, or the
+ * first invalid count as printed, so `checkRoster` still reports it rather than a sum that hides it.
+ */
+const addedCount = (earlier: number | undefined, count: number) =>
+  earlier === undefined ? count : !isCount(earlier) ? earlier : !isCount(count) ? count : earlier + count;
+
 function importedModelCounts(models: Definition<"model">[], printed: PrintedUnit, misses: ImportMiss[]): Record<string, number> {
   if (printed.modelCounts) {
     const counts: Record<string, number> = Object.fromEntries(models.map(({ id }) => [id, 0]));
@@ -571,7 +580,8 @@ export function importUnit(definitions: Definitions, faction: string, printed: P
     const offers = open.flatMap((o) => o.data.choices.filter((id) => same(definitions.get("wargear", id)?.name ?? "", name)).map((id) => ({ o, id })));
     if (offers.length === 1) {
       const [{ o, id }] = offers as [typeof offers[number]];
-      options.set(o.id, { ...options.get(o.id), [id]: count });
+      const chosen = options.get(o.id);
+      options.set(o.id, { ...chosen, [id]: addedCount(chosen?.[id], count) });
     }
     else if (offers.length > 1) misses.push({ code: "ambiguous-wargear", name });
     else if (![...defaults].some((id) => same(definitions.get("wargear", id)?.name ?? "", name))) misses.push({ code: "unknown-wargear", name });
