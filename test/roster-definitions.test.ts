@@ -433,6 +433,15 @@ test("an import reads a printed unit into catalogue IDs", () => {
   assert.deepEqual(read, { ok: true, unit: { unit: WARDENS, models: { [`${WARDENS}.leader`]: 1, [WARDEN]: 9 }, options: { [`${WARDENS}.cannon`]: { "synthetic.cinder-cannon": 1 } } } });
 });
 
+test("an import matches a plain hyphen to the typographic dash a release prints", () => {
+  const { identity, records } = input("1.1");
+  identity.entries.find((entry) => entry.kind === "unit" && entry.id === WARDENS)!.name = "Flame\u2011Warden Squad";
+  const validated = validateDefinitions(identity, records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const read = importUnit(validated.definitions, "synthetic.ember-host", { name: "Flame-Warden Squad", models: 10 });
+  assert.deepEqual(read, { ok: true, unit: { unit: WARDENS, models: { [`${WARDENS}.leader`]: 1, [WARDEN]: 9 } } });
+});
+
 test("a size-specific option bound can close a choice even with eligible carriers", () => {
   const { identity, records } = input("1.1");
   Object.assign(find(records, "roster-option", `${WARDENS}.cannon`).data, { bySize: [{ size: 5, min: 0, max: 0 }] });

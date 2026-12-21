@@ -1,4 +1,5 @@
 import { resolve, type Ref } from "../catalogue-identity/identity.ts";
+import { normalizeName } from "../localisation/normalize.ts";
 import { lookupPoints, type Miss } from "../points/lookup.ts";
 import type { PointsSnapshot } from "../points/snapshot.ts";
 import { armyHolds, armyRequirements, modelBounds, optionRequirements, type Definition, type DefinitionKind, type Definitions, type Per, type UnitData, type When } from "./definitions.ts";
@@ -523,7 +524,8 @@ export type ImportMiss = {
 };
 export type ImportResult = { ok: true; unit: RosterUnit } | { ok: false; misses: ImportMiss[] };
 
-const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+// Compared as the localisation resolver compares names, so a list's plain hyphen matches the typographic dash a release prints.
+const same = (a: string, b: string) => normalizeName(a) === normalizeName(b);
 
 function importedModelCounts(models: Definition<"model">[], printed: PrintedUnit, misses: ImportMiss[]): Record<string, number> {
   if (printed.modelCounts) {
