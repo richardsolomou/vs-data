@@ -129,6 +129,14 @@ function carriedWargear(value: unknown): string[] {
   return [...own, ...Object.entries(node).flatMap(([key, child]) => (key === "detail" ? [] : carriedWargear(child)))];
 }
 
+/** Whether a record's `combat` block gives mortal wounds to the unit its Stratagem's `when.after` names (`to: "triggering"`). */
+function triggeringMortals(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(triggeringMortals);
+  if (!value || typeof value !== "object") return false;
+  const node = value as { mortalWounds?: { to?: unknown } };
+  return node.mortalWounds?.to === "triggering" || Object.values(node).some(triggeringMortals);
+}
+
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {
   const errors: string[] = [];
@@ -466,6 +474,10 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           if (!target || target.retired) errors.push(`${at} facts carry ${ref}, which is not current in the identity release`);
           else if (!entry.references?.some((r) => key(r) === ref)) errors.push(`${at} facts carry ${ref} but its identity entry does not reference it`);
         }
+        // Mortal wounds for the unit a When names need a Stratagem whose When names one, as a triggering Battle-shock test
+        // does; the schema can't reach from a combat effect up to the record's Stratagem.
+        const after = (facts.fields.stratagem as { when?: { after?: unknown } } | undefined)?.when?.after;
+        if (triggeringMortals(facts.fields.combat) && typeof after !== "string") errors.push(`${at} facts give mortal wounds to the unit a When names, but no Stratagem When names one`);
         // Rules the facts name are references of the record, as its summary links are.
         for (const ref of (facts.fields.references as Ref[] | undefined) ?? []) {
           const target = entries.get(key(ref));

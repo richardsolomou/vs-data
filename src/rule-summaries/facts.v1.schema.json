@@ -2551,6 +2551,10 @@
                 "type": "string",
                 "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
               }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 2
             }
           }
         },
@@ -3038,6 +3042,21 @@
             "max": {
               "type": "integer",
               "minimum": 1
+            },
+            "to": {
+              "const": "triggering"
+            }
+          },
+          "if": {
+            "required": [
+              "to"
+            ]
+          },
+          "then": {
+            "properties": {
+              "timing": {
+                "const": "outside-attacks"
+              }
             }
           }
         },
