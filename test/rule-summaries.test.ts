@@ -489,6 +489,13 @@ test("a carries object in an open detail block names no wargear ID", () => {
   assert.deepEqual(carrying(["Cinder spear"], undefined, (facts, condition) => void (facts.fields.detail = { condition })), []);
 });
 
+// Devoted to Pain needs two macro-scalpels on one model (vs-data#331): `count` is how many of each piece, one when left out.
+test("a carries condition can ask for more than one of each piece, and leaves one unsaid", () => {
+  const counted = (count: unknown) => carrying([SPEAR], referencingSpear, (facts) => void (facts.fields.combat.readings[0].choices![0].conditions = [{ kind: "carries", wargear: [SPEAR], count } as { kind: string }]));
+  assert.deepEqual(counted(2), []);
+  for (const count of [1, 0, 1.5]) assert.ok(counted(count).some((e) => e.includes("/conditions/0/count must")), String(count));
+});
+
 const withCpGain = (cpGain: unknown) =>
   errors((_, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { cpGain } }));
 
@@ -734,6 +741,41 @@ test("a Battle-shock test for the unit a When names needs a Stratagem whose When
     );
     assert.ok(found.includes(`ability:${OATH.id} facts/battleShock/tests/0 must match a schema in anyOf`), found.join("\n"));
   }
+});
+
+// Grav-inhibitor Field's charging unit takes a mortal wound for each 6 on a D6 rolled for each of its models (vs-data#383).
+const TRIGGERING_MORTALS = { timing: "outside-attacks", rolls: 1, perModel: true, to: "triggering", outcomes: [{ min: 6, max: 6, damage: { dice: 0, sides: 6, bonus: 1 } }] };
+const stratagemMortals = (change: (fields: { stratagem?: { when: Record<string, unknown> }; combat: typeof EFFECTS.fields.combat }) => void = () => {}) => {
+  const combat = structuredClone(EFFECTS.fields.combat);
+  combat.readings[0]!.choices![0]!.effects = [{ role: "attacker", attacks: ["melee"], mortalWounds: structuredClone(TRIGGERING_MORTALS) } as never];
+  const fields = structuredClone({ ...STRATAGEM.fields, combat });
+  change(fields);
+  return errors((_, recs) => Object.assign(data(recs, "ability", VOLLEY), { facts: { ...STRATAGEM, fields } }));
+};
+const mortalsOf = (fields: { combat: typeof EFFECTS.fields.combat }) =>
+  (fields.combat.readings[0]!.choices![0]!.effects[0] as unknown as { mortalWounds: Record<string, unknown> }).mortalWounds;
+
+test("a Stratagem's mortal wounds can go to the unit its When names, rolled for each of its models", () => {
+  assert.deepEqual(stratagemMortals(), []);
+});
+
+test("mortal wounds for the unit a When names need a Stratagem whose When names one", () => {
+  for (const change of [
+    (f: { stratagem?: { when: Record<string, unknown> } }) => delete f.stratagem!.when.after,
+    (f: { stratagem?: { when: Record<string, unknown> } }) => (f.stratagem!.when.after = { unresolved: "event not typed" }),
+    (f: { stratagem?: { when: Record<string, unknown> } }) => delete f.stratagem,
+  ]) {
+    const found = stratagemMortals(change);
+    assert.ok(found.includes(`ability:${VOLLEY} facts give mortal wounds to the unit a When names, but no Stratagem When names one`), `${String(change)}\n${found.join("\n")}`);
+  }
+});
+
+test("mortal wounds for the unit a When names fall outside the attacks", () => {
+  for (const timing of ["before", "after"]) {
+    const found = stratagemMortals((f) => (mortalsOf(f).timing = timing));
+    assert.ok(found.some((e) => e.endsWith("/mortalWounds/timing must be equal to constant")), `${timing}\n${found.join("\n")}`);
+  }
+  assert.ok(stratagemMortals((f) => (mortalsOf(f).to = "target")).some((e) => e.endsWith("/mortalWounds/to must be equal to constant")));
 });
 
 test("a Battle-shock test for the unit a When names takes no trigger, range or pick of its own", () => {
