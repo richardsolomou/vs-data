@@ -299,6 +299,31 @@ test("every MFM 1.7 ability record's references name each rule its summary links
   assert.deepEqual(missing, []);
 });
 
+// An app reads which units an officer can order, and how many, from `detail.orders`, and finds the Orders rule itself
+// through Voice of Command, so an officer's Orders record without either leaves the officer unable to order (vs-data#440).
+test("every MFM 1.7 Astra Militarum officer's Orders record types its Orders and references Voice of Command", () => {
+  const dir = join(data, "mfm-1-7/rule-summaries/records/rules-reference");
+  const entries = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries;
+  const voiceOfCommand = (references: any[] = []) =>
+    references.some((r) => r.kind === "ability" && r.id === "astra-militarum.voice-of-command");
+  const untyped = readdirSync(dir)
+    .filter((file) => file.startsWith("ability.astra-militarum.") && file.endsWith(".orders.json"))
+    .map((file) => json(join(dir, file)))
+    .flatMap((r) => {
+      const fields = r.data.facts?.fields ?? {};
+      const orders = fields.detail?.orders;
+      const identity = entries.find((e: any) => e.kind === "ability" && e.id === r.id);
+      return [
+        typeof orders?.issuer === "string" && Number.isInteger(orders.maxOrders) && (orders.recipientKeywordsAll ?? orders.recipientKeywordsAny)?.length
+          ? []
+          : [`${r.id}: no typed detail.orders`],
+        voiceOfCommand(fields.references) ? [] : [`${r.id}: facts don't reference Voice of Command`],
+        voiceOfCommand(identity?.references) ? [] : [`${r.id}: identity doesn't reference Voice of Command`],
+      ].flat();
+    });
+  assert.deepEqual(untyped, []);
+});
+
 // A Crucible datasheet that prints a rule another datasheet's record already holds joins that record by a `unit`
 // reference, as the Dreadknight Champion's Surge of Wrath does, so the Crucible unit's sheet shows it (vs-data#231).
 test("the MFM 1.7 Crucible datasheets' shared abilities reference the Crucible units that print them", () => {
@@ -315,5 +340,40 @@ test("the MFM 1.7 Crucible datasheets' shared abilities reference the Crucible u
   assert.deepEqual(
     crucible.filter(([ability, unit]) => !units(ability).includes(unit)).map(([ability, unit]) => `${ability} -> ${unit}`),
     [],
+  );
+});
+
+// Build 1008 prints these abilities, word for word as the record's own sheet does, on datasheets the record didn't name,
+// so those sheets showed none of them (vs-data#432). Cabal of Sorcerers and Shadow in the Warp are army rules the sheet
+// names; the two Litanies are the Space Marines Chaplain with Jump Pack's.
+test("the MFM 1.7 shared abilities reference the other datasheets build 1008 prints them on", () => {
+  const entries = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries;
+  const units = (id: string) =>
+    entries.find((e: any) => e.kind === "ability" && e.id === id).references.filter((r: any) => r.kind === "unit").map((r: any) => r.id);
+  const printed: [string, string][] = [
+    ["space-marines.chaplain-with-jump-pack.litany-of-hate", "blood-angels.blood-angels-chaplain-with-jump-pack"],
+    ["space-marines.chaplain-with-jump-pack.exhortation-of-rage", "blood-angels.blood-angels-chaplain-with-jump-pack"],
+    ["thousand-sons.cabal-of-sorcerers", "thousand-sons.rubric-marines"],
+    ["thousand-sons.cabal-of-sorcerers", "thousand-sons.scarab-occult-terminators"],
+    ["tyranids.shadow-in-the-warp", "tyranids.hyperadapted-raveners"],
+  ];
+  assert.deepEqual(
+    printed.filter(([ability, unit]) => !units(ability).includes(unit)).map(([ability, unit]) => `${ability} -> ${unit}`),
+    [],
+  );
+});
+
+// The Thousand Sons Faction Pack's erratum changes the Thousand Sons Kairos Fateweaver's own One Head Looks Back, not the
+// Chaos Daemons one, which has a record of its own (vs-data#432).
+test("the MFM 1.7 Thousand Sons One Head Looks Back erratum amends the Thousand Sons record", () => {
+  const id = "codex-thousand-sons.errata.kairos-fateweaver-one-head-looks-back-ability";
+  const record = json(join(data, `mfm-1-7/rule-summaries/records/rules-reference/faq.${id}.json`));
+  const identity = json(join(data, "mfm-1-7/rule-summaries/identity.json")).entries.find((e: any) => e.kind === "faq" && e.id === id);
+  const abilities = (references: any[]) => references.filter((r) => r.kind === "ability").map((r) => r.id);
+  const linked = links(parsed(record.data.summary)).filter((r) => r.kind === "ability").map((r) => r.id);
+  const expected = ["thousand-sons.kairos-fateweaver.one-head-looks-back"];
+  assert.deepEqual(
+    { amends: abilities(record.data.amends), linked, identity: abilities(identity.references) },
+    { amends: expected, linked: expected, identity: expected },
   );
 });

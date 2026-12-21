@@ -433,6 +433,30 @@ test("an import reads a printed unit into catalogue IDs", () => {
   assert.deepEqual(read, { ok: true, unit: { unit: WARDENS, models: { [`${WARDENS}.leader`]: 1, [WARDEN]: 9 }, options: { [`${WARDENS}.cannon`]: { "synthetic.cinder-cannon": 1 } } } });
 });
 
+test("an import matches a plain hyphen to the typographic dash a release prints", () => {
+  const { identity, records } = input("1.1");
+  identity.entries.find((entry) => entry.kind === "unit" && entry.id === WARDENS)!.name = "Flame\u2011Warden Squad";
+  const validated = validateDefinitions(identity, records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const read = importUnit(validated.definitions, "synthetic.ember-host", { name: "Flame-Warden Squad", models: 10 });
+  assert.deepEqual(read, { ok: true, unit: { unit: WARDENS, models: { [`${WARDENS}.leader`]: 1, [WARDEN]: 9 } } });
+});
+
+test("an import adds up a wargear choice printed under two spellings", () => {
+  const { identity, records } = input("1.1");
+  identity.entries.find((entry) => entry.kind === "wargear" && entry.id === "synthetic.cinder-cannon")!.name = "Cinder\u2011Cannon";
+  const validated = validateDefinitions(identity, records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const read = importUnit(validated.definitions, "synthetic.ember-host", { name: "Flame Warden Squad", models: 10, wargear: { "Cinder\u2011Cannon": 1, "Cinder-Cannon": 1 } });
+  assert.deepEqual(read, { ok: true, unit: { unit: WARDENS, models: { [`${WARDENS}.leader`]: 1, [WARDEN]: 9 }, options: { [`${WARDENS}.cannon`]: { "synthetic.cinder-cannon": 2 } } } });
+});
+
+test("an import keeps an invalid count of a choice printed under two spellings for the roster check", () => {
+  const read = importUnit(v11, "synthetic.ember-host", { name: "Flame Warden Squad", models: 10, wargear: { "Cinder Cannon": 0.5, "cinder cannon": 0.5 } });
+  if (!read.ok) assert.fail(JSON.stringify(read.misses));
+  assert.deepEqual(codes(v11, { faction: "synthetic.ember-host", units: [read.unit] }).filter((code) => code.endsWith("option-quantity")), ["0 option-quantity"]);
+});
+
 test("a size-specific option bound can close a choice even with eligible carriers", () => {
   const { identity, records } = input("1.1");
   Object.assign(find(records, "roster-option", `${WARDENS}.cannon`).data, { bySize: [{ size: 5, min: 0, max: 0 }] });
