@@ -745,12 +745,12 @@ test("a Battle-shock test for the unit a When names needs a Stratagem whose When
 
 // Grav-inhibitor Field's charging unit takes a mortal wound for each 6 on a D6 rolled for each of its models (vs-data#383).
 const TRIGGERING_MORTALS = { timing: "outside-attacks", rolls: 1, perModel: true, to: "triggering", outcomes: [{ min: 6, max: 6, damage: { dice: 0, sides: 6, bonus: 1 } }] };
-const stratagemMortals = (change: (fields: { stratagem?: { when: Record<string, unknown> }; combat: typeof EFFECTS.fields.combat }) => void = () => {}, ruleType?: string) => {
+const stratagemMortals = (change: (fields: { stratagem?: { when: Record<string, unknown> }; combat: typeof EFFECTS.fields.combat }) => void = () => {}) => {
   const combat = structuredClone(EFFECTS.fields.combat);
   combat.readings[0]!.choices![0]!.effects = [{ role: "attacker", attacks: ["melee"], mortalWounds: structuredClone(TRIGGERING_MORTALS) } as never];
   const fields = structuredClone({ ...STRATAGEM.fields, combat });
   change(fields);
-  return errors((_, recs) => Object.assign(data(recs, "ability", VOLLEY), { ...(ruleType ? { ruleType } : {}), facts: { ...STRATAGEM, fields } }));
+  return errors((_, recs) => Object.assign(data(recs, "ability", VOLLEY), { facts: { ...STRATAGEM, fields } }));
 };
 const mortalsOf = (fields: { combat: typeof EFFECTS.fields.combat }) =>
   (fields.combat.readings[0]!.choices![0]!.effects[0] as unknown as { mortalWounds: Record<string, unknown> }).mortalWounds;
