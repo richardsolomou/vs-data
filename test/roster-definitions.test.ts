@@ -451,6 +451,12 @@ test("an import adds up a wargear choice printed under two spellings", () => {
   assert.deepEqual(read, { ok: true, unit: { unit: WARDENS, models: { [`${WARDENS}.leader`]: 1, [WARDEN]: 9 }, options: { [`${WARDENS}.cannon`]: { "synthetic.cinder-cannon": 2 } } } });
 });
 
+test("an import keeps an invalid count of a choice printed under two spellings for the roster check", () => {
+  const read = importUnit(v11, "synthetic.ember-host", { name: "Flame Warden Squad", models: 10, wargear: { "Cinder Cannon": 0.5, "cinder cannon": 0.5 } });
+  if (!read.ok) assert.fail(JSON.stringify(read.misses));
+  assert.deepEqual(codes(v11, { faction: "synthetic.ember-host", units: [read.unit] }).filter((code) => code.endsWith("option-quantity")), ["0 option-quantity"]);
+});
+
 test("a size-specific option bound can close a choice even with eligible carriers", () => {
   const { identity, records } = input("1.1");
   Object.assign(find(records, "roster-option", `${WARDENS}.cannon`).data, { bySize: [{ size: 5, min: 0, max: 0 }] });
