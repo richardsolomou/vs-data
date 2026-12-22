@@ -107,9 +107,13 @@ Each release is tagged `rules-<line>-vMAJOR.MINOR.PATCH`, and its manifest's `re
 
 Raising one part resets the parts after it to `0`. When a release has changes of more than one class, the highest class sets the version.
 
+MINOR holds only for a reader that ignores fields, kinds and categories it doesn't know. The manifest schema is closed, and [verification](#building-and-verifying) checks a manifest against the reader's own copy of it, so any change to the manifest schema is MAJOR.
+
 `0.x` releases predate the rule, and their versions say nothing about compatibility. The first release cut under the rule on each active line is `1.0.0`.
 
-The `vs-data` npm package's MAJOR is the data MAJOR it reads; consumers pin data within that MAJOR. The package reads every release whose MAJOR equals the package's MAJOR, so a data MAJOR ships with a package MAJOR. A consumer can take any later MINOR or PATCH release on its line without changing code.
+A MAJOR is cut on every active line in the same cut, so all active lines share one MAJOR. A line with no breaking change of its own still takes the new MAJOR in that cut, and a line started after the rule starts at the current MAJOR, as `<MAJOR>.0.0`.
+
+The `vs-data` code package's MAJOR is that MAJOR, and it reads only releases on it. The package is a tarball on a vs-data GitHub release, not on npm. It stays `0.y.z` while the data is `0.x`. Consumers pin data within that MAJOR, and can take any later MINOR or PATCH release on a line without changing code.
 
 ## Building and verifying
 
