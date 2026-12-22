@@ -1,4 +1,4 @@
-import type { Ref, Resolution } from "../catalogue-identity/identity.ts";
+import type { Ref, Resolution } from "../catalogue-identity/resolve.ts";
 import { normalizeName } from "../localisation/normalize.ts";
 import { lookupPoints, type Miss } from "../points/lookup.ts";
 import type { PointsSnapshot } from "../points/snapshot.ts";
@@ -17,7 +17,7 @@ import {
   type Per,
   type UnitData,
   type When,
-} from "./definitions.ts";
+} from "./format.ts";
 
 /**
  * A saved list in catalogue IDs: model counts by model ID, wargear counts by option ID, the warlord's model ID, and the
