@@ -51,7 +51,7 @@ Builds follow the [mechanics release rules](releases.md#repeatable-builds): cano
 | Field | Meaning |
 | --- | --- |
 | `formatVersion` | Always `1`. |
-| `release` | The release version, `MAJOR.MINOR.PATCH`. |
+| `release` | The release version, `MAJOR.MINOR.PATCH`, set by the [version rule](#release-versions). |
 | `commit` | The Git commit the release was built from. |
 | `rulesVersion`, `revision` | The identity release's rules version and catalogue revision. |
 | `previous` | The release this one follows: its `release`, `rulesVersion`, `revision`, and the SHA-256 of its `manifest.json`. `null` for the first release. |
@@ -94,6 +94,22 @@ The first release reports every entry and record as added.
 A release follows the latest release of its own rules version, or of the rules version it replaces in play, so the history rules carry IDs forward. An earlier rules version published after a later one, to keep data saved under it resolvable, starts a line of its own with no previous release: it predates the later version's splits and retirements, so following that release would drop their IDs. IDs still name the same entity in every rules version that has it, and its catalogue revisions count from 1 within its own line.
 
 A retired line publishes no further releases; its published releases stay available and keep resolving. The Custodes codex line (`rules-custodes-11e-v*`) is retired: its data is folded into MFM 1.6, and v0.4.0 is its last release.
+
+### Release versions
+
+Each release is tagged `rules-<line>-vMAJOR.MINOR.PATCH`, and its manifest's `release` is the same `MAJOR.MINOR.PATCH`. The version compares a release with the previous release on its line:
+
+| Part | Meaning |
+| --- | --- |
+| MAJOR | A consumer built for the previous release must change code to read it: a removed or renamed field, a changed type or meaning, a new required field, or a `formatVersion` change. |
+| MINOR | Additive schema: new optional fields, or new kinds or categories. |
+| PATCH | Data only. |
+
+Raising one part resets the parts after it to `0`. When a release has changes of more than one class, the highest class sets the version.
+
+`0.x` releases predate the rule, and their versions say nothing about compatibility. The first release cut under the rule on each active line is `1.0.0`.
+
+The `vs-data` npm package's MAJOR is the data MAJOR it reads; consumers pin data within that MAJOR. The package reads every release whose MAJOR equals the package's MAJOR, so a data MAJOR ships with a package MAJOR. A consumer can take any later MINOR or PATCH release on its line without changing code.
 
 ## Building and verifying
 
