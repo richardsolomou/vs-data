@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { checkUpgrade, historyErrors, type Release } from "../src/catalogue-identity/identity.ts";
 import { buildCatalogueRelease, type CatalogueRecord, type Manifest } from "../src/catalogue-releases/catalogue.ts";
 import { validateDefinitions, type Definitions } from "../src/roster-definitions/definitions.ts";
-import { checkRoster, importUnit, optionBounds, pointsGaps, rosterRefs, unitKeywords, type Roster, type RosterUnit } from "../src/roster-definitions/roster.ts";
+import { checkRoster, checkUnit, importUnit, optionBounds, pointsGaps, rosterRefs, unitKeywords, type Roster, type RosterDefinitions, type RosterUnit } from "../src/roster-definitions/roster.ts";
 import type { PointsSnapshot } from "../src/points/snapshot.ts";
 import { validateSnapshot } from "../src/points/validate.ts";
 
@@ -1010,7 +1010,8 @@ for (const [name, [roster, expected]] of Object.entries(barred)) {
 }
 
 // The Flame Wardens' leader, a Character beside the unit's other models, and the Ash Seer, whose datasheets say they must
-// be the warlord: a roster fielding one or more of them takes one of them. The leader may be left out.
+// be the warlord: a roster fielding one or more of them takes one of them. The leader may be left out. Beside another
+// warlord, each unit fielding one is told its model must be the warlord.
 function requiredWarlords(): Definitions {
   const { identity, records } = input("1.2");
   Object.assign(find(records, "model", `${WARDENS}.leader`).data, { keywords: ["Character"], min: 0, warlord: "required" });
@@ -1023,10 +1024,10 @@ function requiredWarlords(): Definitions {
 const fielded = (leader: number) => ({ [`${WARDENS}.leader`]: leader, [WARDEN]: 5 - leader });
 const required: Record<string, [Roster, string[]]> = {
   "its required model as warlord": [incursion([{ unit: WARDENS, models: fielded(1), warlord: `${WARDENS}.leader` }]), []],
-  "a unit holding a required model and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: LORD, warlord: LORD_MODEL }]), ["1 warlord-required"]],
+  "a unit holding a required model and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: LORD, warlord: LORD_MODEL }]), ["0 warlord-required"]],
   "a unit holding a required model and no warlord": [incursion([{ unit: WARDENS, models: fielded(1) }]), ["- warlord-required"]],
   "two required models, one of them warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: SEER, warlord: `${SEER}.seer` }]), []],
-  "two required models and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: SEER }, { unit: LORD, warlord: LORD_MODEL }]), ["2 warlord-required"]],
+  "two required models and another warlord": [incursion([{ unit: WARDENS, models: fielded(1) }, { unit: SEER }, { unit: LORD, warlord: LORD_MODEL }]), ["0 warlord-required", "1 warlord-required"]],
   "a required model its unit leaves out": [incursion([{ unit: WARDENS, models: fielded(0) }, { unit: LORD, warlord: LORD_MODEL }]), []],
 };
 
@@ -1709,3 +1710,59 @@ for (const { unit, lone, squad, loneOption, squadOption, choice, small } of lone
     );
   });
 }
+
+// What an app adds to a check: its own keyword changes, its unit prices, the detachments that shape its units, and an
+// index of the release whose enhancements carry their rule facts' eligibility.
+test("a keyword an app's hook gives a unit counts towards a unit limit", () => {
+  const fly = (_: RosterUnit, keywords: string[], scope: "unit" | "fielded") => (scope === "fielded" ? [...keywords, "Fly"] : keywords);
+  assert.deepEqual(checkRoster(v12, incursion([IMP], [ASH_PACT]), { keywords: fly }).map((p) => p.code), []);
+});
+
+test("allied units are priced by an app's unit points where it gives them", () => {
+  const roster = incursion([{ unit: DRONES }, IMP, IMP], [ASH_PACT]);
+  assert.deepEqual(checkRoster(v12, roster, { points: points12, unitPoints: [0, 0, 0] }).map((p) => p.code), []);
+});
+
+test("a detachment the roster lists but that grants nothing leaves its unit limit rows out", () => {
+  assert.deepEqual(codes(v12, { ...incursion([IMP], [ASH_PACT]), grantingDetachments: [] }), []);
+});
+
+test("a unit saved as a size alone is checked against its unit's sizes", () => {
+  assert.deepEqual(codes(v11, edited((r) => (r.units[1] = { unit: WARDENS, size: 5 }))), []);
+  assert.deepEqual(codes(v11, edited((r) => (r.units[1] = { unit: WARDENS, size: 6 }))), ["1 unit-size"]);
+});
+
+test("a unit checked alone reports what the roster check reports of it", () => {
+  const unit = { unit: WARDENS, models: { [WARDEN]: 6 } };
+  const alone = checkUnit(v11, unit);
+  assert.deepEqual(alone.map((p) => p.code), ["unit-size"]);
+  assert.deepEqual(alone, checkRoster(v11, edited((r) => (r.units = [unit]))).filter((p) => p.unit === 0).map(({ unit: _, ...p }) => p));
+});
+
+test("an option the army closes names the army that closes it", () => {
+  const validated = seerRelic({ factions: [EH] });
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const messages = checkRoster(validated.definitions, court(true)).map((p) => p.message);
+  assert.deepEqual(messages, ["Relic is not offered in Cinder Court armies"]);
+});
+
+// The Pyre Lord's Ash Sigil read from rule facts: only the Pyre Lord carrying a Ward Shield, by name, may take it.
+const factsSigil: RosterDefinitions = {
+  ...v12,
+  get: ((kind: string, id: string) =>
+    kind === "enhancement" && id === SIGIL
+      ? { id, name: "Ash Sigil", data: { detachment: KINDLED, type: "unit", eligibility: { anyOf: [{ unit: { id: LORD } }], requiredWargear: ["Ward Shield"] } } }
+      : v12.get(kind as never, id)) as RosterDefinitions["get"],
+};
+const lord = (ward: boolean): RosterUnit => ({
+  unit: LORD,
+  enhancement: SIGIL,
+  ...(ward ? { options: { [`${LORD}.staff`]: { "synthetic.twin-ash-blades": 1 }, [`${LORD}.ward`]: { "synthetic.ward-shield": 1 } } } : {}),
+});
+
+test("an enhancement's rule facts name the unit and the wargear its bearer must carry", () => {
+  const found = [lord(true), lord(false), { unit: KINDLER, enhancement: SIGIL }].map((unit) =>
+    checkRoster(factsSigil, incursion([unit])).filter((p) => p.code === "enhancement-keywords").length,
+  );
+  assert.deepEqual(found, [0, 1, 1]);
+});

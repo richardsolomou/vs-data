@@ -1,5 +1,5 @@
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { resolve, validateRelease, type Ref, type Release } from "../catalogue-identity/identity.ts";
+import { resolve, validateRelease, type Ref, type Release, type Resolution } from "../catalogue-identity/identity.ts";
 import type { CatalogueRecord } from "../catalogue-releases/catalogue.ts";
 import v1Schema from "./definitions.v1.schema.json" with { type: "json" };
 import v2Schema from "./definitions.v2.schema.json" with { type: "json" };
@@ -197,7 +197,7 @@ export type OptionData = {
 /** `profiles` are its weapon profiles, in the order its datasheet prints their modes; absent where not recorded. */
 export type WargearData = { includes?: Counts; rules?: string[]; profiles?: string[] };
 
-type DataOf = {
+export type DataOf = {
   faction: FactionData;
   "battle-size": BattleSizeData;
   detachment: DetachmentData;
@@ -221,6 +221,8 @@ export type Definitions = {
   /** Model and option records of a unit, in ID order. */
   modelsOf(unit: string): Definition<"model">[];
   optionsOf(unit: string): Definition<"roster-option">[];
+  /** What the identity release says of an ID: `current` where it is a current entry, whether or not it has a definition. */
+  status(kind: string, id: string): Resolution["status"];
 };
 
 export type DefinitionsValidation = { ok: true; definitions: Definitions } | { ok: false; errors: string[] };
@@ -651,7 +653,8 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
   }
 
   if (errors.length > 0) return { ok: false, errors };
-  const definitions: Definitions = { identity, formatVersion, get, all, modelsOf, optionsOf };
+  const status = (kind: string, id: string) => resolve(identity, { kind, id }).status;
+  const definitions: Definitions = { identity, formatVersion, get, all, modelsOf, optionsOf, status };
   // A unit's first fielding must be one checkRoster accepts under its faction's first Detachment army construction
   // offers; roster-wide limits are not the unit's to meet.
   for (const unit of all("unit")) {

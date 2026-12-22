@@ -1,21 +1,95 @@
-import { resolve, type Ref } from "../catalogue-identity/identity.ts";
+import type { Ref, Resolution } from "../catalogue-identity/identity.ts";
 import { normalizeName } from "../localisation/normalize.ts";
 import { lookupPoints, type Miss } from "../points/lookup.ts";
 import type { PointsSnapshot } from "../points/snapshot.ts";
-import { armyHolds, armyRequirements, modelBounds, optionRequirements, type Definition, type DefinitionKind, type Definitions, type Per, type UnitData, type When } from "./definitions.ts";
+import {
+  armyHolds,
+  armyRequirements,
+  modelBounds,
+  optionRequirements,
+  type Bounds,
+  type DataOf,
+  type Definition,
+  type DefinitionKind,
+  type Definitions,
+  type EnhancementData,
+  type OptionData,
+  type Per,
+  type UnitData,
+  type When,
+} from "./definitions.ts";
 
-/** A saved list in catalogue IDs: model counts by model ID, wargear counts by option ID, the warlord's model ID, and the allegiance taken. */
+/**
+ * A saved list in catalogue IDs: model counts by model ID, wargear counts by option ID, the warlord's model ID, and the
+ * allegiance taken. A unit given by `size` alone, without `models`, is one whose models and wargear the list does not
+ * read: only its size is checked, any of its models may hold the warlord or bear an enhancement, and its keywords are
+ * read without the wargear it carries.
+ */
 export type RosterUnit = {
   unit: string;
+  size?: number;
   models?: Record<string, number>;
   options?: Record<string, Record<string, number>>;
   enhancement?: string;
   warlord?: string;
   allegiance?: string;
 };
-/** A roster names one to three detachments, as `detachment`, `detachments`, or both, which it holds together. */
-export type Roster = { faction: string; detachment?: string; detachments?: string[]; battleSize?: string; units: RosterUnit[] };
-export type CheckOptions = { points?: PointsSnapshot };
+/**
+ * A roster names one to three detachments, as `detachment`, `detachments`, or both, which it holds together.
+ * `grantingDetachments` are those of them that shape its units, where fewer: the conditional keywords, unit limits and
+ * keyword rules that name a detachment read only these. A stale list may name a detachment its faction no longer
+ * offers, which the checker reports and which then shapes nothing. All of its detachments where absent.
+ */
+export type Roster = { faction: string; detachment?: string; detachments?: string[]; grantingDetachments?: string[]; battleSize?: string; units: RosterUnit[] };
+/**
+ * `points` prices the roster and checks its points, detachment points and allied points against its battle size.
+ * `unitPoints` gives each unit's points by its position, as an app prices them: the allied points limits read these in
+ * place of `points`, and the roster's own points are checked only with `points`.
+ *
+ * `keywords` lets an app give the keywords the rules a unit holds give or take away, which the definitions do not state:
+ * it gets the unit's keywords as the definitions state them, its conditional keywords applied, with `scope` `unit`, and
+ * those with a fielded model's own keywords added with `scope` `fielded`, and returns them changed. The unit limits,
+ * allies, warlord and enhancement checks read the `fielded` keywords. A unit taking an enhancement is also asked as
+ * mustered, without it, for the warlord and enhancement checks, so no keyword its own enhancement gives admits it.
+ */
+export type CheckOptions = {
+  points?: PointsSnapshot;
+  unitPoints?: readonly number[];
+  keywords?: (unit: RosterUnit, keywords: string[], scope: "unit" | "fielded") => string[];
+};
+
+/**
+ * Who may take an enhancement as its rule facts say (`docs/rule-facts.md`): a bearer matching one of `anyOf`, by its
+ * `keywords` and `factionKeywords` or as the unit it references, carrying every one of `requiredWargear`, by name.
+ */
+export type FactsEligibility = {
+  basis?: "app-eligibility-rows" | "rule-text";
+  anyOf: { keywords?: string[]; factionKeywords?: string[]; unit?: { id: string } }[];
+  excludedKeywords?: string[];
+  requiredWargear?: string[];
+  epicHeroes?: true;
+  nonCharacters?: true;
+  notWarlord?: true;
+};
+/**
+ * An enhancement whose eligibility a reader takes from its rule facts, its `enhancement` block with the detachment and
+ * `automatic` of its definition: `type` tells it from a definition's own eligibility.
+ */
+export type FactsEnhancementData = Omit<EnhancementData, "upgrade" | "eligibility"> & { type: "model" | "unit" | "upgrade"; points?: number; eligibility: FactsEligibility };
+type CheckedDataOf = { [K in DefinitionKind]: K extends "enhancement" ? EnhancementData | FactsEnhancementData : DataOf[K] };
+export type CheckedDefinition<K extends DefinitionKind = DefinitionKind> = { id: string; name: string; data: CheckedDataOf[K] };
+/**
+ * The definitions `checkRoster` reads, which `Definitions` and an app's own index of a release both give. `status` says
+ * what the release's identity says of an ID that has no definition; `current`, its answer where absent, means the
+ * definition alone is missing.
+ */
+export type RosterDefinitions = {
+  get<K extends DefinitionKind>(kind: K, id: string): CheckedDefinition<K> | undefined;
+  all<K extends DefinitionKind>(kind: K): CheckedDefinition<K>[];
+  modelsOf(unit: string): Definition<"model">[];
+  optionsOf(unit: string): Definition<"roster-option">[];
+  status?(kind: string, id: string): Resolution["status"];
+};
 
 export type ProblemCode =
   | "not-current"
@@ -70,6 +144,9 @@ export function rosterDetachments(roster: Roster): string[] {
   return roster.detachment === undefined || listed.includes(roster.detachment) ? listed : [roster.detachment, ...listed];
 }
 
+/** The detachments that shape the roster's units: its `grantingDetachments`, else all of its detachments. */
+export const grantingDetachments = (roster: Roster): string[] => roster.grantingDetachments ?? rosterDetachments(roster);
+
 /** Every catalogue reference a roster holds, for `checkUpgrade` before reading it under another release. */
 export function rosterRefs(roster: Roster): Ref[] {
   return [
@@ -92,7 +169,7 @@ const blocks = (per: Per | undefined, total: number, carriers: number) =>
   carriers === 0 ? 0 : per === "carrier" ? carriers : per ? Math.floor(total / per.models) : 1;
 
 /** How many wargear selections an option takes in a unit of `total` models, `carriers` of which can take it. */
-export function optionBounds(option: Definition<"roster-option">, total: number, carriers: number): { min: number; max: number } {
+export function optionBounds(option: Definition<"roster-option">, total: number, carriers: number): Bounds {
   const { choose, per, bySize } = option.data;
   const sized = bySize?.find(({ size }) => size === total);
   if (sized && carriers > 0) return { min: sized.min, max: sized.max };
@@ -101,8 +178,20 @@ export function optionBounds(option: Definition<"roster-option">, total: number,
 }
 
 /**
- * Whether a condition holds for the roster: its faction, one of its detachments, a unit naming that warlord model, and,
- * for one unit's condition, the `allegiance` that unit took and the wargear it carries, by count.
+ * Whether the army a unit is taken in, a roster's `faction`, opens an option its army requirements gate: `true` where
+ * every one holds or it has none, `false` where one closes it, and `undefined` where they name armies and `army` is
+ * unknown. An undecided option keeps what it takes and is held to no minimum.
+ */
+export function armyOpens(option: OptionData, army: string | undefined): boolean | undefined {
+  const gates = armyRequirements(option);
+  if (!gates.length) return true;
+  if (!army) return undefined;
+  return gates.every((requirement) => armyHolds(requirement, army));
+}
+
+/**
+ * Whether a condition holds for the roster: its faction, one of the detachments that shape its units, a unit naming
+ * that warlord model, and, for one unit's condition, the `allegiance` that unit took and the wargear it carries, by count.
  */
 export function holds(when: When | undefined, roster: Roster, allegiance?: string, carried?: ReadonlyMap<string, number>): boolean {
   if (!when) return true;
@@ -110,7 +199,7 @@ export function holds(when: When | undefined, roster: Roster, allegiance?: strin
     (when.allegiance === undefined || when.allegiance === allegiance) &&
     (when.wargear === undefined || (carried?.get(when.wargear) ?? 0) > 0) &&
     (when.faction === undefined || when.faction === roster.faction) &&
-    (when.detachment === undefined || rosterDetachments(roster).includes(when.detachment)) &&
+    (when.detachment === undefined || grantingDetachments(roster).includes(when.detachment)) &&
     (when.warlord === undefined || roster.units.some((u) => u.warlord === when.warlord))
   );
 }
@@ -131,7 +220,72 @@ export function unitKeywords(unit: UnitData, roster: Roster, allegiance?: string
  */
 export const CRUCIBLE_UNITS_PER_ROSTER = 3;
 
-const holdsAll = (keywords: string[], wanted: string[]) => wanted.every((k) => keywords.includes(k));
+const holdsAll = (keywords: readonly string[], wanted: readonly string[]) => wanted.every((k) => keywords.includes(k));
+const upper = (keywords: readonly string[]) => keywords.map((k) => k.toUpperCase());
+/** Whether the unit is given by its size alone, with its models and wargear unread. */
+const sizeOnly = (picked: RosterUnit) => picked.size !== undefined && !picked.models;
+
+/** The unit's model counts, a model the roster leaves out at its `min`. */
+export function modelCounts(definitions: Pick<RosterDefinitions, "modelsOf">, picked: RosterUnit): Map<string, number> {
+  return new Map(definitions.modelsOf(picked.unit).map((m) => [m.id, picked.models && Object.hasOwn(picked.models, m.id) ? picked.models[m.id]! : m.data.min]));
+}
+
+/** Reports an ID with no definition, by what the release's identity says of it, and says whether it has one. */
+function isCurrent(definitions: RosterDefinitions, kind: DefinitionKind, id: string, report: (code: ProblemCode, message: string) => void): boolean {
+  if (definitions.get(kind, id)) return true;
+  const status = definitions.status?.(kind, id) ?? "current";
+  if (status === "current") report("missing-definition", `${kind}:${id} has no definition`);
+  else report("not-current", `${kind}:${id} is ${status}`);
+  return false;
+}
+
+type Bearer = {
+  anyOf: { keywords: string[]; unit?: string }[];
+  excludedKeywords: string[];
+  epicHeroes: boolean;
+  nonCharacters: boolean;
+  notWarlord: boolean;
+  /** Whether a unit carrying these counts of each wargear carries what the enhancement requires. */
+  carries: (carried: ReadonlyMap<string, number>) => boolean;
+};
+
+/**
+ * Who may bear an enhancement, from its definition's eligibility or its rule facts': a definition names required
+ * wargear by ID, one of which the unit carries, and rule facts by name, every one of which it carries.
+ */
+function bearerOf(definitions: RosterDefinitions, data: EnhancementData | FactsEnhancementData): Bearer {
+  const flags = { excludedKeywords: data.eligibility.excludedKeywords ?? [], epicHeroes: data.eligibility.epicHeroes === true, nonCharacters: data.eligibility.nonCharacters === true, notWarlord: data.eligibility.notWarlord === true };
+  if ("type" in data) {
+    const { anyOf, requiredWargear = [] } = data.eligibility;
+    return {
+      ...flags,
+      anyOf: anyOf.map((entry) => ({ keywords: [...(entry.keywords ?? []), ...(entry.factionKeywords ?? [])], ...(entry.unit ? { unit: entry.unit.id } : {}) })),
+      carries: (carried) => {
+        const names = new Set([...carried].filter(([, n]) => n > 0).map(([id]) => (definitions.get("wargear", id)?.name ?? id).toLowerCase()));
+        return requiredWargear.every((name) => names.has(name.toLowerCase()));
+      },
+    };
+  }
+  const { anyOf, requiredWargear } = data.eligibility;
+  return {
+    ...flags,
+    anyOf: anyOf.map((entry) => ({ keywords: entry.keywords ?? [], ...(entry.unit ? { unit: entry.unit } : {}) })),
+    carries: (carried) => !requiredWargear || requiredWargear.some((w) => (carried.get(w) ?? 0) > 0),
+  };
+}
+
+/** Whether a model with these keywords, its unit's and its own, matches the bearer's groups, in any letter case. */
+function matchesBearer(bearer: Bearer, unit: string, keywords: readonly string[]): boolean {
+  const held = new Set(upper(keywords));
+  if (bearer.excludedKeywords.some((k) => held.has(k.toUpperCase()))) return false;
+  return bearer.anyOf.some((entry) => (!entry.unit || entry.unit === unit) && entry.keywords.every((k) => held.has(k.toUpperCase())));
+}
+
+/** Whether a model with these keywords may take the enhancement as a choice: a CHARACTER unless `nonCharacters`, never an EPIC HERO unless `epicHeroes`. */
+function takesAsChoice(bearer: Bearer, keywords: readonly string[]): boolean {
+  const held = new Set(upper(keywords));
+  return (bearer.nonCharacters || held.has("CHARACTER")) && (bearer.epicHeroes || !held.has("EPIC HERO"));
+}
 
 /**
  * Every reason the roster is not legal under these definitions, in roster order. With a points snapshot, it also
@@ -140,24 +294,17 @@ const holdsAll = (keywords: string[], wanted: string[]) => wanted.every((k) => k
  * replace, never below zero, the copies an option adds at that option row's price); a bundle costs only its contents,
  * and an item the snapshot does not price costs nothing.
  */
-export function checkRoster(definitions: Definitions, roster: Roster, options: CheckOptions = {}): Problem[] {
+export function checkRoster(definitions: RosterDefinitions, roster: Roster, options: CheckOptions = {}): Problem[] {
   const problems: Problem[] = [];
-  const current = (kind: DefinitionKind, id: string, unit?: number) => {
-    if (definitions.get(kind, id)) return true;
-    const found = resolve(definitions.identity, { kind, id });
-    if (found.status === "current") {
-      problems.push({ code: "missing-definition", ...(unit === undefined ? {} : { unit }), message: `${kind}:${id} has no definition` });
-    } else {
-      problems.push({ code: "not-current", ...(unit === undefined ? {} : { unit }), message: `${kind}:${id} is ${found.status}` });
-    }
-    return false;
-  };
+  const current = (kind: DefinitionKind, id: string, unit?: number) =>
+    isCurrent(definitions, kind, id, (code, message) => problems.push({ code, ...(unit === undefined ? {} : { unit }), message }));
   const rosterProblem = (code: ProblemCode, message: string) => problems.push({ code, message });
   const battleSize = roster.battleSize && current("battle-size", roster.battleSize) ? roster.battleSize : undefined;
   const size = battleSize ? definitions.get("battle-size", battleSize)!.data : undefined;
   const faction = current("faction", roster.faction) ? definitions.get("faction", roster.faction)!.data : undefined;
   const own = new Set([roster.faction, ...(faction?.parent ? [faction.parent] : [])]);
   const detachmentIds = rosterDetachments(roster);
+  const granting = grantingDetachments(roster);
   const without = faction?.withoutDetachments;
   if (without ? detachmentIds.length > 0 : detachmentIds.length === 0 || detachmentIds.length > 3) {
     rosterProblem("detachment-count", `a ${roster.faction} roster has ${without ? "no detachments" : "one to three detachments"}, has ${detachmentIds.length}`);
@@ -175,22 +322,10 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   }
   const excluded = new Set([...(faction?.excludedUnits ?? []), ...detachments.flatMap((d) => d.data.excludedUnits ?? [])]);
   const granted = new Set([...detachments.flatMap((d) => d.data.warlords ?? []), ...(without?.warlords ?? [])]);
-  // The fielded models that must hold the role: a roster with one or more takes one of them.
-  const required = [
-    ...new Set(
-      roster.units.flatMap((picked) =>
-        definitions
-          .modelsOf(picked.unit)
-          .filter((m) => m.data.warlord === "required" && (picked.models && Object.hasOwn(picked.models, m.id) ? picked.models[m.id]! : m.data.min) > 0)
-          .map((m) => m.id),
-      ),
-    ),
-  ];
-  // The warlord must be one of each list: the roster's detachments', a faction's without detachments, the required models.
+  // The warlord must be one of each list: each of the roster's detachments' and a faction's without detachments.
   const requiredWarlords = [
     ...detachments.flatMap((d) => (d.data.requiredWarlords ? [{ name: d.name, models: d.data.requiredWarlords }] : [])),
-    ...(without ? [{ name: roster.faction, models: without.warlords }] : []),
-    ...(required.length ? [{ name: "a model that must be the warlord", models: required }] : []),
+    ...(without ? [{ name: definitions.get("faction", roster.faction)?.name ?? roster.faction, models: without.warlords }] : []),
   ];
   const allies = faction?.allies ?? [];
   // A unit belongs to the first entry that offers it under one of the roster's detachments, and only that entry counts it.
@@ -210,26 +345,38 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   // The automatic enhancements of the roster's detachments, and those some unit of the roster has.
   const automatic = definitions.all("enhancement").filter((e) => e.data.automatic && detachmentIds.includes(e.data.detachment));
   const given = new Set<string>();
-  const hasKeyword = (keywords: string[]) => (k: string) => keywords.some((own) => own.toUpperCase() === k.toUpperCase());
-  // Whether an enhancement's eligibility groups match a fielded model of the unit, before the flags that limit who may
-  // take it (characters, Epic Heroes), which an automatic enhancement, never taken, ignores.
-  const matches = (enhancement: Definition<"enhancement">, unit: string, keywords: string[]) => {
-    const has = hasKeyword(keywords);
-    const { anyOf, excludedKeywords = [] } = enhancement.data.eligibility;
-    return !excludedKeywords.some(has) && anyOf.some((entry) => (!entry.unit || entry.unit === unit) && (entry.keywords ?? []).every(has));
-  };
   const unitLimits = (faction?.unitLimits ?? []).map((limit) => {
-    const row = limit.detachments?.find((d) => detachmentIds.includes(d.detachment)) ?? limit;
+    const row = limit.detachments?.find((d) => granting.includes(d.detachment)) ?? limit;
     const alternatives = limit.anyOf ?? [limit.keywords];
     const named = alternatives.map((alternative) => alternative.join(" ")).join(" or ");
     // With `exclusive`, the alternatives every unit counted so far fits; empty once two units fit none in common.
     return { alternatives, named, exclusive: limit.exclusive === true, min: row.min, max: row.max, count: 0, fits: null as number[] | null };
   });
+  const changed = (picked: RosterUnit, keywords: string[], scope: "unit" | "fielded") => (options.keywords ? options.keywords(picked, keywords, scope) : keywords);
+  // The unit's keywords in this roster, before its models' own: read without its wargear where it is given by its size alone.
+  const keywordsOf = (picked: RosterUnit, unit: Definition<"unit">) =>
+    changed(picked, unitKeywords(unit.data, roster, picked.allegiance, sizeOnly(picked) ? undefined : carried(definitions, picked)), "unit");
+  // Each model that could bear the role or the enhancement, with its unit's keywords and its own, before the unit takes
+  // its enhancement: every model of a unit given by its size alone, else every fielded one, else the unit's keywords alone.
+  const musteredKeywords = (picked: RosterUnit, unit: Definition<"unit">) => {
+    const mustered = { ...picked, enhancement: undefined };
+    const keywords = keywordsOf(mustered, unit);
+    const counts = modelCounts(definitions, picked);
+    const models = definitions.modelsOf(unit.id).filter((m) => sizeOnly(picked) || (counts.get(m.id) ?? 0) > 0);
+    return models.length ? models.map((m) => changed(mustered, [...keywords, ...(m.data.keywords ?? [])], "fielded")) : [keywords];
+  };
   const warlords = roster.units.filter((u) => u.warlord !== undefined).length;
   roster.units.forEach((picked, i) => {
     const add = (code: ProblemCode, message: string) => problems.push({ code, unit: i, message });
     if (!current("unit", picked.unit, i)) return;
     const unit = definitions.get("unit", picked.unit)!;
+    const models = definitions.modelsOf(unit.id);
+    const counts = modelCounts(definitions, picked);
+    const keywords = keywordsOf(picked, unit);
+    // A unit has its fielded models' keywords: what the unit limits and allies count it by.
+    const fieldedKeywords = models.flatMap((m) => ((counts.get(m.id) ?? 0) > 0 ? (m.data.keywords ?? []) : []));
+    const counted = changed(picked, [...new Set([...keywords, ...fieldedKeywords])], "fielded");
+    keywordsAt[i] = counted;
     const entry = entryOf(unit.id);
     const offered = allies.filter((a) => a.units.includes(unit.id));
     if (entry >= 0) members[entry]!.push(i);
@@ -243,17 +390,8 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
     if (unit.data.crucible && ++crucibleUnits === CRUCIBLE_UNITS_PER_ROSTER + 1) {
       add("crucible-limit", `a roster holds at most ${CRUCIBLE_UNITS_PER_ROSTER} Crucible units across all datasheets`);
     }
-
-    const models = definitions.modelsOf(unit.id);
-    for (const id of Object.keys(picked.models ?? {})) {
-      if (current("model", id, i) && !models.some((m) => m.id === id)) add("unit-model", `model:${id} is not part of ${unit.name}`);
-    }
-    const counts = new Map(models.map((m) => [m.id, picked.models && Object.hasOwn(picked.models, m.id) ? picked.models[m.id]! : m.data.min]));
-    const held = carried(definitions, unit, counts, picked);
-    const keywords = unitKeywords(unit.data, roster, picked.allegiance, held);
-    keywordsAt[i] = keywords;
     for (const shared of unitLimits) {
-      const matched = shared.alternatives.flatMap((alternative, at) => (alternative.every((k) => keywords.includes(k)) ? [at] : []));
+      const matched = shared.alternatives.flatMap((alternative, at) => (holdsAll(counted, alternative) ? [at] : []));
       if (!matched.length) continue;
       shared.count++;
       if (shared.count === (shared.max ?? Infinity) + 1) add("unit-limit", `a roster holds at most ${shared.max} ${shared.named} units`);
@@ -262,116 +400,30 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
       shared.fits = shared.fits === null ? matched : shared.fits.filter((at) => matched.includes(at));
       if (fitted && !shared.fits.length) add("unit-limit", shared.alternatives.length === 2 ? `a roster holds ${shared.named} units, not both` : `a roster holds units of only one of ${shared.named}`);
     }
-    // A fielded model's keywords: its unit's and its own.
-    const fielded = models.filter((m) => (counts.get(m.id) ?? 0) > 0).map((m) => ({ id: m.id, keywords: [...keywords, ...(m.data.keywords ?? [])] }));
+
+    for (const id of Object.keys(picked.models ?? {})) {
+      if (current("model", id, i) && !models.some((m) => m.id === id)) add("unit-model", `model:${id} is not part of ${unit.name}`);
+    }
     if (picked.warlord !== undefined) {
       const warlord = picked.warlord;
       const inUnit = models.some((m) => m.id === warlord);
       if (current("model", warlord, i) && !inUnit) add("unit-model", `model:${warlord} is not part of ${unit.name}`);
       if (warlords > 1) add("warlord-repeated", "a roster has one warlord");
-      const held = fielded.find((m) => m.id === warlord);
-      const character = held?.keywords.some((k) => k.toUpperCase() === "CHARACTER") ?? false;
+      const fielded = sizeOnly(picked) || (counts.get(warlord) ?? 0) > 0;
+      // Whether the model is a CHARACTER when the warlord is chosen, before enhancements and upgrades.
+      const mustered = { ...picked, enhancement: undefined };
+      const character = changed(mustered, [...keywordsOf(mustered, unit), ...(definitions.get("model", warlord)?.data.keywords ?? [])], "fielded").some((k) => k.toUpperCase() === "CHARACTER");
       const barred = models.find((m) => m.id === warlord)?.data.warlord === false;
-      if (inUnit && !held) add("warlord-ineligible", `model:${warlord} is not fielded in ${unit.name}`);
+      if (inUnit && !fielded) add("warlord-ineligible", `model:${warlord} is not fielded in ${unit.name}`);
       else if (inUnit && !granted.has(warlord) && (barred || !character || offered.length > 0 || !own.has(unit.data.faction))) add("warlord-ineligible", `${unit.name} cannot hold the warlord`);
       for (const required of requiredWarlords) {
         if (inUnit && !required.models.includes(warlord)) add("warlord-required", `${required.name} needs one of ${required.models.map((m) => `model:${m}`).join(", ")} as warlord`);
       }
     }
-    const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
-    for (const model of models) {
-      const count = counts.get(model.id)!;
-      const { min, max } = modelBounds(model.data, total);
-      if (!Number.isSafeInteger(count) || count < min || count > max) {
-        add("model-count", `${model.name} needs ${min}-${max} models, has ${count}`);
-      }
-    }
-    for (const group of unit.data.modelGroups ?? []) {
-      const count = group.models.reduce((sum, id) => sum + counts.get(id)!, 0);
-      const { min, max } = modelBounds(group, total);
-      if (count < min || count > max) {
-        const names = group.models.map((id) => definitions.get("model", id)!.name);
-        add("model-group-count", `${names.join(", ")} together need ${min}-${max} models, have ${count}`);
-      }
-    }
-    if (!unit.data.sizes.includes(total)) add("unit-size", `${unit.name} fields ${unit.data.sizes.join(" or ")} models, has ${total}`);
-    const fits = (composition: Record<string, { min: number; max: number }>) =>
-      models.every((m) => counts.get(m.id)! >= (composition[m.id]?.min ?? 0) && counts.get(m.id)! <= (composition[m.id]?.max ?? 0));
-    if (unit.data.compositions && !unit.data.compositions.some(fits)) add("unit-composition", `${unit.name} fields its models in none of its compositions`);
+    if (!sizeOnly(picked)) unitProblems(definitions, picked, unit, add, (kind, id) => current(kind, id, i), roster.faction);
+    else if (!unit.data.sizes.includes(picked.size!)) add("unit-size", `${unit.name} fields ${unit.data.sizes.join(" or ")} models, has ${picked.size}`);
 
-    const options = definitions.optionsOf(unit.id);
-    for (const [id, chosen] of Object.entries(picked.options ?? {})) {
-      if (!current("roster-option", id, i)) continue;
-      const option = options.find((o) => o.id === id);
-      if (!option) {
-        add("unit-option", `roster-option:${id} is not offered to ${unit.name}`);
-        continue;
-      }
-      const selections = Object.entries(chosen);
-      if (selections.some(([, n]) => !Number.isSafeInteger(n) || n < 0)) add("option-quantity", `${option.name} needs non-negative whole counts`);
-      const taken = selections.filter(([, n]) => n > 0);
-      for (const [wargear] of taken) {
-        if (current("wargear", wargear, i) && !option.data.choices.includes(wargear)) add("option-choice", `${option.name} does not offer wargear:${wargear}`);
-      }
-    }
-    const takenOf = (optionId: string, only?: string[]) =>
-      Object.entries(picked.options?.[optionId] ?? {})
-        .filter(([w, n]) => n > 0 && (!only || only.includes(w)))
-        .reduce((sum, [, n]) => sum + n, 0);
-    for (const option of options) {
-      const carriers = option.data.carrier ? (counts.get(option.data.carrier) ?? 0) : total;
-      const taken = takenOf(option.id);
-      // An option the roster's army closes takes nothing, and its minimum does not apply.
-      if (armyRequirements(option.data).some((requirement) => !armyHolds(requirement, roster.faction))) {
-        if (taken > 0) add("option-unavailable", `${option.name} is not available to a roster of faction:${roster.faction}`);
-        continue;
-      }
-      const { min, max } = optionBounds(option, total, carriers);
-      const substitutes = option.data.substitutes ?? [];
-      const substituted = takenOf(option.id, substitutes);
-      const kinds = Object.entries(picked.options?.[option.id] ?? {}).filter(([w, n]) => n > 0 && !substitutes.includes(w)).length;
-      if (taken < min || taken > max) add("option-count", `${option.name} takes ${min}-${max}, has ${taken}`);
-      else if (option.data.uniform && (kinds > 1 || (taken > substituted && taken !== max))) {
-        add("option-uniform", `${option.name} is taken ${max} times with one choice besides its substitutes, or not at all`);
-      }
-      for (const cap of option.data.caps ?? []) {
-        const sized = cap.bySize?.find(({ size }) => size === total);
-        const most = sized && carriers > 0 ? sized.max : cap.max * blocks(cap.per, total, carriers);
-        const capped = takenOf(option.id, cap.choices);
-        if (capped > most) add("option-cap", `${option.name} takes at most ${most} of ${cap.choices.map((w) => `wargear:${w}`).join(", ")}, has ${capped}`);
-      }
-      for (const requirement of optionRequirements(option.data)) {
-        if (taken > 0 && takenOf(requirement.option, requirement.choices) === 0) {
-          add("option-unavailable", `${option.name} needs one of ${requirement.choices.map((w) => `wargear:${w}`).join(", ")} from roster-option:${requirement.option}`);
-        }
-      }
-    }
-    // Uniform options of several carriers take one choice together, leaving out one whose carriers are not fielded or
-    // took nothing but substitutes, as many as it allows (none where its maximum is 0).
-    for (const group of unit.data.uniformOptions ?? []) {
-      const members = group.flatMap((id) => options.filter((o) => o.id === id));
-      const chosen = members.flatMap((option) => {
-        const carriers = option.data.carrier ? (counts.get(option.data.carrier) ?? 0) : total;
-        const substitutes = option.data.substitutes ?? [];
-        const { max } = optionBounds(option, total, carriers);
-        if (!carriers || takenOf(option.id, substitutes) === max) return [];
-        return [Object.entries(picked.options?.[option.id] ?? {}).filter(([w, n]) => n > 0 && !substitutes.includes(w)).map(([w]) => w)];
-      });
-      const choices = new Set(chosen.flat());
-      if (choices.size > 1 || (choices.size === 1 && chosen.some((c) => !c.length))) {
-        add("option-uniform", `${members.map((o) => o.name).join(", ")} take one choice together, or none of them takes one`);
-      }
-    }
-    for (const group of unit.data.optionGroups ?? []) {
-      const taken = group.options.reduce((sum, { option, choices, weight = 1 }) => sum + weight * takenOf(option, choices), 0);
-      const carriers = group.carrier ? (counts.get(group.carrier) ?? 0) : total;
-      const most = group.bySize?.find(({ size }) => size === total)?.max ?? group.max * blocks(group.per, total, carriers);
-      const least = (group.min ?? 0) * blocks(group.per, total, carriers);
-      const members = group.options.map(({ option }) => `roster-option:${option}`).join(", ");
-      if (taken > most) add("option-group-count", `${members} together take at most ${most}, have ${taken}`);
-      else if (taken < least) add("option-group-count", `${members} together take at least ${least}, have ${taken}`);
-    }
-
+    const held = carried(definitions, picked);
     const offers = (unit.data.allegiances ?? []).filter((offer) => !offer.detachment || detachmentIds.includes(offer.detachment));
     if (picked.allegiance === undefined) {
       if (offers.some((offer) => offer.required)) add("allegiance-missing", `${unit.name} needs an allegiance`);
@@ -391,19 +443,15 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
         if (kept && keeper.id !== enhancement.data.detachment && holdsAll(keywords, kept)) add("enhancement-exclusive", `${unit.name} takes only ${keeper.name} enhancements`);
       }
       if (entry >= 0 && !allies[entry]!.enhancements) add("ally-enhancement", `${unit.name} cannot take enhancements`);
-      const { requiredWargear, epicHeroes, nonCharacters, notWarlord } = enhancement.data.eligibility;
+      const bearer = bearerOf(definitions, enhancement.data);
+      // An automatic enhancement is had, never taken, so the rules for who may take one as a choice do not apply to it.
       const automaticallyHad = enhancement.data.automatic === true;
-      // A model of the unit bears it: one fielded model whose keywords, the unit's and its own, it allows, in any letter case.
-      const bears = (keywords: string[]) => {
-        const has = hasKeyword(keywords);
-        if (!automaticallyHad && ((!nonCharacters && !has("CHARACTER")) || (!epicHeroes && has("EPIC HERO")))) return false;
-        return matches(enhancement, unit.id, keywords);
-      };
-      const carries = !requiredWargear || requiredWargear.some((w) => (held.get(w) ?? 0) > 0);
-      if ((!automaticallyHad && unit.data.enhancements === false) || !fielded.some((m) => bears(m.keywords)) || !carries) {
-        add("enhancement-keywords", `${unit.name} cannot take ${enhancement.name}`);
-      }
-      if (!automaticallyHad && notWarlord && picked.warlord !== undefined) add("enhancement-keywords", `${enhancement.name} cannot be taken by the warlord's unit`);
+      // A model of the unit bears it: one whose keywords, the unit's and its own, it allows, in any letter case.
+      const bears = musteredKeywords(picked, unit).some((k) => (automaticallyHad || takesAsChoice(bearer, k)) && matchesBearer(bearer, unit.id, k));
+      // A unit given by its size alone has no wargear read, so what it carries is not checked.
+      const carries = sizeOnly(picked) || bearer.carries(held);
+      if ((!automaticallyHad && unit.data.enhancements === false) || !bears || !carries) add("enhancement-keywords", `${unit.name} cannot take ${enhancement.name}`);
+      if (!automaticallyHad && bearer.notWarlord && picked.warlord !== undefined) add("enhancement-keywords", `${enhancement.name} cannot be taken by the warlord`);
       const copy = (enhancementCopies.get(enhancement.id) ?? 0) + 1;
       enhancementCopies.set(enhancement.id, copy);
       const most = enhancement.data.perRoster ?? 1;
@@ -412,12 +460,20 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
       if (copy === 1 && !enhancement.data.outsideLimit && ++enhancementCount === (size?.enhancements ?? Infinity) + 1) add("enhancement-limit", `a roster takes at most ${size!.enhancements} enhancements`);
     }
 
-    for (const e of automatic) if (fielded.some((m) => matches(e, unit.id, m.keywords))) given.add(e.id);
+    for (const e of automatic) {
+      const bearer = bearerOf(definitions, e.data);
+      if (musteredKeywords(picked, unit).some((k) => matchesBearer(bearer, unit.id, k))) given.add(e.id);
+    }
 
+    if (options.unitPoints) {
+      costs[i] = options.unitPoints[i] ?? 0;
+      return;
+    }
     // An automatic enhancement's points are in the unit's cost for its detachment.
     const named = picked.enhancement ? definitions.get("enhancement", picked.enhancement) : undefined;
     const enhancement = named?.data.automatic ? undefined : named;
     const enhancementFaction = enhancement ? (definitions.get("detachment", enhancement.data.detachment)?.data.faction ?? "") : "";
+    const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
     costs[i] =
       (enhancement ? price({ kind: "enhancement", faction: enhancementFaction, detachment: enhancement.data.detachment, enhancement: enhancement.id }) : 0) +
       price({ kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, mix: Object.fromEntries(counts) }) +
@@ -444,11 +500,15 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   for (const shared of unitLimits) {
     if (shared.count < (shared.min ?? 0)) rosterProblem("unit-limit", `a roster holds at least ${shared.min} ${shared.named} units, has ${shared.count}`);
   }
+  const priced = options.points !== undefined || options.unitPoints !== undefined;
   allies.forEach((ally, a) => {
     const units = members[a]!;
     const allyPoints = units.reduce((sum, i) => sum + costs[i]!, 0);
+    // The allies are named by the factions of the units the roster takes under the entry.
+    const factions = [...new Set(units.map((i) => definitions.get("unit", roster.units[i]!.unit)!.data.faction))];
+    const allied = factions.map((id) => definitions.get("faction", id)?.name ?? id).join(" and ");
     for (const row of ally.points ?? []) {
-      if (options.points && row.battleSize === battleSize && allyPoints > row.max) rosterProblem("ally-points", `allied units cost at most ${row.max} points, cost ${allyPoints}`);
+      if (priced && row.battleSize === battleSize && allyPoints > row.max) rosterProblem("ally-points", `allied ${allied} units cost at most ${row.max} points, cost ${allyPoints}`);
     }
     for (const limit of ally.limits ?? []) {
       if (limit.battleSize !== battleSize) continue;
@@ -478,6 +538,21 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   if (warlords === 0) {
     for (const required of requiredWarlords) rosterProblem("warlord-required", `${required.name} needs one of ${required.models.map((m) => `model:${m}`).join(", ")} as warlord`);
   }
+  // A model that must be the warlord (`warlord: "required"`), fielded, is it unless another such model already is.
+  const mustLead = (picked: RosterUnit) => {
+    const counts = modelCounts(definitions, picked);
+    return definitions.modelsOf(picked.unit).filter((m) => m.data.warlord === "required" && (counts.get(m.id) ?? 0) > 0);
+  };
+  const holder = roster.units.find((u) => u.warlord !== undefined);
+  if (!holder) {
+    const required = [...new Set(roster.units.flatMap((picked) => (definitions.get("unit", picked.unit) ? mustLead(picked).map((m) => m.id) : [])))];
+    if (required.length) rosterProblem("warlord-required", `a model that must be the warlord needs one of ${required.map((m) => `model:${m}`).join(", ")} as warlord`);
+  } else if (definitions.get("model", holder.warlord!)?.data.warlord !== "required") {
+    roster.units.forEach((picked, at) => {
+      if (!definitions.get("unit", picked.unit)) return;
+      for (const model of mustLead(picked)) problems.push({ code: "warlord-required", unit: at, message: `model:${model.id} must be the warlord` });
+    });
+  }
   if (options.points && size) {
     const total = costs.reduce((sum, n) => sum + n, 0);
     if (total > size.points) rosterProblem("roster-points", `a roster costs at most ${size.points} points, costs ${total}`);
@@ -487,26 +562,149 @@ export function checkRoster(definitions: Definitions, roster: Roster, options: C
   return problems;
 }
 
+/**
+ * Every reason one unit's models and wargear alone are not legal, in a roster of `army` (its `faction`) where that is
+ * known: an option the army closes takes nothing, and one it leaves undecided keeps what it takes and is held to no
+ * minimum (`armyOpens`). `checkRoster` reports these for each unit it does not read by its size alone.
+ */
+export function checkUnit(definitions: RosterDefinitions, picked: RosterUnit, army?: string): Problem[] {
+  const problems: Problem[] = [];
+  const add = (code: ProblemCode, message: string) => problems.push({ code, message });
+  const current = (kind: DefinitionKind, id: string) => isCurrent(definitions, kind, id, add);
+  if (current("unit", picked.unit)) unitProblems(definitions, picked, definitions.get("unit", picked.unit)!, add, current, army);
+  return problems;
+}
+
+function unitProblems(
+  definitions: RosterDefinitions,
+  picked: RosterUnit,
+  unit: Definition<"unit">,
+  add: (code: ProblemCode, message: string) => void,
+  current: (kind: DefinitionKind, id: string) => boolean,
+  army: string | undefined,
+) {
+  const models = definitions.modelsOf(unit.id);
+  const counts = modelCounts(definitions, picked);
+  const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  for (const model of models) {
+    const count = counts.get(model.id)!;
+    const { min, max } = modelBounds(model.data, total);
+    if (!Number.isSafeInteger(count) || count < min || count > max) {
+      add("model-count", `${model.name} needs ${min}-${max} models, has ${count}`);
+    }
+  }
+  for (const group of unit.data.modelGroups ?? []) {
+    const count = group.models.reduce((sum, id) => sum + (counts.get(id) ?? 0), 0);
+    const { min, max } = modelBounds(group, total);
+    if (count < min || count > max) {
+      const names = group.models.map((id) => definitions.get("model", id)?.name ?? id);
+      add("model-group-count", `${names.join(", ")} together need ${min}-${max} models, have ${count}`);
+    }
+  }
+  if (!unit.data.sizes.includes(total)) add("unit-size", `${unit.name} fields ${unit.data.sizes.join(" or ")} models, has ${total}`);
+  const fits = (composition: Record<string, Bounds>) =>
+    models.every((m) => counts.get(m.id)! >= (composition[m.id]?.min ?? 0) && counts.get(m.id)! <= (composition[m.id]?.max ?? 0));
+  if (unit.data.compositions && !unit.data.compositions.some(fits)) add("unit-composition", `${unit.name} fields its models in none of its compositions`);
+
+  const options = definitions.optionsOf(unit.id);
+  for (const [id, chosen] of Object.entries(picked.options ?? {})) {
+    if (!current("roster-option", id)) continue;
+    const option = options.find((o) => o.id === id);
+    if (!option) {
+      add("unit-option", `roster-option:${id} is not offered to ${unit.name}`);
+      continue;
+    }
+    const selections = Object.entries(chosen);
+    if (selections.some(([, n]) => !Number.isSafeInteger(n) || n < 0)) add("option-quantity", `${option.name} needs non-negative whole counts`);
+    for (const [wargear] of selections.filter(([, n]) => n > 0)) {
+      if (current("wargear", wargear) && !option.data.choices.includes(wargear)) add("option-choice", `${option.name} does not offer wargear:${wargear}`);
+    }
+  }
+  const takenOf = (optionId: string, only?: string[]) =>
+    Object.entries(picked.options?.[optionId] ?? {})
+      .filter(([w, n]) => n > 0 && (!only || only.includes(w)))
+      .reduce((sum, [, n]) => sum + n, 0);
+  for (const option of options) {
+    const carriers = option.data.carrier ? (counts.get(option.data.carrier) ?? 0) : total;
+    const opens = armyOpens(option.data, army);
+    const bounds = optionBounds(option, total, carriers);
+    // An option the army closes or leaves undecided has no minimum, and one it closes takes nothing.
+    const { min, max } = opens === true ? bounds : { min: 0, max: bounds.max };
+    const taken = takenOf(option.id);
+    if (opens === false && taken > 0) add("option-unavailable", `${option.name} is not offered in ${definitions.get("faction", army!)?.name ?? army} armies`);
+    const substitutes = option.data.substitutes ?? [];
+    const substituted = takenOf(option.id, substitutes);
+    const kinds = Object.entries(picked.options?.[option.id] ?? {}).filter(([w, n]) => n > 0 && !substitutes.includes(w)).length;
+    if (taken < min || taken > max) add("option-count", `${option.name} takes ${min}-${max}, has ${taken}`);
+    else if (option.data.uniform && (kinds > 1 || (taken > substituted && taken !== max))) {
+      add("option-uniform", `${option.name} is taken ${max} times with one choice besides its substitutes, or not at all`);
+    }
+    for (const cap of option.data.caps ?? []) {
+      const sized = cap.bySize?.find(({ size }) => size === total);
+      const most = sized && carriers > 0 ? sized.max : cap.max * blocks(cap.per, total, carriers);
+      const capped = takenOf(option.id, cap.choices);
+      if (capped > most) add("option-cap", `${option.name} takes at most ${most} of ${cap.choices.map((w) => `wargear:${w}`).join(", ")}, has ${capped}`);
+    }
+    for (const requirement of optionRequirements(option.data)) {
+      if (taken > 0 && takenOf(requirement.option, requirement.choices) === 0) {
+        add("option-unavailable", `${option.name} needs one of ${requirement.choices.map((w) => `wargear:${w}`).join(", ")} from roster-option:${requirement.option}`);
+      }
+    }
+  }
+  // Uniform options of several carriers take one choice together, leaving out one whose carriers are not fielded or
+  // took nothing but substitutes, as many as it allows (none where its maximum is 0).
+  for (const group of unit.data.uniformOptions ?? []) {
+    const members = group.flatMap((id) => options.filter((o) => o.id === id));
+    const chosen = members.flatMap((option) => {
+      const carriers = option.data.carrier ? (counts.get(option.data.carrier) ?? 0) : total;
+      const substitutes = option.data.substitutes ?? [];
+      const { max } = optionBounds(option, total, carriers);
+      if (!carriers || takenOf(option.id, substitutes) === max) return [];
+      return [Object.entries(picked.options?.[option.id] ?? {}).filter(([w, n]) => n > 0 && !substitutes.includes(w)).map(([w]) => w)];
+    });
+    const choices = new Set(chosen.flat());
+    if (choices.size > 1 || (choices.size === 1 && chosen.some((c) => !c.length))) {
+      add("option-uniform", `${members.map((o) => o.name).join(", ")} take one choice together, or none of them takes one`);
+    }
+  }
+  for (const group of unit.data.optionGroups ?? []) {
+    const taken = group.options.reduce((sum, { option, choices, weight = 1 }) => sum + weight * takenOf(option, choices), 0);
+    const carriers = group.carrier ? (counts.get(group.carrier) ?? 0) : total;
+    const most = group.bySize?.find(({ size }) => size === total)?.max ?? group.max * blocks(group.per, total, carriers);
+    const least = (group.min ?? 0) * blocks(group.per, total, carriers);
+    // A limit on named wargear across options is said of that wargear, with what each counts for where that is more than
+    // one; a limit on whole options, of the options.
+    const weights = new Map(group.options.flatMap(({ choices, weight = 1 }) => (choices ?? []).map((id) => [id, weight] as const)));
+    const wargear = group.options.every(({ choices }) => choices?.length)
+      ? [...weights].map(([id, weight]) => (weight === 1 ? `wargear:${id}` : `wargear:${id} (counts as ${weight})`))
+      : null;
+    const names = (wargear ?? group.options.map(({ option }) => `roster-option:${option}`)).join(", ");
+    if (taken > most) add("option-group-count", `${names} together take at most ${most}, have ${taken}`);
+    else if (taken < least) add("option-group-count", `${names} together take at least ${least}, have ${taken}`);
+  }
+}
+
 /** Adds `n` of the wargear, and of everything it bundles, to `into`. */
-function carryInto(definitions: Definitions, into: Map<string, number>, id: string, n: number) {
+function carryInto(definitions: Pick<RosterDefinitions, "get">, into: Map<string, number>, id: string, n: number) {
   into.set(id, (into.get(id) ?? 0) + n);
   for (const [inner, k] of Object.entries(definitions.get("wargear", id)?.data.includes ?? {})) carryInto(definitions, into, inner, n * k);
 }
 
 /** How many of each wargear the unit's selections of one option add, with bundles expanded. */
-function addedBy(definitions: Definitions, picked: RosterUnit, option: string): Map<string, number> {
+function addedBy(definitions: Pick<RosterDefinitions, "get">, picked: RosterUnit, option: string): Map<string, number> {
   const added = new Map<string, number>();
   for (const [id, n] of Object.entries(picked.options?.[option] ?? {})) if (n > 0) carryInto(definitions, added, id, n);
   return added;
 }
 
 /** How many of each wargear the unit carries: its models' and its own, changed by the options it takes, with bundles expanded. */
-function carried(definitions: Definitions, unit: Definition<"unit">, counts: Map<string, number>, picked: RosterUnit): Map<string, number> {
+export function carried(definitions: Pick<RosterDefinitions, "get" | "modelsOf" | "optionsOf">, picked: RosterUnit): Map<string, number> {
   const held = new Map<string, number>();
   const carry = (id: string, n: number) => carryInto(definitions, held, id, n);
-  for (const model of definitions.modelsOf(unit.id)) for (const [id, n] of Object.entries(model.data.wargear)) carry(id, n * (counts.get(model.id) ?? 0));
-  for (const [id, n] of Object.entries(unit.data.wargear ?? {})) carry(id, n);
-  for (const option of definitions.optionsOf(unit.id)) {
+  const counts = modelCounts(definitions, picked);
+  for (const model of definitions.modelsOf(picked.unit)) for (const [id, n] of Object.entries(model.data.wargear)) carry(id, n * (counts.get(model.id) ?? 0));
+  for (const [id, n] of Object.entries(definitions.get("unit", picked.unit)?.data.wargear ?? {})) carry(id, n);
+  for (const option of definitions.optionsOf(picked.unit)) {
     for (const [id, n] of Object.entries(picked.options?.[option.id] ?? {})) {
       if (!(n > 0)) continue;
       carry(id, n);
