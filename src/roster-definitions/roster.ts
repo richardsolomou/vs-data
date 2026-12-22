@@ -446,7 +446,8 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
       const offer = offers.find((o) => o.choices.includes(allegiance));
       const needed = offer?.requires?.[allegiance];
       if (!offer) add("allegiance-choice", `${unit.name} cannot take allegiance:${allegiance}`);
-      else if (needed && !((held.get(needed) ?? 0) > 0)) add("allegiance-requires", `allegiance:${allegiance} needs ${unit.name} to carry wargear:${needed}`);
+      // A unit given by its size alone has no wargear read, so what its allegiance needs it to carry is not checked.
+      else if (needed && !sizeOnly(picked) && !((held.get(needed) ?? 0) > 0)) add("allegiance-requires", `allegiance:${allegiance} needs ${unit.name} to carry wargear:${needed}`);
     }
 
     if (picked.enhancement && current("enhancement", picked.enhancement, i)) {

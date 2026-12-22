@@ -1830,3 +1830,7 @@ test("the roster check words its problems as players read them", () => {
   ]);
   assert.deepEqual(messages(validated.definitions, incursion([{ unit: LORD, warlord: LORD_MODEL, enhancement: SIGIL }])), ["Ash Sigil cannot be taken by the warlord"]);
 });
+
+test("a unit given by its size alone is not held to the wargear its allegiance needs", () => {
+  assert.deepEqual(codes(v12, incursion([{ unit: DRONES }, { unit: IMPS, size: 5, allegiance: SMOKE }], [ASH_PACT])), []);
+});
