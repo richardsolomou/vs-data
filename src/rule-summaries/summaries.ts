@@ -93,11 +93,12 @@ export const KINDS: SummaryKind[] = ["ability", "core-rule", "core-ability", "co
 const ajv = new Ajv2020({ allErrors: true }).addSchema(schema).addSchema(factsSchema);
 const checkData = new Map(KINDS.map((kind) => [kind, ajv.getSchema(`${schema.$id}#/$defs/${kind}`)!]));
 const checkFacts = new Map(
-  ["plain", "ability-fields", "stratagem", "enhancement-fields", "mission-award"].map((shape) => [shape, ajv.getSchema(`${factsSchema.$id}#/$defs/${shape}`)!]),
+  ["plain", "core-rule-fields", "ability-fields", "stratagem", "enhancement-fields", "mission-award"].map((shape) => [shape, ajv.getSchema(`${factsSchema.$id}#/$defs/${shape}`)!]),
 );
 // Which `vs-data-facts` shape a record's fields take: its kind's, or for an ability its rule type's.
 function factsShape(kind: SummaryKind, data: SummaryData): string {
   if (kind === "mission-award") return "mission-award";
+  if (kind === "core-rule") return "core-rule-fields";
   const ruleType = (data as AbilityData).ruleType;
   if (kind === "ability" && ruleType === "enhancement") return "enhancement-fields";
   if (kind === "ability" && STRATAGEMS.has(ruleType)) return "stratagem";

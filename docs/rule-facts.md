@@ -18,6 +18,7 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain` and `heals`, `detail` |
 | any other `ability`, `core-ability`, `weapon-ability` | the effect blocks, `detail` |
 | `mission-award` | `award` (required), `detail` |
+| `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `detail` |
 | any other summary kind | `detail` |
 
 A Stratagem's CP cost, phases, turns and type are the record's own `cp` and `stratagem` fields, not facts.
@@ -72,6 +73,17 @@ Keywords are written in upper case, as the rules print them.
 | `mutuallyExclusive` | `true` when the award cannot be claimed together with the card's other mutually exclusive awards. |
 | `rounds` | The battle rounds it can be scored in, ascending. |
 | `endOfBattle` | `true` when it can also be scored at the end of the battle. |
+
+**`coreCp`**, **`secondaryChoice`** and **`tacticalSwap`** give the numbers of a battle's turn that a core rule prints, on the record that prints them. Each is read from the rule as the source the record cites prints it.
+
+| Block | Field | Meaning |
+| --- | --- | --- |
+| `coreCp` | `cp` | The CP each player gains in the Gain Core CP step of every Command phase. On `core-rule` `gain-core-cp`. |
+| `secondaryChoice` | `fixed` | How many Fixed Missions a player who picks Fixed Secondary Missions notes down. On the pack's Select Secondary Missions rule, as `chapter-approved.select-secondary-missions`. |
+| `tacticalSwap` | `cp` | The CP a player pays to discard active Tactical Missions and draw new ones. On the pack's Tactical Secondary Missions rule, as `chapter-approved.tactical-secondary-missions`. |
+| | `perBattle` | How many times a player can do it in a battle. |
+| | `phase`, `at` | The phase it is done in (`command`), and whether at its `phase-start` or `phase-end`, in the player's own turn. |
+| | `discard`, `draw` | How many active cards are discarded, and how many new cards are drawn. |
 
 ### Effect blocks
 
