@@ -144,8 +144,11 @@ export function rosterDetachments(roster: Roster): string[] {
   return roster.detachment === undefined || listed.includes(roster.detachment) ? listed : [roster.detachment, ...listed];
 }
 
-/** The detachments that shape the roster's units: its `grantingDetachments`, else all of its detachments. */
-export const grantingDetachments = (roster: Roster): string[] => roster.grantingDetachments ?? rosterDetachments(roster);
+/** The detachments that shape the roster's units: those of its `grantingDetachments` it lists, else all of them. */
+export function grantingDetachments(roster: Roster): string[] {
+  const listed = rosterDetachments(roster);
+  return roster.grantingDetachments?.filter((id) => listed.includes(id)) ?? listed;
+}
 
 /** Every catalogue reference a roster holds, for `checkUpgrade` before reading it under another release. */
 export function rosterRefs(roster: Roster): Ref[] {
@@ -366,6 +369,16 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
     return models.length ? models.map((m) => changed(mustered, [...keywords, ...(m.data.keywords ?? [])], "fielded")) : [keywords];
   };
   const warlords = roster.units.filter((u) => u.warlord !== undefined).length;
+  // A model that must be the warlord (`warlord: "required"`), fielded, is it unless another such model already is.
+  const mustLead = (picked: RosterUnit) => {
+    const counts = modelCounts(definitions, picked);
+    return definitions.modelsOf(picked.unit).filter((m) => m.data.warlord === "required" && (counts.get(m.id) ?? 0) > 0);
+  };
+  const holder = roster.units.find((u) => u.warlord !== undefined);
+  // Beside another warlord, each unit fielding a model that must be the warlord is told so. A warlord that must be it
+  // leads where its unit fields it, as a unit given by its size alone does.
+  const leads = holder !== undefined && definitions.get("model", holder.warlord!)?.data.warlord === "required" && (sizeOnly(holder) || mustLead(holder).some((m) => m.id === holder.warlord));
+  const toldToLead = holder !== undefined && !leads;
   roster.units.forEach((picked, i) => {
     const add = (code: ProblemCode, message: string) => problems.push({ code, unit: i, message });
     if (!current("unit", picked.unit, i)) return;
@@ -420,6 +433,7 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
         if (inUnit && !required.models.includes(warlord)) add("warlord-required", `${required.name} needs one of ${required.models.map((m) => `model:${m}`).join(", ")} as warlord`);
       }
     }
+    if (toldToLead) for (const model of mustLead(picked)) add("warlord-required", `model:${model.id} must be the warlord`);
     if (!sizeOnly(picked)) unitProblems(definitions, picked, unit, add, (kind, id) => current(kind, id, i), roster.faction);
     else if (!unit.data.sizes.includes(picked.size!)) add("unit-size", `${unit.name} fields ${unit.data.sizes.join(" or ")} models, has ${picked.size}`);
 
@@ -473,11 +487,13 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
     const named = picked.enhancement ? definitions.get("enhancement", picked.enhancement) : undefined;
     const enhancement = named?.data.automatic ? undefined : named;
     const enhancementFaction = enhancement ? (definitions.get("detachment", enhancement.data.detachment)?.data.faction ?? "") : "";
-    const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+    // A unit given by its size alone costs that size, with no mix of models and no wargear read.
+    const total = sizeOnly(picked) ? picked.size! : [...counts.values()].reduce((sum, n) => sum + n, 0);
+    const mix = sizeOnly(picked) ? {} : { mix: Object.fromEntries(counts) };
     costs[i] =
       (enhancement ? price({ kind: "enhancement", faction: enhancementFaction, detachment: enhancement.data.detachment, enhancement: enhancement.id }) : 0) +
-      price({ kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, mix: Object.fromEntries(counts) }) +
-      [...held]
+      price({ kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, ...mix }) +
+      [...(sizeOnly(picked) ? [] : held)]
         .filter(([item]) => !definitions.get("wargear", item)?.data.includes)
         .reduce((sum, [item, n]) => {
           // The copies an option row adds cost that row's price, and the rest the item's price outside any row.
@@ -538,20 +554,9 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
   if (warlords === 0) {
     for (const required of requiredWarlords) rosterProblem("warlord-required", `${required.name} needs one of ${required.models.map((m) => `model:${m}`).join(", ")} as warlord`);
   }
-  // A model that must be the warlord (`warlord: "required"`), fielded, is it unless another such model already is.
-  const mustLead = (picked: RosterUnit) => {
-    const counts = modelCounts(definitions, picked);
-    return definitions.modelsOf(picked.unit).filter((m) => m.data.warlord === "required" && (counts.get(m.id) ?? 0) > 0);
-  };
-  const holder = roster.units.find((u) => u.warlord !== undefined);
   if (!holder) {
     const required = [...new Set(roster.units.flatMap((picked) => (definitions.get("unit", picked.unit) ? mustLead(picked).map((m) => m.id) : [])))];
     if (required.length) rosterProblem("warlord-required", `a model that must be the warlord needs one of ${required.map((m) => `model:${m}`).join(", ")} as warlord`);
-  } else if (definitions.get("model", holder.warlord!)?.data.warlord !== "required") {
-    roster.units.forEach((picked, at) => {
-      if (!definitions.get("unit", picked.unit)) return;
-      for (const model of mustLead(picked)) problems.push({ code: "warlord-required", unit: at, message: `model:${model.id} must be the warlord` });
-    });
   }
   if (options.points && size) {
     const total = costs.reduce((sum, n) => sum + n, 0);

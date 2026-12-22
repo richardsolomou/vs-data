@@ -1766,3 +1766,67 @@ test("an enhancement's rule facts name the unit and the wargear its bearer must 
   );
   assert.deepEqual(found, [0, 1, 1]);
 });
+
+test("a unit given by its size alone is priced at that size", () => {
+  const roster = (wardens: RosterUnit) => incursion([{ unit: COLOSSUS }, { unit: COLOSSUS }, { unit: KINDLER }, { unit: LORD }, { unit: LORD }, wardens, { unit: `${EH}.cinder-pack`, size: 6 }]);
+  const messages = (r: Roster) => checkRoster(v12, r, { points: points12 }).filter((p) => p.code === "roster-points").map((p) => p.message);
+  assert.deepEqual(messages(roster({ unit: WARDENS, size: 10 })), messages(roster({ unit: WARDENS, models: { [WARDEN]: 9, [`${WARDENS}.leader`]: 1 } })));
+  assert.deepEqual(messages(roster({ unit: WARDENS, size: 10 })), ["a roster costs at most 1000 points, costs 1010"]);
+});
+
+test("a roster's granting detachments are only those it lists", () => {
+  assert.deepEqual(codes(v12, { ...incursion([{ unit: WARDENS }]), grantingDetachments: [ASH_PACT] }), []);
+});
+
+test("a unit checked alone in an army not yet known takes no option that army might require", () => {
+  const validated = seerRelic({ factions: [EH] });
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  const found = [undefined, EH, "synthetic.cinder-court"].map((army) => checkUnit(validated.definitions, { unit: SEER }, army).map((p) => p.code));
+  assert.deepEqual(found, [[], ["option-count"], []]);
+});
+
+test("an index's status turns an ID without a definition into not-current, or missing-definition where current", () => {
+  const without = (status?: "retired" | "absent" | "current"): RosterDefinitions => ({
+    get: ((kind: string, id: string) => (kind === "unit" && id === WARDENS ? undefined : v11.get(kind as never, id))) as RosterDefinitions["get"],
+    all: v11.all,
+    modelsOf: v11.modelsOf,
+    optionsOf: v11.optionsOf,
+    ...(status ? { status: () => status } : {}),
+  });
+  const found = [undefined, "current", "retired", "absent"].map((status) =>
+    checkRoster(without(status as never), edited((r) => (r.units = [r.units[0]!]))).map((p) => `${p.code} ${p.message}`),
+  );
+  assert.deepEqual(found, [
+    [`missing-definition unit:${WARDENS} has no definition`],
+    [`missing-definition unit:${WARDENS} has no definition`],
+    [`not-current unit:${WARDENS} is retired`],
+    [`not-current unit:${WARDENS} is absent`],
+  ]);
+});
+
+test("a warlord that must be the warlord but is not fielded leaves other such models told to lead", () => {
+  const roster = incursion([{ unit: WARDENS, models: fielded(0), warlord: `${WARDENS}.leader` }, { unit: SEER }]);
+  assert.deepEqual(codes(requiredWarlords(), roster), ["0 warlord-ineligible", "1 warlord-required"]);
+});
+
+test("a unit told to lead is reported in roster order", () => {
+  const roster = incursion([{ unit: SEER }, { unit: LORD, warlord: LORD_MODEL, enhancement: SIGIL }, { unit: LORD, enhancement: SIGIL }]);
+  assert.deepEqual(codes(requiredWarlords(), roster), ["0 warlord-required", "2 enhancement-repeated"]);
+});
+
+test("the roster check words its problems as players read them", () => {
+  const messages = (definitions: Definitions, roster: Roster, options = {}) => checkRoster(definitions, roster, options).map((p) => p.message);
+  assert.deepEqual(messages(v12, incursion([{ unit: DRONES }, IMP, IMP], [ASH_PACT]), { points: points12 }), ["allied Ember Host units cost at most 65 points, cost 120"]);
+  const { identity, records } = input("1.2");
+  (find(records, "unit", WARDENS).data as any).optionGroups = [
+    { options: [{ option: `${WARDENS}.cannon`, choices: ["synthetic.cinder-cannon"], weight: 2 }, { option: `${WARDENS}.projector`, choices: ["synthetic.scorch-projector"] }], max: 2 },
+  ];
+  identity.entries.find((e) => e.id === WARDENS)!.references!.push({ kind: "wargear", id: "synthetic.cinder-cannon" }, { kind: "wargear", id: "synthetic.scorch-projector" });
+  Object.assign((find(records, "enhancement", SIGIL).data as any).eligibility, { notWarlord: true });
+  const validated = validateDefinitions(identity, records);
+  if (!validated.ok) assert.fail(validated.errors.join("\n"));
+  assert.deepEqual(messages(validated.definitions, { ...legal12, units: [legal12.units[0]!] }), [
+    "wargear:synthetic.cinder-cannon (counts as 2), wargear:synthetic.scorch-projector together take at most 2, have 3",
+  ]);
+  assert.deepEqual(messages(validated.definitions, incursion([{ unit: LORD, warlord: LORD_MODEL, enhancement: SIGIL }])), ["Ash Sigil cannot be taken by the warlord"]);
+});
