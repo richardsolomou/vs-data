@@ -429,6 +429,78 @@ test("an ID dropped since the previous release blocks the release", () => {
   assert.deepEqual(errors(dir, "0.3.0", first()), ["identity.json: synthetic 1.1 drops mission-layout:synthetic.layout.hammer"]);
 });
 
+const OPTION = "synthetic.warden-squad.lance-upgrade";
+const LANCE = "synthetic.pulse-lance";
+const GLAIVE = "synthetic.chain-glaive";
+const lost = (choice: string) => `previous: roster-option:${OPTION} wargear:${choice} is no longer offered; restore it, retire it in favour of a choice the option offers, or accept the loss in accepted-losses.json`;
+
+// Revision `revision` of one rules version, whose option offers `choices`.
+function offering(choices: string[], revision = 2): string {
+  const dir = input("1.0");
+  edit(join(dir, "identity.json"), (value) => { value.revision = revision; });
+  edit(join(dir, "records/rosters/lance-upgrade.json"), (value) => { value.data = { choices }; });
+  return dir;
+}
+const offeredBoth = () => build(offering([LANCE, GLAIVE], 1));
+const retire = (dir: string, kind: string, id: string, replacedBy: string[]) =>
+  edit(join(dir, "identity.json"), (value) => { value.entries.find((e: { kind: string; id: string }) => e.kind === kind && e.id === id).retired = { replacedBy }; });
+const accept = (dir: string, since: string, choice: string) =>
+  writeFileSync(join(dir, "accepted-losses.json"), JSON.stringify({ formatVersion: 1, losses: [{ since, option: OPTION, choice, reason: "The datasheet no longer offers it." }] }));
+
+test("a choice an option offered in the previous release and drops blocks the release", () => {
+  assert.deepEqual(errors(offering([GLAIVE, LANCE]), "0.3.0", offeredBoth()), []);
+  assert.deepEqual(errors(offering([LANCE]), "0.3.0", offeredBoth()), [lost(GLAIVE)]);
+});
+
+test("retiring a dropped choice keeps it only where its successor is offered", () => {
+  const retired = (offered: string, replacedBy: string[]) => {
+    const dir = offering([offered]);
+    rmSync(join(dir, "records/rosters/chain-glaive.json"));
+    retire(dir, "wargear", GLAIVE, replacedBy);
+    return errors(dir, "0.3.0", offeredBoth()).filter((e) => e.startsWith("previous:"));
+  };
+  assert.deepEqual(retired(LANCE, [LANCE]), []);
+  assert.deepEqual(retired(LANCE, ["synthetic.chainglaive"]), [lost(GLAIVE)]);
+  assert.deepEqual(retired(LANCE, []), [lost(GLAIVE)]);
+});
+
+test("a retired option's choices are kept where an option that replaces it offers them", () => {
+  const replaced = (choices: string[]) => {
+    const dir = offering([]);
+    const next = "synthetic.warden-squad.one-lance";
+    edit(join(dir, "identity.json"), (value) => { value.entries.push({ kind: "roster-option", id: next, name: "One lance" }); });
+    edit(join(dir, "records/rosters/lance-upgrade.json"), (value) => { value.id = next; value.data = { choices }; });
+    retire(dir, "roster-option", OPTION, [next]);
+    return errors(dir, "0.3.0", offeredBoth());
+  };
+  assert.deepEqual(replaced([LANCE, GLAIVE]), []);
+  assert.deepEqual(replaced([LANCE]), [lost(GLAIVE)]);
+});
+
+test("an accepted loss passes only the release after the one that last offered the choice", () => {
+  const dir = offering([LANCE]);
+  accept(dir, "0.2.0", GLAIVE);
+  const files = build(dir, "0.3.0", offeredBoth());
+  assert.equal([...files.keys()].some((path) => path.includes("accepted-losses")), false);
+  accept(dir, "0.1.0", GLAIVE);
+  assert.deepEqual(errors(dir, "0.3.0", offeredBoth()), [lost(GLAIVE)]);
+});
+
+test("an accepted loss that is not one, or gives no reason, blocks the release", () => {
+  const dir = offering([LANCE]);
+  accept(dir, "0.2.0", GLAIVE);
+  edit(join(dir, "accepted-losses.json"), (value) => { value.losses.push({ ...value.losses[0], choice: LANCE }); });
+  assert.deepEqual(errors(dir, "0.3.0", offeredBoth()), [`accepted-losses.json: roster-option:${OPTION} wargear:${LANCE} is not lost since 0.2.0`]);
+  edit(join(dir, "accepted-losses.json"), (value) => { delete value.losses[0].reason; });
+  assert.deepEqual(errors(dir, "0.3.0", offeredBoth()), ["accepted-losses.json: /losses/0 must have required property 'reason'"]);
+});
+
+test("a release of another rules version may drop a choice", () => {
+  const dir = input("1.1");
+  edit(join(dir, "records/rosters/one-lance.json"), (value) => { value.data = { choices: [LANCE] }; });
+  assert.deepEqual(errors(dir, "0.3.0", offeredBoth()), []);
+});
+
 test("a release no newer than the previous one is blocked", () => {
   assert.deepEqual(errors(input("1.1"), "0.2.0", first()), ["previous: release 0.2.0 must be newer than 0.2.0"]);
 });

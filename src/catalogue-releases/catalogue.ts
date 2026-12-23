@@ -18,8 +18,10 @@ import { canonicalJson, checkReleaseFiles, releaseFiles, sha256, type ReleaseFil
 import rosterSchema from "../roster-definitions/definitions.v1.schema.json" with { type: "json" };
 import rosterV2Schema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
 import terrainSchema from "../terrain/terrain.v1.schema.json" with { type: "json" };
+import acceptedLossesSchema from "./accepted-losses.v1.schema.json" with { type: "json" };
 import categoriesSchema from "./categories.v1.schema.json" with { type: "json" };
 import definitionsSchema from "./definitions.v1.schema.json" with { type: "json" };
+import { ACCEPTED_LOSSES, lostChoiceErrors, type AcceptedLosses } from "./lost-choices.ts";
 import manifestSchema from "./manifest.v1.schema.json" with { type: "json" };
 import recordSchema from "./record.v1.schema.json" with { type: "json" };
 
@@ -86,6 +88,7 @@ const SCHEMAS = new Map<string, object>([
 ]);
 
 const ajv = new Ajv2020({ allErrors: true }).addSchema(definitionsSchema);
+const checkAcceptedLosses = ajv.compile<AcceptedLosses>(acceptedLossesSchema);
 const checkCategories = ajv.compile<Categories>(categoriesSchema);
 const checkRecord = ajv.compile<CatalogueRecord>(recordSchema);
 const checkManifest = ajv.compile<Manifest>(manifestSchema);
@@ -99,7 +102,7 @@ const recordPath = (category: string, { kind, id }: Ref) => `records/${category}
 const localisationPath = (language: string) => `localisation/${language}.json`;
 
 // Builds a catalogue release from a directory holding `identity.json`, `categories.json`, an optional
-// `README.md`, `records/<category>/<name>.json` for each included category, and optional
+// `README.md` and `accepted-losses.json`, `records/<category>/<name>.json` for each included category, and optional
 // `localisation/<language>.json` files checked against the identity. `previous` is the
 // verified file set of the release this one follows; its changes are reported in the manifest. The
 // output depends only on those contents, never on file order, key order, formatting, or the machine.
@@ -110,7 +113,7 @@ export function buildCatalogueRelease(
   const errors: string[] = [];
   const top = sortedDir(dir);
   for (const entry of top) {
-    const allowed = entry.isFile() ? ["README.md", IDENTITY, "categories.json"] : entry.isDirectory() ? ["records", "localisation"] : [];
+    const allowed = entry.isFile() ? ["README.md", IDENTITY, "categories.json", ACCEPTED_LOSSES] : entry.isDirectory() ? ["records", "localisation"] : [];
     if (!allowed.includes(entry.name)) errors.push(`${entry.name}: not a catalogue input`);
   }
 
@@ -119,7 +122,10 @@ export function buildCatalogueRelease(
   const categoriesValue = readJson(join(dir, "categories.json"), "categories.json", errors);
   const categoriesOk = checkCategories(categoriesValue);
   if (!categoriesOk) errors.push(...schemaErrors("categories.json", checkCategories.errors));
-  if (errors.length > 0 || !identityResult.ok || !categoriesOk) return { ok: false, errors: errors.sort() };
+  const acceptedValue = top.some((e) => e.name === ACCEPTED_LOSSES) ? readJson(join(dir, ACCEPTED_LOSSES), ACCEPTED_LOSSES, errors) : { formatVersion: 1, losses: [] };
+  const acceptedOk = checkAcceptedLosses(acceptedValue);
+  if (!acceptedOk) errors.push(...schemaErrors(ACCEPTED_LOSSES, checkAcceptedLosses.errors));
+  if (errors.length > 0 || !identityResult.ok || !categoriesOk || !acceptedOk) return { ok: false, errors: errors.sort() };
   const identity = identityResult.release;
   const entryByKey = new Map(identity.entries.map((entry) => [key(entry), entry]));
   const declared = [...(categoriesValue as Categories).categories].sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -243,6 +249,12 @@ export function buildCatalogueRelease(
   }
 
   const before = previous && previousRelease(previous, identity, release, declared, errors);
+  // Another rules version changes what its options offer, so only a release of the same one is held to its choices.
+  if (before && sameVersion(before.manifest.rulesVersion, identity.rulesVersion)) {
+    const was = [...before.records.values()].filter(({ kind }) => kind === "roster-option").map(({ path }) => JSON.parse(before.files.get(path)!) as CatalogueRecord);
+    const now = [...records.values()].map(({ record }) => record).filter(({ kind }) => kind === "roster-option");
+    errors.push(...lostChoiceErrors({ since: before.manifest.release, before: offers(was), after: offers(now), identity, accepted: acceptedValue.losses }));
+  }
   if (errors.length > 0) return { ok: false, errors: errors.sort() };
 
   const files = new Map<string, string>([...SCHEMAS].map(([path, schema]) => [path, canonicalJson(schema)]));
@@ -439,6 +451,8 @@ export function readCatalogueRelease(dir: string): Build {
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, files: new Map([...files].sort(byPath)) };
 }
+
+const offers = (options: CatalogueRecord[]) => new Map(options.map(({ id, data }) => [id, (data as { choices?: string[] }).choices ?? []]));
 
 function sortedDir(dir: string) {
   return readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1));
