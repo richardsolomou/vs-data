@@ -1180,6 +1180,12 @@
         "option": {
           "$ref": "#/$defs/text"
         },
+        "exceptBearer": {
+          "const": true
+        },
+        "beside": {
+          "$ref": "#/$defs/selectors"
+        },
         "conditional": {
           "const": true
         }
@@ -1198,8 +1204,17 @@
       },
       "else": {
         "not": {
-          "required": [
-            "models"
+          "anyOf": [
+            {
+              "required": [
+                "models"
+              ]
+            },
+            {
+              "required": [
+                "exceptBearer"
+              ]
+            }
           ]
         }
       },
@@ -1208,6 +1223,12 @@
           "conditional"
         ],
         "option": [
+          "conditional"
+        ],
+        "exceptBearer": [
+          "conditional"
+        ],
+        "beside": [
           "conditional"
         ]
       }
