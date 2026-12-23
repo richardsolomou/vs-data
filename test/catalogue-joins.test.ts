@@ -1,0 +1,131 @@
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+import { buildCatalogueRelease } from "../src/catalogue-releases/catalogue.ts";
+import { validateProfiles } from "../src/datasheet-profiles/profiles.ts";
+import { joinConstruction, joinNames, joinRedirects, joinUnits, openRelease } from "../src/package/join.ts";
+import { validateDefinitions } from "../src/roster-definitions/definitions.ts";
+import { validateSummaries } from "../src/rule-summaries/summaries.ts";
+
+const built = buildCatalogueRelease(fileURLToPath(new URL("../fixtures/catalogue-joins", import.meta.url)), { release: "1.0.0", commit: "0123456789abcdef0123456789abcdef01234567" });
+if (!built.ok) assert.fail(built.errors.join("\n"));
+const { files } = built;
+const release = openRelease((path) => JSON.parse(files.get(path) ?? assert.fail(`${path} is not in the release`)));
+const { definitions, ...construction } = joinConstruction(release);
+
+const WARDENS = "ember.wardens";
+const CHAMPION = "ember.champion";
+const BRAZIER = `${WARDENS}.brazier`;
+
+test("the fixture is a release VS Data's own validators accept", () => {
+  const { identity } = release;
+  const errors = [validateDefinitions(identity, release.records(["rosters"])), validateProfiles(identity, release.records(["profiles"])), validateSummaries(identity, release.records(["rules-reference"]))];
+  assert.deepEqual(errors.flatMap((result) => (result.ok ? [] : result.errors)), []);
+});
+
+test("a piece of wargear has the rules its record names and each ability tied to it, by the ability's record before its entry", () => {
+  assert.deepEqual(definitions.wargear?.[BRAZIER]?.data.rules, [BRAZIER, `${WARDENS}.glow`]);
+  assert.deepEqual(definitions.wargear?.[`${WARDENS}.rifle`]?.data.rules, [`${CHAMPION}.relic`, `${WARDENS}.volley`]);
+});
+
+test("a unit has the unit abilities and army rules that reference it, and no provisional, absent or retired one", () => {
+  const { abilities, armyRules } = definitions.unit![WARDENS]!.data;
+  assert.deepEqual({ abilities, armyRules }, { abilities: [BRAZIER, `${WARDENS}.vigil`, `${WARDENS}.volley`], armyRules: ["ember.oath"] });
+});
+
+test("a Crucible unit has its provisional abilities, except one tied to wargear", () => {
+  assert.deepEqual(definitions.unit![CHAMPION]!.data.abilities, [`${CHAMPION}.duel`]);
+});
+
+test("a detachment has its rules, and a faction every army rule filed under it", () => {
+  assert.deepEqual(definitions.detachment?.["ember.vow"]?.data.rules, ["ember.vow.fervour"]);
+  assert.deepEqual(definitions.faction?.ember?.data.armyRules, ["ember.oath", "ember.pyre"]);
+});
+
+test("an enhancement is its rule facts, with its detachment and whether its definition makes it automatic", () => {
+  assert.deepEqual(definitions.enhancement, {
+    "ember.vow.sigil": {
+      name: "Sigil of Ash",
+      data: { type: "model", points: 15, eligibility: { basis: "rule-text", anyOf: [{ keywords: ["CHARACTER"] }] }, automatic: true, detachment: "ember.vow" },
+    },
+  });
+});
+
+test("the construction names the units no roster may hold, and only a sole successor as a replacement", () => {
+  assert.deepEqual([construction.unavailable, construction.replacements], [["ember.lost", "ember.old-wardens", "ember.split-pack"], { "ember.old-wardens": WARDENS }]);
+  assert.deepEqual(construction.points.map(({ id }) => id), ["ember-2"]);
+});
+
+test("a unit's datasheet names its models and wargear by their own kind, though an ability shares the ID", () => {
+  const { units, conditions, sharedAbilities } = joinUnits(release);
+  assert.deepEqual(units[WARDENS], {
+    sizes: [5, 10],
+    models: [
+      { name: "Warden Leader", min: 1, max: 1, wargear: [["Ember rifle", 1]] },
+      { name: "Warden", min: 4, max: 9, wargear: [["Ember rifle", 2]] },
+    ],
+    defaultModels: [["Warden Leader", 1], ["Warden", 9]],
+    bases: [
+      { models: ["Warden"], size: { size: { diameter: 32 }, withWargear: [{ wargear: ["Brazier"], size: { diameter: 40 } }] } },
+      { models: ["Warden Leader"], size: null },
+    ],
+    invulnerableSaves: [
+      { profile: WARDENS, roll: 6, against: "ranged" },
+      { profile: WARDENS, roll: 4, against: "melee", conditional: true, condition: `${WARDENS}#1` },
+      { profile: `${WARDENS}.leader`, model: "Warden Leader", roll: 5, conditional: true, condition: `${WARDENS}.leader` },
+    ],
+  });
+  const pool = (limit: number) => ({ count: "models", limit, selectors: ["Infantry"] });
+  assert.deepEqual(units[CHAMPION]?.transport, { loads: [[pool(6)]], whenEquipped: [{ wargear: "Brazier", pool: pool(3) }, { model: "Champion", pool: pool(5) }], firingDeck: 2 });
+  assert.deepEqual(conditions.map(({ id, summary }) => [id, summary]), [[`${WARDENS}#1`, "While it holds an objective."], [`${WARDENS}.leader`, "While it is not Battle-shocked."]]);
+  assert.deepEqual(sharedAbilities, { [WARDENS]: ["shared.wardens.damaged"], [CHAMPION]: ["shared.wardens.damaged"] });
+});
+
+test("a base in a form a later release adds is named as far as it reads, not refused", () => {
+  const profile = `records/profiles/unit-profile/${WARDENS}.json`;
+  const later = openRelease((path) => {
+    const value = JSON.parse(files.get(path)!);
+    if (path === profile) value.data.baseSize = { models: { crew: { diameter: 32 } } };
+    return value;
+  });
+  assert.deepEqual(joinUnits(later).units[WARDENS]?.bases?.[0]?.size, { models: { crew: { diameter: 32 } } });
+});
+
+test("names hold every language's spellings, English first, with a unit's pieces and the packs' dispositions", () => {
+  const names = joinNames(release, { keep: (spelling) => !spelling.endsWith(".") });
+  assert.deepEqual(names.factions, [["Ember Host", "Hueste de Ascuas"]]);
+  assert.deepEqual(names.detachments, { "ember.vow": ["Kindled Vow"] });
+  assert.deepEqual(names.enhancements, [["Sigil of Ash", "Sello de Ceniza"]]);
+  assert.deepEqual(names.dispositions, [["Vanguard", "Vanguardia"]]);
+  assert.deepEqual(names.units, {
+    // The leader's one other spelling is left out by `keep`, so it is spelled one way.
+    [WARDENS]: { name: ["Wardens", "Guardianes", "Gardiens", "Les Gardiens"], pieces: [["Brazier", "Brasero"]] },
+    [CHAMPION]: { name: ["Champion"], pieces: [["Brazier", "Brasero"]] },
+  });
+  assert.equal(names.abilities[`${WARDENS}.vigil`], "Vigil");
+  assert.ok(!(`${WARDENS}.old-vigil` in names.abilities) && !(`${WARDENS}.relic-shield` in names.abilities));
+});
+
+test("a retired entry's key, ID and aliases lead to its successor, or by unit to the one of several that references it", () => {
+  const vigil = `ability:${WARDENS}.vigil`;
+  assert.deepEqual(joinRedirects(release), {
+    // The retired ability's other alias is one the active Wardens hold, so it leads nowhere.
+    redirects: {
+      "unit:ember.old-wardens": `unit:${WARDENS}`,
+      "ember.old-wardens": `unit:${WARDENS}`,
+      "other-source.old-wardens": `unit:${WARDENS}`,
+      [`ability:${WARDENS}.old-vigil`]: vigil,
+      [`${WARDENS}.old-vigil`]: vigil,
+      "other-source.vigil": vigil,
+    },
+    // Two of its successors reference the Champion, so the Champion reads it as neither.
+    unitRedirects: { "ability:ember.split-rule": { [WARDENS]: vigil }, "ember.split-rule": { [WARDENS]: vigil } },
+  });
+});
+
+test("no name leads to an entry the app leaves out, and a unit it shares with a kept one still reads neither", () => {
+  const without = (left: string) => joinRedirects(release, { keep: ({ id }) => id !== left });
+  const { redirects, unitRedirects } = without(`${WARDENS}.vigil`);
+  assert.deepEqual([Object.keys(redirects), unitRedirects], [["unit:ember.old-wardens", "ember.old-wardens", "other-source.old-wardens"], {}]);
+  assert.deepEqual(without(`${CHAMPION}.relic`).unitRedirects["ember.split-rule"], { [WARDENS]: `ability:${WARDENS}.vigil` });
+});
