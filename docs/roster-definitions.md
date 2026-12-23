@@ -205,7 +205,7 @@ Before reading a roster under another release, pass `rosterRefs(roster)` to [`ch
 The rules in [When an ID changes](catalogue-identity.md#when-an-id-changes) apply to every kind here. The fixtures exercise the cases a roster meets:
 
 - A renamed unit keeps its ID, so an import must use the name in the list's own rules version.
-- A duplicate wargear entry becomes an alias of the one kept.
+- A duplicate wargear entry becomes an alias of the one kept. An option offered it, so the second release [accepts the drop](catalogue-releases.md#dropped-choices).
 - An option split in two is retired with `replacedBy` naming both successors.
 - Battle sizes, caps, an option group, and a conditional option first appear in the second release, so the first release's roster has no battle size.
 - The third release is written in format version 2 and adds counted wargear, conditions, shared roster limits, compositions, a substitute, a unit no roster may hold, a parent faction, two ally entries (one of them restricting the faction's own unit), excluded units, detachment groups and warlords, battle-size limits, and allegiances.
