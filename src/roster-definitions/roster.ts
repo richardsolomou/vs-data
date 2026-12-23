@@ -492,8 +492,8 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
     // A unit given by its size alone costs that size, with no mix of models and no wargear read.
     const total = sizeOnly(picked) ? picked.size! : [...counts.values()].reduce((sum, n) => sum + n, 0);
     const mix = sizeOnly(picked) ? {} : { mix: Object.fromEntries(counts) };
-    // Rows of that size told apart by their mixes price it only by its models, which a unit given by its size alone
-    // doesn't name: the check refuses it rather than let the roster's total pass without it.
+    // A size with more than one row, told apart by mix, composition or circumstance, needs what a unit given by its size
+    // alone doesn't name: the check refuses it rather than let the roster's total pass without it.
     const unitRef = { kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, ...mix } as const;
     const looked = options.points && lookupPoints(options.points, unitRef);
     if (sizeOnly(picked) && looked && !looked.ok && looked.reason === "ambiguous-size")

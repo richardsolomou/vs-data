@@ -1247,9 +1247,15 @@ test("a roster pays the row its unit's mix of models picks", () => {
   assert.deepEqual(checkRoster(v12, incursion([PACK_UNIT]), { points: mixedPack() }).map((p) => p.code), ["roster-points"]);
 });
 
-test("a unit given by its size alone at a size its rows price only by mix reports unit-points", () => {
-  const found = [3, 6].map((size) => checkRoster(v12, incursion([{ unit: PACK, size }]), { points: mixedPack() }).map((p) => `${p.unit ?? "-"} ${p.code}`));
-  assert.deepEqual(found, [[], ["0 unit-points"]]);
+test("a unit given by its size alone at a size priced more than once reports unit-points", () => {
+  // The same size priced twice by composition alone, with no mix to choose between the rows.
+  const byComposition = mixedPack();
+  const pack = byComposition.factions.flatMap((f) => f.units).find((u) => u.id === PACK)!;
+  pack.tiers[0]!.costs = pack.tiers[0]!.costs.map(({ mix: _mix, ...row }) => row);
+  const found = [mixedPack(), byComposition].flatMap((points) =>
+    [3, 6].map((size) => checkRoster(v12, incursion([{ unit: PACK, size }]), { points }).map((p) => `${p.unit ?? "-"} ${p.code}`)),
+  );
+  assert.deepEqual(found, [[], ["0 unit-points"], [], ["0 unit-points"]]);
 });
 
 test("points joins report no gap for a size its rows' mixes each price", () => {
