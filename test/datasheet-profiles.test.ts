@@ -57,6 +57,7 @@ test("profiles build as a category that depends on rosters and reports the retir
     const categories = json(`roster-definitions/${version}/categories.json`);
     categories.categories.push({ name: "profiles", status: "included", kinds: ["unit-profile", "weapon-profile", "attachment"], sources: [{ title: "Synthetic datasheet profiles", page: "1" }] });
     writeFileSync(join(dir, "categories.json"), JSON.stringify(categories));
+    if (version === "1.1") cpSync(fileURLToPath(new URL("roster-definitions/1.1/dropped-choices.json", fixtures)), join(dir, "dropped-choices.json"));
     const result = buildCatalogueRelease(dir, { release, commit: "0".repeat(40), previous });
     assert.ok(result.ok, JSON.stringify(result));
     return result.files;

@@ -14,6 +14,7 @@ A release is built from one tracked directory:
 | `categories.json` | Every category, with its `name`, the identity `kinds` it owns, its `sources`, and a `status` of `included` or `retained`. |
 | `records/<category>/<name>.json` | One record for an entry of an included category. |
 | `localisation/<language>.json` | Optional [localised names](localisation.md) in one language, for entries of the identity and the force dispositions of its mission packs. |
+| `dropped-choices.json` | Optional [accepted drops](#dropped-choices) of roster option choices, left out of the artifact. |
 | `README.md` | Optional review notes, left out of the artifact. |
 
 Each identity kind belongs to exactly one category. An included category holds records in this repository. A retained category holds no records and gives a `revision` for each source, such as a commit or an archive version.
@@ -25,7 +26,7 @@ An archive includes the schemas for roster definitions, datasheet profiles, rule
 The build fails when:
 
 - the directory holds anything else, or a category directory holds anything but `.json` records
-- the identity release or a record fails validation, or the categories do not match their schema
+- the identity release or a record fails validation, or the categories or accepted drops do not match their schema
 - a kind belongs to two categories or none, or a category is declared twice
 - a record sits under a retained or undeclared category, or under a category that does not own its kind
 - a record's entry is missing, an alias, retired, or absent, its rules version differs from the identity's, or two records name the same entry
@@ -77,7 +78,7 @@ An included category is `complete` when every active entry has a record and none
 
 ## Changes from the previous release
 
-Pass the previous release when building. The build checks it against the [identity history rules](catalogue-identity.md#when-an-id-changes) and fails when an ID is dropped, a retired ID is reused, an alias becomes an entry, a category disappears, the release version is not newer, or the revision goes backwards for the same rules version. Each category then reports:
+Pass the previous release when building. The build checks it against the [identity history rules](catalogue-identity.md#when-an-id-changes) and fails when an ID is dropped, a retired ID is reused, an alias becomes an entry, a category disappears, the release version is not newer, or the revision goes backwards for the same rules version. It also fails when a roster option [stops offering a choice](#dropped-choices). Each category then reports:
 
 | Field | Meaning |
 | --- | --- |
@@ -88,6 +89,32 @@ Pass the previous release when building. The build checks it against the [identi
 | `recordsAdded`, `recordsChanged`, `recordsRemoved` | Records that are new, have a different checksum, or are gone. |
 
 The first release reports every entry and record as added.
+
+### Dropped choices
+
+A saved roster holds an option's choice by its wargear ID, and `checkRoster` accepts neither an alias nor a retired ID in its place. So the build fails when a `roster-option` no longer offers a choice the previous release offered, even if the wargear itself stays, and names the option and the choices.
+
+| The option in this release | Compared with |
+| --- | --- |
+| Current | Its own choices. Without a record it offers none. |
+| Retired with `replacedBy` | The choices of all its replacements together: one that any of them offers is kept. |
+| Merged into another as an alias | The choices of the entry it now resolves to. |
+| Retired with an empty `replacedBy` | Nothing. The option left the game with all its choices, and the identity history already records that. |
+
+This holds across rules versions too. The first release of a new Munitorum Field Manual needs an acceptance for each choice the rules removed, because a dropped choice breaks saved lists whatever the reason.
+
+To accept a drop, name it in the input's `dropped-choices.json`:
+
+```json
+{
+  "formatVersion": 1,
+  "accepted": [
+    { "since": "1.2.0", "option": "<roster-option ID>", "choices": ["<wargear ID>"], "reason": "<why saved rosters may break>" }
+  ]
+}
+```
+
+`option` is the ID the previous release gave the option, even if it is retired now. `since` is that release's version, and an entry counts only for a build that follows it. Such a build fails when the entry names a choice it does not drop, which includes an unknown option or choice ID, so remove an entry once its choice is restored. Entries for other releases can stay as the record of what was accepted. A build without a previous release compares nothing and ignores every entry.
 
 ### Release lines
 
