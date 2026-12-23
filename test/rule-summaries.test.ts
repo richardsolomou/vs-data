@@ -1638,6 +1638,80 @@ test("a pick names a rule whose combat choices name its options", () => {
   assert.deepEqual(optionless, [noOptions]);
 });
 
+// Flare Up offers Blaze and Smoulder and says how the army picks them; Smouldering Oath and the Ember Volley Stratagem
+// give extra uses, picks, an override and a restriction of them.
+const SELECTION = { choose: 1, roll: { count: 2, spends: true, duplicates: "rerolled" }, at: [{ at: "round-start", rounds: [1, 2, 4] }, { at: "battle-start" }], repeat: "once-per-battle", lasts: "battle", stacks: true, starts: ["Smoulder"] };
+const OATH_LIMITS = {
+  extraUses: [{ rule: PICKED, options: ["Blaze"], count: 1, whileArmyHas: ["EMBER LORD"] }],
+  picks: [
+    { rule: PICKED, to: "unit", with: "replaces", copies: { ability: "Smouldering Oath", keywords: ["CAPTAIN"] }, limit: "once-per-turn", lasts: "next-own-command-phase" },
+    { rule: PICKED, to: "units", recipientKeywords: ["INFANTRY"], with: "adds", options: ["Blaze"], all: true, lasts: "phase" },
+    { rule: PICKED, to: "army", with: "adds", notArmyPick: true },
+  ],
+  overrides: [{ rule: PICKED, selection: { choose: 1, at: [{ at: "phase-end", phase: "command", turn: "own" }], repeat: "free", lasts: "until-completed", starts: ["Blaze"] } }],
+  restricts: [{ rule: PICKED, only: ["Smoulder"], units: ["VEILED"] }],
+};
+function limitsErrors(change: (oath: any, picked: any, volley: any) => void = () => {}) {
+  return errors((id, recs) => {
+    for (const at of [OATH.id, VOLLEY]) id.entries.find((e) => e.kind === "ability" && e.id === at)!.references!.push(PICKED);
+    const offered = structuredClone(EFFECTS);
+    offered.fields.combat.readings[0]!.choices = ["Blaze", "Smoulder"].map((option) => ({ option, conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] }));
+    const picked = { selection: structuredClone(SELECTION) };
+    const oath = structuredClone(OATH_LIMITS);
+    const volley = { picks: [{ rule: PICKED, to: "target", with: "replaces", rolled: true }] };
+    data(recs, PICKED.kind, PICKED.id).facts = { format: "vs-data-facts", version: "1", fields: { combat: offered.fields.combat, options: picked } };
+    data(recs, OATH.kind, OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { options: oath } };
+    data(recs, "ability", VOLLEY).facts = { format: "vs-data-facts", version: "1", fields: { options: volley } };
+    change(oath, picked, volley);
+  });
+}
+
+test("a rule's options carry how the army picks them, and other rules' extra uses, picks, overrides and restrictions", () => {
+  assert.deepEqual(limitsErrors(), []);
+});
+
+test("the schema refuses a malformed pick limit", () => {
+  const refused = (change: (oath: any, picked: any) => void, error: string) => {
+    const found = limitsErrors(change);
+    assert.ok(found.includes(error), `${error}\n  not in\n${found.join("\n")}`);
+  };
+  const oath = `ability:${OATH.id} facts/options`;
+  const picked = `ability:${PICKED.id} facts/options/selection`;
+  refused((o) => delete o.picks[1].recipientKeywords, `${oath}/picks/1 must have required property 'recipientKeywords'`);
+  refused((o) => (o.picks[0].recipientKeywords = ["INFANTRY"]), `${oath}/picks/0 must NOT be valid`);
+  refused((o) => (o.picks[2].rolled = true), `${oath}/picks/2 must NOT be valid`);
+  refused((o) => (o.picks[0].with = "joins"), `${oath}/picks/0/with must be equal to one of the allowed values`);
+  refused((_, p) => delete p.selection.lasts, `${picked} must have required property 'lasts'`);
+  refused((_, p) => (p.selection.at[0].firstRoundOnly = true), `${picked}/at/0 must match exactly one schema in oneOf`);
+  refused((_, p) => (p.selection.at[1].phase = "command"), `${picked}/at/1 must match exactly one schema in oneOf`);
+  refused((_, p) => (p.selection.roll.duplicates = "kept"), `${picked}/roll/duplicates must be equal to one of the allowed values`);
+  // Praetorium's reader refuses each of these too, and drops the whole options block it finds them in.
+  refused((o) => (o.extraUses = []), `${oath}/extraUses must NOT have fewer than 1 items`);
+  refused((_, p) => (p.selection.at = []), `${picked}/at must NOT have fewer than 1 items`);
+  refused((_, p) => (p.selection.choose = 0), `${picked}/choose must be >= 1`);
+  refused((o) => (o.extraUses[0].count = 1.5), `${oath}/extraUses/0/count must be integer`);
+  refused((_, p) => (p.selection.roll.count = 0), `${picked}/roll/count must be >= 1`);
+  refused((_, p) => (p.selection.at[0].rounds = [0]), `${picked}/at/0 must match exactly one schema in oneOf`);
+  refused((o) => (o.picks[0].reach = 1), `${oath}/picks/0 must NOT have additional properties`);
+  refused((_, p) => (p.selection.roll.reroll = true), `${picked}/roll must NOT have additional properties`);
+});
+
+test("every option a pick limit names is one its rule offers", () => {
+  const oath = `ability:${OATH.id} facts/options`;
+  const rule = `rule names ability:${PICKED.id}, whose combat choices name no option Ash`;
+  assert.deepEqual(limitsErrors((o) => (o.extraUses[0].options = ["Ash"])), [`${oath}/extraUses/0/${rule}`]);
+  assert.deepEqual(limitsErrors((o) => (o.picks[1].options = ["Ash"])), [`${oath}/picks/1/${rule}`]);
+  assert.deepEqual(limitsErrors((o) => (o.overrides[0].selection.starts = ["Ash"])), [`${oath}/overrides/0/${rule}`]);
+  assert.deepEqual(limitsErrors((o) => (o.restricts[0].only = ["Ash"])), [`${oath}/restricts/0/${rule}`]);
+  assert.deepEqual(limitsErrors((_, p) => (p.selection.starts = ["Ash"])), [`ability:${PICKED.id} facts/options/selection/starts names Ash, which is no option of its combat choices`]);
+  assert.deepEqual(limitsErrors((o, p) => (o.selection = p.selection)), [`ability:${OATH.id} facts/options/selection is on a rule whose combat choices name no options`]);
+});
+
+test("only a Stratagem picks for its target, and a copied pick names a current ability", () => {
+  assert.deepEqual(limitsErrors((o) => (o.picks[2].to = "target")), [`ability:${OATH.id} facts/options/picks/2 picks for its target, but the record is not a Stratagem`]);
+  assert.deepEqual(limitsErrors((o) => (o.picks[0].copies.ability = "Strategic Acumen")), [`ability:${OATH.id} facts/options/picks/0/copies names Strategic Acumen, which no current ability is named`]);
+});
+
 const effect = (fields: Record<string, unknown>) => {
   const changed = structuredClone(EFFECTS);
   Object.assign(changed.fields.combat.readings[0]!.choices![0]!.effects[0] as Record<string, unknown>, fields);
