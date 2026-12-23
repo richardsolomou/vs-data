@@ -29,7 +29,7 @@ The subpaths marked "Anywhere" import no Ajv, JSON schema or Node module, so the
 
 ## Joining a release
 
-A [catalogue release](catalogue-releases.md) keeps each fact in one record and leaves the links between records to `identity.json`. `vs-data/join` follows those links. It does no IO: give `openRelease` a function that returns the parsed JSON of a file by its path in the release, from a directory, from `loadRelease`'s `files`, or from memory. It trusts the release, so check its checksums first.
+A [catalogue release](catalogue-releases.md) keeps each fact in one record and leaves the links between records to `identity.json`. `vs-data/join` follows those links. It does no IO: give `openRelease` a function that returns the parsed JSON of a file by its path in the release, from a directory, from `loadRelease`'s `files`, or from memory. It trusts the release and checks nothing, so verify its checksums and its MAJOR first, as `loadRelease` does. It reads roster definitions in [format version 2](roster-definitions.md#format-versions), which every published release uses.
 
 ```ts
 import { joinConstruction, joinNames, joinRedirects, joinUnits, openRelease } from "vs-data/join";

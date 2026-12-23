@@ -66,29 +66,33 @@ test("a unit's datasheet names its models and wargear by their own kind, though 
     ],
     defaultModels: [["Warden Leader", 1], ["Warden", 9]],
     bases: [
-      { models: ["Warden"], size: { size: { diameter: 32 }, withWargear: [{ wargear: ["Brazier"], size: { diameter: 40 } }] } },
       { models: ["Warden Leader"], size: null },
+      { models: ["Warden"], size: { size: { diameter: 32 }, withWargear: [{ wargear: ["Brazier"], size: { diameter: 40 } }] } },
     ],
     invulnerableSaves: [
-      { profile: WARDENS, roll: 6, against: "ranged" },
-      { profile: WARDENS, roll: 4, against: "melee", conditional: true, condition: `${WARDENS}#1` },
       { profile: `${WARDENS}.leader`, model: "Warden Leader", roll: 5, conditional: true, condition: `${WARDENS}.leader` },
+      { profile: `${WARDENS}.warden`, model: "Warden", roll: 6, against: "ranged" },
+      { profile: `${WARDENS}.warden`, model: "Warden", roll: 4, against: "melee", conditional: true, condition: `${WARDENS}.warden#1` },
     ],
   });
+  // A profile under the unit's own ID is the whole unit's, so its save names no model.
+  assert.deepEqual(units[CHAMPION]?.invulnerableSaves, [{ profile: CHAMPION, roll: 4 }]);
   const pool = (limit: number) => ({ count: "models", limit, selectors: ["Infantry"] });
   assert.deepEqual(units[CHAMPION]?.transport, { loads: [[pool(6)]], whenEquipped: [{ wargear: "Brazier", pool: pool(3) }, { model: "Champion", pool: pool(5) }], firingDeck: 2 });
-  assert.deepEqual(conditions.map(({ id, summary }) => [id, summary]), [[`${WARDENS}#1`, "While it holds an objective."], [`${WARDENS}.leader`, "While it is not Battle-shocked."]]);
+  assert.deepEqual(conditions.map(({ id, summary }) => [id, summary]), [[`${WARDENS}.leader`, "While it is not Battle-shocked."], [`${WARDENS}.warden#1`, "While it holds an objective."]]);
   assert.deepEqual(sharedAbilities, { [WARDENS]: ["shared.wardens.damaged"], [CHAMPION]: ["shared.wardens.damaged"] });
 });
 
-test("a base in a form a later release adds is named as far as it reads, not refused", () => {
-  const profile = `records/profiles/unit-profile/${WARDENS}.json`;
+test("a base or transport condition in a form a later release adds is named as far as it reads, not refused", () => {
   const later = openRelease((path) => {
     const value = JSON.parse(files.get(path)!);
-    if (path === profile) value.data.baseSize = { models: { crew: { diameter: 32 } } };
+    if (path === `records/profiles/unit-profile/${CHAMPION}.json`) value.data.baseSize = { models: { crew: { diameter: 32 } } };
+    if (path === `records/profiles/transport-profile/${CHAMPION}.json`) value.data.capacity.whenEquipped = [{ later: "form" }];
     return value;
   });
-  assert.deepEqual(joinUnits(later).units[WARDENS]?.bases?.[0]?.size, { models: { crew: { diameter: 32 } } });
+  const { units } = joinUnits(later);
+  assert.deepEqual(units[CHAMPION]?.bases?.[0]?.size, { models: { crew: { diameter: 32 } } });
+  assert.deepEqual(units[CHAMPION]?.transport?.whenEquipped, [{ later: "form" }]);
 });
 
 test("names hold every language's spellings, English first, with a unit's pieces and the packs' dispositions", () => {
@@ -99,8 +103,9 @@ test("names hold every language's spellings, English first, with a unit's pieces
   assert.deepEqual(names.dispositions, [["Vanguard", "Vanguardia"]]);
   assert.deepEqual(names.units, {
     // The leader's one other spelling is left out by `keep`, so it is spelled one way.
-    [WARDENS]: { name: ["Wardens", "Guardianes", "Gardiens", "Les Gardiens"], pieces: [["Brazier", "Brasero"]] },
-    [CHAMPION]: { name: ["Champion"], pieces: [["Brazier", "Brasero"]] },
+    [WARDENS]: { name: ["Wardens", "Guardianes", "Gardiens", "Les Gardiens"], pieces: [["Ember rifle", "Rifle de ascuas"], ["Brazier", "Brasero"]] },
+    // Its option offers a rifle filed under the Wardens.
+    [CHAMPION]: { name: ["Champion"], pieces: [["Brazier", "Brasero"], ["Ember rifle", "Rifle de ascuas"]] },
   });
   assert.equal(names.abilities[`${WARDENS}.vigil`], "Vigil");
   assert.ok(!(`${WARDENS}.old-vigil` in names.abilities) && !(`${WARDENS}.relic-shield` in names.abilities));

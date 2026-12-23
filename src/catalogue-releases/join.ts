@@ -17,7 +17,7 @@ export type OpenRelease = {
   identity: Release;
   /** The records of some categories, or only those of one kind, in the manifest's order. */
   records<T extends object = Record<string, unknown>>(categories: readonly string[], kind?: string): (Omit<CatalogueRecord, "data"> & { data: T })[];
-  /** An ID's name: its own kind's entry's, else that of another entry with the ID, else the ID. */
+  /** The name of an ID's entry of that kind, as an entry of another kind may share the ID; the ID itself where it has none. */
   nameOf(kind: string, id: string): string;
   /** The parsed JSON of one of the release's files. */
   read: ReadRecord;
@@ -26,12 +26,14 @@ export type OpenRelease = {
 const key = ({ kind, id }: Ref) => `${kind}:${id}`;
 const refsOf = (entry: Entry, kind: string) => (entry.references ?? []).filter((ref) => ref.kind === kind).map(({ id }) => id);
 
-/** Opens a release for the joins below. It trusts the release: verify it, and validate it if you don't trust its source, first. */
+/**
+ * Opens a release for the joins below. It trusts the release to be a verified one of this package's data MAJOR, whose
+ * roster definitions are format version 2, and checks none of that.
+ */
 export function openRelease(read: ReadRecord): OpenRelease {
   const manifest = read("manifest.json") as Manifest;
   const identity = read(manifest.identity.path) as Release;
   const names = new Map(identity.entries.map((entry) => [key(entry), entry.name]));
-  const anyKind = new Map(identity.entries.map((entry) => [entry.id, entry.name]));
   return {
     manifest,
     identity,
@@ -40,9 +42,8 @@ export function openRelease(read: ReadRecord): OpenRelease {
         .filter(({ name }) => categories.includes(name))
         .flatMap(({ records }) => records)
         .filter((record) => kind === undefined || record.kind === kind)
-        .map(({ path }) => read(path) as Omit<CatalogueRecord, "data"> & { data: T })
-        .filter(({ rulesVersion }) => rulesVersion.update === manifest.rulesVersion.update),
-    nameOf: (kind, id) => names.get(key({ kind, id })) ?? anyKind.get(id) ?? id,
+        .map(({ path }) => read(path) as Omit<CatalogueRecord, "data"> & { data: T }),
+    nameOf: (kind, id) => names.get(key({ kind, id })) ?? id,
     read,
   };
 }
@@ -148,8 +149,8 @@ export type JoinedUnit = {
   /** Each stat line's base, for the `models` it names or every model; `null` where no official source prints one. */
   bases?: { models?: string[]; size: BaseSize | null }[];
   /**
-   * Each save its profiles print, with the ID of the `profile` it is on, the `model` where the profile is not the whole
-   * unit's, and the ID of the `condition` limiting it, among the joined `conditions`.
+   * Each save its profiles print, with the ID of the `profile` it is on, the `model` that profile is named for unless it has
+   * the unit's own ID, and the ID of the `condition` limiting it, among the joined `conditions`.
    */
   invulnerableSaves?: ({ profile: string; model?: string; condition?: string } & Omit<InvulnerableSave, "summary">)[];
   transport?: Partial<Capacity> & { firingDeck?: number };
@@ -202,12 +203,12 @@ export function joinUnits(release: OpenRelease): JoinedUnits {
   for (const { data } of release.records<TransportProfileData>(["profiles"], "transport-profile")) {
     const { capacity, firingDeck } = data;
     if (!capacity && firingDeck === undefined) continue;
-    const whenEquipped = capacity?.whenEquipped?.map((entry) => ({ ...entry, ...(entry.wargear ? { wargear: wargear(entry.wargear) } : { model: model(entry.model!) }) }) as typeof entry);
+    const whenEquipped = capacity?.whenEquipped?.map((entry) => ({ ...entry, ...(entry.wargear && { wargear: wargear(entry.wargear) }), ...(entry.model && { model: model(entry.model) }) }) as typeof entry);
     unitOf(data.unit).transport = { ...capacity, ...(whenEquipped ? { whenEquipped } : {}), ...(firingDeck !== undefined ? { firingDeck } : {}) };
   }
   const sharedAbilities: JoinedUnits["sharedAbilities"] = {};
   for (const entry of release.identity.entries) {
-    if (entry.kind !== "ability" || !entry.id.startsWith("shared.") || entry.retired) continue;
+    if (entry.kind !== "ability" || !entry.id.startsWith("shared.") || entry.absent || entry.retired) continue;
     for (const unit of refsOf(entry, "unit")) (sharedAbilities[unit] ??= []).push(entry.id);
   }
   return { units, conditions, sharedAbilities };
@@ -274,7 +275,8 @@ export function joinNames(release: OpenRelease, { keep = () => true }: { keep?: 
       }
     }
   }
-  const enhancements = new Set(ofKind("detachment").flatMap((entry) => refsOf(entry, "ability")));
+  // An enhancement's spellings are its rule's, the ability with its ID.
+  const enhancements = new Set(ofKind("enhancement").map(({ id }) => id));
   const dispositions = release.records<MissionPack>(["mission-packs"], "mission-pack").flatMap(({ data }) => data.dispositions);
   return {
     factions: spelled(ofKind("faction")),
