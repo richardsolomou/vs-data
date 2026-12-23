@@ -1834,3 +1834,19 @@ test("the roster check words its problems as players read them", () => {
 test("a unit given by its size alone is not held to the wargear its allegiance needs", () => {
   assert.deepEqual(codes(v12, incursion([{ unit: DRONES }, { unit: IMPS, size: 5, allegiance: SMOKE }], [ASH_PACT])), []);
 });
+
+test("a unit given by its size alone holds the warlord with a model its base min leaves out", () => {
+  // The Pyre Lord's model at a base min of 0, so only a unit given by its size alone fields it unnamed.
+  const optional: RosterDefinitions = {
+    ...v12,
+    modelsOf: ((unit: string) => v12.modelsOf(unit).map((m) => (m.id === LORD_MODEL ? { ...m, data: { ...m.data, min: 0 } } : m))) as RosterDefinitions["modelsOf"],
+  };
+  const found = [{ unit: LORD, size: 1 }, { unit: LORD }].map((unit) => checkRoster(optional, incursion([{ ...unit, warlord: LORD_MODEL }])).map((p) => p.code));
+  assert.deepEqual(found, [[], ["warlord-ineligible", "unit-size"]]);
+});
+
+test("a roster's granting detachments decide which of its detachments give conditional keywords", () => {
+  const unit = { ...v12.get("unit", IMPS)!.data, conditionalKeywords: [{ keywords: ["Vanguard"], when: { detachment: ASH_PACT } }] };
+  const roster = incursion([], [KINDLED, ASH_PACT]);
+  assert.deepEqual([roster, { ...roster, grantingDetachments: [KINDLED] }].map((r) => unitKeywords(unit, r).includes("Vanguard")), [true, false]);
+});
