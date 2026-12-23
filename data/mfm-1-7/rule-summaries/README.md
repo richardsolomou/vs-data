@@ -567,6 +567,8 @@ Each row of the Base Size Guide in force that sizes no stat line of this release
 - `faq` `codex-necrons.faq.reactive-subroutines`, replaced by `codex-necrons.faq.codex-necrons-2`
 - `faq` `core-rules.errata.18-05-change-to-emergency-disembark-move`, replaced by `core-rules.errata.18-05-emergency-disembark-move-while-moving-update`
 
+3 entries the previous release published are retired: 3 entries replaced by the entries that take their place.
+
 ## Unresolved
 
 Active entries without a record, by reason. An entry with several reasons is listed under each.
