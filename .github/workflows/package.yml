@@ -1,0 +1,55 @@
+name: Package
+
+# Builds the vs-data code package and attaches it to a GitHub release named for the tag. Nothing goes to the npm
+# registry: package.json stays private, and apps install from the release asset URL.
+on:
+  push:
+    tags: ["package-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The tag names the package version, and the package reads only data of its own MAJOR (docs/package.md).
+      - name: Check the tag against the package
+        run: |
+          version="${GITHUB_REF_NAME#package-v}"
+          test "$(node -p 'require("./package.json").version')" = "$version" || { echo "package.json is not $version"; exit 1; }
+          major="$(grep -oP '^export const DATA_MAJOR = \K\d+' src/package/loader.ts)"
+          test "$major" = "${version%%.*}" || { echo "DATA_MAJOR $major is not the MAJOR of $version"; exit 1; }
+          # Only reviewed code is released: the tagged commit must be on main.
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_SHA is not on main"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - run: npm pack
+      - run: sha256sum "vs-data-$VERSION.tgz" > "vs-data-$VERSION.tgz.sha256"
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: vs-data-${{ env.VERSION }}.tgz
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "vs-data-$VERSION.tgz" "vs-data-$VERSION.tgz.sha256" --title "$GITHUB_REF_NAME" --latest=false --notes "Install with npm install https://github.com/${{ github.repository }}/releases/download/$GITHUB_REF_NAME/vs-data-$VERSION.tgz"

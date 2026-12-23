@@ -1247,6 +1247,11 @@ test("a roster pays the row its unit's mix of models picks", () => {
   assert.deepEqual(checkRoster(v12, incursion([PACK_UNIT]), { points: mixedPack() }).map((p) => p.code), ["roster-points"]);
 });
 
+test("a unit given by its size alone at a size its rows price only by mix reports unit-points", () => {
+  const found = [3, 6].map((size) => checkRoster(v12, incursion([{ unit: PACK, size }]), { points: mixedPack() }).map((p) => `${p.unit ?? "-"} ${p.code}`));
+  assert.deepEqual(found, [[], ["0 unit-points"]]);
+});
+
 test("points joins report no gap for a size its rows' mixes each price", () => {
   assert.deepEqual(pointsGaps(v12, mixedPack()).filter((g) => g.ref.id === PACK), []);
 });

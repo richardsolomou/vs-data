@@ -1,4 +1,4 @@
-import type { Ref, Resolution } from "../catalogue-identity/identity.ts";
+import type { Ref, Resolution } from "../catalogue-identity/resolve.ts";
 import { normalizeName } from "../localisation/normalize.ts";
 import { lookupPoints, type Miss } from "../points/lookup.ts";
 import type { PointsSnapshot } from "../points/snapshot.ts";
@@ -17,7 +17,7 @@ import {
   type Per,
   type UnitData,
   type When,
-} from "./definitions.ts";
+} from "./format.ts";
 
 /**
  * A saved list in catalogue IDs: model counts by model ID, wargear counts by option ID, the warlord's model ID, and the
@@ -128,6 +128,7 @@ export type ProblemCode =
   | "ally-enhancement"
   | "detachment-group"
   | "roster-points"
+  | "unit-points"
   | "detachment-points"
   | "detachment-count"
   | "detachment-repeated"
@@ -491,9 +492,15 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
     // A unit given by its size alone costs that size, with no mix of models and no wargear read.
     const total = sizeOnly(picked) ? picked.size! : [...counts.values()].reduce((sum, n) => sum + n, 0);
     const mix = sizeOnly(picked) ? {} : { mix: Object.fromEntries(counts) };
+    // Rows of that size told apart by their mixes price it only by its models, which a unit given by its size alone
+    // doesn't name: the check refuses it rather than let the roster's total pass without it.
+    const unitRef = { kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, ...mix } as const;
+    const looked = options.points && lookupPoints(options.points, unitRef);
+    if (sizeOnly(picked) && looked && !looked.ok && looked.reason === "ambiguous-size")
+      add("unit-points", `${unit.name} costs by its mix of models at ${total} models, which a unit given by its size alone doesn't name`);
     costs[i] =
       (enhancement ? price({ kind: "enhancement", faction: enhancementFaction, detachment: enhancement.data.detachment, enhancement: enhancement.id }) : 0) +
-      price({ kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, ...mix }) +
+      price(unitRef) +
       [...(sizeOnly(picked) ? [] : held)]
         .filter(([item]) => !definitions.get("wargear", item)?.data.includes)
         .reduce((sum, [item, n]) => {
