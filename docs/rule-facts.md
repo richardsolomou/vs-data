@@ -228,14 +228,14 @@ How often the Stratagem itself can be used, and its CP cost without the rule, ar
 | --- | --- |
 | `rule` | The rule whose options it picks. |
 | `to` | Who has the pick: `unit`, the rule's unit with the unit its bearer leads (for an Enhancement, the bearer's unit); `selected-friendly`, one friendly unit the rule selects; `target`, the Stratagem's own target; `units`, every unit matching `recipientKeywords`, which `units` requires and only it takes; or `army`, an army pick at the rule's own moment. Only an `army` pick uses up an option. |
-| `with` | `adds` when the pick joins what the unit already has, `replaces` when it takes the place of the army's pick for that unit. Absent, the rule's text doesn't settle it. |
+| `with` | `adds` when the pick joins what the unit already has, `replaces` when it takes the place of the army's pick for that unit. Absent, none is recorded. |
 | `options` | The only options it may pick. |
 | `all` | `true` when it has all of `options`, or every option, with nothing to choose. |
 | `notArmyPick` | `true` when it may pick any option but the one the army picked. |
 | `rolled` | `true` when dice give the option. |
 | `copies` | The option another unit's ability just picked: the `ability` by name, with `keywords` that unit must match. |
 | `limit` | `once-per-turn`, `once-per-round` or `once-per-battle`. Absent on a Stratagem, its own `stratagem.limit` holds. |
-| `lasts` | As in `selection`. Absent, the text states no end. |
+| `lasts` | As in `selection`. Absent, none is recorded, and a reader ends the pick at no moment: records released before `lasts` existed carry picks without it whatever their text says. |
 
 `all`, `notArmyPick`, `rolled` and `copies` exclude each other. `overrides` lists rules whose `selection` the rule replaces with its own. `restricts` lists the `only` options the `units` matching its selectors can ever have of a `rule`.
 
