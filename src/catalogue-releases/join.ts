@@ -204,7 +204,8 @@ export function joinUnits(release: OpenRelease): JoinedUnits {
     const { capacity, firingDeck } = data;
     if (!capacity && firingDeck === undefined) continue;
     const whenEquipped = capacity?.whenEquipped?.map((entry) => ({ ...entry, ...(entry.wargear && { wargear: wargear(entry.wargear) }), ...(entry.model && { model: model(entry.model) }) }) as typeof entry);
-    unitOf(data.unit).transport = { ...capacity, ...(whenEquipped ? { whenEquipped } : {}), ...(firingDeck !== undefined ? { firingDeck } : {}) };
+    const modelSpace = capacity?.modelSpace?.map((entry) => ({ ...entry, models: entry.models.map(model) }));
+    unitOf(data.unit).transport = { ...capacity, ...(whenEquipped ? { whenEquipped } : {}), ...(modelSpace ? { modelSpace } : {}), ...(firingDeck !== undefined ? { firingDeck } : {}) };
   }
   const sharedAbilities: JoinedUnits["sharedAbilities"] = {};
   for (const entry of release.identity.entries) {

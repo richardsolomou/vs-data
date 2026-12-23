@@ -78,7 +78,7 @@ test("a unit's datasheet names its models and wargear by their own kind, though 
   // A profile under the unit's own ID is the whole unit's, so its save names no model.
   assert.deepEqual(units[CHAMPION]?.invulnerableSaves, [{ profile: CHAMPION, roll: 4 }]);
   const pool = (limit: number) => ({ count: "models", limit, selectors: ["Infantry"] });
-  assert.deepEqual(units[CHAMPION]?.transport, { loads: [[pool(6)]], whenEquipped: [{ wargear: "Brazier", pool: pool(3) }, { model: "Champion", pool: pool(5) }], firingDeck: 2 });
+  assert.deepEqual(units[CHAMPION]?.transport, { loads: [[pool(6)]], whenEquipped: [{ wargear: "Brazier", pool: pool(3) }, { model: "Champion", pool: pool(5) }], modelSpace: [{ models: ["Warden Leader"], size: 2 }], firingDeck: 2 });
   assert.deepEqual(conditions.map(({ id, summary }) => [id, summary]), [[`${WARDENS}.leader`, "While it is not Battle-shocked."], [`${WARDENS}.warden#1`, "While it holds an objective."]]);
   assert.deepEqual(sharedAbilities, { [WARDENS]: ["shared.wardens.damaged"], [CHAMPION]: ["shared.wardens.damaged"] });
 });
