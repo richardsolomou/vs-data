@@ -58,6 +58,8 @@ export function suiteErrors(value: unknown, line: string, dir: string): string[]
   if (value.rulesVersion.edition !== edition || value.rulesVersion.update !== update) errors.push(`/rulesVersion must be ${edition} ${update}`);
   const names = value.fixtures.map(({ name }) => name);
   for (const name of new Set(names.filter((name, i) => names.indexOf(name) !== i))) errors.push(`"${name}" names more than one fixture`);
+  // Another line's suite names points snapshots this release does not have, so nothing in it can be run.
+  if (errors.length > 0) return errors;
   const { failed, skipped } = runConformance(value, reference);
   for (const { kind, name } of skipped) errors.push(`${kind} "${name}" was not run`);
   for (const { kind, name, expected, actual } of failed) errors.push(`${kind} "${name}" expects ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
