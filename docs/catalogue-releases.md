@@ -14,7 +14,6 @@ A release is built from one tracked directory:
 | `categories.json` | Every category, with its `name`, the identity `kinds` it owns, its `sources`, and a `status` of `included` or `retained`. |
 | `records/<category>/<name>.json` | One record for an entry of an included category. |
 | `localisation/<language>.json` | Optional [localised names](localisation.md) in one language, for entries of the identity and the force dispositions of its mission packs. |
-| `accepted-losses.json` | Optional [choices dropped on purpose](#choices-an-option-loses), left out of the artifact. |
 | `README.md` | Optional review notes, left out of the artifact. |
 
 Each identity kind belongs to exactly one category. An included category holds records in this repository. A retained category holds no records and gives a `revision` for each source, such as a commit or an archive version.
@@ -89,28 +88,6 @@ Pass the previous release when building. The build checks it against the [identi
 | `recordsAdded`, `recordsChanged`, `recordsRemoved` | Records that are new, have a different checksum, or are gone. |
 
 The first release reports every entry and record as added.
-
-### Choices an option loses
-
-A saved roster holding a choice its option no longer offers stops being legal. The build therefore fails when the previous release has the same rules version and one of its roster options offered a choice this release doesn't. A choice still counts as offered where the option, or an option that replaces it, offers the choice, its canonical entry or an entry that replaces it. Only the offer is compared, not a choice's contents or caps.
-
-Restore the choice, or retire it with a `replacedBy` the option offers. Where the loss is meant, such as a choice the datasheet never allowed, record it in the input's `accepted-losses.json`:
-
-```json
-{
-  "formatVersion": 1,
-  "losses": [
-    {
-      "since": "1.2.1",
-      "option": "synthetic.warden-squad.lance-upgrade",
-      "choice": "synthetic.chain-glaive",
-      "reason": "The datasheet no longer offers it."
-    }
-  ]
-}
-```
-
-`since` is the last release that offered the choice. An entry counts only for the release that follows that one, so it can stay in the file afterwards. One that names no loss in that release fails the build.
 
 ### Release lines
 
