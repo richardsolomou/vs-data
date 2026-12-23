@@ -20,7 +20,7 @@ registerHooks({
   },
 });
 
-const PURE = ["roster", "points", "identity", "terrain", "mission-packs", "join"];
+const PURE = ["roster", "points", "identity", "terrain", "mission-packs", "join", "conformance"];
 
 test("the package exports each pure subpath and the Node-only ones", () => {
   assert.deepEqual(Object.keys(pkg.exports).sort(), [...PURE, "validate", "loader"].map((name) => `./${name}`).sort());

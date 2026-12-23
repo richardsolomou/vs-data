@@ -6,6 +6,7 @@
 - [Catalogue releases](catalogue-releases.md) covers archives with multiple kinds of data and checks for upgrades.
 - [Catalogue identity](catalogue-identity.md) explains rules versions, stable IDs, aliases and retired records.
 - [Using VS Data from an app](package.md) covers the `vs-data` code package: installing it and which parts run in a browser.
+- [Conformance suites](conformance.md) covers the fixtures each release ships, and how an app runs them.
 
 ## Data formats
 
