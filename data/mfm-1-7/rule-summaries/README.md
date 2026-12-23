@@ -19,7 +19,7 @@ The `mission-packs` category holds the [mission pack](../../../docs/mission-pack
 
 The `mission-packs` category holds the [mission pack](../../../docs/mission-packs.md) Combat Patrol, built from the app build's mission tables: 0 force dispositions, 3 deployments, 3 layouts, 27 primary missions, 0 secondary cards and 0 twists. Award criteria and twist effects are the summaries above. Each member lists its app ID, in the catalogue's alias form, as `aliases`.
 
-The `terrain` category holds the [terrain records](../../../docs/terrain.md) of King of the Colosseum 1.0 and King of the Colosseum 2.0, a format no mission pack here lists: each layout names the deployment map it is played with. Their positions and outlines are measured from the publisher's diagrams, which each record's `provenance` names.
+The `terrain` category holds the [terrain records](../../../docs/terrain.md) of 45 layouts of Chapter Approved 2026-2027, each with its deployment map; and 3 layouts of Combat Patrol, each with its deployment map; and King of the Colosseum 1.0 and King of the Colosseum 2.0, a format no mission pack here lists, each naming the deployment map it is played with. Their positions and outlines are measured from the publisher's maps, which each record's `provenance` names.
 
 FAQs also name 26 publications, an identity entry of the retained `publications` category.
 
