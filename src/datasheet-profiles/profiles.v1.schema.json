@@ -320,8 +320,16 @@
             "type": "object", "additionalProperties": false, "required": ["limit", "selectors"],
             "properties": { "limit": { "$ref": "#/$defs/positive" }, "selectors": { "$ref": "#/$defs/selectors" } }
           }
+        },
+        "byWounds": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["limit", "selectors"],
+            "properties": { "limit": { "$ref": "#/$defs/positive" }, "selectors": { "$ref": "#/$defs/selectors" } }
+          }
         }
-      }
+      },
+      "dependentSchemas": { "byWounds": { "properties": { "count": { "const": "models" } } } }
     },
     "transport-profile": {
       "type": "object",
@@ -361,6 +369,16 @@
                 "properties": {
                   "selectors": { "$ref": "#/$defs/selectors" },
                   "moreWoundsThan": { "type": "integer", "minimum": 0 },
+                  "size": { "$ref": "#/$defs/positive" }
+                }
+              }
+            },
+            "modelSpace": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["models", "size"],
+                "properties": {
+                  "models": { "$ref": "#/$defs/ids" },
                   "size": { "$ref": "#/$defs/positive" }
                 }
               }

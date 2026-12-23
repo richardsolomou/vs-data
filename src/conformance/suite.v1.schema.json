@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/richardsolomou/vs-data/src/conformance/suite.v1.schema.json",
+  "title": "Conformance suite, format version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "kind", "line", "rulesVersion", "fixtures"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "kind": { "const": "conformance-suite" },
+    "line": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "rulesVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edition", "update"],
+      "properties": { "edition": { "$ref": "#/$defs/text" }, "update": { "$ref": "#/$defs/text" } }
+    },
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "oneOf": [{ "$ref": "#/$defs/roster" }, { "$ref": "#/$defs/points" }, { "$ref": "#/$defs/redirect" }] }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "counts": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "$ref": "#/$defs/count" } },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": { "kind": { "$ref": "#/$defs/id" }, "id": { "$ref": "#/$defs/id" } }
+    },
+    "roster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "roster", "points", "expect"],
+      "properties": {
+        "kind": { "const": "roster" },
+        "name": { "$ref": "#/$defs/text" },
+        "points": { "$ref": "#/$defs/id" },
+        "roster": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["faction", "detachments", "battleSize", "units"],
+          "properties": {
+            "faction": { "$ref": "#/$defs/id" },
+            "detachments": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+            "battleSize": { "$ref": "#/$defs/id" },
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unit"],
+                "properties": {
+                  "unit": { "$ref": "#/$defs/id" },
+                  "size": { "$ref": "#/$defs/count" },
+                  "models": { "$ref": "#/$defs/counts" },
+                  "options": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "$ref": "#/$defs/counts" } },
+                  "enhancement": { "$ref": "#/$defs/id" },
+                  "warlord": { "$ref": "#/$defs/id" },
+                  "allegiance": { "$ref": "#/$defs/id" }
+                }
+              }
+            }
+          }
+        },
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["legal", "problems"],
+          "properties": {
+            "legal": { "type": "boolean" },
+            "problems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code"],
+                "properties": { "code": { "$ref": "#/$defs/id" }, "unit": { "$ref": "#/$defs/count" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "points": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "snapshot", "ref", "expect"],
+      "properties": {
+        "kind": { "const": "points" },
+        "name": { "$ref": "#/$defs/text" },
+        "snapshot": { "$ref": "#/$defs/id" },
+        "ref": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "faction", "unit", "models"],
+              "properties": {
+                "kind": { "const": "unit" },
+                "faction": { "$ref": "#/$defs/id" },
+                "unit": { "$ref": "#/$defs/id" },
+                "models": { "$ref": "#/$defs/count" },
+                "copy": { "type": "integer", "minimum": 1 },
+                "composition": { "$ref": "#/$defs/text" },
+                "mix": { "$ref": "#/$defs/counts" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "faction", "unit", "item"],
+              "properties": {
+                "kind": { "const": "wargear" },
+                "faction": { "$ref": "#/$defs/id" },
+                "unit": { "$ref": "#/$defs/id" },
+                "item": { "$ref": "#/$defs/id" },
+                "option": { "$ref": "#/$defs/id" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "faction", "detachment"],
+              "properties": { "kind": { "const": "detachment" }, "faction": { "$ref": "#/$defs/id" }, "detachment": { "$ref": "#/$defs/id" } }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "faction", "detachment", "enhancement"],
+              "properties": {
+                "kind": { "const": "enhancement" },
+                "faction": { "$ref": "#/$defs/id" },
+                "detachment": { "$ref": "#/$defs/id" },
+                "enhancement": { "$ref": "#/$defs/id" }
+              }
+            }
+          ]
+        },
+        "expect": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["points"], "properties": { "points": { "type": "integer", "minimum": 0 } } },
+            { "type": "object", "additionalProperties": false, "required": ["miss"], "properties": { "miss": { "$ref": "#/$defs/id" } } }
+          ]
+        }
+      }
+    },
+    "redirect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "ref", "expect"],
+      "properties": {
+        "kind": { "const": "redirect" },
+        "name": { "$ref": "#/$defs/text" },
+        "ref": { "$ref": "#/$defs/ref" },
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "ids"],
+          "properties": {
+            "status": { "enum": ["current", "aliased", "retired", "absent", "missing"] },
+            "ids": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+          }
+        }
+      }
+    }
+  }
+}

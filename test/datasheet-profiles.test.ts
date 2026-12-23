@@ -186,6 +186,35 @@ test("a pool may cap some of its passengers", () => {
   assert.deepEqual(result.profiles.of("transport-profile", WARDENS)[0]?.data.capacity, capacity);
 });
 
+// The Mastodon's Dreadnoughts and the Orca's Battlesuits take places by their Wounds; a Death Korps Grenadier Squad's Heavy
+// Weapons Team takes two, and no keyword tells it from the Grenadiers (vs-data#385).
+test("a pool may seat models by their Wounds, and a capacity may size a model of another unit by its ID", () => {
+  const model = `${UNIT}.pyre-lord.lord`;
+  const capacity = {
+    loads: [[{ ...transportLoad, byWounds: [{ limit: 2, selectors: ["Walker"] }] }]],
+    modelSpace: [{ models: [model], size: 2 }],
+  };
+  const id = identity("1.1");
+  const recs = profileRecords("1.1");
+  transport(id, recs, capacity);
+  entry(id, "transport-profile", WARDENS).references!.push({ kind: "model", id: model });
+  const result = validateProfiles(id, recs);
+  if (!result.ok) assert.fail(result.errors.join("\n"));
+  assert.deepEqual(result.profiles.of("transport-profile", WARDENS)[0]?.data.capacity, capacity);
+});
+
+test("a model a capacity sizes is current and referenced", () => {
+  const sized = (model: string) => errors((id, recs) => transport(id, recs, { loads: [[transportLoad]], modelSpace: [{ models: [model], size: 2 }] }));
+  const at = `transport-profile:${WARDENS} names model:`;
+  assert.deepEqual(sized("synthetic.nobody"), [`${at}synthetic.nobody, which is not current in the identity release`]);
+  assert.deepEqual(sized(`${UNIT}.pyre-lord.lord`), [`${at}${UNIT}.pyre-lord.lord but its identity entry does not reference it`]);
+});
+
+test("a pool that counts units seats no model by its Wounds", () => {
+  const found = errors((id, recs) => transport(id, recs, { loads: [[{ ...transportLoad, count: "units", byWounds: [{ limit: 2, selectors: ["Walker"] }] }]] }));
+  assert.ok(found.some((e) => e.startsWith(`transport-profile:${WARDENS} data/capacity/loads/0/0/count`)), found.join("\n"));
+});
+
 test("conditional capacity can only name gear the transport carries or offers", () => {
   const found = errors((id, recs) => {
     const wargear = "synthetic.ember-staff";

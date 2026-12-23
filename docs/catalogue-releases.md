@@ -113,7 +113,7 @@ MINOR holds only for a reader that ignores fields, kinds and categories it doesn
 
 A MAJOR is cut on every active line in the same cut, so all active lines share one MAJOR. A line with no breaking change of its own still takes the new MAJOR in that cut, and a line started after the rule starts at the current MAJOR, as `<MAJOR>.0.0`.
 
-The `vs-data` code package's MAJOR is that MAJOR, and it reads only releases on it. The package is a tarball on a vs-data GitHub release, not on npm. It stays `0.y.z` while the data is `0.x`. Consumers pin data within that MAJOR, and can take any later MINOR or PATCH release on a line without changing code.
+The `vs-data` code package's MAJOR is that MAJOR, and it reads only releases on it. The package is a tarball on a vs-data GitHub release, not on npm. It started at `1.0.0`, the first MAJOR under the rule. Consumers pin data within that MAJOR, and the package's readers take any later MINOR or PATCH release on a line without changing code. `vs-data/validate` checks records against the package's own schemas, which refuse fields a later MINOR adds, as [the package](package.md) says.
 
 ## Building and verifying
 
@@ -130,6 +130,20 @@ node src/catalogue-releases/cli.ts verify <release-dir>
 ```
 
 Verification checks the manifest schema, that the release holds exactly the listed files with their checksums, that record paths match their kind and ID and localisation paths their language, that categories, records and localisation files are in order, and that retained categories list no records. Like the mechanics check, it does not re-run validation, so later changes never invalidate a published release.
+
+Then write the line's [conformance suite](conformance.md) as the release's second asset:
+
+```sh
+node src/conformance/cli.ts <line> <release-dir> <out-dir>
+```
+
+It checks every fixture against the release with VS Data's own code, writes `vs-data-<line>-conformance-v<version>.json`, and writes nothing if one fails. List both assets in the release's `SHA256SUMS`, as `vs-data/loader` fetches only what it lists:
+
+```sh
+sha256sum <archive>.tar vs-data-<line>-conformance-v<version>.json > SHA256SUMS
+```
+
+The suite is not in the archive or its manifest, so an app that reads only the archive is unaffected.
 
 ## Upgrading
 

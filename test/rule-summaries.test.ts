@@ -785,7 +785,43 @@ test("mortal wounds for the unit a When names fall outside the attacks", () => {
     const found = stratagemMortals((f) => (mortalsOf(f).timing = timing));
     assert.ok(found.some((e) => e.endsWith("/mortalWounds/timing must be equal to constant")), `${timing}\n${found.join("\n")}`);
   }
-  assert.ok(stratagemMortals((f) => (mortalsOf(f).to = "target")).some((e) => e.endsWith("/mortalWounds/to must be equal to constant")));
+  assert.ok(stratagemMortals((f) => (mortalsOf(f).to = "target")).some((e) => e.endsWith("/mortalWounds/to must be equal to one of the allowed values")));
+});
+
+// Fail-safe Detonator answers a friendly model's destruction: it picks that model's Deadly Demise result, or rolls for each
+// unit within 6" of the model (vs-data#384).
+type Destroyed = Parameters<NonNullable<Parameters<typeof stratagemMortals>[0]>>[0];
+const aroundDestroyed = (fields: Destroyed) => {
+  fields.stratagem!.when.after = "friendly-destroyed";
+  fields.combat.readings[0]!.choices![0]!.effects = [
+    { role: "attacker", attacks: ["melee"], mortalWounds: { timing: "outside-attacks", rolls: 1, to: "around-destroyed", withinInches: 6, outcomes: [{ min: 4, max: 6, damage: { dice: 1, sides: 3, bonus: 0 } }] } } as never,
+  ];
+};
+const pickedDemise = (fields: Destroyed, results: number[] = [1, 6]) => {
+  fields.stratagem!.when.after = "friendly-destroyed";
+  fields.combat.readings[0]!.choices![0]!.effects = [{ role: "attacker", attacks: ["melee"], deadlyDemise: { results } } as never];
+};
+
+test("a Stratagem can pick a destroyed model's Deadly Demise result, or give mortal wounds around the model", () => {
+  assert.deepEqual(stratagemMortals(aroundDestroyed), []);
+  assert.deepEqual(stratagemMortals((f) => pickedDemise(f)), []);
+  for (const results of [[], [0], [7], [6, 6]]) assert.ok(stratagemMortals((f) => pickedDemise(f, results)).some((e) => e.includes("/deadlyDemise/results")), String(results));
+});
+
+test("an effect on a destroyed model needs a Stratagem that answers a friendly model's destruction", () => {
+  for (const effect of [aroundDestroyed, (f: Destroyed) => pickedDemise(f)]) {
+    for (const change of [(f: Destroyed) => (f.stratagem!.when.after = "enemy-shot"), (f: Destroyed) => delete f.stratagem]) {
+      const found = stratagemMortals((f) => (effect(f), change(f)));
+      assert.ok(found.includes(`ability:${VOLLEY} facts act on a destroyed model, but no Stratagem When answers a friendly model's destruction`), `${String(change)}\n${found.join("\n")}`);
+    }
+  }
+});
+
+test("mortal wounds around a destroyed model give their range, fall outside the attacks and count units, not models", () => {
+  for (const change of [(m: Record<string, unknown>) => delete m.withinInches, (m: Record<string, unknown>) => (m.timing = "after"), (m: Record<string, unknown>) => (m.perModel = true), (m: Record<string, unknown>) => (m.to = "triggering")]) {
+    const found = stratagemMortals((f) => (aroundDestroyed(f), change(mortalsOf(f))));
+    assert.ok(found.some((e) => e.includes("/mortalWounds")), `${String(change)}\n${found.join("\n")}`);
+  }
 });
 
 test("a Battle-shock test for the unit a When names takes no trigger, range or pick of its own", () => {
@@ -1165,6 +1201,31 @@ test("a keyword grant under a named option is conditional", () => {
   (chosen.fields.grants as Record<string, unknown>).keywords = [{ keyword: "MOBILE", to: "unit", option: "Swift Stride" }];
   const found = errors((_, recs) => (data(recs, "ability", OATH.id).facts = chosen));
   assert.ok(found.includes(`ability:${OATH.id} facts/grants/keywords/0 must have property conditional when property option is present`), found.join("\n"));
+});
+
+// The Visarch's Feel No Pain leaves out the bearer, and Huskarl to the Jarl needs another CHARACTER model (vs-data#274).
+const bodyguard = (grant: Record<string, unknown>) => {
+  const facts = structuredClone(EFFECTS);
+  facts.fields.grants.abilities = [{ ability: "Feel No Pain 4+", core: { ability: "feel-no-pain", threshold: 4 }, ...grant }] as never;
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+};
+
+test("a grant may leave out the bearer or need another model beside it", () => {
+  const models = { to: "models", models: "CHARACTER", whileAttached: true, conditional: true };
+  assert.deepEqual(bodyguard({ ...models, exceptBearer: true }), []);
+  assert.deepEqual(bodyguard({ ...models, beside: ["CHARACTER"] }), []);
+});
+
+test("a grant that leaves out the bearer or needs a model beside it is conditional", () => {
+  for (const field of [{ exceptBearer: true }, { beside: ["CHARACTER"] }]) {
+    const found = bodyguard({ to: "models", models: "CHARACTER", ...field });
+    assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must have property conditional when property ${Object.keys(field)[0]} is present`), found.join("\n"));
+  }
+});
+
+test("only a grant to some models leaves out the bearer", () => {
+  const found = bodyguard({ to: "unit", exceptBearer: true, conditional: true });
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must NOT be valid`), found.join("\n"));
 });
 
 test("a picked grant is conditional", () => {

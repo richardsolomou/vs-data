@@ -7,13 +7,14 @@
     "update": "MFM 1.7"
   },
   "source": {
-    "title": "Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09",
-    "url": "https://play.google.com/store/apps/details?id=com.gamesworkshop.w40k"
+    "title": "Thousand Sons Faction Pack: Version 1.3",
+    "page": "10",
+    "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=10"
   },
   "data": {
     "ruleType": "unit-ability",
     "group": "Kairos Fateweaver",
-    "summary": "Whenever your opponent uses a [Stratagem](vsdata:core-rule/stratagems) on a unit of theirs up to 12\" from this model, that use costs 1CP more.",
+    "summary": "Once per turn, as your opponent uses a [Stratagem](vsdata:core-rule/stratagems) on a unit of theirs up to 12\" from this model, you can make that use cost 1CP more.",
     "citations": [
       {
         "type": "app",
@@ -21,6 +22,12 @@
         "appVersion": "2.9.0",
         "dataBuild": 1008,
         "releaseDate": "2026-12-09"
+      },
+      {
+        "type": "publisher",
+        "title": "Thousand Sons Faction Pack: Version 1.3",
+        "page": "10",
+        "url": "https://assets.warhammer-community.com/eng_30-09_wh40k_faction_pack_thousand_sons-4lioijwxdj-otjrinzt8c.pdf#page=10"
       }
     ],
     "facts": {
@@ -29,7 +36,11 @@
       "fields": {
         "detail": {
           "source": "this-model",
-          "aura": true,
+          "usage": {
+            "limit": 1,
+            "period": "turn",
+            "turnOwner": "either"
+          },
           "trigger": {
             "event": "target-unit-with-stratagem",
             "actor": "opponent"
@@ -42,6 +53,7 @@
             "side": "enemy",
             "scope": "unit"
           },
+          "optional": true,
           "effect": {
             "quantity": 1,
             "stratagem": "triggering-stratagem",
