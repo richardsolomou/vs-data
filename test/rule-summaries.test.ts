@@ -336,6 +336,16 @@ test("typed facts are checked against the shape for the record's kind", () => {
   );
 });
 
+test("a core rule's turn numbers are typed facts of a core rule only", () => {
+  const facts = { format: "vs-data-facts", version: "1", fields: { coreCp: { cp: 1 } } };
+  assert.deepEqual(errors((_, recs) => (data(recs, "core-rule", CLARIFICATION).facts = facts)), []);
+  assert.deepEqual(
+    errors((_, recs) => (data(recs, "core-rule", CLARIFICATION).facts = { ...facts, fields: { coreCp: { cp: 0 } } })),
+    [`core-rule:${CLARIFICATION} facts/coreCp/cp must be >= 1`],
+  );
+  assert.deepEqual(errors((_, recs) => (data(recs, "ability", VOLLEY).facts = facts)), [`ability:${VOLLEY} facts must NOT have additional properties`]);
+});
+
 test("an Enhancement's eligibility is typed facts of an Enhancement only", () => {
   const asEnhancement = (recs: CatalogueRecord[], facts: object) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts });
   assert.deepEqual(errors((_, recs) => asEnhancement(recs, ENHANCEMENT)), []);

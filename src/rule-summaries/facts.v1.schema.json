@@ -177,6 +177,92 @@
         }
       }
     },
+    "core-rule-fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "coreCp": {
+          "$ref": "#/$defs/core-cp"
+        },
+        "secondaryChoice": {
+          "$ref": "#/$defs/secondary-choice"
+        },
+        "tacticalSwap": {
+          "$ref": "#/$defs/tactical-swap"
+        },
+        "detail": {
+          "$ref": "#/$defs/detail"
+        }
+      }
+    },
+    "core-cp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cp"
+      ],
+      "properties": {
+        "cp": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "secondary-choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixed"
+      ],
+      "properties": {
+        "fixed": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tactical-swap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cp",
+        "perBattle",
+        "phase",
+        "at",
+        "discard",
+        "draw"
+      ],
+      "properties": {
+        "cp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "perBattle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phase": {
+          "enum": [
+            "command"
+          ]
+        },
+        "at": {
+          "enum": [
+            "phase-start",
+            "phase-end"
+          ]
+        },
+        "discard": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "draw": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
     "stratagem": {
       "type": "object",
       "additionalProperties": false,
