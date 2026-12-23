@@ -591,7 +591,7 @@ Active entries without a record, by reason. An entry with several reasons is lis
 
 ## Units not marked exact
 
-Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,499 units of 1,500 are; these 1 unit is not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), or no model typed.
+Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,499 units of 1,500 are; this unit is not, because the definition leaves out options its source prints (listed under "Wargear options left out").
 
 - `tau-empire.crisis-battlesuits`: options left out
 
