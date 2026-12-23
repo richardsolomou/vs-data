@@ -43,20 +43,11 @@
                 "kind": "ability",
                 "id": "space-marines.combat-doctrines"
               },
-              "to": "unit"
+              "to": "unit",
+              "with": "adds",
+              "lasts": "next-own-command-phase"
             }
           ]
-        },
-        "detail": {
-          "trigger": "own-command-phase",
-          "optional": true,
-          "effect": {
-            "count": 1,
-            "recipient": "owning-unit",
-            "stacksWithOtherDoctrines": true,
-            "durationEnd": "start-of-next-own-command-phase",
-            "kind": "assign-combat-doctrine"
-          }
         },
         "references": [
           {
@@ -67,7 +58,18 @@
             "kind": "core-rule",
             "id": "command-phase"
           }
-        ]
+        ],
+        "detail": {
+          "trigger": "own-command-phase",
+          "optional": true,
+          "effect": {
+            "count": 1,
+            "recipient": "owning-unit",
+            "stacksWithOtherDoctrines": true,
+            "durationEnd": "start-of-next-own-command-phase",
+            "kind": "assign-combat-doctrine"
+          }
+        }
       }
     }
   }
