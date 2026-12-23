@@ -591,21 +591,14 @@ Active entries without a record, by reason. An entry with several reasons is lis
 
 ## Units not marked exact
 
-Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,497 units of 1,500 are; these 3 units are not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), or no model typed.
+Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,499 units of 1,500 are; these 1 unit is not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), or no model typed.
 
-- `adeptus-mechanicus.secutarii-peltasts`: options left out
-- `chaos-space-marines.cultist-mob-with-firearms`: options left out
 - `tau-empire.crisis-battlesuits`: options left out
 
 ## Wargear options left out
 
 Options a source gives that are not stated: from the app build, structures the roster format cannot express exactly; from a Legends PDF (marked so), option text not of a typed form. `checkRoster` refuses them rather than accept a choice the source forbids.
 
-- `adeptus-mechanicus.secutarii-peltasts`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
 - chaos-space-marines allies that take the roster's faction keyword in place of their own
