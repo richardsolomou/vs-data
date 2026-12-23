@@ -54,7 +54,7 @@ Chapter Approved marker roles and counts are published as a separate `mission-ob
 
 The release builder checks that each setup record references its mission pack and covers every layout the pack lists.
 
-Chapter Approved marker positions currently come from the consumer's terrain source. For example, Praetorium joins these layout facts to Battlemaster placements.
+Chapter Approved and Combat Patrol marker positions come from the [terrain records](terrain.md#joining-mission-packs) of the same layout and deployment IDs: a layout's footprints carry the markers they host as `objective`, and a deployment map carries its own `objectives`. The records are measured from the publisher's maps, which each record's `provenance` names.
 
 Store the rules version with the pack, card, twist, layout and deployment IDs. When importing saved battles from another source, resolve their IDs through the pack's `aliases` and the catalogue identity, and map any other IDs in the consumer. Keep references to retired versions resolvable.
 

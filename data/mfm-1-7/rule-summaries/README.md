@@ -19,7 +19,7 @@ The `mission-packs` category holds the [mission pack](../../../docs/mission-pack
 
 The `mission-packs` category holds the [mission pack](../../../docs/mission-packs.md) Combat Patrol, built from the app build's mission tables: 0 force dispositions, 3 deployments, 3 layouts, 27 primary missions, 0 secondary cards and 0 twists. Award criteria and twist effects are the summaries above. Each member lists its app ID, in the catalogue's alias form, as `aliases`.
 
-The `terrain` category holds the [terrain records](../../../docs/terrain.md) of King of the Colosseum 1.0 and King of the Colosseum 2.0, a format no mission pack here lists: each layout names the deployment map it is played with. Their positions and outlines are measured from the publisher's diagrams, which each record's `provenance` names.
+The `terrain` category holds the [terrain records](../../../docs/terrain.md) of 45 layouts of Chapter Approved 2026-2027, each with its deployment map; and 3 layouts of Combat Patrol, each with its deployment map; and King of the Colosseum 1.0 and King of the Colosseum 2.0, a format no mission pack here lists, each naming the deployment map it is played with. Their positions and outlines are measured from the publisher's maps, which each record's `provenance` names.
 
 FAQs also name 26 publications, an identity entry of the retained `publications` category.
 
@@ -591,21 +591,14 @@ Active entries without a record, by reason. An entry with several reasons is lis
 
 ## Units not marked exact
 
-Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,497 units of 1,500 are; these 3 units are not, by reason: options their source prints that the definition leaves out (listed under "Wargear options left out"), or no model typed.
+Each unit's `exact` says whether its roster definition was checked to accept exactly the loadouts its datasheet allows. 1,499 units of 1,500 are; this unit is not, because the definition leaves out options its source prints (listed under "Wargear options left out").
 
-- `adeptus-mechanicus.secutarii-peltasts`: options left out
-- `chaos-space-marines.cultist-mob-with-firearms`: options left out
 - `tau-empire.crisis-battlesuits`: options left out
 
 ## Wargear options left out
 
 Options a source gives that are not stated: from the app build, structures the roster format cannot express exactly; from a Legends PDF (marked so), option text not of a typed form. `checkRoster` refuses them rather than accept a choice the source forbids.
 
-- `adeptus-mechanicus.secutarii-peltasts`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
-- `chaos-space-marines.cultist-mob-with-firearms`: option not typed: no model of the unit carries what it replaces (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
 - `tau-empire.crisis-battlesuits`: option not typed: its choices did not read as wargear (Legends PDF)
 - chaos-space-marines allies that take the roster's faction keyword in place of their own
