@@ -1685,6 +1685,15 @@ test("the schema refuses a malformed pick limit", () => {
   refused((_, p) => (p.selection.at[0].firstRoundOnly = true), `${picked}/at/0 must match exactly one schema in oneOf`);
   refused((_, p) => (p.selection.at[1].phase = "command"), `${picked}/at/1 must match exactly one schema in oneOf`);
   refused((_, p) => (p.selection.roll.duplicates = "kept"), `${picked}/roll/duplicates must be equal to one of the allowed values`);
+  // Praetorium's reader refuses each of these too, and drops the whole options block it finds them in.
+  refused((o) => (o.extraUses = []), `${oath}/extraUses must NOT have fewer than 1 items`);
+  refused((_, p) => (p.selection.at = []), `${picked}/at must NOT have fewer than 1 items`);
+  refused((_, p) => (p.selection.choose = 0), `${picked}/choose must be >= 1`);
+  refused((o) => (o.extraUses[0].count = 1.5), `${oath}/extraUses/0/count must be integer`);
+  refused((_, p) => (p.selection.roll.count = 0), `${picked}/roll/count must be >= 1`);
+  refused((_, p) => (p.selection.at[0].rounds = [0]), `${picked}/at/0 must match exactly one schema in oneOf`);
+  refused((o) => (o.picks[0].reach = 1), `${oath}/picks/0 must NOT have additional properties`);
+  refused((_, p) => (p.selection.roll.reroll = true), `${picked}/roll must NOT have additional properties`);
 });
 
 test("every option a pick limit names is one its rule offers", () => {
