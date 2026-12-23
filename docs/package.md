@@ -45,6 +45,8 @@ const construction = joinConstruction(release);
 | `joinNames(release, { keep })` | Every spelling the release's [localisation](localisation.md) gives each faction, detachment, enhancement, force disposition and unit, and each unit's models and wargear, English first. `keep` leaves out a spelling. |
 | `joinRedirects(release, { keep })` | Where a retired entry's key, ID and aliases lead: its one successor, or, where it has several, the one each unit reads it as. `keep` limits the successors to the entries the app holds. |
 
+IDs are unique only within a kind, so a retired entry's bare ID leads to its successor even where an active entry of another kind has that ID. Look a name up by its `kind:id` key where you know the kind.
+
 ## Versions
 
 The package's MAJOR is the data MAJOR under [release versions](catalogue-releases.md#release-versions), and `vs-data/loader` reads only releases on it. The data reached `1.0.0` before the first package release, so the package starts at `1.0.0`. Within a MAJOR, a MINOR adds exports or reads new optional fields, and a PATCH fixes behaviour.
