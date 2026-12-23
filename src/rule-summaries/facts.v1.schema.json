@@ -2195,6 +2195,179 @@
         }
       }
     },
+    "moment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at"
+          ],
+          "properties": {
+            "at": {
+              "enum": [
+                "battle-formations",
+                "battle-start"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at"
+          ],
+          "properties": {
+            "at": {
+              "enum": [
+                "phase-start",
+                "phase-end",
+                "turn-start",
+                "turn-end",
+                "round-start",
+                "round-end"
+              ]
+            },
+            "phase": {
+              "enum": [
+                "command",
+                "movement",
+                "shooting",
+                "charge",
+                "fight",
+                "any"
+              ]
+            },
+            "turn": {
+              "enum": [
+                "own",
+                "opponent",
+                "any"
+              ]
+            },
+            "firstRoundOnly": {
+              "const": true
+            },
+            "rounds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "firstRoundOnly",
+              "rounds"
+            ]
+          },
+          "if": {
+            "properties": {
+              "at": {
+                "enum": [
+                  "phase-start",
+                  "phase-end"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "phase",
+              "turn"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "phase"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "lasts": {
+      "enum": [
+        "phase",
+        "battle-round",
+        "next-own-turn",
+        "next-own-command-phase",
+        "battle",
+        "until-completed"
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choose",
+        "at",
+        "repeat",
+        "lasts"
+      ],
+      "properties": {
+        "choose": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "roll": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "spends",
+            "duplicates"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "spends": {
+              "type": "boolean"
+            },
+            "duplicates": {
+              "enum": [
+                "rerolled",
+                "no-effect"
+              ]
+            }
+          }
+        },
+        "at": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/moment"
+          }
+        },
+        "repeat": {
+          "enum": [
+            "free",
+            "once-per-battle"
+          ]
+        },
+        "lasts": {
+          "$ref": "#/$defs/lasts"
+        },
+        "stacks": {
+          "const": true
+        },
+        "starts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
     "reminder": {
       "type": "object",
       "additionalProperties": false,
@@ -3996,6 +4169,41 @@
             }
           }
         },
+        "selection": {
+          "$ref": "#/$defs/selection"
+        },
+        "extraUses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "count"
+            ],
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/ref"
+              },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "whileArmyHas": {
+                "$ref": "#/$defs/selectors"
+              }
+            }
+          }
+        },
         "picks": {
           "type": "array",
           "minItems": 1,
@@ -4013,8 +4221,170 @@
               "to": {
                 "enum": [
                   "unit",
-                  "selected-friendly"
+                  "selected-friendly",
+                  "target",
+                  "units",
+                  "army"
                 ]
+              },
+              "recipientKeywords": {
+                "$ref": "#/$defs/selectors"
+              },
+              "with": {
+                "enum": [
+                  "adds",
+                  "replaces"
+                ]
+              },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "all": {
+                "const": true
+              },
+              "notArmyPick": {
+                "const": true
+              },
+              "rolled": {
+                "const": true
+              },
+              "copies": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ability"
+                ],
+                "properties": {
+                  "ability": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "keywords": {
+                    "$ref": "#/$defs/selectors"
+                  }
+                }
+              },
+              "limit": {
+                "enum": [
+                  "once-per-turn",
+                  "once-per-round",
+                  "once-per-battle"
+                ]
+              },
+              "lasts": {
+                "$ref": "#/$defs/lasts"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "all",
+                    "notArmyPick"
+                  ]
+                },
+                {
+                  "required": [
+                    "all",
+                    "rolled"
+                  ]
+                },
+                {
+                  "required": [
+                    "all",
+                    "copies"
+                  ]
+                },
+                {
+                  "required": [
+                    "notArmyPick",
+                    "rolled"
+                  ]
+                },
+                {
+                  "required": [
+                    "notArmyPick",
+                    "copies"
+                  ]
+                },
+                {
+                  "required": [
+                    "rolled",
+                    "copies"
+                  ]
+                }
+              ]
+            },
+            "if": {
+              "properties": {
+                "to": {
+                  "const": "units"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "recipientKeywords"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "recipientKeywords"
+                ]
+              }
+            }
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "selection"
+            ],
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/ref"
+              },
+              "selection": {
+                "$ref": "#/$defs/selection"
+              }
+            }
+          }
+        },
+        "restricts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "only",
+              "units"
+            ],
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/ref"
+              },
+              "only": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "units": {
+                "$ref": "#/$defs/selectors"
               }
             }
           }
