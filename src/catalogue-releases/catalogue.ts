@@ -367,23 +367,41 @@ function previousRelease(
 }
 
 // A saved roster holds an option's choice by its ID, and `checkRoster` accepts neither an alias nor a retired ID in its
-// place, so a choice an option stops offering breaks those rosters even while its wargear stays in the identity. An
-// option that is itself retired or merged away is left to the identity history, which records what replaced it.
+// place, so a choice an option stops offering breaks those rosters even while its wargear stays in the identity. A
+// retired or merged option is compared with what took its place, together; the identity validation lets `replacedBy`
+// name only current entries, so there is no chain to follow. An option nothing replaced has left the game.
 function droppedChoiceErrors(before: Previous, identity: Release, dataOf: (ref: Ref) => object | undefined, accepted: DroppedChoices["accepted"]): string[] {
   const since = before.manifest.release;
   const choicesOf = (data: object | undefined) => (data as { choices?: string[] } | undefined)?.choices ?? [];
-  const current = new Set(identity.entries.filter((e) => e.kind === "roster-option" && !e.retired && !e.absent).map((e) => e.id));
-  return [...before.records.values()].flatMap(({ kind, id, path }) => {
-    if (kind !== "roster-option" || !current.has(id)) return [];
-    const kept = new Set([
-      ...choicesOf(dataOf({ kind, id })),
-      ...accepted.filter((drop) => drop.since === since && drop.option === id).flatMap((drop) => drop.choices),
-    ]);
-    const dropped = choicesOf((JSON.parse(before.files.get(path)!) as CatalogueRecord).data).filter((choice) => !kept.has(choice));
-    if (dropped.length === 0) return [];
-    const names = dropped.map((choice) => `wargear:${choice}`).join(", ");
-    return [`records: roster-option:${id} no longer offers ${names}, which release ${since} offered; restore the choices or accept the drop in ${DROPPED_CHOICES}`];
+  const names = (kind: string, ids: string[]) => ids.map((id) => `${kind}:${id}`).join(", ");
+  const options = { ...identity, entries: identity.entries.filter((e) => e.kind === "roster-option") };
+  const dropped = new Map<string, { now: string[]; choices: string[] }>();
+  for (const { kind, id, path } of before.records.values()) {
+    if (kind !== "roster-option") continue;
+    const found = resolve(options, { kind, id });
+    const heirs = found.status === "retired" ? found.replacedBy : found.status === "current" || found.status === "aliased" ? [found.entry] : [];
+    if (heirs.length === 0) continue;
+    const kept = new Set(heirs.flatMap((heir) => choicesOf(dataOf(heir))));
+    const choices = choicesOf((JSON.parse(before.files.get(path)!) as CatalogueRecord).data).filter((choice) => !kept.has(choice));
+    dropped.set(id, { now: found.status === "current" ? [] : heirs.map((heir) => heir.id), choices });
+  }
+  const errors: string[] = [];
+  const settled = new Set<string>();
+  accepted.forEach((drop, i) => {
+    if (drop.since !== since) return;
+    const unmatched = drop.choices.filter((choice) => !dropped.get(drop.option)?.choices.includes(choice));
+    for (const choice of drop.choices) settled.add(`${drop.option} ${choice}`);
+    if (unmatched.length > 0) {
+      errors.push(`${DROPPED_CHOICES}: /accepted/${i} accepts ${names("wargear", unmatched)} from roster-option:${drop.option}, which this release does not drop since ${since}; remove what it does not drop`);
+    }
   });
+  for (const [id, { now, choices }] of dropped) {
+    const open = choices.filter((choice) => !settled.has(`${id} ${choice}`));
+    if (open.length === 0) continue;
+    const option = `roster-option:${id}${now.length > 0 ? ` (now ${names("roster-option", now)})` : ""}`;
+    errors.push(`records: ${option} no longer offers ${names("wargear", open)}, which release ${since} offered; restore the choices or accept the drop in ${DROPPED_CHOICES}`);
+  }
+  return errors;
 }
 
 function changes(kinds: string[], identity: Release, records: (Ref & FileRef)[], before: Previous | undefined): Category["changes"] {

@@ -543,8 +543,44 @@ test("a current option that loses its record blocks the release", () => {
   assert.deepEqual(errors(dir, "0.2.1", threeChoices()), [dropped("synthetic.pulse-lance", "synthetic.chain-glaive", "synthetic.chainglaive")]);
 });
 
-test("the choices of a retired option do not block the release", () => {
-  assert.deepEqual(errors(input("1.1"), "0.3.0", threeChoices()), []);
+// Release 1.1 retires the option in favour of two others, offering these choices.
+function splitOffering(one: string[], two: string[]): string {
+  const dir = input("1.1");
+  const path = join(dir, "records/rosters/one-lance.json");
+  edit(path, (value) => (value.data.choices = one));
+  cpSync(path, join(dir, "records/rosters/two-lances.json"));
+  edit(join(dir, "records/rosters/two-lances.json"), (value) => {
+    value.id = "synthetic.warden-squad.two-lances";
+    value.data.choices = two;
+  });
+  return dir;
+}
+
+test("a retired option's choices are kept when any of its replacements offers them", () => {
+  const dir = splitOffering(["synthetic.pulse-lance", "synthetic.chain-glaive"], ["synthetic.chainglaive"]);
+  assert.deepEqual(errors(dir, "0.3.0", threeChoices()), []);
+});
+
+test("a choice none of a retired option's replacements offers blocks the release", () => {
+  const dir = splitOffering(["synthetic.pulse-lance"], ["synthetic.chain-glaive"]);
+  assert.deepEqual(errors(dir, "0.3.0", threeChoices()), [dropped("synthetic.chainglaive").replace(option, `${option} (now roster-option:synthetic.warden-squad.one-lance, roster-option:synthetic.warden-squad.two-lances)`)]);
+});
+
+test("an option merged into another as an alias is compared with that option", () => {
+  const dir = nextOffering([]);
+  const merged = "synthetic.warden-squad.lances";
+  edit(join(dir, "identity.json"), (value) => {
+    const entry = value.entries.find((e: { id: string }) => e.id === option);
+    Object.assign(entry, { id: merged, aliases: [option] });
+  });
+  edit(join(dir, "records/rosters/lance-upgrade.json"), (value) => Object.assign(value, { id: merged, data: { choices: ["synthetic.pulse-lance", "synthetic.chain-glaive"] } }));
+  assert.deepEqual(errors(dir, "0.2.1", threeChoices()), [dropped("synthetic.chainglaive").replace(option, `${option} (now roster-option:${merged})`)]);
+});
+
+test("the choices of an option that left the game do not block the release", () => {
+  const dir = input("1.1");
+  edit(join(dir, "identity.json"), (value) => (value.entries.find((e: { id: string }) => e.id === option).retired.replacedBy = []));
+  assert.deepEqual(errors(dir, "0.3.0", threeChoices()), []);
 });
 
 test("added and reordered choices do not block the release", () => {
@@ -570,4 +606,26 @@ test("an acceptance covers only its own choices and previous release", () => {
 test("an acceptance without a reason blocks the release", () => {
   const dir = nextOffering(["synthetic.pulse-lance"], [{ since: "0.2.0", option, choices: ["synthetic.chain-glaive", "synthetic.chainglaive"] }]);
   assert.deepEqual(errors(dir, "0.2.1", threeChoices()), ["dropped-choices.json: /accepted/0 must have required property 'reason'"]);
+});
+
+const unmatched = (id: string, ...choices: string[]) =>
+  `dropped-choices.json: /accepted/0 accepts ${choices.map((choice) => `wargear:${choice}`).join(", ")} from roster-option:${id}, which this release does not drop since 0.2.0; remove what it does not drop`;
+
+test("an acceptance of a choice the option still offers blocks the release", () => {
+  const accepted = [{ since: "0.2.0", option, choices: ["synthetic.chain-glaive", "synthetic.chainglaive"], reason: "The invented datasheet lost a glaive." }];
+  const dir = nextOffering(["synthetic.pulse-lance", "synthetic.chain-glaive"], accepted);
+  assert.deepEqual(errors(dir, "0.2.1", threeChoices()), [unmatched(option, "synthetic.chain-glaive")]);
+});
+
+test("an acceptance naming an unknown option blocks the release", () => {
+  const id = "synthetic.warden-squad.lance-upgrades";
+  const accepted = [{ since: "0.2.0", option: id, choices: ["synthetic.chain-glaive"], reason: "A mistyped option." }];
+  const dir = nextOffering(["synthetic.pulse-lance", "synthetic.chain-glaive", "synthetic.chainglaive"], accepted);
+  assert.deepEqual(errors(dir, "0.2.1", threeChoices()), [unmatched(id, "synthetic.chain-glaive")]);
+});
+
+test("acceptances since other releases stay as a record, with or without a previous release", () => {
+  const accepted = [{ since: "0.1.0", option, choices: ["synthetic.chain-glaive"], reason: "An earlier release dropped it." }];
+  const all = ["synthetic.pulse-lance", "synthetic.chain-glaive", "synthetic.chainglaive"];
+  assert.deepEqual([errors(nextOffering(all, accepted), "0.2.1", threeChoices()), errors(nextOffering(all, accepted), "0.2.1")], [[], []]);
 });

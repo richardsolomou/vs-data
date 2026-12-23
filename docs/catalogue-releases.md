@@ -92,9 +92,18 @@ The first release reports every entry and record as added.
 
 ### Dropped choices
 
-A saved roster holds an option's choice by its wargear ID, and `checkRoster` accepts neither an alias nor a retired ID in its place. So the build fails when a `roster-option` that is still current no longer offers a choice the previous release offered, even if the wargear itself stays, and names the option and the choices. An option that is retired or merged into another is not checked: its identity entry already says what replaced it.
+A saved roster holds an option's choice by its wargear ID, and `checkRoster` accepts neither an alias nor a retired ID in its place. So the build fails when a `roster-option` no longer offers a choice the previous release offered, even if the wargear itself stays, and names the option and the choices.
 
-When the rules did remove the choice, accept the drop in the input's `dropped-choices.json`:
+| The option in this release | Compared with |
+| --- | --- |
+| Current | Its own choices. Without a record it offers none. |
+| Retired with `replacedBy` | The choices of all its replacements together: one that any of them offers is kept. |
+| Merged into another as an alias | The choices of the entry it now resolves to. |
+| Retired with an empty `replacedBy` | Nothing. The option left the game with all its choices, and the identity history already records that. |
+
+This holds across rules versions too. The first release of a new Munitorum Field Manual needs an acceptance for each choice the rules removed, because a dropped choice breaks saved lists whatever the reason.
+
+To accept a drop, name it in the input's `dropped-choices.json`:
 
 ```json
 {
@@ -105,7 +114,7 @@ When the rules did remove the choice, accept the drop in the input's `dropped-ch
 }
 ```
 
-`since` is the previous release that offered the choices, and an entry counts only for a build that follows that release. Entries for earlier releases can stay as the record of what was accepted.
+`option` is the ID the previous release gave the option, even if it is retired now. `since` is that release's version, and an entry counts only for a build that follows it. Such a build fails when the entry names a choice it does not drop, which includes an unknown option or choice ID, so remove an entry once its choice is restored. Entries for other releases can stay as the record of what was accepted. A build without a previous release compares nothing and ignores every entry.
 
 ### Release lines
 
