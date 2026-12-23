@@ -55,5 +55,3 @@ function releaseErrors(release: Release): string[] {
   });
   return errors;
 }
-
-// Releases are oldest first; each must keep every ID and alias its predecessors published.

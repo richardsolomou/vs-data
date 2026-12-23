@@ -22,12 +22,12 @@ The lockfile records the tarball's integrity. The release also carries the tarba
 | `vs-data/terrain` | Place a [terrain](terrain.md) layout's parts on its board. | Anywhere |
 | `vs-data/mission-packs` | Read a [mission pack](mission-packs.md)'s setup, scoring windows and card scores. | Anywhere |
 | `vs-data/validate` | Validate records, definitions, snapshots, packs and release archives against their schemas. | Node |
-| `vs-data/loader` | Fetch a `rules-<line>` release by tag with `loadRelease(line, version)`, checking each asset against its `SHA256SUMS`. | Node |
+| `vs-data/loader` | Fetch a `rules-<line>` release by tag with `loadRelease(line, version)`, checking each asset against its `SHA256SUMS`, which catches a damaged download but not a changed release. | Node |
 
-The subpaths marked "Anywhere" import no Ajv, JSON schema or Node module, so they run in a browser whose Content Security Policy has no `'unsafe-eval'`. A test fails if one of them reaches any of those. The validators compile schemas with Ajv, so `vs-data/validate` runs in Node or a build step, never on a page. The readers ignore fields they don't know, so an app can take a later MINOR release without changing code.
+The subpaths marked "Anywhere" import no Ajv, JSON schema or Node module, so they run in a browser whose Content Security Policy has no `'unsafe-eval'`. A test fails if one of them reaches any of those. The validators compile schemas with Ajv, so `vs-data/validate` runs in Node or a build step, never on a page. The readers ignore fields they don't know, so an app that reads a later MINOR release's records can do so without changing code. `vs-data/validate` checks records against this package's schemas, which refuse fields a later release adds, so validate with the package of the data's own release.
 
 ## Versions
 
 The package's MAJOR is the data MAJOR under [release versions](catalogue-releases.md#release-versions), and `vs-data/loader` reads only releases on it. It stays `0.y.z` while the data is `0.x`. Within a MAJOR, a MINOR adds exports or reads new optional fields, and a PATCH fixes behaviour.
 
-To release the package, raise `version` in `package.json` and push a `package-v<version>` tag on `main`. The [Package workflow](../.github/workflows/package.yml) refuses a tag that names another version, or a MAJOR other than the `DATA_MAJOR` that `vs-data/loader` reads. It runs the checks, builds `dist/`, packs the tarball and attaches it to the release with its SHA-256 and attestation.
+To release the package, raise `version` in `package.json` and push a `package-v<version>` tag on `main`. The [Package workflow](../.github/workflows/package.yml) refuses a tag that names another version, a MAJOR other than the `DATA_MAJOR` that `vs-data/loader` reads, or a commit not on `main`. The release isn't marked latest, so the data releases stay first. It runs the checks, builds `dist/`, packs the tarball and attaches it to the release with its SHA-256 and attestation.

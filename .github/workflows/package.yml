@@ -20,6 +20,8 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
         with:
           version: 10
@@ -36,6 +38,8 @@ jobs:
           test "$(node -p 'require("./package.json").version')" = "$version" || { echo "package.json is not $version"; exit 1; }
           major="$(grep -oP '^export const DATA_MAJOR = \K\d+' src/package/loader.ts)"
           test "$major" = "${version%%.*}" || { echo "DATA_MAJOR $major is not the MAJOR of $version"; exit 1; }
+          # Only reviewed code is released: the tagged commit must be on main.
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_SHA is not on main"; exit 1; }
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - run: pnpm check
       - run: pnpm test
@@ -48,4 +52,4 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "vs-data-$VERSION.tgz" "vs-data-$VERSION.tgz.sha256" --title "$GITHUB_REF_NAME" --notes "Install with npm install https://github.com/${{ github.repository }}/releases/download/$GITHUB_REF_NAME/vs-data-$VERSION.tgz"
+        run: gh release create "$GITHUB_REF_NAME" "vs-data-$VERSION.tgz" "vs-data-$VERSION.tgz.sha256" --title "$GITHUB_REF_NAME" --latest=false --notes "Install with npm install https://github.com/${{ github.repository }}/releases/download/$GITHUB_REF_NAME/vs-data-$VERSION.tgz"

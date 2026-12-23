@@ -62,9 +62,24 @@ test("checkRoster ignores definition fields it does not know, as a MINOR release
   assert.deepEqual(checkRoster(extended, roster), []);
 });
 
-test("loadRelease reads a release whose assets match SHA256SUMS, and refuses one that does not", async () => {
+// A fake GitHub that answers only the exact release-asset URLs of one tag, so a wrong repository, tag or encoding
+// gets a 404 instead of the release.
+async function fakeRelease(tag: string, archives: Record<string, Buffer>, sumsOf: Record<string, Buffer> = archives) {
+  const sums = Object.entries(sumsOf).map(([name, body]) => `${createHash("sha256").update(body).digest("hex")}  ${name}\n`);
+  const assets: Record<string, Buffer> = { SHA256SUMS: Buffer.from(sums.join("")), ...archives };
+  const asked: string[] = [];
+  const fetch = (async (url: string) => {
+    asked.push(url);
+    const prefix = `https://github.com/richardsolomou/vs-data/releases/download/${tag}/`;
+    const name = url.startsWith(prefix) ? url.slice(prefix.length) : undefined;
+    return name !== undefined && assets[name] ? new Response(new Uint8Array(assets[name])) : new Response(null, { status: 404 });
+  }) as typeof globalThis.fetch;
+  return { fetch, asked };
+}
+
+const releaseFiles = async () => {
   const { packRelease } = await import("../src/releases/release.ts");
-  const { loadRelease, DATA_MAJOR } = await import("../src/package/loader.ts");
+  const { DATA_MAJOR } = await import("../src/package/loader.ts");
   const long = `records/${"a".repeat(120)}/entry.json`;
   const tar = packRelease(
     new Map([
@@ -72,21 +87,40 @@ test("loadRelease reads a release whose assets match SHA256SUMS, and refuses one
       [long, "{}"],
     ]),
   );
-  const serve = (asset: Buffer) => {
-    const sums = `${createHash("sha256").update(tar).digest("hex")}  vs-data-line.tar\n`;
-    const assets: Record<string, Buffer> = { SHA256SUMS: Buffer.from(sums), "vs-data-line.tar": asset };
-    return (async (url: string) => {
-      const name = decodeURIComponent(url.split("/").pop()!);
-      return assets[name] ? new Response(new Uint8Array(assets[name])) : new Response(null, { status: 404 });
-    }) as typeof fetch;
-  };
-  const version = `${DATA_MAJOR}.1.0`;
-  const loaded = await loadRelease("line", version, { fetch: serve(tar) });
-  assert.equal(loaded.tag, `rules-line-v${version}`);
+  return { tar, long, version: `${DATA_MAJOR}.1.0`, tag: `rules-line-v${DATA_MAJOR}.1.0` };
+};
+
+test("loadRelease reads the assets of the line's release tag once they match SHA256SUMS", async () => {
+  const { loadRelease } = await import("../src/package/loader.ts");
+  const { tar, long, version, tag } = await releaseFiles();
+  const { fetch, asked } = await fakeRelease(tag, { "vs-data-line.tar": tar });
+  const loaded = await loadRelease("line", version, { fetch });
+  const base = `https://github.com/richardsolomou/vs-data/releases/download/${tag}/`;
+  assert.deepEqual(asked, [`${base}SHA256SUMS`, `${base}vs-data-line.tar`]);
+  assert.equal(loaded.tag, tag);
   assert.deepEqual([...loaded.files.keys()], ["manifest.json", long]);
   assert.equal(loaded.files.get("manifest.json")!.toString(), '{"release":"x"}');
+});
+
+test("loadRelease refuses an asset that does not match SHA256SUMS", async () => {
+  const { loadRelease } = await import("../src/package/loader.ts");
+  const { tar, version, tag } = await releaseFiles();
   const tampered = Buffer.from(tar);
   tampered[tampered.length - 2000] ^= 1;
-  await assert.rejects(loadRelease("line", version, { fetch: serve(tampered) }), /does not match its SHA256SUMS checksum/);
-  await assert.rejects(loadRelease("line", `${DATA_MAJOR + 1}.0.0`, { fetch: serve(tar) }), /reads data/);
+  const { fetch } = await fakeRelease(tag, { "vs-data-line.tar": tampered }, { "vs-data-line.tar": tar });
+  await assert.rejects(loadRelease("line", version, { fetch }), /does not match its SHA256SUMS checksum/);
+});
+
+test("loadRelease refuses a release whose archives repeat a path", async () => {
+  const { loadRelease } = await import("../src/package/loader.ts");
+  const { tar, version, tag } = await releaseFiles();
+  const { fetch } = await fakeRelease(tag, { "a.tar": tar, "b.tar": tar });
+  await assert.rejects(loadRelease("line", version, { fetch }), /b\.tar repeats manifest\.json/);
+});
+
+test("loadRelease refuses a data MAJOR other than the package's before it fetches", async () => {
+  const { loadRelease, DATA_MAJOR } = await import("../src/package/loader.ts");
+  const { fetch, asked } = await fakeRelease("unused", {});
+  await assert.rejects(loadRelease("line", `${DATA_MAJOR + 1}.0.0`, { fetch }), /reads data/);
+  assert.deepEqual(asked, []);
 });

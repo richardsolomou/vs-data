@@ -31,7 +31,12 @@ export async function loadRelease(line: string, version: string, { repository = 
     const asset = await download(name);
     if (createHash("sha256").update(asset).digest("hex") !== expected) throw new Error(`${tag}/${name} does not match its SHA256SUMS checksum`);
     assets.set(name, asset);
-    if (name.endsWith(".tar")) for (const [path, body] of readTar(asset)) files.set(path, body);
+    if (name.endsWith(".tar"))
+      for (const [path, body] of readTar(asset)) {
+        // Two archives holding one path would leave the caller one of them unannounced.
+        if (files.has(path)) throw new Error(`${tag}/${name} repeats ${path}, which another archive of the release holds`);
+        files.set(path, body);
+      }
   }
   if (assets.size === 0) throw new Error(`${tag}/SHA256SUMS lists no assets`);
   return { tag, assets, files };

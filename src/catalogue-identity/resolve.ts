@@ -27,6 +27,7 @@ const key = (kind: string, id: string) => `${kind}:${id}`;
 const versionName = ({ edition, update }: RulesVersion) => `${edition} ${update}`;
 const sameVersion = (a: RulesVersion, b: RulesVersion) => a.edition === b.edition && a.update === b.update;
 
+// Releases are oldest first; each must keep every ID and alias its predecessors published.
 export function historyErrors(releases: Release[]): string[] {
   const errors: string[] = [];
   releases.forEach((release, i) => {
