@@ -37,10 +37,12 @@ export function historyErrors(releases: Release[]): string[] {
     }
     const next = releases[i + 1];
     if (!next) return;
+    // Searching every entry of `next` for each ID takes over a minute on a full catalogue, so resolve among the few that hold it.
+    const holders = entriesByEachId(next);
     for (const entry of release.entries) {
       for (const id of [entry.id, ...(entry.aliases ?? [])]) {
         const k = key(entry.kind, id);
-        const found = resolve(next, { kind: entry.kind, id });
+        const found = resolve({ ...next, entries: holders.get(k) ?? [] }, { kind: entry.kind, id });
         const where = versionName(next.rulesVersion);
         if (found.status === "missing") errors.push(`${where} drops ${k}`);
         else if (entry.retired && found.status !== "retired") errors.push(`${where} reuses retired ${k}`);
@@ -50,6 +52,20 @@ export function historyErrors(releases: Release[]): string[] {
     }
   });
   return errors;
+}
+
+// Each ID and alias, with the entries that hold it in release order.
+function entriesByEachId(release: Release): Map<string, Entry[]> {
+  const holders = new Map<string, Entry[]>();
+  for (const entry of release.entries) {
+    for (const id of [entry.id, ...(entry.aliases ?? [])]) {
+      const k = key(entry.kind, id);
+      const held = holders.get(k);
+      if (held) held.push(entry);
+      else holders.set(k, [entry]);
+    }
+  }
+  return holders;
 }
 
 export function resolve(release: Release, ref: Ref): Resolution {

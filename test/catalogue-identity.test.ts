@@ -145,6 +145,14 @@ test("a history may not turn an alias into its own entry", () => {
   assert.ok(historyErrors([v10, v11, later]).includes("synthetic 1.2 turns alias wargear:synthetic.chainglaive into its own entry"));
 });
 
+test("a history reads a shared ID as its own entry, not as an alias listed before it", () => {
+  const later = clone(v11);
+  later.rulesVersion = { edition: "synthetic", update: "1.2" };
+  later.entries.unshift({ kind: "unit", id: "synthetic.other", name: "Other", aliases: [squad.id], retired: { replacedBy: [] } });
+  later.entries.find((e) => e.id === squad.id)!.absent = true;
+  assert.deepEqual(historyErrors([v11, later]), ["synthetic 1.2 turns unit:synthetic.iron-choir.warden-squad absent"]);
+});
+
 test("a catalogue revision is immutable even when another revision uses the same rules version", () => {
   assert.ok(historyErrors([v10, clone(v10)]).includes("synthetic 1.0 revision 1 is published more than once"));
   const correction = { ...clone(v10), revision: 2 };
