@@ -718,6 +718,20 @@
             "$ref": "#/$defs/given-weapon"
           }
         },
+        "weaponUpgrade": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/weapon-upgrade"
+          }
+        },
         "reminder": {
           "if": {
             "type": "object",
@@ -4187,6 +4201,68 @@
                 "required": [
                   "mode"
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "weapon-upgrade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weapon",
+        "add"
+      ],
+      "properties": {
+        "weapon": {
+          "$ref": "#/$defs/text"
+        },
+        "add": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "range": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "attacks": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "ballistic-skill": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "weapon-skill": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "strength": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "armour-penetration": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "damage": {
+              "type": "integer",
+              "not": {
+                "const": 0
               }
             }
           }

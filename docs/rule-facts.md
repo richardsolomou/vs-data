@@ -15,8 +15,8 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | Record | `fields` |
 | --- | --- |
 | `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks), `detail` |
-| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain` and `heals`, `detail` |
-| any other `ability`, `core-ability`, `weapon-ability` | the effect blocks, `detail` |
+| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `heals` and `weaponUpgrade`, `detail` |
+| any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `detail` |
 | `mission-award` | `award` (required), `detail` |
 | `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `detail` |
 | any other summary kind | `detail` |
@@ -139,6 +139,8 @@ A move a datasheet always allows, which an army list needs to know, is `roster.m
 **`upgradesWeapon`**: `true` for an Enhancement whose text ends by naming a weapon, whose profile the bearer gains or has in place of its own.
 
 **`givenWeapon`**: the weapon a rule gives its bearer, where its source prints the weapon's profile, beside `upgradesWeapon`, which a record with it always has: the `weapon` by name as printed, the weapon it `replaces` where the bearer has it in place of one of its own, and its `profiles`, one per mode, each with its own `mode` name where the weapon has several, and none where it has one. A profile states `range`, `attacks`, `skill`, `strength`, `armourPenetration`, `damage` and any `keywords` in the [weapon profile](datasheet-profiles.md#characteristics) forms, so dice are written there as a profile writes them (`D3+1`), not as an effect's dice.
+
+**`weaponUpgrade`**: an Enhancement that improves one of the bearer's own weapons for the whole battle. `weapon` is the name of a current [weapon profile](datasheet-profiles.md), exactly as its identity entry spells it, and `add` gives what each characteristic gains, under the names and signs a `combat` effect's `characteristic` uses, so `"armour-penetration": -1` improves AP by 1. It reaches one copy of the weapon: a bearer with several has one improved and the others as printed, and one with none gains nothing. The copies are alike, so a reader needs no choice from the player. A `combat` effect can't say it reaches one copy, so the record's `combat` stays not calculated; a reader that applies `weaponUpgrade` has calculated the whole rule.
 
 **`reminder`**: when a player acts on the rule. Each of `timings` gives `at` (`phase-start`, `phase-end`, `turn-start`, `turn-end`, `round-start` or `round-end`), the `phase` (`command`, `movement`, `shooting`, `charge`, `fight` or `any`) for a phase moment, the `turn` (`own`, `opponent` or `any`) and `firstRoundOnly`. `whileDestroyed: true` when the rule acts as its unit is destroyed.
 

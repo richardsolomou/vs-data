@@ -1737,6 +1737,30 @@ test("a given weapon's profile states every weapon characteristic", () => {
   assert.ok(errors((_, recs) => (data(recs, "ability", OATH.id).facts = given)).includes(`ability:${OATH.id} facts/givenWeapon/profiles/0 must have required property 'damage'`));
 });
 
+const withUpgrade = (weaponUpgrade: unknown, ruleType = "enhancement", facts: { fields: object } = ENHANCEMENT) =>
+  errors((id, recs) => {
+    id.entries.push({ kind: "weapon-profile", id: "synthetic.ember-guard.ember-brand", name: "Ember Brand" } as never);
+    Object.assign(data(recs, "ability", OATH.id), { ruleType, facts: { ...facts, fields: { ...facts.fields, weaponUpgrade } } });
+  });
+
+test("an Enhancement can state what it adds to one of its bearer's weapons", () => {
+  assert.deepEqual(withUpgrade({ weapon: "Ember Brand", add: { strength: 2, "armour-penetration": -1 } }), []);
+});
+
+test("a weapon upgrade adds something to a weapon characteristic", () => {
+  assert.ok(withUpgrade({ weapon: "Ember Brand", add: {} }).includes(`ability:${OATH.id} facts/weaponUpgrade/add must NOT have fewer than 1 properties`));
+  assert.ok(withUpgrade({ weapon: "Ember Brand", add: { strength: 0 } }).includes(`ability:${OATH.id} facts/weaponUpgrade/add/strength must NOT be valid`));
+  assert.ok(withUpgrade({ weapon: "Ember Brand", add: { toughness: 1 } }).some((error) => error.includes("facts/weaponUpgrade/add must NOT have additional properties")));
+});
+
+test("a weapon upgrade spells its weapon as a weapon profile does", () => {
+  assert.deepEqual(withUpgrade({ weapon: "Ember brand", add: { strength: 2 } }), [`ability:${OATH.id} facts/weaponUpgrade names the weapon Ember brand, which no current weapon profile is named`]);
+});
+
+test("only an Enhancement upgrades its bearer's weapon", () => {
+  assert.ok(withUpgrade({ weapon: "Ember Brand", add: { strength: 2 } }, "army-rule", EFFECTS).some((error) => error.includes("must NOT have additional properties")));
+});
+
 const WARGEAR = { kind: "wargear", id: "synthetic.ember-guard.ember-shield" };
 const asWargearRule = (id: Release, recs: CatalogueRecord[], referenced = true) => {
   id.entries.push({ kind: "wargear", id: WARGEAR.id, name: "Ember Shield" } as never);

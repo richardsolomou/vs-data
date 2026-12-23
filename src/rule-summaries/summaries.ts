@@ -262,6 +262,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const identity: Release = identityResult.release;
   const entries = new Map(identity.entries.map((entry) => [key(entry), entry]));
   const abilitiesNamed = new Map<string, number>();
+  const weaponProfileNames = new Set(identity.entries.flatMap((e) => (e.kind === "weapon-profile" && !e.retired && !e.absent ? [e.name] : [])));
   for (const e of identity.entries) if (e.kind === "ability" && !e.retired && !e.absent) abilitiesNamed.set(e.name, (abilitiesNamed.get(e.name) ?? 0) + 1);
   const typesCore = !BEFORE_TYPED_CORE.has(identity.rulesVersion.update);
   const errors: string[] = [];
@@ -454,6 +455,9 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         }
         const modes = ((facts.fields.givenWeapon as { profiles?: { mode?: string }[] } | undefined)?.profiles ?? []).flatMap((p) => (p.mode ? [p.mode] : []));
         for (const mode of new Set(modes.filter((m, i) => modes.indexOf(m) !== i))) errors.push(`${at} facts/givenWeapon names the mode ${mode} twice`);
+        // An upgraded weapon is spelled as its profiles are, so a reader finds the bearer's copy by name.
+        const upgraded = (facts.fields.weaponUpgrade as { weapon?: string } | undefined)?.weapon;
+        if (upgraded !== undefined && !weaponProfileNames.has(upgraded)) errors.push(`${at} facts/weaponUpgrade names the weapon ${upgraded}, which no current weapon profile is named`);
         // A heal's activation is the record's own rule or one it references, so a reader can join heals that add to it.
         const heals = facts.fields.heals as { entries?: { activation?: Ref }[] } | undefined;
         (heals?.entries ?? []).forEach((h, i) => {
