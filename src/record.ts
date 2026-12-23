@@ -1,5 +1,5 @@
 // Mirrors schema/mechanic.v1.schema.json, which is the contract consumers rely on.
-import type { Ref } from "./catalogue-identity/identity.ts";
+import type { Ref } from "./catalogue-identity/resolve.ts";
 
 export type Unresolved = { unresolved: string };
 export type OrUnresolved<T> = T | Unresolved;

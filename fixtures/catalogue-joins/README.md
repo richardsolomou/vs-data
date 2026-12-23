@@ -1,0 +1,3 @@
+# Synthetic release for the joins
+
+A catalogue release input for an invented faction, used by [test/catalogue-joins.test.ts](../../test/catalogue-joins.test.ts), which builds it and joins its records as an app does. The Wardens hold every link a join follows: rules named by a wargear record, by an ability's record and only by an identity entry, a shared ability, a base that changes with wargear, conditional saves, and names in two languages. The Champion is a Crucible unit whose abilities are provisional, with an option that offers the Wardens' rifle and a transport profile. The identity also retires a unit and an ability into one successor each, retires another of each into several, and marks a unit and two abilities absent.
