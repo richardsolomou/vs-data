@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
  * The data MAJOR this package reads (`docs/catalogue-releases.md#release-versions`): the package's own MAJOR. The
  * package workflow refuses a tag whose MAJOR differs.
  */
-export const DATA_MAJOR = 0;
+export const DATA_MAJOR = 1;
 
 export type LoadOptions = { repository?: string; fetch?: typeof globalThis.fetch };
 /** A release's assets by name, and the files of its archives by path, every asset matching its checksum. */

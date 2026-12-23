@@ -7,10 +7,10 @@ The `vs-data` package holds the code that reads VS Data: checking a roster, pric
 The package is a tarball attached to a `package-v<version>` GitHub release, and never on the npm registry. Install it from the asset URL at an exact version:
 
 ```sh
-npm install https://github.com/richardsolomou/vs-data/releases/download/package-v0.1.0/vs-data-0.1.0.tgz
+npm install https://github.com/richardsolomou/vs-data/releases/download/package-v1.0.0/vs-data-1.0.0.tgz
 ```
 
-The lockfile records the tarball's integrity. The release also carries the tarball's SHA-256 and a build provenance attestation, which `gh attestation verify vs-data-0.1.0.tgz --repo richardsolomou/vs-data` checks.
+The lockfile records the tarball's integrity. The release also carries the tarball's SHA-256 and a build provenance attestation, which `gh attestation verify vs-data-1.0.0.tgz --repo richardsolomou/vs-data` checks.
 
 ## Subpaths
 
@@ -28,6 +28,6 @@ The subpaths marked "Anywhere" import no Ajv, JSON schema or Node module, so the
 
 ## Versions
 
-The package's MAJOR is the data MAJOR under [release versions](catalogue-releases.md#release-versions), and `vs-data/loader` reads only releases on it. It stays `0.y.z` while the data is `0.x`. Within a MAJOR, a MINOR adds exports or reads new optional fields, and a PATCH fixes behaviour.
+The package's MAJOR is the data MAJOR under [release versions](catalogue-releases.md#release-versions), and `vs-data/loader` reads only releases on it. The data reached `1.0.0` before the first package release, so the package starts at `1.0.0`. Within a MAJOR, a MINOR adds exports or reads new optional fields, and a PATCH fixes behaviour.
 
 To release the package, raise `version` in `package.json` and push a `package-v<version>` tag on `main`. The [Package workflow](../.github/workflows/package.yml) refuses a tag that names another version, a MAJOR other than the `DATA_MAJOR` that `vs-data/loader` reads, or a commit not on `main`. The release isn't marked latest, so the data releases stay first. It runs the checks, builds `dist/`, packs the tarball and attaches it to the release with its SHA-256 and attestation.
