@@ -1167,6 +1167,31 @@ test("a keyword grant under a named option is conditional", () => {
   assert.ok(found.includes(`ability:${OATH.id} facts/grants/keywords/0 must have property conditional when property option is present`), found.join("\n"));
 });
 
+// The Visarch's Feel No Pain leaves out the bearer, and Huskarl to the Jarl needs another CHARACTER model (vs-data#274).
+const bodyguard = (grant: Record<string, unknown>) => {
+  const facts = structuredClone(EFFECTS);
+  facts.fields.grants.abilities = [{ ability: "Feel No Pain 4+", core: { ability: "feel-no-pain", threshold: 4 }, ...grant }] as never;
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = facts));
+};
+
+test("a grant may leave out the bearer or need another model beside it", () => {
+  const models = { to: "models", models: "CHARACTER", whileAttached: true, conditional: true };
+  assert.deepEqual(bodyguard({ ...models, exceptBearer: true }), []);
+  assert.deepEqual(bodyguard({ ...models, beside: ["CHARACTER"] }), []);
+});
+
+test("a grant that leaves out the bearer or needs a model beside it is conditional", () => {
+  for (const field of [{ exceptBearer: true }, { beside: ["CHARACTER"] }]) {
+    const found = bodyguard({ to: "models", models: "CHARACTER", ...field });
+    assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must have property conditional when property ${Object.keys(field)[0]} is present`), found.join("\n"));
+  }
+});
+
+test("only a grant to some models leaves out the bearer", () => {
+  const found = bodyguard({ to: "unit", exceptBearer: true, conditional: true });
+  assert.ok(found.includes(`ability:${OATH.id} facts/grants/abilities/0 must NOT be valid`), found.join("\n"));
+});
+
 test("a picked grant is conditional", () => {
   const picked = structuredClone(EFFECTS);
   (picked.fields.grants.abilities[0] as Record<string, unknown>).picked = { count: 2 };
