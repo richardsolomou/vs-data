@@ -20,6 +20,7 @@ import rosterV2Schema from "../roster-definitions/definitions.v2.schema.json" wi
 import terrainSchema from "../terrain/terrain.v1.schema.json" with { type: "json" };
 import categoriesSchema from "./categories.v1.schema.json" with { type: "json" };
 import definitionsSchema from "./definitions.v1.schema.json" with { type: "json" };
+import droppedChoicesSchema from "./dropped-choices.v1.schema.json" with { type: "json" };
 import manifestSchema from "./manifest.v1.schema.json" with { type: "json" };
 import recordSchema from "./record.v1.schema.json" with { type: "json" };
 
@@ -28,6 +29,7 @@ export type Source = { title: string; page?: string; url?: string; pageUrl?: str
 export type Attribution = { url: string; revision: string; credit: string; licence: string; changes: string };
 export type CatalogueRecord = { formatVersion: 1; kind: string; id: string; rulesVersion: RulesVersion; source: Source; attribution?: Attribution; data: object };
 type Categories = { formatVersion: 1; categories: { name: string; status: "included" | "retained"; kinds: string[]; sources: Source[] }[] };
+type DroppedChoices = { formatVersion: 1; accepted: { since: string; option: string; choices: string[]; reason: string }[] };
 type Status = "complete" | "partial" | "retained";
 type FileRef = { path: string; sha256: string };
 export type Category = {
@@ -67,6 +69,7 @@ export type Build = { ok: true; files: ReleaseFiles } | { ok: false; errors: str
 
 const MANIFEST = "manifest.json";
 const IDENTITY = "identity.json";
+const DROPPED_CHOICES = "dropped-choices.json";
 const SCHEMAS = new Map<string, object>([
   ["schema/catalogue-identity/release.v1.schema.json", identitySchema],
   ["schema/catalogue-releases/definitions.v1.schema.json", definitionsSchema],
@@ -87,6 +90,7 @@ const SCHEMAS = new Map<string, object>([
 
 const ajv = new Ajv2020({ allErrors: true }).addSchema(definitionsSchema);
 const checkCategories = ajv.compile<Categories>(categoriesSchema);
+const checkDroppedChoices = ajv.compile<DroppedChoices>(droppedChoicesSchema);
 const checkRecord = ajv.compile<CatalogueRecord>(recordSchema);
 const checkManifest = ajv.compile<Manifest>(manifestSchema);
 const checkObjectiveSetup = ajv.compile<{ layouts: Record<string, unknown> }>(objectiveSetupSchema);
@@ -99,8 +103,8 @@ const recordPath = (category: string, { kind, id }: Ref) => `records/${category}
 const localisationPath = (language: string) => `localisation/${language}.json`;
 
 // Builds a catalogue release from a directory holding `identity.json`, `categories.json`, an optional
-// `README.md`, `records/<category>/<name>.json` for each included category, and optional
-// `localisation/<language>.json` files checked against the identity. `previous` is the
+// `README.md`, an optional `dropped-choices.json`, `records/<category>/<name>.json` for each included category,
+// and optional `localisation/<language>.json` files checked against the identity. `previous` is the
 // verified file set of the release this one follows; its changes are reported in the manifest. The
 // output depends only on those contents, never on file order, key order, formatting, or the machine.
 export function buildCatalogueRelease(
@@ -110,7 +114,7 @@ export function buildCatalogueRelease(
   const errors: string[] = [];
   const top = sortedDir(dir);
   for (const entry of top) {
-    const allowed = entry.isFile() ? ["README.md", IDENTITY, "categories.json"] : entry.isDirectory() ? ["records", "localisation"] : [];
+    const allowed = entry.isFile() ? ["README.md", IDENTITY, "categories.json", DROPPED_CHOICES] : entry.isDirectory() ? ["records", "localisation"] : [];
     if (!allowed.includes(entry.name)) errors.push(`${entry.name}: not a catalogue input`);
   }
 
@@ -119,6 +123,8 @@ export function buildCatalogueRelease(
   const categoriesValue = readJson(join(dir, "categories.json"), "categories.json", errors);
   const categoriesOk = checkCategories(categoriesValue);
   if (!categoriesOk) errors.push(...schemaErrors("categories.json", checkCategories.errors));
+  const droppedValue = top.some((e) => e.name === DROPPED_CHOICES) ? readJson(join(dir, DROPPED_CHOICES), DROPPED_CHOICES, errors) : undefined;
+  if (droppedValue !== undefined && !checkDroppedChoices(droppedValue)) errors.push(...schemaErrors(DROPPED_CHOICES, checkDroppedChoices.errors));
   if (errors.length > 0 || !identityResult.ok || !categoriesOk) return { ok: false, errors: errors.sort() };
   const identity = identityResult.release;
   const entryByKey = new Map(identity.entries.map((entry) => [key(entry), entry]));
@@ -243,6 +249,10 @@ export function buildCatalogueRelease(
   }
 
   const before = previous && previousRelease(previous, identity, release, declared, errors);
+  if (before) {
+    const accepted = (droppedValue as DroppedChoices | undefined)?.accepted ?? [];
+    errors.push(...droppedChoiceErrors(before, identity, (ref) => records.get(key(ref))?.record.data, accepted));
+  }
   if (errors.length > 0) return { ok: false, errors: errors.sort() };
 
   const files = new Map<string, string>([...SCHEMAS].map(([path, schema]) => [path, canonicalJson(schema)]));
@@ -354,6 +364,26 @@ function previousRelease(
     identity: result.release,
     records: new Map(listed.map((r) => [key(r), r])),
   };
+}
+
+// A saved roster holds an option's choice by its ID, and `checkRoster` accepts neither an alias nor a retired ID in its
+// place, so a choice an option stops offering breaks those rosters even while its wargear stays in the identity. An
+// option that is itself retired or merged away is left to the identity history, which records what replaced it.
+function droppedChoiceErrors(before: Previous, identity: Release, dataOf: (ref: Ref) => object | undefined, accepted: DroppedChoices["accepted"]): string[] {
+  const since = before.manifest.release;
+  const choicesOf = (data: object | undefined) => (data as { choices?: string[] } | undefined)?.choices ?? [];
+  const current = new Set(identity.entries.filter((e) => e.kind === "roster-option" && !e.retired && !e.absent).map((e) => e.id));
+  return [...before.records.values()].flatMap(({ kind, id, path }) => {
+    if (kind !== "roster-option" || !current.has(id)) return [];
+    const kept = new Set([
+      ...choicesOf(dataOf({ kind, id })),
+      ...accepted.filter((drop) => drop.since === since && drop.option === id).flatMap((drop) => drop.choices),
+    ]);
+    const dropped = choicesOf((JSON.parse(before.files.get(path)!) as CatalogueRecord).data).filter((choice) => !kept.has(choice));
+    if (dropped.length === 0) return [];
+    const names = dropped.map((choice) => `wargear:${choice}`).join(", ");
+    return [`records: roster-option:${id} no longer offers ${names}, which release ${since} offered; restore the choices or accept the drop in ${DROPPED_CHOICES}`];
+  });
 }
 
 function changes(kinds: string[], identity: Release, records: (Ref & FileRef)[], before: Previous | undefined): Category["changes"] {

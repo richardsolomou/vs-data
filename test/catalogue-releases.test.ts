@@ -505,3 +505,69 @@ test("a record from another rules version blocks the release", () => {
   cpSync(join(fixtures, "1.0/records/terrain/ruins-a.json"), join(dir, "records/terrain/ruins-a.json"));
   assert.deepEqual(errors(dir), ["records/terrain/ruins-a.json: rules version differs from identity.json"]);
 });
+
+const option = "synthetic.warden-squad.lance-upgrade";
+const squadWith = (choices: string[] | undefined) => {
+  const dir = input("1.0");
+  edit(join(dir, "records/rosters/lance-upgrade.json"), (value) => (value.data.choices = choices));
+  return dir;
+};
+// Release 0.2.0 offers three choices, and the next revision of the same rules version offers only those given.
+const threeChoices = () => build(squadWith(["synthetic.pulse-lance", "synthetic.chain-glaive", "synthetic.chainglaive"]));
+function nextOffering(choices: string[], accepted?: object[]): string {
+  const dir = squadWith(choices);
+  edit(join(dir, "identity.json"), (value) => (value.revision = 2));
+  if (accepted) writeFileSync(join(dir, "dropped-choices.json"), JSON.stringify({ formatVersion: 1, accepted }));
+  return dir;
+}
+const dropped = (...choices: string[]) =>
+  `records: roster-option:${option} no longer offers ${choices.map((id) => `wargear:${id}`).join(", ")}, which release 0.2.0 offered; restore the choices or accept the drop in dropped-choices.json`;
+
+test("a choice an option stops offering blocks the release while its wargear stays current", () => {
+  assert.deepEqual(errors(nextOffering(["synthetic.pulse-lance"]), "0.2.1", threeChoices()), [dropped("synthetic.chain-glaive", "synthetic.chainglaive")]);
+});
+
+test("a choice merged into another as an alias blocks the release", () => {
+  const dir = nextOffering(["synthetic.pulse-lance", "synthetic.chain-glaive"]);
+  rmSync(join(dir, "records/rosters/chainglaive.json"));
+  edit(join(dir, "identity.json"), (value) => {
+    value.entries = value.entries.filter((e: { id: string }) => e.id !== "synthetic.chainglaive");
+    value.entries.find((e: { id: string }) => e.id === "synthetic.chain-glaive").aliases = ["synthetic.chainglaive"];
+  });
+  assert.deepEqual(errors(dir, "0.2.1", threeChoices()), [dropped("synthetic.chainglaive")]);
+});
+
+test("a current option that loses its record blocks the release", () => {
+  const dir = nextOffering([]);
+  rmSync(join(dir, "records/rosters/lance-upgrade.json"));
+  assert.deepEqual(errors(dir, "0.2.1", threeChoices()), [dropped("synthetic.pulse-lance", "synthetic.chain-glaive", "synthetic.chainglaive")]);
+});
+
+test("the choices of a retired option do not block the release", () => {
+  assert.deepEqual(errors(input("1.1"), "0.3.0", threeChoices()), []);
+});
+
+test("added and reordered choices do not block the release", () => {
+  const before = build(squadWith(["synthetic.pulse-lance", "synthetic.chain-glaive"]));
+  assert.deepEqual(errors(nextOffering(["synthetic.chainglaive", "synthetic.chain-glaive", "synthetic.pulse-lance"]), "0.2.1", before), []);
+});
+
+test("an accepted drop builds, and the acceptance stays out of the release", () => {
+  const accepted = [{ since: "0.2.0", option, choices: ["synthetic.chain-glaive", "synthetic.chainglaive"], reason: "The invented datasheet lost both glaives." }];
+  const files = build(nextOffering(["synthetic.pulse-lance"], accepted), "0.2.1", threeChoices());
+  assert.deepEqual([...files.keys()].filter((path) => path.includes("dropped-choices")), []);
+});
+
+test("an acceptance covers only its own choices and previous release", () => {
+  const reason = "The invented datasheet lost both glaives.";
+  const accepted = [
+    { since: "0.2.0", option, choices: ["synthetic.chain-glaive"], reason },
+    { since: "0.1.0", option, choices: ["synthetic.chainglaive"], reason },
+  ];
+  assert.deepEqual(errors(nextOffering(["synthetic.pulse-lance"], accepted), "0.2.1", threeChoices()), [dropped("synthetic.chainglaive")]);
+});
+
+test("an acceptance without a reason blocks the release", () => {
+  const dir = nextOffering(["synthetic.pulse-lance"], [{ since: "0.2.0", option, choices: ["synthetic.chain-glaive", "synthetic.chainglaive"] }]);
+  assert.deepEqual(errors(dir, "0.2.1", threeChoices()), ["dropped-choices.json: /accepted/0 must have required property 'reason'"]);
+});

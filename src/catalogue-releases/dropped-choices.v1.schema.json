@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/richardsolomou/vs-data/src/catalogue-releases/dropped-choices.v1.schema.json",
+  "title": "Accepted drops of roster option choices, format version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "accepted"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["since", "option", "choices", "reason"],
+        "properties": {
+          "since": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "option": { "$ref": "definitions.v1.schema.json#/$defs/id" },
+          "choices": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "definitions.v1.schema.json#/$defs/id" } },
+          "reason": { "$ref": "definitions.v1.schema.json#/$defs/text" }
+        }
+      }
+    }
+  }
+}
