@@ -497,7 +497,7 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
     const unitRef = { kind: "unit", faction: unit.data.faction, unit: unit.id, models: total, copy: copies.get(unit.id)!, ...mix } as const;
     const looked = options.points && lookupPoints(options.points, unitRef);
     if (sizeOnly(picked) && looked && !looked.ok && looked.reason === "ambiguous-size")
-      add("unit-points", `${unit.name} costs by its mix of models at ${total} models, which a unit given by its size alone doesn't name`);
+      add("unit-points", `${unit.name} has more than one price at ${total} models, and a unit given by its size alone doesn't name which`);
     costs[i] =
       (enhancement ? price({ kind: "enhancement", faction: enhancementFaction, detachment: enhancement.data.detachment, enhancement: enhancement.id }) : 0) +
       price(unitRef) +

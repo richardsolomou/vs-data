@@ -32,7 +32,7 @@ export async function loadRelease(line: string, version: string, { repository = 
     if (createHash("sha256").update(asset).digest("hex") !== expected) throw new Error(`${tag}/${name} does not match its SHA256SUMS checksum`);
     assets.set(name, asset);
     if (name.endsWith(".tar"))
-      for (const [path, body] of readTar(asset)) {
+      for (const [path, body] of readTar(asset, `${tag}/${name}`)) {
         // Two archives holding one path would leave the caller one of them unannounced.
         if (files.has(path)) throw new Error(`${tag}/${name} repeats ${path}, which another archive of the release holds`);
         files.set(path, body);
@@ -43,7 +43,7 @@ export async function loadRelease(line: string, version: string, { repository = 
 }
 
 /** The files of an uncompressed tar as `packRelease` writes it: ustar names with a prefix, or a PAX `path`. */
-function readTar(tar: Buffer): Map<string, Buffer> {
+function readTar(tar: Buffer, label: string): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const text = (from: number, to: number) => tar.toString("utf8", from, to).replace(/\0.*$/s, "");
   let paxPath: string | undefined;
@@ -54,7 +54,10 @@ function readTar(tar: Buffer): Map<string, Buffer> {
     if (type === "x") paxPath = /(?:^|\n)\d+ path=(.*)\n/.exec(body.toString("utf8"))?.[1];
     else if (type === "0" || type === "") {
       const prefix = text(at + 345, at + 500);
-      files.set(paxPath ?? (prefix ? `${prefix}/${text(at, at + 100)}` : text(at, at + 100)), Buffer.from(body));
+      const path = paxPath ?? (prefix ? `${prefix}/${text(at, at + 100)}` : text(at, at + 100));
+      // A tar's later entry replaces an earlier one on extraction; a release never writes a path twice.
+      if (files.has(path)) throw new Error(`${label} holds ${path} twice`);
+      files.set(path, Buffer.from(body));
       paxPath = undefined;
     }
     at += 512 + Math.ceil(size / 512) * 512;

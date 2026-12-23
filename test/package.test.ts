@@ -118,6 +118,18 @@ test("loadRelease refuses a release whose archives repeat a path", async () => {
   await assert.rejects(loadRelease("line", version, { fetch }), /b\.tar repeats manifest\.json/);
 });
 
+test("loadRelease refuses an archive that holds one path twice", async () => {
+  const { loadRelease } = await import("../src/package/loader.ts");
+  const { packRelease } = await import("../src/releases/release.ts");
+  const { version, tag } = await releaseFiles();
+  const tar = packRelease(new Map([["manifest.json", '{"release":"x"}']]));
+  // The archive's one entry, its header and padded body, written twice before the end-of-archive blocks.
+  const size = Number.parseInt(tar.toString("utf8", 124, 136).replace(/\0.*$/s, "").trim(), 8);
+  const entry = tar.subarray(0, 512 + Math.ceil(size / 512) * 512);
+  const { fetch } = await fakeRelease(tag, { "a.tar": Buffer.concat([entry, tar]) });
+  await assert.rejects(loadRelease("line", version, { fetch }), /a\.tar holds manifest\.json twice/);
+});
+
 test("loadRelease refuses a data MAJOR other than the package's before it fetches", async () => {
   const { loadRelease, DATA_MAJOR } = await import("../src/package/loader.ts");
   const { fetch, asked } = await fakeRelease("unused", {});

@@ -113,7 +113,7 @@ MINOR holds only for a reader that ignores fields, kinds and categories it doesn
 
 A MAJOR is cut on every active line in the same cut, so all active lines share one MAJOR. A line with no breaking change of its own still takes the new MAJOR in that cut, and a line started after the rule starts at the current MAJOR, as `<MAJOR>.0.0`.
 
-The `vs-data` code package's MAJOR is that MAJOR, and it reads only releases on it. The package is a tarball on a vs-data GitHub release, not on npm. It stays `0.y.z` while the data is `0.x`. Consumers pin data within that MAJOR, and can take any later MINOR or PATCH release on a line without changing code.
+The `vs-data` code package's MAJOR is that MAJOR, and it reads only releases on it. The package is a tarball on a vs-data GitHub release, not on npm. It started at `1.0.0`, the first MAJOR under the rule. Consumers pin data within that MAJOR, and the package's readers take any later MINOR or PATCH release on a line without changing code. `vs-data/validate` checks records against the package's own schemas, which refuse fields a later MINOR adds, as [the package](package.md) says.
 
 ## Building and verifying
 
