@@ -1,0 +1,1038 @@
+{
+  "formatVersion": 1,
+  "kind": "conformance-suite",
+  "line": "mfm-1-6",
+  "rulesVersion": {
+    "edition": "11th",
+    "update": "MFM 1.6"
+  },
+  "fixtures": [
+    {
+      "kind": "roster",
+      "name": "An army within every limit",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord",
+            "enhancement": "necrons.awakened-dynasty.veil-of-darkness"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.immortals",
+            "models": {
+              "necrons.immortals.immortal": 5
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": true,
+        "problems": []
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A whole unit swapping its weapon",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.immortals",
+            "models": {
+              "necrons.immortals.immortal": 5
+            },
+            "options": {
+              "necrons.immortals.immortal-gauss-blaster": {
+                "necrons.immortals.tesla-carbine": 5
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": true,
+        "problems": []
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A unit saved by its size alone",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "size": 10
+          }
+        ]
+      },
+      "expect": {
+        "legal": true,
+        "problems": []
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A unit below its smallest size",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 9
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "model-count",
+            "unit": 1
+          },
+          {
+            "code": "unit-size",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A weapon the whole unit must share, taken by part of it",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.immortals",
+            "models": {
+              "necrons.immortals.immortal": 5
+            },
+            "options": {
+              "necrons.immortals.immortal-gauss-blaster": {
+                "necrons.immortals.tesla-carbine": 3
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "option-uniform",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "More selections of an option than the unit has models",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            },
+            "options": {
+              "necrons.necron-warriors.necron-warrior-gauss-flayer": {
+                "necrons.necron-warriors.gauss-reaper": 11
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "option-count",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "Wargear the option does not offer",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            },
+            "options": {
+              "necrons.necron-warriors.necron-warrior-gauss-flayer": {
+                "necrons.immortals.tesla-carbine": 1
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "option-choice",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "An Enhancement on a unit that is not a Character",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            },
+            "enhancement": "necrons.awakened-dynasty.veil-of-darkness"
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "enhancement-keywords",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "One Enhancement on two units",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord",
+            "enhancement": "necrons.awakened-dynasty.veil-of-darkness"
+          },
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "enhancement": "necrons.awakened-dynasty.veil-of-darkness"
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "enhancement-repeated",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "An Enhancement of a Detachment the army does not have",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord",
+            "enhancement": "necrons.hypercrypt-legion.arisen-tyrant"
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "enhancement-detachment",
+            "unit": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "One copy of a Battleline unit too many",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "roster-limit",
+            "unit": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A warlord that is not a Character",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            },
+            "warlord": "necrons.necron-warriors.necron-warrior"
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "warlord-ineligible",
+            "unit": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "Two warlords",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "warlord-repeated",
+            "unit": 0
+          },
+          {
+            "code": "warlord-repeated",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A unit of another faction",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "space-marines.intercessor-squad",
+            "size": 5
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "unit-faction",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A unit saved by an alias",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "bsdata.5c25.2188.d5fe.ef0d",
+            "size": 10
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "not-current",
+            "unit": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "No Detachment",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [],
+        "battleSize": "strike-force",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "detachment-count"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "A Detachment over the battle size's Detachment points",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.awakened-dynasty"
+        ],
+        "battleSize": "incursion",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 10
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "detachment-points"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "roster",
+      "name": "An army over the battle size's points",
+      "points": "mfm-1-6",
+      "roster": {
+        "faction": "necrons",
+        "detachments": [
+          "necrons.hand-of-the-dynasty"
+        ],
+        "battleSize": "incursion",
+        "units": [
+          {
+            "unit": "necrons.overlord",
+            "models": {
+              "necrons.overlord.overlord": 1
+            },
+            "warlord": "necrons.overlord.overlord"
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 20
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 20
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 20
+            }
+          },
+          {
+            "unit": "necrons.necron-warriors",
+            "models": {
+              "necrons.necron-warriors.necron-warrior": 20
+            }
+          },
+          {
+            "unit": "necrons.doomsday-ark",
+            "models": {
+              "necrons.doomsday-ark.doomsday-ark": 1
+            }
+          },
+          {
+            "unit": "necrons.doomsday-ark",
+            "models": {
+              "necrons.doomsday-ark.doomsday-ark": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "legal": false,
+        "problems": [
+          {
+            "code": "roster-points"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A unit at its smallest size",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "necrons",
+        "unit": "necrons.necron-warriors",
+        "models": 10
+      },
+      "expect": {
+        "points": 85
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A unit at a size between its smallest and largest, with its own row",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "necrons",
+        "unit": "necrons.necron-warriors",
+        "models": 14
+      },
+      "expect": {
+        "points": 190
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A size between two rows, at the larger row's price",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "astra-militarum",
+        "unit": "astra-militarum.cadian-shock-troops",
+        "models": 15
+      },
+      "expect": {
+        "points": 145
+      }
+    },
+    {
+      "kind": "points",
+      "name": "The second copy of a unit, at the first copy's price",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "necrons",
+        "unit": "necrons.doomsday-ark",
+        "models": 1,
+        "copy": 2
+      },
+      "expect": {
+        "points": 200
+      }
+    },
+    {
+      "kind": "points",
+      "name": "The third copy of a unit, at its own price",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "necrons",
+        "unit": "necrons.doomsday-ark",
+        "models": 1,
+        "copy": 3
+      },
+      "expect": {
+        "points": 230
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A size priced by its mix of models, three and three",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "space-wolves",
+        "unit": "space-wolves.wolf-guard-headtakers",
+        "models": 6,
+        "mix": {
+          "space-wolves.wolf-guard-headtakers.wolf-guard-headtaker": 3,
+          "space-wolves.wolf-guard-headtakers.hunting-wolf": 3
+        }
+      },
+      "expect": {
+        "points": 115
+      }
+    },
+    {
+      "kind": "points",
+      "name": "The same size priced by another mix",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "space-wolves",
+        "unit": "space-wolves.wolf-guard-headtakers",
+        "models": 6,
+        "mix": {
+          "space-wolves.wolf-guard-headtakers.wolf-guard-headtaker": 6,
+          "space-wolves.wolf-guard-headtakers.hunting-wolf": 0
+        }
+      },
+      "expect": {
+        "points": 170
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A unit at the price of the army it is taken in",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "imperial-agents",
+        "unit": "imperial-agents.exaction-squad",
+        "models": 11,
+        "composition": "in an army of Imperial Agents"
+      },
+      "expect": {
+        "points": 90
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A unit at the price of being an ally",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "imperial-agents",
+        "unit": "imperial-agents.exaction-squad",
+        "models": 11,
+        "composition": "as Imperium"
+      },
+      "expect": {
+        "points": 85
+      }
+    },
+    {
+      "kind": "points",
+      "name": "Priced wargear",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "wargear",
+        "faction": "adepta-sororitas",
+        "unit": "adepta-sororitas.dominion-squad",
+        "item": "adepta-sororitas.dominion-squad.meltagun"
+      },
+      "expect": {
+        "points": 5
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A Detachment's Detachment points",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "detachment",
+        "faction": "necrons",
+        "detachment": "necrons.awakened-dynasty"
+      },
+      "expect": {
+        "points": 3
+      }
+    },
+    {
+      "kind": "points",
+      "name": "An Enhancement",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "enhancement",
+        "faction": "necrons",
+        "detachment": "necrons.awakened-dynasty",
+        "enhancement": "necrons.awakened-dynasty.veil-of-darkness"
+      },
+      "expect": {
+        "points": 20
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A size the unit does not come in",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "necrons",
+        "unit": "necrons.overlord",
+        "models": 2
+      },
+      "expect": {
+        "miss": "no-size"
+      }
+    },
+    {
+      "kind": "points",
+      "name": "A unit the release does not have",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "unit",
+        "faction": "necrons",
+        "unit": "necrons.not-a-unit",
+        "models": 1
+      },
+      "expect": {
+        "miss": "unknown-unit"
+      }
+    },
+    {
+      "kind": "points",
+      "name": "An Enhancement of another Detachment",
+      "snapshot": "mfm-1-6",
+      "ref": {
+        "kind": "enhancement",
+        "faction": "necrons",
+        "detachment": "necrons.hypercrypt-legion",
+        "enhancement": "necrons.awakened-dynasty.veil-of-darkness"
+      },
+      "expect": {
+        "miss": "unknown-enhancement"
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "A unit under its own ID",
+      "ref": {
+        "kind": "unit",
+        "id": "necrons.necron-warriors"
+      },
+      "expect": {
+        "status": "current",
+        "ids": [
+          "necrons.necron-warriors"
+        ]
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "A unit under another project's ID",
+      "ref": {
+        "kind": "unit",
+        "id": "bsdata.5c25.2188.d5fe.ef0d"
+      },
+      "expect": {
+        "status": "aliased",
+        "ids": [
+          "necrons.necron-warriors"
+        ]
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "A unit replaced by one other",
+      "ref": {
+        "kind": "unit",
+        "id": "space-marines.sicaran-battle-tank"
+      },
+      "expect": {
+        "status": "retired",
+        "ids": [
+          "space-marines.sicaran"
+        ]
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "An ability replaced by one other",
+      "ref": {
+        "kind": "ability",
+        "id": "imperial-agents.corvus-blackstar.auspex-array.wargear"
+      },
+      "expect": {
+        "status": "retired",
+        "ids": [
+          "imperial-agents.corvus-blackstar.auspex-array"
+        ]
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "A rule the rules version no longer prints",
+      "ref": {
+        "kind": "ability",
+        "id": "dark-angels.lazarus.keeper-of-the-unseen-ritual"
+      },
+      "expect": {
+        "status": "retired",
+        "ids": []
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "Wargear split into its weapons",
+      "ref": {
+        "kind": "wargear",
+        "id": "aeldari.dire-avengers.diresword-and-power-glaive-and-shimmershield-and-shuriken-pistol"
+      },
+      "expect": {
+        "status": "retired",
+        "ids": [
+          "aeldari.dire-avengers.diresword",
+          "aeldari.dire-avengers.power-glaive-and-shimmershield",
+          "aeldari.dire-avengers.shuriken-pistol"
+        ]
+      }
+    },
+    {
+      "kind": "redirect",
+      "name": "An ID of another kind",
+      "ref": {
+        "kind": "detachment",
+        "id": "necrons.necron-warriors"
+      },
+      "expect": {
+        "status": "missing",
+        "ids": []
+      }
+    }
+  ]
+}

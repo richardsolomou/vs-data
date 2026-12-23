@@ -131,6 +131,14 @@ node src/catalogue-releases/cli.ts verify <release-dir>
 
 Verification checks the manifest schema, that the release holds exactly the listed files with their checksums, that record paths match their kind and ID and localisation paths their language, that categories, records and localisation files are in order, and that retained categories list no records. Like the mechanics check, it does not re-run validation, so later changes never invalidate a published release.
 
+Then write the line's [conformance suite](conformance.md) as the release's second asset:
+
+```sh
+node src/conformance/cli.ts <line> <release-dir> <out-dir>
+```
+
+It checks every fixture against the release with VS Data's own code, writes `vs-data-<line>-conformance-v<version>.json`, and writes nothing if one fails. The release's `SHA256SUMS` lists both assets. The suite is not in the archive or its manifest, so an app that reads only the archive is unaffected.
+
 ## Upgrading
 
 Check each category's coverage and unresolved references in the manifest before switching an app to the release. Use the change report to check saved IDs and data joins. Pin a category to its earlier archive or retained source to roll it back.

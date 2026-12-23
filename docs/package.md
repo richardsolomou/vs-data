@@ -22,6 +22,7 @@ The lockfile records the tarball's integrity. The release also carries the tarba
 | `vs-data/terrain` | Place a [terrain](terrain.md) layout's parts on its board. | Anywhere |
 | `vs-data/mission-packs` | Read a [mission pack](mission-packs.md)'s setup, scoring windows and card scores. | Anywhere |
 | `vs-data/join` | [Join](#joining-a-release) a catalogue release's records into rosters, datasheets, names and redirects. | Anywhere |
+| `vs-data/conformance` | Run a release's [conformance suite](conformance.md) against your app. | Anywhere |
 | `vs-data/validate` | Validate records, definitions, snapshots, packs and release archives against their schemas. | Node |
 | `vs-data/loader` | Fetch a `rules-<line>` release by tag with `loadRelease(line, version)`, checking each asset against its `SHA256SUMS`, which catches a damaged download but not a changed release. | Node |
 
