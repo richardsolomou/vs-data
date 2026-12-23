@@ -145,8 +145,18 @@ export type AttachedMember = string | { unit: string; wargear?: string[] };
 /** A bodyguard unit and the units attached to or joined with it, with its Starting Strength where it matters. */
 export type AttachedUnit = { bodyguard: string; startingStrength?: number; leaders?: AttachedMember[]; supports?: AttachedMember[]; joined?: string[] };
 
-/** `upTo` caps the models matching its selectors that ride in the pool, each still taking its places in the pool. */
-type TransportPool = { limit: number; count: "models" | "units"; selectors: string[]; maxWounds?: number; upTo?: { limit: number; selectors: string[] }[] };
+/**
+ * `upTo` caps the models matching its selectors that ride in the pool, each still taking its places in the pool.
+ * `byWounds` lets up to `limit` more models ride in it, each taking as many of its places as its Wounds characteristic.
+ */
+type TransportPool = {
+  limit: number;
+  count: "models" | "units";
+  selectors: string[];
+  maxWounds?: number;
+  upTo?: { limit: number; selectors: string[] }[];
+  byWounds?: { limit: number; selectors: string[] }[];
+};
 export type TransportProfileData = {
   unit: string;
   capacity?: {
@@ -155,6 +165,8 @@ export type TransportProfileData = {
     whenEquipped?: (({ wargear: string; model?: never } | { model: string; wargear?: never }) & { pool: TransportPool })[];
     excluded?: (({ selectors: string[]; moreWoundsThan?: number } | { selectors?: string[]; moreWoundsThan: number }) & { except?: string[] })[];
     space?: { selectors?: string[]; moreWoundsThan?: number; size: number }[];
+    /** The places of models no selector tells apart from the rest of their unit, by model ID; read before `space`. */
+    modelSpace?: { models: string[]; size: number }[];
   };
   /** How many embarked models can shoot as if on the battlefield. */
   firingDeck?: number;
@@ -202,8 +214,9 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
   if (kind === "unit-profile") return [...unit, ...refs("model", data.models), ...baseRefs(data.baseSize)];
   if (kind === "weapon-profile") return [...unit, ...refs("wargear", data.wargear ? [data.wargear] : []), ...refs("weapon-ability", Object.values(data.keywordRules ?? {}))];
   if (kind === "transport-profile") {
-    const equipped = (data as TransportProfileData).capacity?.whenEquipped ?? [];
-    return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", equipped.flatMap(({ model }) => model ?? []))];
+    const { whenEquipped: equipped = [], modelSpace = [] } = (data as TransportProfileData).capacity ?? {};
+    const models = [...equipped.flatMap(({ model }) => model ?? []), ...modelSpace.flatMap((entry) => entry.models)];
+    return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", models)];
   }
   const conditional: ConditionalAttachment[] = data.conditional ?? [];
   const named = [...(data.withAnotherLeader ?? []).flatMap((b: BesideLeader) => [...b.units, ...(b.besideUnits ?? [])]), ...(data.insteadOf ?? []).flatMap((s: StandIn) => s.units), ...(data.joins ?? []).flatMap((j: Joining) => j.units ?? [])];
