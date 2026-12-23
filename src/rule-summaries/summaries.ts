@@ -130,13 +130,17 @@ function carriedWargear(value: unknown): string[] {
   return [...own, ...Object.entries(node).flatMap(([key, child]) => (key === "detail" ? [] : carriedWargear(child)))];
 }
 
-/** Whether a record's `combat` block gives mortal wounds to the unit its Stratagem's `when.after` names (`to: "triggering"`). */
-function triggeringMortals(value: unknown): boolean {
-  if (Array.isArray(value)) return value.some(triggeringMortals);
+type TriggeredEffect = { mortalWounds?: { to?: unknown }; deadlyDemise?: unknown };
+/** Whether any effect of a record's `combat` block passes `test`. */
+function someEffect(value: unknown, test: (effect: TriggeredEffect) => boolean): boolean {
+  if (Array.isArray(value)) return value.some((item) => someEffect(item, test));
   if (!value || typeof value !== "object") return false;
-  const node = value as { mortalWounds?: { to?: unknown } };
-  return node.mortalWounds?.to === "triggering" || Object.values(node).some(triggeringMortals);
+  return test(value) || Object.values(value).some((child) => someEffect(child, test));
 }
+/** Mortal wounds given to the unit a Stratagem's `when.after` names. */
+const toTriggering = (effect: TriggeredEffect) => effect.mortalWounds?.to === "triggering";
+/** An effect measured from, or on the Deadly Demise of, the model whose destruction a Stratagem answers. */
+const onDestroyedModel = (effect: TriggeredEffect) => effect.mortalWounds?.to === "around-destroyed" || effect.deadlyDemise !== undefined;
 
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {
@@ -478,7 +482,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         // Mortal wounds for the unit a When names need a Stratagem whose When names one, as a triggering Battle-shock test
         // does; the schema can't reach from a combat effect up to the record's Stratagem.
         const after = (facts.fields.stratagem as { when?: { after?: unknown } } | undefined)?.when?.after;
-        if (triggeringMortals(facts.fields.combat) && typeof after !== "string") errors.push(`${at} facts give mortal wounds to the unit a When names, but no Stratagem When names one`);
+        if (someEffect(facts.fields.combat, toTriggering) && typeof after !== "string") errors.push(`${at} facts give mortal wounds to the unit a When names, but no Stratagem When names one`);
+        if (someEffect(facts.fields.combat, onDestroyedModel) && after !== "friendly-destroyed") errors.push(`${at} facts act on a destroyed model, but no Stratagem When answers a friendly model's destruction`);
         // Rules the facts name are references of the record, as its summary links are.
         for (const ref of (facts.fields.references as Ref[] | undefined) ?? []) {
           const target = entries.get(key(ref));

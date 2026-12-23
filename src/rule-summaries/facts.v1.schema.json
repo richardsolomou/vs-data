@@ -3151,7 +3151,14 @@
               "minimum": 1
             },
             "to": {
-              "const": "triggering"
+              "enum": [
+                "triggering",
+                "around-destroyed"
+              ]
+            },
+            "withinInches": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "if": {
@@ -3163,6 +3170,56 @@
             "properties": {
               "timing": {
                 "const": "outside-attacks"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "to"
+                ],
+                "properties": {
+                  "to": {
+                    "const": "around-destroyed"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "withinInches"
+                ],
+                "not": {
+                  "required": [
+                    "perModel"
+                  ]
+                }
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "withinInches"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "deadlyDemise": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "results"
+          ],
+          "properties": {
+            "results": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
               }
             }
           }
