@@ -2,7 +2,7 @@ import type { Ref, Resolution, RulesVersion } from "../catalogue-identity/resolv
 import type { Miss, PointsRef } from "../points/lookup.ts";
 import type { ProblemCode, Roster } from "../roster-definitions/roster.ts";
 
-// Mirrors suite.v1.schema.json, which is the contract consumers rely on.
+// Mirrors suite.v1.schema.json, which checks the suites this repository writes. An app reads a suite through these types.
 /** A roster and every problem VS Data finds in it; `points` is the points snapshot it is priced from. */
 export type RosterFixture = { kind: "roster"; name: string; roster: Roster; points: string; expect: { legal: boolean; problems: { code: ProblemCode; unit?: number }[] } };
 /** A price the release gives, in the points snapshot `snapshot`, or why it gives none. */
@@ -63,7 +63,8 @@ function compare(fixture: Fixture, implementation: Implementation): { expected: 
       if (!answer) return undefined;
       const { expect } = fixture;
       const actual = answer.points === undefined ? { miss: answer.miss ?? ("miss" in expect ? expect.miss : "none") } : { points: answer.points };
-      return { expected: expect, actual };
+      // Only the fields this package knows, as a later MINOR release can add one.
+      return { expected: "points" in expect ? { points: expect.points } : { miss: expect.miss }, actual };
     }
     case "redirect": {
       const answer = implementation.redirect?.(fixture);

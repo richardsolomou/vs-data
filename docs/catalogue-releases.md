@@ -137,7 +137,13 @@ Then write the line's [conformance suite](conformance.md) as the release's secon
 node src/conformance/cli.ts <line> <release-dir> <out-dir>
 ```
 
-It checks every fixture against the release with VS Data's own code, writes `vs-data-<line>-conformance-v<version>.json`, and writes nothing if one fails. The release's `SHA256SUMS` lists both assets. The suite is not in the archive or its manifest, so an app that reads only the archive is unaffected.
+It checks every fixture against the release with VS Data's own code, writes `vs-data-<line>-conformance-v<version>.json`, and writes nothing if one fails. List both assets in the release's `SHA256SUMS`, as `vs-data/loader` fetches only what it lists:
+
+```sh
+sha256sum <archive>.tar vs-data-<line>-conformance-v<version>.json > SHA256SUMS
+```
+
+The suite is not in the archive or its manifest, so an app that reads only the archive is unaffected.
 
 ## Upgrading
 

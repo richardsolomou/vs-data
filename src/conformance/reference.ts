@@ -10,7 +10,7 @@ import { validateDefinitions } from "../roster-definitions/definitions.ts";
 import { checkRoster } from "../roster-definitions/roster.ts";
 import { runConformance, type Implementation, type Suite } from "./suite.ts";
 
-const checkSuite = new Ajv2020({ allErrors: true, allowUnionTypes: true }).compile<Suite>(suiteSchema);
+const checkSuite = new Ajv2020({ allErrors: true }).compile<Suite>(suiteSchema);
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 

@@ -68,6 +68,16 @@ test("a fixture the app does not answer, and a kind this package does not know, 
   assert.deepEqual(report.skipped, [{ kind: "points", name: "no price" }, { kind: "roster", name: "illegal" }, { kind: "terrain", name: "later" }]);
 });
 
+test("a field a later release adds to a fixture changes no result", () => {
+  const later = [price, illegal, moved].map((fixture) => ({ ...fixture, note: "later", expect: { ...fixture.expect, note: "later" } }));
+  const report = runConformance(synthetic(later), {
+    points: () => ({ points: 2 }),
+    roster: () => ({ legal: false, problems: [{ code: "detachment-count" }, { code: "unit-size", unit: 1 }] }),
+    redirect: () => ({ status: "retired", ids: ["b", "c"] }),
+  });
+  assert.equal(report.passed.length, 3);
+});
+
 test("an app is held only to what it answers, in any order", () => {
   const fixtures = synthetic([absentPrice, illegal, moved]);
   const loose = runConformance(fixtures, { points: () => ({}), roster: () => ({ legal: false }), redirect: () => ({ ids: ["c", "b"] }) });
