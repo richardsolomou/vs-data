@@ -36,7 +36,7 @@ for (const version of versions) {
   const summaryRecords = (): CatalogueRecord[] =>
     SUMMARY_CATEGORIES.filter((c) => existsSync(join(summaries, "records", c))).flatMap((c) =>
       readdirSync(join(summaries, "records", c)).map((f) => json(join(summaries, "records", c, f))),
-    );
+    ).concat(records().filter((r) => r.kind === "patrol-rule"));
 
   test(`every ${version} rule summary validates against its identity release`, () => {
     const result = validateSummaries(
