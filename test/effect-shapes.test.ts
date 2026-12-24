@@ -59,6 +59,10 @@ test("a change to enemy units has a trigger and an end only where it outlasts it
   refuses("enemyChanges", { units: "hit", lasts: "turn", changes: { move: -2 } });
   refuses("enemyChanges", { units: "selected", withinInches: 18, lasts: "turn", changes: { move: -2 } });
   refuses("enemyChanges", { units: "engaged", changes: {} });
+  // For units in range, other blocks hold a change to their tests alone, or to their Advance or Charge rolls alone.
+  refuses("enemyChanges", { units: "within", withinInches: 6, changes: { move: -2, tests: -1 } });
+  refuses("enemyChanges", { units: "engaged", changes: { advance: -2, charge: -2 } });
+  takes("enemyChanges", { units: "engaged", changes: { move: -2, charge: -2 } });
   refuses("enemyChanges", { units: "engaged", changes: { objectiveControl: -1, objectiveControlDivisor: 2 } });
   refuses("enemyChanges", { units: "engaged", changes: { objectiveControlMin: 1 } });
 });
@@ -113,6 +117,7 @@ test("a Stratagem carries none of the new blocks, and any other rule can hold on
       assert.ok(shape({ [block]: { unresolved: "Not read." } }), block);
       assert.ok(!shape({ [block]: { unresolved: "" } }), block);
       assert.ok(!shape({ [block]: [{}] }), block);
+      assert.ok(shape({ [block]: [FULL.find(([name]) => name === block)![1]] }), block);
     }
     assert.ok(!stratagem({ [block]: { unresolved: "Not read." } }), block);
   }
