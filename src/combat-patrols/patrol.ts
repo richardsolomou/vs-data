@@ -10,9 +10,11 @@ import schema from "./combat-patrol.v1.schema.json" with { type: "json" };
 export type CombatPatrol = {
   units: PatrolUnit[];
   /** The Enhancements a player picks one of. */
-  enhancements: { name: string; default?: true }[];
+  enhancements: PatrolEnhancement[];
   stratagems: string[];
 };
+/** `id` is its `patrol-rule` identity entry's, `units` the units that can have it, and `upgrade` marks one a unit has rather than a model. */
+export type PatrolEnhancement = { id?: string; name: string; default?: true; upgrade?: true; units?: string[] };
 export type PatrolUnit = {
   id: string;
   name: string;
@@ -109,6 +111,12 @@ export function validatePatrol(value: unknown): PatrolValidation {
     unit.models.forEach((model, j) => repeats(`/units/${i}/models/${j}/wargear`, model.wargear.map((item) => item.name)));
   });
   repeats("/enhancements", value.enhancements.map((enhancement) => enhancement.name));
+  const ids = value.enhancements.flatMap((enhancement) => enhancement.id ?? []);
+  repeats("/enhancements IDs", ids);
+  if (ids.length && ids.length < value.enhancements.length) errors.push(`/enhancements has an ID for ${ids.length} of ${value.enhancements.length}`);
+  value.enhancements.forEach((enhancement, i) => {
+    for (const id of enhancement.units ?? []) if (!value.units.some((unit) => unit.id === id)) errors.push(`/enhancements/${i}/units names ${id}, which is no unit of the patrol`);
+  });
   const warlords = value.units.filter((unit) => unit.warlord).length;
   if (warlords !== 1) errors.push(`/units has ${warlords} Warlord units, not one`);
   if (value.enhancements.filter((enhancement) => enhancement.default).length > 1) errors.push("/enhancements has more than one default");

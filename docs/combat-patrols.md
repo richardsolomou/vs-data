@@ -18,10 +18,11 @@ A patrol's ID is the ID of the Detachment it belongs to, and its identity entry 
 | `units[].weapons` | The stat lines of each weapon the unit's models have, by the `name` in their `wargear`. |
 | `units[].gaps` | What the datasheet prints for the unit that the record leaves out. |
 | `units[].models[].wargear` | Each item's `name` and `count` as the datasheet's equipment line prints them, gear that is no weapon included. |
-| `enhancements` | The Enhancements the player picks one of. `default` marks the one the source selects until the player picks. |
+| `enhancements` | The Enhancements the player picks one of. `default` marks the one the source selects until the player picks, and `upgrade` one that a unit has rather than a model. `units` lists the IDs of the units that can have it. |
+| `enhancements[].id` | The ID of the Enhancement's `patrol-rule` identity entry, which keeps it through a corrected name as any ID does. Store it for the player's choice. The entry may have no record yet. |
 | `stratagems` | The names of the patrol's own Stratagems. |
 
-A patrol has no points and no [battle size](roster-definitions.md#records), so no points snapshot prices one and `checkRoster` does not read one. Its units are not `unit` records: they are fielded only here, and no army's units include them. A saved list or battle names a patrol by the patrol's ID, which the identity history keeps; no release check keeps a unit's ID, so don't store one.
+A patrol has no points and no [battle size](roster-definitions.md#records), so no points snapshot prices one and `checkRoster` does not read one. Its units are not `unit` records: they are fielded only here, and no army's units include them. A saved list or battle names a patrol by the patrol's ID and its Enhancement by that one's `id`, which the identity history keeps; no release check keeps a unit's ID, so don't store one.
 
 The datasheets' abilities, and the summaries of a patrol's rules, Enhancements and Stratagems, are not published yet. Unit, model and wargear names are in English only.
 
@@ -39,11 +40,11 @@ A [gap](datasheet-profiles.md#gaps) has the same form and reasons as in a profil
 
 - exactly one unit holds the Warlord
 - no two units share an ID, no unit repeats a model name, no model repeats a wargear name, and no two Enhancements share a name
-- at most one Enhancement is the default
+- at most one Enhancement is the default, all have an `id` or none has, and their `units` are units of the patrol
 - no unit repeats a core ability or a weapon name, and no model repeats a keyword of its unit
 - every model of a unit has a `profile`, or none has
 - each stat line states every characteristic a [profile record](datasheet-profiles.md#characteristics) must, or gives a gap for it, and never both
 - each of `weapons` is an item one of the unit's models has, and its profiles, where it has several, are named, no two ranged or two melee ones alike
 - `leads` names other units of the patrol, and `keywordRules` only keywords its profile has
 
-A release build runs it on every `combat-patrol` record, and refuses one whose identity entry does not reference its Detachment and each `weapon-ability` its `keywordRules` name, or whose Detachment has no record.
+A release build runs it on every `combat-patrol` record, and refuses one whose identity entry does not reference its Detachment and each `weapon-ability` its `keywordRules` name, or whose Detachment has no record, and an Enhancement whose `id` is no current `patrol-rule` entry of its name.

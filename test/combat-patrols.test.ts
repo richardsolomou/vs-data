@@ -50,6 +50,14 @@ const sheets = (change: (value: any) => void = () => {}): string[] =>
     change(v);
   });
 
+test("a patrol's Enhancements all have an ID or none has, and name the patrol's own units", () => {
+  const ids = (change: (enhancements: any[]) => void = () => {}) => errors((v) => { v.enhancements.forEach((e: any, i: number) => Object.assign(e, { id: `synthetic.vanguard.${i}`, units: ["synthetic.vanguard.captain"] })); change(v.enhancements); });
+  assert.deepEqual(ids(), []);
+  assert.deepEqual(ids((e) => { delete e[1].id; }), ["/enhancements has an ID for 1 of 2"]);
+  assert.deepEqual(ids((e) => { e[1].id = e[0].id; }), ['/enhancements IDs/1 repeats "synthetic.vanguard.0"']);
+  assert.deepEqual(ids((e) => { e[0].units = ["synthetic.other"]; }), ["/enhancements/0/units names synthetic.other, which is no unit of the patrol"]);
+});
+
 test("a patrol's units may carry their datasheets", () => assert.deepEqual(sheets(), []));
 
 test("a stat line states each characteristic or gives a gap for it", () => {
@@ -122,5 +130,7 @@ test("a release refuses a patrol that fails validation or doesn't join its Detac
   assert.deepEqual(refused((_, entry) => { delete entry.references; }), [`identity.json: combat-patrol:${id} must reference the same-ID detachment`]);
   const conversion = (record: any) => { record.data.units[0].weapons = [{ name: "Blade", profiles: [{ range: "melee", attacks: 1, skill: 3, strength: 4, armourPenetration: 0, damage: 1, keywords: ["CONVERSION"], keywordRules: { CONVERSION: "conversion-12" } }] }]; };
   assert.deepEqual(refused(conversion), [`identity.json: combat-patrol:${id} must reference weapon-ability:conversion-12`]);
+  const chosen = (record: any) => { record.data.enhancements = [{ id: `${id}.steady-hand`, name: "Steady Hand" }]; };
+  assert.deepEqual(refused(chosen), [`records/combat-patrols/vanguard.json: Enhancement "Steady Hand" has the ID ${id}.steady-hand, which no current patrol-rule entry of that name has`]);
   assert.deepEqual(refused(() => {}, { detachment: false }), [`records/combat-patrols/vanguard.json: missing detachment "${id}"`]);
 });

@@ -79,8 +79,11 @@
         "additionalProperties": false,
         "required": ["name"],
         "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
           "name": { "$ref": "#/$defs/name" },
-          "default": { "const": true }
+          "default": { "const": true },
+          "upgrade": { "const": true },
+          "units": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/ids" }
         }
       }
     },
