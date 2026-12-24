@@ -234,6 +234,14 @@ export function buildCatalogueRelease(
     for (const rule of [...named, ...(result.ok ? patrolKeywordRules(result.patrol) : []).map((id) => ({ kind: "weapon-ability", id }))]) {
       if (!entryByKey.get(key(record))?.references?.some((reference) => key(reference) === key(rule))) errors.push(`${IDENTITY}: ${key(record)} must reference ${key(rule)}`);
     }
+    // A saved list keeps an Enhancement's ID, so the identity history has to hold it even while it has no summary.
+    for (const { id, name } of result.ok ? result.patrol.enhancements : []) {
+      if (id === undefined) continue;
+      const rule = { kind: "patrol-rule", id };
+      const known = entryByKey.get(key(rule));
+      if (!known || known.retired || known.name !== name) errors.push(`${sourceFile}: Enhancement "${name}" has the ID ${id}, which no current patrol-rule entry of that name has`);
+      else if (!entryByKey.get(key(record))?.references?.some((reference) => key(reference) === key(rule))) errors.push(`${IDENTITY}: ${key(record)} must reference ${key(rule)}`);
+    }
     const detachments = entryByKey.get(key(record))?.references?.filter((reference) => reference.kind === "detachment") ?? [];
     if (detachments.length !== 1 || detachments[0]!.id !== record.id) errors.push(`${IDENTITY}: ${key(record)} must reference the same-ID detachment`);
     else if (!records.has(key(detachments[0]!))) errors.push(`${sourceFile}: missing detachment "${record.id}"`);
