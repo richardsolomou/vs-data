@@ -214,11 +214,12 @@ How often the Stratagem itself can be used, and its CP cost without the rule, ar
 | --- | --- |
 | `choose` | The most options the army picks at one moment. |
 | `roll` | The dice alternative: `count` dice, each giving an option. `spends: true` when a rolled option is used up, as a picked one is. `duplicates` is what a double does: `rerolled`, or `no-effect` when the army keeps one option. |
-| `at` | The moments a new pick opens, each a moment in `reminder`'s form with, where `firstRoundOnly` can't say it, `rounds`: the battle rounds it opens in. `battle-formations` and `battle-start` are moments before the first battle round. A moment opens a pick and ends an earlier one; it is never a reason to refuse a pick recorded late. |
+| `at` | The moments a new pick opens, each a moment in `reminder`'s form with, where `firstRoundOnly` can't say it, `rounds`: the battle rounds it opens in. `read-mission-objectives` (as the Read Mission Objectives step ends), `battle-formations` and `battle-start` are moments before the first battle round. A moment opens a pick and ends an earlier one; it is never a reason to refuse a pick recorded late. |
 | `repeat` | `once-per-battle` when each option can be picked once per battle, else `free`. |
 | `lasts` | How long a pick holds: the `phase`, the `battle-round`, until the army's next turn (`next-own-turn`) or Command phase (`next-own-command-phase`), the `battle`, or `until-completed`, when the player says it is done. |
 | `stacks` | `true` when each new pick joins the earlier ones. Absent, it takes their place. |
 | `starts` | Options active from the start of the battle, before any pick. |
+| `parts` | The parts a pick is made of, where a rule's options fall into separate tables, each with its own pick: the part's `name` as printed, its `options`, and how long a pick of it `lasts` where that differs from the selection's own. `choose` and `roll` apply to each part, which is chosen or rolled on its own, and every option of the rule is in exactly one part. Absent, the rule's options are one part. |
 
 `extraUses` is on a rule that lets the army pick options of another `rule` again after they are used up: `count` more picks of the `options` it names, or of any of them when `options` is absent. Each entry is one shared pool for the battle. `whileArmyHas` holds selectors one of the army's units must match for the entry to count, as the army is fielded.
 
