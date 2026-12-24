@@ -2207,3 +2207,84 @@ test("a Stratagem never carries a CP gain", () => {
   const found = errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, cpGain: ROUND_START_GAIN } }));
   assert.ok(found.some((error) => error.includes("must NOT have additional properties")), found.join("\n"));
 });
+
+// The pick of a unit ability whose options are the abilities it offers, and the facts of the oath that offers its two rites.
+const PICK = { choose: 1, at: [{ at: "round-start" }], repeat: "free", lasts: "battle-round" };
+const pickOffered = (selection: Record<string, unknown>) =>
+  offering((_, __, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { options: { selection } } }));
+
+test("a pick among offered abilities says how many, when and for how long", () => {
+  assert.deepEqual(pickOffered(PICK), []);
+});
+
+test("a pick among offered abilities starts with none and has no parts", () => {
+  const refused = [`ability:${OATH.id} facts/options/selection picks from the abilities the record offers, so it has no starts or parts`];
+  assert.deepEqual(pickOffered({ ...PICK, starts: ["First Rite"] }), refused);
+  assert.deepEqual(pickOffered({ ...PICK, parts: [{ name: "A", options: ["First Rite"] }, { name: "B", options: ["Second Rite"] }] }), refused);
+});
+
+const ARMY_STATE = {
+  orders: { issues: { count: 2, recipientKeywords: ["REGIMENT", "SQUADRON"], only: ["Move! Move! Move!"] }, withinInches: 24, embarked: true },
+  resources: {
+    gains: [
+      { resource: "Ember die", count: 1, after: "rule-used", rule: { kind: "ability", id: VOLLEY }, uses: { count: 2, per: "battle" } },
+      { resource: "Ember die", count: { dice: 1, sides: 3, bonus: 1 }, when: { phase: "command", turn: "own", end: true }, each: "controlled-objective-in-range", roll: { min: 4, value: true } },
+    ],
+    spends: [{ resource: "Ember die", count: 1, when: { phase: "movement", turn: "own" } }],
+  },
+  statuses: {
+    gives: [
+      { status: "KINDLED", to: "friendly", count: 1, withEmbarked: true, withinInches: 6, recipientKeywords: ["EMBER"], when: { phase: "movement", turn: "own" }, lasts: "next-own-turn", ends: ["BATTLE-SHOCKED"], uses: { count: 1, per: "battle-round", army: true }, optional: true, conditional: true },
+      { status: "SCORCHED", to: "enemy", count: 1, after: "shooting", lasts: "next-own-turn" },
+      { status: "KINDLED", to: "unit" },
+    ],
+    areas: [{ area: "EMBERGLOW", withinInches: 6 }, { area: "EMBERGLOW", withinInches: 9, recipientKeywords: ["EMBER"] }],
+  },
+};
+type ArmyState = typeof ARMY_STATE;
+const armyStateErrors = (change: (fields: ArmyState) => void = () => {}, referenced = true) => {
+  const fields = structuredClone(ARMY_STATE);
+  change(fields);
+  return errors((id, recs) => {
+    const oath = id.entries.find((e) => e.id === OATH.id)!;
+    const volley = fields.resources.gains[0]!.rule;
+    if (referenced && volley && !oath.references?.some((r) => r.id === volley.id)) oath.references = [...(oath.references ?? []), volley];
+    Object.assign(data(recs, "ability", OATH.id), { ruleType: "unit-ability", facts: { format: "vs-data-facts", version: "1", fields } });
+  });
+};
+const refusesArmyState = (at: string, change: (fields: ArmyState) => void) => assert.ok(armyStateErrors(change).some((e) => e.includes(`facts/${at}`)), at);
+
+test("a unit ability can state the Orders it issues, the resources it gains and spends, and the statuses it gives", () => {
+  assert.deepEqual(armyStateErrors(), []);
+});
+
+test("a resource is gained at one moment or after one event", () => {
+  refusesArmyState("resources/gains/0", (f) => Object.assign(f.resources.gains[0]!, { when: { phase: "command", turn: "own" } }));
+  refusesArmyState("resources/gains/1", (f) => delete f.resources.gains[1]!.when);
+});
+
+test("only a gain after a rule is used names the rule, and the record references it", () => {
+  refusesArmyState("resources/gains/0", (f) => delete (f.resources.gains[0] as { rule?: unknown }).rule);
+  refusesArmyState("resources/gains/0", (f) => Object.assign(f.resources.gains[0]!, { after: "enemy-unit-destroyed" }));
+  const unlisted = armyStateErrors((f) => (f.resources.gains[0]!.rule!.id = "synthetic.unknown"), false);
+  assert.deepEqual(unlisted, [`ability:${OATH.id} facts/resources/gains/0/rule names ability:synthetic.unknown, which is not current in the identity release`]);
+  assert.deepEqual(armyStateErrors(() => {}, false), [`ability:${OATH.id} facts/resources/gains/0/rule names ability:${VOLLEY} but its identity entry does not reference it`]);
+});
+
+test("a status for friendly units gives its range, and one for an enemy unit the attacks that give it", () => {
+  refusesArmyState("statuses/gives/0", (f) => delete f.statuses.gives[0]!.withinInches);
+  refusesArmyState("statuses/gives/1", (f) => delete f.statuses.gives[1]!.after);
+  refusesArmyState("statuses/gives/2", (f) => Object.assign(f.statuses.gives[2]!, { withinInches: 6 }));
+});
+
+test("a status a unit always has has no end", () => {
+  refusesArmyState("statuses/gives/2", (f) => Object.assign(f.statuses.gives[2]!, { lasts: "battle" }));
+});
+
+test("a Stratagem's facts state no Orders, resources or statuses", () => {
+  const found = errors((_, recs) => {
+    const stratagem = recs.find((r) => r.kind === "ability" && (r.data as { ruleType?: string }).ruleType === "stratagem")!;
+    (stratagem.data as { facts?: unknown }).facts = { format: "vs-data-facts", version: "1", fields: { statuses: { gives: [{ status: "KINDLED", to: "unit" }] } } };
+  });
+  assert.ok(found.some((e) => e.endsWith("facts must NOT have additional properties")));
+});

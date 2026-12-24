@@ -509,6 +509,15 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           if (!target || target.retired) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)}, which is not current in the identity release`);
           else if (key(h.activation) !== at && !entry.references?.some((r) => key(r) === key(h.activation!))) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)} but its identity entry does not reference it`);
         });
+        // The rule whose use gains a resource is one the record references, so a reader can tell when it is used.
+        const resources = facts.fields.resources as { gains?: { rule?: Ref }[] } | { unresolved: string } | undefined;
+        if (resources && !("unresolved" in resources))
+          resources.gains?.forEach(({ rule }, i) => {
+            if (!rule) return;
+            const target = entries.get(key(rule));
+            if (!target || target.retired) errors.push(`${at} facts/resources/gains/${i}/rule names ${key(rule)}, which is not current in the identity release`);
+            else if (!entry.references?.some((r) => key(r) === key(rule))) errors.push(`${at} facts/resources/gains/${i}/rule names ${key(rule)} but its identity entry does not reference it`);
+          });
         // Each pick, extra use, override and restriction names a rule the record references, so a reader can join it to
         // that rule's options, and every option it names is one of them. A selection's starting options are the record's own.
         const options = facts.fields.options as OptionsFacts | { unresolved: string } | undefined;
@@ -528,7 +537,12 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
           if (options.selection) {
             const own = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
-            if (own.size === 0) errors.push(`${at} facts/options/selection is on a rule whose combat choices name no options`);
+            const offers = summary.kind === "ability" ? (summary.data as AbilityData).offers : undefined;
+            // A unit ability's selection picks from the abilities it offers, which are records of their own: no option is
+            // named in the facts, so none can start active or fall into a part.
+            if (offers) {
+              if (options.selection.starts || options.selection.parts) errors.push(`${at} facts/options/selection picks from the abilities the record offers, so it has no starts or parts`);
+            } else if (own.size === 0) errors.push(`${at} facts/options/selection is on a rule whose combat choices name no options`);
             else {
               for (const name of options.selection.starts ?? []) if (!own.has(name)) errors.push(`${at} facts/options/selection/starts names ${name}, which is no option of its combat choices`);
               if (options.selection.parts) errors.push(...partsErrors(`${at} facts/options/selection`, options.selection.parts, own));
