@@ -89,12 +89,12 @@ test("enemy units that Fall Back can be made to escape or to stay", () => {
 });
 
 const mortals = checker("effect");
-const wounds = (mortalWounds: { to: string; [field: string]: unknown }, role = mortalWounds.to === "attacker" ? "defender" : "attacker") => mortals({ role, attacks: ["ranged"], mortalWounds: { rolls: 1, outcomes: [{ min: 5, max: 6, damage: { dice: 1, sides: 3, bonus: 0 } }], ...mortalWounds } });
+const wounds = (mortalWounds: { to: string; [field: string]: unknown }, role = mortalWounds.to === "destroyer" ? "defender" : "attacker") => mortals({ role, attacks: ["ranged"], mortalWounds: { rolls: 1, outcomes: [{ min: 5, max: 6, damage: { dice: 1, sides: 3, bonus: 0 } }], ...mortalWounds } });
 test("mortal wounds can go to units near the rule's unit or its target, or its destroyer", () => {
   for (const given of [
     { timing: "outside-attacks", to: "each-enemy-within", withinInches: 6 },
     { timing: "after", to: "around-target", withinInches: 3, enemyOnly: true },
-    { timing: "outside-attacks", to: "attacker" },
+    { timing: "outside-attacks", to: "destroyer" },
   ])
     assert.ok(wounds(given), `${JSON.stringify(given)} ${ajv.errorsText(mortals.errors)}`);
 });
@@ -102,13 +102,15 @@ test("only mortal wounds around units have a range, and only those around the ta
   for (const given of [
     { timing: "outside-attacks", to: "each-enemy-within" },
     { timing: "after", to: "around-target" },
-    { timing: "outside-attacks", to: "attacker", withinInches: 6 },
-    { timing: "after", to: "attacker" },
-    { timing: "outside-attacks", to: "attacker", enemyOnly: true },
+    { timing: "outside-attacks", to: "destroyer", withinInches: 6 },
+    { timing: "after", to: "destroyer" },
+    { timing: "outside-attacks", to: "destroyer", enemyOnly: true },
   ])
     assert.ok(!wounds(given), JSON.stringify(given));
+  // No unit that only attacked the model takes them, so the format has no such recipient.
+  assert.ok(!wounds({ timing: "outside-attacks", to: "attacker" }, "defender"));
   // The unit that destroyed the model attacked it, so the effect is a defender's.
-  assert.ok(!wounds({ timing: "outside-attacks", to: "attacker" }, "attacker"));
+  assert.ok(!wounds({ timing: "outside-attacks", to: "destroyer" }, "attacker"));
 });
 
 test("a Stratagem carries none of the new blocks, and any other rule can hold one back as unresolved", () => {
