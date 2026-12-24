@@ -42,10 +42,177 @@
           "unresolved": "The CP is an exception to the limit of 1CP per battle round."
         },
         "combat": {
+          "applies": {
+            "reachesAttached": true
+          },
           "readings": [
             {
+              "choices": [
+                {
+                  "option": "...with all our martial valour risen over all.",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "hit"
+                        ]
+                      }
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "singleRerolls": [
+                          "wound"
+                        ]
+                      }
+                    }
+                  ],
+                  "armyWide": true
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "We vow to lay low the tyrant...",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [],
+                    "armyWide": true
+                  },
+                  {
+                    "option": "We swear to reclaim the realm...",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [],
+                    "armyWide": true
+                  },
+                  {
+                    "option": "We pledge to reap a great tally...",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [],
+                    "armyWide": true
+                  },
+                  {
+                    "option": "...with all our martial valour risen over all.",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "rolls": {
+                          "singleRerolls": [
+                            "hit"
+                          ]
+                        }
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "rolls": {
+                          "singleRerolls": [
+                            "wound"
+                          ]
+                        }
+                      }
+                    ],
+                    "armyWide": true
+                  },
+                  {
+                    "option": "...and we are eager for the challenge.",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "movement",
+                          "add": 2
+                        }
+                      }
+                    ],
+                    "armyWide": true
+                  },
+                  {
+                    "option": "...yet shall our legacy be unsullied.",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "objective-control",
+                          "add": 2
+                        }
+                      },
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "unitStat": {
+                          "kind": "leadership",
+                          "add": -1
+                        }
+                      }
+                    ],
+                    "armyWide": true
+                  }
+                ],
+                "default": 0
+              },
               "roles": [
-                "attacker"
+                "attacker",
+                "defender"
               ]
             }
           ],
@@ -85,6 +252,42 @@
             "army.one.unknown": 0,
             "army.many.known": 0,
             "army.many.unknown": 0
+          }
+        },
+        "options": {
+          "selection": {
+            "choose": 1,
+            "roll": {
+              "count": 1,
+              "spends": true,
+              "duplicates": "no-effect"
+            },
+            "at": [
+              {
+                "at": "read-mission-objectives"
+              }
+            ],
+            "repeat": "free",
+            "lasts": "until-completed",
+            "parts": [
+              {
+                "name": "Deed",
+                "options": [
+                  "We vow to lay low the tyrant...",
+                  "We swear to reclaim the realm...",
+                  "We pledge to reap a great tally..."
+                ]
+              },
+              {
+                "name": "Quality",
+                "options": [
+                  "...with all our martial valour risen over all.",
+                  "...and we are eager for the challenge.",
+                  "...yet shall our legacy be unsullied."
+                ],
+                "lasts": "battle"
+              }
+            ]
           }
         },
         "detail": {
