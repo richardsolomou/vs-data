@@ -114,14 +114,35 @@ type CombatFacts = {
   contexts: Record<string, number>;
 };
 
+/** A selection's parts, each with its name and the options it offers. */
+type Parts = { name: string; options: string[] }[];
 /** The members of `options` that name another rule, as far as the checks the schema can't express read them. */
 type OptionsFacts = {
-  selection?: { starts?: string[] };
+  selection?: { starts?: string[]; parts?: Parts };
   picks?: { rule: Ref; to: string; options?: string[]; copies?: { ability: string } }[];
   extraUses?: { rule: Ref; options?: string[] }[];
-  overrides?: { rule: Ref; selection: { starts?: string[] } }[];
+  overrides?: { rule: Ref; selection: { starts?: string[]; parts?: Parts } }[];
   restricts?: { rule: Ref; only: string[] }[];
 };
+
+/**
+ * What a selection's parts get wrong about the options its rule offers: each part has its own name, and every option
+ * is in exactly one part, so a reader can tell which part a pick belongs to.
+ */
+function partsErrors(where: string, parts: Parts, offered: Set<string>): string[] {
+  const errors: string[] = [];
+  const partOf = new Map<string, string>();
+  parts.forEach(({ name, options }, i) => {
+    if (parts.findIndex((p) => p.name === name) !== i) errors.push(`${where}/parts/${i} has the name ${name}, which an earlier part has`);
+    for (const option of options) {
+      if (!offered.has(option)) errors.push(`${where}/parts/${i} names ${option}, which is no option of its rule's combat choices`);
+      else if (partOf.has(option)) errors.push(`${where}/parts/${i} names ${option}, which part ${partOf.get(option)} names too`);
+      else partOf.set(option, name);
+    }
+  });
+  for (const option of offered) if (!partOf.has(option)) errors.push(`${where}/parts puts ${option}, an option of its rule's combat choices, in no part`);
+  return errors;
+}
 
 /** The named options a `combat` block's choices give, calculated, shown or fallen back to. */
 function optionsOf(combat: CombatFacts): Set<string> {
@@ -279,7 +300,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   // Grants naming the record that states their ability, checked once every summary is read.
   const stated: { where: string; ref: string; ability: string }[] = [];
   // Picks of another rule's options, checked once every summary is read: that rule's combat choices name them.
-  const picked: { where: string; ref: string; names: string[] }[] = [];
+  const picked: { where: string; ref: string; names: string[]; parts?: { where: string; parts: Parts } }[] = [];
   // The records whose facts pass their schema, the only ones a pick's target is read from.
   const checkedFacts = new Set<string>();
   // The Detachment each ability declares: a Detachment's ID need not prefix its records' IDs.
@@ -479,23 +500,26 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         // that rule's options, and every option it names is one of them. A selection's starting options are the record's own.
         const options = facts.fields.options as OptionsFacts | { unresolved: string } | undefined;
         if (options && !("unresolved" in options)) {
-          const onRule: [string, { rule: Ref }, string[]][] = [
+          const onRule: [string, { rule: Ref }, string[], Parts?][] = [
             ...(options.picks ?? []).map((p, i) => [`picks/${i}`, p, p.options ?? []] as [string, { rule: Ref }, string[]]),
             ...(options.extraUses ?? []).map((u, i) => [`extraUses/${i}`, u, u.options ?? []] as [string, { rule: Ref }, string[]]),
-            ...(options.overrides ?? []).map((o, i) => [`overrides/${i}`, o, o.selection.starts ?? []] as [string, { rule: Ref }, string[]]),
+            ...(options.overrides ?? []).map((o, i) => [`overrides/${i}`, o, o.selection.starts ?? [], o.selection.parts] as [string, { rule: Ref }, string[], Parts?]),
             ...(options.restricts ?? []).map((r, i) => [`restricts/${i}`, r, r.only] as [string, { rule: Ref }, string[]]),
           ];
-          for (const [member, { rule }, names] of onRule) {
+          for (const [member, { rule }, names, parts] of onRule) {
             const where = `${at} facts/options/${member}/rule names ${key(rule)}`;
             const target = entries.get(key(rule));
             if (!target || target.retired) errors.push(`${where}, which is not current in the identity release`);
             else if (!entry.references?.some((r) => key(r) === key(rule))) errors.push(`${where} but its identity entry does not reference it`);
-            else picked.push({ where, ref: key(rule), names });
+            else picked.push({ where, ref: key(rule), names, ...(parts ? { parts: { where: `${at} facts/options/${member}/selection`, parts } } : {}) });
           }
           if (options.selection) {
             const own = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
             if (own.size === 0) errors.push(`${at} facts/options/selection is on a rule whose combat choices name no options`);
-            else for (const name of options.selection.starts ?? []) if (!own.has(name)) errors.push(`${at} facts/options/selection/starts names ${name}, which is no option of its combat choices`);
+            else {
+              for (const name of options.selection.starts ?? []) if (!own.has(name)) errors.push(`${at} facts/options/selection/starts names ${name}, which is no option of its combat choices`);
+              if (options.selection.parts) errors.push(...partsErrors(`${at} facts/options/selection`, options.selection.parts, own));
+            }
           }
           (options.picks ?? []).forEach((p, i) => {
             // Only a Stratagem has a target of its own.
@@ -548,12 +572,16 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   }
   for (const { where, ref, ability } of stated)
     if (!statedAbilities((byKey.get(ref)?.data as AbilityData | undefined)?.summary).has(bareAbilityName(ability))) errors.push(`${where}, whose summary does not state ${ability}`);
-  for (const { where, ref, names } of picked) {
+  for (const { where, ref, names, parts } of picked) {
     const facts = (byKey.get(ref)?.data as { facts?: { format?: string; fields?: { combat?: CombatFacts | { unresolved: string } | null } } } | undefined)?.facts;
     const combat = checkedFacts.has(ref) && facts?.format === "vs-data-facts" ? facts.fields?.combat : undefined;
     const offered = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
     if (offered.size === 0) errors.push(`${where}, whose combat choices name no options`);
-    else for (const name of names) if (!offered.has(name)) errors.push(`${where}, whose combat choices name no option ${name}`);
+    else {
+      for (const name of names) if (!offered.has(name)) errors.push(`${where}, whose combat choices name no option ${name}`);
+      // An override's parts split the options of the rule it overrides.
+      if (parts) errors.push(...partsErrors(parts.where, parts.parts, offered));
+    }
   }
   if (errors.length > 0) return { ok: false, errors };
   const faqs = [...byKey.values()].filter((s): s is Summary<"faq"> => s.kind === "faq").sort((a, b) => (a.id < b.id ? -1 : 1));

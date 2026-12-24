@@ -471,7 +471,8 @@ test("a choice can hold while the model carries wargear the record references", 
 
 test("a carries condition names at least one piece of wargear, each once", () => {
   assert.ok(carrying([], referencingSpear).some((e) => e.endsWith("/conditions/0/wargear must NOT have fewer than 1 items")));
-  assert.ok(carrying([SPEAR, SPEAR], referencingSpear).some((e) => e.endsWith("/conditions/0/wargear must NOT have duplicate items (items ## 1 and 0 are identical)")));
+  // Ajv's generated code, which any change to the schema can move, decides the order the two items are named in.
+  assert.ok(carrying([SPEAR, SPEAR], referencingSpear).some((e) => /\/conditions\/0\/wargear must NOT have duplicate items \(items ## (0 and 1|1 and 0) are identical\)$/.test(e)));
 });
 
 test("a carries condition names current wargear its identity entry references", () => {
@@ -1710,6 +1711,72 @@ test("every option a pick limit names is one its rule offers", () => {
 test("only a Stratagem picks for its target, and a copied pick names a current ability", () => {
   assert.deepEqual(limitsErrors((o) => (o.picks[2].to = "target")), [`ability:${OATH.id} facts/options/picks/2 picks for its target, but the record is not a Stratagem`]);
   assert.deepEqual(limitsErrors((o) => (o.picks[0].copies.ability = "Strategic Acumen")), [`ability:${OATH.id} facts/options/picks/0/copies names Strategic Acumen, which no current ability is named`]);
+});
+
+// Flare Up's pick in two parts, each chosen or rolled on its own, set as Read Mission Objectives ends; the Ember part
+// stays on for the battle.
+const PARTS = [
+  { name: "Flame", options: ["Blaze"] },
+  { name: "Ember", options: ["Smoulder"], lasts: "battle" },
+];
+const inParts = (selection: any) => {
+  selection.parts = structuredClone(PARTS);
+  selection.at = [{ at: "read-mission-objectives" }];
+  selection.lasts = "until-completed";
+  delete selection.starts;
+};
+
+test("a selection splits its rule's options into parts, each picked on its own", () => {
+  assert.deepEqual(
+    limitsErrors((o, p) => {
+      inParts(p.selection);
+      inParts(o.overrides[0].selection);
+    }),
+    [],
+  );
+});
+
+test("a selection's parts name each option of its rule once, and nothing else", () => {
+  const own = `ability:${PICKED.id} facts/options/selection`;
+  const override = `ability:${OATH.id} facts/options/overrides/0/selection`;
+  const refused = (change: (parts: any[]) => void) => limitsErrors((_, p) => (inParts(p.selection), change(p.selection.parts)));
+  assert.deepEqual(
+    refused((parts) => parts[1].options.push("Blaze")),
+    [`${own}/parts/1 names Blaze, which part Flame names too`],
+  );
+  assert.deepEqual(
+    refused((parts) => (parts[1].options = ["Ash"])),
+    [`${own}/parts/1 names Ash, which is no option of its rule's combat choices`, `${own}/parts puts Smoulder, an option of its rule's combat choices, in no part`],
+  );
+  assert.deepEqual(
+    refused((parts) => (parts[1].name = "Flame")),
+    [`${own}/parts/1 has the name Flame, which an earlier part has`],
+  );
+  // An override's parts split the options of the rule it overrides.
+  assert.deepEqual(
+    limitsErrors((o) => (inParts(o.overrides[0].selection), o.overrides[0].selection.parts[0].options.push("Smoulder"))),
+    [`${override}/parts/1 names Smoulder, which part Flame names too`],
+  );
+  assert.deepEqual(
+    limitsErrors((o) => (inParts(o.overrides[0].selection), o.overrides[0].selection.parts.pop(), o.overrides[0].selection.parts.push({ name: "Ash", options: ["Ash"] }))),
+    [`${override}/parts/1 names Ash, which is no option of its rule's combat choices`, `${override}/parts puts Smoulder, an option of its rule's combat choices, in no part`],
+  );
+});
+
+test("the schema refuses a malformed part", () => {
+  const picked = `ability:${PICKED.id} facts/options/selection`;
+  const refused = (change: (parts: any[]) => void, error: string) => {
+    const found = limitsErrors((_, p) => (inParts(p.selection), change(p.selection.parts)));
+    assert.ok(found.includes(error), `${error}\n  not in\n${found.join("\n")}`);
+  };
+  // Ajv's generated code decides the order a duplicate's two items are named in.
+  const dup = limitsErrors((_, p) => (inParts(p.selection), (p.selection.parts[0].options = ["Blaze", "Blaze"]))).some((e) => e.includes("(items ## 1 and 0")) ? "1 and 0" : "0 and 1";
+  refused((parts) => parts.pop(), `${picked}/parts must NOT have fewer than 2 items`);
+  refused((parts) => (parts[0].options = []), `${picked}/parts/0/options must NOT have fewer than 1 items`);
+  refused((parts) => (parts[0].options = ["Blaze", "Blaze"]), `${picked}/parts/0/options must NOT have duplicate items (items ## ${dup} are identical)`);
+  refused((parts) => delete parts[0].name, `${picked}/parts/0 must have required property 'name'`);
+  refused((parts) => (parts[1].lasts = "forever"), `${picked}/parts/1/lasts must be equal to one of the allowed values`);
+  refused((parts) => (parts[0].choose = 1), `${picked}/parts/0 must NOT have additional properties`);
 });
 
 const effect = (fields: Record<string, unknown>) => {
