@@ -10,6 +10,7 @@ ajv.addSchema(schema);
 const checker = (shape: string) => ajv.compile({ $ref: `${schema.$id}#/$defs/${shape}` });
 const ability = checker("ability-fields");
 const stratagem = checker("stratagem");
+const enhancement = checker("enhancement-fields");
 const takes = (block: string, entry: object) => assert.ok(ability({ [block]: [entry] }), `${JSON.stringify(entry)} ${ajv.errorsText(ability.errors)}`);
 const refuses = (block: string, entry: object) => assert.ok(!ability({ [block]: [entry] }), JSON.stringify(entry));
 
@@ -108,7 +109,11 @@ test("only mortal wounds around units have a range, and only those around the ta
 
 test("a Stratagem carries none of the new blocks, and any other rule can hold one back as unresolved", () => {
   for (const block of ["extraAttacks", "enemyChanges", "targeting"]) {
-    assert.ok(ability({ [block]: { unresolved: "Not read." } }), block);
+    for (const shape of [ability, enhancement]) {
+      assert.ok(shape({ [block]: { unresolved: "Not read." } }), block);
+      assert.ok(!shape({ [block]: { unresolved: "" } }), block);
+      assert.ok(!shape({ [block]: [{}] }), block);
+    }
     assert.ok(!stratagem({ [block]: { unresolved: "Not read." } }), block);
   }
 });
