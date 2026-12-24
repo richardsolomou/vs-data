@@ -13,7 +13,7 @@ A patrol's ID is the ID of the Detachment it belongs to, and its identity entry 
 | `enhancements` | The Enhancements the player picks one of. `default` marks the one the source selects until the player picks. |
 | `stratagems` | The names of the patrol's own Stratagems. |
 
-A patrol has no points and no [battle size](roster-definitions.md#records), so no points snapshot prices one and `checkRoster` does not read one. Its units are not `unit` records: they are fielded only here, and no army's units include them. Unit IDs are stable across releases, so a saved battle may store one.
+A patrol has no points and no [battle size](roster-definitions.md#records), so no points snapshot prices one and `checkRoster` does not read one. Its units are not `unit` records: they are fielded only here, and no army's units include them. A saved list or battle names a patrol by the patrol's ID, which the identity history keeps; no release check keeps a unit's ID, so don't store one.
 
 Records hold names and counts. A patrol's datasheet profiles, abilities, and Enhancement and Stratagem summaries are not published yet, and its unit, model and wargear names are in English only.
 
