@@ -36,6 +36,8 @@ export type AbilityData = SummaryData & {
   detachment?: Ref;
   /** The wargear entries a unit ability is the rule of. */
   wargear?: Ref[];
+  /** The unit abilities a unit ability has the player pick from, in the order the datasheet prints them. */
+  offers?: Ref[];
   /** Required for Stratagems and absent otherwise, like `stratagem`. */
   cp?: number;
   /** A Stratagem's parts as the official app gives them; its `summary` is `stratagemSummary(parts)`. */
@@ -270,6 +272,8 @@ const BEFORE_TYPED_CORE = new Set([
   "Custodes codex · 17 Oct 2026",
 ]);
 const sameCore = (a: Record<string, unknown>, b: Record<string, unknown>) => Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v);
+/** The units whose datasheets print an ability, by its identity entry's references. */
+const unitsOf = (entry: Release["entries"][number]) => (entry.references ?? []).flatMap((r) => (r.kind === "unit" ? [r.id] : []));
 const STRATAGEMS = new Set<AbilityData["ruleType"]>(["stratagem", "core-stratagem"]);
 const PART_LABELS = { when: "When", target: "Target", effect: "Effect", restrictions: "Restrictions" } as const;
 
@@ -332,7 +336,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     if ((record.data as { text?: string }).text === "none") continue;
 
     if (summary.kind === "ability") {
-      const { ruleType, cp, stratagem, detachment, wargear, parts } = summary.data as AbilityData;
+      const { ruleType, cp, stratagem, detachment, wargear, offers, parts } = summary.data as AbilityData;
       if (STRATAGEMS.has(ruleType)) {
         if (cp === undefined) errors.push(`${at} is a Stratagem with no CP cost`);
       } else if (cp !== undefined || stratagem || parts) errors.push(`${at} is not a Stratagem but has a CP cost, Stratagem timing or Stratagem parts`);
@@ -358,6 +362,15 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         const target = entries.get(key(item));
         if (!target || target.retired) errors.push(`${at} names ${key(item)}, which is not current in the identity release`);
         else if (!entry.references?.some((r) => key(r) === key(item))) errors.push(`${at} names ${key(item)} but its identity entry does not reference it`);
+      }
+      if (offers && ruleType !== "unit-ability") errors.push(`${at} offers abilities but is not a unit ability`);
+      const units = unitsOf(entry);
+      for (const item of offers ?? []) {
+        const target = entries.get(key(item));
+        if (key(item) === at) errors.push(`${at} offers itself`);
+        else if (!target || target.retired) errors.push(`${at} offers ${key(item)}, which is not current in the identity release`);
+        else if (!entry.references?.some((r) => key(r) === key(item))) errors.push(`${at} offers ${key(item)} but its identity entry does not reference it`);
+        else if (!units.length || !units.every((unit) => unitsOf(target).includes(unit))) errors.push(`${at} offers ${key(item)}, which a datasheet printing it does not print`);
       }
     }
     const parent = summary.kind === "core-rule" ? (summary.data as CoreRuleData).parent : undefined;
@@ -553,6 +566,12 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       if (!mechanic.ok) errors.push(...mechanic.errors.map((e) => `${at} facts${e}`));
     }
   }
+
+  // A unit has an offered ability only while it is picked, so an ability it always has, as an army rule, is never offered.
+  for (const [at, s] of byKey)
+    for (const item of (s.kind === "ability" && (s.data as AbilityData).offers) || [])
+      if (key(item) !== at && entries.has(key(item)) && (byKey.get(key(item))?.data as AbilityData | undefined)?.ruleType !== "unit-ability")
+        errors.push(`${at} offers ${key(item)}, which has no unit ability record`);
 
   // A clarification's parent is a rule of its own, never another clarification: one level. A document's rules each
   // hold their own reading position and address, and a printed Stratagem is a core Stratagem.

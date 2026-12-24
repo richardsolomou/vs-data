@@ -1927,6 +1927,75 @@ test("only a unit ability names wargear", () => {
   );
 });
 
+const GUARD = { kind: "unit", id: "synthetic.ember-guard" };
+const RITES = ["synthetic.ember-guard.first-rite", "synthetic.ember-guard.second-rite"].map((id) => ({ kind: "ability", id }));
+/** The oath as a unit ability of the Ember Guard's datasheet that offers its two rites, then `change` to the release. */
+const offering = (change: (oath: Release["entries"][number], id: Release, recs: CatalogueRecord[]) => void = () => {}) =>
+  errors((id, recs) => {
+    if (!id.entries.some((e) => e.kind === "unit" && e.id === GUARD.id)) id.entries.push({ ...GUARD, name: "Ember Guard" } as never);
+    for (const rite of RITES) {
+      id.entries.push({ ...rite, name: rite.id, references: [GUARD] } as never);
+      const like = recs.find((r) => r.kind === "ability" && r.id === OATH.id)!;
+      const { citations } = structuredClone(like.data) as { citations: unknown };
+      recs.push({ ...structuredClone(like), id: rite.id, data: { ruleType: "unit-ability", summary: "The unit gets +1 to its rolls.", citations } } as never);
+    }
+    const oath = id.entries.find((e) => e.id === OATH.id)!;
+    oath.references = [...(oath.references ?? []), GUARD, ...RITES];
+    Object.assign(data(recs, "ability", OATH.id), { ruleType: "unit-ability", offers: RITES });
+    change(oath, id, recs);
+  });
+const without = (oath: Release["entries"][number], id: string) => (oath.references = oath.references!.filter((r) => r.id !== id));
+
+test("a unit ability can name the abilities it has the player pick from", () => {
+  assert.deepEqual(offering(), []);
+});
+
+test("an offered ability is a reference of the identity entry that offers it", () => {
+  assert.deepEqual(offering((oath) => without(oath, RITES[1]!.id)), [`ability:${OATH.id} offers ability:${RITES[1]!.id} but its identity entry does not reference it`]);
+});
+
+test("an offered ability is current in the identity release", () => {
+  const missing = offering((oath, id) => {
+    without(oath, RITES[0]!.id);
+    id.entries = id.entries.filter((e) => e.id !== RITES[0]!.id);
+  });
+  assert.ok(missing.includes(`ability:${OATH.id} offers ability:${RITES[0]!.id}, which is not current in the identity release`));
+});
+
+test("every datasheet that prints a pick prints the abilities it offers", () => {
+  const LANCERS = { kind: "unit", id: "synthetic.ember-lancers" };
+  const refused = [`ability:${OATH.id} offers ability:${RITES[0]!.id}, which a datasheet printing it does not print`];
+  assert.deepEqual(offering((_, id) => (id.entries.find((e) => e.id === RITES[0]!.id)!.references = [])), refused);
+  assert.deepEqual(
+    offering((oath, id) => {
+      id.entries.push({ ...LANCERS, name: "Ember Lancers" } as never);
+      oath.references!.push(LANCERS);
+      id.entries.find((e) => e.id === RITES[1]!.id)!.references!.push(LANCERS);
+    }),
+    refused,
+  );
+});
+
+test("an ability a unit always has, as an army rule, is never offered", () => {
+  assert.deepEqual(offering((_, __, recs) => (data(recs, "ability", RITES[0]!.id).ruleType = "army-rule")), [
+    `ability:${OATH.id} offers ability:${RITES[0]!.id}, which has no unit ability record`,
+  ]);
+});
+
+test("an offered ability has a record, so an app can show its rule", () => {
+  const missing = offering((_, __, recs) => recs.splice(recs.findIndex((r) => r.id === RITES[0]!.id), 1));
+  assert.deepEqual(missing, [`ability:${OATH.id} offers ability:${RITES[0]!.id}, which has no unit ability record`]);
+});
+
+test("an ability never offers itself", () => {
+  assert.ok(offering((_, __, recs) => (data(recs, "ability", OATH.id).offers = [RITES[0], { ...OATH }])).includes(`ability:${OATH.id} offers itself`));
+});
+
+test("only a unit ability offers abilities, and at least two", () => {
+  assert.ok(offering((_, __, recs) => (data(recs, "ability", OATH.id).ruleType = "army-rule")).includes(`ability:${OATH.id} offers abilities but is not a unit ability`));
+  assert.ok(offering((_, __, recs) => (data(recs, "ability", OATH.id).offers = [RITES[0]])).some((e) => e.includes("offers must NOT have fewer than 2 items")));
+});
+
 test("an effect can leave named weapons out", () => {
   assert.deepEqual(withEffect({ excludedWeapons: ["Thunder Hammer"], characteristic: { name: "damage", add: 1 } }), []);
 });

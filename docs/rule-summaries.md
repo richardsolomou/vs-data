@@ -10,7 +10,7 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 
 | Category | Kind | `data` beside the common fields |
 | --- | --- | --- |
-| `rules-reference` | `ability` | `ruleType`, optional `group`, for a Stratagem, Enhancement or detachment rule an optional `detachment`, for a unit ability an optional `wargear`, and for a Stratagem `cp`, optional `stratagem` timing and optional `parts`. |
+| `rules-reference` | `ability` | `ruleType`, optional `group`, for a Stratagem, Enhancement or detachment rule an optional `detachment`, for a unit ability an optional `wargear` and `offers`, and for a Stratagem `cp`, optional `stratagem` timing and optional `parts`. |
 | `rules-reference` | `core-rule` | `document`, optional `section`, `ruleNumber`, `order`, `anchor`, `parent` and `stratagem`. |
 | `rules-reference` | `core-ability`, `weapon-ability` | `parameterized: true` when the keyword takes values, such as Sustained Hits X. |
 | `rules-reference` | `core-keyword` | None. |
@@ -27,7 +27,9 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 
 A Stratagem's `parts` are its `when`, `target`, `effect` and optional `restrictions`, the four parts the official app gives it, each [summary text](#summary-text) that opens with a paragraph. Its `summary` is then `stratagemSummary(parts)`: the parts in that order, separated by a blank line, each opening with its bold label, such as `**When:**`. Show the parts where an app lays them out, or the summary as one block.
 
-A `unit-ability`'s identity entry references the `unit` entry of each datasheet that prints it, by `{ kind: "unit", id }`, so an app joins a unit's rules to it without matching names or IDs. Its summary links no unit, so every `unit` it references is one that prints it. A `unit` reference says the datasheet prints the ability, not that the unit always has it: a unit ability with `wargear` applies only while the list takes one of those entries, as does an ability that some wargear's `rules` names, and one with neither applies always. A unit ability several factions print on the same datasheet with the same text, such as the Chaos Land Raider's Damaged rule in each Chaos faction, can be one record for all of them, and then references each faction's unit. A unit ability whose datasheet has no current `unit` entry in its version references no unit.
+A `unit-ability`'s identity entry references the `unit` entry of each datasheet that prints it, by `{ kind: "unit", id }`, so an app joins a unit's rules to it without matching names or IDs. Its summary links no unit, so every `unit` it references is one that prints it. A `unit` reference says the datasheet prints the ability, not that the unit always has it: a unit ability with `wargear` applies only while the list takes one of those entries, as does an ability that some wargear's `rules` names, and one with neither applies always, unless another ability of the datasheet `offers` it. A unit ability several factions print on the same datasheet with the same text, such as the Chaos Land Raider's Damaged rule in each Chaos faction, can be one record for all of them, and then references each faction's unit. A unit ability whose datasheet has no current `unit` entry in its version references no unit.
+
+A `unit-ability` that has the player pick from other abilities of its datasheet lists them in `offers`, by `{ kind: "ability", id }`, in the order the datasheet prints them, as The Silent King's Triarch Abilities offers Phaeron of the Stars. The unit has an offered ability only while it is picked, so show the offered abilities under the ability that offers them, apart from those the unit always has. The `summary` says when the pick is made, how many are picked and how long they last. Each offered ability is a current unit ability with a record of its own, printed on every datasheet that prints the ability offering it, and a reference of the identity entry that offers it. Psychic abilities a datasheet lists under a psyker level are no pick, and no `offers` names them. Only MFM 1.7 lists them, from its `1.5.0` release, so in any other release an absent `offers` says nothing.
 
 A clarification the core rules number beneath a rule, such as 01.02.06 under Units and Models, is a `core-rule` whose `parent` is that rule, by `{ kind: "core-rule", id }`. The parent is current, is a reference of the clarification's identity entry, and has no parent of its own.
 
@@ -105,6 +107,7 @@ Identity entries without a record are listed as `unresolved`, and their category
 - A Stratagem's `windows` give each of its `phases` in order, with turns that differ, and its `turn` is `any`.
 - Only a Stratagem, Enhancement or detachment rule names a `detachment`, which is current and appears in its identity entry's `references`.
 - Only a unit ability names `wargear`, and each is current and appears in its identity entry's `references`.
+- Only a unit ability has `offers`. Each is another current ability in its identity entry's `references`, has a `unit-ability` record, and is printed on every datasheet that prints the ability offering it.
 - No two core rules of one `document` share an `order` or an `anchor`, and a core rule's `stratagem` is a current core Stratagem in its identity entry's `references`.
 - `vs-data-facts` facts match the shape for the record's kind, with award rounds in ascending order, and `vs-data-mechanic` facts validate as a mechanic record.
 
