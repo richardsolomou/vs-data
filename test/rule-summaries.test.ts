@@ -2230,7 +2230,7 @@ const ARMY_STATE = {
       { resource: "Ember die", count: 1, after: "rule-used", rule: { kind: "ability", id: VOLLEY }, uses: { count: 2, per: "battle" } },
       { resource: "Ember die", count: { dice: 1, sides: 3, bonus: 1 }, when: { phase: "command", turn: "own", end: true }, each: "controlled-objective-in-range", roll: { min: 4, value: true } },
     ],
-    spends: [{ resource: "Ember die", count: 1, when: { phase: "movement", turn: "own" } }],
+    spends: [{ resource: "Ember die", count: 1, when: { phase: "movement", turn: "own" }, conditional: true }],
   },
   statuses: {
     gives: [
@@ -2282,9 +2282,11 @@ test("a status a unit always has has no end", () => {
 });
 
 test("a Stratagem's facts state no Orders, resources or statuses", () => {
-  const found = errors((_, recs) => {
-    const stratagem = recs.find((r) => r.kind === "ability" && (r.data as { ruleType?: string }).ruleType === "stratagem")!;
-    (stratagem.data as { facts?: unknown }).facts = { format: "vs-data-facts", version: "1", fields: { statuses: { gives: [{ status: "KINDLED", to: "unit" }] } } };
-  });
-  assert.ok(found.some((e) => e.endsWith("facts must NOT have additional properties")));
+  for (const [block, value] of Object.entries(ARMY_STATE)) {
+    const found = errors((_, recs) => {
+      const stratagem = recs.find((r) => r.kind === "ability" && (r.data as { ruleType?: string }).ruleType === "stratagem")!;
+      (stratagem.data as { facts?: unknown }).facts = { format: "vs-data-facts", version: "1", fields: { [block]: value } };
+    });
+    assert.ok(found.some((e) => e.endsWith("facts must NOT have additional properties")), block);
+  }
 });

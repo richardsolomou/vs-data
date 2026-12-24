@@ -225,7 +225,7 @@ Each of `gains` is one gain of `count`, a number or dice (`dice` × D`sides` + `
 | `uses`, `optional` | How often, and `true` when the player chooses whether to use it. |
 | `conditional` | `true` when a condition only the summary gives limits it. |
 
-Each of `spends` is a use the rule gives the resource: the player may spend `count` of it at `when`. What that buys is in the record's other blocks, whose entries are then `conditional`, or hold under an `own-status` the spending gives.
+Each of `spends` is a use the rule gives the resource: the player may spend `count` of it at `when`, with `conditional: true` where only a further moment or condition the summary gives allows it, as when the unit is selected to Advance. What that buys is in the record's other blocks, whose entries are then `conditional`, or hold under an `own-status` the spending gives.
 
 **`statuses`**: the named statuses a rule gives units, and the areas of the battlefield it adds to a named area of the army. Another rule's `own-status` or `enemy-status` condition names the same status, so a reader that knows which units have one can settle those conditions.
 
