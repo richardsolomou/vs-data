@@ -1,9 +1,8 @@
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { REQUIRED, type Gap, type TransportProfileData, type UnitProfileData, type WeaponProfileData } from "../datasheet-profiles/profiles.ts";
+import { invulnerableSaveErrors, statedErrors, type Gap, type TransportProfileData, type UnitProfileData, type WeaponProfileData } from "../datasheet-profiles/profiles.ts";
 import profilesSchema from "../datasheet-profiles/profiles.v1.schema.json" with { type: "json" };
 import type { CoreAbility } from "../roster-definitions/definitions.ts";
 import rosterSchema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
-import { links, parseSummary } from "../rule-summaries/markdown.ts";
 import schema from "./combat-patrol.v1.schema.json" with { type: "json" };
 
 /** A Combat Patrol: a fixed force a player takes whole. Its record has the ID of the Detachment it belongs to. */
@@ -44,16 +43,6 @@ export type PatrolValidation = { ok: true; patrol: CombatPatrol } | { ok: false;
 
 const checkSchema = new Ajv2020({ allErrors: true }).addSchema([profilesSchema, rosterSchema]).compile<CombatPatrol>(schema);
 
-// A stat line states each characteristic or gives a gap for it, never both, as a profile record does.
-function statErrors(path: string, required: string[], line: { gaps?: Gap[] }): string[] {
-  const stated = new Set(Object.keys(line));
-  const gapped = new Set((line.gaps ?? []).map((gap) => gap.field));
-  return [
-    ...[...gapped].filter((field) => stated.has(field)).map((field) => `${path} states ${field} and also a gap for it`),
-    ...required.filter((field) => !stated.has(field) && !gapped.has(field)).map((field) => `${path} has no ${field} and no gap for it`),
-  ];
-}
-
 function sheetErrors(path: string, unit: PatrolUnit, units: PatrolUnit[]): string[] {
   const errors: string[] = [];
   const profiled = unit.models.filter((model) => model.profile).length;
@@ -62,13 +51,7 @@ function sheetErrors(path: string, unit: PatrolUnit, units: PatrolUnit[]): strin
     for (const keyword of model.keywords ?? []) if (unit.keywords?.includes(keyword)) errors.push(`${path}/models/${i}/keywords repeats the unit's ${keyword}`);
     if (!model.profile) return;
     const at = `${path}/models/${i}/profile`;
-    errors.push(...statErrors(at, REQUIRED["unit-profile"], model.profile));
-    for (const { summary } of [model.profile.invulnerableSave ?? []].flat()) {
-      if (summary === undefined) continue;
-      const parsed = parseSummary(summary);
-      if (!parsed.ok) errors.push(`${at} invulnerable save summary ${parsed.error}`);
-      else if (links(parsed.blocks).length) errors.push(`${at} invulnerable save summary has a link`);
-    }
+    errors.push(...statedErrors(at, "unit-profile", model.profile, ["models"]), ...invulnerableSaveErrors(at, model.profile));
   });
   const carried = new Set(unit.models.flatMap((model) => model.wargear.map((item) => item.name)));
   unit.weapons?.forEach(({ name, profiles }, i) => {
@@ -77,21 +60,20 @@ function sheetErrors(path: string, unit: PatrolUnit, units: PatrolUnit[]): strin
     // A weapon used at range and in melee prints both lines under its own name, as a Guardian Spear does.
     const modes = new Set(profiles.map((profile) => `${profile.range === "melee"} ${profile.name}`));
     if (profiles.length > 1 && (profiles.some((profile) => !profile.name) || modes.size < profiles.length)) errors.push(`${at} has several profiles, so each needs a name no other ranged or melee one has`);
-    profiles.forEach((profile, j) => {
-      errors.push(...statErrors(`${at}/profiles/${j}`, REQUIRED["weapon-profile"].filter((field) => field !== "wargear"), profile));
-      for (const keyword of Object.keys(profile.keywordRules ?? {})) if (!profile.keywords?.includes(keyword)) errors.push(`${at}/profiles/${j} gives a rule for ${keyword}, which it does not have`);
-    });
+    profiles.forEach((profile, j) => errors.push(...statedErrors(`${at}/profiles/${j}`, "weapon-profile", profile, ["wargear"])));
   });
   for (const id of unit.leads ?? []) if (id === unit.id || !units.some((other) => other.id === id)) errors.push(`${path}/leads names ${id}, which is no other unit of the patrol`);
-  const stated = new Set(Object.keys(unit));
-  for (const { field } of unit.gaps ?? []) if (stated.has(field)) errors.push(`${path} states ${field} and also a gap for it`);
+  // Only what names another unit or loads a transport can be a gap of the unit's own.
+  for (const { field } of unit.gaps ?? []) {
+    if (field !== "leads" && field !== "transport") errors.push(`${path} has a gap for unknown field ${field}`);
+    else if (unit[field]) errors.push(`${path} states ${field} and also a gap for it`);
+  }
   return errors;
 }
 
-/** The weapon-ability records a patrol's profiles name in `keywordRules`, each once. */
-export const patrolKeywordRules = (patrol: CombatPatrol): string[] => [
-  ...new Set(patrol.units.flatMap((unit) => (unit.weapons ?? []).flatMap((weapon) => weapon.profiles.flatMap((profile) => Object.values(profile.keywordRules ?? {}))))),
-];
+/** Every weapon line of a patrol, with the JSON pointer of where it is. */
+export const patrolWeaponLines = (patrol: CombatPatrol): { path: string; profile: PatrolWeaponProfile }[] =>
+  patrol.units.flatMap((unit, i) => (unit.weapons ?? []).flatMap((weapon, j) => weapon.profiles.map((profile, k) => ({ path: `/units/${i}/weapons/${j}/profiles/${k}`, profile }))));
 
 /** Validates a `combat-patrol` record's data. Each error starts with the JSON pointer of the part it is about. */
 export function validatePatrol(value: unknown): PatrolValidation {

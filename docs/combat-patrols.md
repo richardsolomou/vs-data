@@ -43,8 +43,8 @@ A [gap](datasheet-profiles.md#gaps) has the same form and reasons as in a profil
 - at most one Enhancement is the default, all have an `id` or none has, and their `units` are units of the patrol
 - no unit repeats a core ability or a weapon name, and no model repeats a keyword of its unit
 - every model of a unit has a `profile`, or none has
-- each stat line states every characteristic a [profile record](datasheet-profiles.md#characteristics) must, or gives a gap for it, and never both
+- each stat line passes the checks of a [profile record](datasheet-profiles.md#validation) on its characteristics, gaps, invulnerable saves and `keywordRules`
 - each of `weapons` is an item one of the unit's models has, and its profiles, where it has several, are named, no two ranged or two melee ones alike
-- `leads` names other units of the patrol, and `keywordRules` only keywords its profile has
+- `leads` names other units of the patrol, and only `leads` and `transport` can be a gap of the unit itself
 
 A release build runs it on every `combat-patrol` record, and refuses one whose identity entry does not reference its Detachment and each `weapon-ability` its `keywordRules` name, or whose Detachment has no record, and an Enhancement whose `id` is no current `patrol-rule` entry of its name.
