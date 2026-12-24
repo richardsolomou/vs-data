@@ -2,7 +2,7 @@
 
 Every [rule summary](rule-summaries.md) of a faction rule follows one house style, so a player reads every Stratagem, Enhancement and ability the same way. The style follows the structure of the official app: the parts each kind of rule is made of, and the order they come in. The wording is VS Data's own. Summaries never reuse the source's sentences, and the phrasebook below gives one fixed phrasing for each idea the rules keep repeating.
 
-The style covers `rules-reference` records of kinds `ability` and `weapon-ability`: Stratagems, Enhancements, datasheet abilities (auras, Leader abilities and Damaged rules among them), wargear abilities, Detachment rules and army rules. Core rules, core keywords, FAQs and mission rules keep the [summary text](rule-summaries.md#summary-text) rules alone for now.
+The style covers `rules-reference` records of kinds `ability` and `weapon-ability`, and the `patrol-rule` records of [Combat Patrols](combat-patrols.md#rules): Stratagems, Enhancements, datasheet abilities (auras, Leader abilities and Damaged rules among them), wargear abilities, Detachment rules and army rules. Core rules, core keywords, FAQs and mission rules keep the [summary text](rule-summaries.md#summary-text) rules alone for now.
 
 ## Principles
 

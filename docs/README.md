@@ -21,7 +21,7 @@
 | [Summary house style](summary-style.md) | Read or write a faction rule's summary in the one shape and phrasing every summary shares. |
 | [Rule facts](rule-facts.md) | Read a rule's typed facts, such as Enhancement eligibility and award scoring. |
 | [Mission packs](mission-packs.md) | Read mission setup, scoring windows and award values. |
-| [Combat Patrols](combat-patrols.md) | Field a Combat Patrol: its fixed units, loadouts, Enhancements and Stratagems. |
+| [Combat Patrols](combat-patrols.md) | Field a Combat Patrol: its fixed units with their datasheets and loadouts, and its rules, Enhancements and Stratagems. |
 | [Terrain geometry](terrain.md) | Place terrain, deployment zones and objectives. |
 | [Faction marks](icons.md) | Use the original SVG marks in an app. |
 

@@ -68,6 +68,8 @@ export type PackRuleData = SummaryData & { pack: string };
 
 type DataOf = {
   ability: AbilityData;
+  /** A Combat Patrol's rule, in the form an `ability` has, under a kind of its own so that no list of an army's rules holds it. */
+  "patrol-rule": AbilityData;
   "core-rule": CoreRuleData;
   "core-ability": KeywordData;
   /** A keyword the core rules read that has no rule of its own, such as MOBILE; its summary links each rule that reads it. */
@@ -90,7 +92,7 @@ export type Summaries = {
 };
 export type SummariesValidation = { ok: true; summaries: Summaries } | { ok: false; errors: string[] };
 
-export const KINDS: SummaryKind[] = ["ability", "core-rule", "core-ability", "core-keyword", "weapon-ability", "faq", "mission-award", "mission-card", "mission-action", "mission-twist"];
+export const KINDS: SummaryKind[] = ["ability", "patrol-rule", "core-rule", "core-ability", "core-keyword", "weapon-ability", "faq", "mission-award", "mission-card", "mission-action", "mission-twist"];
 
 const ajv = new Ajv2020({ allErrors: true }).addSchema(schema).addSchema(factsSchema);
 const checkData = new Map(KINDS.map((kind) => [kind, ajv.getSchema(`${schema.$id}#/$defs/${kind}`)!]));
@@ -98,13 +100,14 @@ const checkFacts = new Map(
   ["plain", "core-rule-fields", "ability-fields", "stratagem", "enhancement-fields", "mission-award"].map((shape) => [shape, ajv.getSchema(`${factsSchema.$id}#/$defs/${shape}`)!]),
 );
 // Which `vs-data-facts` shape a record's fields take: its kind's, or for an ability its rule type's.
+const isAbility = (kind: SummaryKind) => kind === "ability" || kind === "patrol-rule";
 function factsShape(kind: SummaryKind, data: SummaryData): string {
   if (kind === "mission-award") return "mission-award";
   if (kind === "core-rule") return "core-rule-fields";
   const ruleType = (data as AbilityData).ruleType;
-  if (kind === "ability" && ruleType === "enhancement") return "enhancement-fields";
-  if (kind === "ability" && STRATAGEMS.has(ruleType)) return "stratagem";
-  if (kind === "ability" || kind === "core-ability" || kind === "weapon-ability") return "ability-fields";
+  if (isAbility(kind) && ruleType === "enhancement") return "enhancement-fields";
+  if (isAbility(kind) && STRATAGEMS.has(ruleType)) return "stratagem";
+  if (isAbility(kind) || kind === "core-ability" || kind === "weapon-ability") return "ability-fields";
   return "plain";
 }
 
@@ -337,7 +340,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     byKey.set(at, summary as Summary);
     if ((record.data as { text?: string }).text === "none") continue;
 
-    if (summary.kind === "ability") {
+    if (isAbility(summary.kind)) {
       const { ruleType, cp, stratagem, detachment, wargear, offers, parts } = summary.data as AbilityData;
       if (STRATAGEMS.has(ruleType)) {
         if (cp === undefined) errors.push(`${at} is a Stratagem with no CP cost`);
@@ -441,7 +444,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         // whole rules version spelled exactly, or the one of the granting rule's own Detachment, a label in parentheses aside.
         // A grant whose ability has no record of its own may name the record whose summary states it (`statedIn`).
         if (grants && !("unresolved" in grants)) {
-          const detachment = summary.kind === "ability" ? (summary.data as AbilityData).detachment?.id : undefined;
+          const detachment = isAbility(summary.kind) ? (summary.data as AbilityData).detachment?.id : undefined;
           const given = (list: string, abilities?: { ability: string; core?: Record<string, unknown>; record?: string; statedIn?: string }[]) =>
             abilities?.forEach((g, i) => {
               // A grant's core ability is the one its label names, with the value the label prints.
@@ -556,7 +559,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
           (options.picks ?? []).forEach((p, i) => {
             // Only a Stratagem has a target of its own.
-            if (p.to === "target" && !(summary.kind === "ability" && STRATAGEMS.has((summary.data as AbilityData).ruleType))) errors.push(`${at} facts/options/picks/${i} picks for its target, but the record is not a Stratagem`);
+            if (p.to === "target" && !(isAbility(summary.kind) && STRATAGEMS.has((summary.data as AbilityData).ruleType))) errors.push(`${at} facts/options/picks/${i} picks for its target, but the record is not a Stratagem`);
             if (p.copies && !abilitiesNamed.has(p.copies.ability)) errors.push(`${at} facts/options/picks/${i}/copies names ${p.copies.ability}, which no current ability is named`);
           });
         }
