@@ -114,8 +114,9 @@ type CombatFacts = {
   contexts: Record<string, number>;
 };
 
-/** The members of `options` that name another rule, as far as the checks the schema can't express read them. */
+/** A selection's parts, each with its name and the options it offers. */
 type Parts = { name: string; options: string[] }[];
+/** The members of `options` that name another rule, as far as the checks the schema can't express read them. */
 type OptionsFacts = {
   selection?: { starts?: string[]; parts?: Parts };
   picks?: { rule: Ref; to: string; options?: string[]; copies?: { ability: string } }[];
