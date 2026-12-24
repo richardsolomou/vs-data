@@ -54,7 +54,7 @@ Keywords are written in upper case, as the rules print them.
 | `perTarget` | How often the same unit or model can be its target, where the card limits that. |
 | `restricted` | `true` when the card states another restriction, which only the summary gives. |
 | `when.at` | The moment within its phases and turn: the `phase`, its `phase-start` or `phase-end`, a `turn-start` or `turn-end`, or the `reinforcements-step`. |
-| `when.after` | The event it answers, such as `enemy-selected-targets`, `enemy-shot`, `friendly-fell-back` or `friendly-selected-to-fight`. The schema lists every value. |
+| `when.after` | The event it answers, such as `enemy-selected-targets`, `enemy-shot`, `friendly-fell-back` or `friendly-selected-to-fight`. `enemy-set-up` is an enemy unit arriving from Reserves, never one that only disembarks. The schema lists every value. |
 | `target.count` | How many units or models it targets. `target.triggering` is `true` instead when it targets the unit named in `when.after`. |
 | `target.side`, `target.entity` | `friendly` or `enemy`, and `unit` or `model`. |
 | `target.keywords` | Keywords the target must all have. `target.anyOf` lists alternatives instead, each with its own `keywords`. |
@@ -389,4 +389,4 @@ Use `detail` to show or compare structure. Read game behaviour from the typed bl
 
 ## Versioning
 
-Version `1` grows only by adding optional blocks for a kind, and optional fields and values within a block. A reader that meets a field or value it does not know treats that block as not calculated. So a value or field an existing block gains goes only on a record whose last release had no such block, or held it as `unresolved`, and never into a typed block a reader already reads. A value or field no release has used can still be renamed or removed. A change to the meaning or shape of an existing block, or a closed vocabulary for `detail`, is a new version. Records published before this format carry facts in an earlier, unversioned format, `catalogue-core-facts`, until their rules version's next release. Treat those like `detail`.
+Version `1` grows only by adding optional blocks for a kind, and optional fields and values within a block. A reader that meets a field or value it does not know treats that block as not calculated. So a value or field an existing block gains goes only on a record whose last release had no such block, or held it as `unresolved`, and never into a typed block a reader already reads. A value or field no release has used can still be renamed or removed. Otherwise, a change to the meaning or shape of an existing block, or a closed vocabulary for `detail`, is a new version. Records published before this format carry facts in an earlier, unversioned format, `catalogue-core-facts`, until their rules version's next release. Treat those like `detail`.
