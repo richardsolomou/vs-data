@@ -120,7 +120,7 @@ type CombatFacts = {
 type Parts = { name: string; options: string[] }[];
 /** The members of `options` that name another rule, as far as the checks the schema can't express read them. */
 type OptionsFacts = {
-  selection?: { starts?: string[]; parts?: Parts };
+  selection?: { choose: number; starts?: string[]; parts?: Parts };
   picks?: { rule: Ref; to: string; options?: string[]; copies?: { ability: string } }[];
   extraUses?: { rule: Ref; options?: string[] }[];
   overrides?: { rule: Ref; selection: { starts?: string[]; parts?: Parts } }[];
@@ -305,6 +305,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const stated: { where: string; ref: string; ability: string }[] = [];
   // Picks of another rule's options, checked once every summary is read: that rule's combat choices name them.
   const picked: { where: string; ref: string; names: string[]; parts?: { where: string; parts: Parts } }[] = [];
+  // The Orders a record limits its Officer to, checked once every summary is read: an army rule offers each.
+  const ordered: { where: string; names: string[] }[] = [];
   // The records whose facts pass their schema, the only ones a pick's target is read from.
   const checkedFacts = new Set<string>();
   // The Detachment each ability declares: a Detachment's ID need not prefix its records' IDs.
@@ -509,6 +511,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           if (!target || target.retired) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)}, which is not current in the identity release`);
           else if (key(h.activation) !== at && !entry.references?.some((r) => key(r) === key(h.activation!))) errors.push(`${at} facts/heals/entries/${i}/activation names ${key(h.activation)} but its identity entry does not reference it`);
         });
+        const only = (facts.fields.orders as { issues?: { only?: string[] } } | undefined)?.issues?.only;
+        if (only) ordered.push({ where: `${at} facts/orders/issues/only`, names: only });
         // The rule whose use gains a resource is one the record references, so a reader can tell when it is used.
         const resources = facts.fields.resources as { gains?: { rule?: Ref }[] } | { unresolved: string } | undefined;
         if (resources && !("unresolved" in resources))
@@ -542,6 +546,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             // named in the facts, so none can start active or fall into a part.
             if (offers) {
               if (options.selection.starts || options.selection.parts) errors.push(`${at} facts/options/selection picks from the abilities the record offers, so it has no starts or parts`);
+              if (own.size) errors.push(`${at} facts/options/selection has two sets of options, the abilities the record offers and its combat choices`);
+              if (options.selection.choose > offers.length) errors.push(`${at} facts/options/selection chooses ${options.selection.choose} of ${offers.length} offered abilities`);
             } else if (own.size === 0) errors.push(`${at} facts/options/selection is on a rule whose combat choices name no options`);
             else {
               for (const name of options.selection.starts ?? []) if (!own.has(name)) errors.push(`${at} facts/options/selection/starts names ${name}, which is no option of its combat choices`);
@@ -605,10 +611,18 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   }
   for (const { where, ref, ability } of stated)
     if (!statedAbilities((byKey.get(ref)?.data as AbilityData | undefined)?.summary).has(bareAbilityName(ability))) errors.push(`${where}, whose summary does not state ${ability}`);
-  for (const { where, ref, names, parts } of picked) {
+  const combatOf = (ref: string) => {
     const facts = (byKey.get(ref)?.data as { facts?: { format?: string; fields?: { combat?: CombatFacts | { unresolved: string } | null } } } | undefined)?.facts;
     const combat = checkedFacts.has(ref) && facts?.format === "vs-data-facts" ? facts.fields?.combat : undefined;
-    const offered = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
+    return combat && !("unresolved" in combat) ? combat : undefined;
+  };
+  if (ordered.length) {
+    const orders = new Set([...byKey].flatMap(([ref, r]) => ((r.data as AbilityData).ruleType === "army-rule" && combatOf(ref) ? [...optionsOf(combatOf(ref)!)] : [])));
+    for (const { where, names } of ordered) for (const name of names) if (!orders.has(name)) errors.push(`${where} names ${name}, which no army rule offers`);
+  }
+  for (const { where, ref, names, parts } of picked) {
+    const combat = combatOf(ref);
+    const offered = combat ? optionsOf(combat) : new Set<string>();
     if (offered.size === 0) errors.push(`${where}, whose combat choices name no options`);
     else {
       for (const name of names) if (!offered.has(name)) errors.push(`${where}, whose combat choices name no option ${name}`);

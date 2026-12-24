@@ -7468,7 +7468,7 @@
       ],
       "properties": {
         "resource": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/resource-name"
         },
         "count": {
           "oneOf": [
@@ -7571,7 +7571,7 @@
       ],
       "properties": {
         "resource": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/resource-name"
         },
         "count": {
           "type": "integer",
@@ -7779,6 +7779,49 @@
               }
             ]
           }
+        },
+        {
+          "if": {
+            "required": [
+              "optional"
+            ],
+            "properties": {
+              "to": {
+                "const": "unit"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "when"
+                ]
+              },
+              {
+                "required": [
+                  "uses"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "count"
+            ],
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "when"
+            ]
+          }
         }
       ]
     },
@@ -7801,6 +7844,14 @@
           "$ref": "#/$defs/selectors"
         }
       }
+    },
+    "resource-name": {
+      "enum": [
+        "Battle Focus token",
+        "Miracle dice",
+        "Pain token",
+        "Yield Point"
+      ]
     }
   }
 }

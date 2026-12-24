@@ -151,7 +151,7 @@ A move a datasheet always allows, which an army list needs to know, is `roster.m
 
 - `tests`: enemy units that must take a Battle-shock test. `to` is the units: those within Engagement Range of the rule's unit (`engaged`), `within` `withinInches` of it, `hit` by its attacks, `moved-over` by it, `on-objective`, within range of an objective marker within `withinInches` of it, or `triggering`, the unit its Stratagem's `when.after` names, such as the charging unit after `enemy-declared-charge`. A `triggering` test is a Stratagem's alone, which must type its `when.after`; it takes no trigger, `withinInches` or `select` of its own, and it goes to that unit whatever the Stratagem's `target` is. `select: "one"` when the player picks one of those units, rather than `each`. `modifier` is added to the test (`-1` subtracts 1), and `conditions` are the conditions a `combat` choice gives the enemy unit must meet, such as `target-below-starting-strength`.
 - `modifiers`: changes to Battle-shock or Leadership `tests` (one or both) taken for the rule's `unit`, the unit its model is leading (`led-unit`, only while it leads one, and never on a Stratagem), or `friendly` or `enemy` units within `withinInches`. Each either has `add`, added to those tests, or `reroll: true` when they can be re-rolled, never both. `conditions` are the conditions a `combat` choice gives under which it applies, such as `on-objective`.
-- `clears`: a Battle-shocked unit that is no longer Battle-shocked: the rule's `unit`, or one `friendly` Battle-shocked unit within `withinInches` the player selects. `cost: "one-model-destroyed"` when one of its models is destroyed to do so.
+- `clears`: a Battle-shocked unit that is no longer Battle-shocked: the rule's `unit`, or one `friendly` Battle-shocked unit within `withinInches` the player selects. `cost: "one-model-destroyed"` when one of its models is destroyed to do so. A rule that ends Battle-shock as it gives a status states that in the status's `ends` (`statuses`) instead.
 
 A change to a unit's Leadership characteristic is a `combat` effect's `unitStat`, not part of this block.
 
@@ -209,11 +209,11 @@ How often the Stratagem itself can be used, and its CP cost without the rule, ar
 
 | Field | Meaning |
 | --- | --- |
-| `issues` | The Orders the unit's Officer can issue: at most `count`, each to a unit matching one of `recipientKeywords`, and only those `only` names, as printed, where the rule limits them. When Orders are issued, and how often, is the army rule's. |
+| `issues` | The Orders the unit's Officer can issue: at most `count`, each to a unit matching one of `recipientKeywords`, and only those `only` names, where the rule limits them, each spelled as an `option` of the army rule's `combat` choices. When Orders are issued, and how often, is the army rule's. |
 | `withinInches` | The distance the unit's Officer can issue Orders at, in place of the army rule's own. |
 | `embarked` | `true` when one Officer embarked within the rule's unit can issue Orders, with distances measured from that unit. |
 
-**`resources`**: the points, dice or tokens an army rule counts, such as Miracle dice or Pain tokens, that the rule gains or spends. CP is never one: it is [`cpGain`](#effect-blocks)'s. `resource` is the singular name the army rule prints. A `when` is a `phase` and `turn` (`any` for either), with `start: true` or `end: true` where it is as that phase starts or ends rather than at any time during it. `uses` is how often the player may use the rule: `count` times per `phase`, `turn`, `battle-round` or `battle`, with `army: true` when every unit with the rule shares them.
+**`resources`**: the points, dice or tokens an army rule counts, such as Miracle dice or Pain tokens, that the rule gains or spends. CP is never one: it is [`cpGain`](#effect-blocks)'s. `resource` is one of `Battle Focus token`, `Miracle dice`, `Pain token` and `Yield Point`, spelled so on every record; the schema lists them, and grows when an army rule counts another. A `when` is a `phase` and `turn` (`any` for either), with `start: true` or `end: true` where it is as that phase starts or ends rather than at any time during it. `uses` is how often the player may use the rule: `count` times per `phase`, `turn`, `battle-round` or `battle`, with `army: true` when every unit with the rule shares them.
 
 Each of `gains` is one gain of `count`, a number or dice (`dice` × D`sides` + `bonus`):
 
@@ -234,15 +234,15 @@ Each of `gives` gives a `status`, in capitals:
 
 | Field | Meaning |
 | --- | --- |
-| `to` | Who gets it: the rule's `unit`; `friendly` units within `withinInches` of it, of `recipientKeywords`; an `enemy` unit its attacks hit; or a unit `disembarking` from it. |
+| `to` | Who gets it: the rule's `unit`; `friendly` units within `withinInches` of it, of `recipientKeywords`, which says nothing of the rule's own unit; an `enemy` unit its attacks hit; or a unit `disembarking` from it. |
 | `count` | For `friendly` and `enemy`, how many units the player picks. Without it, every such unit gets it. |
 | `withEmbarked` | `true` when units embarked within the picked unit get it too. |
-| `when`, `after` | The moment, as in `resources`, or after the unit's `shooting`. An entry with neither, and no `uses`, is a status the unit always has. |
+| `when`, `after` | The moment, as in `resources`, or `after` the unit has shot (`shooting`) in its own Shooting phase, never for attacks it makes out of turn such as Fire Overwatch. An entry with neither, and no `uses`, is a status the unit always has. |
 | `lasts` | How long it holds, as in a [`selection`](#effect-blocks). Absent, the rule states no length. |
-| `ends` | Statuses the same units lose as they get this one, such as **BATTLE-SHOCKED**. A rule that only ends Battle-shock is a `battleShock` clear. |
+| `ends` | Statuses the same units lose as they get this one, such as **BATTLE-SHOCKED**. A rule that only ends Battle-shock is a `battleShock` [clear](#effect-blocks), so a reader that tracks Battle-shock reads both. |
 | `uses`, `optional`, `conditional` | As in `resources`. |
 
-Each of `areas` adds to an `area` of the army, in capitals, such as **SHADOW OF CHAOS**: the battlefield within `withinInches` of the rule's model, or, with `recipientKeywords`, only friendly units matching one of them within that distance count as in it.
+Each of `areas` adds to an `area` of the army, in capitals, such as **SHADOW OF CHAOS**: the battlefield within `withinInches` of the rule's model, or, with `recipientKeywords`, only friendly units matching one of them within that distance count as in it, which says nothing of the rule's own unit.
 
 **`extraAttacks`**: attacks a rule lets models make outside their unit's own turn to shoot or fight, as a list of entries. `attack` is `fight` or `shoot`, `phase` the only phase an entry holds in, where the rule names one, and `conditional: true` when a further condition only the summary gives applies. Each entry's `kind` is one of:
 
@@ -273,7 +273,7 @@ A change to the attacks an enemy unit makes or takes is a `combat` effect, not p
 
 **`options`**: the named options a rule has a player pick, and how many a unit can have at once. `offered` lists the kinds of option the rule offers, by their plural as printed (`Orders`, `Plagues`); the options themselves are the `option` choices of its `combat` block. `allowances` lists what the rule lets a unit have beyond the core rules' limit for a kind of option (`options`, as printed): be affected by up to `limit` different ones at once, gain `extra` more in addition to any others, or also be affected by the option named `also` whenever it is given one of that kind. `whileLeading: true` when an allowance holds only while the bearer is leading a unit. The other members say how the options are picked, and each is optional: an absent one is not recorded, and a reader limits nothing for it. Where a member names another `rule`, it names it by reference (`kind` and `id`): that rule's `combat` choices name its options, and the record's identity entry references it. Every option a member names is spelled as an `option` of that rule's `combat` choices, such as `2 - Doom`.
 
-`selection` is on the rule that offers the options, and says how the army picks them. On a unit ability with [`offers`](rule-summaries.md), the options are the abilities it offers, which the bearer has only while they are picked: `choose` counts them, the pick is that unit's own, and `starts` and `parts` are never given. Elsewhere the options are those of the record's own `combat` choices:
+`selection` is on the rule that offers the options, and says how the army picks them. On a unit ability with [`offers`](rule-summaries.md), the options are the abilities it offers, which the bearer has only while they are picked: `choose` counts them, never more than it offers, the record's own `combat` choices name no options, the pick is that unit's own, and `starts` and `parts` are never given. Elsewhere the options are those of the record's own `combat` choices:
 
 | Field | Meaning |
 | --- | --- |
