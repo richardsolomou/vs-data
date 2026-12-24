@@ -1933,7 +1933,12 @@ const RITES = ["synthetic.ember-guard.first-rite", "synthetic.ember-guard.second
 const offering = (change: (oath: Release["entries"][number], id: Release, recs: CatalogueRecord[]) => void = () => {}) =>
   errors((id, recs) => {
     if (!id.entries.some((e) => e.kind === "unit" && e.id === GUARD.id)) id.entries.push({ ...GUARD, name: "Ember Guard" } as never);
-    for (const rite of RITES) id.entries.push({ ...rite, name: rite.id, references: [GUARD] } as never);
+    for (const rite of RITES) {
+      id.entries.push({ ...rite, name: rite.id, references: [GUARD] } as never);
+      const like = recs.find((r) => r.kind === "ability" && r.id === OATH.id)!;
+      const { citations } = structuredClone(like.data) as { citations: unknown };
+      recs.push({ ...structuredClone(like), id: rite.id, data: { ruleType: "unit-ability", summary: "The unit gets +1 to its rolls.", citations } } as never);
+    }
     const oath = id.entries.find((e) => e.id === OATH.id)!;
     oath.references = [...(oath.references ?? []), GUARD, ...RITES];
     Object.assign(data(recs, "ability", OATH.id), { ruleType: "unit-ability", offers: RITES });
@@ -1957,10 +1962,29 @@ test("an offered ability is current in the identity release", () => {
   assert.ok(missing.includes(`ability:${OATH.id} offers ability:${RITES[0]!.id}, which is not current in the identity release`));
 });
 
-test("an offered ability is printed on a datasheet beside the one that offers it", () => {
-  assert.deepEqual(offering((_, id) => (id.entries.find((e) => e.id === RITES[0]!.id)!.references = [])), [
-    `ability:${OATH.id} offers ability:${RITES[0]!.id}, which no datasheet prints beside it`,
+test("every datasheet that prints a pick prints the abilities it offers", () => {
+  const LANCERS = { kind: "unit", id: "synthetic.ember-lancers" };
+  const refused = [`ability:${OATH.id} offers ability:${RITES[0]!.id}, which a datasheet printing it does not print`];
+  assert.deepEqual(offering((_, id) => (id.entries.find((e) => e.id === RITES[0]!.id)!.references = [])), refused);
+  assert.deepEqual(
+    offering((oath, id) => {
+      id.entries.push({ ...LANCERS, name: "Ember Lancers" } as never);
+      oath.references!.push(LANCERS);
+      id.entries.find((e) => e.id === RITES[1]!.id)!.references!.push(LANCERS);
+    }),
+    refused,
+  );
+});
+
+test("an ability a unit always has, as an army rule, is never offered", () => {
+  assert.deepEqual(offering((_, __, recs) => (data(recs, "ability", RITES[0]!.id).ruleType = "army-rule")), [
+    `ability:${OATH.id} offers ability:${RITES[0]!.id}, which has no unit ability record`,
   ]);
+});
+
+test("an offered ability has a record, so an app can show its rule", () => {
+  const missing = offering((_, __, recs) => recs.splice(recs.findIndex((r) => r.id === RITES[0]!.id), 1));
+  assert.deepEqual(missing, [`ability:${OATH.id} offers ability:${RITES[0]!.id}, which has no unit ability record`]);
 });
 
 test("an ability never offers itself", () => {

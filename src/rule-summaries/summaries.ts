@@ -370,7 +370,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         if (key(item) === at) errors.push(`${at} offers itself`);
         else if (!target || target.retired) errors.push(`${at} offers ${key(item)}, which is not current in the identity release`);
         else if (!entry.references?.some((r) => key(r) === key(item))) errors.push(`${at} offers ${key(item)} but its identity entry does not reference it`);
-        else if (!unitsOf(target).some((unit) => units.includes(unit))) errors.push(`${at} offers ${key(item)}, which no datasheet prints beside it`);
+        else if (!units.length || !units.every((unit) => unitsOf(target).includes(unit))) errors.push(`${at} offers ${key(item)}, which a datasheet printing it does not print`);
       }
     }
     const parent = summary.kind === "core-rule" ? (summary.data as CoreRuleData).parent : undefined;
@@ -566,6 +566,12 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       if (!mechanic.ok) errors.push(...mechanic.errors.map((e) => `${at} facts${e}`));
     }
   }
+
+  // A unit has an offered ability only while it is picked, so an ability it always has, as an army rule, is never offered.
+  for (const [at, s] of byKey)
+    for (const item of (s.kind === "ability" && (s.data as AbilityData).offers) || [])
+      if (key(item) !== at && entries.has(key(item)) && (byKey.get(key(item))?.data as AbilityData | undefined)?.ruleType !== "unit-ability")
+        errors.push(`${at} offers ${key(item)}, which has no unit ability record`);
 
   // A clarification's parent is a rule of its own, never another clarification: one level. A document's rules each
   // hold their own reading position and address, and a printed Stratagem is a core Stratagem.
