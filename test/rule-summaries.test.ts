@@ -187,6 +187,27 @@ test("a core rule's printed Stratagem is current", () => {
   );
 });
 
+// The volley Stratagem as a Combat Patrol's own rule, as `change` leaves its data.
+const patrolErrors = (change: (data: any) => void = () => {}) =>
+  errors((id, recs) => {
+    const record = structuredClone(recs.find((r) => r.kind === "ability" && r.id === VOLLEY)!);
+    change(record.data);
+    recs.push({ ...record, kind: "patrol-rule" });
+    const { aliases, ...entry } = id.entries.find((e) => e.kind === "ability" && e.id === VOLLEY)!;
+    id.entries.push({ ...entry, kind: "patrol-rule" });
+  });
+
+test("a Combat Patrol's rule is checked as an ability is", () => {
+  assert.deepEqual(patrolErrors(), []);
+  assert.deepEqual(patrolErrors((d) => { delete d.cp; }), [`patrol-rule:${VOLLEY} is a Stratagem with no CP cost`]);
+  assert.ok(patrolErrors((d) => { d.facts = { format: "vs-data-facts", version: "1", fields: { stratagem: { limit: 3 } } }; }).length > 0);
+});
+
+test("a Combat Patrol's rule is of a type a patrol has, and names no wargear or offers", () => {
+  const wargear = { kind: "wargear", id: "synthetic.blade" };
+  for (const change of [(d: any) => { d.ruleType = "core-stratagem"; }, (d: any) => { d.wargear = [wargear]; }, (d: any) => { d.offers = [OATH, { ...OATH, id: VOLLEY }]; }]) assert.ok(patrolErrors(change).some((e) => e.startsWith(`patrol-rule:${VOLLEY} data`)));
+});
+
 test("a Stratagem needs its CP cost", () => {
   assert.deepEqual(
     errors((_, recs) => delete data(recs, "ability", VOLLEY).cp),

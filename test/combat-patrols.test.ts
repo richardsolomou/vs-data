@@ -64,6 +64,9 @@ test("a stat line states each characteristic or gives a gap for it", () => {
   assert.deepEqual(sheets((v) => { delete v.units[0].models[0].profile.save; }), ["/units/0/models/0/profile has no save and no gap for it"]);
   assert.deepEqual(sheets((v) => { delete v.units[0].models[0].profile.save; v.units[0].models[0].profile.gaps = [{ field: "save", reason: "unrepresentable" }]; }), []);
   assert.deepEqual(sheets((v) => { v.units[1].weapons[0].profiles[0].gaps = [{ field: "damage", reason: "unrepresentable" }]; }), ["/units/1/weapons/0/profiles/0 states damage and also a gap for it"]);
+  assert.deepEqual(sheets((v) => { v.units[0].models[0].profile.gaps = [{ field: "luck", reason: "no-source" }]; }), ["/units/0/models/0/profile has a gap for unknown field luck"]);
+  assert.deepEqual(sheets((v) => { v.units[0].models[0].profile.invulnerableSave = [{ roll: 4, against: "melee" }, { roll: 5, against: "melee" }]; }), ["/units/0/models/0/profile has more than one invulnerable save against melee attacks"]);
+  assert.deepEqual(sheets((v) => { v.units[1].gaps = [{ field: "save", reason: "no-source" }]; }), ["/units/1 has a gap for unknown field save"]);
   assert.deepEqual(sheets((v) => { v.units[1].models.push({ name: "Sergeant", count: 1, wargear: [] }); }), ["/units/1/models has a profile for 1 of 2 models"]);
 });
 
@@ -99,9 +102,11 @@ test("a patrol's rules are the ones it lists, each where its type belongs", () =
   assert.deepEqual(checked(), []);
   assert.deepEqual(checked((v) => { v.units[1].abilities = [ref("army")]; }), ["/units/1/abilities/0 names patrol-rule:army, a rule of type army-rule"]);
   assert.deepEqual(checked((v) => { v.rules.push(ref("aim")); }), ["/rules/6 names patrol-rule:aim, a rule of type unit-ability"]);
+  rules.keyword = { name: "Lethal Hits", ruleType: "weapon-ability" };
+  assert.deepEqual(checked((v) => { v.rules.push({ kind: "ability", id: "keyword" }); }), ["/rules/6 names ability:keyword, a rule of type weapon-ability"]);
   assert.deepEqual(checked((v) => { v.rules.push(ref("lost")); }), ["/rules/6 names patrol-rule:lost, which has no record"]);
   assert.deepEqual(checked((v) => { v.rules.pop(); }), ['/rules has no record of the stratagem "Fall Back"']);
-  assert.deepEqual(checked((v) => { v.enhancements[0].id = "other"; v.enhancements[1].id = "grudge"; }), ['/rules has steady for the enhancement "Steady Hand", whose ID is other']);
+  assert.deepEqual(checked((v) => { v.enhancements[0].id = "other"; v.enhancements[1].id = "grudge"; }), ['/rules has patrol-rule:steady for the enhancement "Steady Hand", whose ID is other']);
   assert.deepEqual(checked((v) => { v.stratagems = ["Hold", "Push"]; }), ['/rules has the stratagem "Fall Back", which the patrol does not list']);
 });
 
@@ -110,7 +115,7 @@ const source = { title: "Synthetic catalogue source", page: "1" };
 const id = "synthetic.vanguard";
 
 // A release input holding a Detachment and its patrol, as `change` leaves the patrol's record and identity entry.
-function build(change: (record: any, entry: any) => void = () => {}, { detachment = true, rule = false } = {}) {
+function build(change: (record: any, entry: any) => void = () => {}, { detachment = true, rule = false, entries = [] as object[] } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "combat-patrols-test-"));
   test.after(() => rmSync(dir, { recursive: true, force: true }));
   cpSync(fixtures, dir, { recursive: true });
@@ -127,11 +132,10 @@ function build(change: (record: any, entry: any) => void = () => {}, { detachmen
     value.categories.push({ name: "combat-patrols", status: "included", kinds: ["combat-patrol", "patrol-rule"], sources: [source] });
     value.categories.push({ name: "synthetic-rosters", status: detachment ? "included" : "retained", kinds: ["detachment"], sources: [detachment ? source : { ...source, revision: "1" }] });
   });
-  edit("identity.json", (value) => value.entries.push({ kind: "detachment", id, name: "Vanguard" }, entry));
+  edit("identity.json", (value) => value.entries.push({ kind: "detachment", id, name: "Vanguard" }, entry, ...entries));
   mkdirSync(join(dir, "records", "combat-patrols"));
   writeFileSync(join(dir, "records", "combat-patrols", "vanguard.json"), JSON.stringify(patrolRecord));
   if (rule) {
-    edit("identity.json", (value) => value.entries.push({ kind: "patrol-rule", id: `${id}.aim`, name: "Take Aim" }));
     const data = { ruleType: "unit-ability", summary: "This unit gets +1 to Hit.", citations: [{ type: "publisher", title: "Synthetic", url: "https://example.com/rules" }] };
     writeFileSync(join(dir, "records", "combat-patrols", "aim.json"), JSON.stringify({ ...record("patrol-rule", data), id: `${id}.aim` }));
   }
@@ -156,21 +160,49 @@ test("a release refuses a patrol that fails validation or doesn't join its Detac
   };
   assert.deepEqual(refused((record) => { record.data.stratagems = []; }), ["records/combat-patrols/vanguard.json: /stratagems must NOT have fewer than 1 items"]);
   assert.deepEqual(refused((_, entry) => { delete entry.references; }), [`identity.json: combat-patrol:${id} must reference the same-ID detachment`]);
-  const conversion = (record: any) => { record.data.units[0].weapons = [{ name: "Blade", profiles: [{ range: "melee", attacks: 1, skill: 3, strength: 4, armourPenetration: 0, damage: 1, keywords: ["CONVERSION"], keywordRules: { CONVERSION: "conversion-12" } }] }]; };
-  assert.deepEqual(refused(conversion), [`identity.json: combat-patrol:${id} must reference weapon-ability:conversion-12`]);
-  const chosen = (record: any) => { record.data.enhancements = [{ id: `${id}.steady-hand`, name: "Steady Hand" }]; };
-  assert.deepEqual(refused(chosen), [`records/combat-patrols/vanguard.json: Enhancement "Steady Hand" has the ID ${id}.steady-hand, which no current patrol-rule entry of that name has`]);
   assert.deepEqual(refused(() => {}, { detachment: false }), [`records/combat-patrols/vanguard.json: missing detachment "${id}"`]);
 });
 
 test("a release holds a patrol rule only where a patrol names and references it", () => {
   const aim = { kind: "patrol-rule", id: `${id}.aim` };
-  const refused = (change?: (record: any, entry: any) => void) => {
-    const result = build(change, { rule: true });
+  const refused = (change?: (record: any, entry: any) => void, entries: object[] = [{ ...aim, name: "Take Aim" }]) => {
+    const result = build(change, { rule: true, entries });
     return result.ok ? [] : result.errors;
   };
   const named = (record: any) => { record.data.units[1].abilities = [aim]; };
   assert.deepEqual(refused(), ["records/combat-patrols/aim.json: no Combat Patrol names this rule"]);
   assert.deepEqual(refused(named), [`identity.json: combat-patrol:${id} must reference patrol-rule:${id}.aim`]);
   assert.deepEqual(refused((record, entry) => { named(record); entry.references.push(aim); }), []);
+  // A rule whose identity entry was forgotten is an error to list, not a crash, and a patrol that can't be read hides which rules it names.
+  assert.ok(refused(named, []).includes("records/combat-patrols/vanguard.json: /units/1/abilities/0 names patrol-rule:synthetic.vanguard.aim, which has no record"));
+  assert.deepEqual(refused((record) => { record.data.stratagems = []; }), ["records/combat-patrols/vanguard.json: /stratagems must NOT have fewer than 1 items"]);
+});
+
+test("a release takes an Enhancement's ID before its rule has a record, and refuses one the patrol does not hold", () => {
+  const rule = { kind: "patrol-rule", id: `${id}.steady-hand`, name: "Steady Hand" };
+  const chosen = (record: any, entry: any) => {
+    record.data.enhancements = [{ id: rule.id, name: "Steady Hand" }];
+    entry.references.push({ kind: rule.kind, id: rule.id });
+  };
+  const unresolved = (result: ReturnType<typeof build>) => (result.ok ? JSON.parse(result.files.get("manifest.json")!.toString()).categories.find((c: any) => c.name === "combat-patrols").unresolved : result.errors);
+  assert.deepEqual(unresolved(build(chosen, { entries: [rule] })), [{ kind: rule.kind, id: rule.id }]);
+  const missing = `records/combat-patrols/vanguard.json: Enhancement "Steady Hand" has the ID ${rule.id}, which no current patrol-rule entry of that name has`;
+  assert.deepEqual(unresolved(build(chosen, { entries: [{ ...rule, name: "Steadier Hand" }] })), [missing]);
+  assert.deepEqual(unresolved(build((record, entry) => { chosen(record, entry); entry.references.pop(); }, { entries: [rule] })), [`identity.json: combat-patrol:${id} must reference patrol-rule:${rule.id}`]);
+});
+
+test("a release holds a patrol weapon's keyword to the rule it means, as it does a weapon profile's", () => {
+  const abilities = [["conversion-12", "Conversion"], ["conversion-24", "Conversion"], ["lethal-hits", "Lethal Hits"]].map(([ability, name]) => ({ kind: "weapon-ability", id: ability, name }));
+  const errorsOf = (keywordRules?: Record<string, string>, referenced = Object.values(keywordRules ?? {})) => {
+    const result = build((record, entry) => {
+      record.data.units[0].weapons = [{ name: "Blade", profiles: [{ range: "melee", attacks: 1, skill: 3, strength: 4, armourPenetration: 0, damage: 1, keywords: ["CONVERSION"], ...(keywordRules ? { keywordRules } : {}) }] }];
+      entry.references.push(...referenced.map((ability) => ({ kind: "weapon-ability", id: ability })));
+    }, { entries: abilities });
+    return result.ok ? [] : result.errors.filter((e) => !/belongs to/.test(e));
+  };
+  const at = "records/combat-patrols/vanguard.json: /units/0/weapons/0/profiles/0";
+  assert.deepEqual(errorsOf({ CONVERSION: "conversion-12" }), []);
+  assert.deepEqual(errorsOf(), [`${at} has keyword CONVERSION, which several weapon-ability records share, without its record in keywordRules`]);
+  assert.deepEqual(errorsOf({ CONVERSION: "lethal-hits" }), [`${at} links keyword CONVERSION to weapon-ability:lethal-hits, which has another name`]);
+  assert.deepEqual(errorsOf({ CONVERSION: "conversion-12" }, []), [`identity.json: combat-patrol:${id} must reference weapon-ability:conversion-12`]);
 });

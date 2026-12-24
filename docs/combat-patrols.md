@@ -53,9 +53,9 @@ Several of these army rules leave out a value the app shows only as a picture, s
 - at most one Enhancement is the default, all have an `id` or none has, and their `units` are units of the patrol
 - no unit repeats a core ability or a weapon name, and no model repeats a keyword of its unit
 - every model of a unit has a `profile`, or none has
-- each stat line states every characteristic a [profile record](datasheet-profiles.md#characteristics) must, or gives a gap for it, and never both
+- each stat line passes the checks of a [profile record](datasheet-profiles.md#validation) on its characteristics, gaps, invulnerable saves and `keywordRules`
 - each of `weapons` is an item one of the unit's models has, and its profiles, where it has several, are named, no two ranged or two melee ones alike
-- `leads` names other units of the patrol, and `keywordRules` only keywords its profile has
+- `leads` names other units of the patrol, and only `leads` and `transport` can be a gap of the unit itself
 
 `patrolRuleErrors` checks the rules a patrol names against the release: each has a record, of a `ruleType` that belongs there, and with `rules` given, each Enhancement and Stratagem listed has exactly one. [`validateSummaries`](rule-summaries.md#validation) checks each `patrol-rule` as it does an `ability`.
 
