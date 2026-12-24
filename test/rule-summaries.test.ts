@@ -471,7 +471,8 @@ test("a choice can hold while the model carries wargear the record references", 
 
 test("a carries condition names at least one piece of wargear, each once", () => {
   assert.ok(carrying([], referencingSpear).some((e) => e.endsWith("/conditions/0/wargear must NOT have fewer than 1 items")));
-  assert.ok(carrying([SPEAR, SPEAR], referencingSpear).some((e) => e.endsWith("/conditions/0/wargear must NOT have duplicate items (items ## 0 and 1 are identical)")));
+  // Ajv's generated code, which any change to the schema can move, decides the order the two items are named in.
+  assert.ok(carrying([SPEAR, SPEAR], referencingSpear).some((e) => /\/conditions\/0\/wargear must NOT have duplicate items \(items ## (0 and 1|1 and 0) are identical\)$/.test(e)));
 });
 
 test("a carries condition names current wargear its identity entry references", () => {
@@ -1768,9 +1769,11 @@ test("the schema refuses a malformed part", () => {
     const found = limitsErrors((_, p) => (inParts(p.selection), change(p.selection.parts)));
     assert.ok(found.includes(error), `${error}\n  not in\n${found.join("\n")}`);
   };
+  // Ajv's generated code decides the order a duplicate's two items are named in.
+  const dup = limitsErrors((_, p) => (inParts(p.selection), (p.selection.parts[0].options = ["Blaze", "Blaze"]))).some((e) => e.includes("(items ## 1 and 0")) ? "1 and 0" : "0 and 1";
   refused((parts) => parts.pop(), `${picked}/parts must NOT have fewer than 2 items`);
   refused((parts) => (parts[0].options = []), `${picked}/parts/0/options must NOT have fewer than 1 items`);
-  refused((parts) => (parts[0].options = ["Blaze", "Blaze"]), `${picked}/parts/0/options must NOT have duplicate items (items ## 0 and 1 are identical)`);
+  refused((parts) => (parts[0].options = ["Blaze", "Blaze"]), `${picked}/parts/0/options must NOT have duplicate items (items ## ${dup} are identical)`);
   refused((parts) => delete parts[0].name, `${picked}/parts/0 must have required property 'name'`);
   refused((parts) => (parts[1].lasts = "forever"), `${picked}/parts/1/lasts must be equal to one of the allowed values`);
   refused((parts) => (parts[0].choose = 1), `${picked}/parts/0 must NOT have additional properties`);
