@@ -4,7 +4,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import identitySchema from "../catalogue-identity/release.v1.schema.json" with { type: "json" };
 import { historyErrors, resolve, validateRelease, type Ref, type Release, type RulesVersion } from "../catalogue-identity/identity.ts";
 import combatPatrolSchema from "../combat-patrols/combat-patrol.v1.schema.json" with { type: "json" };
-import { patrolKeywordRules, validatePatrol } from "../combat-patrols/patrol.ts";
+import { patrolKeywordRules, patrolRuleErrors, patrolRules, validatePatrol } from "../combat-patrols/patrol.ts";
 import profilesSchema from "../datasheet-profiles/profiles.v1.schema.json" with { type: "json" };
 import localisationSchema from "../localisation/localisation.v1.schema.json" with { type: "json" };
 import { releaseErrors, type Disposition } from "../localisation/release.ts";
@@ -217,18 +217,29 @@ export function buildCatalogueRelease(
     }
   }
 
+  const patrolRuleKeys = new Set<string>();
   for (const { record, sourceFile } of records.values()) {
     if (record.kind !== "combat-patrol") continue;
     const result = validatePatrol(record.data);
     if (!result.ok) errors.push(...result.errors.map((e) => `${sourceFile}: ${e}`));
-    for (const id of result.ok ? patrolKeywordRules(result.patrol) : []) {
-      const rule = { kind: "weapon-ability", id };
+    const named = result.ok ? patrolRules(result.patrol) : [];
+    for (const rule of named) patrolRuleKeys.add(key(rule));
+    if (result.ok)
+      errors.push(
+        ...patrolRuleErrors(result.patrol, (rule) => {
+          const found = records.get(key(rule));
+          return found && { name: entryByKey.get(key(rule))!.name, ruleType: (found.record.data as { ruleType?: string }).ruleType };
+        }).map((e) => `${sourceFile}: ${e}`),
+      );
+    for (const rule of [...named, ...(result.ok ? patrolKeywordRules(result.patrol) : []).map((id) => ({ kind: "weapon-ability", id }))]) {
       if (!entryByKey.get(key(record))?.references?.some((reference) => key(reference) === key(rule))) errors.push(`${IDENTITY}: ${key(record)} must reference ${key(rule)}`);
     }
     const detachments = entryByKey.get(key(record))?.references?.filter((reference) => reference.kind === "detachment") ?? [];
     if (detachments.length !== 1 || detachments[0]!.id !== record.id) errors.push(`${IDENTITY}: ${key(record)} must reference the same-ID detachment`);
     else if (!records.has(key(detachments[0]!))) errors.push(`${sourceFile}: missing detachment "${record.id}"`);
   }
+
+  for (const { record, sourceFile } of records.values()) if (record.kind === "patrol-rule" && !patrolRuleKeys.has(key(record))) errors.push(`${sourceFile}: no Combat Patrol names this rule`);
 
   const dispositions = [...records.values()].flatMap(({ record, sourceFile }) => {
     if (record.kind !== "mission-pack") return [];

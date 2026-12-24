@@ -2,7 +2,7 @@ import { plain } from "./markdown.ts";
 import type { AbilityData, StratagemParts } from "./summaries.ts";
 
 /** The house style (docs/summary-style.md) covers these kinds of rule summary. */
-const KINDS = new Set(["ability", "weapon-ability"]);
+const KINDS = new Set(["ability", "patrol-rule", "weapon-ability"]);
 const STRATAGEMS = new Set(["stratagem", "core-stratagem"]);
 
 // Phrasings the phrasebook replaces, checked outside names.

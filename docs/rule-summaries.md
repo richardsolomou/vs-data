@@ -15,6 +15,7 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 | `rules-reference` | `core-ability`, `weapon-ability` | `parameterized: true` when the keyword takes values, such as Sustained Hits X. |
 | `rules-reference` | `core-keyword` | None. |
 | `rules-reference` | `faq` | `publication`, `amends`, optional `amendsUnlisted`. |
+| `combat-patrols` | `patrol-rule` | As `ability`, without `wargear` and `offers`: a rule of a [Combat Patrol](combat-patrols.md#rules). |
 | `mission-rules` | `mission-card` | `pack` and `card`. A card that prints no rules text beyond its awards and actions has `text: "none"` and a `reason` in place of `summary` (see [rules without text](#rules-without-text)). |
 | `mission-rules` | `mission-award` | `pack`, `card`, `vp` and optional `max`. |
 | `mission-rules` | `mission-action`, `mission-twist` | `pack`. |

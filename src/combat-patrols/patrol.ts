@@ -12,7 +12,11 @@ export type CombatPatrol = {
   /** The Enhancements a player picks one of. */
   enhancements: { name: string; default?: true }[];
   stratagems: string[];
+  /** The records of the patrol's army and Detachment rules, Enhancements and Stratagems. */
+  rules?: PatrolRuleRef[];
 };
+/** A rule's record: a `patrol-rule` of the patrol's own, or the `ability` that already summarises the same words. */
+export type PatrolRuleRef = { kind: "ability" | "patrol-rule"; id: string };
 export type PatrolUnit = {
   id: string;
   name: string;
@@ -21,6 +25,8 @@ export type PatrolUnit = {
   keywords?: string[];
   factionKeywords?: string[];
   coreAbilities?: CoreAbility[];
+  /** The records of the datasheet's other abilities, in the order it prints them. */
+  abilities?: PatrolRuleRef[];
   /** The patrol's units this one can join as a Leader. */
   leads?: string[];
   transport?: Pick<TransportProfileData, "capacity">;
@@ -83,6 +89,36 @@ function sheetErrors(path: string, unit: PatrolUnit, units: PatrolUnit[]): strin
   for (const id of unit.leads ?? []) if (id === unit.id || !units.some((other) => other.id === id)) errors.push(`${path}/leads names ${id}, which is no other unit of the patrol`);
   const stated = new Set(Object.keys(unit));
   for (const { field } of unit.gaps ?? []) if (stated.has(field)) errors.push(`${path} states ${field} and also a gap for it`);
+  return errors;
+}
+
+/** What the release knows of a rule a patrol names: its identity name and its record's `ruleType`, or undefined without a record. */
+export type RuleLookup = (ref: PatrolRuleRef) => { name: string; ruleType?: string } | undefined;
+
+/** Every rule a patrol names, each once. */
+export const patrolRules = (patrol: CombatPatrol): PatrolRuleRef[] => [
+  ...new Map([...(patrol.rules ?? []), ...patrol.units.flatMap((unit) => unit.abilities ?? [])].map((ref) => [`${ref.kind}:${ref.id}`, ref])).values(),
+];
+
+/** What is wrong with the rules a patrol names, read against the release that holds their records. */
+export function patrolRuleErrors(patrol: CombatPatrol, lookup: RuleLookup): string[] {
+  const errors: string[] = [];
+  const read = (path: string, refs: PatrolRuleRef[] = [], allowed: (ruleType?: string) => boolean) =>
+    refs.flatMap((ref, i) => {
+      const rule = lookup(ref);
+      if (!rule) errors.push(`${path}/${i} names ${ref.kind}:${ref.id}, which has no record`);
+      else if (!allowed(rule.ruleType)) errors.push(`${path}/${i} names ${ref.kind}:${ref.id}, a rule of type ${rule.ruleType}`);
+      return rule ? [rule] : [];
+    });
+  patrol.units.forEach((unit, i) => read(`/units/${i}/abilities`, unit.abilities, (type) => type === "unit-ability"));
+  const rules = read("/rules", patrol.rules, (type) => type !== undefined && type !== "unit-ability");
+  // A Stratagem's or Enhancement's record is found by the name the patrol lists.
+  for (const [type, names] of [["stratagem", patrol.stratagems], ["enhancement", patrol.enhancements.map((enhancement) => enhancement.name)]] as const) {
+    const found = rules.filter((rule) => rule.ruleType === type).map((rule) => rule.name);
+    for (const name of found) if (!names.includes(name)) errors.push(`/rules has the ${type} "${name}", which the patrol does not list`);
+    if (new Set(found).size < found.length) errors.push(`/rules has two records of one ${type}`);
+    if (patrol.rules) for (const name of names) if (!found.includes(name)) errors.push(`/rules has no record of the ${type} "${name}"`);
+  }
   return errors;
 }
 
