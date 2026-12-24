@@ -190,6 +190,7 @@ export type Profiles = {
 export type ProfilesValidation = { ok: true; profiles: Profiles } | { ok: false; errors: string[] };
 
 export const KINDS: ProfileKind[] = ["unit-profile", "weapon-profile", "attachment", "transport-profile"];
+/** The fields a record of each kind states unless a gap names them. */
 const REQUIRED: Record<ProfileKind, string[]> = {
   "unit-profile": ["movement", "toughness", "save", "wounds", "leadership", "objectiveControl"],
   "weapon-profile": ["wargear", "range", "attacks", "skill", "strength", "armourPenetration", "damage"],
@@ -406,12 +407,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
   // A Set visits members added while iterating it, so this adds what carried bundles include at any depth, each once.
   for (const carried of unitWargear.values()) for (const id of carried) for (const included of refsOf(entries.get(key("wargear", id)), "wargear")) carried.add(included);
 
-  // Weapon-ability names, in capitals, that more than one current record has: a keyword spelling one is ambiguous.
-  const abilityNames = Map.groupBy(
-    identity.entries.filter((entry) => entry.kind === "weapon-ability" && !entry.retired && !entry.absent),
-    (entry) => entry.name.toUpperCase(),
-  );
-  const sharedNames = new Set([...abilityNames].filter(([, named]) => named.length > 1).map(([name]) => name));
+  const sharedNames = sharedWeaponAbilityNames(identity.entries);
 
   const unitModels = new Map<string, string[]>();
   for (const entry of identity.entries) {
@@ -429,23 +425,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       else if (!entry.references?.some((r) => r.kind === ref.kind && r.id === ref.id)) errors.push(`${at} names ${key(ref.kind, ref.id)} but its identity entry does not reference it`);
       if (ref.kind === "wargear" && !unitWargear.get(data.unit)?.has(ref.id)) errors.push(`${at} names wargear:${ref.id}, which unit:${data.unit} neither carries nor offers`);
     }
-    const gapped = new Set((profile.data.gaps ?? []).map((gap) => gap.field));
-    for (const field of gapped) {
-      if (field === "unit" || field === "gaps" || !Object.hasOwn(schema.$defs[kind].properties, field)) {
-        errors.push(`${at} has a gap for unknown field ${field}`);
-      } else if (kind !== "attachment" && data[field] !== undefined) {
-        errors.push(`${at} states ${field} and also a gap for it`);
-      }
-    }
-    for (const { field, entry, printed, reason } of profile.data.gaps ?? []) {
-      if (printed !== undefined && reason !== "unrepresentable") errors.push(`${at} has a printed value on a ${reason} gap, which only an unrepresentable gap records`);
-      if (entry === undefined) continue;
-      if (kind !== "attachment" || field !== "conditional") errors.push(`${at} has a ${field} gap for an entry, which only a conditional gap names`);
-      else if (entry >= (data.conditional?.length ?? 0)) errors.push(`${at} has a conditional gap for entry ${entry}, which it does not have`);
-    }
-    for (const field of REQUIRED[kind]) {
-      if (data[field] === undefined && !gapped.has(field)) errors.push(`${at} has no ${field} and no gap for it`);
-    }
+    errors.push(...statedErrors(at, kind, data));
     for (const model of [...(data.models ?? []), ...((data as TransportProfileData).capacity?.whenEquipped ?? []).flatMap(({ model }) => model ?? [])]) {
       if (!refsOf(entries.get(key("model", model)), "unit").includes(data.unit)) errors.push(`${at} names model:${model}, which belongs to another unit`);
     }
@@ -465,16 +445,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       if (when?.withUnit !== undefined && when.withUnit === when.withoutUnit) errors.push(`${at} conditional ${index} needs and excludes unit:${when.withUnit}`);
       for (const id of when?.withWargear ?? []) if (when?.withoutWargear?.includes(id)) errors.push(`${at} conditional ${index} needs and excludes wargear:${id}`);
     }
-    const saves = [(data as UnitProfileData).invulnerableSave ?? []].flat();
-    for (const against of ["ranged", "melee"]) {
-      if (saves.length > 1 && saves.filter((s) => s.against === against).length > 1) errors.push(`${at} has more than one invulnerable save against ${against} attacks`);
-    }
-    for (const { summary } of saves) {
-      if (summary === undefined) continue;
-      const parsed = parseSummary(summary);
-      if (!parsed.ok) errors.push(`${at} invulnerable save summary ${parsed.error}`);
-      else if (summaryLinks(parsed.blocks).length > 0) errors.push(`${at} invulnerable save summary has a link`);
-    }
+    errors.push(...invulnerableSaveErrors(at, data as UnitProfileData));
   }
 
   const byKind = Map.groupBy([...byKey].sort(([a], [b]) => (a < b ? -1 : 1)), ([at]) => at.slice(0, at.indexOf(":")) as ProfileKind);
@@ -509,10 +480,63 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
 }
 
 /**
+ * What is wrong with what a line of `kind` states and leaves out: a gap for a field the kind lacks or the line states, a
+ * gap's `printed` or `entry` where it has no place, and a characteristic neither stated nor a gap. `except` lists the
+ * fields the line's own place in a record stands for, such as a Combat Patrol weapon's `wargear`.
+ */
+export function statedErrors(at: string, kind: ProfileKind, line: { gaps?: Gap[] }, except: string[] = []): string[] {
+  const errors: string[] = [];
+  const data = line as any;
+  const gapped = new Set((data.gaps ?? []).map((gap: Gap) => gap.field));
+  for (const field of gapped as Set<string>) {
+    if (field === "unit" || field === "gaps" || except.includes(field) || !Object.hasOwn(schema.$defs[kind].properties, field)) {
+      errors.push(`${at} has a gap for unknown field ${field}`);
+    } else if (kind !== "attachment" && data[field] !== undefined) {
+      errors.push(`${at} states ${field} and also a gap for it`);
+    }
+  }
+  for (const { field, entry, printed, reason } of (data.gaps ?? []) as Gap[]) {
+    if (printed !== undefined && reason !== "unrepresentable") errors.push(`${at} has a printed value on a ${reason} gap, which only an unrepresentable gap records`);
+    if (entry === undefined) continue;
+    if (kind !== "attachment" || field !== "conditional") errors.push(`${at} has a ${field} gap for an entry, which only a conditional gap names`);
+    else if (entry >= (data.conditional?.length ?? 0)) errors.push(`${at} has a conditional gap for entry ${entry}, which it does not have`);
+  }
+  for (const field of REQUIRED[kind]) {
+    if (!except.includes(field) && data[field] === undefined && !gapped.has(field)) errors.push(`${at} has no ${field} and no gap for it`);
+  }
+  return errors;
+}
+
+/** A list of saves names each kind of attack once, and a save's summary is summary text without links. */
+export function invulnerableSaveErrors(at: string, data: Pick<UnitProfileData, "invulnerableSave">): string[] {
+  const errors: string[] = [];
+  const saves = [data.invulnerableSave ?? []].flat();
+  for (const against of ["ranged", "melee"]) {
+    if (saves.length > 1 && saves.filter((s) => s.against === against).length > 1) errors.push(`${at} has more than one invulnerable save against ${against} attacks`);
+  }
+  for (const { summary } of saves) {
+    if (summary === undefined) continue;
+    const parsed = parseSummary(summary);
+    if (!parsed.ok) errors.push(`${at} invulnerable save summary ${parsed.error}`);
+    else if (summaryLinks(parsed.blocks).length > 0) errors.push(`${at} invulnerable save summary has a link`);
+  }
+  return errors;
+}
+
+/** The weapon-ability names, in capitals, that more than one current record has: a keyword spelling one is ambiguous. */
+export function sharedWeaponAbilityNames(entries: Entry[]): Set<string> {
+  const named = Map.groupBy(
+    entries.filter((entry) => entry.kind === "weapon-ability" && !entry.retired && !entry.absent),
+    (entry) => entry.name.toUpperCase(),
+  );
+  return new Set([...named].filter(([, records]) => records.length > 1).map(([name]) => name));
+}
+
+/**
  * Each `keywordRules` key is one of the profile's keywords and names a weapon-ability record that keyword spells, by its
  * name or its name and a parameter, and every keyword spelling a name several weapon-ability records share has one.
  */
-function keywordRuleErrors(at: string, data: WeaponProfileData, entries: Map<string, Entry>, sharedNames: Set<string>): string[] {
+export function keywordRuleErrors(at: string, data: Pick<WeaponProfileData, "keywords" | "keywordRules">, entries: Map<string, Entry>, sharedNames: Set<string>): string[] {
   const errors: string[] = [];
   const keywords = data.keywords ?? [];
   for (const [keyword, id] of Object.entries(data.keywordRules ?? {})) {

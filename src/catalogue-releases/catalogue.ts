@@ -4,7 +4,8 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import identitySchema from "../catalogue-identity/release.v1.schema.json" with { type: "json" };
 import { historyErrors, resolve, validateRelease, type Ref, type Release, type RulesVersion } from "../catalogue-identity/identity.ts";
 import combatPatrolSchema from "../combat-patrols/combat-patrol.v1.schema.json" with { type: "json" };
-import { validatePatrol } from "../combat-patrols/patrol.ts";
+import { patrolWeaponLines, validatePatrol } from "../combat-patrols/patrol.ts";
+import { keywordRuleErrors, sharedWeaponAbilityNames } from "../datasheet-profiles/profiles.ts";
 import profilesSchema from "../datasheet-profiles/profiles.v1.schema.json" with { type: "json" };
 import localisationSchema from "../localisation/localisation.v1.schema.json" with { type: "json" };
 import { releaseErrors, type Disposition } from "../localisation/release.ts";
@@ -217,10 +218,26 @@ export function buildCatalogueRelease(
     }
   }
 
+  const sharedNames = sharedWeaponAbilityNames(identity.entries);
   for (const { record, sourceFile } of records.values()) {
     if (record.kind !== "combat-patrol") continue;
     const result = validatePatrol(record.data);
     if (!result.ok) errors.push(...result.errors.map((e) => `${sourceFile}: ${e}`));
+    for (const { path, profile } of result.ok ? patrolWeaponLines(result.patrol) : []) {
+      errors.push(...keywordRuleErrors(`${sourceFile}: ${path}`, profile, entryByKey, sharedNames));
+      for (const id of Object.values(profile.keywordRules ?? {})) {
+        const rule = { kind: "weapon-ability", id };
+        if (!entryByKey.get(key(record))?.references?.some((reference) => key(reference) === key(rule))) errors.push(`${IDENTITY}: ${key(record)} must reference ${key(rule)}`);
+      }
+    }
+    // A saved list keeps an Enhancement's ID, so the identity history has to hold it even while it has no summary.
+    for (const { id, name } of result.ok ? result.patrol.enhancements : []) {
+      if (id === undefined) continue;
+      const rule = { kind: "patrol-rule", id };
+      const known = entryByKey.get(key(rule));
+      if (!known || known.retired || known.name !== name) errors.push(`${sourceFile}: Enhancement "${name}" has the ID ${id}, which no current patrol-rule entry of that name has`);
+      else if (!entryByKey.get(key(record))?.references?.some((reference) => key(reference) === key(rule))) errors.push(`${IDENTITY}: ${key(record)} must reference ${key(rule)}`);
+    }
     const detachments = entryByKey.get(key(record))?.references?.filter((reference) => reference.kind === "detachment") ?? [];
     if (detachments.length !== 1 || detachments[0]!.id !== record.id) errors.push(`${IDENTITY}: ${key(record)} must reference the same-ID detachment`);
     else if (!records.has(key(detachments[0]!))) errors.push(`${sourceFile}: missing detachment "${record.id}"`);
