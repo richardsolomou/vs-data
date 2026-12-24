@@ -906,6 +906,48 @@
             "$ref": "#/$defs/statuses"
           }
         },
+        "extraAttacks": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/extra-attacks"
+          }
+        },
+        "enemyChanges": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/enemy-changes"
+          }
+        },
+        "targeting": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/targeting"
+          }
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -2144,6 +2186,102 @@
                   "charge"
                 ]
               }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "to",
+            "must"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fall-back"
+            },
+            "to": {
+              "const": "enemy"
+            },
+            "must": {
+              "enum": [
+                "desperate-escape",
+                "remain-stationary"
+              ]
+            },
+            "engaged": {
+              "const": true
+            },
+            "withinInches": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "recipientKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "excludedKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "unlessTest": {
+              "const": "leadership"
+            },
+            "asBattleShocked": {
+              "const": true
+            },
+            "battleShockedModifier": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "conditional": {
+              "const": true
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "engaged"
+              ]
+            },
+            {
+              "required": [
+                "withinInches"
+              ]
+            }
+          ],
+          "if": {
+            "required": [
+              "must"
+            ],
+            "properties": {
+              "must": {
+                "const": "desperate-escape"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "unlessTest"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "asBattleShocked"
+                  ]
+                },
+                {
+                  "required": [
+                    "battleShockedModifier"
+                  ]
+                }
+              ]
             }
           }
         }
@@ -3411,18 +3549,31 @@
             "to": {
               "enum": [
                 "triggering",
-                "around-destroyed"
+                "around-destroyed",
+                "each-enemy-within",
+                "around-target",
+                "attacker"
               ]
             },
             "withinInches": {
               "type": "integer",
               "minimum": 1
+            },
+            "enemyOnly": {
+              "const": true
             }
           },
           "if": {
             "required": [
               "to"
-            ]
+            ],
+            "properties": {
+              "to": {
+                "not": {
+                  "const": "around-target"
+                }
+              }
+            }
           },
           "then": {
             "properties": {
@@ -3439,19 +3590,18 @@
                 ],
                 "properties": {
                   "to": {
-                    "const": "around-destroyed"
+                    "enum": [
+                      "around-destroyed",
+                      "each-enemy-within",
+                      "around-target"
+                    ]
                   }
                 }
               },
               "then": {
                 "required": [
                   "withinInches"
-                ],
-                "not": {
-                  "required": [
-                    "perModel"
-                  ]
-                }
+                ]
               },
               "else": {
                 "not": {
@@ -3460,15 +3610,51 @@
                   ]
                 }
               }
+            },
+            {
+              "if": {
+                "required": [
+                  "to"
+                ],
+                "properties": {
+                  "to": {
+                    "enum": [
+                      "around-destroyed",
+                      "around-target"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "perModel"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "enemyOnly"
+                ]
+              },
+              "then": {
+                "required": [
+                  "to"
+                ],
+                "properties": {
+                  "to": {
+                    "const": "around-target"
+                  }
+                }
+              }
             }
           ]
         },
         "deadlyDemise": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "results"
-          ],
           "properties": {
             "results": {
               "type": "array",
@@ -3479,8 +3665,25 @@
                 "minimum": 1,
                 "maximum": 6
               }
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 5
             }
-          }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "results"
+              ]
+            },
+            {
+              "required": [
+                "min"
+              ]
+            }
+          ]
         },
         "damageReroll": {
           "enum": [
@@ -3674,6 +3877,33 @@
               "weapon",
               "excludedWeapons"
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "mortalWounds"
+            ],
+            "properties": {
+              "mortalWounds": {
+                "type": "object",
+                "required": [
+                  "to"
+                ],
+                "properties": {
+                  "to": {
+                    "const": "attacker"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "role": {
+                "const": "defender"
+              }
+            }
           }
         }
       ]
@@ -4210,6 +4440,48 @@
           },
           "else": {
             "$ref": "#/$defs/statuses"
+          }
+        },
+        "extraAttacks": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/extra-attacks"
+          }
+        },
+        "enemyChanges": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/enemy-changes"
+          }
+        },
+        "targeting": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/targeting"
           }
         },
         "detail": {
@@ -6289,6 +6561,777 @@
         },
         "conditional": {
           "const": true
+        }
+      }
+    },
+    "extra-attacks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/extra-attack"
+      }
+    },
+    "extra-attack": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "attack",
+            "to",
+            "when"
+          ],
+          "properties": {
+            "kind": {
+              "const": "after-destroyed"
+            },
+            "attack": {
+              "enum": [
+                "fight",
+                "shoot"
+              ]
+            },
+            "to": {
+              "enum": [
+                "unit",
+                "bearer",
+                "led-unit",
+                "friendly"
+              ]
+            },
+            "when": {
+              "enum": [
+                "after-attacker",
+                "with-unit"
+              ]
+            },
+            "destroyedBy": {
+              "enum": [
+                "melee",
+                "ranged"
+              ]
+            },
+            "phase": {
+              "enum": [
+                "command",
+                "movement",
+                "shooting",
+                "charge",
+                "fight"
+              ]
+            },
+            "roll": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 6
+                }
+              }
+            },
+            "withinInches": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "select": {
+              "const": "one"
+            },
+            "recipientKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "modelKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "optional": {
+              "const": true
+            },
+            "conditional": {
+              "const": true
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "to"
+                ],
+                "properties": {
+                  "to": {
+                    "const": "friendly"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "withinInches"
+                ]
+              },
+              "else": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "withinInches"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "select"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "recipientKeywords"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "attack"
+                ],
+                "properties": {
+                  "attack": {
+                    "const": "shoot"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "when": {
+                    "const": "after-attacker"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "attack",
+            "to",
+            "after"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reaction"
+            },
+            "attack": {
+              "enum": [
+                "fight",
+                "shoot"
+              ]
+            },
+            "to": {
+              "enum": [
+                "unit",
+                "bearer"
+              ]
+            },
+            "after": {
+              "enum": [
+                "enemy-attacked",
+                "enemy-set-up"
+              ]
+            },
+            "attacked": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to"
+              ],
+              "properties": {
+                "to": {
+                  "enum": [
+                    "unit",
+                    "friendly"
+                  ]
+                },
+                "withinInches": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "recipientKeywords": {
+                  "$ref": "#/$defs/selectors"
+                },
+                "destroyed": {
+                  "const": true
+                }
+              },
+              "if": {
+                "required": [
+                  "to"
+                ],
+                "properties": {
+                  "to": {
+                    "const": "friendly"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "withinInches"
+                ]
+              },
+              "else": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "withinInches"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "recipientKeywords"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "enemyWithinInches": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "enemyKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "phase": {
+              "enum": [
+                "command",
+                "movement",
+                "shooting",
+                "charge",
+                "fight"
+              ]
+            },
+            "turn": {
+              "enum": [
+                "own",
+                "opponent",
+                "any"
+              ]
+            },
+            "onlyTriggering": {
+              "const": true
+            },
+            "limit": {
+              "enum": [
+                "phase",
+                "turn",
+                "battle-round",
+                "battle"
+              ]
+            },
+            "armyLimit": {
+              "const": true
+            },
+            "conditional": {
+              "const": true
+            }
+          },
+          "dependentRequired": {
+            "armyLimit": [
+              "limit"
+            ]
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "after"
+                ],
+                "properties": {
+                  "after": {
+                    "const": "enemy-attacked"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "attacked"
+                ],
+                "not": {
+                  "required": [
+                    "enemyWithinInches"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "enemyWithinInches"
+                ],
+                "not": {
+                  "required": [
+                    "attacked"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "enemy-changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/enemy-change"
+      }
+    },
+    "enemy-change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "units",
+        "changes"
+      ],
+      "properties": {
+        "units": {
+          "enum": [
+            "within",
+            "engaged",
+            "hit",
+            "selected"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "visible": {
+          "const": true
+        },
+        "select": {
+          "const": "one"
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase",
+            "turn"
+          ],
+          "properties": {
+            "phase": {
+              "enum": [
+                "command",
+                "movement",
+                "shooting",
+                "charge",
+                "fight"
+              ]
+            },
+            "turn": {
+              "enum": [
+                "own",
+                "opponent",
+                "any"
+              ]
+            }
+          }
+        },
+        "after": {
+          "enum": [
+            "shooting",
+            "fighting"
+          ]
+        },
+        "weapon": {
+          "$ref": "#/$defs/text"
+        },
+        "roll": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6
+            }
+          }
+        },
+        "lasts": {
+          "enum": [
+            "turn",
+            "next-own-turn",
+            "next-own-movement-phase",
+            "next-own-shooting-phase",
+            "next-opponent-turn-end"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/keyword"
+        },
+        "changes": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "move": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "advance": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "charge": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "leadership": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "tests": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "objectiveControl": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            },
+            "objectiveControlDivisor": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "objectiveControlMin": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "detectionRange": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "objectiveControl",
+              "objectiveControlDivisor"
+            ]
+          },
+          "dependentRequired": {
+            "objectiveControlMin": [
+              "objectiveControl"
+            ]
+          }
+        },
+        "conditional": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "units": {
+                "enum": [
+                  "within",
+                  "selected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "withinInches"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "visible"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "units": {
+                "enum": [
+                  "within",
+                  "engaged"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "when"
+                  ]
+                },
+                {
+                  "required": [
+                    "roll"
+                  ]
+                },
+                {
+                  "required": [
+                    "lasts"
+                  ]
+                },
+                {
+                  "required": [
+                    "state"
+                  ]
+                },
+                {
+                  "required": [
+                    "visible"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "changes": {
+                "type": "object",
+                "properties": {
+                  "tests": false
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "move"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "leadership"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "objectiveControl"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "objectiveControlDivisor"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "detectionRange"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "lasts"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "units": {
+                "const": "hit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "after"
+            ],
+            "not": {
+              "required": [
+                "when"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "after"
+                  ]
+                },
+                {
+                  "required": [
+                    "weapon"
+                  ]
+                },
+                {
+                  "required": [
+                    "select"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "units": {
+                "const": "selected"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "when"
+            ]
+          }
+        }
+      ]
+    },
+    "targeting": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/targeting-limit"
+      }
+    },
+    "targeting-limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "to"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "onlyWithinInches"
+          ]
+        },
+        {
+          "required": [
+            "detectionRange"
+          ]
+        }
+      ],
+      "properties": {
+        "to": {
+          "enum": [
+            "unit",
+            "led-unit",
+            "friendly"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "onlyWithinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attacks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ranged",
+              "melee"
+            ]
+          }
+        },
+        "detectionRange": {
+          "type": "integer",
+          "not": {
+            "const": 0
+          }
+        },
+        "conditional": {
+          "const": true
+        }
+      },
+      "dependentRequired": {
+        "onlyWithinInches": [
+          "attacks"
+        ],
+        "attacks": [
+          "onlyWithinInches"
+        ]
+      },
+      "if": {
+        "required": [
+          "to"
+        ],
+        "properties": {
+          "to": {
+            "const": "friendly"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "withinInches"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "withinInches"
+              ]
+            },
+            {
+              "required": [
+                "recipientKeywords"
+              ]
+            }
+          ]
         }
       }
     },

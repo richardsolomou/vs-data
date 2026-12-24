@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import identitySchema from "../catalogue-identity/release.v1.schema.json" with { type: "json" };
 import { historyErrors, resolve, validateRelease, type Ref, type Release, type RulesVersion } from "../catalogue-identity/identity.ts";
+import combatPatrolSchema from "../combat-patrols/combat-patrol.v1.schema.json" with { type: "json" };
+import { validatePatrol } from "../combat-patrols/patrol.ts";
 import profilesSchema from "../datasheet-profiles/profiles.v1.schema.json" with { type: "json" };
 import localisationSchema from "../localisation/localisation.v1.schema.json" with { type: "json" };
 import { releaseErrors, type Disposition } from "../localisation/release.ts";
@@ -75,6 +77,7 @@ const SCHEMAS = new Map<string, object>([
   ["schema/catalogue-releases/definitions.v1.schema.json", definitionsSchema],
   ["schema/catalogue-releases/manifest.v1.schema.json", manifestSchema],
   ["schema/catalogue-releases/record.v1.schema.json", recordSchema],
+  ["schema/combat-patrols/combat-patrol.v1.schema.json", combatPatrolSchema],
   ["schema/datasheet-profiles/profiles.v1.schema.json", profilesSchema],
   ["schema/localisation/localisation.v1.schema.json", localisationSchema],
   ["schema/mission-packs/mission-pack.v1.schema.json", missionPackSchema],
@@ -212,6 +215,15 @@ export function buildCatalogueRelease(
     for (const id of layouts) {
       if (!Object.hasOwn(record.data.layouts, id)) errors.push(`${sourceFile}: /layouts/${id} is missing objective setup`);
     }
+  }
+
+  for (const { record, sourceFile } of records.values()) {
+    if (record.kind !== "combat-patrol") continue;
+    const result = validatePatrol(record.data);
+    if (!result.ok) errors.push(...result.errors.map((e) => `${sourceFile}: ${e}`));
+    const detachments = entryByKey.get(key(record))?.references?.filter((reference) => reference.kind === "detachment") ?? [];
+    if (detachments.length !== 1 || detachments[0]!.id !== record.id) errors.push(`${IDENTITY}: ${key(record)} must reference the same-ID detachment`);
+    else if (!records.has(key(detachments[0]!))) errors.push(`${sourceFile}: missing detachment "${record.id}"`);
   }
 
   const dispositions = [...records.values()].flatMap(({ record, sourceFile }) => {

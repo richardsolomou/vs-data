@@ -1,0 +1,179 @@
+// The effect blocks for attacks out of sequence, changes to enemy units and targeting limits, and what the movement and
+// combat blocks say of enemy units that Fall Back and of mortal wounds outside attacks: what each takes and refuses.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import schema from "../src/rule-summaries/facts.v1.schema.json" with { type: "json" };
+
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+ajv.addSchema(schema);
+const checker = (shape: string) => ajv.compile({ $ref: `${schema.$id}#/$defs/${shape}` });
+const ability = checker("ability-fields");
+const stratagem = checker("stratagem");
+const enhancement = checker("enhancement-fields");
+const takes = (block: string, entry: object) => assert.ok(ability({ [block]: [entry] }), `${JSON.stringify(entry)} ${ajv.errorsText(ability.errors)}`);
+const refuses = (block: string, entry: object) => assert.ok(!ability({ [block]: [entry] }), JSON.stringify(entry));
+
+const STAYS = { kind: "after-destroyed", attack: "fight", to: "unit", when: "after-attacker" };
+test("a destroyed model can stay to attack, on a roll, in one phase or near the rule's model", () => {
+  takes("extraAttacks", { ...STAYS, destroyedBy: "melee", roll: { min: 4 } });
+  takes("extraAttacks", { ...STAYS, when: "with-unit", phase: "fight", roll: { min: 2 }, optional: true });
+  takes("extraAttacks", { ...STAYS, to: "friendly", withinInches: 6, select: "one", recipientKeywords: ["GROT"] });
+  takes("extraAttacks", { ...STAYS, attack: "shoot", modelKeywords: ["GROT GUNNER"], conditional: true });
+});
+test("a destroyed model that stays says when it attacks, and only friendly units have a range", () => {
+  refuses("extraAttacks", { kind: "after-destroyed", attack: "fight", to: "unit" });
+  refuses("extraAttacks", { ...STAYS, to: "friendly" });
+  refuses("extraAttacks", { ...STAYS, withinInches: 6 });
+  refuses("extraAttacks", { ...STAYS, attack: "shoot", when: "with-unit" });
+  refuses("extraAttacks", { ...STAYS, roll: { min: 1 } });
+});
+
+const ANSWERS = { kind: "reaction", attack: "shoot", to: "unit", after: "enemy-attacked", attacked: { to: "friendly", withinInches: 6 }, onlyTriggering: true };
+test("a unit can shoot at an enemy that attacked a friendly unit, or one set up near it", () => {
+  takes("extraAttacks", { ...ANSWERS, turn: "opponent", phase: "shooting", limit: "turn", armyLimit: true });
+  takes("extraAttacks", { ...ANSWERS, attacked: { to: "friendly", withinInches: 6, destroyed: true }, enemyKeywords: ["FLY"] });
+  takes("extraAttacks", { ...ANSWERS, attack: "fight", attacked: { to: "unit" } });
+  takes("extraAttacks", { kind: "reaction", attack: "shoot", to: "unit", after: "enemy-set-up", enemyWithinInches: 18, onlyTriggering: true });
+});
+test("a reaction gives what its event needs, and an army limit needs a limit", () => {
+  refuses("extraAttacks", { ...ANSWERS, attacked: undefined });
+  refuses("extraAttacks", { ...ANSWERS, attacked: { to: "friendly" } });
+  refuses("extraAttacks", { ...ANSWERS, attacked: { to: "unit", withinInches: 6 } });
+  refuses("extraAttacks", { ...ANSWERS, after: "enemy-set-up" });
+  refuses("extraAttacks", { ...ANSWERS, enemyWithinInches: 8 });
+  refuses("extraAttacks", { ...ANSWERS, armyLimit: true });
+});
+
+test("a rule can change enemy units near it, hit by it or picked by it", () => {
+  takes("enemyChanges", { units: "within", withinInches: 6, changes: { leadership: 1 }, excludedKeywords: ["VEHICLE"] });
+  takes("enemyChanges", { units: "engaged", changes: { objectiveControlDivisor: 2 } });
+  takes("enemyChanges", { units: "hit", after: "shooting", select: "one", weapon: "Synthetic cannon", roll: { min: 4 }, lasts: "next-own-turn", state: "PINNED", changes: { move: -2, charge: -2 } });
+  takes("enemyChanges", { units: "selected", withinInches: 18, visible: true, when: { phase: "movement", turn: "own" }, lasts: "turn", changes: { detectionRange: 3 } });
+});
+test("a change to enemy units has a trigger and an end only where it outlasts its range", () => {
+  refuses("enemyChanges", { units: "within", changes: { leadership: 1 } });
+  refuses("enemyChanges", { units: "within", withinInches: 6, lasts: "turn", changes: { leadership: 1 } });
+  refuses("enemyChanges", { units: "engaged", withinInches: 6, changes: { leadership: 1 } });
+  refuses("enemyChanges", { units: "hit", after: "shooting", changes: { move: -2 } });
+  refuses("enemyChanges", { units: "hit", lasts: "turn", changes: { move: -2 } });
+  refuses("enemyChanges", { units: "selected", withinInches: 18, lasts: "turn", changes: { move: -2 } });
+  refuses("enemyChanges", { units: "engaged", changes: {} });
+  // For units in range, other blocks hold a change to their tests alone, or to their Advance or Charge rolls alone.
+  refuses("enemyChanges", { units: "within", withinInches: 6, changes: { move: -2, tests: -1 } });
+  refuses("enemyChanges", { units: "engaged", changes: { advance: -2, charge: -2 } });
+  takes("enemyChanges", { units: "engaged", changes: { move: -2, charge: -2 } });
+  refuses("enemyChanges", { units: "engaged", changes: { objectiveControl: -1, objectiveControlDivisor: 2 } });
+  refuses("enemyChanges", { units: "engaged", changes: { objectiveControlMin: 1 } });
+});
+
+test("a unit can only be targeted from close by, or is harder to detect", () => {
+  takes("targeting", { to: "unit", onlyWithinInches: 18, attacks: ["ranged"] });
+  takes("targeting", { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], onlyWithinInches: 18, attacks: ["ranged"] });
+  takes("targeting", { to: "led-unit", detectionRange: -3 });
+  refuses("targeting", { to: "unit" });
+  refuses("targeting", { to: "unit", onlyWithinInches: 18 });
+  refuses("targeting", { to: "unit", withinInches: 6, detectionRange: -3 });
+  refuses("targeting", { to: "friendly", detectionRange: -3 });
+});
+
+const ESCAPES = { kind: "fall-back", to: "enemy", must: "desperate-escape", engaged: true };
+test("enemy units that Fall Back can be made to escape or to stay", () => {
+  takes("movement", { ...ESCAPES, excludedKeywords: ["VEHICLE"], asBattleShocked: true, battleShockedModifier: -1 });
+  takes("movement", { kind: "fall-back", to: "enemy", must: "remain-stationary", unlessTest: "leadership", withinInches: 6 });
+  refuses("movement", { ...ESCAPES, withinInches: 6 });
+  refuses("movement", { ...ESCAPES, engaged: undefined });
+  refuses("movement", { ...ESCAPES, to: "unit" });
+  refuses("movement", { ...ESCAPES, unlessTest: "leadership" });
+  refuses("movement", { ...ESCAPES, must: "remain-stationary", battleShockedModifier: -1 });
+});
+
+const mortals = checker("effect");
+const wounds = (mortalWounds: { to: string; [field: string]: unknown }, role = mortalWounds.to === "attacker" ? "defender" : "attacker") => mortals({ role, attacks: ["ranged"], mortalWounds: { rolls: 1, outcomes: [{ min: 5, max: 6, damage: { dice: 1, sides: 3, bonus: 0 } }], ...mortalWounds } });
+test("mortal wounds can go to units near the rule's unit or its target, or its destroyer", () => {
+  for (const given of [
+    { timing: "outside-attacks", to: "each-enemy-within", withinInches: 6 },
+    { timing: "after", to: "around-target", withinInches: 3, enemyOnly: true },
+    { timing: "outside-attacks", to: "attacker" },
+  ])
+    assert.ok(wounds(given), `${JSON.stringify(given)} ${ajv.errorsText(mortals.errors)}`);
+});
+test("only mortal wounds around units have a range, and only those around the target come with the attacks", () => {
+  for (const given of [
+    { timing: "outside-attacks", to: "each-enemy-within" },
+    { timing: "after", to: "around-target" },
+    { timing: "outside-attacks", to: "attacker", withinInches: 6 },
+    { timing: "after", to: "attacker" },
+    { timing: "outside-attacks", to: "attacker", enemyOnly: true },
+  ])
+    assert.ok(!wounds(given), JSON.stringify(given));
+  // The unit that destroyed the model attacked it, so the effect is a defender's.
+  assert.ok(!wounds({ timing: "outside-attacks", to: "attacker" }, "attacker"));
+});
+
+test("a Stratagem carries none of the new blocks, and any other rule can hold one back as unresolved", () => {
+  for (const block of ["extraAttacks", "enemyChanges", "targeting"]) {
+    for (const shape of [ability, enhancement]) {
+      assert.ok(shape({ [block]: { unresolved: "Not read." } }), block);
+      assert.ok(!shape({ [block]: { unresolved: "" } }), block);
+      assert.ok(!shape({ [block]: [{}] }), block);
+      assert.ok(shape({ [block]: [FULL.find(([name]) => name === block)![1]] }), block);
+    }
+    assert.ok(!stratagem({ [block]: { unresolved: "Not read." } }), block);
+  }
+});
+
+/** Copies of `value`, each spoiled in one place: a flag that is false, a number that is 0, an empty list or name, or a field no form has. */
+function* spoiled(value: unknown): Generator<unknown> {
+  if (value === true) yield false;
+  else if (typeof value === "number") yield 0;
+  else if (typeof value === "string") yield "";
+  else if (Array.isArray(value)) {
+    yield [];
+    for (const [i, item] of value.entries()) for (const bad of spoiled(item)) yield value.with(i, bad);
+  } else if (value && typeof value === "object") {
+    yield { ...value, unknown: true };
+    for (const [field, held] of Object.entries(value)) for (const bad of spoiled(held)) yield { ...value, [field]: bad };
+  }
+}
+// An entry of each form with every field it can hold at once.
+const FULL: [string, object][] = [
+  ["extraAttacks", { ...STAYS, to: "friendly", withinInches: 6, select: "one", recipientKeywords: ["GROT"], modelKeywords: ["GROT GUNNER"], destroyedBy: "ranged", phase: "shooting", roll: { min: 6 }, optional: true, conditional: true }],
+  ["extraAttacks", { ...ANSWERS, attacked: { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], destroyed: true }, enemyKeywords: ["FLY"], phase: "fight", turn: "any", limit: "battle-round", armyLimit: true, conditional: true }],
+  ["extraAttacks", { kind: "reaction", attack: "shoot", to: "bearer", after: "enemy-set-up", enemyWithinInches: 18 }],
+  ["enemyChanges", { units: "hit", after: "fighting", select: "one", weapon: "Synthetic cannon", recipientKeywords: ["GROT"], excludedKeywords: ["FLY"], roll: { min: 6 }, lasts: "next-opponent-turn-end", state: "PINNED", changes: { move: -2, advance: -2, charge: -2, leadership: 1, tests: -1, objectiveControl: -1, detectionRange: 3 }, conditional: true }],
+  ["enemyChanges", { units: "selected", withinInches: 18, visible: true, when: { phase: "command", turn: "opponent" }, lasts: "next-own-movement-phase", changes: { objectiveControlDivisor: 2 } }],
+  ["targeting", { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], onlyWithinInches: 18, attacks: ["ranged", "melee"], detectionRange: -3, conditional: true }],
+  ["movement", { ...ESCAPES, recipientKeywords: ["GROT"], excludedKeywords: ["FLY"], asBattleShocked: true, battleShockedModifier: -1, conditional: true }],
+  ["movement", { kind: "fall-back", to: "enemy", must: "remain-stationary", unlessTest: "leadership", withinInches: 6 }],
+];
+test("every field of a form is checked: no unknown field, false flag, zero, or empty list or name", () => {
+  for (const [block, entry] of FULL) {
+    takes(block, entry);
+    for (const bad of spoiled(entry)) refuses(block, bad as object);
+    assert.ok(!ability({ [block]: [] }), block);
+  }
+  const demise = (deadlyDemise: object) => mortals({ role: "attacker", attacks: ["ranged"], deadlyDemise });
+  assert.ok(demise({ min: 5 }));
+  for (const bad of [{ min: 1 }, { min: 6 }, {}, { min: 5, results: [6] }, { min: 5, unknown: true }]) assert.ok(!demise(bad), JSON.stringify(bad));
+  for (const more of [{ enemyOnly: false }, { withinInches: 0 }, { perModel: true }]) assert.ok(!wounds({ timing: "after", to: "around-target", withinInches: 3, ...more }), JSON.stringify(more));
+  assert.ok(!wounds({ timing: "outside-attacks", to: "each-enemy-within", withinInches: 3, enemyOnly: true }));
+});
+
+test("an entry says what it is about, whose it is and what it does", () => {
+  for (const [block, entry] of FULL) for (const field of ["kind", "to", "units", "changes", "attack", "must", "attacks"]) if (field in entry) refuses(block, { ...entry, [field]: undefined });
+  refuses("enemyChanges", { units: "selected", withinInches: 6, select: "one", when: { phase: "shooting", turn: "own" }, lasts: "turn", changes: { move: -1 } });
+  refuses("enemyChanges", { units: "selected", withinInches: 6, when: { phase: "shooting" }, lasts: "turn", changes: { move: -1 } });
+  refuses("enemyChanges", { units: "hit", after: "shooting", when: { phase: "shooting", turn: "own" }, lasts: "turn", changes: { move: -1 } });
+});
+
+test("each listed phase, turn, limit and duration is taken", () => {
+  for (const phase of ["command", "movement", "shooting", "charge", "fight"]) for (const turn of ["own", "opponent", "any"]) {
+    takes("extraAttacks", { ...ANSWERS, phase, turn });
+    takes("extraAttacks", { ...STAYS, phase });
+    takes("enemyChanges", { units: "selected", withinInches: 6, when: { phase, turn }, lasts: "turn", changes: { move: -1 } });
+  }
+  for (const limit of ["phase", "turn", "battle-round", "battle"]) takes("extraAttacks", { ...ANSWERS, limit });
+  for (const lasts of ["turn", "next-own-turn", "next-own-movement-phase", "next-own-shooting-phase", "next-opponent-turn-end"]) takes("enemyChanges", { units: "hit", after: "shooting", lasts, changes: { move: -1 } });
+  for (const to of ["bearer", "led-unit"]) takes("extraAttacks", { ...STAYS, to });
+});

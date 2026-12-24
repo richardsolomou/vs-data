@@ -162,7 +162,7 @@ function carriedWargear(value: unknown): string[] {
   return [...own, ...Object.entries(node).flatMap(([key, child]) => (key === "detail" ? [] : carriedWargear(child)))];
 }
 
-type TriggeredEffect = { mortalWounds?: { to?: unknown }; deadlyDemise?: unknown };
+type TriggeredEffect = { mortalWounds?: { to?: unknown }; deadlyDemise?: { results?: unknown } };
 /** Whether any effect of a record's `combat` block passes `test`. */
 function someEffect(value: unknown, test: (effect: TriggeredEffect) => boolean): boolean {
   if (Array.isArray(value)) return value.some((item) => someEffect(item, test));
@@ -171,8 +171,8 @@ function someEffect(value: unknown, test: (effect: TriggeredEffect) => boolean):
 }
 /** Mortal wounds given to the unit a Stratagem's `when.after` names. */
 const toTriggering = (effect: TriggeredEffect) => effect.mortalWounds?.to === "triggering";
-/** An effect measured from, or on the Deadly Demise of, the model whose destruction a Stratagem answers. */
-const onDestroyedModel = (effect: TriggeredEffect) => effect.mortalWounds?.to === "around-destroyed" || effect.deadlyDemise !== undefined;
+/** An effect measured from, or picking the Deadly Demise result of, the model whose destruction a Stratagem answers. */
+const onDestroyedModel = (effect: TriggeredEffect) => effect.mortalWounds?.to === "around-destroyed" || effect.deadlyDemise?.results !== undefined;
 
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
 function combatErrors(combat: CombatFacts): string[] {

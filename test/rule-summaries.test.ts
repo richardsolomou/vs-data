@@ -809,6 +809,17 @@ test("a Stratagem can pick a destroyed model's Deadly Demise result, or give mor
   for (const results of [[], [0], [7], [6, 6]]) assert.ok(stratagemMortals((f) => pickedDemise(f, results)).some((e) => e.includes("/deadlyDemise/results")), String(results));
 });
 
+test("any rule can say when a Deadly Demise goes off, though only a Stratagem picks its result", () => {
+  const demise = (deadlyDemise: object) => {
+    const given = structuredClone(EFFECTS);
+    given.fields.combat.readings[0]!.choices![0]!.effects = [{ role: "attacker", attacks: ["ranged"], deadlyDemise } as never];
+    return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+  };
+  assert.deepEqual(demise({ min: 3 }), []);
+  assert.ok(demise({ results: [6] }).includes(`ability:${OATH.id} facts act on a destroyed model, but no Stratagem When answers a friendly model's destruction`));
+  for (const both of [{}, { min: 6 }, { min: 3, results: [6] }]) assert.ok(demise(both).some((e) => e.includes("/deadlyDemise")), JSON.stringify(both));
+});
+
 test("an effect on a destroyed model needs a Stratagem that answers a friendly model's destruction", () => {
   for (const effect of [aroundDestroyed, (f: Destroyed) => pickedDemise(f)]) {
     for (const change of [(f: Destroyed) => (f.stratagem!.when.after = "enemy-shot"), (f: Destroyed) => delete f.stratagem]) {
