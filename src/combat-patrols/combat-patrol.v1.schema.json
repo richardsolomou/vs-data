@@ -17,6 +17,30 @@
           "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
           "name": { "$ref": "#/$defs/name" },
           "warlord": { "const": true },
+          "keywords": { "$ref": "#/$defs/keywords" },
+          "factionKeywords": { "$ref": "#/$defs/keywords" },
+          "coreAbilities": { "type": "array", "items": { "$ref": "../roster-definitions/definitions.v2.schema.json#/$defs/core-ability", "not": { "type": "object", "required": ["models"] } } },
+          "leads": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/ids" },
+          "transport": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capacity"],
+            "properties": { "capacity": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/transport-profile/properties/capacity" } }
+          },
+          "gaps": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/gaps" },
+          "weapons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "profiles"],
+              "properties": {
+                "name": { "$ref": "#/$defs/name" },
+                "profiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/weaponProfile" } }
+              }
+            }
+          },
           "models": {
             "type": "array",
             "minItems": 1,
@@ -27,6 +51,8 @@
               "properties": {
                 "name": { "$ref": "#/$defs/name" },
                 "count": { "$ref": "#/$defs/count" },
+                "keywords": { "$ref": "#/$defs/keywords" },
+                "profile": { "$ref": "#/$defs/modelProfile" },
                 "wargear": {
                   "type": "array",
                   "items": {
@@ -67,6 +93,39 @@
   },
   "$defs": {
     "name": { "type": "string", "pattern": "\\S" },
-    "count": { "type": "integer", "minimum": 1 }
+    "count": { "type": "integer", "minimum": 1 },
+    "keywords": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/keyword" } },
+    "modelProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "movement": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/movement" },
+        "toughness": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/toughness" },
+        "save": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/save" },
+        "wounds": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/wounds" },
+        "leadership": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/leadership" },
+        "objectiveControl": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/objectiveControl" },
+        "invulnerableSave": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/unit-profile/properties/invulnerableSave" },
+        "baseSize": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/base-choice" },
+        "gaps": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/gaps" }
+      }
+    },
+    "weaponProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/name", "description": "The profile's own name, where its weapon has several." },
+        "range": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/range" },
+        "attacks": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/attacks" },
+        "skill": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/skill" },
+        "strength": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/strength" },
+        "armourPenetration": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/armourPenetration" },
+        "damage": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/damage" },
+        "keywords": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/keywords" },
+        "onlyAgainst": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/onlyAgainst" },
+        "keywordRules": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/keywordRules" },
+        "gaps": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/weapon-profile/properties/gaps" }
+      }
+    }
   }
 }

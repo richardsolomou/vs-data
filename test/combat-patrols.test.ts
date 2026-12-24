@@ -37,6 +37,39 @@ test("a patrol repeats no unit ID, model, wargear or Enhancement", () => {
   assert.deepEqual(errors((v) => { v.enhancements[1].name = "Steady Hand"; }), ['/enhancements/1 repeats "Steady Hand"']);
 });
 
+// The first two units with their datasheets, as `change` leaves the patrol.
+const sheets = (change: (value: any) => void = () => {}): string[] =>
+  errors((v) => {
+    const profile = () => ({ movement: 6, toughness: 4, save: 3, wounds: 2, leadership: 6, objectiveControl: 1, baseSize: { diameter: 32 } });
+    const line = (range: number | "melee") => ({ range, attacks: 2, skill: 3, strength: 4, armourPenetration: 0, damage: 1 });
+    const [captain, squad] = v.units;
+    Object.assign(captain, { keywords: ["INFANTRY"], coreAbilities: [{ ability: "leader" }], leads: [squad.id], weapons: [{ name: "Blade", profiles: [{ name: "Blade", ...line(12) }, { name: "Blade", ...line("melee") }] }] });
+    captain.models[0].profile = profile();
+    Object.assign(squad, { keywords: ["INFANTRY"], coreAbilities: [], weapons: [{ name: "Rifle", profiles: [{ ...line(24), keywords: ["CONVERSION"], keywordRules: { CONVERSION: "conversion-12" } }] }] });
+    squad.models[0].profile = profile();
+    change(v);
+  });
+
+test("a patrol's units may carry their datasheets", () => assert.deepEqual(sheets(), []));
+
+test("a stat line states each characteristic or gives a gap for it", () => {
+  assert.deepEqual(sheets((v) => { delete v.units[0].models[0].profile.save; }), ["/units/0/models/0/profile has no save and no gap for it"]);
+  assert.deepEqual(sheets((v) => { delete v.units[0].models[0].profile.save; v.units[0].models[0].profile.gaps = [{ field: "save", reason: "unrepresentable" }]; }), []);
+  assert.deepEqual(sheets((v) => { v.units[1].weapons[0].profiles[0].gaps = [{ field: "damage", reason: "unrepresentable" }]; }), ["/units/1/weapons/0/profiles/0 states damage and also a gap for it"]);
+  assert.deepEqual(sheets((v) => { v.units[1].models.push({ name: "Sergeant", count: 1, wargear: [] }); }), ["/units/1/models has a profile for 1 of 2 models"]);
+});
+
+test("a patrol weapon is one its models have, and tells its profiles apart", () => {
+  assert.deepEqual(sheets((v) => { v.units[1].weapons[0].name = "Pistol"; }), ['/units/1/weapons/0 is "Pistol", which no model of the unit has']);
+  assert.deepEqual(sheets((v) => { v.units[0].weapons[0].profiles[1].range = 24; }), ["/units/0/weapons/0 has several profiles, so each needs a name no other ranged or melee one has"]);
+});
+
+test("a Leader joins only another unit of its patrol, and a model repeats no keyword of its unit", () => {
+  assert.deepEqual(sheets((v) => { v.units[0].leads = ["synthetic.vanguard.captain"]; }), ["/units/0/leads names synthetic.vanguard.captain, which is no other unit of the patrol"]);
+  assert.deepEqual(sheets((v) => { v.units[0].leads = ["synthetic.other"]; }), ["/units/0/leads names synthetic.other, which is no other unit of the patrol"]);
+  assert.deepEqual(sheets((v) => { v.units[0].models[0].keywords = ["INFANTRY"]; }), ["/units/0/models/0/keywords repeats the unit's INFANTRY"]);
+});
+
 test("a patrol has at most one default Enhancement", () => {
   assert.deepEqual(errors((v) => { v.enhancements[1].default = true; }), ["/enhancements has more than one default"]);
 });
@@ -87,5 +120,7 @@ test("a release refuses a patrol that fails validation or doesn't join its Detac
   };
   assert.deepEqual(refused((record) => { record.data.stratagems = []; }), ["records/combat-patrols/vanguard.json: /stratagems must NOT have fewer than 1 items"]);
   assert.deepEqual(refused((_, entry) => { delete entry.references; }), [`identity.json: combat-patrol:${id} must reference the same-ID detachment`]);
+  const conversion = (record: any) => { record.data.units[0].weapons = [{ name: "Blade", profiles: [{ range: "melee", attacks: 1, skill: 3, strength: 4, armourPenetration: 0, damage: 1, keywords: ["CONVERSION"], keywordRules: { CONVERSION: "conversion-12" } }] }]; };
+  assert.deepEqual(refused(conversion), [`identity.json: combat-patrol:${id} must reference weapon-ability:conversion-12`]);
   assert.deepEqual(refused(() => {}, { detachment: false }), [`records/combat-patrols/vanguard.json: missing detachment "${id}"`]);
 });

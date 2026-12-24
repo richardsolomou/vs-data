@@ -190,7 +190,8 @@ export type Profiles = {
 export type ProfilesValidation = { ok: true; profiles: Profiles } | { ok: false; errors: string[] };
 
 export const KINDS: ProfileKind[] = ["unit-profile", "weapon-profile", "attachment", "transport-profile"];
-const REQUIRED: Record<ProfileKind, string[]> = {
+/** The fields a record of each kind states unless a gap names them. */
+export const REQUIRED: Record<ProfileKind, string[]> = {
   "unit-profile": ["movement", "toughness", "save", "wounds", "leadership", "objectiveControl"],
   "weapon-profile": ["wargear", "range", "attacks", "skill", "strength", "armourPenetration", "damage"],
   attachment: [],
