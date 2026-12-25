@@ -516,6 +516,13 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         });
         const only = (facts.fields.orders as { issues?: { only?: string[] } } | undefined)?.issues?.only;
         if (only) ordered.push({ where: `${at} facts/orders/issues/only`, names: only });
+        // A status other rules read is named in `statuses` alone: an `enemyChanges` state is a label no condition is matched to.
+        const statuses = facts.fields.statuses as { gives?: { status: string }[] } | undefined;
+        const changes = facts.fields.enemyChanges as { state?: string }[] | { unresolved: string } | undefined;
+        if (Array.isArray(changes))
+          changes.forEach(({ state }, i) => {
+            if (state !== undefined && statuses?.gives?.some((g) => g.status === state)) errors.push(`${at} facts/enemyChanges/${i}/state names ${state}, a status facts/statuses gives`);
+          });
         // The rule whose use gains a resource is one the record references, so a reader can tell when it is used.
         const resources = facts.fields.resources as { gains?: { rule?: Ref }[] } | { unresolved: string } | undefined;
         if (resources && !("unresolved" in resources))

@@ -178,6 +178,28 @@ test("each listed phase, turn, limit and duration is taken", () => {
     takes("enemyChanges", { units: "selected", withinInches: 6, when: { phase, turn }, lasts: "turn", changes: { move: -1 } });
   }
   for (const limit of ["phase", "turn", "battle-round", "battle"]) takes("extraAttacks", { ...ANSWERS, limit });
-  for (const lasts of ["turn", "next-own-turn", "next-own-movement-phase", "next-own-shooting-phase", "next-opponent-turn-end"]) takes("enemyChanges", { units: "hit", after: "shooting", lasts, changes: { move: -1 } });
+  for (const lasts of ["phase", "turn", "next-own-turn", "next-own-movement-phase", "next-own-shooting-phase", "next-opponent-turn-end"]) takes("enemyChanges", { units: "hit", after: "shooting", lasts, changes: { move: -1 } });
   for (const to of ["bearer", "led-unit"]) takes("extraAttacks", { ...STAYS, to });
+});
+
+test("blocks spell limits, picks and durations in the ways the guide lists, and a new block in the one it names", () => {
+  // Every block that says these things, by definition, so a new block with an older spelling fails here.
+  const older: Record<string, string[]> = {
+    limit: ["stratagem-block", "movement-entry", "options", "battle-shock-test", "battle-shock-clear", "restore-entry", "heal-entry", "core-stratagem", "extra-attack"],
+    armyLimit: ["core-stratagem", "extra-attack"],
+    select: ["battle-shock-test", "restore-entry", "heal-entry", "extra-attack", "enemy-change"],
+  };
+  const durations = ["phase", "turn", "battle-round", "battle", "next-own-turn", "next-own-command-phase", "next-own-movement-phase", "next-own-shooting-phase", "next-opponent-turn-end", "until-completed"];
+  const found: Record<string, Set<string>> = { limit: new Set(), armyLimit: new Set(), select: new Set() };
+  const lasting = new Set<string>(schema.$defs.lasts.enum);
+  const read = (value: unknown, name: string): void => {
+    if (!value || typeof value !== "object") return;
+    const { properties } = value as { properties?: Record<string, { enum?: string[]; const?: string }> };
+    for (const field of Object.keys(found)) if (properties && field in properties) found[field]!.add(name);
+    for (const lasts of [properties?.lasts?.const ?? [], properties?.lasts?.enum ?? []].flat()) lasting.add(lasts);
+    for (const held of Object.values(value)) read(held, name);
+  };
+  for (const [name, shape] of Object.entries(schema.$defs)) read(shape, name);
+  for (const [field, names] of Object.entries(older)) assert.deepEqual([...found[field]!].sort(), names.sort(), field);
+  assert.deepEqual([...lasting].filter((lasts) => !durations.includes(lasts)), []);
 });

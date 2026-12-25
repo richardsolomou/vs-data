@@ -2354,6 +2354,19 @@ test("a status the player chooses, or gives to picked friendly units, says when"
     delete f.statuses.gives[0]!.when;
     delete f.statuses.gives[0]!.lasts;
   });
+  // An optional status needs a moment or a limit whoever gets it: nearby units with no pick, or units that disembark.
+  for (const to of [{ to: "friendly", withinInches: 6 }, { to: "disembarking" }]) {
+    refusesArmyState("statuses/gives/2", (f) => Object.assign(f.statuses.gives[2]!, to, { optional: true }));
+    assert.deepEqual(armyStateErrors((f) => Object.assign(f.statuses.gives[2]!, to, { optional: true, when: { phase: "movement", turn: "own" } })), []);
+  }
+  assert.deepEqual(armyStateErrors((f) => Object.assign(f.statuses.gives[1]!, { optional: true })), []);
+});
+
+test("a change to enemy units is not labelled with a status the same rule gives", () => {
+  const labelled = (state: string) =>
+    armyStateErrors((f) => Object.assign(f, { enemyChanges: [{ units: "hit", after: "shooting", lasts: "phase", changes: { move: -2 } }, { units: "hit", after: "shooting", lasts: "phase", state, changes: { move: -2 } }] }));
+  assert.deepEqual(labelled("CHARRED"), []);
+  assert.deepEqual(labelled("SCORCHED"), [`ability:${OATH.id} facts/enemyChanges/1/state names SCORCHED, a status facts/statuses gives`]);
 });
 
 test("a status a unit always has has no end", () => {
