@@ -36,6 +36,72 @@
             }
           ]
         },
+        "combat": {
+          "applies": {
+            "leading": true,
+            "reachesAttached": true
+          },
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "leading"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Whole unit shoots one target"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalWounds": {
+                        "timing": "after",
+                        "rolls": 1,
+                        "to": "around-target",
+                        "withinInches": 3,
+                        "enemyOnly": true,
+                        "outcomes": [
+                          {
+                            "min": 5,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "leading.one.known": 0,
+            "leading.one.unknown": 0,
+            "leading.many.known": 0,
+            "leading.many.unknown": 0
+          }
+        },
         "detail": {
           "ability": {
             "condition": "this-model-leading-a-unit",
