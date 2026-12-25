@@ -484,7 +484,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/core-stratagems"
+            "$ref": "#/$defs/stratagem-core-stratagems"
           }
         },
         "extraAttacks": {
@@ -683,6 +683,60 @@
                           "enemy-ended-move",
                           "enemy-set-up",
                           "friendly-destroyed"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "enemyChanges"
+            ],
+            "properties": {
+              "enemyChanges": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "units",
+                    "after"
+                  ],
+                  "properties": {
+                    "units": {
+                      "const": "hit"
+                    },
+                    "after": {
+                      "const": "stratagem-used"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stratagem"
+            ],
+            "properties": {
+              "stratagem": {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "required": [
+                      "after"
+                    ],
+                    "properties": {
+                      "after": {
+                        "enum": [
+                          "friendly-shot",
+                          "friendly-fought"
                         ]
                       }
                     }
@@ -5551,7 +5605,12 @@
             }
           }
         }
-      ]
+      ],
+      "dependentRequired": {
+        "visible": [
+          "withinInches"
+        ]
+      }
     },
     "battle-shock-modifier": {
       "type": "object",
@@ -5754,6 +5813,11 @@
       },
       "then": {
         "required": [
+          "withinInches"
+        ]
+      },
+      "dependentRequired": {
+        "visible": [
           "withinInches"
         ]
       }
@@ -6956,6 +7020,28 @@
           }
         }
       ]
+    },
+    "stratagem-core-stratagems": {
+      "type": "array",
+      "$ref": "#/$defs/core-stratagems",
+      "items": {
+        "type": "object",
+        "if": {
+          "required": [
+            "target"
+          ],
+          "properties": {
+            "target": {
+              "const": "enemy"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "lasts"
+          ]
+        }
+      }
     },
     "cp-gain": {
       "if": {
@@ -8782,8 +8868,7 @@
           "minimum": 2
         },
         "dice": {
-          "type": "integer",
-          "minimum": 2
+          "const": 2
         },
         "bonus": {
           "type": "integer",
@@ -8801,6 +8886,16 @@
           "min": {
             "type": "integer",
             "maximum": 6
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 12
           }
         }
       }
