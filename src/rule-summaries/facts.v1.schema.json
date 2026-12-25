@@ -864,6 +864,48 @@
             "$ref": "#/$defs/core-stratagems"
           }
         },
+        "orders": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/orders"
+          }
+        },
+        "resources": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/resources"
+          }
+        },
+        "statuses": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/statuses"
+          }
+        },
         "extraAttacks": {
           "if": {
             "type": "object",
@@ -4358,6 +4400,48 @@
             "$ref": "#/$defs/core-stratagems"
           }
         },
+        "orders": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/orders"
+          }
+        },
+        "resources": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/resources"
+          }
+        },
+        "statuses": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/statuses"
+          }
+        },
         "extraAttacks": {
           "if": {
             "type": "object",
@@ -7255,6 +7339,524 @@
           ]
         }
       }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase",
+        "turn"
+      ],
+      "properties": {
+        "phase": {
+          "enum": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight",
+            "any"
+          ]
+        },
+        "turn": {
+          "enum": [
+            "own",
+            "opponent",
+            "any"
+          ]
+        },
+        "start": {
+          "const": true
+        },
+        "end": {
+          "const": true
+        }
+      },
+      "not": {
+        "required": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    "uses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "per"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "per": {
+          "enum": [
+            "phase",
+            "turn",
+            "battle-round",
+            "battle"
+          ]
+        },
+        "army": {
+          "const": true
+        }
+      }
+    },
+    "orders": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issues": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "recipientKeywords"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "recipientKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "only": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "embarked": {
+          "const": true
+        }
+      },
+      "minProperties": 1
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resource-gain"
+          }
+        },
+        "spends": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resource-spend"
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "resource-gain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "count"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/resource-name"
+        },
+        "count": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "$ref": "#/$defs/dice"
+            }
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/window"
+        },
+        "after": {
+          "enum": [
+            "enemy-unit-destroyed",
+            "rule-used",
+            "resource-spent"
+          ]
+        },
+        "rule": {
+          "$ref": "#/$defs/ref"
+        },
+        "each": {
+          "enum": [
+            "controlled-objective-in-range"
+          ]
+        },
+        "roll": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6
+            },
+            "value": {
+              "const": true
+            }
+          }
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        },
+        "optional": {
+          "const": true
+        },
+        "conditional": {
+          "const": true
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "when"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        }
+      ],
+      "if": {
+        "required": [
+          "after"
+        ],
+        "properties": {
+          "after": {
+            "const": "rule-used"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rule"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "rule"
+          ]
+        }
+      }
+    },
+    "resource-spend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "count",
+        "when"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/resource-name"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "when": {
+          "$ref": "#/$defs/window"
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        },
+        "conditional": {
+          "const": true
+        }
+      }
+    },
+    "statuses": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/status-given"
+          }
+        },
+        "areas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/status-area"
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "status-given": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "to"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/keyword"
+        },
+        "to": {
+          "enum": [
+            "unit",
+            "friendly",
+            "enemy",
+            "disembarking"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "withEmbarked": {
+          "const": true
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "when": {
+          "$ref": "#/$defs/window"
+        },
+        "after": {
+          "enum": [
+            "shooting"
+          ]
+        },
+        "lasts": {
+          "$ref": "#/$defs/lasts"
+        },
+        "ends": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/keyword"
+          },
+          "uniqueItems": true
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        },
+        "optional": {
+          "const": true
+        },
+        "conditional": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "when",
+              "after"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "withinInches"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "withEmbarked"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "const": "enemy"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "after"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "after"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "enum": [
+                  "unit",
+                  "disembarking"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "count"
+                  ]
+                },
+                {
+                  "required": [
+                    "recipientKeywords"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "lasts"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "when"
+                ]
+              },
+              {
+                "required": [
+                  "after"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "optional"
+            ],
+            "properties": {
+              "to": {
+                "const": "unit"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "when"
+                ]
+              },
+              {
+                "required": [
+                  "uses"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "count"
+            ],
+            "properties": {
+              "to": {
+                "const": "friendly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "when"
+            ]
+          }
+        }
+      ]
+    },
+    "status-area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "withinInches"
+      ],
+      "properties": {
+        "area": {
+          "$ref": "#/$defs/keyword"
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        }
+      }
+    },
+    "resource-name": {
+      "enum": [
+        "Battle Focus token",
+        "Miracle dice",
+        "Pain token",
+        "Yield Point"
+      ]
     }
   }
 }

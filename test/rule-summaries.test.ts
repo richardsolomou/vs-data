@@ -2239,3 +2239,133 @@ test("a Stratagem never carries a CP gain", () => {
   const found = errors((_, recs) => (data(recs, "ability", VOLLEY).facts = { ...STRATAGEM, fields: { ...STRATAGEM.fields, cpGain: ROUND_START_GAIN } }));
   assert.ok(found.some((error) => error.includes("must NOT have additional properties")), found.join("\n"));
 });
+
+// The pick of a unit ability whose options are the abilities it offers, and the facts of the oath that offers its two rites.
+const PICK = { choose: 1, at: [{ at: "round-start" }], repeat: "free", lasts: "battle-round" };
+const pickOffered = (selection: Record<string, unknown>) =>
+  offering((_, __, recs) => (data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { options: { selection } } }));
+
+test("a pick among offered abilities says how many, when and for how long", () => {
+  assert.deepEqual(pickOffered(PICK), []);
+});
+
+test("a pick among offered abilities starts with none and has no parts", () => {
+  const refused = [`ability:${OATH.id} facts/options/selection picks from the abilities the record offers, so it has no starts or parts`];
+  assert.deepEqual(pickOffered({ ...PICK, starts: ["First Rite"] }), refused);
+  assert.deepEqual(pickOffered({ ...PICK, parts: [{ name: "A", options: ["First Rite"] }, { name: "B", options: ["Second Rite"] }] }), refused);
+});
+
+test("a pick among offered abilities takes no more than are offered, and has no options of its own beside them", () => {
+  assert.deepEqual(pickOffered({ ...PICK, choose: 2 }), []);
+  assert.deepEqual(pickOffered({ ...PICK, choose: 3 }), [`ability:${OATH.id} facts/options/selection chooses 3 of 2 offered abilities`]);
+  const twoSets = offering((_, __, recs) => {
+    const combat = structuredClone(EFFECTS).fields.combat;
+    combat.readings[0]!.choices = [{ option: "Blaze", conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] }] as never;
+    data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { combat, options: { selection: PICK } } };
+  });
+  assert.deepEqual(twoSets, [`ability:${OATH.id} facts/options/selection has two sets of options, the abilities the record offers and its combat choices`]);
+});
+
+const ARMY_STATE = {
+  orders: { issues: { count: 2, recipientKeywords: ["REGIMENT", "SQUADRON"], only: ["Blaze"] }, withinInches: 24, embarked: true },
+  resources: {
+    gains: [
+      { resource: "Miracle dice", count: 1, after: "rule-used", rule: { kind: "ability", id: VOLLEY }, uses: { count: 2, per: "battle" } },
+      { resource: "Miracle dice", count: { dice: 1, sides: 3, bonus: 1 }, when: { phase: "command", turn: "own", end: true }, each: "controlled-objective-in-range", roll: { min: 4, value: true } },
+    ],
+    spends: [{ resource: "Miracle dice", count: 1, when: { phase: "movement", turn: "own" }, conditional: true }],
+  },
+  statuses: {
+    gives: [
+      { status: "KINDLED", to: "friendly", count: 1, withEmbarked: true, withinInches: 6, recipientKeywords: ["EMBER"], when: { phase: "movement", turn: "own" }, lasts: "next-own-turn", ends: ["BATTLE-SHOCKED"], uses: { count: 1, per: "battle-round", army: true }, optional: true, conditional: true },
+      { status: "SCORCHED", to: "enemy", count: 1, after: "shooting", lasts: "next-own-turn" },
+      { status: "KINDLED", to: "unit" },
+    ],
+    areas: [{ area: "EMBERGLOW", withinInches: 6 }, { area: "EMBERGLOW", withinInches: 9, recipientKeywords: ["EMBER"] }],
+  },
+};
+type ArmyState = typeof ARMY_STATE;
+/** The oath with the army state facts `change` leaves it, beside the army rule whose options its Officer's Orders are. */
+const armyStateErrors = (change: (fields: ArmyState) => void = () => {}, referenced = true, offers = "army-rule", patrol = false) => {
+  const fields = structuredClone(ARMY_STATE);
+  change(fields);
+  return errors((id, recs) => {
+    const oath = id.entries.find((e) => e.id === OATH.id)!;
+    const volley = fields.resources.gains[0]!.rule;
+    if (referenced && volley && !oath.references?.some((r) => r.id === volley.id)) oath.references = [...(oath.references ?? []), volley];
+    Object.assign(data(recs, "ability", OATH.id), { ruleType: "unit-ability", facts: { format: "vs-data-facts", version: "1", fields } });
+    const orders = structuredClone(EFFECTS).fields.combat;
+    orders.readings[0]!.choices = [{ option: "Blaze", conditions: [{ kind: "option" }], effects: [{ role: "attacker", attacks: ["melee"], rolls: { hitModifier: 1 } }] }] as never;
+    const rule = data(recs, PICKED.kind, PICKED.id);
+    for (const field of ["cp", "stratagem", "parts"]) delete rule[field];
+    for (const r of recs) if (r.kind === "core-rule") delete (r.data as { stratagem?: unknown }).stratagem;
+    Object.assign(rule, { ruleType: offers, facts: { format: "vs-data-facts", version: "1", fields: { combat: orders } } });
+    if (!patrol) return;
+    const [record, entry] = [recs.find((r) => r.id === PICKED.id)!, id.entries.find((e) => e.kind === PICKED.kind && e.id === PICKED.id)!];
+    recs.push({ ...structuredClone(record), kind: "patrol-rule", data: { ...structuredClone(rule), ruleType: "army-rule" } } as never);
+    id.entries.push({ ...entry, kind: "patrol-rule" });
+  });
+};
+const refusesArmyState = (at: string, change: (fields: ArmyState) => void) => assert.ok(armyStateErrors(change).some((e) => e.includes(`facts/${at}`)), at);
+
+test("a unit ability can state the Orders it issues, the resources it gains and spends, and the statuses it gives", () => {
+  assert.deepEqual(armyStateErrors(), []);
+});
+
+test("a resource is gained at one moment or after one event", () => {
+  refusesArmyState("resources/gains/0", (f) => Object.assign(f.resources.gains[0]!, { when: { phase: "command", turn: "own" } }));
+  refusesArmyState("resources/gains/1", (f) => delete f.resources.gains[1]!.when);
+});
+
+test("only a gain after a rule is used names the rule, and the record references it", () => {
+  refusesArmyState("resources/gains/0", (f) => delete (f.resources.gains[0] as { rule?: unknown }).rule);
+  refusesArmyState("resources/gains/0", (f) => Object.assign(f.resources.gains[0]!, { after: "enemy-unit-destroyed" }));
+  const unlisted = armyStateErrors((f) => (f.resources.gains[0]!.rule!.id = "synthetic.unknown"), false);
+  assert.deepEqual(unlisted, [`ability:${OATH.id} facts/resources/gains/0/rule names ability:synthetic.unknown, which is not current in the identity release`]);
+  assert.deepEqual(armyStateErrors(() => {}, false), [`ability:${OATH.id} facts/resources/gains/0/rule names ability:${VOLLEY} but its identity entry does not reference it`]);
+});
+
+test("a status for friendly units gives its range, and one for an enemy unit the attacks that give it", () => {
+  refusesArmyState("statuses/gives/0", (f) => delete f.statuses.gives[0]!.withinInches);
+  refusesArmyState("statuses/gives/1", (f) => delete f.statuses.gives[1]!.after);
+  refusesArmyState("statuses/gives/2", (f) => Object.assign(f.statuses.gives[2]!, { withinInches: 6 }));
+});
+
+test("the Orders an Officer is limited to are options of an army rule, spelled as it spells them", () => {
+  const refused = (name: string) => [`ability:${OATH.id} facts/orders/issues/only names ${name}, which no army rule offers`];
+  assert.deepEqual(armyStateErrors((f) => (f.orders.issues.only = ["blaze"])), refused("blaze"));
+  assert.deepEqual(armyStateErrors(() => {}, true, "unit-ability"), refused("Blaze"));
+  // A Combat Patrol's army rule is the patrol's own, never one an army's Officer issues from.
+  assert.deepEqual(armyStateErrors(() => {}, true, "army-rule", true), []);
+  assert.deepEqual(armyStateErrors(() => {}, true, "unit-ability", true), refused("Blaze"));
+});
+
+test("a resource has one spelling, and CP is none", () => {
+  for (const name of ["Miracle Dice", "CP", "cp", "Command points"]) {
+    refusesArmyState("resources/gains/0/resource", (f) => (f.resources.gains[0]!.resource = name));
+    refusesArmyState("resources/spends/0/resource", (f) => (f.resources.spends[0]!.resource = name));
+  }
+});
+
+test("a status the player chooses, or gives to picked friendly units, says when", () => {
+  refusesArmyState("statuses/gives/2", (f) => Object.assign(f.statuses.gives[2]!, { optional: true }));
+  assert.deepEqual(armyStateErrors((f) => Object.assign(f.statuses.gives[2]!, { optional: true, uses: { count: 1, per: "battle-round" } })), []);
+  refusesArmyState("statuses/gives/0", (f) => {
+    delete f.statuses.gives[0]!.when;
+    delete f.statuses.gives[0]!.lasts;
+  });
+});
+
+test("a status a unit always has has no end", () => {
+  refusesArmyState("statuses/gives/2", (f) => Object.assign(f.statuses.gives[2]!, { lasts: "battle" }));
+});
+
+test("a Stratagem's facts state no Orders, resources or statuses", () => {
+  for (const [block, value] of Object.entries(ARMY_STATE)) {
+    const found = errors((_, recs) => {
+      const stratagem = recs.find((r) => r.kind === "ability" && (r.data as { ruleType?: string }).ruleType === "stratagem")!;
+      (stratagem.data as { facts?: unknown }).facts = { format: "vs-data-facts", version: "1", fields: { [block]: value } };
+    });
+    assert.ok(found.some((e) => e.endsWith("facts must NOT have additional properties")), block);
+  }
+});
