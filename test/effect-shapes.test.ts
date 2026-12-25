@@ -197,6 +197,11 @@ test("a condition can change the roll a destroyed model stays on, or how far a u
   refuses("movement", { ...move, distance: 3, distanceInstead: { distance: 6 } });
 });
 
+test("a Stratagem can answer each event cards print", () => {
+  for (const after of ["enemy-selected-to-fall-back", "enemy-selected-charge-targets", "friendly-selected-to-ingress", "friendly-selected-targets", "friendly-ended-move", "friendly-allocated-mortal-wound"])
+    assert.ok(stratagem({ stratagem: { ...WHEN, when: { at: "phase", after } } }), after);
+});
+
 test("a Stratagem can target one of two choices, or up to a number of units", () => {
   const aims = (target: object) => stratagem({ stratagem: { ...WHEN, target } });
   const conditions = schema.$defs.target.properties.conditions.items.enum;
