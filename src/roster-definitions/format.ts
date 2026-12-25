@@ -94,13 +94,13 @@ export type AllegianceData = Record<string, never>;
 /** The first of `limits` for the roster's battle size whose `when` holds replaces `perRoster`. */
 export type Limit = { battleSize: string; perRoster: number; when?: When };
 /**
- * A core ability a datasheet gives its unit, or only its `models`: the Feel No Pain roll, the Scouts distance, a Lone
+ * A core ability a datasheet gives its unit, or only its `models`: the Feel No Pain roll, the Scouts distance (a number or dice), a Lone
  * Operative distance where printed, the Deadly Demise mortal wounds and the Damaged wounds.
  */
 export type CoreAbility = { models?: string[] } & (
   | { ability: "deep-strike" | "fights-first" | "hover" | "infiltrators" | "leader" | "stealth" | "super-heavy-walker" | "support" }
   | { ability: "feel-no-pain"; threshold: number }
-  | { ability: "scouts"; inches: number }
+  | { ability: "scouts"; inches: number | string }
   | { ability: "lone-operative"; inches?: number }
   | { ability: "deadly-demise"; mortalWounds: number | string }
   | { ability: "damaged"; wounds: number }

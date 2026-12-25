@@ -191,6 +191,11 @@ test("a unit lists its core abilities with their values, one for only some of it
   assert.deepEqual(found, []);
 });
 
+test("a Scouts distance may be rolled, as dice and a fixed amount", () => {
+  assert.deepEqual(coreAbilityErrors([{ ability: "scouts", inches: "D6+4" }]), []);
+  assert.ok(coreAbilityErrors([{ ability: "scouts", inches: "6" }]).includes(`unit:${WARDENS} data/coreAbilities/0/inches must match pattern "^(?:[1-9][0-9]*)?D[1-9][0-9]*(?:\\+[1-9][0-9]*)?$"`));
+});
+
 test("a unit may list no core abilities", () => {
   assert.deepEqual(coreAbilityErrors([]), []);
 });

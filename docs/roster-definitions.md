@@ -61,7 +61,7 @@ A unit's `coreAbilities` list the core abilities its datasheet gives it, as `{ "
 | `ability` | Value |
 | --- | --- |
 | `feel-no-pain` | `threshold`, the roll from 2 to 6: `5` means Feel No Pain 5+. |
-| `scouts` | `inches`. |
+| `scouts` | `inches`, a positive integer, or dice where the distance is rolled: `D6+4` means Scouts D6+4". |
 | `lone-operative` | `inches` where the datasheet prints a distance, as Lone Operative 15"; without it, the core rule's own distance. |
 | `deadly-demise` | `mortalWounds`, a positive integer or dice, as `D3` or `2D6+6`. |
 | `damaged` | `wounds`, the remaining wounds at or below which a model is damaged: `5` means Damaged 5. |
