@@ -2286,7 +2286,7 @@ const ARMY_STATE = {
 };
 type ArmyState = typeof ARMY_STATE;
 /** The oath with the army state facts `change` leaves it, beside the army rule whose options its Officer's Orders are. */
-const armyStateErrors = (change: (fields: ArmyState) => void = () => {}, referenced = true, offers = "army-rule") => {
+const armyStateErrors = (change: (fields: ArmyState) => void = () => {}, referenced = true, offers = "army-rule", patrol = false) => {
   const fields = structuredClone(ARMY_STATE);
   change(fields);
   return errors((id, recs) => {
@@ -2300,6 +2300,10 @@ const armyStateErrors = (change: (fields: ArmyState) => void = () => {}, referen
     for (const field of ["cp", "stratagem", "parts"]) delete rule[field];
     for (const r of recs) if (r.kind === "core-rule") delete (r.data as { stratagem?: unknown }).stratagem;
     Object.assign(rule, { ruleType: offers, facts: { format: "vs-data-facts", version: "1", fields: { combat: orders } } });
+    if (!patrol) return;
+    const [record, entry] = [recs.find((r) => r.id === PICKED.id)!, id.entries.find((e) => e.kind === PICKED.kind && e.id === PICKED.id)!];
+    recs.push({ ...structuredClone(record), kind: "patrol-rule", data: { ...structuredClone(rule), ruleType: "army-rule" } } as never);
+    id.entries.push({ ...entry, kind: "patrol-rule" });
   });
 };
 const refusesArmyState = (at: string, change: (fields: ArmyState) => void) => assert.ok(armyStateErrors(change).some((e) => e.includes(`facts/${at}`)), at);
@@ -2331,6 +2335,9 @@ test("the Orders an Officer is limited to are options of an army rule, spelled a
   const refused = (name: string) => [`ability:${OATH.id} facts/orders/issues/only names ${name}, which no army rule offers`];
   assert.deepEqual(armyStateErrors((f) => (f.orders.issues.only = ["blaze"])), refused("blaze"));
   assert.deepEqual(armyStateErrors(() => {}, true, "unit-ability"), refused("Blaze"));
+  // A Combat Patrol's army rule is the patrol's own, never one an army's Officer issues from.
+  assert.deepEqual(armyStateErrors(() => {}, true, "army-rule", true), []);
+  assert.deepEqual(armyStateErrors(() => {}, true, "unit-ability", true), refused("Blaze"));
 });
 
 test("a resource has one spelling, and CP is none", () => {

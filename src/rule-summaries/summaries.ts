@@ -620,7 +620,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     return combat && !("unresolved" in combat) ? combat : undefined;
   };
   if (ordered.length) {
-    const orders = new Set([...byKey].flatMap(([ref, r]) => ((r.data as AbilityData).ruleType === "army-rule" && combatOf(ref) ? [...optionsOf(combatOf(ref)!)] : [])));
+    const orders = new Set([...byKey].flatMap(([ref, r]) => (r.kind === "ability" && (r.data as AbilityData).ruleType === "army-rule" && combatOf(ref) ? [...optionsOf(combatOf(ref)!)] : [])));
     for (const { where, names } of ordered) for (const name of names) if (!orders.has(name)) errors.push(`${where} names ${name}, which no army rule offers`);
   }
   for (const { where, ref, names, parts } of picked) {
