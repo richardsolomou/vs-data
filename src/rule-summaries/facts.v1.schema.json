@@ -6231,6 +6231,7 @@
         "to": {
           "enum": [
             "unit",
+            "bearer",
             "led-unit",
             "friendly"
           ]
@@ -6408,6 +6409,22 @@
               "required": [
                 "upTo"
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "const": "bearer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
             }
           }
         }

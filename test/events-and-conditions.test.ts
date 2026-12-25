@@ -47,12 +47,13 @@ test("a Battle-shock test can name the weapon that hit, a visible unit, any time
 });
 test("a heal happens at a moment or after a kill, and can restore every lost wound of a model", () => {
   const D3 = { dice: 1, sides: 3, bonus: 0 };
-  takes({ heals: { entries: [{ kind: "model", wounds: D3, upTo: true, after: "enemy-unit-destroyed", targetKeywords: ["CHARACTER"], excludedTargetKeywords: ["PSYKER"], to: "unit" }] } });
+  takes({ heals: { entries: [{ kind: "model", wounds: D3, upTo: true, after: "enemy-unit-destroyed", targetKeywords: ["CHARACTER"], excludedTargetKeywords: ["PSYKER"], to: "bearer" }] } });
   takes({ heals: { entries: [{ kind: "model", wounds: "all", when: { phase: "any", turn: "any", end: true }, to: "unit" }] } });
   takes({ heals: { entries: [{ kind: "unit", wounds: 3, when: COMMAND, to: "unit", conditional: true }] } });
   refuses({ heals: { entries: [{ kind: "model", wounds: D3, to: "unit" }] } });
   refuses({ heals: { entries: [{ kind: "model", wounds: D3, when: COMMAND, after: "enemy-unit-destroyed", to: "unit" }] } });
   refuses({ heals: { entries: [{ kind: "model", wounds: D3, when: COMMAND, targetKeywords: ["CHARACTER"], to: "unit" }] } });
+  refuses({ heals: { entries: [{ kind: "unit", wounds: 3, when: COMMAND, to: "bearer" }] } });
   refuses({ heals: { entries: [{ kind: "unit", wounds: "all", when: COMMAND, to: "unit" }] } });
   refuses({ heals: { entries: [{ kind: "model", wounds: "all", upTo: true, when: COMMAND, to: "unit" }] } });
 });
