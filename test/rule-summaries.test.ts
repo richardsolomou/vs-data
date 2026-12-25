@@ -568,7 +568,7 @@ test("a CP gain is one 1CP entry with a known moment and condition or a known ev
     { event: "oath-deed-completed", condition: "warlord" },
     { event: "oath-deed-completed", timing: { at: "round-start" } },
     { event: "oath-deed-completed", unresolved: "Gains 1CP only on a 4+." },
-    { timing: { at: "round-start" }, conditional: true },
+    { event: "enemy-unit-destroyed" },
   ])
     assert.notDeepEqual(withCpGain(cpGain), [], JSON.stringify(cpGain));
 });

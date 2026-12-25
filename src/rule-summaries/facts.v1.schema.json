@@ -2284,6 +2284,70 @@
               ]
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "to",
+            "moves"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fight-move"
+            },
+            "to": {
+              "enum": [
+                "unit",
+                "bearer",
+                "leader",
+                "enemy",
+                "friendly"
+              ]
+            },
+            "recipientKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "withinInches": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "conditional": {
+              "const": true
+            },
+            "moves": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "pile-in",
+                  "consolidate"
+                ]
+              }
+            },
+            "distance": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "add": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "distance"
+              ]
+            },
+            {
+              "required": [
+                "add"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5066,6 +5130,11 @@
         },
         {
           "required": [
+            "when"
+          ]
+        },
+        {
+          "required": [
             "after"
           ]
         },
@@ -5080,6 +5149,11 @@
               {
                 "required": [
                   "timing"
+                ]
+              },
+              {
+                "required": [
+                  "when"
                 ]
               },
               {
@@ -5099,6 +5173,9 @@
       "properties": {
         "timing": {
           "$ref": "#/$defs/timing"
+        },
+        "when": {
+          "$ref": "#/$defs/during"
         },
         "after": {
           "enum": [
@@ -5124,6 +5201,9 @@
             "triggering"
           ]
         },
+        "weapon": {
+          "$ref": "#/$defs/text"
+        },
         "select": {
           "enum": [
             "one",
@@ -5133,6 +5213,9 @@
         "withinInches": {
           "type": "integer",
           "minimum": 1
+        },
+        "visible": {
+          "const": true
         },
         "recipientKeywords": {
           "$ref": "#/$defs/selectors"
@@ -5159,6 +5242,9 @@
             "once-per-round",
             "once-per-battle"
           ]
+        },
+        "conditional": {
+          "const": true
         }
       },
       "if": {
@@ -5215,8 +5301,37 @@
                   "required": [
                     "select"
                   ]
+                },
+                {
+                  "required": [
+                    "when"
+                  ]
+                },
+                {
+                  "required": [
+                    "weapon"
+                  ]
+                },
+                {
+                  "required": [
+                    "visible"
+                  ]
                 }
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "weapon"
+            ]
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "const": "hit"
+              }
             }
           }
         }
@@ -5318,6 +5433,11 @@
         },
         {
           "required": [
+            "when"
+          ]
+        },
+        {
+          "required": [
             "after"
           ]
         },
@@ -5332,6 +5452,11 @@
               {
                 "required": [
                   "timing"
+                ]
+              },
+              {
+                "required": [
+                  "when"
                 ]
               },
               {
@@ -5351,6 +5476,9 @@
       "properties": {
         "timing": {
           "$ref": "#/$defs/timing"
+        },
+        "when": {
+          "$ref": "#/$defs/during"
         },
         "after": {
           "enum": [
@@ -5376,6 +5504,9 @@
           "type": "integer",
           "minimum": 1
         },
+        "visible": {
+          "const": true
+        },
         "recipientKeywords": {
           "$ref": "#/$defs/selectors"
         },
@@ -5393,6 +5524,9 @@
           "enum": [
             "one-model-destroyed"
           ]
+        },
+        "conditional": {
+          "const": true
         }
       },
       "if": {
@@ -5414,6 +5548,11 @@
         {
           "required": [
             "timing"
+          ]
+        },
+        {
+          "required": [
+            "when"
           ]
         },
         {
@@ -6026,6 +6165,9 @@
             },
             {
               "$ref": "#/$defs/dice"
+            },
+            {
+              "const": "all"
             }
           ]
         },
@@ -6071,12 +6213,25 @@
             ]
           }
         },
+        "after": {
+          "enum": [
+            "enemy-unit-destroyed",
+            "enemy-model-destroyed"
+          ]
+        },
+        "targetKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "excludedTargetKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
         "activation": {
           "$ref": "#/$defs/ref"
         },
         "to": {
           "enum": [
             "unit",
+            "bearer",
             "led-unit",
             "friendly"
           ]
@@ -6130,6 +6285,9 @@
         },
         "optional": {
           "const": true
+        },
+        "conditional": {
+          "const": true
         }
       },
       "allOf": [
@@ -6146,14 +6304,32 @@
               "activation"
             ],
             "not": {
-              "required": [
-                "when"
+              "anyOf": [
+                {
+                  "required": [
+                    "when"
+                  ]
+                },
+                {
+                  "required": [
+                    "after"
+                  ]
+                }
               ]
             }
           },
           "else": {
-            "required": [
-              "when"
+            "oneOf": [
+              {
+                "required": [
+                  "when"
+                ]
+              },
+              {
+                "required": [
+                  "after"
+                ]
+              }
             ]
           }
         },
@@ -6190,6 +6366,64 @@
             "properties": {
               "to": {
                 "const": "friendly"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "targetKeywords"
+                ]
+              },
+              {
+                "required": [
+                  "excludedTargetKeywords"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "after"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "wounds": {
+                "const": "all"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            },
+            "not": {
+              "required": [
+                "upTo"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "const": "bearer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "model"
               }
             }
           }
@@ -6465,8 +6699,17 @@
     "cp-gain-moment": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "timing"
+      "oneOf": [
+        {
+          "required": [
+            "timing"
+          ]
+        },
+        {
+          "required": [
+            "when"
+          ]
+        }
       ],
       "properties": {
         "timing": {
@@ -6539,11 +6782,34 @@
             }
           ]
         },
+        "when": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/during"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "phase": {
+                  "not": {
+                    "const": "any"
+                  }
+                }
+              }
+            }
+          ]
+        },
         "condition": {
           "enum": [
             "on-battlefield",
             "warlord"
           ]
+        },
+        "roll": {
+          "$ref": "#/$defs/cp-gain-roll"
+        },
+        "conditional": {
+          "const": true
         }
       }
     },
@@ -6556,13 +6822,132 @@
       "properties": {
         "event": {
           "enum": [
-            "oath-deed-completed"
+            "oath-deed-completed",
+            "stratagem-target",
+            "enemy-unit-destroyed",
+            "enemy-model-destroyed"
           ]
+        },
+        "subject": {
+          "enum": [
+            "unit",
+            "bearer",
+            "friendly"
+          ]
+        },
+        "withinInches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipientKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "targetKeywords": {
+          "$ref": "#/$defs/selectors"
+        },
+        "roll": {
+          "$ref": "#/$defs/cp-gain-roll"
         },
         "conditional": {
           "const": true
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "oath-deed-completed"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "subject"
+                  ]
+                },
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "recipientKeywords"
+                  ]
+                },
+                {
+                  "required": [
+                    "targetKeywords"
+                  ]
+                },
+                {
+                  "required": [
+                    "roll"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "subject"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "stratagem-target"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "targetKeywords"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "subject"
+            ],
+            "properties": {
+              "subject": {
+                "const": "friendly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "withinInches"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "recipientKeywords"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "extra-attacks": {
       "type": "array",
@@ -7858,6 +8243,68 @@
         "Pain token",
         "Yield Point"
       ]
+    },
+    "during": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase",
+        "turn"
+      ],
+      "properties": {
+        "phase": {
+          "enum": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight",
+            "any"
+          ]
+        },
+        "turn": {
+          "enum": [
+            "own",
+            "opponent",
+            "any"
+          ]
+        }
+      }
+    },
+    "cp-gain-roll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "dice": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "bonus": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "if": {
+        "required": [
+          "dice"
+        ]
+      },
+      "else": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "maximum": 6
+          }
+        }
+      }
     }
   }
 }
