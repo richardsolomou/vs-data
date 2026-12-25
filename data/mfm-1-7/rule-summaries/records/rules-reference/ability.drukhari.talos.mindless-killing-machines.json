@@ -36,6 +36,47 @@
             }
           ]
         },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "fight",
+                "turn": "any",
+                "start": true
+              }
+            }
+          ]
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "EMPOWERED",
+              "to": "unit",
+              "when": {
+                "phase": "fight",
+                "turn": "any",
+                "start": true
+              },
+              "lasts": "phase",
+              "optional": true
+            }
+          ]
+        },
+        "extraAttacks": [
+          {
+            "kind": "after-destroyed",
+            "attack": "fight",
+            "to": "unit",
+            "when": "after-attacker",
+            "destroyedBy": "melee",
+            "roll": {
+              "min": 2
+            },
+            "conditional": true
+          }
+        ],
         "detail": {
           "actor": "controlling-player",
           "source": "datasheet-unit",

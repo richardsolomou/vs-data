@@ -47,12 +47,11 @@
           "limit": "phase",
           "when": {
             "at": "phase",
-            "after": {
-              "unresolved": "not typed yet; see the summary"
-            }
+            "after": "enemy-selected-to-fall-back"
           },
           "target": {
-            "triggering": true,
+            "count": 1,
+            "side": "friendly",
             "entity": "unit",
             "keywords": [
               "LEGIONES DAEMONICA",
@@ -70,9 +69,15 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
-        },
+        "movement": [
+          {
+            "kind": "fall-back",
+            "to": "enemy",
+            "engaged": true,
+            "must": "desperate-escape",
+            "battleShockedModifier": -1
+          }
+        ],
         "references": [
           {
             "kind": "core-rule",

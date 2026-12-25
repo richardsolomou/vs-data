@@ -48,9 +48,7 @@
           "limit": "phase",
           "when": {
             "at": "phase",
-            "after": {
-              "unresolved": "not typed yet; see the summary"
-            }
+            "after": "enemy-selected-charge-targets"
           },
           "target": {
             "count": 1,
@@ -72,9 +70,15 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Changes Leader attachment, model counts, engagement or a charge in progress, which changes the attacks other rules apply to; withheld."
-        },
+        "movement": [
+          {
+            "kind": "extra-move",
+            "to": "unit",
+            "conditional": true,
+            "move": "embark",
+            "when": "stratagem-used"
+          }
+        ],
         "detail": {
           "type": "battle-tactic",
           "trigger": {

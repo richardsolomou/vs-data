@@ -53,11 +53,10 @@
       "fields": {
         "stratagem": {
           "limit": "phase",
+          "restricted": true,
           "when": {
             "at": "phase",
-            "after": {
-              "unresolved": "not typed yet; see the summary"
-            }
+            "after": "enemy-selected-to-fall-back"
           },
           "target": {
             "count": 1,
@@ -78,9 +77,16 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Forces, modifies or prevents the losses a Fall Back's Desperate Escape tests inflict, casualties outside attacks the format can't state; withheld."
-        },
+        "movement": [
+          {
+            "kind": "fall-back",
+            "to": "enemy",
+            "engaged": true,
+            "must": "desperate-escape",
+            "battleShockedModifier": -1,
+            "conditional": true
+          }
+        ],
         "detail": {
           "window": {
             "phase": "Movement",

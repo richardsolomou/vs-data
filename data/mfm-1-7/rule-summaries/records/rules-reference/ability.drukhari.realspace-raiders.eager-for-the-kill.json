@@ -50,7 +50,32 @@
             "at": "phase-start"
           },
           "target": {
-            "unresolved": "not typed yet; see the summary"
+            "oneOf": [
+              {
+                "count": 2,
+                "upTo": true,
+                "side": "friendly",
+                "entity": "unit",
+                "keywords": [
+                  "WYCHES"
+                ],
+                "conditions": [
+                  "not-selected-to-move"
+                ]
+              },
+              {
+                "count": 1,
+                "side": "friendly",
+                "entity": "unit",
+                "keywords": [
+                  "DRUKHARI"
+                ],
+                "conditions": [
+                  "not-selected-to-move"
+                ],
+                "more": true
+              }
+            ]
           }
         },
         "reminder": {
@@ -62,9 +87,15 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
-        },
+        "movement": [
+          {
+            "kind": "roll",
+            "to": "unit",
+            "roll": "advance",
+            "fixed": 6,
+            "nonCumulative": true
+          }
+        ],
         "detail": {
           "type": "battle-tactic",
           "trigger": {

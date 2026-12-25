@@ -74,7 +74,35 @@
           }
         },
         "heals": {
-          "unresolved": "The heal follows this model destroying a CHARACTER unit, a trigger the block does not type."
+          "entries": [
+            {
+              "kind": "model",
+              "wounds": {
+                "dice": 1,
+                "sides": 3,
+                "bonus": 0
+              },
+              "upTo": true,
+              "after": "enemy-unit-destroyed",
+              "targetKeywords": [
+                "CHARACTER"
+              ],
+              "excludedTargetKeywords": [
+                "PSYKER"
+              ],
+              "to": "bearer"
+            },
+            {
+              "kind": "model",
+              "wounds": 3,
+              "upTo": true,
+              "after": "enemy-unit-destroyed",
+              "targetKeywords": [
+                "PSYKER CHARACTER"
+              ],
+              "to": "bearer"
+            }
+          ]
         },
         "detail": {
           "actor": "this model",

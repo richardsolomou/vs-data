@@ -1,28 +1,32 @@
 # Progress
 
-Measured progress of VS Data's records, regenerated with each converted update, which replaces any edit made here. A record counts as done when it has no `gaps` and no `unresolved` block; abilities, Stratagems, Detachment rules, Enhancements, mission awards and mission actions must also carry typed effects, a rule read as changing no attack counts as typed (`combat: null`), a unit's Transport ability that says nothing beyond its capacity is done when its transport profile types that capacity, an ability that only joins its unit to another, or lets Leaders join it in another's place, is done when its attachment profile types that, and a mission card or twist is done when its mission pack types it with nothing unresolved.
+Measured progress of VS Data's records, regenerated with each converted update, which replaces any edit made here. A record counts as done when it has no `unresolved` block and no `gaps`, other than one that states what the source prints (`printed`) or the models a rule adds (`addedModels`); abilities, Stratagems, Detachment rules, Enhancements and mission awards must also carry typed effects, a rule read as changing no attack counts as typed (`combat: null`), a unit's Transport ability that says nothing beyond its capacity is done when its transport profile types that capacity, an ability that only joins its unit to another, or lets Leaders join it in another's place, is done when its attachment profile types that, and a mission card, twist or action is done when its mission pack types it with nothing unresolved.
+
+A record that leaves out only what no official source prints (`no-source`) is neither done nor open work, so it has a column of its own.
 
 Last updated 2026-12-25.
 
 Each cell is done / total (%).
 
-| Records | MFM 1.7 (current) |
-| --- | ---: |
-| Unit rosters | 1499 / 1500 (99.9%) |
-| Model and weapon profiles | 10274 / 10325 (99.5%) |
-| Abilities with typed effects | 3183 / 3571 (89.1%) |
-| Stratagems with effects | 916 / 1213 (75.5%) |
-| Detachment rules | 284 / 305 (93.1%) |
-| Enhancements | 686 / 817 (83.9%) |
-| Attachments | 477 / 479 (99.5%) |
-| Transports | 134 / 145 (92.4%) |
-| Missions and twists with structured data | 278 / 294 (94.5%) |
+| Records | MFM 1.7 (current) | No official source prints it |
+| --- | ---: | ---: |
+| Unit rosters | 1500 / 1501 (99.9%) | 1 |
+| Model and weapon profiles | 10310 / 10339 (99.7%) | 29 |
+| Abilities with typed effects | 3329 / 3572 (93.1%) | 0 |
+| Stratagems with effects | 1018 / 1213 (83.9%) | 0 |
+| Detachment rules | 284 / 305 (93.1%) | 0 |
+| Enhancements | 729 / 817 (89.2%) | 0 |
+| Attachments | 477 / 479 (99.5%) | 0 |
+| Transports | 134 / 145 (92.4%) | 11 |
+| Missions and twists with structured data | 293 / 294 (99.6%) | 0 |
 
-Of those done in MFM 1.7 (current), the only typed fact is that the rule changes no attack, whatever else its summary says, for: Abilities with typed effects 356; Stratagems with effects 296; Detachment rules 61; Enhancements 50.
+Of those done in MFM 1.7 (current), the only typed fact is that the rule changes no attack, whatever else its summary says, for: Abilities with typed effects 374; Stratagems with effects 234; Detachment rules 61; Enhancements 50.
+
+The rule itself leaves a question open, so nothing more can be typed until the publisher settles it: BOOBY TRAP.
 
 ## Units by faction, MFM 1.7 (current)
 
-A unit is ticked when its roster definition is complete and its profiles, attachment and transport have no gaps.
+A unit is ticked when its roster definition is complete and its profiles, attachment and transport leave nothing out. One without a box is complete but for what no official source prints, which it names.
 
 <details><summary>Adepta Sororitas: 41 / 41</summary>
 
@@ -70,7 +74,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Adeptus Astartes: 179 / 181</summary>
+<details><summary>Adeptus Astartes: 179 / 181, and 2 but for what no official source prints</summary>
 
 - [x] Adrax Agatone
 - [x] Aethon Shaan
@@ -99,7 +103,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Captain in Gravis Armour
 - [x] Captain in Phobos Armour
 - [x] Captain in Terminator Armour
-- [ ] Captain on Bike (unit-profile: baseSize no-source)
+- Captain on Bike: no official source prints unit-profile: baseSize
 - [x] Captain on Bike
 - [x] Captain Titus
 - [x] Captain with Jump Pack
@@ -233,7 +237,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Techmarine on Bike
 - [x] Terminator Assault Squad
 - [x] Terminator Squad
-- [ ] Terminus Ultra (transport-profile: capacity no-source)
+- Terminus Ultra: no official source prints transport-profile: capacity
 - [x] Terrax-pattern Termite
 - [x] Thunderfire Cannon
 - [x] Thunderhawk Gunship
@@ -297,7 +301,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Adeptus Mechanicus: 40 / 41</summary>
+<details><summary>Adeptus Mechanicus: 40 / 41, and 1 but for what no official source prints</summary>
 
 - [x] Archaeopter Fusilave
 - [x] Archaeopter Stratoraptor
@@ -339,7 +343,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Technoarcheologist
 - [x] Terrax-Pattern Termite
 - [x] Thulia Ghuld
-- [ ] X-101 (unit-profile: baseSize no-source)
+- X-101: no official source prints unit-profile: baseSize
 
 </details>
 
@@ -352,16 +356,16 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Aeldari: 23 / 26</summary>
+<details><summary>Aeldari: 26 / 26</summary>
 
 - [x] Amallyn Shadowguide
 - [x] Autarch Skyrunner
 - [x] Bonesinger
 - [x] Cobra
-- [ ] Corsair Cloud Dancer Band (weapon-profile: armourPenetration unrepresentable)
+- [x] Corsair Cloud Dancer Band
 - [x] Corsair Reaver Band
 - [x] Craftworld Warleader
-- [ ] Firestorm (weapon-profile: armourPenetration unrepresentable)
+- [x] Firestorm
 - [x] Ghost Warrior
 - [x] Hornet
 - [x] Illic Nightspear
@@ -376,24 +380,25 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Skyrunner
 - [x] Vampire Hunter
 - [x] Vampire Raider
-- [ ] Warp Hunter (weapon-profile: armourPenetration unrepresentable)
+- [x] Warp Hunter
 - [x] Wasp Assault Walker
 - [x] Webway Gate
 - [x] Wraithseer
 
 </details>
 
-<details><summary>Agents of the Imperium: 47 / 48</summary>
+<details><summary>Agents of the Imperium: 48 / 49, and 1 but for what no official source prints</summary>
 
 - [x] Aquila Kill Team
 - [x] Callidus Assassin
 - [x] Corvus Blackstar
 - [x] Culexus Assassin
 - [x] Daemonhost
+- [x] Damned Legionnaires
 - [x] Deathwatch Agent
 - [x] Deathwatch Kill Team
 - [x] Deathwatch Terminator Squad
-- [ ] Enthroned Agent (unit-profile: baseSize no-source)
+- Enthroned Agent: no official source prints unit-profile: baseSize
 - [x] Eversor Assassin
 - [x] Exaction Squad
 - [x] Fortis Kill Team
@@ -436,7 +441,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Astra Militarum: 135 / 138</summary>
+<details><summary>Astra Militarum: 136 / 138, and 2 but for what no official source prints</summary>
 
 - [x] ‘Iron Hand’ Straken
 - [x] Aegis Defence Line
@@ -479,7 +484,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Death Korps of Krieg
 - [x] Death Rider Commissar
 - [x] Death Riders
-- [ ] Deathstrike (weapon-profile: range unrepresentable)
+- [x] Deathstrike
 - [x] Dominus Armoured Siege Bombard
 - [x] Doomhammer
 - [x] Earthshaker Carriage Battery
@@ -529,7 +534,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Medusa Carriage Battery
 - [x] Militarum Tempestus Command Squad
 - [x] Ministorum Priest
-- [ ] Minotaur (transport-profile: capacity no-source)
+- Minotaur: no official source prints transport-profile: capacity
 - [x] Mukaali Riders
 - [x] Munitorum Servitors
 - [x] Nork Deddog
@@ -572,7 +577,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Valdor
 - [x] Valkyrie
 - [x] Valkyrie Sky Talon
-- [ ] Vendetta Gunship (transport-profile: capacity no-source)
+- Vendetta Gunship: no official source prints transport-profile: capacity
 - [x] Voss-pattern Lightning
 - [x] Vulture Gunship
 - [x] Wyvern
@@ -759,7 +764,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Death Guard: 50 / 52</summary>
+<details><summary>Death Guard: 50 / 52, and 2 but for what no official source prints</summary>
 
 - [x] Beasts of Nurgle
 - [x] Biologus Putrifier
@@ -791,7 +796,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Lord of Poxes
 - [x] Lord of Virulence
 - [x] Malignant Plaguecaster
-- [ ] Mastodon (transport-profile: capacity no-source)
+- Mastodon: no official source prints transport-profile: capacity
 - [x] Miasmic Malignifier
 - [x] Mortarion
 - [x] Myphitic Blight-haulers
@@ -809,21 +814,21 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Rotigus
 - [x] Sicaran
 - [x] Tallyman
-- [ ] Terrax-pattern Termite (transport-profile: capacity no-source)
+- Terrax-pattern Termite: no official source prints transport-profile: capacity
 - [x] Tri-lobe Vectors
 - [x] Typhon
 - [x] Typhus
 
 </details>
 
-<details><summary>Deathwatch: 9 / 10</summary>
+<details><summary>Deathwatch: 9 / 10, and 1 but for what no official source prints</summary>
 
 - [x] Corvus Blackstar
 - [x] Deathwatch Terminator Squad
 - [x] Deathwatch Veterans
 - [x] Decimus Kill Team
 - [x] Fortis Kill Team
-- [ ] Indomitor Kill Team (weapon-profile: onlyAgainst no-source)
+- Indomitor Kill Team: no official source prints weapon-profile: onlyAgainst
 - [x] Spectrus Kill Team
 - [x] Talonstrike Kill Team
 - [x] Watch Captain Artemis
@@ -971,7 +976,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Heretic Astartes: 93 / 96</summary>
+<details><summary>Heretic Astartes: 94 / 96, and 2 but for what no official source prints</summary>
 
 - [x] Abaddon the Despoiler
 - [x] Accursed Cultists
@@ -1033,7 +1038,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Master of Executions
 - [x] Master of Possession
 - [x] Masters of the Maelstrom
-- [ ] Mastodon (transport-profile: capacity no-source)
+- Mastodon: no official source prints transport-profile: capacity
 - [x] Maulerfiend
 - [x] Mutilators
 - [x] Mutoid Vermin
@@ -1047,7 +1052,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Red Corsairs Raiders
 - [x] Red Corsairs Reave-Captain
 - [x] Renegade Enforcer
-- [ ] Renegade Heavy Weapons Squad (weapon-profile: armourPenetration unrepresentable)
+- [x] Renegade Heavy Weapons Squad
 - [x] Renegade Ogryn Beast Handler
 - [x] Renegade Ogryn Brutes
 - [x] Renegade Plague Ogryns
@@ -1061,7 +1066,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Sorcerer on Steed of Slaanesh
 - [x] Sorcerous Champion
 - [x] Soul Forge Tyrant
-- [ ] Terrax-pattern Termite (transport-profile: capacity no-source)
+- Terrax-pattern Termite: no official source prints transport-profile: capacity
 - [x] Traitor Enforcer
 - [x] Traitor Guardsmen Squad
 - [x] Typhon
@@ -1130,7 +1135,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Legiones Daemonica: 67 / 70</summary>
+<details><summary>Legiones Daemonica: 69 / 70, and 1 but for what no official source prints</summary>
 
 - [x] Aetaos'rau'keres
 - [x] An'ggrath the Unbound
@@ -1140,7 +1145,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Bloodletters
 - [x] Bloodmaster
 - [x] Bloodthirster
-- [ ] Blue Horrors (weapon-profile: wargear no-target)
+- [x] Blue Horrors
 - [x] Burning Chariot
 - [x] Changecaster
 - [x] Contorted Epitome
@@ -1172,7 +1177,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Keeper of Secrets
 - [x] Lord of Change
 - [x] Nurglings
-- [ ] Pink Horrors (unit-profile: models no-target; weapon-profile: wargear no-target)
+- [x] Pink Horrors
 - [x] Plague Drones
 - [x] Plague Toads
 - [x] Plaguebearers
@@ -1199,13 +1204,13 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] The Changeling
 - [x] The Masque of Slaanesh
 - [x] Tormentbringer
-- [ ] Tormentbringer on Exalted Seeker Chariot (unit-profile: baseSize no-source)
+- Tormentbringer on Exalted Seeker Chariot: no official source prints unit-profile: baseSize
 - [x] Tranceweaver
 - [x] Zarakynel
 
 </details>
 
-<details><summary>Necrons: 66 / 67</summary>
+<details><summary>Necrons: 66 / 67, and 1 but for what no official source prints</summary>
 
 - [x] Annihilation Barge
 - [x] Anrakyr the Traveller
@@ -1272,25 +1277,25 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Trazyn the Infinite
 - [x] Triarch Praetorians
 - [x] Triarch Stalker
-- [ ] Triarchal Overseer (unit-profile: baseSize no-source)
+- Triarchal Overseer: no official source prints unit-profile: baseSize
 - [x] Vargard Obyron
 
 </details>
 
-<details><summary>Orks: 72 / 92</summary>
+<details><summary>Orks: 72 / 92, and 20 but for what no official source prints</summary>
 
-- [ ] Attack Fighta (unit-profile: baseSize no-source)
+- Attack Fighta: no official source prints unit-profile: baseSize
 - [x] Bannernob
 - [x] Battlewagon
 - [x] Beast Snagga Boyz
 - [x] Beastboss
 - [x] Beastboss on Squigosaur
-- [ ] Big Gunz (unit-profile: baseSize no-source; weapon-profile: strength unrepresentable)
+- Big Gunz: no official source prints unit-profile: baseSize
 - [x] Big Mek
 - [x] Big Mek Dakkarig
 - [x] Big Mek in Mega Armour
-- [ ] Big Mek on Warbike (unit-profile: baseSize no-source)
-- [ ] Big Mek with Kustom Force Field (unit-profile: baseSize no-source)
+- Big Mek on Warbike: no official source prints unit-profile: baseSize
+- Big Mek with Kustom Force Field: no official source prints unit-profile: baseSize
 - [x] Big Mek with Shokk Attack Gun
 - [x] Big Trakk
 - [x] Big’Ed Bossbunka
@@ -1302,32 +1307,32 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Breaka Boyz
 - [x] Burna Boyz
 - [x] Burna‑bommer
-- [ ] Chinork Warkopta (unit-profile: baseSize no-source)
-- [ ] Da Red Gobbo (unit-profile: baseSize no-source)
+- Chinork Warkopta: no official source prints unit-profile: baseSize
+- Da Red Gobbo: no official source prints unit-profile: baseSize
 - [x] Da Red Gobbo's A-bomb-inable Snowman
 - [x] Da Red Gobbo's Tinboy
 - [x] Dakkajet
 - [x] Deff Dread
-- [ ] Deff Rolla Battle Fortress (unit-profile: baseSize no-source; weapon-profile: strength unrepresentable)
+- Deff Rolla Battle Fortress: no official source prints unit-profile: baseSize
 - [x] Deffkilla Wartrike
 - [x] Deffkoptas
-- [ ] Deffkoptas with Big Shootas (unit-profile: baseSize no-source)
-- [ ] Fighta-Bommer (unit-profile: baseSize no-source)
+- Deffkoptas with Big Shootas: no official source prints unit-profile: baseSize
+- Fighta-Bommer: no official source prints unit-profile: baseSize
 - [x] Flash Gitz
 - [x] Gargantuan Squiggoth
 - [x] Ghazghkull Thraka
 - [x] Gorkanaut
 - [x] Gretchin
-- [ ] Grot Bomm Launcha (unit-profile: baseSize no-source)
+- Grot Bomm Launcha: no official source prints unit-profile: baseSize
 - [x] Grot Mega-tank
 - [x] Grot Tanks
-- [ ] Grotmas Gitz (roster: core abilities not read; unit-profile: baseSize no-source)
+- Grotmas Gitz: no official source prints roster: core abilities, unit-profile: baseSize
 - [x] Gunwagon
 - [x] Hordeboss
 - [x] Hunta Rig
-- [ ] Kannonwagon (unit-profile: baseSize no-source)
+- Kannonwagon: no official source prints unit-profile: baseSize
 - [x] Kaptin Badrukk
-- [ ] Kill Krusha (unit-profile: baseSize no-source)
+- Kill Krusha: no official source prints unit-profile: baseSize
 - [x] Kill Rig
 - [x] Kill Tank
 - [x] Killa Kans
@@ -1335,30 +1340,30 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Lifta Wagon
 - [x] Lootas
 - [x] Mad Dok Grotsnik
-- [ ] Mega Dread (unit-profile: baseSize no-source)
+- Mega Dread: no official source prints unit-profile: baseSize
 - [x] Meganobz
 - [x] Mek
 - [x] Mek Gunz
-- [ ] Meka-Dread (unit-profile: baseSize no-source)
+- Meka-Dread: no official source prints unit-profile: baseSize
 - [x] Mekboy Workshop
 - [x] Morkanaut
 - [x] Mozrog Skragbad
 - [x] Nazdreg
 - [x] Nobz
-- [ ] Nobz on Warbikes (unit-profile: baseSize no-source)
+- Nobz on Warbikes: no official source prints unit-profile: baseSize
 - [x] Painboss
 - [x] Painboy
-- [ ] Painboy on Warbike (unit-profile: baseSize no-source)
+- Painboy on Warbike: no official source prints unit-profile: baseSize
 - [x] Rukkatrukk Squigbuggies
 - [x] Runtherd
-- [ ] Skorchas (unit-profile: baseSize no-source)
-- [ ] Squiggoth (unit-profile: baseSize no-source)
+- Skorchas: no official source prints unit-profile: baseSize
+- Squiggoth: no official source prints unit-profile: baseSize
 - [x] Squighog Boyz
 - [x] Stompa
 - [x] Stormboyz
 - [x] Tankbustas
 - [x] Trukk
-- [ ] Ufthak Blackhawk (unit-profile: baseSize no-source)
+- Ufthak Blackhawk: no official source prints unit-profile: baseSize
 - [x] Upstart Gretchin
 - [x] Warbikers
 - [x] Warboss
@@ -1418,7 +1423,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>T’au Empire: 65 / 66</summary>
+<details><summary>T’au Empire: 66 / 66</summary>
 
 - [x] Aun’Shi
 - [x] Aun’Va
@@ -1480,7 +1485,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] The Twin Lance
 - [x] Tidewall Droneport
 - [x] Tidewall Gunrig
-- [ ] Tidewall Shieldline (unit-profile: toughness unrepresentable; unit-profile: save unrepresentable; unit-profile: wounds unrepresentable; unit-profile: leadership unrepresentable)
+- [x] Tidewall Shieldline
 - [x] Tiger Shark
 - [x] TX42 Piranha
 - [x] Vespid Stingwings
@@ -1489,10 +1494,10 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Thousand Sons: 41 / 45</summary>
+<details><summary>Thousand Sons: 43 / 45, and 2 but for what no official source prints</summary>
 
 - [x] Ahriman
-- [ ] Blue Horrors (weapon-profile: wargear no-target)
+- [x] Blue Horrors
 - [x] Brayherd Chieftain
 - [x] Brayherd Shaman
 - [x] Cerberus
@@ -1518,10 +1523,10 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Lord of Change
 - [x] Magister
 - [x] Magnus the Red
-- [ ] Mastodon (transport-profile: capacity no-source)
+- Mastodon: no official source prints transport-profile: capacity
 - [x] Maulerfiend
 - [x] Mutalith Vortex Beast
-- [ ] Pink Horrors (unit-profile: models no-target; weapon-profile: wargear no-target)
+- [x] Pink Horrors
 - [x] Rapier Carrier
 - [x] Rubric Marines
 - [x] Scarab Occult Terminators
@@ -1530,7 +1535,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Sicaran
 - [x] Sorcerer
 - [x] Sorcerer in Terminator Armour
-- [ ] Terrax-pattern Termite (transport-profile: capacity no-source)
+- Terrax-pattern Termite: no official source prints transport-profile: capacity
 - [x] Typhon
 - [x] Tzaangor Enlightened
 - [x] Tzaangor Enlightened with Fatecaster Greatbows
@@ -1548,7 +1553,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Tyranids: 58 / 60</summary>
+<details><summary>Tyranids: 58 / 60, and 2 but for what no official source prints</summary>
 
 - [x] Barbed Hierodule
 - [x] Barbgaunts
@@ -1570,7 +1575,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Hormagaunts
 - [x] Hyperadapted Raveners
 - [x] Lictor
-- [ ] Macro Organism (unit-profile: baseSize no-source)
+- Macro Organism: no official source prints unit-profile: baseSize
 - [x] Malanthrope
 - [x] Maleceptor
 - [x] Mawloc
@@ -1583,7 +1588,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Norn Emissary
 - [x] Old One Eye
 - [x] Parasite of Mortrex
-- [ ] Prime Organism (unit-profile: baseSize no-source)
+- Prime Organism: no official source prints unit-profile: baseSize
 - [x] Psychophage
 - [x] Pyrovores
 - [x] Raveners
@@ -1638,7 +1643,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>World Eaters: 39 / 41</summary>
+<details><summary>World Eaters: 39 / 41, and 2 but for what no official source prints</summary>
 
 - [x] Angron
 - [x] Bloodcrushers
@@ -1673,13 +1678,13 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Lord Invocatus
 - [x] Lord on Juggernaut
 - [x] Master of Executions
-- [ ] Mastodon (transport-profile: capacity no-source)
+- Mastodon: no official source prints transport-profile: capacity
 - [x] Maulerfiend
 - [x] Rapier Carrier
 - [x] Sicaran
 - [x] Skarbrand
 - [x] Slaughterbound
-- [ ] Terrax-pattern Termite (transport-profile: capacity no-source)
+- Terrax-pattern Termite: no official source prints transport-profile: capacity
 - [x] Typhon
 
 </details>
@@ -1690,6 +1695,7 @@ The share done in the rules version current at each update. A number in brackets
 
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.1% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 99.5% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89.1% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 83.7% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |

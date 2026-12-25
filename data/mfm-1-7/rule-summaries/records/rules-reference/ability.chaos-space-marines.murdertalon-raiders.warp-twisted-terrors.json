@@ -47,9 +47,7 @@
           "limit": "phase",
           "when": {
             "at": "phase",
-            "after": {
-              "unresolved": "not typed yet; see the summary"
-            }
+            "after": "friendly-ended-move"
           },
           "target": {
             "triggering": true,
@@ -68,8 +66,20 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
+        "battleShock": {
+          "tests": [
+            {
+              "to": "within",
+              "withinInches": 9,
+              "visible": true,
+              "select": "one",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "modifier": -1
+            }
+          ]
         },
         "detail": {
           "detachment": "Murdertalon Raiders",
