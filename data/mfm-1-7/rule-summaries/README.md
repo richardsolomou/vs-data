@@ -11,7 +11,7 @@ Every summary is original wording, checked against the official sources it cites
 
 6,773 records cite the signed app build in force at the update's cutoff, Warhammer 40,000: The App 2.9.0, data build 1008, released 2026-12-09; 744 records that no app row carries cite only the dated Games Workshop page that prints it, and 9 records only the official rules site's page. 277 records are provisional: no official source in reach prints the rule (abilities of Crucible datasheets, printed only in the Crucible of Champions book), so they cite nothing and carry `provisional: true` until one does, naming that book as `source`. 1,473 records cite the Games Workshop PDF page that prints the rule, which is then their `source`. 10 records cite the official rules site's `Warhammer 40,000 rules, release 1.7` page, a source of its own, which is their `source` where neither a PDF page nor an app row prints the rule: the release replaces it or prints it alone. 25 records rest on a reading the sources leave open and carry an `interpretation` flag.
 
-Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 203 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 3437, `grants` 539, `weaponAbilities` 140, `reminder` 2294, `reserves` 1, `invulnerableSave` 137, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 35, `options` 92, `attachment` 133, `movement` 278, `battleShock` 92, `coreStratagems` 57, `restores` 74, `references` 4769 (5,672 records with at least one). 202 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
+Typed facts follow the [rule facts](../../../docs/rule-facts.md) format: 817 Enhancements carry their eligibility and 203 awards their scoring from the app build's rows, and drafted structure is in `detail`. Effect blocks, read from each rule as the app build prints it, or a Warhammer Legends ability's PDF page: `combat` 3451, `grants` 539, `weaponAbilities` 140, `reminder` 2294, `reserves` 1, `invulnerableSave` 137, `upgradesWeapon` 23, `givenWeapon` 8, `roster` 35, `options` 103, `attachment` 133, `movement` 293, `battleShock` 98, `coreStratagems` 57, `restores` 74, `orders` 29, `resources` 19, `statuses` 29, `extraAttacks` 29, `enemyChanges` 33, `targeting` 11, `references` 4769 (5,686 records with at least one). 209 Crucible and Warhammer Legends abilities that no app row prints and no Legends page is read for have their blocks too. A record whose rule none of these prints has none; treat what its summary describes as not calculated.
 
 The `rosters`, `profiles` and `points` categories hold the update's datasheets, built from the app build: 1,063 units with roster definitions (1,318 wargear options), 1,125 stat lines and 5,185 weapon profiles, and the `mfm-1-7` points snapshot of 1,062 units, 256 Detachments and 817 Enhancements. Datasheets are modelled once, not once per Space Marine chapter; each unit lists the entry IDs saved rosters hold for it as `aliases`. Each Detachment outside Combat Patrol lists, in `stratagems` and `enhancements`, the rule summary IDs of the cards the app build gives it. The 27 Combat Patrol Detachments that the Combat Patrol pack's primaries name have records with their name and faction only. 30 factions list, in `armyRules`, the rule summary IDs of the army rules the app build prints for them, Strategic Commander on 20 and Super-heavy Walker on 2 among them; the other 8 have no army rule of their own in the app build and list none: Imperial Fists, Iron Hands, Raven Guard, Salamanders, Ultramarines, White Scars, `aeldari-2` and Unaligned Forces. A Space Marine chapter's list can be shorter than another's: Dark Angels lists only Combat Doctrines, as the app build prints. Every chapter also plays the army rules its parent lists. 817 listed Enhancements have an `enhancement` definition of who may take it and how often, from its rule facts. 340 Warhammer Legends datasheets the app does not carry come from Games Workshop's Legends PDFs, with their profiles and, in the `mfm-1-7-legends` snapshot, the costs of 330 of them from the Munitorum Field Manual's Legends section. 328 Legends datasheets have roster definitions typed from the PDF's composition, equipment and wargear options, and their weapon profiles name that wargear. 97 Crucible or promotional datasheets the app does not carry have roster definitions, stat lines, weapon profiles and Leader targets, each naming the publication that prints the datasheet as `source`; 12 Legends datasheets whose PDF states no loadout in typed form have a roster definition; and the `mfm-1-7-extra` and `mfm-1-7-extra-mfm` snapshots price those datasheets and 7 Legends datasheets the Field Manual's Legends section does not. The `mfm-1-7-legends-site` snapshot prices the Grey Knights Servitors, which neither the app nor the Field Manual's Legends section prices, as the official rules site's release 1.7 Legends view prints it. Each of these roster definitions was checked, for each choice together with the choices it changes, to accept exactly the loadouts the datasheet allows, and every weapon profile names wargear it fields.  A characteristic another of these units' choices changes is a gap, except on the Inspiring Devotee, Militant Commander, Kinhost Commander, Living Ancestor, Champion of the Chapter, Librarius Adept, Venerable Battle-Brother, Cohort Commander, Magos, Craftworld Warleader, Plague Lord, Plague Sorcerer, Dynastic Conqueror, Soul Forge Tyrant, Crucible Exalted Champion, Sorcerous Champion, Archtormentor, Flesh Crafter, Champion of Excess, Excruciator, Flawless Champion, Brayherd Chieftain, Brayherd Shaman, Magister, Node Organism, Hyperscientist, Skyrunner, Bloodcult Champion, Butcherlord, Daemonic Herald, Daemonic Charioteer, Immortal Champion and Tri-lobe Vectors, whose stat lines give the printed value while the rule each such choice gives states the change. The Immortal Champion has an Infernal cannon and Hellforged weapons for each Patron Specialism, each with that god's profiles, and each god's options offer only its own.
 
@@ -19,7 +19,7 @@ The `mission-packs` category holds the [mission pack](../../../docs/mission-pack
 
 The `mission-packs` category holds the [mission pack](../../../docs/mission-packs.md) Combat Patrol, built from the app build's mission tables: 0 force dispositions, 3 deployments, 3 layouts, 27 primary missions, 0 secondary cards and 0 twists. Award criteria and twist effects are the summaries above. Each member lists its app ID, in the catalogue's alias form, as `aliases`.
 
-The `combat-patrols` category holds the [Combat Patrols](../../../docs/combat-patrols.md) the app build prints: 27 patrols of 118 units, each with its models, loadouts, stat lines, keywords and core abilities, and the names of its Enhancements and Stratagems. 2 values of their datasheets are gaps: `adeptus-custodes.aquilan-talon.aquilan-talon-shield-captain leads: no-target`, `necrons.amonhotekhs-guard.overlord-amonhotekh baseSize: no-source`.
+The `combat-patrols` category holds the [Combat Patrols](../../../docs/combat-patrols.md) the app build prints: 27 patrols of 118 units, each with its models, loadouts, stat lines, keywords and core abilities, its Enhancements and Stratagems, and 346 summaries of their rules as `patrol-rule` records. 2 values of their datasheets are gaps: `adeptus-custodes.aquilan-talon.aquilan-talon-shield-captain leads: no-target`, `necrons.amonhotekhs-guard.overlord-amonhotekh baseSize: no-source`.
 
 The `terrain` category holds the [terrain records](../../../docs/terrain.md) of 45 layouts of Chapter Approved 2026-2027, each with its deployment map; and 3 layouts of Combat Patrol, each with its deployment map; and King of the Colosseum 1.0 and King of the Colosseum 2.0, a format no mission pack here lists, each naming the deployment map it is played with. Their positions and outlines are measured from the publisher's maps, which each record's `provenance` names.
 
@@ -603,63 +603,6 @@ Each row of the Base Size Guide in force that sizes no stat line of this release
 ## Unresolved
 
 Active entries without a record, by reason. An entry with several reasons is listed under each.
-
-### The Enhancement's rule is not drafted yet (54)
-
-- `patrol-rule` `adepta-sororitas.sanctuary-guardians.divine-miracle`
-- `patrol-rule` `adepta-sororitas.sanctuary-guardians.righteous-fervour`
-- `patrol-rule` `adeptus-custodes.aquilan-talon.coronal-plate`
-- `patrol-rule` `adeptus-custodes.aquilan-talon.goldenwrath-upgrade`
-- `patrol-rule` `adeptus-custodes.aquilan-wing.eagles-pinions-upgrade`
-- `patrol-rule` `adeptus-custodes.aquilan-wing.will-of-auramite`
-- `patrol-rule` `adeptus-custodes.tristraens-gilded-blades.comrades-in-wrath`
-- `patrol-rule` `adeptus-custodes.tristraens-gilded-blades.shattering-charge`
-- `patrol-rule` `adeptus-mechanicus.purge-corps-deltic-9.empowered-mechanisms`
-- `patrol-rule` `adeptus-mechanicus.purge-corps-deltic-9.miniaturised-autosimulacra`
-- `patrol-rule` `aeldari.kygharils-protectors.guided-jump`
-- `patrol-rule` `aeldari.kygharils-protectors.seers-hand`
-- `patrol-rule` `astra-militarum.draydens-lance.call-up-the-reserves`
-- `patrol-rule` `astra-militarum.draydens-lance.draydens-drill`
-- `patrol-rule` `black-templars.vow-sworn-of-vedrenn.divine-endurance`
-- `patrol-rule` `black-templars.vow-sworn-of-vedrenn.divine-protection`
-- `patrol-rule` `blood-angels.sanguinary-spearhead.masterful-fighter`
-- `patrol-rule` `blood-angels.sanguinary-spearhead.overwhelming-charge`
-- `patrol-rule` `chaos-space-marines.zarkans-daemonkin.infernal-infusion`
-- `patrol-rule` `chaos-space-marines.zarkans-daemonkin.prey-on-the-weak`
-- `patrol-rule` `dark-angels.the-vengeful-brethren.dutiful-defenders`
-- `patrol-rule` `dark-angels.the-vengeful-brethren.supreme-combatant`
-- `patrol-rule` `death-guard.maggot-lords.bountiful-regeneration`
-- `patrol-rule` `death-guard.maggot-lords.noisome-veil`
-- `patrol-rule` `drukhari.coven-of-agonies.superior-soulcraft`
-- `patrol-rule` `drukhari.coven-of-agonies.toxin-laced-blades`
-- `patrol-rule` `emperors-children.callous-blades.invigorating-agonies`
-- `patrol-rule` `emperors-children.callous-blades.martial-perfection`
-- `patrol-rule` `genestealer-cults.claw-of-ascension.heavy-munitions`
-- `patrol-rule` `genestealer-cults.claw-of-ascension.practiced-eye`
-- `patrol-rule` `grey-knights.crowes-sanctifiers.purifying-force`
-- `patrol-rule` `grey-knights.crowes-sanctifiers.sanctified-auspexes`
-- `patrol-rule` `imperial-agents.inquisitors-hand.killer-reflexes`
-- `patrol-rule` `imperial-agents.inquisitors-hand.sanctic-slayers`
-- `patrol-rule` `leagues-of-votann.bane-slayers-bulwark.brokhyr-barrage`
-- `patrol-rule` `leagues-of-votann.bane-slayers-bulwark.indomitable-exemplar`
-- `patrol-rule` `necrons.amonhotekhs-guard.metalline-might`
-- `patrol-rule` `necrons.amonhotekhs-guard.unblemished-legions`
-- `patrol-rule` `orks.ardmob.extra-platin`
-- `patrol-rule` `orks.ardmob.rallying-war-cry`
-- `patrol-rule` `space-marines.assault-force.battle-line-veterans`
-- `patrol-rule` `space-marines.assault-force.blade-masters`
-- `patrol-rule` `space-wolves.askars-wolfpack.aggressive-response`
-- `patrol-rule` `space-wolves.askars-wolfpack.lone-hunter`
-- `patrol-rule` `tau-empire.sudden-dawn-cadre.earth-caste-modifications`
-- `patrol-rule` `tau-empire.sudden-dawn-cadre.proximity-scanners`
-- `patrol-rule` `thousand-sons.prism-of-zadophon.foresight-of-the-changer`
-- `patrol-rule` `thousand-sons.prism-of-zadophon.warp-tainted-shells`
-- `patrol-rule` `tyranids.assault-brood.cerebral-parasites`
-- `patrol-rule` `tyranids.assault-brood.hive-champions-upgrade`
-- `patrol-rule` `tyranids.the-vardenghast-swarm.adapted-organism`
-- `patrol-rule` `tyranids.the-vardenghast-swarm.psychoclastic-overload`
-- `patrol-rule` `world-eaters.frenzied-reavers.bane-of-the-craven`
-- `patrol-rule` `world-eaters.frenzied-reavers.fearsome-presence`
 
 ### A wargear named by other records that has no record of its own (1)
 
