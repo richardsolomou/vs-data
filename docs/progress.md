@@ -12,7 +12,7 @@ Each cell is done / total (%).
 | --- | ---: | ---: |
 | Unit rosters | 1500 / 1501 (99.9%) | 1 |
 | Model and weapon profiles | 10310 / 10339 (99.7%) | 29 |
-| Abilities with typed effects | 3331 / 3572 (93.2%) | 0 |
+| Abilities with typed effects | 3329 / 3572 (93.1%) | 0 |
 | Stratagems with effects | 1018 / 1213 (83.9%) | 0 |
 | Detachment rules | 284 / 305 (93.1%) | 0 |
 | Enhancements | 729 / 817 (89.2%) | 0 |
@@ -1695,7 +1695,7 @@ The share done in the rules version current at each update. A number in brackets
 
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.2% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 100% | 92.4% | 99.6% |
+| 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.1% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 100% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89.1% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 83.7% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
