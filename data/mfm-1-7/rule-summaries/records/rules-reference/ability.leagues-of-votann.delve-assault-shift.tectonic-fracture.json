@@ -68,9 +68,27 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
-        },
+        "enemyChanges": [
+          {
+            "units": "hit",
+            "after": "stratagem-used",
+            "select": "one",
+            "lasts": "next-own-shooting-phase",
+            "changes": {
+              "move": -2
+            }
+          },
+          {
+            "units": "hit",
+            "after": "stratagem-used",
+            "select": "one",
+            "lasts": "next-own-shooting-phase",
+            "changes": {
+              "charge": -2
+            },
+            "conditional": true
+          }
+        ],
         "detail": {
           "detachment": "Dêlve Assault Shift",
           "trigger": {

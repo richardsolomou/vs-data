@@ -36,6 +36,52 @@
             }
           ]
         },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "conditional": true
+            }
+          ]
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "EMPOWERED",
+              "to": "unit",
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "lasts": "phase",
+              "optional": true,
+              "conditional": true
+            }
+          ]
+        },
+        "enemyChanges": [
+          {
+            "units": "hit",
+            "after": "shooting",
+            "select": "one",
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "lasts": "next-own-turn",
+            "state": "PINNED",
+            "changes": {
+              "move": -2,
+              "charge": -2
+            },
+            "conditional": true
+          }
+        ],
         "detail": {
           "actor": "controlling-player",
           "source": "datasheet-unit",

@@ -73,9 +73,30 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
-        },
+        "movement": [
+          {
+            "kind": "extra-move",
+            "to": "unit",
+            "move": "normal",
+            "distance": {
+              "dice": 1,
+              "sides": 6,
+              "bonus": 0
+            },
+            "when": "stratagem-used",
+            "distanceInstead": {
+              "distance": 6,
+              "conditions": [
+                {
+                  "kind": "for-units",
+                  "keywords": [
+                    "HALO OVERRIDE"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
         "detail": {
           "detachment": "Haloscreed Battle Clade",
           "trigger": {

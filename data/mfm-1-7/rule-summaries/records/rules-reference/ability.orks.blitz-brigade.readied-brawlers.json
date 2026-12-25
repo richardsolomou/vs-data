@@ -45,11 +45,10 @@
       "fields": {
         "stratagem": {
           "limit": "phase",
+          "restricted": true,
           "when": {
             "at": "phase",
-            "after": {
-              "unresolved": "not typed yet; see the summary"
-            }
+            "after": "friendly-ended-move"
           },
           "target": {
             "triggering": true,
@@ -68,9 +67,15 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
-        },
+        "movement": [
+          {
+            "kind": "transport",
+            "after": [
+              "normal"
+            ],
+            "as": "assault"
+          }
+        ],
         "references": [
           {
             "kind": "core-rule",

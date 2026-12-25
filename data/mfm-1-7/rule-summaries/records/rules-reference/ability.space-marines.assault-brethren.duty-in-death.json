@@ -66,9 +66,27 @@
             }
           ]
         },
-        "combat": {
-          "unresolved": "Names or depends on another rule, status, Order, doctrine or resource with combat effects, so its own combat can't be stated alone; withheld."
-        },
+        "extraAttacks": [
+          {
+            "kind": "after-destroyed",
+            "attack": "fight",
+            "to": "unit",
+            "when": "with-unit",
+            "lasts": "phase",
+            "roll": {
+              "min": 4
+            },
+            "rollInstead": {
+              "min": 3,
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "With the assault doctrine"
+                }
+              ]
+            }
+          }
+        ],
         "references": [
           {
             "kind": "ability",
