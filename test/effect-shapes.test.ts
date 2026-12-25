@@ -162,6 +162,7 @@ test("a Stratagem's effects name their moment and length, and nothing that is th
     ["enemyChanges", { ...picked, after: undefined, when: { phase: "shooting", turn: "own" } }],
     ["enemyChanges", { units: "within", withinInches: 6, changes: { leadership: 1 } }],
     ["enemyChanges", { units: "within", withinInches: 6, ...USED, changes: { leadership: 1 } }],
+    ["enemyChanges", { units: "engaged", changes: { leadership: 1 } }],
     ["enemyChanges", { ...hit, after: undefined }],
     ["extraAttacks", { ...reaction, after: "enemy-attacked", attacked: { to: "unit" } }],
     ["extraAttacks", { ...reaction, attacked: { to: "unit" } }],
@@ -235,14 +236,15 @@ function* spoiled(value: unknown): Generator<unknown> {
     for (const [field, held] of Object.entries(value)) for (const bad of spoiled(held)) yield { ...value, [field]: bad };
   }
 }
-// An entry of each form with every field it can hold at once.
+// An entry of each form with every field it can hold at once, but what only a Stratagem's has (`OWN`).
 const FULL: [string, object][] = [
-  ["extraAttacks", { ...STAYS, to: "friendly", withinInches: 6, select: "one", recipientKeywords: ["GROT"], modelKeywords: ["GROT GUNNER"], destroyedBy: "ranged", phase: "shooting", roll: { min: 6 }, optional: true, conditional: true }],
+  ["extraAttacks", { ...STAYS, to: "friendly", withinInches: 6, select: "one", recipientKeywords: ["GROT"], modelKeywords: ["GROT GUNNER"], destroyedBy: "ranged", phase: "shooting", roll: { min: 6 }, rollInstead: { min: 5, conditions: [{ kind: "charged" }] }, optional: true, conditional: true }],
   ["extraAttacks", { ...ANSWERS, attacked: { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], destroyed: true }, enemyKeywords: ["FLY"], phase: "fight", turn: "any", limit: "battle-round", armyLimit: true, conditional: true }],
   ["extraAttacks", { kind: "reaction", attack: "shoot", to: "bearer", after: "enemy-set-up", enemyWithinInches: 18 }],
   ["enemyChanges", { units: "hit", after: "fighting", select: "one", weapon: "Synthetic cannon", recipientKeywords: ["GROT"], excludedKeywords: ["FLY"], roll: { min: 6 }, lasts: "next-opponent-turn-end", state: "PINNED", changes: { move: -2, advance: -2, charge: -2, leadership: 1, tests: -1, objectiveControl: -1, detectionRange: 3 }, conditional: true }],
   ["enemyChanges", { units: "selected", withinInches: 18, visible: true, when: { phase: "command", turn: "opponent" }, lasts: "next-own-movement-phase", changes: { objectiveControlDivisor: 2 } }],
   ["targeting", { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], onlyWithinInches: 18, attacks: ["ranged", "melee"], detectionRange: -3, conditional: true }],
+  ["movement", { kind: "extra-move", to: "unit", move: "normal", distance: 6, distanceInstead: { distance: 9, conditions: [{ kind: "charged" }] }, when: "enemy-ended-move-within", enemyWithinInches: 9, turn: "opponent", limit: "turn", noChargeAfter: true, conditional: true }],
   ["movement", { ...ESCAPES, recipientKeywords: ["GROT"], excludedKeywords: ["FLY"], asBattleShocked: true, battleShockedModifier: -1, conditional: true }],
   ["movement", { kind: "fall-back", to: "enemy", must: "remain-stationary", unlessTest: "leadership", withinInches: 6 }],
 ];
