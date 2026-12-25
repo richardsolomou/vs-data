@@ -43,6 +43,7 @@ test("a reaction gives what its event needs, and an army limit needs a limit", (
   // A destroyed unit does not react, so only another unit can be the one destroyed.
   refuses("extraAttacks", { ...ANSWERS, attacked: { to: "unit", destroyed: true } });
   refuses("extraAttacks", { ...ANSWERS, after: "enemy-set-up" });
+  refuses("extraAttacks", { kind: "reaction", attack: "shoot", to: "unit", after: "enemy-set-up" });
   refuses("extraAttacks", { ...ANSWERS, enemyWithinInches: 8 });
   refuses("extraAttacks", { ...ANSWERS, armyLimit: true });
 });
