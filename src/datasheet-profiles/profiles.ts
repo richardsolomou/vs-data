@@ -7,9 +7,11 @@ import schema from "./profiles.v1.schema.json" with { type: "json" };
 // Mirrors profiles.v1.schema.json, which is the contract consumers rely on.
 /**
  * A field the record leaves out: no official source prints it, its target has no ID, or its value has no form here. On an
- * attachment's `conditional` gap, `entry` is the zero-based index of the entry its missing target belongs to.
+ * attachment's `conditional` gap, `entry` is the zero-based index of the entry its missing target belongs to. On a
+ * `models` or `wargear` gap, `addedModels` names the models a rule adds to the unit during the battle, which no roster
+ * fields: those the stat line describes, or those equipped with the weapon.
  */
-export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepresentable"; entry?: number; printed?: string };
+export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepresentable"; entry?: number; printed?: string; addedModels?: string[] };
 /** A roll of this value or more, so `3` means 3+. */
 export type Roll = number;
 /** A fixed amount, or dice such as `D6`, `2D3` or `D6+1`. */
@@ -481,7 +483,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
 
 /**
  * What is wrong with what a line of `kind` states and leaves out: a gap for a field the kind lacks or the line states, a
- * gap's `printed` or `entry` where it has no place, and a characteristic neither stated nor a gap. `except` lists the
+ * gap's `printed`, `addedModels` or `entry` where it has no place, and a characteristic neither stated nor a gap. `except` lists the
  * fields the line's own place in a record stands for, such as a Combat Patrol weapon's `wargear`.
  */
 export function statedErrors(at: string, kind: ProfileKind, line: { gaps?: Gap[] }, except: string[] = []): string[] {
@@ -495,7 +497,9 @@ export function statedErrors(at: string, kind: ProfileKind, line: { gaps?: Gap[]
       errors.push(`${at} states ${field} and also a gap for it`);
     }
   }
-  for (const { field, entry, printed, reason } of (data.gaps ?? []) as Gap[]) {
+  for (const { field, entry, printed, addedModels, reason } of (data.gaps ?? []) as Gap[]) {
+    const named = kind === "unit-profile" ? "models" : kind === "weapon-profile" ? "wargear" : undefined;
+    if (addedModels !== undefined && (reason !== "no-target" || field !== named)) errors.push(`${at} has added models on a ${reason} gap for ${field}, which only a no-target gap for a stat line's models or a weapon's wargear names`);
     if (printed !== undefined && reason !== "unrepresentable") errors.push(`${at} has a printed value on a ${reason} gap, which only an unrepresentable gap records`);
     if (entry === undefined) continue;
     if (kind !== "attachment" || field !== "conditional") errors.push(`${at} has a ${field} gap for an entry, which only a conditional gap names`);

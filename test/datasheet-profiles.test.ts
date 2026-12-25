@@ -455,6 +455,29 @@ test("only an unrepresentable gap records what the source prints", () => {
   assert.deepEqual([printed("unrepresentable"), printed("no-source")], [[], [`unit-profile:${WARDENS}.warden has a printed value on a no-source gap, which only an unrepresentable gap records`]]);
 });
 
+test("only a no-target gap for a stat line's models or a weapon's wargear names models a rule adds", () => {
+  const LINE = `${WARDENS}.warden`;
+  const added = (gap: object) =>
+    errors((_, recs) => {
+      const { data } = record(recs, "unit-profile", LINE);
+      delete data.models;
+      data.gaps = [{ field: "models", reason: "no-target", addedModels: ["Cinder Warden"], ...gap }];
+    });
+  assert.deepEqual(added({}), []);
+  assert.ok(added({ addedModels: [] }).includes(`unit-profile:${LINE} data/gaps/0/addedModels must NOT have fewer than 1 items`));
+  const refused = (reason: string, field: string) => `unit-profile:${LINE} has added models on a ${reason} gap for ${field}, which only a no-target gap for a stat line's models or a weapon's wargear names`;
+  assert.deepEqual(added({ reason: "no-source" }), [refused("no-source", "models")]);
+  assert.ok(added({ field: "invulnerableSave" }).includes(refused("no-target", "invulnerableSave")));
+  const weapon = (field: string) =>
+    errors((_, recs) => {
+      const data = recs.find((r) => r.kind === "weapon-profile")!.data as any;
+      delete data.wargear;
+      data.gaps = [{ field: "wargear", reason: "no-target", ...(field === "wargear" ? { addedModels: ["Cinder Warden"] } : {}) }, ...(field === "range" ? [{ field, reason: "no-target", addedModels: ["Cinder Warden"] }] : [])];
+    });
+  assert.deepEqual(weapon("wargear"), []);
+  assert.ok(weapon("range").some((e) => e.endsWith("has added models on a no-target gap for range, which only a no-target gap for a stat line's models or a weapon's wargear names")));
+});
+
 const STAFF = "synthetic.ember-staff";
 
 test("a conditional entry may need the joining unit to carry some wargear", () => {
