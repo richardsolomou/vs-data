@@ -4,7 +4,7 @@
 
 **Open Warhammer 40,000 rules data for army builders, battle trackers and reference apps.**
 
-[Releases](https://github.com/richardsolomou/vs-data/releases) · [Documentation](docs/README.md) · [Issues](https://github.com/richardsolomou/vs-data/issues)
+[Releases](https://github.com/richardsolomou/vs-data/releases) · [Documentation](docs/README.md) · [Progress](docs/progress.md) · [Issues](https://github.com/richardsolomou/vs-data/issues)
 
 [![License](https://img.shields.io/github/license/richardsolomou/vs-data)](LICENSE)
 
@@ -19,6 +19,8 @@ Catalogue IDs keep rules and other records linkable across updates. Pin the data
 VS Data describes what rules do, not how they are worded. Records hold structured mechanics, points and names with original summaries, and never copy Games Workshop rules text, artwork or PDFs. Each record cites the source it was checked against.
 
 The data belongs to no single app. Any app can use the same releases.
+
+The [progress page](docs/progress.md) shows how much of each kind of record is complete, and which units still have gaps.
 
 ## Use
 
