@@ -97,7 +97,7 @@ Keyword values are written in capitals. A **selector** is a keyword, keywords pr
 A Stratagem's effect acts at the moment its **When** names, on the unit its **Target** names. So in its blocks `unit` is that unit, and `movement`, `extraAttacks`, `enemyChanges` and `targeting` give no moment of their own:
 
 - An `extra-move` without `when` is made as the Stratagem is used. One with `when` is made later, at that moment.
-- A `reaction` has only `kind`, `attack`, `to` and, where the card says so, `onlyTriggering` and `conditional`. `onlyTriggering` means the unit `when.after` names, which must be typed.
+- A `reaction` has only `kind`, `attack`, `to` and, where the card says so, `onlyTriggering` and `conditional`. `onlyTriggering` means the enemy unit the **When** answers, whose `after` must be typed: the unit it names, or, after `friendly-destroyed`, the one that destroyed it.
 - An `after-destroyed` entry holds until the phase ends, for models destroyed after the Stratagem is used.
 - A `selected` entry has no `when`. A `hit` entry without `after` is about the attacks the unit made before the Stratagem was used.
 - A `targeting` entry always has `lasts`: until the `phase` or the `turn` ends. Only a Stratagem's entry has it.
