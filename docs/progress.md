@@ -16,7 +16,7 @@ Each cell is done / total (%).
 | Stratagems with effects | 1018 / 1213 (83.9%) | 0 |
 | Detachment rules | 284 / 305 (93.1%) | 0 |
 | Enhancements | 729 / 817 (89.2%) | 0 |
-| Attachments | 478 / 478 (100%) | 0 |
+| Attachments | 477 / 479 (99.5%) | 0 |
 | Transports | 134 / 145 (92.4%) | 11 |
 | Missions and twists with structured data | 293 / 294 (99.6%) | 0 |
 
@@ -685,7 +685,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Blood Angels: 25 / 25</summary>
+<details><summary>Blood Angels: 24 / 25</summary>
 
 - [x] Astorath
 - [x] Baal Predator
@@ -700,7 +700,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Death Company Dreadnought
 - [x] Death Company Dreadnought with Magna-Grapple
 - [x] Death Company Marines
-- [x] Death Company Marines with Boltguns
+- [ ] Death Company Marines with Boltguns (attachment: insteadOf no-target)
 - [x] Death Company Marines with Boltguns and Jump Packs
 - [x] Death Company Marines with Jump Packs
 - [x] Furioso Dreadnought
@@ -1379,7 +1379,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 
 </details>
 
-<details><summary>Space Wolves: 39 / 39</summary>
+<details><summary>Space Wolves: 38 / 39</summary>
 
 - [x] Arjac Rockfist
 - [x] Bjorn the Fell-handed
@@ -1394,7 +1394,7 @@ A unit is ticked when its roster definition is complete and its profiles, attach
 - [x] Krom Dragongaze
 - [x] Logan Grimnar
 - [x] Logan Grimnar on Stormrider
-- [x] Long Fangs
+- [ ] Long Fangs (attachment: insteadOf no-target)
 - [x] Lukas the Trickster
 - [x] Murderfang
 - [x] Njal Stormcaller
@@ -1695,7 +1695,7 @@ The share done in the rules version current at each update. A number in brackets
 
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.1% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 100% | 92.4% | 99.6% |
+| 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.1% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 99.5% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89.1% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 83.7% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
