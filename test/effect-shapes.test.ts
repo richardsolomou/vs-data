@@ -43,6 +43,7 @@ test("a reaction gives what its event needs, and an army limit needs a limit", (
   // A destroyed unit does not react, so only another unit can be the one destroyed.
   refuses("extraAttacks", { ...ANSWERS, attacked: { to: "unit", destroyed: true } });
   refuses("extraAttacks", { ...ANSWERS, after: "enemy-set-up" });
+  refuses("extraAttacks", { kind: "reaction", attack: "shoot", to: "unit", after: "enemy-set-up" });
   refuses("extraAttacks", { ...ANSWERS, enemyWithinInches: 8 });
   refuses("extraAttacks", { ...ANSWERS, armyLimit: true });
 });
@@ -115,7 +116,7 @@ test("only mortal wounds around units have a range, and only those around the ta
   assert.ok(!wounds({ timing: "outside-attacks", to: "destroyer" }, "attacker"));
 });
 
-test("a Stratagem carries none of the new blocks, and any other rule can hold one back as unresolved", () => {
+test("any rule can hold a block back as unresolved", () => {
   for (const block of ["extraAttacks", "enemyChanges", "targeting"]) {
     for (const shape of [ability, enhancement]) {
       assert.ok(shape({ [block]: { unresolved: "Not read." } }), block);
@@ -123,8 +124,103 @@ test("a Stratagem carries none of the new blocks, and any other rule can hold on
       assert.ok(!shape({ [block]: [{}] }), block);
       assert.ok(shape({ [block]: [FULL.find(([name]) => name === block)![1]] }), block);
     }
-    assert.ok(!stratagem({ [block]: { unresolved: "Not read." } }), block);
+    assert.ok(stratagem({ [block]: { unresolved: "Not read." } }), block);
   }
+});
+
+const WHEN = { limit: "phase", when: { at: "phase", after: "enemy-shot" }, target: { count: 1 } };
+const played = (block: string, entry: object, facts: object = WHEN) => stratagem({ stratagem: facts, [block]: [entry] });
+const USED = { after: "stratagem-used" };
+const OWN: [string, object][] = [
+  ["movement", { kind: "extra-move", to: "unit", move: "normal", distance: 6, when: "stratagem-used" }],
+  ["enemyChanges", { units: "selected", withinInches: 12, visible: true, ...USED, lasts: "phase", changes: { detectionRange: 6 } }],
+  ["enemyChanges", { units: "hit", select: "one", ...USED, lasts: "phase", changes: { detectionRange: 6 } }],
+  ["extraAttacks", { kind: "reaction", attack: "shoot", to: "unit", ...USED, onlyTriggering: true, conditional: true }],
+  ["extraAttacks", { ...STAYS, lasts: "phase", destroyedBy: "melee", modelKeywords: ["GROT"], roll: { min: 4 }, rollInstead: { min: 3, conditions: [{ kind: "for-units", keywords: ["GROT"] }] }, conditional: true }],
+  ["targeting", { to: "unit", onlyWithinInches: 18, attacks: ["ranged"], detectionRange: -3, lasts: "phase", conditional: true }],
+  ["targeting", { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], detectionRange: -3, lasts: "turn" }],
+];
+test("a Stratagem's effects act when it is used, which no other rule's can say", () => {
+  for (const [block, entry] of OWN) {
+    assert.ok(played(block, entry), `${block} ${ajv.errorsText(stratagem.errors)}`);
+    refuses(block, entry);
+    assert.ok(!enhancement({ [block]: [entry] }), block);
+    for (const bad of spoiled(entry)) assert.ok(!played(block, bad as object), JSON.stringify(bad));
+  }
+});
+test("a Stratagem's effects name their moment and length, and nothing that is the card's to say", () => {
+  const [move, picked, hit, reaction, stays, targeting] = OWN.map(([, entry]) => entry) as Record<string, unknown>[];
+  assert.ok(played("movement", { ...move, when: "after-shooting" }), "a move made later than the Stratagem is used");
+  assert.ok(played("enemyChanges", { ...hit, after: "shooting" }), "a unit hit by attacks made after it is used");
+  for (const [block, bad] of [
+    ["movement", { ...move, when: undefined }],
+    ["movement", { ...move, turn: "own" }],
+    ["movement", { ...move, limit: "turn" }],
+    ["enemyChanges", { ...picked, after: undefined }],
+    ["enemyChanges", { ...picked, after: "shooting" }],
+    ["enemyChanges", { ...picked, when: { phase: "shooting", turn: "own" } }],
+    ["enemyChanges", { ...picked, after: undefined, when: { phase: "shooting", turn: "own" } }],
+    ["enemyChanges", { units: "within", withinInches: 6, changes: { leadership: 1 } }],
+    ["enemyChanges", { units: "within", withinInches: 6, ...USED, changes: { leadership: 1 } }],
+    ["enemyChanges", { units: "engaged", changes: { leadership: 1 } }],
+    ["enemyChanges", { ...hit, after: undefined }],
+    ["extraAttacks", { ...reaction, after: "enemy-attacked", attacked: { to: "unit" } }],
+    ["extraAttacks", { ...reaction, attacked: { to: "unit" } }],
+    ["extraAttacks", { ...reaction, enemyWithinInches: 6 }],
+    ["extraAttacks", { ...reaction, to: "bearer" }],
+    ["extraAttacks", { ...reaction, phase: "shooting" }],
+    ["extraAttacks", { ...reaction, turn: "own" }],
+    ["extraAttacks", { ...reaction, limit: "turn" }],
+    ["extraAttacks", { ...reaction, enemyKeywords: ["FLY"] }],
+    ["extraAttacks", { ...stays, lasts: undefined }],
+    ["extraAttacks", { ...stays, optional: true }],
+    ["extraAttacks", { ...stays, to: "friendly", withinInches: 6 }],
+    ["targeting", { ...targeting, lasts: undefined }],
+    ["targeting", { ...targeting, to: "led-unit" }],
+  ] as [string, object][])
+    assert.ok(!played(block, JSON.parse(JSON.stringify(bad))), `${block} ${JSON.stringify(bad)}`);
+});
+test("a reaction at one enemy unit needs a When that names it", () => {
+  const reaction = OWN[3]![1];
+  const after = (event: string | undefined) => played("extraAttacks", reaction, { ...WHEN, when: { at: "phase", ...(event ? { after: event } : {}) } });
+  const events = schema.$defs.when.properties.after.else.enum;
+  assert.deepEqual(events.filter(after), events.filter((event) => event.startsWith("enemy-") || event === "friendly-destroyed"));
+  assert.ok(!after(undefined));
+});
+
+const KHORNE = [{ kind: "for-units", keywords: ["KHORNE"] }];
+test("a condition can change the roll a destroyed model stays on, or how far a unit moves", () => {
+  takes("extraAttacks", { ...STAYS, roll: { min: 4 }, rollInstead: { min: 3, conditions: KHORNE } });
+  refuses("extraAttacks", { ...STAYS, rollInstead: { min: 3, conditions: KHORNE } });
+  refuses("extraAttacks", { ...STAYS, roll: { min: 4 }, rollInstead: { min: 3, conditions: [] } });
+  const move = { kind: "extra-move", to: "unit", move: "normal", when: "after-shooting" };
+  takes("movement", { ...move, distance: { dice: 1, sides: 6, bonus: 0 }, distanceInstead: { distance: 6, conditions: KHORNE } });
+  refuses("movement", { ...move, distanceInstead: { distance: 6, conditions: KHORNE } });
+  refuses("movement", { ...move, distance: 3, distanceInstead: { distance: 6 } });
+});
+
+test("a Stratagem can answer each event cards print", () => {
+  for (const after of ["enemy-selected-to-fall-back", "enemy-selected-charge-targets", "friendly-selected-to-ingress", "friendly-selected-targets", "friendly-ended-move", "friendly-allocated-mortal-wound"])
+    assert.ok(stratagem({ stratagem: { ...WHEN, when: { at: "phase", after } } }), after);
+});
+
+test("a Stratagem can target one of two choices, or up to a number of units", () => {
+  const aims = (target: object) => stratagem({ stratagem: { ...WHEN, target } });
+  const conditions = schema.$defs.target.properties.conditions.items.enum;
+  assert.ok(aims({ oneOf: [{ count: 1, conditions }, { count: 1 }] }), "a choice takes what a target does");
+  const choices = [{ count: 2, upTo: true, side: "friendly", entity: "unit", keywords: ["GROT"] }, { count: 1, side: "friendly", entity: "unit", keywords: ["ORKS"], more: true }];
+  assert.ok(aims({ oneOf: choices }), ajv.errorsText(stratagem.errors));
+  assert.ok(aims({ oneOf: [{ triggering: true }, choices[1]] }));
+  assert.ok(aims(choices[0]!));
+  for (const bad of [{ oneOf: choices, count: 1 }, { oneOf: [choices[0]] }, { oneOf: [{ oneOf: choices }, choices[1]] }, { oneOf: [{ keywords: ["GROT"] }, choices[1]] }, { triggering: true, upTo: true }]) assert.ok(!aims(bad), JSON.stringify(bad));
+});
+
+test("a rule can stop every enemy unit using Fire Overwatch against its unit", () => {
+  const shape = (entry: object) => ability({ coreStratagems: [entry] });
+  const barred = { stratagem: "fire-overwatch", target: "enemy", denied: true };
+  assert.ok(shape(barred), ajv.errorsText(ability.errors));
+  assert.ok(shape({ ...barred, lasts: "turn", more: true }));
+  for (const bad of [{ ...barred, denied: undefined }, { ...barred, stratagem: "heroic-intervention" }, { ...barred, withinInches: 6 }, { ...barred, cp: { add: 1 } }, { ...barred, limit: "turn" }, { ...barred, target: "selected-enemy", lasts: "turn" }]) assert.ok(!shape(bad), JSON.stringify(bad));
 });
 
 /** Copies of `value`, each spoiled in one place: a flag that is false, a number that is 0, an empty list or name, or a field no form has. */
@@ -140,14 +236,15 @@ function* spoiled(value: unknown): Generator<unknown> {
     for (const [field, held] of Object.entries(value)) for (const bad of spoiled(held)) yield { ...value, [field]: bad };
   }
 }
-// An entry of each form with every field it can hold at once.
+// An entry of each form with every field it can hold at once, but what only a Stratagem's has (`OWN`).
 const FULL: [string, object][] = [
-  ["extraAttacks", { ...STAYS, to: "friendly", withinInches: 6, select: "one", recipientKeywords: ["GROT"], modelKeywords: ["GROT GUNNER"], destroyedBy: "ranged", phase: "shooting", roll: { min: 6 }, optional: true, conditional: true }],
+  ["extraAttacks", { ...STAYS, to: "friendly", withinInches: 6, select: "one", recipientKeywords: ["GROT"], modelKeywords: ["GROT GUNNER"], destroyedBy: "ranged", phase: "shooting", roll: { min: 6 }, rollInstead: { min: 5, conditions: [{ kind: "charged" }] }, optional: true, conditional: true }],
   ["extraAttacks", { ...ANSWERS, attacked: { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], destroyed: true }, enemyKeywords: ["FLY"], phase: "fight", turn: "any", limit: "battle-round", armyLimit: true, conditional: true }],
   ["extraAttacks", { kind: "reaction", attack: "shoot", to: "bearer", after: "enemy-set-up", enemyWithinInches: 18 }],
   ["enemyChanges", { units: "hit", after: "fighting", select: "one", weapon: "Synthetic cannon", recipientKeywords: ["GROT"], excludedKeywords: ["FLY"], roll: { min: 6 }, lasts: "next-opponent-turn-end", state: "PINNED", changes: { move: -2, advance: -2, charge: -2, leadership: 1, tests: -1, objectiveControl: -1, detectionRange: 3 }, conditional: true }],
   ["enemyChanges", { units: "selected", withinInches: 18, visible: true, when: { phase: "command", turn: "opponent" }, lasts: "next-own-movement-phase", changes: { objectiveControlDivisor: 2 } }],
   ["targeting", { to: "friendly", withinInches: 6, recipientKeywords: ["GROT"], onlyWithinInches: 18, attacks: ["ranged", "melee"], detectionRange: -3, conditional: true }],
+  ["movement", { kind: "extra-move", to: "unit", move: "normal", distance: 6, distanceInstead: { distance: 9, conditions: [{ kind: "charged" }] }, when: "enemy-ended-move-within", enemyWithinInches: 9, turn: "opponent", limit: "turn", noChargeAfter: true, conditional: true }],
   ["movement", { ...ESCAPES, recipientKeywords: ["GROT"], excludedKeywords: ["FLY"], asBattleShocked: true, battleShockedModifier: -1, conditional: true }],
   ["movement", { kind: "fall-back", to: "enemy", must: "remain-stationary", unlessTest: "leadership", withinInches: 6 }],
 ];
