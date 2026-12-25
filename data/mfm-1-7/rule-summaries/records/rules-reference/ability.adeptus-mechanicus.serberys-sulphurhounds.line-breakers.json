@@ -27,6 +27,111 @@
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
+        "combat": {
+          "readings": [
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "charged"
+                    },
+                    {
+                      "kind": "selected-target-in-engagement-range"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Every model in the unit engaged with it"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "before",
+                        "rolls": 1,
+                        "perModel": true,
+                        "outcomes": [
+                          {
+                            "min": 4,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "charged"
+                    },
+                    {
+                      "kind": "selected-target-in-engagement-range"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Every model in the unit engaged with it"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Charged from within 6\" of ADEPTUS MECHANICUS BATTLELINE"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "before",
+                        "rolls": 1,
+                        "perModel": true,
+                        "outcomes": [
+                          {
+                            "min": 2,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            }
+          ],
+          "trees": [
+            [
+              {
+                "reading": 0
+              }
+            ]
+          ],
+          "contexts": {
+            "own.one.known": 0,
+            "own.one.unknown": 0,
+            "own.many.known": 0,
+            "own.many.unknown": 0
+          }
+        },
         "detail": {
           "kind": "unit-ability",
           "datasheet": "Serberys Sulphurhounds",
