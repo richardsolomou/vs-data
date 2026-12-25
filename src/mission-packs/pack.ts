@@ -7,11 +7,15 @@ export type Turn = "own" | "opponent" | "any";
 export type Mode = "fixed" | "tactical";
 export type Source = { title: string; page?: string; url?: string };
 
-/** One moment an award can be claimed. `orBattleEnd` also allows it at the end of the battle when no such moment is left. */
+/**
+ * One moment an award can be claimed: `when-met` is the moment its criterion is met. `orBattleEnd` also allows it at the end
+ * of the battle when no such moment is left.
+ */
 export type ScoringWindow =
   | { at: "phase-end"; phase: Phase; turn: Turn; rounds?: RoundRange; orBattleEnd?: true }
   | { at: "turn-end"; turn: Turn; rounds?: RoundRange; orBattleEnd?: true }
-  | { at: "battle-end" };
+  | { at: "battle-end" }
+  | { at: "when-met"; rounds?: RoundRange };
 export type RoundRange = { from?: number; to?: number };
 
 /** Awards on one card add up, except that only one award in an `exclusive` group can be claimed at a moment. */

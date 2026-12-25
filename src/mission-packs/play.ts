@@ -2,12 +2,13 @@ import { isUnresolved } from "../record.ts";
 import type { Award, Cap, MissionPack, Mode, Phase, Primary, Secondary, ScoringWindow } from "./pack.ts";
 
 /**
- * A scoring moment seen from one player: `turn` is whose turn it is, `lastTurn` whose turn ended the battle.
+ * A scoring moment seen from one player, where `when-met` is the moment an award's criterion is met: `turn` is whose turn it is, `lastTurn` whose turn ended the battle.
  * `drawnLastTurn: false` says the card was drawn before this player's last turn, which keeps `orBattleEnd` closed.
  */
 export type Moment =
   | { at: "phase-end"; round: number; phase: Phase; turn: "own" | "opponent" }
   | { at: "turn-end"; round: number; turn: "own" | "opponent" }
+  | { at: "when-met"; round: number; turn: "own" | "opponent" }
   | { at: "battle-end"; round: number; lastTurn: "own" | "opponent"; drawnLastTurn?: boolean };
 
 /** The primary mission and battlefields a pack offers for two force dispositions, or null if it pairs them with none. */
@@ -39,6 +40,7 @@ export function windowOpen(window: ScoringWindow, moment: Moment): boolean {
   if (window.at === "battle-end") return moment.at === "battle-end";
   const { from = 1, to = Infinity } = window.rounds ?? {};
   if (moment.round < from || moment.round > to) return false;
+  if (window.at === "when-met") return moment.at === "when-met";
   // The opponent's turn that would close the window never comes when this player's turn ended the battle.
   if (moment.at === "battle-end")
     return window.orBattleEnd === true && window.turn === "opponent" && moment.lastTurn === "own" && moment.drawnLastTurn !== false;

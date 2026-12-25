@@ -175,6 +175,18 @@ test("an opponent's-turn award stays closed at the battle end when the card was 
 
 const battleEnd: Moment = { at: "battle-end", round: 4, lastTurn: "opponent" };
 
+test("an award scored as its criterion is met is open at that moment alone, in the rounds its window gives", () => {
+  const value = raw();
+  value.primaries[1].awards[0].windows = [{ at: "when-met", rounds: { from: 2 } }];
+  const result = validatePack(value);
+  assert.ok(result.ok, JSON.stringify(result));
+  const { id, awards } = result.pack.primaries[1]!;
+  const errors = (moment: Moment) => scoreCard(result.pack, card(result.pack, id), [{ award: awards[0]!.id, times: 1 }], moment, none).errors.length;
+  assert.deepEqual([errors({ at: "when-met", round: 2, turn: "opponent" }), errors({ at: "when-met", round: 1, turn: "own" }), errors(turnEnd(2)), errors(battleEnd)], [0, 1, 1, 1]);
+  value.primaries[1].awards[0].windows = [{ at: "when-met", rounds: { from: 5 } }];
+  assert.deepEqual(validatePack(value), { ok: false, errors: ["/primaries/1/awards/0/windows/0/rounds is after the last battle round"] });
+});
+
 test("a battle-end primary counts against the round cap", () => {
   const p = pack();
   assert.equal(scoreCard(p, card(p, "last-stand"), [{ award: "survivor", times: 1 }], battleEnd, { round: 12, battle: 12, card: 12 }).vp, 0);
