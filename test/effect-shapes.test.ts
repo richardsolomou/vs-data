@@ -115,7 +115,7 @@ test("only mortal wounds around units have a range, and only those around the ta
   assert.ok(!wounds({ timing: "outside-attacks", to: "destroyer" }, "attacker"));
 });
 
-test("a Stratagem carries none of the new blocks, and any other rule can hold one back as unresolved", () => {
+test("any rule can hold a block back as unresolved", () => {
   for (const block of ["extraAttacks", "enemyChanges", "targeting"]) {
     for (const shape of [ability, enhancement]) {
       assert.ok(shape({ [block]: { unresolved: "Not read." } }), block);
@@ -123,8 +123,61 @@ test("a Stratagem carries none of the new blocks, and any other rule can hold on
       assert.ok(!shape({ [block]: [{}] }), block);
       assert.ok(shape({ [block]: [FULL.find(([name]) => name === block)![1]] }), block);
     }
-    assert.ok(!stratagem({ [block]: { unresolved: "Not read." } }), block);
+    assert.ok(stratagem({ [block]: { unresolved: "Not read." } }), block);
   }
+});
+
+const WHEN = { limit: "phase", when: { at: "phase", after: "enemy-shot" }, target: { count: 1 } };
+const played = (block: string, entry: object, facts: object = WHEN) => stratagem({ stratagem: facts, [block]: [entry] });
+test("a Stratagem's effects act when it is used, so they name no moment, and any other rule's must", () => {
+  const forms: [string, object, object][] = [
+    ["movement", { kind: "extra-move", to: "unit", move: "normal", distance: 6 }, { when: "after-shooting" }],
+    ["enemyChanges", { units: "selected", withinInches: 12, visible: true, lasts: "phase", changes: { detectionRange: 6 } }, { when: { phase: "shooting", turn: "own" } }],
+    ["enemyChanges", { units: "hit", select: "one", lasts: "phase", changes: { detectionRange: 6 } }, { after: "shooting" }],
+    ["extraAttacks", { kind: "reaction", attack: "shoot", to: "unit", onlyTriggering: true }, { after: "enemy-attacked", attacked: { to: "unit" } }],
+  ];
+  for (const [block, entry, moment] of forms) {
+    assert.ok(played(block, entry), `${block} ${ajv.errorsText(stratagem.errors)}`);
+    refuses(block, entry);
+    takes(block, { ...entry, ...moment });
+  }
+  assert.ok(played("movement", { ...forms[0]![1], when: "after-shooting" }), "a move made later than the Stratagem is used");
+  assert.ok(!played("enemyChanges", { ...forms[1]![1], ...forms[1]![2] }));
+  assert.ok(!played("extraAttacks", { ...forms[3]![1], ...forms[3]![2] }));
+  assert.ok(!played("extraAttacks", { ...forms[3]![1], limit: "turn" }));
+  // The unit it answers is the one its When names.
+  assert.ok(!played("extraAttacks", forms[3]![1], { ...WHEN, when: { at: "phase" } }));
+  assert.ok(played("targeting", { to: "unit", onlyWithinInches: 18, attacks: ["ranged"], lasts: "phase" }));
+  assert.ok(!played("targeting", { to: "unit", onlyWithinInches: 18, attacks: ["ranged"] }));
+  refuses("targeting", { to: "unit", detectionRange: -3, lasts: "phase" });
+});
+
+const KHORNE = [{ kind: "for-units", keywords: ["KHORNE"] }];
+test("a condition can change the roll a destroyed model stays on, or how far a unit moves", () => {
+  takes("extraAttacks", { ...STAYS, roll: { min: 4 }, rollInstead: { min: 3, conditions: KHORNE } });
+  refuses("extraAttacks", { ...STAYS, rollInstead: { min: 3, conditions: KHORNE } });
+  refuses("extraAttacks", { ...STAYS, roll: { min: 4 }, rollInstead: { min: 3, conditions: [] } });
+  const move = { kind: "extra-move", to: "unit", move: "normal", when: "after-shooting" };
+  takes("movement", { ...move, distance: { dice: 1, sides: 6, bonus: 0 }, distanceInstead: { distance: 6, conditions: KHORNE } });
+  refuses("movement", { ...move, distanceInstead: { distance: 6, conditions: KHORNE } });
+  refuses("movement", { ...move, distance: 3, distanceInstead: { distance: 6 } });
+});
+
+test("a Stratagem can target one of two choices, or up to a number of units", () => {
+  const aims = (target: object) => stratagem({ stratagem: { ...WHEN, target } });
+  const choices = [{ count: 2, upTo: true, side: "friendly", entity: "unit", keywords: ["GROT"] }, { count: 1, side: "friendly", entity: "unit", keywords: ["ORKS"], more: true }];
+  assert.ok(aims({ oneOf: choices }), ajv.errorsText(stratagem.errors));
+  assert.ok(aims({ oneOf: [{ triggering: true }, choices[1]] }));
+  assert.ok(aims(choices[0]!));
+  for (const bad of [{ oneOf: choices, count: 1 }, { oneOf: [choices[0]] }, { oneOf: [{ oneOf: choices }, choices[1]] }, { oneOf: [{ keywords: ["GROT"] }, choices[1]] }, { triggering: true, upTo: true }]) assert.ok(!aims(bad), JSON.stringify(bad));
+});
+
+test("a rule can stop every enemy unit using Fire Overwatch against its unit", () => {
+  const shape = (entry: object) => ability({ coreStratagems: [entry] });
+  const barred = { stratagem: "fire-overwatch", target: "enemy", denied: true };
+  assert.ok(shape(barred), ajv.errorsText(ability.errors));
+  assert.ok(shape({ ...barred, lasts: "turn", more: true }));
+  for (const bad of [{ ...barred, denied: undefined }, { ...barred, stratagem: "heroic-intervention" }, { ...barred, withinInches: 6 }, { ...barred, cp: { add: 1 } }, { ...barred, limit: "turn" }, { ...barred, target: "selected-enemy", lasts: "turn" }]) assert.ok(!shape(bad), JSON.stringify(bad));
 });
 
 /** Copies of `value`, each spoiled in one place: a flag that is false, a number that is 0, an empty list or name, or a field no form has. */

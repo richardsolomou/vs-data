@@ -487,6 +487,48 @@
             "$ref": "#/$defs/core-stratagems"
           }
         },
+        "extraAttacks": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/stratagem-extra-attacks"
+          }
+        },
+        "enemyChanges": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/stratagem-enemy-changes"
+          }
+        },
+        "targeting": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/stratagem-targeting"
+          }
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -595,6 +637,48 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "extraAttacks"
+            ],
+            "properties": {
+              "extraAttacks": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "onlyTriggering"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stratagem"
+            ],
+            "properties": {
+              "stratagem": {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "required": [
+                      "after"
+                    ],
+                    "properties": {
+                      "after": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -673,7 +757,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/movement"
+            "$ref": "#/$defs/rule-movement"
           }
         },
         "invulnerableSave": {
@@ -917,7 +1001,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/extra-attacks"
+            "$ref": "#/$defs/rule-extra-attacks"
           }
         },
         "enemyChanges": {
@@ -931,7 +1015,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/enemy-changes"
+            "$ref": "#/$defs/rule-enemy-changes"
           }
         },
         "targeting": {
@@ -945,7 +1029,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/targeting"
+            "$ref": "#/$defs/rule-targeting"
           }
         },
         "detail": {
@@ -1020,6 +1104,8 @@
               "enemy-shot-or-fought",
               "enemy-declared-charge",
               "enemy-ended-charge",
+              "enemy-selected-to-fall-back",
+              "enemy-selected-charge-targets",
               "enemy-ended-move",
               "enemy-set-up",
               "friendly-fell-back",
@@ -1031,10 +1117,14 @@
               "friendly-selected-to-consolidate",
               "friendly-selected-to-move",
               "friendly-selected-to-attack",
+              "friendly-selected-to-ingress",
+              "friendly-selected-targets",
               "friendly-selected-to-shoot",
               "friendly-selected-to-fight",
               "friendly-ended-advance",
+              "friendly-ended-move",
               "friendly-suffered-mortal-wound",
+              "friendly-allocated-mortal-wound",
               "friendly-started-action",
               "friendly-shot",
               "friendly-fought",
@@ -1058,12 +1148,128 @@
           "required": [
             "triggering"
           ]
+        },
+        {
+          "required": [
+            "oneOf"
+          ]
         }
       ],
       "properties": {
         "count": {
           "type": "integer",
           "minimum": 1
+        },
+        "upTo": {
+          "const": true
+        },
+        "triggering": {
+          "const": true
+        },
+        "side": {
+          "enum": [
+            "friendly",
+            "enemy"
+          ]
+        },
+        "entity": {
+          "enum": [
+            "unit",
+            "model"
+          ]
+        },
+        "keywords": {
+          "$ref": "#/$defs/keywords"
+        },
+        "anyOf": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "keywords"
+            ],
+            "properties": {
+              "keywords": {
+                "$ref": "#/$defs/keywords"
+              }
+            }
+          }
+        },
+        "excludedKeywords": {
+          "$ref": "#/$defs/keywords"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "not-selected-to-shoot-or-fight",
+              "not-selected-to-shoot",
+              "not-selected-to-fight",
+              "not-selected-to-move-or-charge",
+              "not-selected-to-move",
+              "targeted-by-the-attacking-unit",
+              "not-in-engagement-range",
+              "in-engagement-range",
+              "just-destroyed",
+              "arriving-by-deep-strike",
+              "battle-shocked",
+              "below-half-strength",
+              "unengaged"
+            ]
+          }
+        },
+        "more": {
+          "const": true
+        },
+        "oneOf": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/target-choice"
+          }
+        }
+      },
+      "dependentRequired": {
+        "upTo": [
+          "count"
+        ]
+      },
+      "if": {
+        "required": [
+          "oneOf"
+        ]
+      },
+      "then": {
+        "maxProperties": 1
+      }
+    },
+    "target-choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "count"
+          ]
+        },
+        {
+          "required": [
+            "triggering"
+          ]
+        }
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "upTo": {
+          "const": true
         },
         "triggering": {
           "const": true
@@ -1127,6 +1333,11 @@
         "more": {
           "const": true
         }
+      },
+      "dependentRequired": {
+        "upTo": [
+          "count"
+        ]
       }
     },
     "stratagem-block": {
@@ -1901,8 +2112,7 @@
           "required": [
             "kind",
             "to",
-            "move",
-            "when"
+            "move"
           ],
           "properties": {
             "kind": {
@@ -1952,6 +2162,37 @@
                 }
               ]
             },
+            "distanceInstead": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "distance",
+                "conditions"
+              ],
+              "properties": {
+                "distance": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "$ref": "#/$defs/dice"
+                    },
+                    {
+                      "const": "move"
+                    }
+                  ]
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/condition"
+                  }
+                }
+              }
+            },
             "when": {
               "enum": [
                 "after-shooting",
@@ -1987,6 +2228,9 @@
           "allOf": [
             {
               "if": {
+                "required": [
+                  "when"
+                ],
                 "properties": {
                   "when": {
                     "const": "enemy-ended-move-within"
@@ -2027,7 +2271,12 @@
                 }
               }
             }
-          ]
+          ],
+          "dependentRequired": {
+            "distanceInstead": [
+              "distance"
+            ]
+          }
         },
         {
           "type": "object",
@@ -2286,6 +2535,28 @@
           }
         }
       ]
+    },
+    "rule-movement": {
+      "type": "array",
+      "$ref": "#/$defs/movement",
+      "items": {
+        "type": "object",
+        "if": {
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "extra-move"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "when"
+          ]
+        }
+      }
     },
     "invulnerable-save": {
       "type": "object",
@@ -4223,7 +4494,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/movement"
+            "$ref": "#/$defs/rule-movement"
           }
         },
         "invulnerableSave": {
@@ -4453,7 +4724,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/extra-attacks"
+            "$ref": "#/$defs/rule-extra-attacks"
           }
         },
         "enemyChanges": {
@@ -4467,7 +4738,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/enemy-changes"
+            "$ref": "#/$defs/rule-enemy-changes"
           }
         },
         "targeting": {
@@ -4481,7 +4752,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/targeting"
+            "$ref": "#/$defs/rule-targeting"
           }
         },
         "detail": {
@@ -6247,11 +6518,15 @@
         "target": {
           "enum": [
             "unit",
-            "selected-enemy"
+            "selected-enemy",
+            "enemy"
           ]
         },
         "denied": {
           "const": true
+        },
+        "lasts": {
+          "const": "turn"
         },
         "withinInches": {
           "type": "integer",
@@ -6370,7 +6645,10 @@
           "if": {
             "properties": {
               "target": {
-                "const": "selected-enemy"
+                "enum": [
+                  "selected-enemy",
+                  "enemy"
+                ]
               }
             }
           },
@@ -6442,6 +6720,58 @@
             "not": {
               "required": [
                 "hitsOn"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "const": "enemy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stratagem": {
+                "const": "fire-overwatch"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "withinInches"
+                  ]
+                },
+                {
+                  "required": [
+                    "recipientKeywords"
+                  ]
+                },
+                {
+                  "required": [
+                    "excludedKeywords"
+                  ]
+                },
+                {
+                  "required": [
+                    "limit"
+                  ]
+                },
+                {
+                  "required": [
+                    "optional"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "lasts"
               ]
             }
           }
@@ -6635,6 +6965,28 @@
                 }
               }
             },
+            "rollInstead": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min",
+                "conditions"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 6
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/condition"
+                  }
+                }
+              }
+            },
             "withinInches": {
               "type": "integer",
               "minimum": 1
@@ -6713,7 +7065,12 @@
                 }
               }
             }
-          ]
+          ],
+          "dependentRequired": {
+            "rollInstead": [
+              "roll"
+            ]
+          }
         },
         {
           "type": "object",
@@ -6721,8 +7078,7 @@
           "required": [
             "kind",
             "attack",
-            "to",
-            "after"
+            "to"
           ],
           "properties": {
             "kind": {
@@ -6868,20 +7224,36 @@
               "then": {
                 "required": [
                   "attacked"
-                ],
-                "not": {
-                  "required": [
-                    "enemyWithinInches"
-                  ]
-                }
+                ]
               },
               "else": {
-                "required": [
-                  "enemyWithinInches"
-                ],
                 "not": {
                   "required": [
                     "attacked"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "after"
+                ],
+                "properties": {
+                  "after": {
+                    "const": "enemy-set-up"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "enemyWithinInches"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "enemyWithinInches"
                   ]
                 }
               }
@@ -6889,6 +7261,79 @@
           ]
         }
       ]
+    },
+    "rule-extra-attacks": {
+      "type": "array",
+      "$ref": "#/$defs/extra-attacks",
+      "items": {
+        "type": "object",
+        "if": {
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reaction"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "after"
+          ]
+        }
+      }
+    },
+    "stratagem-extra-attacks": {
+      "type": "array",
+      "$ref": "#/$defs/extra-attacks",
+      "items": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "const": "unit"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "after"
+              ]
+            },
+            {
+              "required": [
+                "enemyKeywords"
+              ]
+            },
+            {
+              "required": [
+                "phase"
+              ]
+            },
+            {
+              "required": [
+                "turn"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            },
+            {
+              "required": [
+                "armyLimit"
+              ]
+            },
+            {
+              "required": [
+                "optional"
+              ]
+            }
+          ]
+        }
+      }
     },
     "enemy-changes": {
       "type": "array",
@@ -7189,9 +7634,6 @@
             }
           },
           "then": {
-            "required": [
-              "after"
-            ],
             "not": {
               "required": [
                 "when"
@@ -7219,22 +7661,75 @@
               ]
             }
           }
-        },
-        {
-          "if": {
-            "properties": {
-              "units": {
-                "const": "selected"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "when"
-            ]
-          }
         }
       ]
+    },
+    "rule-enemy-changes": {
+      "type": "array",
+      "$ref": "#/$defs/enemy-changes",
+      "items": {
+        "type": "object",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "units"
+              ],
+              "properties": {
+                "units": {
+                  "const": "hit"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "after"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "units"
+              ],
+              "properties": {
+                "units": {
+                  "const": "selected"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "when"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stratagem-enemy-changes": {
+      "type": "array",
+      "$ref": "#/$defs/enemy-changes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "enum": [
+              "hit",
+              "selected"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "when"
+              ]
+            }
+          ]
+        }
+      }
     },
     "targeting": {
       "type": "array",
@@ -7297,6 +7792,12 @@
             "const": 0
           }
         },
+        "lasts": {
+          "enum": [
+            "phase",
+            "turn"
+          ]
+        },
         "conditional": {
           "const": true
         }
@@ -7339,6 +7840,40 @@
             }
           ]
         }
+      }
+    },
+    "rule-targeting": {
+      "type": "array",
+      "$ref": "#/$defs/targeting",
+      "items": {
+        "type": "object",
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "lasts"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "stratagem-targeting": {
+      "type": "array",
+      "$ref": "#/$defs/targeting",
+      "items": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "enum": [
+              "unit",
+              "friendly"
+            ]
+          }
+        },
+        "required": [
+          "lasts"
+        ]
       }
     },
     "window": {
