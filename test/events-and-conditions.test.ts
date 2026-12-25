@@ -33,6 +33,10 @@ test("a CP gain at a moment can need a roll, of one D6 or of several", () => {
   refuses({ cpGain: { timing: { at: "round-start" }, when: COMMAND } });
   refuses({ cpGain: { when: { phase: "any", turn: "own" } } });
   refuses({ cpGain: { when: COMMAND, roll: { min: 7 } } });
+  // Two dice give 2 to 12, and a 2 is no roll that can fail.
+  for (const min of [3, 12]) takes({ cpGain: { when: COMMAND, roll: { min, dice: 2 } } });
+  for (const min of [2, 13]) refuses({ cpGain: { when: COMMAND, roll: { min, dice: 2 } } });
+  refuses({ cpGain: { when: COMMAND, roll: { min: 7, dice: 3 } } });
 });
 test("a Battle-shock test can name the weapon that hit, a visible unit, any time in a phase and a further condition", () => {
   takes({ battleShock: { tests: [{ after: "shooting", to: "hit", select: "one", weapon: "siege cannon", recipientKeywords: ["INFANTRY"] }] } });
@@ -42,6 +46,9 @@ test("a Battle-shock test can name the weapon that hit, a visible unit, any time
   refuses({ battleShock: { tests: [{ when: COMMAND, after: "shooting", to: "hit" }] } });
   refuses({ battleShock: { tests: [{ after: "shooting", to: "engaged", weapon: "siege cannon" }] } });
   refuses({ battleShock: { tests: [{ to: "within", withinInches: 6, visible: true }] } });
+  // "Within and visible" is one condition, which needs its distance.
+  refuses({ battleShock: { tests: [{ after: "shooting", to: "hit", visible: true }] } });
+  refuses({ battleShock: { clears: [{ when: COMMAND, to: "unit", visible: true }] } });
   // A Stratagem's own When is the trigger.
   takes({ stratagem: { limit: "phase", when: { at: "phase-start" }, target: { count: 1, side: "friendly", entity: "unit" } }, battleShock: { tests: [{ to: "within", withinInches: 6, visible: true }] } }, stratagem);
 });

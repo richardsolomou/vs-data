@@ -129,7 +129,8 @@ test("any rule can hold a block back as unresolved", () => {
 });
 
 const WHEN = { limit: "phase", when: { at: "phase", after: "enemy-shot" }, target: { count: 1 } };
-const played = (block: string, entry: object, facts: object = WHEN) => stratagem({ stratagem: facts, [block]: [entry] });
+const SHOT = { ...WHEN, when: { at: "phase", after: "friendly-shot" } };
+const played = (block: string, entry: object, facts: object = (entry as { units?: string }).units === "hit" ? SHOT : WHEN) => stratagem({ stratagem: facts, [block]: [entry] });
 const USED = { after: "stratagem-used" };
 const OWN: [string, object][] = [
   ["movement", { kind: "extra-move", to: "unit", move: "normal", distance: 6, when: "stratagem-used" }],
@@ -188,6 +189,16 @@ test("a reaction at one enemy unit needs a When that names it", () => {
   assert.ok(!after(undefined));
 });
 
+test("a unit hit before the card is used needs a When that names the attacks", () => {
+  const events = schema.$defs.when.properties.after.else.enum;
+  const taken = (entry: object) => events.filter((after) => played("enemyChanges", entry, { ...WHEN, when: { at: "phase", after } }));
+  const [, picked, hit] = OWN.map(([, entry]) => entry) as object[];
+  assert.deepEqual(taken(hit!), ["friendly-shot", "friendly-fought"]);
+  assert.ok(!played("enemyChanges", hit!, { ...WHEN, when: { at: "phase" } }));
+  assert.deepEqual(taken(picked!), events, "a unit the player picks");
+  assert.deepEqual(taken({ ...hit, after: "shooting" }), events, "a unit hit by later attacks");
+});
+
 const KHORNE = [{ kind: "for-units", keywords: ["KHORNE"] }];
 test("a condition can change the roll a destroyed model stays on, or how far a unit moves", () => {
   takes("extraAttacks", { ...STAYS, roll: { min: 4 }, rollInstead: { min: 3, conditions: KHORNE } });
@@ -220,6 +231,10 @@ test("a rule can stop every enemy unit using Fire Overwatch against its unit", (
   const barred = { stratagem: "fire-overwatch", target: "enemy", denied: true };
   assert.ok(shape(barred), ajv.errorsText(ability.errors));
   assert.ok(shape({ ...barred, lasts: "turn", more: true }));
+  // A Stratagem's effect ends, so its entry says when.
+  assert.ok(stratagem({ coreStratagems: [{ ...barred, lasts: "turn" }] }));
+  assert.ok(!stratagem({ coreStratagems: [barred] }));
+  assert.ok(stratagem({ coreStratagems: [{ stratagem: "fire-overwatch", target: "unit", cp: { set: 0 } }] }));
   for (const bad of [{ ...barred, denied: undefined }, { ...barred, stratagem: "heroic-intervention" }, { ...barred, withinInches: 6 }, { ...barred, cp: { add: 1 } }, { ...barred, limit: "turn" }, { ...barred, target: "selected-enemy", lasts: "turn" }]) assert.ok(!shape(bad), JSON.stringify(bad));
 });
 
