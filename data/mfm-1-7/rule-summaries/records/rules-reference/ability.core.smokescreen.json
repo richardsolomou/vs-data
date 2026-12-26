@@ -70,6 +70,9 @@
                   "SMOKE"
                 ]
               ]
+            },
+            "recipient": {
+              "target": {}
             }
           },
           "readings": [
@@ -101,7 +104,55 @@
                   "conditions": [
                     {
                       "kind": "stated",
-                      "label": "Obscured by the source unit"
+                      "label": "Obscured by the SMOKE unit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "SMOKE"
+                      ]
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Obscured by the SMOKE unit"
                     }
                   ],
                   "effects": [
@@ -145,12 +196,27 @@
             ],
             [
               {
-                "reading": 1
+                "reading": 2
               }
             ],
             [
               {
-                "reading": 2
+                "ask": {
+                  "unitHas": "SMOKE"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 3
+              },
+              {
+                "reading": 3
+              }
+            ],
+            [
+              {
+                "reading": 3
               }
             ]
           ],
@@ -172,9 +238,9 @@
             "stratagem-shooting.many.known": 0,
             "stratagem-shooting.many.unknown": 1,
             "stratagem-fight.one.known": 2,
-            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.one.unknown": 3,
             "stratagem-fight.many.known": 2,
-            "stratagem-fight.many.unknown": 2,
+            "stratagem-fight.many.unknown": 3,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 1,
             "stratagem-both.many.known": 0,

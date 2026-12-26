@@ -50,10 +50,53 @@
         },
         "combat": {
           "applies": {
-            "reachesAttached": true
+            "target": {
+              "anyOf": [
+                [
+                  "ASTRA MILITARUM"
+                ]
+              ]
+            },
+            "reachesAttached": true,
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ASTRA MILITARUM"
+                  ]
+                ]
+              }
+            }
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "option": "Target Weak Spot",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "target-within",
+                      "inches": 12
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]

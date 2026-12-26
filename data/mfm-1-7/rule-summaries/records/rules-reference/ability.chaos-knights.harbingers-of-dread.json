@@ -40,6 +40,98 @@
             }
           ]
         },
+        "enemyChanges": [
+          {
+            "units": "within",
+            "withinInches": 9,
+            "changes": {
+              "leadership": 1
+            },
+            "conditional": true
+          },
+          {
+            "units": "within",
+            "withinInches": 12,
+            "changes": {
+              "leadership": 1
+            },
+            "conditional": true
+          }
+        ],
+        "battleShock": {
+          "tests": [
+            {
+              "when": {
+                "phase": "command",
+                "turn": "own"
+              },
+              "to": "within",
+              "withinInches": 12,
+              "select": "one",
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "Measured from your CHARACTER units"
+                },
+                {
+                  "kind": "stated",
+                  "label": "Despair without Dominion"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "when": {
+                "phase": "command",
+                "turn": "own"
+              },
+              "to": "within",
+              "withinInches": 15,
+              "select": "one",
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "Measured from your CHARACTER units"
+                },
+                {
+                  "kind": "stated",
+                  "label": "Despair with Dominion"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "battleShockStep": "opponent",
+              "to": "within",
+              "withinInches": 9,
+              "conditions": [
+                {
+                  "kind": "target-below-starting-strength"
+                },
+                {
+                  "kind": "stated",
+                  "label": "Dismay without Dominion"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "battleShockStep": "opponent",
+              "to": "within",
+              "withinInches": 12,
+              "conditions": [
+                {
+                  "kind": "target-below-starting-strength"
+                },
+                {
+                  "kind": "stated",
+                  "label": "Dismay with Dominion"
+                }
+              ],
+              "conditional": true
+            }
+          ]
+        },
         "combat": {
           "applies": {
             "reachesAttached": true
@@ -81,6 +173,16 @@
                     {
                       "kind": "stated",
                       "label": "The attacking unit is more than 12\" away"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "During the opponent shooting phase"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
                     }
                   ],
                   "effects": [
@@ -93,6 +195,47 @@
                         "cover": true
                       },
                       "ability": "Stealth"
+                    }
+                  ]
+                },
+                {
+                  "option": "5 - Delirium (Aura)",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "This enemy just failed its test"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Enemy inside this model Dread radius (9 or 12 inches)"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
@@ -154,6 +297,16 @@
                       {
                         "kind": "stated",
                         "label": "The attacking unit is more than 12\" away"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "During the opponent shooting phase"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
                       }
                     ],
                     "effects": [
@@ -185,9 +338,40 @@
                     "conditions": [
                       {
                         "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "This enemy just failed its test"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Enemy inside this model Dread radius (9 or 12 inches)"
                       }
                     ],
-                    "effects": []
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged",
+                          "melee"
+                        ],
+                        "mortalWounds": {
+                          "timing": "outside-attacks",
+                          "rolls": 1,
+                          "outcomes": [
+                            {
+                              "min": 1,
+                              "max": 6,
+                              "damage": {
+                                "dice": 1,
+                                "sides": 3,
+                                "bonus": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   },
                   {
                     "option": "6 - Dominion",
@@ -207,7 +391,7 @@
                 "defender"
               ],
               "picks": {
-                "max": 2
+                "max": 3
               }
             },
             {
@@ -245,6 +429,16 @@
                     {
                       "kind": "stated",
                       "label": "The attacking unit is more than 12\" away"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "During the opponent shooting phase"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
                     }
                   ],
                   "effects": [
@@ -257,6 +451,46 @@
                         "cover": true
                       },
                       "ability": "Stealth"
+                    }
+                  ]
+                },
+                {
+                  "option": "5 - Delirium (Aura)",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "This enemy just failed its test"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Enemy inside this model Dread radius (9 or 12 inches)"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
@@ -317,6 +551,16 @@
                       {
                         "kind": "stated",
                         "label": "The attacking unit is more than 12\" away"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "During the opponent shooting phase"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
                       }
                     ],
                     "effects": [
@@ -348,9 +592,39 @@
                     "conditions": [
                       {
                         "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "This enemy just failed its test"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Enemy inside this model Dread radius (9 or 12 inches)"
                       }
                     ],
-                    "effects": []
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "mortalWounds": {
+                          "timing": "outside-attacks",
+                          "rolls": 1,
+                          "outcomes": [
+                            {
+                              "min": 1,
+                              "max": 6,
+                              "damage": {
+                                "dice": 1,
+                                "sides": 3,
+                                "bonus": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   },
                   {
                     "option": "6 - Dominion",
@@ -370,7 +644,7 @@
                 "defender"
               ],
               "picks": {
-                "max": 2
+                "max": 3
               }
             },
             {
@@ -408,6 +682,16 @@
                     {
                       "kind": "stated",
                       "label": "The attacking unit is more than 12\" away"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "During the opponent shooting phase"
+                    },
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "CHAOS KNIGHTS"
+                      ]
                     }
                   ],
                   "effects": [
@@ -420,6 +704,46 @@
                         "cover": true
                       },
                       "ability": "Stealth"
+                    }
+                  ]
+                },
+                {
+                  "option": "5 - Delirium (Aura)",
+                  "armyWide": true,
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "This enemy just failed its test"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Enemy inside this model Dread radius (9 or 12 inches)"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 0
+                            }
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
@@ -480,6 +804,16 @@
                       {
                         "kind": "stated",
                         "label": "The attacking unit is more than 12\" away"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "During the opponent shooting phase"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "CHAOS KNIGHTS"
+                        ]
                       }
                     ],
                     "effects": [
@@ -511,9 +845,39 @@
                     "conditions": [
                       {
                         "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "This enemy just failed its test"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Enemy inside this model Dread radius (9 or 12 inches)"
                       }
                     ],
-                    "effects": []
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "mortalWounds": {
+                          "timing": "outside-attacks",
+                          "rolls": 1,
+                          "outcomes": [
+                            {
+                              "min": 1,
+                              "max": 6,
+                              "damage": {
+                                "dice": 1,
+                                "sides": 3,
+                                "bonus": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   },
                   {
                     "option": "6 - Dominion",
@@ -533,7 +897,7 @@
                 "defender"
               ],
               "picks": {
-                "max": 2
+                "max": 3
               }
             }
           ],

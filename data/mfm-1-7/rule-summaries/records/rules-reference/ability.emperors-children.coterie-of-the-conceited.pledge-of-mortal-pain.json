@@ -54,18 +54,90 @@
             }
           ]
         },
+        "battleShock": {
+          "modifiers": [
+            {
+              "tests": [
+                "leadership"
+              ],
+              "to": "enemy",
+              "withinInches": 12,
+              "conditions": [
+                {
+                  "kind": "target-battle-shocked"
+                },
+                {
+                  "kind": "stated",
+                  "label": "Only the test this Enhancement forces on the unit it picked"
+                }
+              ],
+              "add": -2
+            }
+          ]
+        },
         "combat": {
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 12
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Seen by the bearer when picked"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Failed the Leadership test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 3
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]
+            },
+            {
+              "choices": [],
+              "default": 0
             }
           ],
           "trees": [
             [
               {
                 "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
               }
             ]
           ],
@@ -86,10 +158,10 @@
             "stratagem-shooting.one.unknown": 0,
             "stratagem-shooting.many.known": 0,
             "stratagem-shooting.many.unknown": 0,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 0,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 0,
             "stratagem-both.many.known": 0,

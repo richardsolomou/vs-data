@@ -33,6 +33,32 @@
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not Battle-shocked as the roll is made"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "defender"
               ]
@@ -75,6 +101,19 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "BATTLE-SHOCKED",
+              "to": "unit",
+              "when": {
+                "phase": "any",
+                "turn": "any"
+              },
+              "conditional": true
+            }
+          ]
         },
         "detail": {
           "psychicLevel": 1,

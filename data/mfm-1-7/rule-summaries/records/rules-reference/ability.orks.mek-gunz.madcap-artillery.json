@@ -38,12 +38,37 @@
         },
         "combat": {
           "applies": {
-            "reachesAttached": true
+            "reachesAttached": true,
+            "recipient": {
+              "target": {}
+            }
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Attacking unit is wobbled"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
-                "attacker"
+                "defender"
               ]
             }
           ],
@@ -84,6 +109,52 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "enemyChanges": [
+          {
+            "units": "hit",
+            "after": "shooting",
+            "select": "one",
+            "weapon": "Kustom Mega-kannon",
+            "lasts": "next-own-turn",
+            "state": "ZAPPED",
+            "changes": {
+              "leadership": 1
+            },
+            "conditional": true
+          },
+          {
+            "units": "hit",
+            "after": "shooting",
+            "select": "one",
+            "weapon": "Smasha Gun",
+            "lasts": "next-own-turn",
+            "state": "SMASHED",
+            "changes": {
+              "move": -2
+            },
+            "conditional": true
+          }
+        ],
+        "statuses": {
+          "gives": [
+            {
+              "status": "WOBBLED",
+              "to": "enemy",
+              "count": 1,
+              "after": "shooting",
+              "lasts": "next-own-turn",
+              "conditional": true
+            },
+            {
+              "status": "GROUNDED",
+              "to": "enemy",
+              "count": 1,
+              "after": "shooting",
+              "lasts": "next-own-turn",
+              "conditional": true
+            }
+          ]
         },
         "references": [
           {

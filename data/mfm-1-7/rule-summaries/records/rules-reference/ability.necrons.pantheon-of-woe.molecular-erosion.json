@@ -81,6 +81,52 @@
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target"
+                    },
+                    {
+                      "kind": "enemy-status",
+                      "status": "UNRAVELLING"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Selected target visible"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Failed the Battle-shock test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 1,
+                              "sides": 3,
+                              "bonus": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]

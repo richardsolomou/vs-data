@@ -36,6 +36,42 @@
             }
           ]
         },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "conditional": true
+            }
+          ]
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "EMPOWERED",
+              "to": "unit",
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "lasts": "phase",
+              "optional": true,
+              "conditional": true
+            },
+            {
+              "status": "SUPPRESSED",
+              "to": "enemy",
+              "count": 1,
+              "after": "shooting",
+              "lasts": "next-own-turn",
+              "conditional": true
+            }
+          ]
+        },
         "combat": {
           "applies": {
             "recipient": {

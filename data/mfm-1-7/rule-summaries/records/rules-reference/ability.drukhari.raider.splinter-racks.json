@@ -47,7 +47,8 @@
                       "status": "EMPOWERED"
                     },
                     {
-                      "kind": "stated"
+                      "kind": "stated",
+                      "label": "Has units embarked within it"
                     }
                   ],
                   "effects": [
@@ -78,7 +79,8 @@
                       "status": "EMPOWERED"
                     },
                     {
-                      "kind": "stated"
+                      "kind": "stated",
+                      "label": "Has units embarked within it"
                     }
                   ],
                   "effects": [
@@ -144,6 +146,33 @@
             "army.many.known": 1,
             "army.many.unknown": 1
           }
+        },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "conditional": true
+            }
+          ]
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "EMPOWERED",
+              "to": "unit",
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "optional": true,
+              "conditional": true
+            }
+          ]
         },
         "references": [
           {

@@ -70,6 +70,34 @@
         "combat": {
           "unresolved": "Feeds mortal wounds or Leadership-driven combat effects through an army rule, which the format can't state; withheld."
         },
+        "enemyChanges": [
+          {
+            "units": "selected",
+            "withinInches": 12,
+            "visible": true,
+            "after": "stratagem-used",
+            "lasts": "phase",
+            "changes": {
+              "charge": -1
+            }
+          }
+        ],
+        "battleShock": {
+          "tests": [
+            {
+              "to": "within",
+              "withinInches": 12,
+              "visible": true,
+              "select": "one",
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "Your unit has NURGLE; the unit picked for the charge penalty"
+                }
+              ]
+            }
+          ]
+        },
         "detail": {
           "type": "battle-tactic",
           "trigger": {

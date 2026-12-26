@@ -28,8 +28,48 @@
       "version": "1",
       "fields": {
         "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "ORKS"
+                ]
+              ]
+            },
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ORKS"
+                  ]
+                ]
+              }
+            }
+          },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Not fully visible to the attackers because of this model"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "cover": true
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "defender"
               ]

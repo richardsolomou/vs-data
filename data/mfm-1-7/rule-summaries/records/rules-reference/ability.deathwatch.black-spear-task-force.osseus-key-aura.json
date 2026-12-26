@@ -64,14 +64,19 @@
           }
         },
         "combat": {
+          "applies": {
+            "recipient": {
+              "target": {}
+            }
+          },
           "readings": [
             {
               "choices": [
                 {
                   "conditions": [
                     {
-                      "kind": "attacker-within",
-                      "inches": 6
+                      "kind": "stated",
+                      "label": "Attacker within 6\" of the bearer"
                     }
                   ],
                   "effects": [
@@ -81,33 +86,8 @@
                         "ranged",
                         "melee"
                       ],
-                      "characteristic": {
-                        "name": "attacks",
-                        "add": -1
-                      }
-                    }
-                  ]
-                }
-              ],
-              "default": 0,
-              "roles": [
-                "defender"
-              ]
-            },
-            {
-              "choices": [
-                {
-                  "conditions": [
-                    {
-                      "kind": "attacker-within",
-                      "inches": 6
-                    }
-                  ],
-                  "effects": [
-                    {
-                      "role": "defender",
-                      "attacks": [
-                        "ranged"
+                      "attackerKeywords": [
+                        "VEHICLE"
                       ],
                       "characteristic": {
                         "name": "attacks",
@@ -127,8 +107,39 @@
                 {
                   "conditions": [
                     {
-                      "kind": "attacker-within",
-                      "inches": 6
+                      "kind": "stated",
+                      "label": "Attacker within 6\" of the bearer"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "attackerKeywords": [
+                        "VEHICLE"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "defender"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Attacker within 6\" of the bearer"
                     }
                   ],
                   "effects": [
@@ -136,6 +147,9 @@
                       "role": "defender",
                       "attacks": [
                         "melee"
+                      ],
+                      "attackerKeywords": [
+                        "VEHICLE"
                       ],
                       "characteristic": {
                         "name": "attacks",

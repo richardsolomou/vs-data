@@ -38,10 +38,37 @@
         },
         "combat": {
           "applies": {
-            "reachesAttached": true
+            "reachesAttached": true,
+            "recipient": {
+              "target": {}
+            }
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Attacking unit is Stunned by this unit"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "weaponHas": "PSYCHIC",
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "defender"
               ]
@@ -84,6 +111,88 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "battleShock": {
+          "tests": [
+            {
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "to": "within",
+              "select": "one",
+              "withinInches": 12,
+              "excludedKeywords": [
+                "PSYKER"
+              ],
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "No Lieutenant in Reiver Armour leads this unit"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "to": "within",
+              "select": "one",
+              "withinInches": 12,
+              "recipientKeywords": [
+                "PSYKER"
+              ],
+              "modifier": -1,
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "No Lieutenant in Reiver Armour leads this unit"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "to": "within",
+              "select": "one",
+              "withinInches": 18,
+              "excludedKeywords": [
+                "PSYKER"
+              ],
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "A Lieutenant in Reiver Armour leads this unit"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "when": {
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "to": "within",
+              "select": "one",
+              "withinInches": 18,
+              "recipientKeywords": [
+                "PSYKER"
+              ],
+              "modifier": -1,
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "A Lieutenant in Reiver Armour leads this unit"
+                }
+              ],
+              "conditional": true
+            }
+          ]
         },
         "references": [
           {

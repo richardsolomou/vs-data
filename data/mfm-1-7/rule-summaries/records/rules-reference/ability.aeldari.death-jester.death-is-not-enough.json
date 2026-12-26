@@ -36,6 +36,43 @@
             }
           ]
         },
+        "battleShock": {
+          "tests": [
+            {
+              "after": "shooting",
+              "to": "hit",
+              "select": "one",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "No model of it was destroyed by them"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "after": "shooting",
+              "to": "hit",
+              "select": "one",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ],
+              "modifier": -1,
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "They destroyed a model of it"
+                }
+              ],
+              "conditional": true
+            }
+          ]
+        },
         "detail": {
           "actor": "controlling-player",
           "source": "datasheet-model",

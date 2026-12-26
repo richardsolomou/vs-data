@@ -45,6 +45,19 @@
             ]
           }
         },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Yield Point",
+              "count": 1,
+              "when": {
+                "phase": "any",
+                "turn": "any"
+              },
+              "conditional": true
+            }
+          ]
+        },
         "combat": {
           "applies": {
             "reachesAttached": true
@@ -55,7 +68,36 @@
                 {
                   "conditions": [
                     {
-                      "kind": "stated"
+                      "kind": "attacker-within",
+                      "inches": 12
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "armour-penetration",
+                        "add": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "attacker-within",
+                      "inches": 18
+                    },
+                    {
+                      "kind": "activated",
+                      "lasts": "phase"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "1YP paid this phase"
                     }
                   ],
                   "effects": [

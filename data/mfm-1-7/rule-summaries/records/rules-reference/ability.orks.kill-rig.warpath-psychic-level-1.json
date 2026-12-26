@@ -39,15 +39,55 @@
         "combat": {
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated",
+                      "lasts": "phase"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Not Battle-shocked as the roll is made"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "LETHAL HITS"
+                    },
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "weaponAbility": "PSYCHIC"
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]
+            },
+            {
+              "choices": [],
+              "default": 0
             }
           ],
           "trees": [
             [
               {
                 "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
               }
             ]
           ],
@@ -64,10 +104,10 @@
             "aura.one.unknown": 0,
             "aura.many.known": 0,
             "aura.many.unknown": 0,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 0,
-            "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
             "stratagem-fight.one.known": 0,
             "stratagem-fight.one.unknown": 0,
             "stratagem-fight.many.known": 0,
@@ -81,6 +121,19 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "BATTLE-SHOCKED",
+              "to": "unit",
+              "when": {
+                "phase": "fight",
+                "turn": "any"
+              },
+              "conditional": true
+            }
+          ]
         },
         "references": [
           {

@@ -58,6 +58,33 @@
                         "weaponAbility": "ASSAULT"
                       }
                     ]
+                  },
+                  {
+                    "conditions": [
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "characteristic": {
+                          "name": "range",
+                          "add": 3
+                        }
+                      }
+                    ]
                   }
                 ],
                 "default": 1
@@ -93,6 +120,39 @@
                         "weaponAbility": "ASSAULT"
                       }
                     ]
+                  },
+                  {
+                    "conditions": [
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ORKS INFANTRY"
+                        ]
+                      },
+                      {
+                        "kind": "own-status",
+                        "status": "RILED UP"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "ASSAULT"
+                      },
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "characteristic": {
+                          "name": "range",
+                          "add": 3
+                        }
+                      }
+                    ]
                   }
                 ],
                 "default": 0
@@ -122,6 +182,26 @@
               {
                 "reading": 2
               }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "ORKS INFANTRY"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
             ]
           ],
           "contexts": {
@@ -141,10 +221,10 @@
             "stratagem-shooting.one.unknown": 1,
             "stratagem-shooting.many.known": 0,
             "stratagem-shooting.many.unknown": 1,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 1,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 3,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 3,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 1,
             "stratagem-both.many.known": 0,

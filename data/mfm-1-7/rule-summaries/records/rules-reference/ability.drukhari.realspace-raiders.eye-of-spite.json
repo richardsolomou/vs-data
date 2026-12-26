@@ -92,26 +92,6 @@
                       ],
                       "characteristic": {
                         "name": "attacks",
-                        "add": 1
-                      }
-                    },
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "characteristic": {
-                        "name": "armour-penetration",
-                        "add": -1
-                      }
-                    },
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "characteristic": {
-                        "name": "attacks",
                         "add": 2
                       }
                     },
@@ -178,28 +158,6 @@
                       "bearerOnly": true,
                       "characteristic": {
                         "name": "attacks",
-                        "add": 1
-                      }
-                    },
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "bearerOnly": true,
-                      "characteristic": {
-                        "name": "armour-penetration",
-                        "add": -1
-                      }
-                    },
-                    {
-                      "role": "attacker",
-                      "attacks": [
-                        "melee"
-                      ],
-                      "bearerOnly": true,
-                      "characteristic": {
-                        "name": "attacks",
                         "add": 2
                       }
                     },
@@ -221,6 +179,10 @@
               "roles": [
                 "attacker"
               ]
+            },
+            {
+              "choices": [],
+              "default": 0
             }
           ],
           "trees": [
@@ -232,6 +194,11 @@
             [
               {
                 "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
               }
             ]
           ],
@@ -248,10 +215,10 @@
             "aura.one.unknown": 0,
             "aura.many.known": 1,
             "aura.many.unknown": 1,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 0,
-            "stratagem-shooting.many.known": 1,
-            "stratagem-shooting.many.unknown": 1,
+            "stratagem-shooting.one.known": 2,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 2,
+            "stratagem-shooting.many.unknown": 2,
             "stratagem-fight.one.known": 0,
             "stratagem-fight.one.unknown": 0,
             "stratagem-fight.many.known": 1,
@@ -265,6 +232,19 @@
             "army.many.known": 1,
             "army.many.unknown": 1
           }
+        },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "fight",
+                "turn": "any"
+              },
+              "conditional": true
+            }
+          ]
         },
         "detail": {
           "effects": [
