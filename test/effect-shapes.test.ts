@@ -294,6 +294,18 @@ test("each listed phase, turn, limit and duration is taken", () => {
   for (const to of ["bearer", "led-unit"]) takes("extraAttacks", { ...STAYS, to });
 });
 
+const effect = checker("effect");
+const ZEROES = { role: "defender", attacks: ["ranged", "melee"], zeroDamage: { when: "failed-save", attacks: 1 } };
+test("a defender can change the Damage of a number of attacks to 0, from one of three moments", () => {
+  for (const when of ["allocated", "saving-throw", "failed-save"]) assert.ok(effect({ ...ZEROES, zeroDamage: { when, attacks: 1 } }), when);
+  assert.ok(effect({ ...ZEROES, bearerOnly: true, zeroDamage: { when: "allocated", attacks: 2 } }));
+  assert.ok(effect({ ...ZEROES, zeroDamage: { when: "failed-save", attacks: 1, per: "turn" } }));
+});
+test("a Damage changed to 0 names its moment and how many attacks it covers, and is the defender's", () => {
+  assert.ok(!effect({ ...ZEROES, role: "attacker" }));
+  for (const zeroDamage of [{ when: "failed-save" }, { attacks: 1 }, { when: "failed-save", attacks: 0 }, { when: "wounded", attacks: 1 }, { when: "failed-save", attacks: 1, limit: "battle" }, { when: "failed-save", attacks: 1, per: "battle" }]) assert.ok(!effect({ ...ZEROES, zeroDamage }), JSON.stringify(zeroDamage));
+});
+
 test("blocks spell limits, picks and durations in the ways the guide lists, and a new block in the one it names", () => {
   // Every block that says these things, by definition, so a new block with an older spelling fails here.
   const older: Record<string, string[]> = {
