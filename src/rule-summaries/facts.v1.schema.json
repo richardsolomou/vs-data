@@ -4029,6 +4029,27 @@
           "type": "integer",
           "minimum": 1
         },
+        "zeroDamage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "when",
+            "attacks"
+          ],
+          "properties": {
+            "when": {
+              "enum": [
+                "allocated",
+                "saving-throw",
+                "failed-save"
+              ]
+            },
+            "attacks": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
         "unitStat": {
           "type": "object",
           "additionalProperties": false,
@@ -4202,6 +4223,20 @@
               "required": [
                 "attackerKeywords"
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "zeroDamage"
+            ]
+          },
+          "then": {
+            "properties": {
+              "role": {
+                "const": "defender"
+              }
             }
           }
         },
