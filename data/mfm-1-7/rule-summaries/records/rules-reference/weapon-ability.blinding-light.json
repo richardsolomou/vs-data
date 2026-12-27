@@ -36,7 +36,10 @@
         },
         "combat": {
           "applies": {
-            "reachesAttached": true
+            "reachesAttached": true,
+            "recipient": {
+              "target": {}
+            }
           },
           "readings": [
             {
@@ -44,7 +47,8 @@
                 {
                   "conditions": [
                     {
-                      "kind": "selected-target"
+                      "kind": "enemy-status",
+                      "status": "BLINDED"
                     }
                   ],
                   "effects": [
@@ -71,7 +75,8 @@
                 {
                   "conditions": [
                     {
-                      "kind": "selected-target"
+                      "kind": "enemy-status",
+                      "status": "BLINDED"
                     }
                   ],
                   "effects": [
@@ -97,7 +102,8 @@
                 {
                   "conditions": [
                     {
-                      "kind": "selected-target"
+                      "kind": "enemy-status",
+                      "status": "BLINDED"
                     }
                   ],
                   "effects": [
@@ -166,6 +172,18 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "BLINDED",
+              "to": "enemy",
+              "count": 1,
+              "after": "shooting",
+              "lasts": "next-own-turn",
+              "conditional": true
+            }
+          ]
         },
         "detail": {
           "kind": "weapon-specific-ability",

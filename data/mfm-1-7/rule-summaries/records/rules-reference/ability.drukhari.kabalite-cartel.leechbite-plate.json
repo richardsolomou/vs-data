@@ -246,7 +246,20 @@
           }
         },
         "heals": {
-          "unresolved": "The bearer regains every lost wound for a Pain token, and the block has no amount for every lost wound."
+          "entries": [
+            {
+              "kind": "model",
+              "wounds": "all",
+              "when": {
+                "phase": "command",
+                "turn": "any",
+                "start": true
+              },
+              "to": "bearer",
+              "optional": true,
+              "conditional": true
+            }
+          ]
         },
         "detail": {
           "effects": [
@@ -281,7 +294,20 @@
             "kind": "core-rule",
             "id": "command-phase"
           }
-        ]
+        ],
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "command",
+                "turn": "any",
+                "start": true
+              }
+            }
+          ]
+        }
       }
     }
   }

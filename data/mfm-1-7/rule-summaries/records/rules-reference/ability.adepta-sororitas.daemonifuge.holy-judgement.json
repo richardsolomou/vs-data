@@ -39,6 +39,143 @@
         "combat": {
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 12
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Visible to and in range of Ephrael Stern"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Failed the Battle-shock test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged",
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 3
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 12
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Visible to and in range of Ephrael Stern"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Failed the Battle-shock test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 3
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 12
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Visible to and in range of Ephrael Stern"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Failed the Battle-shock test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "mortalWounds": {
+                        "timing": "outside-attacks",
+                        "rolls": 1,
+                        "outcomes": [
+                          {
+                            "min": 1,
+                            "max": 6,
+                            "damage": {
+                              "dice": 0,
+                              "sides": 6,
+                              "bonus": 3
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]
@@ -48,6 +185,16 @@
             [
               {
                 "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
+              }
+            ],
+            [
+              {
+                "reading": 2
               }
             ]
           ],
@@ -64,14 +211,14 @@
             "aura.one.unknown": 0,
             "aura.many.known": 0,
             "aura.many.unknown": 0,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 0,
-            "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 0,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 0,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 0,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 1,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 1,
+            "stratagem-fight.one.known": 2,
+            "stratagem-fight.one.unknown": 2,
+            "stratagem-fight.many.known": 2,
+            "stratagem-fight.many.unknown": 2,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 0,
             "stratagem-both.many.known": 0,
@@ -81,6 +228,41 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "battleShock": {
+          "tests": [
+            {
+              "timing": {
+                "at": "phase-start",
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "to": "within",
+              "withinInches": 12,
+              "visible": true,
+              "select": "one",
+              "excludedKeywords": [
+                "CHAOS"
+              ],
+              "conditional": true
+            },
+            {
+              "timing": {
+                "at": "phase-start",
+                "phase": "shooting",
+                "turn": "own"
+              },
+              "to": "within",
+              "withinInches": 12,
+              "visible": true,
+              "select": "one",
+              "recipientKeywords": [
+                "CHAOS"
+              ],
+              "modifier": -2,
+              "conditional": true
+            }
+          ]
         },
         "detail": {
           "kind": "unit-ability",

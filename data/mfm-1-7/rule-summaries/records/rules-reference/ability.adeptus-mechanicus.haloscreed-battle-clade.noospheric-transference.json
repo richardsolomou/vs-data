@@ -44,7 +44,52 @@
               "option": "Muted Servomotors",
               "record": "core.stealth"
             }
+          ],
+          "keywords": [
+            {
+              "keyword": "HALO OVERRIDE",
+              "to": "unit",
+              "picked": {
+                "timing": {
+                  "at": "phase-start",
+                  "phase": "command",
+                  "turn": "own"
+                }
+              },
+              "conditional": true,
+              "recipientKeywords": [
+                "ADEPTUS MECHANICUS"
+              ]
+            }
           ]
+        },
+        "movement": [
+          {
+            "kind": "allows",
+            "to": "friendly",
+            "recipientKeywords": [
+              "HALO OVERRIDE"
+            ],
+            "conditional": true,
+            "move": "advance",
+            "then": [
+              "charge"
+            ]
+          }
+        ],
+        "options": {
+          "selection": {
+            "choose": 1,
+            "at": [
+              {
+                "at": "phase-start",
+                "phase": "command",
+                "turn": "own"
+              }
+            ],
+            "repeat": "free",
+            "lasts": "next-own-command-phase"
+          }
         },
         "reminder": {
           "timings": [

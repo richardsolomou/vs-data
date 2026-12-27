@@ -46,8 +46,96 @@
           }
         },
         "combat": {
+          "applies": {
+            "target": {
+              "anyOf": [
+                [
+                  "TRANSPORT"
+                ]
+              ]
+            },
+            "selectsOther": true,
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "TRANSPORT"
+                  ]
+                ]
+              }
+            }
+          },
           "readings": [
             {
+              "choices": [],
+              "default": 0
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "stated",
+                      "label": "Bearer embarked within this TRANSPORT"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "With a Firing Deck weapon"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "roles": [
+                "attacker"
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "for-units",
+                      "keywords": [
+                        "TRANSPORT"
+                      ]
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Bearer embarked within this TRANSPORT"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "With a Firing Deck weapon"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "characteristic": {
+                        "name": "ballistic-skill",
+                        "add": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]
@@ -58,6 +146,26 @@
               {
                 "reading": 0
               }
+            ],
+            [
+              {
+                "ask": {
+                  "unitHas": "TRANSPORT"
+                },
+                "yes": 1,
+                "no": 2
+              },
+              {
+                "reading": 1
+              },
+              {
+                "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 2
+              }
             ]
           ],
           "contexts": {
@@ -65,30 +173,30 @@
             "own.one.unknown": 0,
             "own.many.known": 0,
             "own.many.unknown": 0,
-            "leading.one.known": 0,
-            "leading.one.unknown": 0,
-            "leading.many.known": 0,
-            "leading.many.unknown": 0,
-            "aura.one.known": 0,
-            "aura.one.unknown": 0,
-            "aura.many.known": 0,
-            "aura.many.unknown": 0,
-            "stratagem-shooting.one.known": 0,
-            "stratagem-shooting.one.unknown": 0,
-            "stratagem-shooting.many.known": 0,
-            "stratagem-shooting.many.unknown": 0,
+            "leading.one.known": 1,
+            "leading.one.unknown": 2,
+            "leading.many.known": 1,
+            "leading.many.unknown": 2,
+            "aura.one.known": 1,
+            "aura.one.unknown": 2,
+            "aura.many.known": 1,
+            "aura.many.unknown": 2,
+            "stratagem-shooting.one.known": 1,
+            "stratagem-shooting.one.unknown": 2,
+            "stratagem-shooting.many.known": 1,
+            "stratagem-shooting.many.unknown": 2,
             "stratagem-fight.one.known": 0,
             "stratagem-fight.one.unknown": 0,
             "stratagem-fight.many.known": 0,
             "stratagem-fight.many.unknown": 0,
-            "stratagem-both.one.known": 0,
-            "stratagem-both.one.unknown": 0,
-            "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 0,
-            "army.one.known": 0,
-            "army.one.unknown": 0,
-            "army.many.known": 0,
-            "army.many.unknown": 0
+            "stratagem-both.one.known": 1,
+            "stratagem-both.one.unknown": 2,
+            "stratagem-both.many.known": 1,
+            "stratagem-both.many.unknown": 2,
+            "army.one.known": 1,
+            "army.one.unknown": 2,
+            "army.many.known": 1,
+            "army.many.unknown": 2
           }
         },
         "detail": {

@@ -42,6 +42,123 @@
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "option": "Attacks 3",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Spend 1 Pain token"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "excludedModelKeywords": [
+                        "CHARACTER"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "set": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "option": "Attacks 4 and Hazardous",
+                  "conditions": [
+                    {
+                      "kind": "option"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Spend 1 Pain token"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "excludedModelKeywords": [
+                        "CHARACTER"
+                      ],
+                      "characteristic": {
+                        "name": "attacks",
+                        "set": 4
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Attacks 3",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Spend 1 Pain token"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "excludedModelKeywords": [
+                          "CHARACTER"
+                        ],
+                        "characteristic": {
+                          "name": "attacks",
+                          "set": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Attacks 4 and Hazardous",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "stated",
+                        "label": "Spend 1 Pain token"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "excludedModelKeywords": [
+                          "CHARACTER"
+                        ],
+                        "characteristic": {
+                          "name": "attacks",
+                          "set": 4
+                        },
+                        "weaponAbility": "HAZARDOUS"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              },
               "roles": [
                 "attacker"
               ]
@@ -93,6 +210,34 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "resources": {
+          "spends": [
+            {
+              "resource": "Pain token",
+              "count": 1,
+              "when": {
+                "phase": "fight",
+                "turn": "any"
+              },
+              "conditional": true
+            }
+          ]
+        },
+        "statuses": {
+          "gives": [
+            {
+              "status": "EMPOWERED",
+              "to": "unit",
+              "when": {
+                "phase": "fight",
+                "turn": "any"
+              },
+              "lasts": "phase",
+              "optional": true,
+              "conditional": true
+            }
+          ]
         },
         "references": [
           {

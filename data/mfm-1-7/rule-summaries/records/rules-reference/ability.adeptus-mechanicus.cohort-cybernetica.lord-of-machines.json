@@ -56,19 +56,64 @@
         },
         "combat": {
           "applies": {
-            "reachesAttached": true
+            "reachesAttached": true,
+            "recipient": {
+              "target": {}
+            }
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "selected-visible-attacker"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Within 12\" of the bearer as picked"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Attacker is a VEHICLE"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Passed the Leadership test"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "defender",
+                      "attacks": [
+                        "ranged"
+                      ],
+                      "rolls": {
+                        "hitModifier": -1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
-                "attacker"
+                "defender"
               ]
+            },
+            {
+              "choices": [],
+              "default": 0
             }
           ],
           "trees": [
             [
               {
                 "reading": 0
+              }
+            ],
+            [
+              {
+                "reading": 1
               }
             ]
           ],
@@ -89,10 +134,10 @@
             "stratagem-shooting.one.unknown": 0,
             "stratagem-shooting.many.known": 0,
             "stratagem-shooting.many.unknown": 0,
-            "stratagem-fight.one.known": 0,
-            "stratagem-fight.one.unknown": 0,
-            "stratagem-fight.many.known": 0,
-            "stratagem-fight.many.unknown": 0,
+            "stratagem-fight.one.known": 1,
+            "stratagem-fight.one.unknown": 1,
+            "stratagem-fight.many.known": 1,
+            "stratagem-fight.many.unknown": 1,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 0,
             "stratagem-both.many.known": 0,

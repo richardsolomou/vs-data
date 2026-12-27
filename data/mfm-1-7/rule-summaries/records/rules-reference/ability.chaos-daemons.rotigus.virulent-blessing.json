@@ -38,10 +38,53 @@
         },
         "combat": {
           "applies": {
-            "reachesAttached": true
+            "reachesAttached": true,
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "NURGLE LEGIONES DAEMONICA"
+                  ]
+                ]
+              }
+            }
           },
           "readings": [
             {
+              "choices": [
+                {
+                  "conditions": [
+                    {
+                      "kind": "activated",
+                      "lasts": "phase"
+                    },
+                    {
+                      "kind": "selected-target-within",
+                      "inches": 24
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Selected target visible"
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "role": "attacker",
+                      "attacks": [
+                        "melee"
+                      ],
+                      "modelKeywords": [
+                        "NURGLE LEGIONES DAEMONICA"
+                      ],
+                      "characteristic": {
+                        "name": "damage",
+                        "add": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "default": 0,
               "roles": [
                 "attacker"
               ]

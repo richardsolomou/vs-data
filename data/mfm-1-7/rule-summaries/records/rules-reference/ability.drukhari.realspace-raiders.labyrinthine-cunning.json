@@ -45,50 +45,26 @@
             ]
           }
         },
-        "detail": {
-          "kind": "enhancement",
-          "detachment": "Realspace Raiders",
-          "effects": [
-            {
-              "appliesTo": "bearers-unit",
-              "attacks": "ranged",
-              "weaponAbility": "ASSAULT"
-            },
-            {
-              "kind": "movement-does-not-prevent",
-              "appliesTo": "bearers-unit",
-              "moves": [
-                "advance",
-                "fall-back"
-              ],
-              "then": [
-                "shoot",
-                "charge",
-                "start-action"
-              ]
-            }
-          ]
-        },
-        "references": [
+        "movement": [
           {
-            "kind": "core-rule",
-            "id": "advance-move"
+            "kind": "allows",
+            "to": "unit",
+            "move": "advance",
+            "then": [
+              "shoot",
+              "charge",
+              "start-action"
+            ]
           },
           {
-            "kind": "core-rule",
-            "id": "charge-move"
-          },
-          {
-            "kind": "core-rule",
-            "id": "fall-back"
-          },
-          {
-            "kind": "core-rule",
-            "id": "performing-actions"
-          },
-          {
-            "kind": "weapon-ability",
-            "id": "assault"
+            "kind": "allows",
+            "to": "unit",
+            "move": "fall-back",
+            "then": [
+              "shoot",
+              "charge",
+              "start-action"
+            ]
           }
         ],
         "combat": {
@@ -158,6 +134,52 @@
             "army.many.known": 0,
             "army.many.unknown": 0
           }
+        },
+        "references": [
+          {
+            "kind": "core-rule",
+            "id": "advance-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "charge-move"
+          },
+          {
+            "kind": "core-rule",
+            "id": "fall-back"
+          },
+          {
+            "kind": "core-rule",
+            "id": "performing-actions"
+          },
+          {
+            "kind": "weapon-ability",
+            "id": "assault"
+          }
+        ],
+        "detail": {
+          "kind": "enhancement",
+          "detachment": "Realspace Raiders",
+          "effects": [
+            {
+              "appliesTo": "bearers-unit",
+              "attacks": "ranged",
+              "weaponAbility": "ASSAULT"
+            },
+            {
+              "kind": "movement-does-not-prevent",
+              "appliesTo": "bearers-unit",
+              "moves": [
+                "advance",
+                "fall-back"
+              ],
+              "then": [
+                "shoot",
+                "charge",
+                "start-action"
+              ]
+            }
+          ]
         }
       }
     }

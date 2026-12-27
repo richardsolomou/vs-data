@@ -36,6 +36,45 @@
             }
           ]
         },
+        "battleShock": {
+          "tests": [
+            {
+              "timing": {
+                "at": "phase-start",
+                "phase": "charge",
+                "turn": "opponent"
+              },
+              "to": "within",
+              "withinInches": 12,
+              "visible": true,
+              "select": "one",
+              "excludedKeywords": [
+                "MONSTER",
+                "VEHICLE"
+              ]
+            }
+          ]
+        },
+        "enemyChanges": [
+          {
+            "units": "selected",
+            "withinInches": 12,
+            "visible": true,
+            "excludedKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "when": {
+              "phase": "charge",
+              "turn": "opponent"
+            },
+            "lasts": "turn",
+            "changes": {
+              "charge": -1
+            },
+            "conditional": true
+          }
+        ],
         "detail": {
           "trigger": {
             "phase": "charge",

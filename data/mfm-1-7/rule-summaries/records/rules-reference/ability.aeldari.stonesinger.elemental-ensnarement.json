@@ -36,6 +36,45 @@
             }
           ]
         },
+        "enemyChanges": [
+          {
+            "units": "selected",
+            "withinInches": 18,
+            "visible": true,
+            "recipientKeywords": [
+              "MONSTER",
+              "VEHICLE"
+            ],
+            "excludedKeywords": [
+              "TITANIC"
+            ],
+            "when": {
+              "phase": "fight",
+              "turn": "own"
+            },
+            "lasts": "next-own-turn",
+            "state": "ENSNARED",
+            "changes": {
+              "move": -2
+            },
+            "conditional": true
+          }
+        ],
+        "statuses": {
+          "gives": [
+            {
+              "status": "BATTLE-SHOCKED",
+              "to": "unit",
+              "when": {
+                "phase": "fight",
+                "turn": "own",
+                "end": true
+              },
+              "optional": true,
+              "conditional": true
+            }
+          ]
+        },
         "detail": {
           "activation": {
             "phase": "Fight",

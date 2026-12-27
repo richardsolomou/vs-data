@@ -4,7 +4,7 @@ Measured progress of VS Data's records, regenerated with each converted update, 
 
 A record that leaves out only what no official source prints (`no-source`) is neither done nor open work, so it has a column of its own.
 
-Last updated 2026-12-25.
+Last updated 2026-12-27.
 
 Each cell is done / total (%).
 
@@ -12,15 +12,15 @@ Each cell is done / total (%).
 | --- | ---: | ---: |
 | Unit rosters | 1500 / 1501 (99.9%) | 1 |
 | Model and weapon profiles | 10310 / 10339 (99.7%) | 29 |
-| Abilities with typed effects | 3329 / 3572 (93.1%) | 0 |
-| Stratagems with effects | 1018 / 1213 (83.9%) | 0 |
-| Detachment rules | 284 / 305 (93.1%) | 0 |
-| Enhancements | 729 / 817 (89.2%) | 0 |
+| Abilities with typed effects | 3388 / 3572 (94.8%) | 0 |
+| Stratagems with effects | 1019 / 1213 (84%) | 0 |
+| Detachment rules | 283 / 305 (92.7%) | 0 |
+| Enhancements | 731 / 817 (89.4%) | 0 |
 | Attachments | 477 / 479 (99.5%) | 0 |
 | Transports | 134 / 145 (92.4%) | 11 |
 | Missions and twists with structured data | 293 / 294 (99.6%) | 0 |
 
-Of those done in MFM 1.7 (current), the only typed fact is that the rule changes no attack, whatever else its summary says, for: Abilities with typed effects 374; Stratagems with effects 234; Detachment rules 61; Enhancements 50.
+Of those done in MFM 1.7 (current), the only typed fact is that the rule changes no attack, whatever else its summary says, for: Abilities with typed effects 310; Stratagems with effects 108; Detachment rules 33; Enhancements 49.
 
 The rule itself leaves a question open, so nothing more can be typed until the publisher settles it: BOOBY TRAP.
 
@@ -1695,6 +1695,7 @@ The share done in the rules version current at each update. A number in brackets
 
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-27 | MFM 1.7 | 99.9% | 99.7% | 94.8% (310) | 84% (108) | 92.7% (33) | 89.4% (49) | 99.5% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.1% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 99.5% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89.1% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |

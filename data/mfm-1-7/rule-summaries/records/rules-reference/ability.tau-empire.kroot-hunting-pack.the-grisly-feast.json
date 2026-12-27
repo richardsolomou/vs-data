@@ -71,6 +71,40 @@
         "combat": {
           "unresolved": "Causes Battle-shock or Below Half-strength, which feeds other rules' combat modifiers; withheld."
         },
+        "battleShock": {
+          "tests": [
+            {
+              "when": {
+                "phase": "command",
+                "turn": "opponent"
+              },
+              "to": "within",
+              "withinInches": 6,
+              "conditions": [
+                {
+                  "kind": "stated",
+                  "label": "Not Below Half-strength"
+                }
+              ],
+              "conditional": true
+            },
+            {
+              "when": {
+                "phase": "command",
+                "turn": "opponent"
+              },
+              "to": "within",
+              "withinInches": 6,
+              "modifier": -1,
+              "conditions": [
+                {
+                  "kind": "target-below-half-strength"
+                }
+              ],
+              "conditional": true
+            }
+          ]
+        },
         "detail": {
           "detachment": "Kroot Hunting Pack",
           "type": "Strategic Ploy",

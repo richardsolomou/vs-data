@@ -13,7 +13,7 @@
   "data": {
     "ruleType": "unit-ability",
     "group": "Iron Priest",
-    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), as this unit begins or ends a move, you can pick a **SPACE WOLVES VEHICLE** model of yours up to 3\" from this model:\n\n- the picked model heals D3 wounds\n- you can ignore any modifier to the [Hit rolls](vsdata:core-rule/hit-rolls) and [Wound rolls](vsdata:core-rule/wound-rolls) of its attacks until your next Movement phase\n\nA **VEHICLE** model can be picked for this ability only once per phase.",
+    "summary": "In [your Movement phase](vsdata:core-rule/movement-phase), as this unit begins or ends a move, you can pick an **ADEPTUS ASTARTES VEHICLE** model of yours up to 3\" from this model:\n\n- the picked model heals D3 wounds\n- you can ignore any modifier to the [Hit rolls](vsdata:core-rule/hit-rolls) and [Wound rolls](vsdata:core-rule/wound-rolls) of its attacks until your next Movement phase\n\nA **VEHICLE** model can be picked for this ability only once per phase.",
     "citations": [
       {
         "type": "app",
@@ -41,11 +41,20 @@
             "target": {
               "anyOf": [
                 [
-                  "SPACE WOLVES VEHICLE"
+                  "ADEPTUS ASTARTES VEHICLE"
                 ]
               ]
             },
-            "selectsOther": true
+            "selectsOther": true,
+            "recipient": {
+              "target": {
+                "anyOf": [
+                  [
+                    "ADEPTUS ASTARTES VEHICLE"
+                  ]
+                ]
+              }
+            }
           },
           "readings": [
             {
@@ -99,7 +108,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SPACE WOLVES VEHICLE"
+                        "ADEPTUS ASTARTES VEHICLE"
                       ]
                     },
                     {
@@ -183,7 +192,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SPACE WOLVES VEHICLE"
+                        "ADEPTUS ASTARTES VEHICLE"
                       ]
                     },
                     {
@@ -265,7 +274,7 @@
                     {
                       "kind": "for-units",
                       "keywords": [
-                        "SPACE WOLVES VEHICLE"
+                        "ADEPTUS ASTARTES VEHICLE"
                       ]
                     },
                     {
@@ -305,13 +314,19 @@
             {
               "choices": [],
               "default": 0
+            },
+            {
+              "roles": [
+                "attacker",
+                "defender"
+              ]
             }
           ],
           "trees": [
             [
               {
                 "ask": {
-                  "unitHas": "SPACE WOLVES VEHICLE"
+                  "unitHas": "ADEPTUS ASTARTES VEHICLE"
                 },
                 "yes": 1,
                 "no": 2
@@ -331,7 +346,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "SPACE WOLVES VEHICLE"
+                  "unitHas": "ADEPTUS ASTARTES VEHICLE"
                 },
                 "yes": 1,
                 "no": 2
@@ -351,7 +366,7 @@
             [
               {
                 "ask": {
-                  "unitHas": "SPACE WOLVES VEHICLE"
+                  "unitHas": "ADEPTUS ASTARTES VEHICLE"
                 },
                 "yes": 1,
                 "no": 2
@@ -372,6 +387,11 @@
               {
                 "reading": 7
               }
+            ],
+            [
+              {
+                "reading": 8
+              }
             ]
           ],
           "contexts": {
@@ -381,29 +401,54 @@
             "own.many.unknown": 6,
             "leading.one.known": 0,
             "leading.one.unknown": 1,
-            "leading.many.known": 0,
-            "leading.many.unknown": 1,
+            "leading.many.known": 7,
+            "leading.many.unknown": 7,
             "aura.one.known": 0,
             "aura.one.unknown": 1,
-            "aura.many.known": 0,
-            "aura.many.unknown": 1,
+            "aura.many.known": 7,
+            "aura.many.unknown": 7,
             "stratagem-shooting.one.known": 2,
             "stratagem-shooting.one.unknown": 3,
-            "stratagem-shooting.many.known": 2,
-            "stratagem-shooting.many.unknown": 3,
+            "stratagem-shooting.many.known": 7,
+            "stratagem-shooting.many.unknown": 7,
             "stratagem-fight.one.known": 4,
             "stratagem-fight.one.unknown": 5,
-            "stratagem-fight.many.known": 4,
-            "stratagem-fight.many.unknown": 5,
+            "stratagem-fight.many.known": 7,
+            "stratagem-fight.many.unknown": 7,
             "stratagem-both.one.known": 0,
             "stratagem-both.one.unknown": 1,
-            "stratagem-both.many.known": 0,
-            "stratagem-both.many.unknown": 1,
+            "stratagem-both.many.known": 7,
+            "stratagem-both.many.unknown": 7,
             "army.one.known": 0,
             "army.one.unknown": 1,
-            "army.many.known": 0,
-            "army.many.unknown": 1
+            "army.many.known": 7,
+            "army.many.unknown": 7
           }
+        },
+        "heals": {
+          "entries": [
+            {
+              "kind": "model",
+              "wounds": {
+                "dice": 1,
+                "sides": 3,
+                "bonus": 0
+              },
+              "when": {
+                "phase": "movement",
+                "turn": "own"
+              },
+              "to": "friendly",
+              "select": "one",
+              "withinInches": 3,
+              "recipientKeywords": [
+                "ADEPTUS ASTARTES VEHICLE"
+              ],
+              "optional": true,
+              "conditional": true,
+              "perTarget": "turn"
+            }
+          ]
         },
         "detail": {
           "kind": "unit-ability",
@@ -422,7 +467,7 @@
             "entity": "model",
             "count": 1,
             "keywordsAll": [
-              "SPACE WOLVES",
+              "ADEPTUS ASTARTES",
               "VEHICLE"
             ],
             "withinInches": 3,
@@ -444,30 +489,6 @@
               ],
               "attacks": "all",
               "duration": "until-start-of-your-next-movement-phase"
-            }
-          ]
-        },
-        "heals": {
-          "entries": [
-            {
-              "kind": "model",
-              "wounds": {
-                "dice": 1,
-                "sides": 3,
-                "bonus": 0
-              },
-              "when": {
-                "phase": "movement",
-                "turn": "own"
-              },
-              "to": "friendly",
-              "select": "one",
-              "withinInches": 3,
-              "recipientKeywords": [
-                "SPACE WOLVES VEHICLE"
-              ],
-              "perTarget": "turn",
-              "optional": true
             }
           ]
         },

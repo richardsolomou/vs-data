@@ -34,6 +34,19 @@
         "grants": {
           "abilities": [
             {
+              "ability": "Stealth",
+              "core": {
+                "ability": "stealth"
+              },
+              "to": "unit",
+              "named": true,
+              "conditional": true,
+              "recipientKeywords": [
+                "ADEPTUS ASTARTES"
+              ],
+              "record": "core.stealth"
+            },
+            {
               "ability": "Unparalleled Tactician",
               "to": "unit",
               "named": true,
@@ -70,7 +83,11 @@
                   "conditions": [
                     {
                       "kind": "stated",
-                      "label": "The attacking unit is more than 12\" away"
+                      "label": "During the opponent's Shooting phase"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Shooter was over 12\" away when selected"
                     }
                   ],
                   "effects": [
@@ -108,7 +125,11 @@
                     },
                     {
                       "kind": "stated",
-                      "label": "The attacking unit is more than 12\" away"
+                      "label": "During the opponent's Shooting phase"
+                    },
+                    {
+                      "kind": "stated",
+                      "label": "Shooter was over 12\" away when selected"
                     }
                   ],
                   "effects": [
@@ -269,7 +290,14 @@
             "allowed": "RAVEN GUARD",
             "excludesOtherChapters": true
           }
-        }
+        },
+        "targeting": [
+          {
+            "to": "unit",
+            "detectionRange": -3,
+            "conditional": true
+          }
+        ]
       }
     }
   }
