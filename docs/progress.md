@@ -4,14 +4,14 @@ Measured progress of VS Data's records, regenerated with each converted update, 
 
 A record that leaves out only what no official source prints (`no-source`) is neither done nor open work, so it has a column of its own.
 
-Last updated 2026-12-27.
+Last updated 2026-12-30.
 
 Each cell is done / total (%).
 
 | Records | MFM 1.7 (current) | No official source prints it |
 | --- | ---: | ---: |
 | Unit rosters | 1500 / 1501 (99.9%) | 1 |
-| Model and weapon profiles | 10310 / 10339 (99.7%) | 29 |
+| Model and weapon profiles | 10373 / 10402 (99.7%) | 29 |
 | Abilities with typed effects | 3388 / 3572 (94.8%) | 0 |
 | Stratagems with effects | 1019 / 1213 (84%) | 0 |
 | Detachment rules | 283 / 305 (92.7%) | 0 |
@@ -1695,6 +1695,7 @@ The share done in the rules version current at each update. A number in brackets
 
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-30 | MFM 1.7 | 99.9% | 99.7% | 94.8% (310) | 84% (108) | 92.7% (33) | 89.4% (49) | 99.5% | 92.4% | 99.6% |
 | 2026-12-27 | MFM 1.7 | 99.9% | 99.7% | 94.8% (310) | 84% (108) | 92.7% (33) | 89.4% (49) | 99.5% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.7% | 93.1% (374) | 83.9% (234) | 93.1% (61) | 89.2% (50) | 99.5% | 92.4% | 99.6% |
 | 2026-12-25 | MFM 1.7 | 99.9% | 99.5% | 89.1% (356) | 75.5% (296) | 93.1% (61) | 83.9% (50) | 99.5% | 92.4% | 94.5% |
