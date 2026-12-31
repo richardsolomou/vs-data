@@ -1699,6 +1699,38 @@ test("a rule can give its unit, or one friendly unit it selects, a pick of anoth
   assert.ok(picksErrors("enemy").includes(`ability:${OATH.id} facts/options/picks/0/to must be equal to one of the allowed values`), picksErrors("enemy").join("\n"));
 });
 
+test("option identity resolves against the menu while the old pick label still validates", () => {
+  const withIdentity = (change: (source: any, menu: any) => void = () => {}) =>
+    picksErrors("unit", (_, recs) => {
+      const source = data(recs, OATH.kind, OATH.id).facts.fields;
+      const menu = data(recs, PICKED.kind, PICKED.id).facts.fields;
+      source.options.picks[0].options = ["Blaze"];
+      source.optionIdentity = {
+        links: [{ rule: PICKED, options: [{ label: "Blaze", id: "blaze" }] }],
+        alert: { rule: PICKED, id: "blaze" },
+      };
+      menu.optionIdentity = {
+        choices: [{ label: "Blaze", id: "blaze", aliases: ["Flare"] }, { label: "Smoulder", id: "smoulder" }],
+      };
+      change(source, menu);
+    });
+  const refuses = (change: Parameters<typeof withIdentity>[0], message: string) => {
+    const found = withIdentity(change);
+    assert.ok(found.some((error) => error.includes(message)), found.join("\n"));
+  };
+  assert.deepEqual(withIdentity(), []);
+  refuses((source) => {
+    source.options.picks[0].options = ["Flare"];
+    source.optionIdentity.links[0].options[0].label = "Flare";
+  }, "whose combat choices name no option Flare");
+  refuses((_, menu) => (menu.optionIdentity.choices[0].label = "Missing"), "no option in this rule's facts");
+  refuses((_, menu) => (menu.optionIdentity.choices[1].aliases = ["Flare"]), "gives Flare to both");
+  refuses((source) => (source.optionIdentity.alert.id = "missing"), "missing, which is no option in");
+  refuses((source) => (source.optionIdentity.links[0].category = "Unknown"), "which ability:synthetic.core.flare-up does not offer");
+  refuses((source) => (source.optionIdentity.links[0].options[0].label = "Unused"), "which this rule does not use there");
+  refuses((source) => source.optionIdentity.links[0].options.push({ label: "Blaze", id: "smoulder" }), "gives Blaze both blaze and smoulder");
+});
+
 test("a pick names a rule its record references", () => {
   const unreferenced = picksErrors("unit", (id) => {
     id.entries.find((e) => e.kind === OATH.kind && e.id === OATH.id)!.references!.pop();
