@@ -190,6 +190,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["unit"],
+      "dependentRequired": { "withAbilities": ["baseProfile", "wargear"], "baseProfile": ["withAbilities"] },
       "properties": {
         "unit": { "$ref": "#/$defs/id" },
         "wargear": { "$ref": "#/$defs/id" },
@@ -201,6 +202,8 @@
         "damage": { "$ref": "#/$defs/amount" },
         "keywords": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
         "onlyAgainst": { "$ref": "#/$defs/keywords" },
+        "baseProfile": { "$ref": "#/$defs/id" },
+        "withAbilities": { "$ref": "#/$defs/ids" },
         "keywordRules": {
           "type": "object",
           "minProperties": 1,

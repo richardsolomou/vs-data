@@ -64,6 +64,10 @@ export type WeaponProfileData = {
   damage?: Amount;
   keywords?: string[];
   onlyAgainst?: string[];
+  /** The ordinary weapon profile this line replaces. */
+  baseProfile?: string;
+  /** All of these ability IDs must be held. Their weapon keyword grants are already in this line. */
+  withAbilities?: string[];
   keywordRules?: Record<string, string>;
   gaps?: Gap[];
 };
@@ -215,7 +219,13 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
   const refs = (k: string, ids: string[] = []) => ids.map((id) => ({ kind: k, id }));
   const unit = refs("unit", [data.unit]);
   if (kind === "unit-profile") return [...unit, ...refs("model", data.models), ...baseRefs(data.baseSize)];
-  if (kind === "weapon-profile") return [...unit, ...refs("wargear", data.wargear ? [data.wargear] : []), ...refs("weapon-ability", Object.values(data.keywordRules ?? {}))];
+  if (kind === "weapon-profile") return [
+    ...unit,
+    ...refs("wargear", data.wargear ? [data.wargear] : []),
+    ...refs("weapon-ability", Object.values(data.keywordRules ?? {})),
+    ...refs("weapon-profile", data.baseProfile ? [data.baseProfile] : []),
+    ...refs("ability", data.withAbilities),
+  ];
   if (kind === "transport-profile") {
     const { whenEquipped: equipped = [], modelSpace = [] } = (data as TransportProfileData).capacity ?? {};
     const models = [...equipped.flatMap(({ model }) => model ?? []), ...modelSpace.flatMap((entry) => entry.models)];
@@ -432,7 +442,23 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       if (!refsOf(entries.get(key("model", model)), "unit").includes(data.unit)) errors.push(`${at} names model:${model}, which belongs to another unit`);
     }
     if (kind === "unit-profile") errors.push(...baseSizeErrors(at, data as UnitProfileData, unitModels.get(data.unit) ?? []));
-    if (kind === "weapon-profile") errors.push(...keywordRuleErrors(at, data as WeaponProfileData, entries, sharedNames));
+    if (kind === "weapon-profile") {
+      const weapon = data as WeaponProfileData;
+      errors.push(...keywordRuleErrors(at, weapon, entries, sharedNames));
+      const { unit, wargear, range, onlyAgainst, baseProfile, withAbilities } = weapon;
+      if (baseProfile) {
+        const base = byKey.get(key("weapon-profile", baseProfile))?.data as WeaponProfileData | undefined;
+        if (!base || base.withAbilities || base.unit !== unit || base.wargear !== wargear ||
+          (base.range === "melee") !== (range === "melee") ||
+          JSON.stringify((base.onlyAgainst ?? []).toSorted()) !== JSON.stringify((onlyAgainst ?? []).toSorted())) {
+          errors.push(`${at} needs a base weapon-profile:${baseProfile} of the same unit, wargear, phase and targets without withAbilities`);
+        }
+      }
+      for (const id of withAbilities ?? []) {
+        const ability = entries.get(key("ability", id));
+        if (ability?.absent || !refsOf(ability, "unit").includes(unit)) errors.push(`${at} names ability:${id}, which does not apply to unit:${unit}`);
+      }
+    }
     if (kind === "transport-profile") {
       const gear = (data as TransportProfileData).capacity?.whenEquipped?.map(({ wargear, model }) => wargear ?? `model:${model}`) ?? [];
       if (new Set(gear).size !== gear.length) errors.push(`${at} has multiple capacities for the same wargear or model`);

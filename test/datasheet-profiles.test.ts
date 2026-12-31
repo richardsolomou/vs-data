@@ -104,6 +104,31 @@ test("a weapon profile may apply only against targets with some keywords", () =>
   assert.deepEqual(errors((_, recs) => (record(recs, "weapon-profile", `${WARDENS}.ember-rifle`).data.onlyAgainst = ["MONSTER", "VEHICLE"])), []);
 });
 
+test("an ability-dependent weapon line names an ability of its unit and its own ordinary profile", () => {
+  const ordinary = `${WARDENS}.ember-rifle`;
+  const variant = `${ordinary}-kindled`;
+  const ability = `${WARDENS}.kindle`;
+  const add = (identity: Release, recs: CatalogueRecord[], unit = WARDENS, baseProfile = ordinary) => {
+    const base = record(recs, "weapon-profile", ordinary);
+    identity.entries.push(
+      { kind: "ability", id: ability, name: "Kindle", references: [{ kind: "unit", id: unit }] },
+      { ...entry(identity, "weapon-profile", ordinary), id: variant, name: "Kindled rifle", references: [
+        ...entry(identity, "weapon-profile", ordinary).references!,
+        { kind: "weapon-profile", id: baseProfile },
+        { kind: "ability", id: ability },
+      ] },
+    );
+    recs.push({ ...base, id: variant, data: { ...base.data, baseProfile, withAbilities: [ability] } });
+  };
+  assert.deepEqual(errors(add), []);
+  assert.deepEqual(errors((id, recs) => add(id, recs, `${UNIT}.pyre-lord`)), [
+    `weapon-profile:${variant} names ability:${ability}, which does not apply to unit:${WARDENS}`,
+  ]);
+  assert.deepEqual(errors((id, recs) => add(id, recs, WARDENS, `${WARDENS}.cinder-cannon-focused`)), [
+    `weapon-profile:${variant} needs a base weapon-profile:${WARDENS}.cinder-cannon-focused of the same unit, wargear, phase and targets without withAbilities`,
+  ]);
+});
+
 test("a weapon profile may name wargear included by a bundle its unit offers", () => {
   assert.deepEqual(errors((id, recs) => nameWargear(id, recs, LORD_STAFF, "synthetic.ember-maul")), []);
 });
