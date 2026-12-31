@@ -1992,9 +1992,6 @@
     "embarking": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "with"
-      ],
       "properties": {
         "with": {
           "enum": [
@@ -2005,12 +2002,42 @@
         "models": {
           "$ref": "#/$defs/selectors"
         },
+        "as": {
+          "$ref": "#/$defs/selectors"
+        },
+        "within": {
+          "$ref": "#/$defs/selectors"
+        },
         "space": {
           "type": "integer",
           "minimum": 0
         }
       },
+      "oneOf": [
+        {
+          "required": [
+            "with"
+          ]
+        },
+        {
+          "required": [
+            "as",
+            "within"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "as": [
+          "within"
+        ],
+        "within": [
+          "as"
+        ]
+      },
       "if": {
+        "required": [
+          "with"
+        ],
         "properties": {
           "with": {
             "const": "own-unit"

@@ -146,12 +146,16 @@ Several blocks say how often a rule can be used, how many units the player picks
 
 **`weaponAbilities`**: weapon abilities the rule adds to weapons. Each gives `ability` (a weapon keyword as printed, such as `LETHAL HITS` or `SUSTAINED HITS 1`), the `attacks` it covers (`ranged`, `melee` or both) and `to`: the `bearer`'s own weapons, the bearer's `own-unit`, the unit it is leading (`led-unit`), or units across the `army`, which must match one of `keywords` and none of `excludedKeywords`.
 
-**`embarking`**: models that can embark within a TRANSPORT their [transport profile](datasheet-profiles.md#transport-capacity) would not admit, because another unit can. `with` is that unit:
+**`embarking`**: models that can embark within a TRANSPORT their [transport profile](datasheet-profiles.md#transport-capacity) would not admit, because another unit can, or because the rule lets them embark as other models. `with` is that unit:
 
 - `attached-unit`: while the rule's model or unit is attached to another unit, as its Leader or joined to it, it can embark within any TRANSPORT that unit can embark within. A unit it is not attached to gives it nothing.
 - `own-unit`: the models of the rule's unit that match one of `models`, which only this value takes, can embark within any TRANSPORT the rest of their unit can embark within.
 
-The transport's selectors and exclusions don't refuse those models. `space` is the number of places each of them takes in the transport, where the rule sets it; without it, they take what the transport profile's `space` gives them, else 1. Only abilities carry this block.
+The transport's selectors and exclusions don't refuse those models.
+
+A rule that lets its model embark as if it were another kind of model gives `as` and `within` in place of `with`: the model can embark within a TRANSPORT that matches one of `within` as if it were a model that matches `as`. The transport's profile then reads it that way, so a pool admits it where its selectors admit such a model and an exclusion refuses it where it refuses one. Compact lets its model embark within an **ASTRA MILITARUM** TRANSPORT as an **INFANTRY** model: `{ "as": ["INFANTRY"], "within": ["ASTRA MILITARUM"], "space": 7 }`. A TRANSPORT that matches no selector of `within` gives the model nothing.
+
+`space` is the number of places each of them takes in the transport, where the rule sets it; without it, they take what the transport profile's `space` gives them, else 1. Only abilities carry this block.
 
 **`reserves`**: `exempt: true` when this unit's points do not count towards the Strategic Reserves limit, and `exemptUnits` for the selectors of friendly units whose points do not. `enters` and `arrives` say how the rule moves units into Reserves during the battle, and out of them:
 
