@@ -38,7 +38,7 @@ Unit profiles must state `movement`, `toughness`, `save`, `wounds`, `leadership`
 
 A weapon can have a printed line whose keywords already reflect abilities the unit holds. Give that line a `baseProfile`, the ID of the ordinary weapon profile it replaces, and `withAbilities`, the non-empty list of ability IDs it requires. An eligible line requires every listed ability. It keeps the base line's characteristics and keywords, adding any weapon keywords the abilities grant. Apply the abilities' other effects separately.
 
-The base is a profile of the same unit, wargear, attack phase and targets without `withAbilities`. Each ability entry references the unit. Each base and set of abilities identifies at most one variant. Treat each base separately, so a plasma weapon's two firing modes can each have an ability-dependent line. When several eligible lines replace one base, use the line whose required abilities include every other eligible line's required abilities. If there is no unique such line, use the base and apply the rules separately.
+The base is a profile of the same unit, wargear, attack phase and targets without `withAbilities`. Both lines are complete. A variant keeps any keyword rule references from the base. Each ability entry references the unit. Each base and set of abilities identifies at most one variant. Treat each base separately, so a plasma weapon's two firing modes can each have an ability-dependent line. When several eligible lines replace one base, use the line whose required abilities include every other eligible line's required abilities. If there is no unique such line, use the base and apply the rules separately.
 
 These fields are optional additions to format version 1 and first appear in a minor catalogue release. Readers can use the schema from the release archive to validate its records. A reader without support for this pair can still read the existing profile fields for display.
 
@@ -122,6 +122,7 @@ A profile's `unit` bounds what else it may name. Its `models` must belong to tha
 - Each `keywordRules` key is one of the profile's `keywords`, and the record it names is named as the keyword is, alone or followed by a parameter. A keyword spelling a name that several current weapon-ability records share has an entry.
 - The local references above hold, and no unit attaches to itself.
 - A required characteristic is either stated or a gap, never both.
+- An ability variant only adds keywords to its complete ordinary profile. Its abilities apply to the same unit, and each set of abilities can replace that base at most once.
 - Only an attachment's `conditional` gap gives an `entry`, and only one its `conditional` has.
 - Only a `no-target` gap for a unit profile's `models` or a weapon profile's `wargear` gives `addedModels`.
 - A conditional entry's `when` never both needs and excludes the same detachment, unit or wargear.

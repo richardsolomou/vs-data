@@ -453,10 +453,14 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
           (base.range === "melee") !== (weapon.range === "melee") ||
           JSON.stringify((base.onlyAgainst ?? []).toSorted()) !== JSON.stringify((weapon.onlyAgainst ?? []).toSorted())) {
           errors.push(`${at} needs a base weapon-profile:${baseProfile} of the same unit, wargear, phase and targets without withAbilities`);
+        } else if (base.gaps?.length || weapon.gaps?.length) {
+          errors.push(`${at} needs complete base and variant weapon profiles`);
         } else {
           const characteristics = ["range", "attacks", "skill", "strength", "armourPenetration", "damage"] as const;
-          if (characteristics.some((field) => weapon[field] !== base[field]) ||
-            base.keywords?.some((keyword) => !weapon.keywords?.includes(keyword))) {
+          const replacedKeyword = base.keywords?.some((keyword) =>
+            !weapon.keywords?.includes(keyword) || weapon.keywordRules?.[keyword] !== base.keywordRules?.[keyword],
+          );
+          if (characteristics.some((field) => weapon[field] !== base[field]) || replacedKeyword) {
             errors.push(`${at} can only add keywords to base weapon-profile:${baseProfile}`);
           }
         }

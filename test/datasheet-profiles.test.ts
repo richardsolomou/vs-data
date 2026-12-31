@@ -118,13 +118,28 @@ test("an ability-dependent weapon line names an ability of its unit and its own 
         { kind: "ability", id: ability },
       ] },
     );
-    recs.push({ ...base, id: variant, data: { ...base.data, baseProfile, withAbilities: [ability] } });
+    recs.push({
+      ...base,
+      id: variant,
+      data: { ...base.data, keywords: [...(base.data.keywords ?? []), "SUSTAINED HITS 1"], baseProfile, withAbilities: [ability] },
+    });
   };
   assert.deepEqual(errors(add), []);
   assert.deepEqual(errors((id, recs) => {
     add(id, recs);
     record(recs, "weapon-profile", variant).data.strength += 1;
   }), [`weapon-profile:${variant} can only add keywords to base weapon-profile:${ordinary}`]);
+  assert.deepEqual(errors((id, recs) => {
+    add(id, recs);
+    const base = record(recs, "weapon-profile", ordinary);
+    base.data.keywords = ["PRECISION"];
+  }), [`weapon-profile:${variant} can only add keywords to base weapon-profile:${ordinary}`]);
+  assert.deepEqual(errors((id, recs) => {
+    add(id, recs);
+    const changed = record(recs, "weapon-profile", variant);
+    changed.data.gaps = [{ field: "strength", reason: "unrepresentable", printed: "X" }];
+    delete changed.data.strength;
+  }), [`weapon-profile:${variant} needs complete base and variant weapon profiles`]);
   assert.deepEqual(errors((id, recs) => add(id, recs, `${UNIT}.pyre-lord`)), [
     `weapon-profile:${variant} names ability:${ability}, which does not apply to unit:${WARDENS}`,
   ]);
