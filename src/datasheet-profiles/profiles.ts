@@ -427,6 +427,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
     for (const unit of refsOf(entry, "unit")) unitModels.set(unit, [...(unitModels.get(unit) ?? []), entry.id]);
   }
 
+  const abilityModes = new Set<string>();
   for (const [at, profile] of byKey) {
     const kind = at.slice(0, at.indexOf(":")) as ProfileKind;
     const entry = entries.get(at)!;
@@ -445,14 +446,23 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
     if (kind === "weapon-profile") {
       const weapon = data as WeaponProfileData;
       errors.push(...keywordRuleErrors(at, weapon, entries, sharedNames));
-      const { unit, wargear, range, onlyAgainst, baseProfile, withAbilities } = weapon;
-      if (baseProfile) {
+      const { unit, baseProfile, withAbilities } = weapon;
+      if (baseProfile && withAbilities) {
         const base = byKey.get(key("weapon-profile", baseProfile))?.data as WeaponProfileData | undefined;
-        if (!base || base.withAbilities || base.unit !== unit || base.wargear !== wargear ||
-          (base.range === "melee") !== (range === "melee") ||
-          JSON.stringify((base.onlyAgainst ?? []).toSorted()) !== JSON.stringify((onlyAgainst ?? []).toSorted())) {
+        if (!base || base.withAbilities || base.unit !== unit || base.wargear !== weapon.wargear ||
+          (base.range === "melee") !== (weapon.range === "melee") ||
+          JSON.stringify((base.onlyAgainst ?? []).toSorted()) !== JSON.stringify((weapon.onlyAgainst ?? []).toSorted())) {
           errors.push(`${at} needs a base weapon-profile:${baseProfile} of the same unit, wargear, phase and targets without withAbilities`);
+        } else {
+          const characteristics = ["range", "attacks", "skill", "strength", "armourPenetration", "damage"] as const;
+          if (characteristics.some((field) => weapon[field] !== base[field]) ||
+            base.keywords?.some((keyword) => !weapon.keywords?.includes(keyword))) {
+            errors.push(`${at} can only add keywords to base weapon-profile:${baseProfile}`);
+          }
         }
+        const combination = JSON.stringify([baseProfile, withAbilities.toSorted()]);
+        if (abilityModes.has(combination)) errors.push(`${at} repeats another profile's base and abilities`);
+        abilityModes.add(combination);
       }
       for (const id of withAbilities ?? []) {
         const ability = entries.get(key("ability", id));

@@ -121,6 +121,10 @@ test("an ability-dependent weapon line names an ability of its unit and its own 
     recs.push({ ...base, id: variant, data: { ...base.data, baseProfile, withAbilities: [ability] } });
   };
   assert.deepEqual(errors(add), []);
+  assert.deepEqual(errors((id, recs) => {
+    add(id, recs);
+    record(recs, "weapon-profile", variant).data.strength += 1;
+  }), [`weapon-profile:${variant} can only add keywords to base weapon-profile:${ordinary}`]);
   assert.deepEqual(errors((id, recs) => add(id, recs, `${UNIT}.pyre-lord`)), [
     `weapon-profile:${variant} names ability:${ability}, which does not apply to unit:${WARDENS}`,
   ]);

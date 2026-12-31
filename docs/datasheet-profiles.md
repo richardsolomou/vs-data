@@ -36,9 +36,9 @@ Unit profiles must state `movement`, `toughness`, `save`, `wounds`, `leadership`
 
 ## Weapon profiles with abilities
 
-A weapon can have a printed line whose keywords already reflect abilities the unit holds. Give that line a `baseProfile`, the ID of the ordinary weapon profile it replaces, and `withAbilities`, the non-empty list of ability IDs it requires. An eligible line requires every listed ability. Its keywords already include their weapon keyword grants, so apply any other effects of those abilities separately.
+A weapon can have a printed line whose keywords already reflect abilities the unit holds. Give that line a `baseProfile`, the ID of the ordinary weapon profile it replaces, and `withAbilities`, the non-empty list of ability IDs it requires. An eligible line requires every listed ability. It keeps the base line's characteristics and keywords, adding any weapon keywords the abilities grant. Apply the abilities' other effects separately.
 
-The base is a profile of the same unit, wargear, attack phase and targets without `withAbilities`. Each ability entry references the unit. Treat each base separately, so a plasma weapon's two firing modes can each have an ability-dependent line. When several eligible lines replace one base, use the line whose required abilities include every other eligible line's required abilities. If there is no unique such line, use the base and apply the rules separately.
+The base is a profile of the same unit, wargear, attack phase and targets without `withAbilities`. Each ability entry references the unit. Each base and set of abilities identifies at most one variant. Treat each base separately, so a plasma weapon's two firing modes can each have an ability-dependent line. When several eligible lines replace one base, use the line whose required abilities include every other eligible line's required abilities. If there is no unique such line, use the base and apply the rules separately.
 
 These fields are optional additions to format version 1 and first appear in a minor catalogue release. Readers can use the schema from the release archive to validate its records. A reader without support for this pair can still read the existing profile fields for display.
 
