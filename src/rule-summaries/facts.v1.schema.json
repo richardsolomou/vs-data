@@ -3313,17 +3313,49 @@
         }
       }
     },
+    "reminder-event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at"],
+      "properties": {
+        "at": {
+          "enum": [
+            "battle-shock-step",
+            "after-shooting",
+            "after-fighting",
+            "after-fight-attacks",
+            "after-charge-move",
+            "after-normal-move",
+            "after-advance-move",
+            "after-fall-back-move",
+            "pile-in",
+            "consolidation",
+            "set-up-using-deep-strike"
+          ]
+        },
+        "turn": {
+          "enum": ["own", "opponent", "any"]
+        }
+      },
+      "if": { "properties": { "at": { "const": "battle-shock-step" } } },
+      "then": { "required": ["turn"] }
+    },
     "reminder": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "timings"
-      ],
       "properties": {
         "timings": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/timing"
+          }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reminder-event"
           }
         },
         "whileDestroyed": {
@@ -3332,18 +3364,13 @@
       },
       "anyOf": [
         {
+          "required": ["timings"],
           "properties": {
-            "timings": {
-              "type": "array",
-              "minItems": 1
-            }
+            "timings": { "minItems": 1 }
           }
         },
-        {
-          "required": [
-            "whileDestroyed"
-          ]
-        }
+        { "required": ["events"] },
+        { "required": ["timings", "whileDestroyed"] }
       ]
     },
     "roster": {
