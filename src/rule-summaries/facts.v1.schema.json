@@ -2020,7 +2020,7 @@
               "type": "array",
               "minItems": 1,
               "items": {
-                "$ref": "#/$defs/timing"
+                "$ref": "#/$defs/reserve-moment"
               }
             },
             "returns": {
@@ -2076,7 +2076,7 @@
               "type": "array",
               "minItems": 1,
               "items": {
-                "$ref": "#/$defs/timing"
+                "$ref": "#/$defs/reserve-moment"
               }
             },
             "conditional": {
@@ -2093,6 +2093,53 @@
             }
           }
         }
+      }
+    },
+    "reserve-moment": {
+      "if": {
+        "type": "object",
+        "required": [
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "const": "phase"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "phase",
+          "turn"
+        ],
+        "properties": {
+          "at": {
+            "const": "phase"
+          },
+          "phase": {
+            "enum": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight",
+              "any"
+            ]
+          },
+          "turn": {
+            "enum": [
+              "own",
+              "opponent",
+              "any"
+            ]
+          }
+        }
+      },
+      "else": {
+        "$ref": "#/$defs/timing"
       }
     },
     "ability-reserves": {

@@ -129,6 +129,14 @@ test("a rule can put its own unit, or units of the army it names, into Reserves,
   // A unit off the battlefield but in no Reserves returns only as its rule says.
   assert.ok(!holds({ to: "unit", when: [TURN_END], offBattlefield: true }));
 });
+test("a rule can move units through Reserves at any time during a phase", () => {
+  const during = { at: "phase", phase: "movement", turn: "own" };
+  assert.ok(ability({ reserves: { enters: { to: "unit", when: [during], returns: "same-phase" } } }), ajv.errorsText(ability.errors));
+  assert.ok(ability({ reserves: { arrives: { to: "unit", when: [during] } } }));
+  assert.ok(!ability({ reserves: { enters: { to: "unit", when: [{ at: "phase", turn: "own" }] } } }));
+  assert.ok(!ability({ reserves: { enters: { to: "unit", when: [{ at: "phase", phase: "movement" }] } } }));
+  assert.ok(!ability({ reminder: { timings: [during] } }));
+});
 test("a rule can let units arrive from Reserves in an earlier round or at another moment", () => {
   const holds = (arrives: object) => ability({ reserves: { arrives } });
   assert.ok(holds({ to: "unit", fromRound: 1 }));
