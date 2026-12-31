@@ -1304,12 +1304,17 @@ test("a rule part names a current whole ability through its identity references"
   assert.deepEqual(part(WARD, refer), []);
   assert.ok(part(WARD).includes(`${where} ability:${WARD}, which its identity entry does not reference`));
   assert.ok(part(OATH.id).includes(`${where} ability:${OATH.id}, which is the rule itself`));
-  for (const id of ["synthetic.missing", "synthetic.ember-host.lost-ward"])
-    assert.ok(part(id).includes(`${where} ability:${id}, which is not current in the identity release`));
+  assert.ok(part("synthetic.missing").includes(`${where} ability:synthetic.missing, which is not current in the identity release`));
+  const inactive = `${where} ability:${WARD}, which is not current in the identity release`;
   assert.ok(part(WARD, (id) => {
-    refer(id);
+    id.entries.find((e) => e.id === WARD)!.retired = {
+      replacedBy: [],
+      sources: [{ title: "Synthetic Faction Pack: Version 1.2", page: "5", url: "https://example.com/synthetic/faction-pack.pdf#page=5" }],
+    };
+  }).includes(inactive));
+  assert.ok(part(WARD, (id) => {
     id.entries.find((e) => e.id === WARD)!.absent = true;
-  }).includes(`${where} ability:${WARD}, which is not current in the identity release`));
+  }).includes(inactive));
 });
 
 const grantingWard = (change: (identity: Release) => void = () => {}) => {
