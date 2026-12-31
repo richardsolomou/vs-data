@@ -434,3 +434,24 @@ test("a cover effect can identify its core ability without relying on a label", 
   assert.ok(!effect({ ...cover, coverFrom, role: "attacker" }));
   assert.ok(!effect({ ...cover, coverFrom, attacks: ["ranged", "melee"] }));
 });
+
+test("option identities extend v1 without changing combat or options", () => {
+  const local = { label: "Advance", id: "advance", aliases: ["Spring"] };
+  const existing = { label: "Hold", record: { kind: "ability", id: "test.hold" } };
+  const rule = { kind: "ability", id: "test.menu" };
+  const fields = {
+    options: { offered: ["Postures"] },
+    optionIdentity: {
+      choices: [local, existing],
+      links: [{ rule, category: "Postures", options: [{ label: "Advance", id: "advance" }], activates: [existing] }],
+      alert: { rule, id: "advance" },
+    },
+  };
+  assert.ok(ability(fields), ajv.errorsText(ability.errors));
+  assert.ok(ability({ options: fields.options }));
+  for (const choice of [
+    { label: "Unknown" },
+    { ...local, record: existing.record },
+    { ...local, id: "Invalid ID" },
+  ]) assert.equal(ability({ optionIdentity: { choices: [choice] } }), false);
+});

@@ -121,8 +121,20 @@ type CombatFacts = {
 
 /** A selection's parts, each with its name and the options it offers. */
 type Parts = { name: string; options: string[] }[];
+type OptionKey = { id: string; record?: never } | { record: Ref; id?: never };
+type LabelledOption = OptionKey & { label: string };
+type OptionIdentity = {
+  choices?: (LabelledOption & { aliases?: string[] })[];
+  links?: { rule: Ref; category?: string; options?: LabelledOption[]; activates?: LabelledOption[] }[];
+  alert?: OptionKey & { rule: Ref };
+};
+const optionKey = (option: OptionKey) => option.record ? key(option.record) : option.id;
+const savedOptionKey = (label: string) => label.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
+
 /** The members of `options` that name another rule, as far as the checks the schema can't express read them. */
 type OptionsFacts = {
+  offered?: string[];
+  allowances?: { options: string; also?: string }[];
   selection?: { choose: number; starts?: string[]; parts?: Parts };
   picks?: { rule: Ref; to: string; options?: string[]; copies?: { ability: string } }[];
   extraUses?: { rule: Ref; options?: string[] }[];
@@ -150,9 +162,11 @@ function partsErrors(where: string, parts: Parts, offered: Set<string>): string[
 }
 
 /** The named options a `combat` block's choices give, calculated, shown or fallen back to. */
+const combatChoices = (combat: CombatFacts) =>
+  combat.readings.flatMap((r) => [...(r.choices ?? []), ...(r.shown?.choices ?? []), ...(r.fallback?.choices ?? [])]);
+
 function optionsOf(combat: CombatFacts): Set<string> {
-  const choices = combat.readings.flatMap((r) => [...(r.choices ?? []), ...(r.shown?.choices ?? []), ...(r.fallback?.choices ?? [])]);
-  return new Set(choices.flatMap((c) => (c.option ? [c.option] : [])));
+  return new Set(combatChoices(combat).flatMap((c) => (c.option ? [c.option] : [])));
 }
 
 /** The wargear IDs every `carries` condition in a record's facts names, wherever the condition stands. */
@@ -315,7 +329,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   // Grants naming the record that states their ability, checked once every summary is read.
   const stated: { where: string; ref: string; ability: string }[] = [];
   // Picks of another rule's options, checked once every summary is read: that rule's combat choices name them.
-  const picked: { where: string; ref: string; names: string[]; parts?: { where: string; parts: Parts } }[] = [];
+  const picked: { source: string; where: string; ref: string; names: string[]; parts?: { where: string; parts: Parts } }[] = [];
   // The Orders a record limits its Officer to, checked once every summary is read: an army rule offers each.
   const ordered: { where: string; names: string[] }[] = [];
   // The records whose facts pass their schema, the only ones a pick's target is read from.
@@ -426,6 +440,30 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           if (ref === at) errors.push(`${where}, which is the rule itself`);
           else if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
           else if (!entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
+        }
+        const identities = facts.fields.optionIdentity as OptionIdentity | undefined;
+        if (identities) {
+          const where = `${at} facts/optionIdentity`;
+          const ids = new Set<string>();
+          const labels = new Map<string, string>();
+          for (const choice of identities.choices ?? []) {
+            const id = optionKey(choice);
+            if (choice.record) linked(`${where}/choices`, [choice.record]);
+            if (ids.has(id)) errors.push(`${where}/choices repeats ${id}`);
+            ids.add(id);
+            for (const label of [choice.label, ...(choice.aliases ?? [])]) {
+              const spelling = savedOptionKey(label);
+              const other = labels.get(spelling);
+              if (other !== undefined && other !== id) errors.push(`${where}/choices gives ${label} to both ${other} and ${id}`);
+              labels.set(spelling, id);
+            }
+          }
+          for (const { rule, options, activates } of identities.links ?? [])
+            linked(`${where}/links`, [rule, ...[...(options ?? []), ...(activates ?? [])].flatMap((option) => option.record ? [option.record] : [])]);
+          if (identities.alert) {
+            const { rule, record } = identities.alert;
+            linked(`${where}/alert`, record ? [rule, record] : [rule]);
+          }
         }
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
@@ -572,7 +610,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
             const target = entries.get(key(rule));
             if (!target || target.retired) errors.push(`${where}, which is not current in the identity release`);
             else if (!entry.references?.some((r) => key(r) === key(rule))) errors.push(`${where} but its identity entry does not reference it`);
-            else picked.push({ where, ref: key(rule), names, ...(parts ? { parts: { where: `${at} facts/options/${member}/selection`, parts } } : {}) });
+            else picked.push({ source: at, where, ref: key(rule), names, ...(parts ? { parts: { where: `${at} facts/options/${member}/selection`, parts } } : {}) });
           }
           if (options.selection) {
             const own = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
@@ -651,6 +689,58 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     const combat = checkedFacts.has(ref) && facts?.format === "vs-data-facts" ? facts.fields?.combat : undefined;
     return combat && !("unresolved" in combat) ? combat : undefined;
   };
+  const fieldsOf = (ref: string) => {
+    const data = byKey.get(ref)?.data;
+    return checkedFacts.has(ref) && data && "facts" in data ? data.facts?.fields : undefined;
+  };
+  const identitiesOf = (ref: string) => fieldsOf(ref)?.optionIdentity as OptionIdentity | undefined;
+  const optionsAt = (ref: string) => fieldsOf(ref)?.options as OptionsFacts | undefined;
+  for (const at of checkedFacts) {
+    const identity = identitiesOf(at);
+    if (!identity) continue;
+    const where = `${at} facts/optionIdentity`;
+    const combat = combatOf(at);
+    const named = combat ? optionsOf(combat) : new Set<string>();
+    const offered = (byKey.get(at)?.data as AbilityData | undefined)?.offers ?? [];
+    for (const { label, record } of identity.choices ?? []) {
+      if (!named.has(label) && !(record && offered.some((ref) => key(ref) === key(record))))
+        errors.push(`${where}/choices names ${label}, which is no option in this rule's facts`);
+    }
+    const activations = new Set(
+      combat ? combatChoices(combat).flatMap(({ effects }) => effects.flatMap(({ activates }) => Array.isArray(activates) ? activates : [])) : [],
+    );
+    const menuOption = (ref: string, option: OptionKey) => {
+      const id = optionKey(option);
+      const choice = identitiesOf(ref)?.choices?.find((choice) => optionKey(choice) === id);
+      if (!choice) errors.push(`${where} names ${id}, which is no option in ${ref}`);
+      return choice;
+    };
+    const seen = new Map<string, string>();
+    for (const link of identity.links ?? []) {
+      const ref = key(link.rule);
+      if (link.category && !optionsAt(ref)?.offered?.includes(link.category))
+        errors.push(`${where}/links names the category ${link.category}, which ${ref} does not offer`);
+      const sourceLabels = new Set(picked.filter((pick) => pick.source === at && pick.ref === ref)
+        .flatMap(({ names, parts }) => [...names, ...(parts?.parts.flatMap(({ options }) => options) ?? [])]));
+      for (const allowance of optionsAt(at)?.allowances ?? [])
+        if (allowance.options === link.category && allowance.also) sourceLabels.add(allowance.also);
+      for (const [member, links, labels] of [["options", link.options, sourceLabels], ["activates", link.activates, activations]] as const) {
+        for (const option of links ?? []) {
+          const choice = menuOption(ref, option);
+          if (!labels.has(option.label)) errors.push(`${where}/links/${member} names ${option.label}, which this rule does not use there`);
+          const slot = JSON.stringify([ref, member, option.label]);
+          const id = optionKey(option);
+          const other = seen.get(slot);
+          if (other !== undefined && other !== id)
+            errors.push(`${where}/links/${member} gives ${option.label} both ${other} and ${id} in ${ref}`);
+          seen.set(slot, id);
+          if (member === "options" && choice && savedOptionKey(option.label) !== savedOptionKey(choice.label))
+            errors.push(`${where}/links/options binds ${option.label} to the different legacy option ${choice.label} in ${ref}`);
+        }
+      }
+    }
+    if (identity.alert) menuOption(key(identity.alert.rule), identity.alert);
+  }
   if (ordered.length) {
     const orders = new Set([...byKey].flatMap(([ref, r]) => (r.kind === "ability" && (r.data as AbilityData).ruleType === "army-rule" && combatOf(ref) ? [...optionsOf(combatOf(ref)!)] : [])));
     for (const { where, names } of ordered) for (const name of names) if (!orders.has(name)) errors.push(`${where} names ${name}, which no army rule offers`);
