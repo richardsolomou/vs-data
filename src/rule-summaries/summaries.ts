@@ -259,6 +259,13 @@ export function coreOfLabel(label: string): Record<string, unknown> | undefined 
   if (demise) return { ability: "deadly-demise", mortalWounds: /^\d+$/.test(demise[1]!) ? Number(demise[1]) : demise[1]!.toUpperCase() };
   return undefined;
 }
+/** Core abilities whose name carries a value, by the name alone, which a removal may print to take the ability at any value. */
+const VALUED_CORE: Record<string, string> = { "deadly demise": "deadly-demise", "feel no pain": "feel-no-pain", scouts: "scouts" };
+/** The core ability a removal's label names, as its `core` states it: as a grant's, or without the value its name leaves out. */
+export function coreOfRemoval(label: string): Record<string, unknown> | undefined {
+  const valued = VALUED_CORE[label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()];
+  return coreOfLabel(label) ?? (valued ? { ability: valued } : undefined);
+}
 /**
  * The rules versions published before a grant's `core` existed, whose grants name core abilities without it. Every
  * other rules version types each granted core ability, so leaving one out fails validation instead of passing quietly.
@@ -430,7 +437,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
         }
         // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
-        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; to: string; option?: string; record?: string; statedIn?: string }[]; normalized?: { abilities?: { ability: string; record?: string; statedIn?: string }[] } | null };
+        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; core?: Record<string, unknown>; to: string; option?: string; record?: string; statedIn?: string }[]; normalized?: { abilities?: { ability: string; record?: string; statedIn?: string }[] } | null };
         const removes = facts.fields.removes as Given | { unresolved: string } | undefined;
         const grants = facts.fields.grants as Given | { unresolved: string } | undefined;
         // A grant's option is one its rule's combat choices name, where they name any.
@@ -478,6 +485,14 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           given("abilities", grants.abilities);
           given("normalized/abilities", grants.normalized?.abilities);
         }
+        // A removal's core ability is the one its label names, with the value the label prints or, where it prints none, any value.
+        if (removes && !("unresolved" in removes))
+          removes.abilities?.forEach((r, i) => {
+            if (r.core === undefined) return;
+            const named = coreOfRemoval(r.ability);
+            if (!named) errors.push(`${at} facts/removes/abilities/${i}/core types ${r.ability}, which names no core ability`);
+            else if (!sameCore(named, r.core)) errors.push(`${at} facts/removes/abilities/${i}/core is not the ${r.ability} its ability names`);
+          });
         if (removes && !("unresolved" in removes) && grants && !("unresolved" in grants)) {
           removes.keywords?.forEach((r, i) => {
             if (grants.keywords?.some((g) => g.keyword === r.keyword && g.to === r.to)) errors.push(`${at} facts/removes/keywords/${i} takes away ${r.keyword} from the ${r.to} and gives it`);
