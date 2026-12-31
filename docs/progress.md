@@ -12,7 +12,7 @@ Each cell is done / total (%).
 | --- | ---: | ---: |
 | Unit rosters | 1500 / 1501 (99.9%) | 1 |
 | Model and weapon profiles | 10384 / 10413 (99.7%) | 29 |
-| Abilities with typed effects | 3393 / 3572 (94.9%) | 0 |
+| Abilities with typed effects | 3399 / 3572 (95.1%) | 0 |
 | Stratagems with effects | 1019 / 1213 (84%) | 0 |
 | Detachment rules | 283 / 305 (92.7%) | 0 |
 | Enhancements | 731 / 817 (89.4%) | 0 |
@@ -20,7 +20,7 @@ Each cell is done / total (%).
 | Transports | 134 / 145 (92.4%) | 11 |
 | Missions and twists with structured data | 293 / 294 (99.6%) | 0 |
 
-Of those done in MFM 1.7 (current), the only typed fact is that the rule changes no attack, whatever else its summary says, for: Abilities with typed effects 278; Stratagems with effects 68; Detachment rules 27; Enhancements 45.
+Of those done in MFM 1.7 (current), the only typed fact is that the rule changes no attack, whatever else its summary says, for: Abilities with typed effects 263; Stratagems with effects 68; Detachment rules 27; Enhancements 45.
 
 The rule itself leaves a question open, so nothing more can be typed until the publisher settles it: BOOBY TRAP.
 
@@ -1695,6 +1695,7 @@ The share done in the rules version current at each update. A number in brackets
 
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-31 | MFM 1.7 | 99.9% | 99.7% | 95.1% (263) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
 | 2026-12-31 | MFM 1.7 | 99.9% | 99.7% | 94.9% (278) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
 | 2026-12-30 | MFM 1.7 | 99.9% | 99.7% | 94.8% (310) | 84% (108) | 92.7% (33) | 89.4% (49) | 99.5% | 92.4% | 99.6% |
 | 2026-12-30 | MFM 1.7 | 99.9% | 99.7% | 94.8% (310) | 84% (108) | 92.7% (33) | 89.4% (49) | 99.5% | 92.4% | 99.6% |
