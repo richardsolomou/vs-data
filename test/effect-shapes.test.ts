@@ -171,6 +171,8 @@ test("a model can embark wherever the unit it joined can, or models wherever the
   assert.ok(!holds({ with: "attached-unit", models: ["GRAVIS VETERAN"] }));
   assert.ok(!holds({ with: "attached-unit", space: -1 }));
   assert.ok(!stratagem({ embarking: { with: "attached-unit" } }));
+  assert.ok(!enhancement({ embarking: { with: "attached-unit" } }));
+  assert.ok(holds({ unresolved: "Which TRANSPORT the rule names is not typed." }));
 });
 
 test("any rule can hold a block back as unresolved", () => {
