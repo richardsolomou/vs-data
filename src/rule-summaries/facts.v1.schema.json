@@ -1747,6 +1747,29 @@
         }
       ]
     },
+    "removed-core-ability": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/granted-core-ability"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ability"
+          ],
+          "properties": {
+            "ability": {
+              "enum": [
+                "deadly-demise",
+                "feel-no-pain",
+                "scouts"
+              ]
+            }
+          }
+        }
+      ]
+    },
     "grant-pick": {
       "type": "object",
       "additionalProperties": false,
@@ -1902,6 +1925,9 @@
             "properties": {
               "ability": {
                 "$ref": "#/$defs/text"
+              },
+              "core": {
+                "$ref": "#/$defs/removed-core-ability"
               },
               "to": {
                 "enum": [

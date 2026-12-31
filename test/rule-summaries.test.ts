@@ -1427,6 +1427,27 @@ test("a granted core ability always carries its core, except in rules versions p
   assert.deepEqual(untyped("MFM 1.6"), []);
 });
 
+const removedCore = (ability: string, core: unknown) => {
+  const given = structuredClone(EFFECTS);
+  (given.fields as Record<string, unknown>).removes = { abilities: [{ ability, core, to: "unit" }] };
+  return errors((_, recs) => (data(recs, "ability", OATH.id).facts = given));
+};
+
+test("a removed core ability is typed as its label names it, at any value where the label prints none", () => {
+  assert.deepEqual(removedCore('Scouts 9"', { ability: "scouts", inches: 9 }), []);
+  assert.deepEqual(removedCore("Deadly Demise D3", { ability: "deadly-demise", mortalWounds: "D3" }), []);
+  assert.deepEqual(removedCore("Deep Strike", { ability: "deep-strike" }), []);
+  assert.deepEqual(removedCore("Deadly Demise", { ability: "deadly-demise" }), []);
+  assert.deepEqual(removedCore("Feel No Pain", { ability: "feel-no-pain" }), []);
+  assert.deepEqual(removedCore("Scouts", { ability: "scouts" }), []);
+  assert.ok(removedCore("Deadly Demise D3", { ability: "deadly-demise" }).includes(`ability:${OATH.id} facts/removes/abilities/0/core is not the Deadly Demise D3 its ability names`));
+  assert.ok(removedCore("Deadly Demise", { ability: "deadly-demise", mortalWounds: "D3" }).includes(`ability:${OATH.id} facts/removes/abilities/0/core is not the Deadly Demise its ability names`));
+  assert.ok(removedCore("Shoot and Scoot", { ability: "stealth" }).includes(`ability:${OATH.id} facts/removes/abilities/0/core types Shoot and Scoot, which names no core ability`));
+  // Only a valued ability goes without its value, and a plain one never takes one.
+  assert.ok(removedCore("Damaged", { ability: "damaged" }).some((e) => e.startsWith(`ability:${OATH.id} facts/removes/abilities/0/core`)));
+  assert.ok(removedCore("Deep Strike", { ability: "deep-strike", inches: 9 }).some((e) => e.startsWith(`ability:${OATH.id} facts/removes/abilities/0/core`)));
+});
+
 test("a rule never takes away and gives the same ability to the same recipient", () => {
   const given = structuredClone(EFFECTS);
   (given.fields as Record<string, unknown>).removes = { abilities: [{ ability: (given.fields.grants.abilities[0] as { ability: string }).ability, to: (given.fields.grants.abilities[0] as { to: string }).to }] };
