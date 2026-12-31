@@ -1293,6 +1293,25 @@ test("a grant's option is one its rule's combat choices name, where they name an
 });
 
 const WARD = "synthetic.ember-host.kindled-vow.cinder-ward";
+test("a rule part names a current whole ability through its identity references", () => {
+  const part = (of: string, change: (identity: Release) => void = () => {}) =>
+    errors((id, recs) => {
+      change(id);
+      data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { partOf: of } };
+    });
+  const where = `ability:${OATH.id} facts/partOf names`;
+  const refer = (id: Release) => id.entries.find((e) => e.id === OATH.id)!.references!.push({ kind: "ability", id: WARD });
+  assert.deepEqual(part(WARD, refer), []);
+  assert.ok(part(WARD).includes(`${where} ability:${WARD}, which its identity entry does not reference`));
+  assert.ok(part(OATH.id).includes(`${where} ability:${OATH.id}, which is the rule itself`));
+  for (const id of ["synthetic.missing", "synthetic.ember-host.lost-ward"])
+    assert.ok(part(id).includes(`${where} ability:${id}, which is not current in the identity release`));
+  assert.ok(part(WARD, (id) => {
+    refer(id);
+    id.entries.find((e) => e.id === WARD)!.absent = true;
+  }).includes(`${where} ability:${WARD}, which is not current in the identity release`));
+});
+
 const grantingWard = (change: (identity: Release) => void = () => {}) => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];

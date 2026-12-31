@@ -418,6 +418,14 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       else if (!check(facts.fields)) errors.push(...(check.errors ?? []).map((e) => `${at} facts${e.instancePath} ${e.message}`));
       else {
         checkedFacts.add(at);
+        if (typeof facts.fields.partOf === "string") {
+          const ref = `ability:${facts.fields.partOf}`;
+          const target = entries.get(ref);
+          const where = `${at} facts/partOf names ${ref}`;
+          if (ref === at) errors.push(`${where}, which is the rule itself`);
+          else if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
+          else if (!entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
+        }
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
         // A threshold a condition makes better is a lower roll.
