@@ -40,10 +40,11 @@ test("a CP gain at a moment can need a roll, of one D6 or of several", () => {
 });
 test("a CP gain can fall outside the limit of 1 CP each round, and gain more on a condition only the summary gives", () => {
   takes({ cpGain: { event: "oath-deed-completed", outsideLimit: true, cpInstead: 2, conditional: true } });
-  takes({ cpGain: { when: COMMAND, condition: "on-battlefield", outsideLimit: true } });
+  takes({ cpGain: { when: COMMAND, condition: "on-battlefield", outsideLimit: true, cpInstead: 2 } });
   // Inside the limit is what a gain without the field already says, and 1 CP is what every gain gains.
   refuses({ cpGain: { event: "oath-deed-completed", outsideLimit: false } });
   refuses({ cpGain: { event: "oath-deed-completed", cpInstead: 1 } });
+  refuses({ cpGain: { when: COMMAND, cpInstead: 1 } });
 });
 test("a Battle-shock test can name the weapon that hit, a visible unit, any time in a phase and a further condition", () => {
   takes({ battleShock: { tests: [{ after: "shooting", to: "hit", select: "one", weapon: "siege cannon", recipientKeywords: ["INFANTRY"] }] } });
