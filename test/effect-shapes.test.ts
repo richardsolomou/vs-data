@@ -175,6 +175,21 @@ test("a model can embark wherever the unit it joined can, or models wherever the
   assert.ok(holds({ unresolved: "Which TRANSPORT the rule names is not typed." }));
 });
 
+test("a model can embark within some transports as if it were another kind of model", () => {
+  const holds = (embarking: object) => ability({ embarking });
+  assert.ok(holds({ as: ["INFANTRY"], within: ["ASTRA MILITARUM"], space: 7 }), ajv.errorsText(ability.errors));
+  assert.ok(holds({ as: ["INFANTRY"], within: ["ASTRA MILITARUM"] }));
+  // The kind of model and the transports go together, and they are a form of their own beside `with`.
+  assert.ok(!holds({ as: ["INFANTRY"] }));
+  assert.ok(!holds({ within: ["ASTRA MILITARUM"] }));
+  assert.ok(!holds({ with: "attached-unit", as: ["INFANTRY"], within: ["ASTRA MILITARUM"] }));
+  assert.ok(!holds({ with: "attached-unit", within: ["ASTRA MILITARUM"] }));
+  assert.ok(!holds({ as: ["INFANTRY"], within: ["ASTRA MILITARUM"], models: ["GRAVIS VETERAN"] }));
+  assert.ok(!holds({ as: [], within: ["ASTRA MILITARUM"] }));
+  assert.ok(!holds({ as: ["infantry"], within: ["ASTRA MILITARUM"] }));
+  assert.ok(!enhancement({ embarking: { as: ["INFANTRY"], within: ["ASTRA MILITARUM"] } }));
+});
+
 test("any rule can hold a block back as unresolved", () => {
   for (const block of ["extraAttacks", "enemyChanges", "targeting"]) {
     for (const shape of [ability, enhancement]) {
