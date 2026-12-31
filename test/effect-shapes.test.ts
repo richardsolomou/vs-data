@@ -160,6 +160,13 @@ test("a Stratagem moves units into or out of Reserves at the moment its card is 
   assert.ok(stratagem({ reserves: { exempt: true } }));
 });
 
+test("rule parts refer to the whole ability by record ID", () => {
+  assert.ok(ability({ partOf: "example.whole" }));
+  assert.ok(!ability({ partOf: "Example Whole" }));
+  assert.ok(!ability({ partOf: ["example.whole"] }));
+  assert.ok(!stratagem({ partOf: "example.whole" }));
+});
+
 test("a model can embark wherever the unit it joined can, or models wherever the rest of their unit can", () => {
   const holds = (embarking: object) => ability({ embarking });
   assert.ok(holds({ with: "attached-unit" }), ajv.errorsText(ability.errors));
@@ -413,4 +420,17 @@ test("a reminder can mark a game event without assigning it a phase boundary", (
   assert.ok(!reminder({ events: [{ at: "phase-end", phase: "fight" }] }));
   assert.ok(!reminder({ timings: [], events: [] }));
   assert.ok(reminder({ timings: [], whileDestroyed: true }));
+});
+
+test("a cover effect can identify its core ability without relying on a label", () => {
+  const cover = { role: "defender", attacks: ["ranged"], rolls: { cover: true } };
+  const coverFrom = { kind: "core-ability", id: "synthetic-ability" };
+  assert.ok(effect(cover));
+  assert.ok(effect({ ...cover, coverFrom }));
+  assert.ok(!effect({ ...cover, coverFrom: { ...coverFrom, kind: "weapon-ability" } }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: { cover: false } }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: undefined }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: { hitModifier: -1 } }));
+  assert.ok(!effect({ ...cover, coverFrom, role: "attacker" }));
+  assert.ok(!effect({ ...cover, coverFrom, attacks: ["ranged", "melee"] }));
 });

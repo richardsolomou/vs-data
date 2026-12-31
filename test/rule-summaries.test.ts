@@ -466,6 +466,22 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = EFFECTS)), []);
 });
 
+test("a cover source names a current core ability referenced by the record", () => {
+  const ashwalk = { kind: "core-ability", id: "synthetic.ashwalk" };
+  const path = `ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0/coverFrom`;
+  const check = (coverFrom: typeof ashwalk, keepReference = true) => errors((identity, records) => {
+    if (!keepReference) identity.entries.find((entry) => entry.kind === OATH.kind && entry.id === OATH.id)!.references = [];
+    const facts = structuredClone(EFFECTS);
+    data(records, "ability", OATH.id).facts = facts;
+    data(records, "ability", OATH.id).facts.fields.combat.readings[0].choices[0].effects = [
+      { role: "defender", attacks: ["ranged"], rolls: { cover: true }, coverFrom },
+    ];
+  });
+  assert.deepEqual(check(ashwalk), []);
+  assert.ok(check({ ...ashwalk, id: "synthetic.unknown" }).includes(`${path} names core-ability:synthetic.unknown, which is not current in the identity release`));
+  assert.ok(check(ashwalk, false).includes(`${path} names core-ability:synthetic.ashwalk but its identity entry does not reference it`));
+});
+
 test("an activated choice can last one phase, and phase is the only duration it takes", () => {
   const lasting = (condition: unknown) => {
     const facts = structuredClone(EFFECTS);
@@ -1293,6 +1309,30 @@ test("a grant's option is one its rule's combat choices name, where they name an
 });
 
 const WARD = "synthetic.ember-host.kindled-vow.cinder-ward";
+test("a rule part names a current whole ability through its identity references", () => {
+  const part = (of: string, change: (identity: Release) => void = () => {}) =>
+    errors((id, recs) => {
+      change(id);
+      data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { partOf: of } };
+    });
+  const where = `ability:${OATH.id} facts/partOf names`;
+  const refer = (id: Release) => id.entries.find((e) => e.id === OATH.id)!.references!.push({ kind: "ability", id: WARD });
+  assert.deepEqual(part(WARD, refer), []);
+  assert.ok(part(WARD).includes(`${where} ability:${WARD}, which its identity entry does not reference`));
+  assert.ok(part(OATH.id).includes(`${where} ability:${OATH.id}, which is the rule itself`));
+  assert.ok(part("synthetic.missing").includes(`${where} ability:synthetic.missing, which is not current in the identity release`));
+  const inactive = `${where} ability:${WARD}, which is not current in the identity release`;
+  assert.ok(part(WARD, (id) => {
+    id.entries.find((e) => e.id === WARD)!.retired = {
+      replacedBy: [],
+      sources: [{ title: "Synthetic Faction Pack: Version 1.2", page: "5", url: "https://example.com/synthetic/faction-pack.pdf#page=5" }],
+    };
+  }).includes(inactive));
+  assert.ok(part(WARD, (id) => {
+    id.entries.find((e) => e.id === WARD)!.absent = true;
+  }).includes(inactive));
+});
+
 const grantingWard = (change: (identity: Release) => void = () => {}) => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
