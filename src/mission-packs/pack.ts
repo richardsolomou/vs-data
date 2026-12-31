@@ -93,7 +93,8 @@ export type MissionPack = {
   dispositions: (Aliased & { id: string; name: string })[];
   /** Stable references only; zones, objective markers, and terrain geometry are published separately under the same IDs. */
   deployments: (Aliased & { id: string; name: string })[];
-  layouts: (Aliased & { id: string; name: string; deployments: string[] })[];
+  /** `variant` is the numbered layout label (A is 1) within its disposition pair. */
+  layouts: (Aliased & { id: string; name: string; deployments: string[]; variant?: number })[];
   primaries: Primary[];
   secondaries: Secondary[];
   twists: Twist[];

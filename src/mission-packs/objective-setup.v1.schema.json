@@ -18,15 +18,39 @@
           "home": { "$ref": "#/$defs/playerRoles" },
           "expansion": { "$ref": "#/$defs/playerRoles" },
           "central": { "type": "integer", "minimum": 0 },
-          "page": { "type": "string", "pattern": "\\S" }
+          "page": { "type": "string", "pattern": "\\S" },
+          "markers": {
+            "type": "object",
+            "propertyNames": { "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "player"],
+                  "properties": {
+                    "type": { "enum": ["home", "expansion"] },
+                    "player": { "$ref": "#/$defs/player" }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type"],
+                  "properties": { "type": { "const": "central" } }
+                }
+              ]
+            }
+          }
         }
       }
     }
   },
   "$defs": {
+    "player": { "enum": ["attacker", "defender"] },
     "playerRoles": {
       "type": "array",
-      "items": { "enum": ["attacker", "defender"] }
+      "items": { "$ref": "#/$defs/player" }
     }
   }
 }

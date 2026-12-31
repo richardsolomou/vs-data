@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import objectiveSetup from "../src/mission-packs/objective-setup.v1.schema.json" with { type: "json" };
 import type { MissionPack } from "../src/mission-packs/pack.ts";
 import { compare, type ReferenceCases } from "../src/mission-packs/compare.ts";
 import { type Banked, battlefieldsFor, type Moment, primaryForDetachment, scoreCard, setupFor } from "../src/mission-packs/play.ts";
@@ -18,6 +20,26 @@ const card = (p: MissionPack, id: string) => [...p.primaries, ...p.secondaries].
 const none: Banked = { round: 0, battle: 0, card: 0 };
 const commandEnd = (round: number): Moment => ({ at: "phase-end", round, phase: "command", turn: "own" });
 const turnEnd = (round: number, turn: "own" | "opponent" = "own"): Moment => ({ at: "turn-end", round, turn });
+
+test("a layout can identify its variant independently of its name and pairing order", () => {
+  const withVariant = raw();
+  withVariant.layouts[0].variant = 2;
+  const parsed = validatePack(withVariant);
+  assert.ok(parsed.ok);
+  assert.equal(parsed.pack.layouts[0]!.variant, 2);
+  withVariant.layouts[0].variant = 0;
+  assert.ok(!validatePack(withVariant).ok);
+});
+
+test("marker assignments give the side only for a home or expansion objective", () => {
+  const check = new Ajv2020().compile(objectiveSetup);
+  const setup = { page: "4", home: ["attacker"], central: 1, expansion: [] };
+  const layouts = (markers: unknown) => ({ layouts: { "layout-1": { ...setup, markers } } });
+  assert.ok(check({ layouts: { "layout-1": setup } }));
+  assert.ok(check(layouts({ "group-1": { type: "central" }, "marker-1": { type: "home", player: "attacker" } })));
+  assert.ok(!check(layouts({ "group-1": { type: "central", player: "defender" } })));
+  assert.ok(!check(layouts({ "marker-1": { type: "expansion" } })));
+});
 
 test("unresolved parts are reported as gaps", () => {
   const result = validatePack(raw());
