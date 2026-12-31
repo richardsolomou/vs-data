@@ -1293,6 +1293,30 @@ test("a grant's option is one its rule's combat choices name, where they name an
 });
 
 const WARD = "synthetic.ember-host.kindled-vow.cinder-ward";
+test("a rule part names a current whole ability through its identity references", () => {
+  const part = (of: string, change: (identity: Release) => void = () => {}) =>
+    errors((id, recs) => {
+      change(id);
+      data(recs, "ability", OATH.id).facts = { format: "vs-data-facts", version: "1", fields: { partOf: of } };
+    });
+  const where = `ability:${OATH.id} facts/partOf names`;
+  const refer = (id: Release) => id.entries.find((e) => e.id === OATH.id)!.references!.push({ kind: "ability", id: WARD });
+  assert.deepEqual(part(WARD, refer), []);
+  assert.ok(part(WARD).includes(`${where} ability:${WARD}, which its identity entry does not reference`));
+  assert.ok(part(OATH.id).includes(`${where} ability:${OATH.id}, which is the rule itself`));
+  assert.ok(part("synthetic.missing").includes(`${where} ability:synthetic.missing, which is not current in the identity release`));
+  const inactive = `${where} ability:${WARD}, which is not current in the identity release`;
+  assert.ok(part(WARD, (id) => {
+    id.entries.find((e) => e.id === WARD)!.retired = {
+      replacedBy: [],
+      sources: [{ title: "Synthetic Faction Pack: Version 1.2", page: "5", url: "https://example.com/synthetic/faction-pack.pdf#page=5" }],
+    };
+  }).includes(inactive));
+  assert.ok(part(WARD, (id) => {
+    id.entries.find((e) => e.id === WARD)!.absent = true;
+  }).includes(inactive));
+});
+
 const grantingWard = (change: (identity: Release) => void = () => {}) => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];

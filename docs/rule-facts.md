@@ -16,7 +16,7 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | --- | --- |
 | `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks) but `embarking`, `detail` |
 | `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `orders`, `resources` and `statuses`, `detail` |
-| any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `detail` |
+| any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `partOf`, `detail` |
 | `mission-award` | `award` (required), `detail` |
 | `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `tacticalDraw`, `reservesLimit`, `reservesArrival`, `detail` |
 | any other summary kind | `detail` |
@@ -90,6 +90,8 @@ Keywords are written in upper case, as the rules print them.
 | `reservesLimit` | `percent` | The share of the battle size's points limit that a player's Strategic Reserves units can total at most, unless a rule says otherwise. On `core-rule` `placing-units-in-strategic-reserves`. |
 | `reservesArrival` | `fromRound` | The first battle round in which Strategic Reserves units can arrive, unless a rule says otherwise. On `core-rule` `arriving-from-strategic-reserves`. |
 | | `destroyedAfterRound` | The battle round at whose end Strategic Reserves units that have not arrived are destroyed, unless a rule says otherwise, with the exceptions the rule's summary gives. |
+
+`partOf` on a headed rule part is the ID of the ability record that already represents that part in the same rules version. A consumer holding both records can use the whole rule once. The part stays addressable by its own ID for readers holding it alone. A mention, a shared timing or matching datasheet links alone do not establish this relationship.
 
 ### Effect blocks
 
