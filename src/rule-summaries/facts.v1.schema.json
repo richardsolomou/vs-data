@@ -745,6 +745,54 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "reserves"
+            ],
+            "properties": {
+              "reserves": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "enters"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "arrives"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stratagem"
+            ],
+            "properties": {
+              "stratagem": {
+                "type": "object",
+                "required": [
+                  "when"
+                ],
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "required": [
+                      "at"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -2048,21 +2096,26 @@
       }
     },
     "ability-reserves": {
+      "type": "object",
       "$ref": "#/$defs/reserves",
       "properties": {
         "enters": {
+          "type": "object",
           "required": [
             "when"
           ]
         },
         "arrives": {
+          "type": "object",
           "anyOf": [
             {
+              "type": "object",
               "required": [
                 "fromRound"
               ]
             },
             {
+              "type": "object",
               "required": [
                 "when"
               ]
@@ -2072,17 +2125,22 @@
       }
     },
     "stratagem-reserves": {
+      "type": "object",
       "$ref": "#/$defs/reserves",
       "properties": {
         "enters": {
+          "type": "object",
           "not": {
+            "type": "object",
             "required": [
               "when"
             ]
           }
         },
         "arrives": {
+          "type": "object",
           "not": {
+            "type": "object",
             "required": [
               "when"
             ]
