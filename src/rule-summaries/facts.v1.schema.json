@@ -745,6 +745,52 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "reserves"
+            ],
+            "properties": {
+              "reserves": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "required": [
+                      "enters"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "arrives"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stratagem"
+            ],
+            "properties": {
+              "stratagem": {
+                "type": "object",
+                "required": [
+                  "when"
+                ],
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "required": [
+                      "at"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },

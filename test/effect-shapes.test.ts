@@ -140,11 +140,16 @@ test("a rule can let units arrive from Reserves in an earlier round or at anothe
   assert.ok(!holds({ to: "unit", recipientKeywords: ["TRANSPORT"], fromRound: 1 }));
 });
 
-test("a Stratagem moves units into or out of Reserves when it is used, so it names no moment", () => {
+test("a Stratagem moves units into or out of Reserves at the moment its card is used, which has to be typed", () => {
+  const card = { limit: "phase", when: { at: "phase-end" }, target: { count: 1, side: "friendly", entity: "unit" } };
   for (const move of ["enters", "arrives"]) {
-    assert.ok(stratagem({ reserves: { [move]: { to: "unit" } } }), ajv.errorsText(stratagem.errors));
-    assert.ok(!stratagem({ reserves: { [move]: { to: "unit", when: [TURN_END] } } }));
+    const reserves = { [move]: { to: "unit" } };
+    assert.ok(stratagem({ stratagem: card, reserves }), ajv.errorsText(stratagem.errors));
+    assert.ok(!stratagem({ stratagem: card, reserves: { [move]: { to: "unit", when: [TURN_END] } } }));
+    assert.ok(!stratagem({ reserves }));
+    assert.ok(!stratagem({ stratagem: { ...card, when: { unresolved: "the moment" } }, reserves }));
   }
+  assert.ok(stratagem({ reserves: { exempt: true } }));
 });
 
 test("any rule can hold a block back as unresolved", () => {
