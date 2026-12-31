@@ -52,6 +52,10 @@ A mission pack lists which layouts and deployments can be used. Load the [terrai
 
 Chapter Approved marker roles and counts are published as a separate `mission-objective-setup` record in the `mission-objectives` category. Match its ID to the mission pack, then look up the layout ID in [`data.layouts`](../src/mission-packs/objective-setup.v1.schema.json). Each entry in `home` or `expansion` identifies the attacker or defender associated with one marker. `central` counts markers with no player association. All markers start uncontrolled. The record's `source` cites the publication and the layout's `page` points to its diagram.
 
+A layout can give its printed `variant` as a positive integer (A is 1, B is 2 and C is 3). The layout ID in a primary's pairing gives its disposition pair. A pairing's layout array has no variant ordering.
+
+A layout's objective setup can give `markers`, keyed by each `objective.id` on the same-ID terrain layout. A marker shared by several footprints has one entry. Each value has `type` (`home`, `expansion` or `central`) and, for home and expansion, `player` (`attacker` or `defender`). A complete assignment covers every marker and agrees with the role counts. Leave the field absent where only the counts are known.
+
 The release builder checks that each setup record references its mission pack and covers every layout the pack lists.
 
 Chapter Approved and Combat Patrol marker positions come from the [terrain records](terrain.md#joining-mission-packs) of the same layout and deployment IDs: a layout's footprints carry the markers they host as `objective`, and a deployment map carries its own `objectives`. The records are measured from the publisher's maps, which each record's `provenance` names.
