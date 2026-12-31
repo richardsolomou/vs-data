@@ -3838,6 +3838,22 @@
         "role",
         "attacks"
       ],
+      "dependentSchemas": {
+        "coverFrom": {
+          "required": ["rolls"],
+          "properties": {
+            "role": { "const": "defender" },
+            "attacks": { "const": ["ranged"] },
+            "rolls": {
+              "type": "object",
+              "required": ["cover"],
+              "properties": {
+                "cover": { "const": true }
+              }
+            }
+          }
+        }
+      },
       "properties": {
         "role": {
           "enum": [
@@ -4583,6 +4599,15 @@
         },
         "ability": {
           "$ref": "#/$defs/text"
+        },
+        "coverFrom": {
+          "$ref": "#/$defs/ref",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "core-ability"
+            }
+          }
         },
         "activates": {
           "type": "array",

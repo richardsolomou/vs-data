@@ -408,3 +408,16 @@ test("blocks spell limits, picks and durations in the ways the guide lists, and 
   for (const [field, names] of Object.entries(older)) assert.deepEqual([...found[field]!].sort(), names.sort(), field);
   assert.deepEqual([...lasting].filter((lasts) => !durations.includes(lasts)), []);
 });
+
+test("a cover effect can identify its core ability without relying on a label", () => {
+  const cover = { role: "defender", attacks: ["ranged"], rolls: { cover: true } };
+  const coverFrom = { kind: "core-ability", id: "synthetic-ability" };
+  assert.ok(effect(cover));
+  assert.ok(effect({ ...cover, coverFrom }));
+  assert.ok(!effect({ ...cover, coverFrom: { ...coverFrom, kind: "weapon-ability" } }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: { cover: false } }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: undefined }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: { hitModifier: -1 } }));
+  assert.ok(!effect({ ...cover, coverFrom, role: "attacker" }));
+  assert.ok(!effect({ ...cover, coverFrom, attacks: ["ranged", "melee"] }));
+});

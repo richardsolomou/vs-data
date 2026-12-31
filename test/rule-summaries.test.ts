@@ -466,6 +466,22 @@ test("an ability's effect blocks give its grants, weapon abilities, reminders an
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = EFFECTS)), []);
 });
 
+test("a cover source names a current core ability referenced by the record", () => {
+  const ashwalk = { kind: "core-ability", id: "synthetic.ashwalk" };
+  const path = `ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0/coverFrom`;
+  const check = (coverFrom: typeof ashwalk, keepReference = true) => errors((identity, records) => {
+    if (!keepReference) identity.entries.find((entry) => entry.kind === OATH.kind && entry.id === OATH.id)!.references = [];
+    const facts = structuredClone(EFFECTS);
+    data(records, "ability", OATH.id).facts = facts;
+    data(records, "ability", OATH.id).facts.fields.combat.readings[0].choices[0].effects = [
+      { role: "defender", attacks: ["ranged"], rolls: { cover: true }, coverFrom },
+    ];
+  });
+  assert.deepEqual(check(ashwalk), []);
+  assert.ok(check({ ...ashwalk, id: "synthetic.unknown" }).includes(`${path} names core-ability:synthetic.unknown, which is not current in the identity release`));
+  assert.ok(check(ashwalk, false).includes(`${path} names core-ability:synthetic.ashwalk but its identity entry does not reference it`));
+});
+
 test("an activated choice can last one phase, and phase is the only duration it takes", () => {
   const lasting = (condition: unknown) => {
     const facts = structuredClone(EFFECTS);

@@ -111,7 +111,7 @@ function factsShape(kind: SummaryKind, data: SummaryData): string {
   return "plain";
 }
 
-type Choices = { choices: { conditions: { kind: string }[]; effects: Record<string, unknown>[]; option?: string }[]; default: number };
+type Choices = { choices: { conditions: { kind: string }[]; effects: (Record<string, unknown> & { coverFrom?: Ref })[]; option?: string }[]; default: number };
 type CombatFacts = {
   readings: (Partial<Choices> & { shown?: Choices | null; fallback?: Choices; picks?: { max: number } })[];
   optionSummaries?: Record<string, string>;
@@ -178,7 +178,7 @@ const toTriggering = (effect: TriggeredEffect) => effect.mortalWounds?.to === "t
 const onDestroyedModel = (effect: TriggeredEffect) => effect.mortalWounds?.to === "around-destroyed" || effect.deadlyDemise?.results !== undefined;
 
 /** The index rules of a `combat` block, which the schema cannot express: each points at an entry that exists. */
-function combatErrors(combat: CombatFacts): string[] {
+function combatErrors(combat: CombatFacts, coverReference: (where: string, ref: Ref) => void): string[] {
   const errors: string[] = [];
   const sets = combat.readings.flatMap((r, i) => [
     ...(r.choices ? [[`readings/${i}`, { choices: r.choices, default: r.default! }] as const] : []),
@@ -197,6 +197,7 @@ function combatErrors(combat: CombatFacts): string[] {
     set.choices.forEach((c, j) => {
       if (c.conditions.some((p) => p.kind === "option") && !c.option) errors.push(`${at}/choices/${j} names its option without an option`);
       c.effects.forEach((e, k) => {
+        if (e.coverFrom) coverReference(`${at}/choices/${j}/effects/${k}/coverFrom`, e.coverFrom);
         if (e.weaponAbility !== undefined && e.weaponAbility === e.lostWeaponAbility) errors.push(`${at}/choices/${j}/effects/${k} gives and removes ${e.weaponAbility}`);
         if (e.weaponHas !== undefined && e.weaponHas === e.weaponLacks) errors.push(`${at}/choices/${j}/effects/${k} applies to weapons with and without ${e.weaponHas}`);
         const lacked = e.weaponLacks !== undefined && [e.weaponAbility, e.lostWeaponAbility].find((ability) => ability === e.weaponLacks);
@@ -436,7 +437,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           });
         const combat = facts.fields.combat as CombatFacts | { unresolved: string } | null | undefined;
         if (combat && !("unresolved" in combat)) {
-          errors.push(...combatErrors(combat).map((e) => `${at} facts/combat/${e}`));
+          const sourceErrors = combatErrors(combat, (where, ref) => linked(`${at} facts/combat/${where}`, [ref]));
+          errors.push(...sourceErrors.map((e) => `${at} facts/combat/${e}`));
           for (const [option, markdown] of Object.entries(combat.optionSummaries ?? {})) {
             const where = `${at} facts/combat/optionSummaries/${option}`;
             const parsedOption = parseSummary(markdown);
