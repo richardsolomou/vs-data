@@ -146,7 +146,18 @@ Several blocks say how often a rule can be used, how many units the player picks
 
 **`weaponAbilities`**: weapon abilities the rule adds to weapons. Each gives `ability` (a weapon keyword as printed, such as `LETHAL HITS` or `SUSTAINED HITS 1`), the `attacks` it covers (`ranged`, `melee` or both) and `to`: the `bearer`'s own weapons, the bearer's `own-unit`, the unit it is leading (`led-unit`), or units across the `army`, which must match one of `keywords` and none of `excludedKeywords`.
 
-**`reserves`**: `exempt: true` when this unit's points do not count towards the Strategic Reserves limit, and `exemptUnits` for the selectors of friendly units whose points do not.
+**`reserves`**: `exempt: true` when this unit's points do not count towards the Strategic Reserves limit, and `exemptUnits` for the selectors of friendly units whose points do not. `enters` and `arrives` say how the rule moves units into Reserves during the battle, and out of them:
+
+| Field | Meaning |
+| --- | --- |
+| `enters` | The rule takes units off the battlefield and puts them into Strategic Reserves once the battle has begun. A redeployment before the first turn, a new unit added to the army, and a unit set up again at once are not this. |
+| `arrives` | The rule lets units in Reserves arrive when the core rules would not: before battle round 2, or outside their player's own Movement phase. A unit that only returns because the same rule moved it carries `enters.returns` instead. |
+| `to` | On both: the rule's own `unit`, with the unit its bearer leads or is attached to, or a Stratagem's target; or `friendly` units of the army, where `recipientKeywords` lists selectors they must match one of. |
+| `when` | On both: the moments it happens, each as in `reminder.timings`. `enters` always has it, and `arrives` has it or `fromRound`: without it the units arrive in their player's own Movement phase. A Stratagem never has it, since its own `stratagem.when` gives its moment. |
+| `enters.returns` | `next-movement` when the unit has to come back in its player's next Movement phase, or can even in their first turn, and `same-phase` when it comes back in the phase it left. Left out where it arrives by the core rules. |
+| `enters.offBattlefield` | `true` when the rule takes the unit off the battlefield without naming Strategic Reserves, so nothing about Strategic Reserves holds for it but its return. |
+| `arrives.fromRound` | The first battle round the units can arrive in, as really played: a rule that counts the round as one higher lets a unit arrive from round 1. Left out where the rule changes only the moment. |
+| `conditional` | On both: `true` when a further condition only the summary gives applies, such as a number of units or uses, a distance, a mode, or a model that must be on the battlefield. Being unengaged alone is not marked. |
 
 **`movement`**: how the rule changes moves, as a list of entries. Each entry's `kind` decides its other fields, and an entry holds only its own kind's fields. Every entry but `transport` names `to`, who it applies to: the rule's `unit` (with the unit its bearer leads), the `bearer`, the `leader` attached to this unit, `friendly` units the rule reaches other than its own, as an aura or a unit it selects does, or `enemy` units it affects. An `extra-move` that lets units disembark at a moment other than just after their transport moves goes `to` the `embarked` units, the units embarked within the rule's TRANSPORT; no other entry goes to them, and they take no `withinInches`. Any entry can add `recipientKeywords`, selectors the units must match one of, `withinInches` for an aura's or an enemy's distance, and `conditional: true` when a further condition only the summary gives applies.
 
