@@ -160,6 +160,13 @@ test("a Stratagem moves units into or out of Reserves at the moment its card is 
   assert.ok(stratagem({ reserves: { exempt: true } }));
 });
 
+test("rule parts refer to the whole ability by record ID", () => {
+  assert.ok(ability({ partOf: "example.whole" }));
+  assert.ok(!ability({ partOf: "Example Whole" }));
+  assert.ok(!ability({ partOf: ["example.whole"] }));
+  assert.ok(!stratagem({ partOf: "example.whole" }));
+});
+
 test("a model can embark wherever the unit it joined can, or models wherever the rest of their unit can", () => {
   const holds = (embarking: object) => ability({ embarking });
   assert.ok(holds({ with: "attached-unit" }), ajv.errorsText(ability.errors));
