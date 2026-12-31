@@ -1951,6 +1951,99 @@
         },
         "exemptUnits": {
           "$ref": "#/$defs/selectors"
+        },
+        "enters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "to"
+          ],
+          "properties": {
+            "to": {
+              "enum": [
+                "unit",
+                "friendly"
+              ]
+            },
+            "recipientKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "when": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/timing"
+              }
+            },
+            "returns": {
+              "enum": [
+                "same-phase",
+                "next-movement"
+              ]
+            },
+            "offBattlefield": {
+              "const": true
+            },
+            "conditional": {
+              "const": true
+            }
+          },
+          "dependentSchemas": {
+            "recipientKeywords": {
+              "properties": {
+                "to": {
+                  "const": "friendly"
+                }
+              }
+            },
+            "offBattlefield": {
+              "required": [
+                "returns"
+              ]
+            }
+          }
+        },
+        "arrives": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "to"
+          ],
+          "properties": {
+            "to": {
+              "enum": [
+                "unit",
+                "friendly"
+              ]
+            },
+            "recipientKeywords": {
+              "$ref": "#/$defs/selectors"
+            },
+            "fromRound": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "when": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/timing"
+              }
+            },
+            "conditional": {
+              "const": true
+            }
+          },
+          "dependentSchemas": {
+            "recipientKeywords": {
+              "properties": {
+                "to": {
+                  "const": "friendly"
+                }
+              }
+            }
+          }
         }
       }
     },
