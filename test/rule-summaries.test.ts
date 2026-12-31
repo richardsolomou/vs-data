@@ -367,6 +367,18 @@ test("a core rule's turn numbers are typed facts of a core rule only", () => {
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", VOLLEY).facts = facts)), [`ability:${VOLLEY} facts must NOT have additional properties`]);
 });
 
+test("a core rule can type its tactical draw and the Strategic Reserves share and rounds, beside the detail that printed them", () => {
+  const core = (fields: object) => errors((_, recs) => (data(recs, "core-rule", CLARIFICATION).facts = { format: "vs-data-facts", version: "1", fields }));
+  assert.deepEqual(core({ tacticalDraw: { draw: 2, phase: "command", at: "phase-start" }, detail: { commandStart: { draw: 2 } } }), []);
+  assert.deepEqual(core({ reservesLimit: { percent: 50 }, detail: { pointsCap: { percentOfBattleSizeLimit: 50 } } }), []);
+  assert.deepEqual(core({ reservesArrival: { fromRound: 2, destroyedAfterRound: 3 } }), []);
+  assert.ok(core({ tacticalDraw: { draw: 2 } }).length);
+  assert.ok(core({ reservesLimit: { percent: 0 } }).length);
+  assert.ok(core({ reservesLimit: { percent: 101 } }).length);
+  assert.ok(core({ reservesArrival: { fromRound: 2 } }).length);
+  assert.ok(core({ reservesArrival: { fromRound: 0, destroyedAfterRound: 3 } }).length);
+});
+
 test("an Enhancement's eligibility is typed facts of an Enhancement only", () => {
   const asEnhancement = (recs: CatalogueRecord[], facts: object) => Object.assign(data(recs, "ability", OATH.id), { ruleType: "enhancement", facts });
   assert.deepEqual(errors((_, recs) => asEnhancement(recs, ENHANCEMENT)), []);

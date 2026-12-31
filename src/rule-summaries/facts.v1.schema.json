@@ -191,6 +191,15 @@
         "tacticalSwap": {
           "$ref": "#/$defs/tactical-swap"
         },
+        "tacticalDraw": {
+          "$ref": "#/$defs/tactical-draw"
+        },
+        "reservesLimit": {
+          "$ref": "#/$defs/reserves-limit"
+        },
+        "reservesArrival": {
+          "$ref": "#/$defs/reserves-arrival"
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -258,6 +267,64 @@
           "minimum": 1
         },
         "draw": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tactical-draw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draw",
+        "phase",
+        "at"
+      ],
+      "properties": {
+        "draw": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phase": {
+          "enum": [
+            "command"
+          ]
+        },
+        "at": {
+          "enum": [
+            "phase-start",
+            "phase-end"
+          ]
+        }
+      }
+    },
+    "reserves-limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "percent"
+      ],
+      "properties": {
+        "percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "reserves-arrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromRound",
+        "destroyedAfterRound"
+      ],
+      "properties": {
+        "fromRound": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "destroyedAfterRound": {
           "type": "integer",
           "minimum": 1
         }

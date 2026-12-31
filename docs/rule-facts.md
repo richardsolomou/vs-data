@@ -18,7 +18,7 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `orders`, `resources` and `statuses`, `detail` |
 | any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `detail` |
 | `mission-award` | `award` (required), `detail` |
-| `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `detail` |
+| `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `tacticalDraw`, `reservesLimit`, `reservesArrival`, `detail` |
 | any other summary kind | `detail` |
 
 A Stratagem's CP cost, phases, turns and type are the record's own `cp` and `stratagem` fields, not facts.
@@ -75,7 +75,7 @@ Keywords are written in upper case, as the rules print them.
 | `rounds` | The battle rounds it can be scored in, ascending. |
 | `endOfBattle` | `true` when it can also be scored at the end of the battle. |
 
-**`coreCp`**, **`secondaryChoice`** and **`tacticalSwap`** give the numbers of a battle's turn that a core rule prints, on the record that prints them. Each is read from the rule as the source the record cites prints it.
+**`coreCp`**, **`secondaryChoice`**, **`tacticalSwap`**, **`tacticalDraw`**, **`reservesLimit`** and **`reservesArrival`** give the numbers of a battle's turn that a core rule prints, on the record that prints them. Each is read from the rule as the source the record cites prints it.
 
 | Block | Field | Meaning |
 | --- | --- | --- |
@@ -85,6 +85,11 @@ Keywords are written in upper case, as the rules print them.
 | | `perBattle` | How many times a player can do it in a battle. |
 | | `phase`, `at` | The phase it is done in (`command`), and whether at its `phase-start` or `phase-end`, in the player's own turn. |
 | | `discard`, `draw` | How many active cards are discarded, and how many new cards are drawn. |
+| `tacticalDraw` | `draw` | How many Secondary Mission cards a player using Tactical Missions draws face up, which become their active missions. On a pack's Tactical Secondary Missions rule, as `chapter-approved.tactical-secondary-missions`. |
+| | `phase`, `at` | The phase they are drawn in (`command`), and whether at its `phase-start` or `phase-end`, in the player's own turn. |
+| `reservesLimit` | `percent` | The share of the battle size's points limit that a player's Strategic Reserves units can total at most, unless a rule says otherwise. On `core-rule` `placing-units-in-strategic-reserves`. |
+| `reservesArrival` | `fromRound` | The first battle round in which Strategic Reserves units can arrive, unless a rule says otherwise. On `core-rule` `arriving-from-strategic-reserves`. |
+| | `destroyedAfterRound` | The battle round at whose end Strategic Reserves units that have not arrived are destroyed, unless a rule says otherwise, with the exceptions the rule's summary gives. |
 
 ### Effect blocks
 
@@ -446,7 +451,7 @@ On a defender's effect, the weapon fields (`weapon`, `excludedWeapons`, `weaponH
 
 ### Detail
 
-`detail` is the drafted structured reading of the rule: its triggers, conditions, targets and effects as objects and lists. It is not a closed vocabulary. Within it, an object's `kind` names what the object is, such as `re-roll` or `grant-ability`, and `operation` only ever names how a value changes (`add`, `subtract`, `improve`, `worsen`, `set`). Values the typed blocks or the record's own fields carry are left out of `detail`.
+`detail` is the drafted structured reading of the rule: its triggers, conditions, targets and effects as objects and lists. It is not a closed vocabulary. Within it, an object's `kind` names what the object is, such as `re-roll` or `grant-ability`, and `operation` only ever names how a value changes (`add`, `subtract`, `improve`, `worsen`, `set`). Values the typed blocks or the record's own fields carry are left out of `detail`, except where a release gave them in `detail` before a block carried them: `detail` keeps those, so a reader that reads them there still finds them.
 
 Use `detail` to show or compare structure. Read game behaviour from the typed blocks, or from the [mechanics release](releases.md) where the rule has a mechanic record, and treat a rule without them as not calculated.
 
