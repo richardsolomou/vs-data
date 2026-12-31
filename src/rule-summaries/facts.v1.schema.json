@@ -324,7 +324,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/reserves"
+            "$ref": "#/$defs/stratagem-reserves"
           }
         },
         "movement": {
@@ -809,7 +809,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/reserves"
+            "$ref": "#/$defs/ability-reserves"
           }
         },
         "movement": {
@@ -2043,6 +2043,49 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "ability-reserves": {
+      "$ref": "#/$defs/reserves",
+      "properties": {
+        "enters": {
+          "required": [
+            "when"
+          ]
+        },
+        "arrives": {
+          "anyOf": [
+            {
+              "required": [
+                "fromRound"
+              ]
+            },
+            {
+              "required": [
+                "when"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "stratagem-reserves": {
+      "$ref": "#/$defs/reserves",
+      "properties": {
+        "enters": {
+          "not": {
+            "required": [
+              "when"
+            ]
+          }
+        },
+        "arrives": {
+          "not": {
+            "required": [
+              "when"
+            ]
           }
         }
       }
@@ -4674,7 +4717,7 @@
             "$ref": "#/$defs/unresolved"
           },
           "else": {
-            "$ref": "#/$defs/reserves"
+            "$ref": "#/$defs/ability-reserves"
           }
         },
         "movement": {

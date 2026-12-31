@@ -124,6 +124,7 @@ test("a rule can put its own unit, or units of the army it names, into Reserves,
   assert.ok(holds({ to: "unit", when: [TURN_END], returns: "next-movement", offBattlefield: true }));
   assert.ok(!holds({ when: [TURN_END] }));
   assert.ok(!holds({ to: "unit", when: [] }));
+  assert.ok(!holds({ to: "unit" }));
   assert.ok(!holds({ to: "unit", recipientKeywords: ["NECRONS"], when: [TURN_END] }));
   // A unit off the battlefield but in no Reserves returns only as its rule says.
   assert.ok(!holds({ to: "unit", when: [TURN_END], offBattlefield: true }));
@@ -134,8 +135,16 @@ test("a rule can let units arrive from Reserves in an earlier round or at anothe
   assert.ok(holds({ to: "friendly", recipientKeywords: ["TRANSPORT"], fromRound: 1, conditional: true }));
   assert.ok(holds({ to: "unit", when: [{ at: "phase-end", phase: "movement", turn: "opponent" }] }));
   assert.ok(!holds({ fromRound: 1 }));
+  assert.ok(!holds({ to: "unit" }));
   assert.ok(!holds({ to: "unit", fromRound: 0 }));
   assert.ok(!holds({ to: "unit", recipientKeywords: ["TRANSPORT"], fromRound: 1 }));
+});
+
+test("a Stratagem moves units into or out of Reserves when it is used, so it names no moment", () => {
+  for (const move of ["enters", "arrives"]) {
+    assert.ok(stratagem({ reserves: { [move]: { to: "unit" } } }), ajv.errorsText(stratagem.errors));
+    assert.ok(!stratagem({ reserves: { [move]: { to: "unit", when: [TURN_END] } } }));
+  }
 });
 
 test("any rule can hold a block back as unresolved", () => {
