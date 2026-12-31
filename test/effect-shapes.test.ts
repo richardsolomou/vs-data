@@ -91,8 +91,8 @@ test("enemy units that Fall Back can be made to escape or to stay", () => {
   refuses("movement", { ...ESCAPES, must: "remain-stationary", battleShockedModifier: -1 });
 });
 
-const effect = checker("effect");
-const wounds = (mortalWounds: { to: string; [field: string]: unknown }, role = mortalWounds.to === "destroyer" ? "defender" : "attacker") => effect({ role, attacks: ["ranged"], mortalWounds: { rolls: 1, outcomes: [{ min: 5, max: 6, damage: { dice: 1, sides: 3, bonus: 0 } }], ...mortalWounds } });
+const mortals = checker("effect");
+const wounds = (mortalWounds: { to: string; [field: string]: unknown }, role = mortalWounds.to === "destroyer" ? "defender" : "attacker") => mortals({ role, attacks: ["ranged"], mortalWounds: { rolls: 1, outcomes: [{ min: 5, max: 6, damage: { dice: 1, sides: 3, bonus: 0 } }], ...mortalWounds } });
 test("mortal wounds can go to units near the rule's unit or its target, or its destroyer", () => {
   for (const given of [
     { timing: "outside-attacks", to: "each-enemy-within", withinInches: 6 },
@@ -343,7 +343,7 @@ test("every field of a form is checked: no unknown field, false flag, zero, or e
     for (const bad of spoiled(entry)) refuses(block, bad as object);
     assert.ok(!ability({ [block]: [] }), block);
   }
-  const demise = (deadlyDemise: object) => effect({ role: "attacker", attacks: ["ranged"], deadlyDemise });
+  const demise = (deadlyDemise: object) => mortals({ role: "attacker", attacks: ["ranged"], deadlyDemise });
   assert.ok(demise({ min: 5 }));
   for (const bad of [{ min: 1 }, { min: 6 }, {}, { min: 5, results: [6] }, { min: 5, unknown: true }]) assert.ok(!demise(bad), JSON.stringify(bad));
   for (const more of [{ enemyOnly: false }, { withinInches: 0 }, { perModel: true }]) assert.ok(!wounds({ timing: "after", to: "around-target", withinInches: 3, ...more }), JSON.stringify(more));
@@ -368,6 +368,7 @@ test("each listed phase, turn, limit and duration is taken", () => {
   for (const to of ["bearer", "led-unit"]) takes("extraAttacks", { ...STAYS, to });
 });
 
+const effect = checker("effect");
 const ZEROES = { role: "defender", attacks: ["ranged", "melee"], zeroDamage: { when: "failed-save", attacks: 1 } };
 test("a defender can change the Damage of a number of attacks to 0, from one of three moments", () => {
   for (const when of ["allocated", "saving-throw", "failed-save"]) assert.ok(effect({ ...ZEROES, zeroDamage: { when, attacks: 1 } }), when);
