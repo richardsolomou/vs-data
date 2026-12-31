@@ -27,19 +27,12 @@
       "format": "vs-data-facts",
       "version": "1",
       "fields": {
-        "grants": {
-          "abilities": [
-            {
-              "ability": "Stealth",
-              "core": {
-                "ability": "stealth"
-              },
-              "to": "unit",
-              "named": true,
-              "record": "core.stealth"
-            }
-          ]
-        },
+        "targeting": [
+          {
+            "to": "unit",
+            "detectionRange": -3
+          }
+        ],
         "combat": {
           "applies": {
             "reachesAttached": true
@@ -58,7 +51,11 @@
                       "rolls": {
                         "cover": true
                       },
-                      "ability": "Stealth"
+                      "ability": "Stealth",
+                      "coverFrom": {
+                        "kind": "core-ability",
+                        "id": "stealth"
+                      }
                     }
                   ]
                 }
@@ -107,6 +104,19 @@
             "army.many.unknown": 0
           }
         },
+        "grants": {
+          "abilities": [
+            {
+              "ability": "Stealth",
+              "core": {
+                "ability": "stealth"
+              },
+              "to": "unit",
+              "named": true,
+              "record": "core.stealth"
+            }
+          ]
+        },
         "references": [
           {
             "kind": "core-ability",
@@ -129,13 +139,7 @@
               "inches": 3
             }
           ]
-        },
-        "targeting": [
-          {
-            "to": "unit",
-            "detectionRange": -3
-          }
-        ]
+        }
       }
     }
   }
