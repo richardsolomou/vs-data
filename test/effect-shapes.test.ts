@@ -160,6 +160,19 @@ test("a Stratagem moves units into or out of Reserves at the moment its card is 
   assert.ok(stratagem({ reserves: { exempt: true } }));
 });
 
+test("a model can embark wherever the unit it joined can, or models wherever the rest of their unit can", () => {
+  const holds = (embarking: object) => ability({ embarking });
+  assert.ok(holds({ with: "attached-unit" }), ajv.errorsText(ability.errors));
+  assert.ok(holds({ with: "attached-unit", space: 3 }));
+  assert.ok(holds({ with: "own-unit", models: ["GRAVIS VETERAN"], space: 2 }));
+  assert.ok(!holds({ space: 3 }));
+  // Which models of their own unit is the whole point, and an attached unit's rule is its bearer's.
+  assert.ok(!holds({ with: "own-unit" }));
+  assert.ok(!holds({ with: "attached-unit", models: ["GRAVIS VETERAN"] }));
+  assert.ok(!holds({ with: "attached-unit", space: -1 }));
+  assert.ok(!stratagem({ embarking: { with: "attached-unit" } }));
+});
+
 test("any rule can hold a block back as unresolved", () => {
   for (const block of ["extraAttacks", "enemyChanges", "targeting"]) {
     for (const shape of [ability, enhancement]) {

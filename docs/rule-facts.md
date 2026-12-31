@@ -14,8 +14,8 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 
 | Record | `fields` |
 | --- | --- |
-| `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks), `detail` |
-| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `heals`, `weaponUpgrade`, `orders`, `resources` and `statuses`, `detail` |
+| `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks) but `embarking`, `detail` |
+| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `orders`, `resources` and `statuses`, `detail` |
 | any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `detail` |
 | `mission-award` | `award` (required), `detail` |
 | `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `detail` |
@@ -145,6 +145,13 @@ Several blocks say how often a rule can be used, how many units the player picks
 **`removes`**: the keywords and abilities the rule takes away, as an upgrade that turns an **INFANTRY** model into a **MOUNTED** one does. `keywords` lists each as `keyword` (in capitals) and `to`, and `abilities` each as `ability` (by name with any value as printed) and `to`; `to` is the `bearer`, the `leader` attached to this unit, or the `unit`, as in `grants`. Removals apply before grants, so a rule that changes an ability's value, as Deadly Demise D3 becoming Deadly Demise D6, removes the one and grants the other, and a record never removes and grants the same keyword or ability to the same recipient.
 
 **`weaponAbilities`**: weapon abilities the rule adds to weapons. Each gives `ability` (a weapon keyword as printed, such as `LETHAL HITS` or `SUSTAINED HITS 1`), the `attacks` it covers (`ranged`, `melee` or both) and `to`: the `bearer`'s own weapons, the bearer's `own-unit`, the unit it is leading (`led-unit`), or units across the `army`, which must match one of `keywords` and none of `excludedKeywords`.
+
+**`embarking`**: models that can embark within a TRANSPORT their [transport profile](datasheet-profiles.md#transport-capacity) would not admit, because another unit can. `with` is that unit:
+
+- `attached-unit`: while the rule's model or unit is attached to another unit, as its Leader or joined to it, it can embark within any TRANSPORT that unit can embark within. A unit it is not attached to gives it nothing.
+- `own-unit`: the models of the rule's unit that match one of `models`, which only this value takes, can embark within any TRANSPORT the rest of their unit can embark within.
+
+The transport's selectors and exclusions don't refuse those models. `space` is the number of places each of them takes in the transport, where the rule sets it; without it, they take what the transport profile's `space` gives them, else 1. Only abilities carry this block.
 
 **`reserves`**: `exempt: true` when this unit's points do not count towards the Strategic Reserves limit, and `exemptUnits` for the selectors of friendly units whose points do not. `enters` and `arrives` say how the rule moves units into Reserves during the battle, and out of them:
 

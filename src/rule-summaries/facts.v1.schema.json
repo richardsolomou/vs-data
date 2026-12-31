@@ -1989,6 +1989,47 @@
         "$ref": "#/$defs/weapon-ability-grant"
       }
     },
+    "embarking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "with"
+      ],
+      "properties": {
+        "with": {
+          "enum": [
+            "attached-unit",
+            "own-unit"
+          ]
+        },
+        "models": {
+          "$ref": "#/$defs/selectors"
+        },
+        "space": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "if": {
+        "properties": {
+          "with": {
+            "const": "own-unit"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "models"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "models"
+          ]
+        }
+      }
+    },
     "reserves": {
       "type": "object",
       "additionalProperties": false,
@@ -4809,6 +4850,20 @@
           },
           "else": {
             "$ref": "#/$defs/weapon-abilities"
+          }
+        },
+        "embarking": {
+          "if": {
+            "type": "object",
+            "required": [
+              "unresolved"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/unresolved"
+          },
+          "else": {
+            "$ref": "#/$defs/embarking"
           }
         },
         "reserves": {
