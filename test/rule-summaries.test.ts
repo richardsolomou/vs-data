@@ -1438,6 +1438,8 @@ test("a removed core ability is typed as its label names it, at any value where 
   assert.deepEqual(removedCore("Deadly Demise D3", { ability: "deadly-demise", mortalWounds: "D3" }), []);
   assert.deepEqual(removedCore("Deep Strike", { ability: "deep-strike" }), []);
   assert.deepEqual(removedCore("Deadly Demise", { ability: "deadly-demise" }), []);
+  assert.deepEqual(removedCore("Feel No Pain", { ability: "feel-no-pain" }), []);
+  assert.deepEqual(removedCore("Scouts", { ability: "scouts" }), []);
   assert.ok(removedCore("Deadly Demise D3", { ability: "deadly-demise" }).includes(`ability:${OATH.id} facts/removes/abilities/0/core is not the Deadly Demise D3 its ability names`));
   assert.ok(removedCore("Deadly Demise", { ability: "deadly-demise", mortalWounds: "D3" }).includes(`ability:${OATH.id} facts/removes/abilities/0/core is not the Deadly Demise its ability names`));
   assert.ok(removedCore("Shoot and Scoot", { ability: "stealth" }).includes(`ability:${OATH.id} facts/removes/abilities/0/core types Shoot and Scoot, which names no core ability`));
