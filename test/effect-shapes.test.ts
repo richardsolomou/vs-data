@@ -409,6 +409,8 @@ test("a cover effect can identify its core ability without relying on a label", 
   assert.ok(effect({ ...cover, coverFrom }));
   assert.ok(!effect({ ...cover, coverFrom: { ...coverFrom, kind: "weapon-ability" } }));
   assert.ok(!effect({ ...cover, coverFrom, rolls: { cover: false } }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: undefined }));
+  assert.ok(!effect({ ...cover, coverFrom, rolls: { hitModifier: -1 } }));
   assert.ok(!effect({ ...cover, coverFrom, role: "attacker" }));
   assert.ok(!effect({ ...cover, coverFrom, attacks: ["ranged", "melee"] }));
 });
