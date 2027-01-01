@@ -2283,9 +2283,27 @@ test("a local grant identity cannot replace an existing core identity or point a
   assert.ok(check([entry, entry]).includes(`${where}/1 repeats grant abilities/0`));
 });
 
+test("a normalized grant can identify its counterpart without giving that unit the granting rule", () => {
+  const where = `ability:${OATH.id} facts/grantIdentities/0`;
+  const unit = { kind: "unit", id: "synthetic.ember-host.wardens" };
+  const check = (withUnit: boolean, counterpart?: string[]) => errors((identity, records) => {
+    if (withUnit) identity.entries.push({ ...unit, name: "Wardens" });
+    data(records, "ability", OATH.id).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: {
+        grants: { normalized: { abilities: [{ ability: "Ember Cant", to: "unit", whileAttached: true, ...(counterpart ? { counterpart } : {}) }] } },
+        grantIdentities: [{ grant: 0, normalized: true, counterpartUnits: [unit] }],
+      },
+    };
+  });
+  assert.deepEqual(check(true, ["WARDENS"]), []);
+  assert.ok(check(false, ["WARDENS"]).includes(`${where} names unit:${unit.id}, which is not current in the identity release`));
+  assert.ok(check(true).includes(`${where} has no counterpart selector to resolve`));
+});
+
 test("a shared army rule needs referenced unit placements", () => {
-  const check = (count: number) => errors((id, recs) => {
-    data(recs, "ability", OATH.id).sharedBy = { kind: "army" };
+  const check = (count: number, kind = "army") => errors((id, recs) => {
+    data(recs, "ability", OATH.id).sharedBy = { kind };
     const own = id.entries.find(({ kind, id }) => kind === OATH.kind && id === OATH.id)!;
     for (const suffix of ["scouts", "wardens"].slice(0, count)) {
       const ref = { kind: "unit", id: `synthetic.ember-host.${suffix}` };
@@ -2295,6 +2313,7 @@ test("a shared army rule needs referenced unit placements", () => {
   });
   assert.deepEqual(check(2), []);
   assert.ok(check(1).includes(`ability:${OATH.id} sharedBy needs two or more referenced units`));
+  assert.ok(check(2, "datasheet-group").includes(`ability:${OATH.id} sharedBy/datasheet-group does not match its rule type`));
 });
 
 test("attacker scope addresses one defensive Stratagem effect independently of duration", () => {

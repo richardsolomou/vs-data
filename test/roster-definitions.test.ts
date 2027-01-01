@@ -154,6 +154,11 @@ test("a core slot can link the equivalent ability printed by its datasheet", () 
   Object.assign(find(records, "unit", WARDENS).data as object, { coreAbilities: [{ ability: "support", record }] });
   const valid = validateDefinitions(identity, records);
   assert.deepEqual(valid.ok ? [] : valid.errors, []);
+  printed.name = "An unrelated ability that mentions Support";
+  const misnamed = validateDefinitions(identity, records);
+  assert.ok(!misnamed.ok && misnamed.errors.includes(
+    `unit:${WARDENS} coreAbilities/0/record names ability:${record.id}, whose printed name is not Support`,
+  ));
   printed.references.pop();
   const invalid = validateDefinitions(identity, records);
   assert.ok(!invalid.ok && invalid.errors.includes(

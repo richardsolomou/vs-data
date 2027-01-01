@@ -15,7 +15,7 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | Record | `fields` |
 | --- | --- |
 | `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks) but `embarking`, `detail` |
-| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, `combatDurationDefaults`, `combatAttackerScopes`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `weaponUpgradeTargets`, `orders`, `resources` and `statuses`, `detail` |
+| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, `stratagemTargetRemainders`, `combatDurationDefaults`, `combatAttackerScopes`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `weaponUpgradeTargets`, `orders`, `resources` and `statuses`, `detail` |
 | any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `weaponUpgradeTargets`, `partOf`, `detail` |
 | `mission-award` | `award` (required), `detail` |
 | `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `tacticalDraw`, `reservesLimit`, `reservesArrival`, `effectDurationDefault`, `detail` |
@@ -64,9 +64,9 @@ Keywords are written in upper case, as the rules print them.
 | `target.excludedKeywords` | Keywords that disqualify a target. |
 | `target.conditions` | Typed conditions on the target, such as `not-selected-to-shoot` or `targeted-by-the-attacking-unit`. |
 | `target.more` | `true` when the target has further conditions that only the summary gives. |
+| `extraCp` | The extra `cp` its optional additional effect costs, and `exclusive: true` when that effect replaces the main one. |
 
 `stratagemTargetRemainders` classifies those further conditions for readers that carry a defensive effect to later attacks. Each entry addresses one target with `more: true`. `alternative` is the index in `target.oneOf`, and `member` is the index in the root or alternative's `allOf`. Both indices start at zero. Omit both for a single target. An address occurs once. `scope: "selection-only"` means the further conditions only restrict who can be picked when the Stratagem is used. `scope: "can-affect-effects"` means a further condition may change who the effect reaches or whether it still applies. A missing entry leaves the condition unclassified. Read effect recipient and duration from their own typed facts. Use `selection-only` only where the source establishes the difference.
-| `extraCp` | The extra `cp` its optional additional effect costs, and `exclusive: true` when that effect replaces the main one. |
 
 **`award`** describes how a mission award scores. Its `vp` and `max` are the record's own fields.
 
@@ -99,7 +99,7 @@ Keywords are written in upper case, as the rules print them.
 
 ### Effect blocks
 
-The effect blocks say what an ability, Stratagem, Enhancement, army or detachment rule, or core or weapon ability does to the game. A record carries only the blocks its rule gives; a rule with none of them does nothing these blocks can state. A record without effect blocks has not been read, or its rule states nothing they type: treat what its summary describes as not calculated. An effect block can be `{ "unresolved": "<why>" }` where the rule's reading is known to be wrong or incomplete, except for `references`, `optionIdentity`, `combatMetadata`, `combatDurationDefaults`, `combatAttackerScopes` and `weaponUpgradeTargets`. Treat what an unresolved block would cover as not calculated. `combat` can also be `null`: the rule was read and changes no attack.
+The effect blocks say what an ability, Stratagem, Enhancement, army or detachment rule, or core or weapon ability does to the game. A record carries only the blocks its rule gives; a rule with none of them does nothing these blocks can state. A record without effect blocks has not been read, or its rule states nothing they type: treat what its summary describes as not calculated. An effect block can be `{ "unresolved": "<why>" }` where the rule's reading is known to be wrong or incomplete, except for `references`, `grantIdentities`, `optionIdentity`, `combatMetadata`, `combatDurationDefaults`, `combatAttackerScopes`, `stratagemTargetRemainders` and `weaponUpgradeTargets`. Treat what an unresolved block would cover as not calculated. `combat` can also be `null`: the rule was read and changes no attack.
 
 Keyword values are written in capitals. A **selector** is a keyword, keywords printed together (`ADEPTUS ASTARTES INFANTRY`), or a datasheet's name, and a unit matches it when its keywords include every keyword of it (a keyword also matches its plural). A few selectors name a status a rule treats like a keyword, such as `BATTLE-SHOCKED` or `AFFLICTED`. Where a rule names models of its own unit by their model name, which no keyword holds, the selector is that model's name in capitals (`SISTER REPENTIA`): only models of that name match it, and a unit has it while it contains one. Such a selector appears in an effect's `modelKeywords`, never as a unit target. A rule's `own` contexts read a model its datasheet always includes as present, as the unit starts the battle; a consumer that tracks casualties decides when that model is gone. A model the datasheet may leave out is a `stated` condition the player confirms.
 
@@ -427,7 +427,7 @@ Readers can apply this block alongside `combat`. Older readers can still calcula
 
 Use the narrowest scope. One attack takes precedence over a specific enemy unit, and a specific enemy unit takes precedence over a condition. An attacker-dependent choice in the same reading also affects its other choices: use the appropriate condition scope when a different attacker could change which choice applies. This includes alternate rolls in `extraAttacks`. Attack filters the calculator checks separately for every attack stay part of `combat`.
 
-A missing entry or an `attackerScope` of `{ "unresolved": "…" }` leaves the scope unrecorded. Carry to another attacker only if every applicable defensive effect is `all-attackers`, the target is known to be friendly and complete, and the same use lasts through the next step. This companion keeps the shape of `combatMetadata` usable by earlier readers.
+A missing entry or an `attackerScope` of `{ "unresolved": "…" }` leaves the scope unrecorded. Carry to another attacker only if every applicable defensive effect is `all-attackers`, the target is known to be friendly, and the same use lasts through the next step. Every applicable target branch must be complete or have a `selection-only` remainder. This companion keeps the shape of `combatMetadata` usable by earlier readers.
 
 **`optionIdentity`**: optional identities for an ability, Enhancement or Stratagem's option facts. The fields below are independent. The existing `options` and `combat` blocks keep their labels and shapes so readers can keep reading them without this block.
 
