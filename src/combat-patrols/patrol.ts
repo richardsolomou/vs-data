@@ -1,5 +1,5 @@
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { invulnerableSaveErrors, statedErrors, type Gap, type TransportProfileData, type UnitProfileData, type WeaponProfileData } from "../datasheet-profiles/profiles.ts";
+import { invulnerableSaveErrors, statedErrors, transportTermsErrors, type Gap, type TransportProfileData, type UnitProfileData, type WeaponProfileData } from "../datasheet-profiles/profiles.ts";
 import profilesSchema from "../datasheet-profiles/profiles.v1.schema.json" with { type: "json" };
 import type { CoreAbility } from "../roster-definitions/definitions.ts";
 import rosterSchema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
@@ -69,6 +69,7 @@ function sheetErrors(path: string, unit: PatrolUnit, units: PatrolUnit[]): strin
     profiles.forEach((profile, j) => errors.push(...statedErrors(`${at}/profiles/${j}`, "weapon-profile", profile, ["wargear"])));
   });
   for (const id of unit.leads ?? []) if (id === unit.id || !units.some((other) => other.id === id)) errors.push(`${path}/leads names ${id}, which is no other unit of the patrol`);
+  if (unit.transport?.capacity) errors.push(...transportTermsErrors(`${path}/transport/capacity`, unit.transport.capacity));
   // Only what names another unit or loads a transport can be a gap of the unit's own.
   for (const { field } of unit.gaps ?? []) {
     if (field !== "leads" && field !== "transport") errors.push(`${path} has a gap for unknown field ${field}`);

@@ -60,6 +60,22 @@ test("a patrol's Enhancements all have an ID or none has, and name the patrol's 
 
 test("a patrol's units may carry their datasheets", () => assert.deepEqual(sheets(), []));
 
+test("a patrol transport's term arrays align with its printed selectors and exceptions", () => {
+  const found = (selectorTerms: string[][], exceptTerms: string[][]) => sheets((v) => {
+    v.units[0].transport = {
+      capacity: {
+        loads: [[{ limit: 6, count: "models", selectors: ["GUARD INFANTRY"], selectorTerms }]],
+        excluded: [{ selectors: ["CHARACTER"], except: ["CAPTAIN"], exceptTerms }],
+      },
+    };
+  });
+  assert.deepEqual(found([["GUARD", "INFANTRY"]], [["CAPTAIN"]]), []);
+  assert.deepEqual(found([["GUARD"], ["INFANTRY"]], [["CAPTAIN"], ["OFFICER"]]), [
+    "/units/0/transport/capacity needs one keyword set per typed capacity selector",
+    "/units/0/transport/capacity needs one keyword set per typed capacity exception",
+  ]);
+});
+
 test("patrol Damaged slots use the patrol's own rules", () => {
   assert.deepEqual(sheets((v) => { v.units[0].coreAbilities = [{ ability: "damaged", wounds: 4 }]; }), []);
   const found = sheets((v) => {
