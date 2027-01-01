@@ -1347,18 +1347,20 @@ test("a grant can name the granted ability's record", () => {
   assert.deepEqual(grantingWard(), []);
 });
 
-test("an explicit reference identifies a grant whose label omits its rule's parenthetical", () => {
-  const found = errors((identity, records) => {
+test("an explicit reference identifies a grant across labels and namesakes", () => {
+  const check = (name: string) => errors((identity, records) => {
     const ref = { kind: "ability", id: WARD };
     const rule = identity.entries.find(({ id }) => id === WARD)!;
-    rule.name = "Cinder Ward (Aura)";
+    rule.name = name;
+    identity.entries.push({ kind: "ability", id: "synthetic.ember-host.another-cinder-ward", name });
     identity.entries.find(({ id }) => id === OATH.id)!.references!.push(ref);
     data(records, "ability", OATH.id).facts = {
       format: "vs-data-facts", version: "1",
       fields: { grants: { abilities: [{ ability: "Cinder Ward", to: "unit", record: WARD }] }, references: [ref] },
     };
   });
-  assert.deepEqual(found, []);
+  assert.deepEqual(check("Cinder Ward"), []);
+  assert.deepEqual(check("Cinder Ward (Aura)"), []);
 });
 
 test("a grant's record is a reference of the granting rule's identity entry", () => {
@@ -2265,22 +2267,28 @@ test("target remainders address only incomplete target choices", () => {
   assert.ok(check([entry, { ...entry, scope: "can-affect-effects" }]).includes(`${where}/1 repeats a target address`));
 });
 
-test("a local grant identity cannot replace an existing core identity or point away from its grant", () => {
+test("a local grant identity identifies one ability across grant occurrences", () => {
   const where = `ability:${OATH.id} facts/grantIdentities`;
   const entry = { grant: 0, localId: "ember-cant" };
-  const check = (entries: unknown[]) => errors((_, recs) => {
+  const check = (entries: unknown[], second = "Ember Cant") => errors((_, recs) => {
     data(recs, "ability", OATH.id).facts = {
       format: "vs-data-facts", version: "1",
       fields: {
-        grants: { abilities: [{ ability: "Ember Cant", to: "unit" }, { ability: "Stealth", core: { ability: "stealth" }, to: "unit" }] },
+        grants: { abilities: [
+          { ability: "Ember Cant", to: "unit" },
+          { ability: "Stealth", core: { ability: "stealth" }, to: "unit" },
+          { ability: second, to: "bearer" },
+        ] },
         grantIdentities: entries,
       },
     };
   });
   assert.deepEqual(check([entry]), []);
   assert.ok(check([{ ...entry, grant: 1 }]).includes(`${where}/0 gives a local ID to an already identified ability`));
-  assert.ok(check([{ ...entry, grant: 2 }]).includes(`${where}/0 names no grant at abilities/2`));
+  assert.ok(check([{ ...entry, grant: 3 }]).includes(`${where}/0 names no grant at abilities/3`));
   assert.ok(check([entry, entry]).includes(`${where}/1 repeats grant abilities/0`));
+  assert.deepEqual(check([entry, { ...entry, grant: 2 }]), []);
+  assert.ok(check([entry, { ...entry, grant: 2 }], "Separate Cant").includes(`${where}/1 reuses a local ID for a different ability`));
 });
 
 test("a normalized grant can identify its counterpart without giving that unit the granting rule", () => {
