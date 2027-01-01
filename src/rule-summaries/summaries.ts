@@ -441,6 +441,15 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           else if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
           else if (!entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
         }
+        const models = (facts.fields.embarking as { modelIds?: string[] } | undefined)?.modelIds ?? [];
+        linked(`${at} facts/embarking/modelIds`, models.map((id) => ({ kind: "model", id })));
+        for (const id of models) {
+          const model = entries.get(`model:${id}`);
+          const units = unitsOf(entry);
+          if (model && (model.absent || !units.length || !units.every((unit) => unitsOf(model).includes(unit)))) {
+            errors.push(`${at} facts/embarking/modelIds names model:${id}, which does not belong to every unit that has this ability`);
+          }
+        }
         const identities = facts.fields.optionIdentity as OptionIdentity | undefined;
         if (identities) {
           const where = `${at} facts/optionIdentity`;

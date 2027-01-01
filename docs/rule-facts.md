@@ -56,7 +56,9 @@ Keywords are written in upper case, as the rules print them.
 | `when.at` | The moment within its phases and turn: the `phase`, its `phase-start` or `phase-end`, a `turn-start` or `turn-end`, or the `reinforcements-step`. |
 | `when.after` | The event it answers, such as `enemy-selected-targets`, `enemy-shot`, `friendly-fell-back` or `friendly-selected-to-fight`. `enemy-set-up` is an enemy unit arriving from Reserves, never one that only disembarks. `enemy-selected-to-fall-back` and `friendly-selected-to-ingress` are the moment before that move, `enemy-selected-charge-targets` the moment after a charge roll, once the charging unit has picked whom it charges, `friendly-selected-targets` the moment a unit has picked what it attacks, before it does, and `friendly-ended-move` the end of any move, with `restricted: true` where the card says a Normal move alone. `friendly-allocated-mortal-wound` is a mortal wound allocated to a model, before the unit suffers it. The schema lists every value. |
 | `target.count` | How many units or models it targets, with `target.upTo: true` when the player may pick fewer. `target.triggering` is `true` instead when it targets the unit named in `when.after`. |
-| `target.oneOf` | In place of every other `target` field, the two targets the player chooses between, each with the fields of a `target`: up to two units of one kind, or one of another. |
+| `target.oneOf` | The two alternatives the player chooses between. Each is a single target description or a group of targets. |
+| `target.allOf` | A group of targets to select together. Each entry gives its own count and eligibility. Use `oneOf` or `allOf` in place of the other target fields. |
+| `target.atLeast` | `true` when `count` is a minimum and the player may pick more. |
 | `target.side`, `target.entity` | `friendly` or `enemy`, and `unit` or `model`. |
 | `target.keywords` | Keywords the target must all have. `target.anyOf` lists alternatives instead, each with its own `keywords`. |
 | `target.excludedKeywords` | Keywords that disqualify a target. |
@@ -156,7 +158,7 @@ Several blocks say how often a rule can be used, how many units the player picks
 **`embarking`**: models that can embark within a TRANSPORT their [transport profile](datasheet-profiles.md#transport-capacity) would not admit, because another unit can, or because the rule lets them embark as other models. `with` is that unit:
 
 - `attached-unit`: while the rule's model or unit is attached to another unit, as its Leader or joined to it, it can embark within any TRANSPORT that unit can embark within. A unit it is not attached to gives it nothing.
-- `own-unit`: the models of the rule's unit that match one of `models`, which only this value takes, can embark within any TRANSPORT the rest of their unit can embark within.
+- `own-unit`: the models of the rule's unit that match one of `models`, which only this value takes, can embark within any TRANSPORT the rest of their unit can embark within. Where the source names specific model lines, `modelIds` gives their IDs alongside `models`. Use the IDs when present.
 
 The transport's selectors and exclusions don't refuse those models.
 
