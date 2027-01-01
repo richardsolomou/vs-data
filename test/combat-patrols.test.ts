@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { buildCatalogueRelease } from "../src/catalogue-releases/catalogue.ts";
 import { patrolRuleErrors, validatePatrol } from "../src/combat-patrols/patrol.ts";
+import type { WeaponMechanic } from "../src/datasheet-profiles/profiles.ts";
 
 const patrol = (): any => ({
   units: [
@@ -153,6 +154,7 @@ function build(change: (record: any, entry: any) => void = () => {}, { detachmen
   const entry: any = { kind: "combat-patrol", id, name: "Vanguard", references: [{ kind: "detachment", id }] };
   change(patrolRecord, entry);
   edit("categories.json", (value) => {
+    value.categories.find(({ name }: { name: string }) => name === "mechanics").kinds.push("weapon-ability");
     value.categories.push({ name: "combat-patrols", status: "included", kinds: ["combat-patrol", "patrol-rule"], sources: [source] });
     value.categories.push({ name: "synthetic-rosters", status: detachment ? "included" : "retained", kinds: ["detachment"], sources: [detachment ? source : { ...source, revision: "1" }] });
   });
@@ -229,4 +231,23 @@ test("a release holds a patrol weapon's keyword to the rule it means, as it does
   assert.deepEqual(errorsOf(), [`${at} has keyword CONVERSION, which several weapon-ability records share, without its record in keywordRules`]);
   assert.deepEqual(errorsOf({ CONVERSION: "lethal-hits" }), [`${at} links keyword CONVERSION to weapon-ability:lethal-hits, which has another name`]);
   assert.deepEqual(errorsOf({ CONVERSION: "conversion-12" }, []), [`identity.json: combat-patrol:${id} must reference weapon-ability:conversion-12`]);
+});
+
+test("a patrol weapon can carry one mechanic per keyword and references the rules it uses", () => {
+  const rule = { kind: "weapon-ability", id: "lethal-hits" };
+  const lethalHits = { mechanic: "lethal-hits", rule: rule.id } as const;
+  const errorsOf = (mechanics: WeaponMechanic[], linked = true) => {
+    const result = build((record, entry) => {
+      record.data.units[0].weapons = [{
+        name: "Blade",
+        profiles: [{ range: "melee", attacks: 1, skill: 3, strength: 4, armourPenetration: 0, damage: 1, keywords: ["LETHAL HITS", "UNREAD"], mechanics }],
+      }];
+      if (linked) entry.references.push(rule);
+    }, { entries: [{ ...rule, name: "Lethal Hits" }] });
+    return result.ok ? [] : result.errors;
+  };
+  const at = "records/combat-patrols/vanguard.json: /units/0/weapons/0/profiles/0";
+  assert.deepEqual(errorsOf([lethalHits, { unresolved: true }]), []);
+  assert.deepEqual(errorsOf([lethalHits]), [`${at} needs one mechanic per keyword occurrence`]);
+  assert.deepEqual(errorsOf([lethalHits, { unresolved: true }], false), [`identity.json: combat-patrol:${id} must reference weapon-ability:lethal-hits`]);
 });

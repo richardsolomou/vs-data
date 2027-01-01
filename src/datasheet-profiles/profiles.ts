@@ -235,6 +235,13 @@ const ajv = new Ajv2020({ allErrors: true }).addSchema(schema);
 const checkData = new Map(KINDS.map((kind) => [kind, ajv.getSchema(`${schema.$id}#/$defs/${kind}`)!]));
 const key = (kind: string, id: string) => `${kind}:${id}`;
 
+export function weaponAbilityIds({ keywordRules, mechanics }: Pick<WeaponProfileData, "keywordRules" | "mechanics">): string[] {
+  return [...new Set([
+    ...Object.values(keywordRules ?? {}),
+    ...(mechanics ?? []).flatMap((mechanic) => "rule" in mechanic ? [mechanic.rule] : []),
+  ])];
+}
+
 function namedRefs(kind: ProfileKind, data: any): Ref[] {
   const refs = (k: string, ids: string[] = []) => ids.map((id) => ({ kind: k, id }));
   const unit = refs("unit", [data.unit]);
@@ -242,10 +249,7 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
   if (kind === "weapon-profile") return [
     ...unit,
     ...refs("wargear", data.wargear ? [data.wargear] : []),
-    ...refs("weapon-ability", [...new Set([
-      ...(Object.values(data.keywordRules ?? {}) as string[]),
-      ...((data.mechanics as WeaponMechanic[] | undefined)?.flatMap((mechanic) => "rule" in mechanic ? [mechanic.rule] : []) ?? []),
-    ])]),
+    ...refs("weapon-ability", weaponAbilityIds(data)),
     ...refs("weapon-profile", data.baseProfile ? [data.baseProfile] : []),
     ...refs("ability", data.withAbilities),
   ];
@@ -659,7 +663,7 @@ function mechanicPrinting({ mechanic, rule, amount, threshold, target }: Exclude
 }
 
 /** Once typed, each occurrence agrees with its printing and recorded rule, or has an explicit unresolved value. */
-function weaponMechanicErrors(
+export function weaponMechanicErrors(
   at: string,
   data: Pick<WeaponProfileData, "keywords" | "keywordRules" | "mechanics">,
   entries: Map<string, Entry>,
