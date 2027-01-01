@@ -700,10 +700,12 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
               const target = entries.get(ref);
               const where = `${at} facts/grants/${list}/${i}/record names ${ref}`;
               const labelled = (e: Ref & { name: string }) => detachment !== undefined && detachmentOf.get(key(e)) === detachment && bareAbilityName(e.name) === bareAbilityName(g.ability);
+              const explicitlyReferenced = target && bareAbilityName(target.name) === bareAbilityName(g.ability)
+                && (facts.fields.references as Ref[] | undefined)?.some((reference) => key(reference) === ref);
               if (!target || target.retired || target.absent) errors.push(`${where}, which is not current in the identity release`);
-              else if (target.name !== g.ability && !labelled(target)) errors.push(`${where}, which is not named ${g.ability}`);
-              else if (target.name === g.ability && abilitiesNamed.get(g.ability)! > 1) errors.push(`${where}, though more than one current ability is named ${g.ability}`);
-              else if (target.name !== g.ability && identity.entries.filter((e) => e.kind === "ability" && !e.retired && !e.absent && labelled(e)).length > 1)
+              else if (!explicitlyReferenced && target.name !== g.ability && !labelled(target)) errors.push(`${where}, which is not named ${g.ability}`);
+              else if (!explicitlyReferenced && target.name === g.ability && abilitiesNamed.get(g.ability)! > 1) errors.push(`${where}, though more than one current ability is named ${g.ability}`);
+              else if (!explicitlyReferenced && target.name !== g.ability && identity.entries.filter((e) => e.kind === "ability" && !e.retired && !e.absent && labelled(e)).length > 1)
                 errors.push(`${where}, though more than one current ability of its Detachment is named ${g.ability}`);
               else if (ref !== at && !entry.references?.some((r) => key(r) === ref)) errors.push(`${where}, which its identity entry does not reference`);
             });

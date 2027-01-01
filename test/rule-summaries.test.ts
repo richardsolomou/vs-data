@@ -1347,6 +1347,20 @@ test("a grant can name the granted ability's record", () => {
   assert.deepEqual(grantingWard(), []);
 });
 
+test("an explicit reference identifies a grant whose label omits its rule's parenthetical", () => {
+  const found = errors((identity, records) => {
+    const ref = { kind: "ability", id: WARD };
+    const rule = identity.entries.find(({ id }) => id === WARD)!;
+    rule.name = "Cinder Ward (Aura)";
+    identity.entries.find(({ id }) => id === OATH.id)!.references!.push(ref);
+    data(records, "ability", OATH.id).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: { grants: { abilities: [{ ability: "Cinder Ward", to: "unit", record: WARD }] }, references: [ref] },
+    };
+  });
+  assert.deepEqual(found, []);
+});
+
 test("a grant's record is a reference of the granting rule's identity entry", () => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
