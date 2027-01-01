@@ -176,6 +176,8 @@ export type TransportProfileData = {
   };
   /** How many embarked models can shoot as if on the battlefield. */
   firingDeck?: number;
+  /** The datasheet ability that lets this transport split a passenger unit. */
+  splitAbility?: string;
   gaps?: Gap[];
 };
 
@@ -229,7 +231,7 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
   if (kind === "transport-profile") {
     const { whenEquipped: equipped = [], modelSpace = [] } = (data as TransportProfileData).capacity ?? {};
     const models = [...equipped.flatMap(({ model }) => model ?? []), ...modelSpace.flatMap((entry) => entry.models)];
-    return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", models)];
+    return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", models), ...refs("ability", data.splitAbility ? [data.splitAbility] : [])];
   }
   const conditional: ConditionalAttachment[] = data.conditional ?? [];
   const named = [...(data.withAnotherLeader ?? []).flatMap((b: BesideLeader) => [...b.units, ...(b.besideUnits ?? [])]), ...(data.insteadOf ?? []).flatMap((s: StandIn) => s.units), ...(data.joins ?? []).flatMap((j: Joining) => j.units ?? [])];
@@ -474,7 +476,12 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       }
     }
     if (kind === "transport-profile") {
-      const gear = (data as TransportProfileData).capacity?.whenEquipped?.map(({ wargear, model }) => wargear ?? `model:${model}`) ?? [];
+      const { splitAbility, capacity } = data as TransportProfileData;
+      if (splitAbility) {
+        const ability = entries.get(key("ability", splitAbility));
+        if (ability?.absent || !refsOf(ability, "unit").includes(data.unit)) errors.push(`${at} names ability:${splitAbility}, which does not apply to unit:${data.unit}`);
+      }
+      const gear = capacity?.whenEquipped?.map(({ wargear, model }) => wargear ?? `model:${model}`) ?? [];
       if (new Set(gear).size !== gear.length) errors.push(`${at} has multiple capacities for the same wargear or model`);
     }
     const targets = [...(data.leads ?? []), ...(data.supports ?? []), ...((data as AttachmentData).conditional ?? []).flatMap((c) => c.units ?? [])];

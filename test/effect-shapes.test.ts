@@ -298,13 +298,25 @@ test("a Stratagem can answer each event cards print", () => {
 
 test("a Stratagem can target one of two choices, or up to a number of units", () => {
   const aims = (target: object) => stratagem({ stratagem: { ...WHEN, target } });
-  const conditions = schema.$defs.target.properties.conditions.items.enum;
+  const conditions = schema.$defs["target-choice"].properties.conditions.items.enum;
   assert.ok(aims({ oneOf: [{ count: 1, conditions }, { count: 1 }] }), "a choice takes what a target does");
   const choices = [{ count: 2, upTo: true, side: "friendly", entity: "unit", keywords: ["GROT"] }, { count: 1, side: "friendly", entity: "unit", keywords: ["ORKS"], more: true }];
   assert.ok(aims({ oneOf: choices }), ajv.errorsText(stratagem.errors));
   assert.ok(aims({ oneOf: [{ triggering: true }, choices[1]] }));
   assert.ok(aims(choices[0]!));
   for (const bad of [{ oneOf: choices, count: 1 }, { oneOf: [choices[0]] }, { oneOf: [{ oneOf: choices }, choices[1]] }, { oneOf: [{ keywords: ["GROT"] }, choices[1]] }, { triggering: true, upTo: true }]) assert.ok(!aims(bad), JSON.stringify(bad));
+});
+
+test("a Stratagem can require two groups together and set a minimum count per group", () => {
+  const aims = (target: object) => stratagem({ stratagem: { ...WHEN, target } });
+  const first = { count: 1, keywords: ["WARDEN"] };
+  const followers = { count: 1, atLeast: true, keywords: ["GUARD"] };
+  const group = { allOf: [first, followers] };
+  assert.ok(aims(group));
+  assert.ok(aims({ oneOf: [first, group] }));
+  assert.ok(!aims({ allOf: [first] }));
+  assert.ok(!aims({ allOf: [first, { ...followers, upTo: true }] }));
+  assert.ok(!aims({ ...group, oneOf: [first, followers] }));
 });
 
 test("a rule can stop every enemy unit using Fire Overwatch against its unit", () => {

@@ -1323,6 +1323,59 @@
       }
     },
     "target": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/target-choice"
+        },
+        {
+          "$ref": "#/$defs/target-group"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "oneOf"
+          ],
+          "properties": {
+            "oneOf": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/target-option"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "target-option": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/target-choice"
+        },
+        {
+          "$ref": "#/$defs/target-group"
+        }
+      ]
+    },
+    "target-group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allOf"
+      ],
+      "properties": {
+        "allOf": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/target-choice"
+          }
+        }
+      }
+    },
+    "target-choice": {
       "type": "object",
       "additionalProperties": false,
       "anyOf": [
@@ -1334,11 +1387,6 @@
         {
           "required": [
             "triggering"
-          ]
-        },
-        {
-          "required": [
-            "oneOf"
           ]
         }
       ],
@@ -1412,35 +1460,22 @@
         "more": {
           "const": true
         },
-        "oneOf": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 2,
-          "items": {
-            "$ref": "#/$defs/target-choice"
-          }
+        "atLeast": {
+          "const": true
         }
       },
       "dependentRequired": {
         "upTo": [
           "count"
+        ],
+        "atLeast": [
+          "count"
         ]
       },
-      "if": {
-        "required": [
-          "oneOf"
-        ]
-      },
-      "then": {
-        "maxProperties": 1
-      }
-    },
-    "target-choice": {
-      "type": "object",
-      "$ref": "#/$defs/target",
       "not": {
         "required": [
-          "oneOf"
+          "upTo",
+          "atLeast"
         ]
       }
     },
@@ -2101,6 +2136,15 @@
         "models": {
           "$ref": "#/$defs/selectors"
         },
+        "modelIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          }
+        },
         "as": {
           "$ref": "#/$defs/selectors"
         },
@@ -2150,8 +2194,9 @@
       },
       "else": {
         "not": {
-          "required": [
-            "models"
+          "anyOf": [
+            { "required": ["models"] },
+            { "required": ["modelIds"] }
           ]
         }
       }
