@@ -92,9 +92,12 @@ export function joinConstruction(release: OpenRelease): Construction {
   for (const [id, { detachment, facts }] of abilities) {
     const enhancement = facts?.fields?.enhancement as FactsEnhancementData | undefined;
     if (!enhancement || !detachment) continue;
-    // Only the roster definition says a detachment gives the enhancement on its own (`automatic`); its rule facts don't.
-    const automatic = definitions.enhancement?.[id]?.data.automatic === true;
-    (definitions.enhancement ??= {})[id] = { name: nameOf("ability", id), data: { ...enhancement, ...(automatic ? { automatic } : {}), detachment: detachment.id } };
+    const roster = definitions.enhancement?.[id]?.data;
+    const automatic = roster?.automatic === true;
+    const requiredWargearIds = roster?.eligibility.requiredWargearOnBearer && roster.eligibility.requiredWargear;
+    // Keep the facts' eligibility groups and use the roster definition's wargear IDs for a bearer-scoped requirement.
+    const eligibility = requiredWargearIds ? { ...enhancement.eligibility, requiredWargearOnBearer: true as const, requiredWargearIds } : enhancement.eligibility;
+    (definitions.enhancement ??= {})[id] = { name: nameOf("ability", id), data: { ...enhancement, eligibility, ...(automatic ? { automatic } : {}), detachment: detachment.id } };
   }
 
   for (const entry of identity.entries) {

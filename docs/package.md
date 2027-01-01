@@ -48,6 +48,8 @@ const construction = joinConstruction(release);
 
 IDs are unique only within a kind, so a retired entry's bare ID leads to its successor even where an active entry of another kind has that ID. Look a name up by its `kind:id` key where you know the kind.
 
+For an Enhancement with bearer-scoped equipment, the construction join keeps its facts-based eligibility groups and carries the roster definition's `requiredWargearOnBearer` flag and `requiredWargearIds`. The roster checker matches those IDs against the equipment of the same model that meets the eligibility groups.
+
 ## Versions
 
 The package's MAJOR is the data MAJOR under [release versions](catalogue-releases.md#release-versions), and `vs-data/loader` reads only releases on it. The data reached `1.0.0` before the first package release, so the package starts at `1.0.0`. Within a MAJOR, a MINOR adds exports or reads new optional fields, and a PATCH fixes behaviour.

@@ -61,6 +61,7 @@ export type CheckOptions = {
 /**
  * Who may take an enhancement as its rule facts say (`docs/rule-facts.md`): a bearer matching one of `anyOf`, by its
  * `keywords` and `factionKeywords` or as the unit it references, carrying every one of `requiredWargear`, by name.
+ * The construction join can carry a bearer-scoped requirement from the roster definition, using wargear IDs.
  */
 export type FactsEligibility = {
   basis?: "app-eligibility-rows" | "rule-text";
@@ -70,10 +71,14 @@ export type FactsEligibility = {
   epicHeroes?: true;
   nonCharacters?: true;
   notWarlord?: true;
-};
+} & (
+  | { requiredWargearOnBearer?: undefined; requiredWargearIds?: undefined }
+  | { requiredWargearOnBearer: true; requiredWargearIds: string[] }
+);
 /**
  * An enhancement whose eligibility a reader takes from its rule facts, its `enhancement` block with the detachment and
- * `automatic` of its definition: `type` tells it from a definition's own eligibility.
+ * `automatic` of its definition. The join also carries any bearer-scoped wargear from the definition.
+ * `type` tells it from a definition's own eligibility.
  */
 export type FactsEnhancementData = Omit<EnhancementData, "upgrade" | "eligibility"> & { type: "model" | "unit" | "upgrade"; points?: number; eligibility: FactsEligibility };
 type CheckedDataOf = { [K in DefinitionKind]: K extends "enhancement" ? EnhancementData | FactsEnhancementData : DataOf[K] };
@@ -260,12 +265,15 @@ type Bearer = {
  */
 function bearerOf(definitions: RosterDefinitions, data: EnhancementData | FactsEnhancementData): Bearer {
   const flags = { excludedKeywords: data.eligibility.excludedKeywords ?? [], epicHeroes: data.eligibility.epicHeroes === true, nonCharacters: data.eligibility.nonCharacters === true, notWarlord: data.eligibility.notWarlord === true };
+  const carriesAny = (carried: ReadonlyMap<string, number>, ids: readonly string[]) => ids.some((id) => (carried.get(id) ?? 0) > 0);
   if ("type" in data) {
-    const { anyOf, requiredWargear = [] } = data.eligibility;
+    const { anyOf, requiredWargear = [], requiredWargearOnBearer, requiredWargearIds } = data.eligibility;
     return {
       ...flags,
+      requiredWargearOnBearer,
       anyOf: anyOf.map((entry) => ({ keywords: [...(entry.keywords ?? []), ...(entry.factionKeywords ?? [])], ...(entry.unit ? { unit: entry.unit.id } : {}) })),
       carries: (carried) => {
+        if (requiredWargearOnBearer) return carriesAny(carried, requiredWargearIds);
         const names = new Set([...carried].filter(([, n]) => n > 0).map(([id]) => (definitions.get("wargear", id)?.name ?? id).toLowerCase()));
         return requiredWargear.every((name) => names.has(name.toLowerCase()));
       },
@@ -276,7 +284,7 @@ function bearerOf(definitions: RosterDefinitions, data: EnhancementData | FactsE
     ...flags,
     requiredWargearOnBearer,
     anyOf: anyOf.map((entry) => ({ keywords: entry.keywords ?? [], ...(entry.unit ? { unit: entry.unit } : {}) })),
-    carries: (carried) => !requiredWargear || requiredWargear.some((w) => (carried.get(w) ?? 0) > 0),
+    carries: (carried) => !requiredWargear || carriesAny(carried, requiredWargear),
   };
 }
 

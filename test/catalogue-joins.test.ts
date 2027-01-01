@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { buildCatalogueRelease } from "../src/catalogue-releases/catalogue.ts";
 import { validateProfiles } from "../src/datasheet-profiles/profiles.ts";
-import { joinConstruction, joinNames, joinRedirects, joinUnits, openRelease } from "../src/package/join.ts";
+import { joinConstruction, joinNames, joinRedirects, joinUnits, openRelease, type Construction } from "../src/package/join.ts";
+import { checkRoster, type Roster, type RosterDefinitions } from "../src/package/roster.ts";
 import { validateDefinitions } from "../src/roster-definitions/definitions.ts";
 import { validateSummaries } from "../src/rule-summaries/summaries.ts";
 
@@ -79,6 +81,73 @@ test("an enhancement is its rule facts, with its detachment and whether its defi
       data: { type: "model", points: 15, eligibility: { basis: "rule-text", anyOf: [{ keywords: ["CHARACTER"] }] }, automatic: true, detachment: "ember.vow" },
     },
   });
+});
+
+function rosterIndex(joined: Construction["definitions"]): RosterDefinitions {
+  return {
+    get(kind, id) {
+      const entry = joined[kind]?.[id];
+      return entry && { id, ...entry };
+    },
+    all(kind) {
+      return Object.keys(joined[kind] ?? {}).map((id) => this.get(kind, id)!);
+    },
+    modelsOf(unit) {
+      return this.all("model").filter(({ data }) => data.unit === unit);
+    },
+    optionsOf(unit) {
+      return this.all("roster-option").filter(({ data }) => data.unit === unit);
+    },
+  };
+}
+
+test("Iron Ambassador's joined facts require the eligible bearer to carry the catalogue weapon ID", () => {
+  const faction = "leagues-of-votann";
+  const detachment = `${faction}.needgaard-oathband`;
+  const enhancement = `${detachment}.iron-ambassador`;
+  const unit = `${faction}.kahl`;
+  const model = `${unit}.kahl`;
+  const bolter = `${unit}.autoch-pattern-combi-bolter`;
+  const catalogue = new URL("../data/mfm-1-7/rule-summaries/", import.meta.url);
+  const read = (file: string) => JSON.parse(readFileSync(new URL(file, catalogue), "utf8"));
+  const rosterFiles = [
+    `faction.${faction}.json`,
+    `detachment.${detachment}.json`,
+    `enhancement.${enhancement}.json`,
+    ...readdirSync(new URL("records/rosters/", catalogue)).filter((file) => file.endsWith(`.${unit}.json`) || file.includes(`.${unit}.`)),
+  ];
+  const categories = [
+    { name: "rosters", files: rosterFiles },
+    { name: "rules-reference", files: [`ability.${enhancement}.json`] },
+  ].map(({ name, files }) => ({
+    name,
+    records: files.map((file) => ({ kind: file.slice(0, file.indexOf(".")), path: `records/${name}/${file}` })),
+  }));
+  const identity = read("identity.json");
+  const ironRelease = openRelease((path) => path === "manifest.json"
+    ? { release: "1.17.0", rulesVersion: identity.rulesVersion, identity: { path: "identity.json" }, categories }
+    : read(path));
+  const joined = joinConstruction(ironRelease).definitions;
+  const data = joined.enhancement![enhancement]!.data;
+  assert.ok("type" in data && data.type === "model");
+  assert.equal(data.eligibility.requiredWargearOnBearer, true);
+  assert.ok(data.eligibility.requiredWargearIds?.includes(bolter));
+
+  const roster: Roster = { faction, detachment, units: [{ unit, enhancement }] };
+  const withoutBolter: Roster = {
+    ...roster,
+    units: [{ unit, enhancement, options: { [`${unit}.kahl-autoch-pattern-combi-bolter`]: { [`${unit}.volkanite-disintegrator`]: 1 } } }],
+  };
+  assert.deepEqual(checkRoster(rosterIndex(joined), roster), []);
+  assert.deepEqual(checkRoster(rosterIndex(joined), withoutBolter).map(({ code }) => code), ["enhancement-keywords"]);
+
+  const mixed = structuredClone(joined);
+  mixed.unit![unit]!.data.sizes = [2];
+  mixed.unit![unit]!.data.keywords = mixed.unit![unit]!.data.keywords.filter((keyword) => keyword !== "CHARACTER");
+  mixed.model![model]!.data.keywords = ["CHARACTER"];
+  mixed.model![`${unit}.test-crew`] = { name: "Crew", data: { unit, min: 1, max: 1, wargear: { [bolter]: 1 } } };
+  assert.deepEqual(checkRoster(rosterIndex(mixed), roster), []);
+  assert.deepEqual(checkRoster(rosterIndex(mixed), withoutBolter).map(({ code }) => code), ["enhancement-keywords"]);
 });
 
 test("the construction names the units no roster may hold, and only a sole successor as a replacement", () => {
