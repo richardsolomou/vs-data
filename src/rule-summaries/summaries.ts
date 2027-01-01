@@ -549,8 +549,11 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         if (weapons) {
           const where = `${at} facts/weaponUpgradeTargets`;
           if (!(facts.fields.weaponUpgrade as { weapon?: string } | undefined)?.weapon) errors.push(`${where} needs a typed weapon upgrade`);
-          linked(where, weapons);
-          for (const weapon of weapons) if (entries.get(key(weapon))?.absent) errors.push(`${where} names ${key(weapon)}, which is absent`);
+          for (const weapon of weapons) {
+            const target = entries.get(key(weapon));
+            if (!target || target.absent || target.retired) errors.push(`${where} names ${key(weapon)}, which is not current in the identity release`);
+            if (entry.references?.some((ref) => key(ref) === key(weapon))) errors.push(`${where} names ${key(weapon)} as an identity reference, which would grant the upgrade from the wargear`);
+          }
         }
         for (const row of facts.fields.combatMetadata as CombatMetadata[] | undefined ?? []) {
           const refs = [row.optionRef, ...(row.effects ?? []).flatMap((effect) => effect.activatesOptions ?? [])];
