@@ -2205,6 +2205,35 @@ test("a defender's effect can hold only against attacks by models of a keyword",
   assert.deepEqual(errors((_, recs) => (data(recs, "ability", OATH.id).facts = defender)), []);
 });
 
+test("a duration default links only effects with unresolved card durations to a typed Core Rule", () => {
+  const where = `ability:${VOLLEY} facts/combatDurationDefaults`;
+  const ref = { kind: "core-rule", id: CLARIFICATION };
+  const check = (withDefault: boolean, lasts: unknown, index = 0, linked = true) => errors((identity, recs) => {
+    if (linked) identity.entries.find(({ id }) => id === VOLLEY)!.references!.push(ref);
+    if (withDefault) data(recs, "core-rule", CLARIFICATION).facts = {
+      format: "vs-data-facts", version: "1", fields: { effectDurationDefault: { preferTriggerPeriod: true, otherwise: "phase" } },
+    };
+    const combat = structuredClone(EFFECTS.fields.combat);
+    for (const reading of combat.readings) reading.roles = ["defender"];
+    combat.readings[0].choices![0].effects[0] = { role: "defender", attacks: ["melee"], rolls: { hitModifier: -1 } };
+    data(recs, "ability", VOLLEY).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: {
+        combat,
+        combatMetadata: [{ reading: 0, choice: 0, effects: [{ index: 0, lasts }] }],
+        combatDurationDefaults: { rule: ref, effects: [{ reading: 0, choice: 0, index }] },
+      },
+    };
+  });
+  const unresolved = { unresolved: "The card gives no endpoint." };
+  assert.deepEqual(check(true, unresolved), []);
+  assert.deepEqual(check(false, unresolved), [`${where} names core-rule:${CLARIFICATION}, which has no current effect duration default`]);
+  assert.deepEqual(check(true, unresolved, 0, false), [`${where} names core-rule:${CLARIFICATION} but its identity entry does not reference it`]);
+  const wrongEffect = [`${where}/effects/0 must name a combat effect with an unresolved duration`];
+  assert.deepEqual(check(true, "phase"), wrongEffect);
+  assert.deepEqual(check(true, unresolved, 1), wrongEffect);
+});
+
 test("only a defender's effect names the attacking models' keywords", () => {
   assert.ok(withEffect({ attackerKeywords: ["DAEMON"] }).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0 must NOT be valid`));
 });

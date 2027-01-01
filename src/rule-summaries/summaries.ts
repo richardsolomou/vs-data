@@ -136,6 +136,10 @@ type CombatMetadata = {
   optionRef?: OptionRef;
   effects?: { index: number; lasts?: unknown; activatesOptions?: OptionRef[] }[];
 };
+type CombatDurationDefaults = {
+  rule: Ref;
+  effects: (Pick<CombatMetadata, "reading" | "branch" | "choice"> & { index: number })[];
+};
 const optionKey = (option: OptionKey) => option.record ? key(option.record) : option.id;
 const savedOptionKey = (label: string) => label.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -559,6 +563,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           const refs = [row.optionRef, ...(row.effects ?? []).flatMap((effect) => effect.activatesOptions ?? [])];
           for (const option of refs) if (option) linked(`${at} facts/combatMetadata`, option.record ? [option.rule, option.record] : [option.rule]);
         }
+        const durationDefaults = facts.fields.combatDurationDefaults as CombatDurationDefaults | undefined;
+        if (durationDefaults) linked(`${at} facts/combatDurationDefaults`, [durationDefaults.rule]);
         // A threshold a condition makes better is a lower roll.
         const core = facts.fields.coreStratagems as { hitsOn?: number; hitsOnInstead?: { hitsOn: number }; sharedLimit?: true; limit?: string; armyLimit?: true; stratagem: string }[] | { unresolved: string } | undefined;
         if (Array.isArray(core)) {
@@ -798,6 +804,21 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     if (metadata) {
       const ruleType = (byKey.get(at)?.data as AbilityData | undefined)?.ruleType;
       errors.push(...metadataErrors(metadata, combat, at, identitiesOf, new Set(picked.filter((pick) => pick.source === at).map((pick) => pick.ref)), ruleType !== undefined && STRATAGEMS.has(ruleType)));
+    }
+    const defaults = fieldsOf(at)?.combatDurationDefaults as CombatDurationDefaults | undefined;
+    if (defaults) {
+      const where = `${at} facts/combatDurationDefaults`;
+      const target = key(defaults.rule);
+      if (entries.get(target)?.absent || !fieldsOf(target)?.effectDurationDefault) {
+        errors.push(`${where} names ${target}, which has no current effect duration default`);
+      }
+      for (const [i, { reading, branch, choice, index }] of defaults.effects.entries()) {
+        const row = metadata?.find((row) => row.reading === reading && row.branch === branch && row.choice === choice);
+        const lasts = row?.effects?.find((effect) => effect.index === index)?.lasts;
+        if (typeof lasts !== "object" || lasts === null || !("unresolved" in lasts)) {
+          errors.push(`${where}/effects/${i} must name a combat effect with an unresolved duration`);
+        }
+      }
     }
     const identity = identitiesOf(at);
     if (!identity) continue;
