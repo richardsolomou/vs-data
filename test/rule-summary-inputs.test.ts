@@ -209,8 +209,10 @@ test("MFM 1.7 Double-cross excludes VEHICLE from the second pick only", () => {
 
 test("MFM 1.7 Mortal Thralls has a defender reading against shooting", () => {
   const { combat } = mfm17RuleFields("ability.chaos-space-marines.chaos-cult.mortal-thralls");
-  const [{ reading }] = combat.trees[combat.contexts["stratagem-shooting.one.known"]];
-  assert.deepEqual(combat.readings[reading].roles, ["defender"]);
+  for (const context of ["one.known", "one.unknown", "many.known", "many.unknown"]) {
+    const [{ reading }] = combat.trees[combat.contexts[`stratagem-shooting.${context}`]];
+    assert.deepEqual(combat.readings[reading].roles, ["defender"], context);
+  }
 });
 
 test("MFM 1.7 Scouts gives the Dedicated Transport and all-passengers condition", () => {
