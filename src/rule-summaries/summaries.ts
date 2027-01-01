@@ -563,6 +563,8 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           const refs = [row.optionRef, ...(row.effects ?? []).flatMap((effect) => effect.activatesOptions ?? [])];
           for (const option of refs) if (option) linked(`${at} facts/combatMetadata`, option.record ? [option.rule, option.record] : [option.rule]);
         }
+        const durationDefaults = facts.fields.combatDurationDefaults as CombatDurationDefaults | undefined;
+        if (durationDefaults) linked(`${at} facts/combatDurationDefaults`, [durationDefaults.rule]);
         // A threshold a condition makes better is a lower roll.
         const core = facts.fields.coreStratagems as { hitsOn?: number; hitsOnInstead?: { hitsOn: number }; sharedLimit?: true; limit?: string; armyLimit?: true; stratagem: string }[] | { unresolved: string } | undefined;
         if (Array.isArray(core)) {
