@@ -1724,6 +1724,7 @@ test("option identity resolves against the menu while the old pick label still v
       source.optionIdentity = {
         links: [{ rule: PICKED, options: [{ label: "Blaze", id: "blaze" }] }],
         alert: { rule: PICKED, id: "blaze" },
+        requiresOption: { rule: PICKED, id: "smoulder" },
       };
       menu.optionIdentity = {
         choices: [{ label: "Blaze", id: "blaze", aliases: ["Flare"] }, { label: "Smoulder", id: "smoulder" }],
@@ -1742,6 +1743,7 @@ test("option identity resolves against the menu while the old pick label still v
   refuses((_, menu) => (menu.optionIdentity.choices[0].label = "Missing"), "no option in this rule's facts");
   refuses((_, menu) => (menu.optionIdentity.choices[1].aliases = ["Flare"]), "gives Flare to both");
   refuses((source) => (source.optionIdentity.alert.id = "missing"), "missing, which is no option in");
+  refuses((source) => (source.optionIdentity.requiresOption.id = "missing"), "missing, which is no option in");
   refuses((source) => (source.optionIdentity.links[0].category = "Unknown"), "which ability:synthetic.core.flare-up does not offer");
   refuses((source) => (source.optionIdentity.links[0].options[0].label = "Unused"), "which this rule does not use there");
   refuses((source) => source.optionIdentity.links[0].options.push({ label: "Blaze", id: "smoulder" }), "gives Blaze both blaze and smoulder");

@@ -130,6 +130,7 @@ type OptionIdentity = {
   choices?: (LabelledOption & { aliases?: string[] })[];
   links?: { rule: Ref; category?: string; options?: LabelledOption[]; activates?: LabelledOption[] }[];
   alert?: OptionRef;
+  requiresOption?: OptionRef;
 };
 type CombatMetadata = {
   reading: number;
@@ -608,9 +609,9 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
           for (const { rule, options, activates } of identities.links ?? [])
             linked(`${where}/links`, [rule, ...[...(options ?? []), ...(activates ?? [])].flatMap((option) => option.record ? [option.record] : [])]);
-          if (identities.alert) {
-            const { rule, record } = identities.alert;
-            linked(`${where}/alert`, record ? [rule, record] : [rule]);
+          for (const field of ["alert", "requiresOption"] as const) {
+            const option = identities[field];
+            if (option) linked(`${where}/${field}`, option.record ? [option.rule, option.record] : [option.rule]);
           }
         }
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
@@ -972,6 +973,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       }
     }
     if (identity.alert) menuOption(key(identity.alert.rule), identity.alert);
+    if (identity.requiresOption) menuOption(key(identity.requiresOption.rule), identity.requiresOption);
   }
   if (ordered.length) {
     const orders = new Set([...byKey].flatMap(([ref, r]) => (r.kind === "ability" && (r.data as AbilityData).ruleType === "army-rule" && combatOf(ref) ? [...optionsOf(combatOf(ref)!)] : [])));
