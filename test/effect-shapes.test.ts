@@ -409,6 +409,19 @@ test("blocks spell limits, picks and durations in the ways the guide lists, and 
   assert.deepEqual([...lasting].filter((lasts) => !durations.includes(lasts)), []);
 });
 
+test("a reminder can mark a game event without assigning it a phase boundary", () => {
+  const reminder = checker("reminder");
+  const fight = { at: "after-fighting" };
+  assert.ok(reminder({ events: [fight] }));
+  assert.ok(reminder({ events: [fight], timings: [TURN_END] }));
+  assert.ok(reminder({ events: [{ at: "battle-shock-step", turn: "opponent" }] }));
+  assert.ok(!reminder({ events: [{ at: "battle-shock-step" }] }));
+  assert.ok(!reminder({ events: [fight, fight] }));
+  assert.ok(!reminder({ events: [{ at: "phase-end", phase: "fight" }] }));
+  assert.ok(!reminder({ timings: [], events: [] }));
+  assert.ok(reminder({ timings: [], whileDestroyed: true }));
+});
+
 test("a cover effect can identify its core ability without relying on a label", () => {
   const cover = { role: "defender", attacks: ["ranged"], rolls: { cover: true } };
   const coverFrom = { kind: "core-ability", id: "synthetic-ability" };
