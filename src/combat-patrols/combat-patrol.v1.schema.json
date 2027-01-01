@@ -19,7 +19,13 @@
           "warlord": { "const": true },
           "keywords": { "$ref": "#/$defs/keywords" },
           "factionKeywords": { "$ref": "#/$defs/keywords" },
-          "coreAbilities": { "type": "array", "items": { "$ref": "../roster-definitions/definitions.v2.schema.json#/$defs/core-ability", "not": { "type": "object", "required": ["models"] } } },
+          "coreAbilities": {
+            "type": "array",
+            "items": {
+              "$ref": "../roster-definitions/definitions.v2.schema.json#/$defs/core-ability",
+              "not": { "type": "object", "anyOf": [{ "required": ["models"] }, { "required": ["record"] }] }
+            }
+          },
           "leads": { "$ref": "../datasheet-profiles/profiles.v1.schema.json#/$defs/ids" },
           "transport": {
             "type": "object",

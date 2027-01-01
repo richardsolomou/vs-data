@@ -134,7 +134,7 @@ type CombatMetadata = {
   branch?: "shown" | "fallback";
   choice: number;
   optionRef?: OptionRef;
-  effects?: { index: number; duration?: unknown; activatesOptions?: OptionRef[] }[];
+  effects?: { index: number; lasts?: unknown; activatesOptions?: OptionRef[] }[];
 };
 const optionKey = (option: OptionKey) => option.record ? key(option.record) : option.id;
 const savedOptionKey = (label: string) => label.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
@@ -181,7 +181,7 @@ function metadataErrors(
         errors.push(`${where} names a combat effect that does not exist`);
         continue;
       }
-      if (entry.duration !== undefined && (!stratagem || effect.role !== "defender")) errors.push(`${where}/duration needs a defensive Stratagem effect`);
+      if (entry.lasts !== undefined && (!stratagem || effect.role !== "defender")) errors.push(`${where}/lasts needs a defensive Stratagem effect`);
       if (!entry.activatesOptions) continue;
       const matched = new Set<string>();
       for (const activation of entry.activatesOptions) {

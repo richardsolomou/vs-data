@@ -5529,6 +5529,9 @@
       },
       "oneOf": [{ "required": ["id"] }, { "required": ["record"] }]
     },
+    "combat-effect-lasts": {
+      "enum": ["phase", "turn", "attacks", "next-command-phase", "next-own-command-phase", "next-own-turn", "battle", "attack"]
+    },
     "combat-metadata": {
       "type": "array",
       "minItems": 1,
@@ -5549,12 +5552,12 @@
               "type": "object",
               "additionalProperties": false,
               "required": ["index"],
-              "anyOf": [{ "required": ["duration"] }, { "required": ["activatesOptions"] }],
+              "anyOf": [{ "required": ["lasts"] }, { "required": ["activatesOptions"] }],
               "properties": {
                 "index": { "type": "integer", "minimum": 0 },
-                "duration": {
+                "lasts": {
                   "oneOf": [
-                    { "enum": ["end-of-phase", "end-of-turn", "end-of-attacks", "start-of-next-command-phase", "start-of-next-own-command-phase", "start-of-next-own-turn", "end-of-battle", "one-attack"] },
+                    { "$ref": "#/$defs/combat-effect-lasts" },
                     { "$ref": "#/$defs/unresolved" }
                   ]
                 },
