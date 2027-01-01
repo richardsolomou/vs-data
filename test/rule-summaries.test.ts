@@ -1729,6 +1729,15 @@ test("option identity resolves against the menu while the old pick label still v
   refuses((source) => (source.optionIdentity.links[0].category = "Unknown"), "which ability:synthetic.core.flare-up does not offer");
   refuses((source) => (source.optionIdentity.links[0].options[0].label = "Unused"), "which this rule does not use there");
   refuses((source) => source.optionIdentity.links[0].options.push({ label: "Blaze", id: "smoulder" }), "gives Blaze both blaze and smoulder");
+  assert.deepEqual(withIdentity((_, menu) => {
+    menu.combatMetadata = [{ reading: 0, choice: 0, optionRef: { rule: PICKED, id: "blaze" } }];
+  }), []);
+  refuses((_, menu) => {
+    menu.combatMetadata = [{ reading: 0, choice: 0, optionRef: { rule: PICKED, id: "smoulder" } }];
+  }, "does not identify this rule's combat option");
+  refuses((_, menu) => {
+    menu.combatMetadata = [{ reading: 0, choice: 100, optionRef: { rule: PICKED, id: "blaze" } }];
+  }, "names a combat choice that does not exist");
 });
 
 test("a pick names a rule its record references", () => {

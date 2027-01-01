@@ -551,6 +551,9 @@
           "required": [
             "anyOf"
           ],
+          "dependentRequired": {
+            "requiredWargearOnBearer": ["requiredWargear"]
+          },
           "properties": {
             "anyOf": {
               "type": "array",
@@ -580,6 +583,7 @@
                 "$ref": "#/$defs/id"
               }
             },
+            "requiredWargearOnBearer": { "const": true },
             "epicHeroes": {
               "const": true
             },
@@ -1160,6 +1164,17 @@
               "wounds": {
                 "type": "integer",
                 "minimum": 1
+                },
+                "record": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "id"],
+                  "properties": {
+                    "kind": { "enum": ["ability", "core-ability"] },
+                    "id": { "$ref": "#/$defs/id" }
+                  },
+                  "if": { "properties": { "kind": { "const": "core-ability" } } },
+                  "then": { "properties": { "id": { "const": "damaged" } } }
               }
             }
           }

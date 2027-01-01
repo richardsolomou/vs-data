@@ -249,6 +249,7 @@ type Bearer = {
   epicHeroes: boolean;
   nonCharacters: boolean;
   notWarlord: boolean;
+  requiredWargearOnBearer?: true;
   /** Whether a unit carrying these counts of each wargear carries what the enhancement requires. */
   carries: (carried: ReadonlyMap<string, number>) => boolean;
 };
@@ -270,9 +271,10 @@ function bearerOf(definitions: RosterDefinitions, data: EnhancementData | FactsE
       },
     };
   }
-  const { anyOf, requiredWargear } = data.eligibility;
+  const { anyOf, requiredWargear, requiredWargearOnBearer } = data.eligibility;
   return {
     ...flags,
+    requiredWargearOnBearer,
     anyOf: anyOf.map((entry) => ({ keywords: entry.keywords ?? [], ...(entry.unit ? { unit: entry.unit } : {}) })),
     carries: (carried) => !requiredWargear || requiredWargear.some((w) => (carried.get(w) ?? 0) > 0),
   };
@@ -362,12 +364,14 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
     changed(picked, unitKeywords(unit.data, roster, picked.allegiance, sizeOnly(picked) ? undefined : carried(definitions, picked)), "unit");
   // Each model that could bear the role or the enhancement, with its unit's keywords and its own, before the unit takes
   // its enhancement: every model of a unit given by its size alone, else every fielded one, else the unit's keywords alone.
-  const musteredKeywords = (picked: RosterUnit, unit: Definition<"unit">) => {
+  const musteredModels = (picked: RosterUnit, unit: Definition<"unit">) => {
     const mustered = { ...picked, enhancement: undefined };
     const keywords = keywordsOf(mustered, unit);
     const counts = modelCounts(definitions, picked);
     const models = definitions.modelsOf(unit.id).filter((m) => sizeOnly(picked) || (counts.get(m.id) ?? 0) > 0);
-    return models.length ? models.map((m) => changed(mustered, [...keywords, ...(m.data.keywords ?? [])], "fielded")) : [keywords];
+    return models.length
+      ? models.map(({ id, data }) => ({ id, keywords: changed(mustered, [...keywords, ...(data.keywords ?? [])], "fielded") }))
+      : [{ id: undefined, keywords }];
   };
   const warlords = roster.units.filter((u) => u.warlord !== undefined).length;
   // A model that must be the warlord (`warlord: "required"`), fielded, is it unless another such model already is.
@@ -463,10 +467,14 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
       // An automatic enhancement is had, never taken, so the rules for who may take one as a choice do not apply to it.
       const automaticallyHad = enhancement.data.automatic === true;
       // A model of the unit bears it: one whose keywords, the unit's and its own, it allows, in any letter case.
-      const bears = musteredKeywords(picked, unit).some((k) => (automaticallyHad || takesAsChoice(bearer, k)) && matchesBearer(bearer, unit.id, k));
-      // A unit given by its size alone has no wargear read, so what it carries is not checked.
-      const carries = sizeOnly(picked) || bearer.carries(held);
-      if ((!automaticallyHad && unit.data.enhancements === false) || !bears || !carries) add("enhancement-keywords", `${unit.name} cannot take ${enhancement.name}`);
+      const bears = musteredModels(picked, unit).some(({ id, keywords }) => {
+        if ((!automaticallyHad && !takesAsChoice(bearer, keywords)) || !matchesBearer(bearer, unit.id, keywords)) return false;
+        // A unit given by size alone has no declared equipment to check.
+        if (sizeOnly(picked)) return true;
+        if (!bearer.requiredWargearOnBearer) return bearer.carries(held);
+        return id !== undefined && bearer.carries(carried(definitions, picked, id));
+      });
+      if ((!automaticallyHad && unit.data.enhancements === false) || !bears) add("enhancement-keywords", `${unit.name} cannot take ${enhancement.name}`);
       if (!automaticallyHad && bearer.notWarlord && picked.warlord !== undefined) add("enhancement-keywords", `${enhancement.name} cannot be taken by the warlord`);
       const copy = (enhancementCopies.get(enhancement.id) ?? 0) + 1;
       enhancementCopies.set(enhancement.id, copy);
@@ -478,7 +486,8 @@ export function checkRoster(definitions: RosterDefinitions, roster: Roster, opti
 
     for (const e of automatic) {
       const bearer = bearerOf(definitions, e.data);
-      if (musteredKeywords(picked, unit).some((k) => matchesBearer(bearer, unit.id, k))) given.add(e.id);
+      if (musteredModels(picked, unit).some(({ id, keywords }) => matchesBearer(bearer, unit.id, keywords) &&
+        (!bearer.requiredWargearOnBearer || sizeOnly(picked) || (id !== undefined && bearer.carries(carried(definitions, picked, id)))))) given.add(e.id);
     }
 
     if (options.unitPoints) {
@@ -710,14 +719,20 @@ function addedBy(definitions: Pick<RosterDefinitions, "get">, picked: RosterUnit
   return added;
 }
 
-/** How many of each wargear the unit carries: its models' and its own, changed by the options it takes, with bundles expanded. */
-export function carried(definitions: Pick<RosterDefinitions, "get" | "modelsOf" | "optionsOf">, picked: RosterUnit): Map<string, number> {
+/** Wargear counts after options, with bundles expanded. A model ID limits the counts to that type and its options. */
+export function carried(definitions: Pick<RosterDefinitions, "get" | "modelsOf" | "optionsOf">, picked: RosterUnit, modelId?: string): Map<string, number> {
   const held = new Map<string, number>();
   const carry = (id: string, n: number) => carryInto(definitions, held, id, n);
   const counts = modelCounts(definitions, picked);
-  for (const model of definitions.modelsOf(picked.unit)) for (const [id, n] of Object.entries(model.data.wargear)) carry(id, n * (counts.get(model.id) ?? 0));
-  for (const [id, n] of Object.entries(definitions.get("unit", picked.unit)?.data.wargear ?? {})) carry(id, n);
+  for (const model of definitions.modelsOf(picked.unit)) {
+    if (modelId !== undefined && model.id !== modelId) continue;
+    for (const [id, n] of Object.entries(model.data.wargear)) carry(id, n * (counts.get(model.id) ?? 0));
+  }
+  if (modelId === undefined) {
+    for (const [id, n] of Object.entries(definitions.get("unit", picked.unit)?.data.wargear ?? {})) carry(id, n);
+  }
   for (const option of definitions.optionsOf(picked.unit)) {
+    if (modelId !== undefined && option.data.carrier !== modelId) continue;
     for (const [id, n] of Object.entries(picked.options?.[option.id] ?? {})) {
       if (!(n > 0)) continue;
       carry(id, n);

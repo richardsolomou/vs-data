@@ -335,6 +335,9 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
+        "combatMetadata": {
+          "$ref": "#/$defs/combat-metadata"
+        },
         "optionIdentity": {
           "$ref": "#/$defs/option-identity"
         },
@@ -871,6 +874,21 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
+        "combatMetadata": {
+          "$ref": "#/$defs/combat-metadata"
+        },
+        "weaponUpgradeTargets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ref",
+            "type": "object",
+            "properties": {
+              "kind": { "const": "wargear" }
+            }
+          }
+        },
         "optionIdentity": {
           "$ref": "#/$defs/option-identity"
         },
@@ -5033,6 +5051,9 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
+        "combatMetadata": {
+          "$ref": "#/$defs/combat-metadata"
+        },
         "optionIdentity": {
           "$ref": "#/$defs/option-identity"
         },
@@ -5494,36 +5515,58 @@
             ]
           }
         },
-        "alert": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "rule"
-          ],
-          "properties": {
-            "rule": {
-              "$ref": "#/$defs/ref"
-            },
-            "id": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
-            },
-            "record": {
-              "$ref": "#/$defs/ref"
+        "alert": { "$ref": "#/$defs/option-ref" }
+      }
+    },
+    "option-ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule"],
+      "properties": {
+        "rule": { "$ref": "#/$defs/ref" },
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "record": { "$ref": "#/$defs/ref" }
+      },
+      "oneOf": [{ "required": ["id"] }, { "required": ["record"] }]
+    },
+    "combat-metadata": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reading", "choice"],
+        "anyOf": [{ "required": ["optionRef"] }, { "required": ["effects"] }],
+        "properties": {
+          "reading": { "type": "integer", "minimum": 0 },
+          "branch": { "enum": ["shown", "fallback"] },
+          "choice": { "type": "integer", "minimum": 0 },
+          "optionRef": { "$ref": "#/$defs/option-ref" },
+          "effects": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["index"],
+              "anyOf": [{ "required": ["duration"] }, { "required": ["activatesOptions"] }],
+              "properties": {
+                "index": { "type": "integer", "minimum": 0 },
+                "duration": {
+                  "oneOf": [
+                    { "enum": ["end-of-phase", "end-of-turn", "end-of-attacks", "start-of-next-own-command-phase", "start-of-next-own-turn", "end-of-battle", "one-attack"] },
+                    { "$ref": "#/$defs/unresolved" }
+                  ]
+                },
+                "activatesOptions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": { "$ref": "#/$defs/option-ref" }
+                }
+              }
             }
-          },
-          "oneOf": [
-            {
-              "required": [
-                "id"
-              ]
-            },
-            {
-              "required": [
-                "record"
-              ]
-            }
-          ]
+          }
         }
       }
     },
@@ -7491,6 +7534,7 @@
         "target": {
           "enum": [
             "unit",
+            "friendly",
             "selected-enemy",
             "enemy"
           ]
@@ -7583,6 +7627,9 @@
         "armyLimit": {
           "const": true
         },
+        "sharedLimit": {
+          "const": true
+        },
         "perTarget": {
           "enum": [
             "phase",
@@ -7606,6 +7653,7 @@
         }
       },
       "dependentRequired": {
+        "sharedLimit": ["limit"],
         "hitsOnInstead": [
           "hitsOn"
         ],
@@ -7618,10 +7666,7 @@
           "if": {
             "properties": {
               "target": {
-                "enum": [
-                  "selected-enemy",
-                  "enemy"
-                ]
+                "enum": ["selected-enemy", "enemy"]
               }
             }
           },
@@ -7654,33 +7699,34 @@
               ]
             }
           },
-          "else": {
+        "else": {
             "not": {
               "anyOf": [
                 {
                   "required": [
                     "denied"
                   ]
-                },
-                {
-                  "required": [
-                    "withinInches"
-                  ]
-                },
-                {
-                  "required": [
-                    "recipientKeywords"
-                  ]
-                },
-                {
-                  "required": [
-                    "excludedKeywords"
-                  ]
                 }
               ]
             }
           }
         },
+      {
+        "if": { "properties": { "target": { "const": "unit" } } },
+        "then": {
+          "not": {
+            "anyOf": [
+              { "required": ["withinInches"] },
+              { "required": ["recipientKeywords"] },
+              { "required": ["excludedKeywords"] }
+            ]
+          }
+        }
+      },
+      {
+        "if": { "properties": { "target": { "const": "friendly" } } },
+        "then": { "required": ["withinInches"] }
+      },
         {
           "if": {
             "properties": {

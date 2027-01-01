@@ -15,8 +15,8 @@ The contract is [src/rule-summaries/facts.v1.schema.json](../src/rule-summaries/
 | Record | `fields` |
 | --- | --- |
 | `ability` with `ruleType` `enhancement` | `enhancement`, the [effect blocks](#effect-blocks) but `embarking`, `detail` |
-| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `orders`, `resources` and `statuses`, `detail` |
-| any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `partOf`, `detail` |
+| `ability` with `ruleType` `stratagem` or `core-stratagem` | `stratagem`, the effect blocks but `cpGain`, `embarking`, `heals`, `weaponUpgrade`, `weaponUpgradeTargets`, `orders`, `resources` and `statuses`, `detail` |
+| any other `ability`, `core-ability`, `weapon-ability` | the effect blocks but `weaponUpgrade`, `weaponUpgradeTargets`, `partOf`, `detail` |
 | `mission-award` | `award` (required), `detail` |
 | `core-rule` | `coreCp`, `secondaryChoice`, `tacticalSwap`, `tacticalDraw`, `reservesLimit`, `reservesArrival`, `detail` |
 | any other summary kind | `detail` |
@@ -274,7 +274,7 @@ So only a Stratagem returns a `new-unit`, and a Stratagem never has a `revive`.
 
 A `combat` effect's `regainWounds` states only an amount; a reader that resolves heals between attacks reads them from this block, and takes a record's heals from `heals` alone where it has one.
 
-**`coreStratagems`**: what a rule changes about using the Fire Overwatch or Heroic Intervention Stratagem, as a list of entries. Each names the `stratagem` (`fire-overwatch` or `heroic-intervention`) and its `target`: the rule's `unit` as the Stratagem's target, a `selected-enemy` unit the rule selects, or, for Fire Overwatch, every `enemy` unit. An entry holds only the changes its rule makes, and at least one:
+**`coreStratagems`**: what a rule changes about using the Fire Overwatch or Heroic Intervention Stratagem, as a list of entries. Each names the `stratagem` (`fire-overwatch` or `heroic-intervention`) and its `target`: the rule's `unit` as the Stratagem's target, a `friendly` unit, a `selected-enemy` unit the rule selects, or, for Fire Overwatch, every `enemy` unit. A `friendly` entry reaches a unit within `withinInches` of the model giving the rule, including the model's unit when eligible. `recipientKeywords` and `excludedKeywords` narrow these recipients as for a selected enemy. An entry holds only the changes its rule makes, and at least one:
 
 | Field | Meaning |
 | --- | --- |
@@ -282,6 +282,7 @@ A `combat` effect's `regainWounds` states only an amount; a reader that resolves
 | `otherUses` | `ignored` when it can be used even though it was already used on another unit this phase or turn; `uncounted` when, as well, this use does not stop it being used on other units. |
 | `hitsOn` | Fire Overwatch only: the unmodified Hit roll, from 2 to 5, at or above which its attacks score a hit while it is resolved, in place of 6. `hitsOnInstead` gives a better (lower) `hitsOn` and the `conditions` under which it applies instead. |
 | `limit` | How often the rule's change applies: once per `phase`, `turn`, `battle-round` or `battle`. `armyLimit: true` when that limit is shared by every unit with the rule. |
+| `sharedLimit` | When `true`, this use counts against the one allowance shared by the entries this rule marks. The entries name at least two different Stratagems and give the same `limit` and `armyLimit` scope. |
 | `perTarget` | How often the unit can be the Stratagem's target, where the rule limits it, as in the `stratagem` block. |
 | `denied` | Only with `selected-enemy` and `enemy`, which require it. With `enemy`, no enemy unit can use Fire Overwatch to shoot at the rule's unit; the entry takes only `conditions` and `more` beside it, and `lasts: "turn"` when that ends with the turn it began in, not when the rule always holds. A Stratagem's never always holds, so its entry has `lasts`. With `selected-enemy`, the selected unit cannot be the Stratagem's target. `withinInches`, `recipientKeywords` and `excludedKeywords` narrow the units the rule can select, as they do in `battleShock`. A `selected-enemy` entry changes nothing else, but may carry `limit`, `armyLimit`, `conditions`, `optional` and `more`. |
 | `conditions` | The conditions a `combat` choice gives under which the entry applies, such as `leading`. |
@@ -391,6 +392,16 @@ A change to the attacks an enemy unit makes or takes is a `combat` effect, not p
 `all`, `notArmyPick`, `rolled` and `copies` exclude each other. `overrides` lists rules whose `selection` the rule replaces with its own. `restricts` lists the `only` options the `units` matching its selectors can ever have of a `rule`.
 
 Options a rule keeps active for a unit, with no pick, are `combat` effects that `activates` them. A rule that makes every option active for a time keeps its `activates` effect, and also has a `picks` entry with `all` for who has them, for how long and how often.
+
+**`weaponUpgradeTargets`**: references to the wargear whose profiles the accompanying `weaponUpgrade` changes on the bearer. This block requires a typed `weaponUpgrade`; its `add` still gives the changes. Match the targets by wargear ID.
+
+**`combatMetadata`**: information about individual choices and effects in a record's `combat` block. `reading` and `choice` are zero-based indices into `combat.readings` and the reading's `choices`. If `branch` is `shown` or `fallback`, use the choices of that branch. Each choice address occurs at most once.
+
+- `optionRef` names that choice in its rule's `optionIdentity.choices`. It gives the `rule` reference and either a local `id` or an option `record` reference, as `optionIdentity.alert` does.
+- `effects` addresses the choice's effects by zero-based `index`, at most once per effect. Its `activatesOptions` identifies all options the effect activates, using the same reference shape as `optionRef`.
+- An effect's `duration` gives the endpoint of a defensive Stratagem effect. `end-of-phase` and `end-of-turn` refer to the current phase and turn. `end-of-attacks` refers to the triggering attacking unit finishing its attacks. `start-of-next-own-command-phase` and `start-of-next-own-turn` refer to the Stratagem user's next Command phase or turn. `end-of-battle` lasts for the rest of the battle. `one-attack` is limited to the specified attack. `{ "unresolved": "…" }` records a duration the source or the current vocabulary leaves open.
+
+Readers can apply this block alongside `combat`. Older readers can still calculate the original combat choices and effects from their existing blocks.
 
 **`optionIdentity`**: optional identities for an ability, Enhancement or Stratagem's option facts. The fields below are independent. The existing `options` and `combat` blocks keep their labels and shapes so readers can keep reading them without this block.
 

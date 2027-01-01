@@ -64,7 +64,7 @@ A unit's `coreAbilities` list the core abilities its datasheet gives it, as `{ "
 | `scouts` | `inches`. |
 | `lone-operative` | `inches` where the datasheet prints a distance, as Lone Operative 15"; without it, the core rule's own distance. |
 | `deadly-demise` | `mortalWounds`, a positive integer or dice, as `D3` or `2D6+6`. |
-| `damaged` | `wounds`, the remaining wounds at or below which a model is damaged: `5` means Damaged 5. |
+| `damaged` | `wounds`, the remaining wounds at or below which a model is damaged: `5` means Damaged 5. Optional `record` names the datasheet's own `ability` for the bracket, or `core-ability:damaged` where it uses the shared rule with the slot's wound count. |
 | `deep-strike`, `fights-first`, `hover`, `infiltrators`, `leader`, `stealth`, `super-heavy-walker`, `support` | None. |
 
 An empty list means the datasheet gives the unit no core ability, and a unit without `coreAbilities` has none recorded. A Firing Deck is its [transport profile](datasheet-profiles.md#transport-capacity)'s `firingDeck`. A datasheet's own Damaged rule, such as "DAMAGED: 1-9 WOUNDS REMAINING", is its `unit-ability` [rule summary](rule-summaries.md), not `damaged`. `leader` and `support` record only that the datasheet prints the ability; its attachment profile decides which units it joins. A core ability another rule grants, such as a Detachment rule or an Enhancement, is in that rule's [rule facts](rule-facts.md). `checkRoster` does not read `coreAbilities`.
@@ -104,6 +104,7 @@ An enhancement's `eligibility` admits a unit with a fielded model whose keywords
 | `nonCharacters` | `true`: the model need not hold CHARACTER. Otherwise it must. |
 | `epicHeroes` | `true`: the model may hold EPIC HERO. Otherwise it may not. |
 | `requiredWargear` | The unit carries at least one of these wargear IDs, counting its models' and its own wargear as the options it takes change them, and the contents of bundles. |
+| `requiredWargearOnBearer` | When `true`, one fielded model must meet the eligibility requirements and carry one of the `requiredWargear` IDs. Count the model's equipment and the options that name its model ID as their carrier. |
 | `notWarlord` | `true`: the unit does not hold the warlord. |
 
 A unit with `enhancements: false` is never admitted, except to an `automatic` enhancement, which no unit takes. These are the Enhancement's [rule facts](rule-facts.md) eligibility with catalogue IDs: an entry's `factionKeywords` are among its `keywords`, and `requiredWargear` lists every wargear ID of the one item the facts name. Version 1 states eligibility as `keywords.all`, every one of which the model holds, and `keywords.none`, none of which it holds, with no CHARACTER or EPIC HERO rule beside them; `validateDefinitions` reads them as that `eligibility`, so they too match in any letter case.
