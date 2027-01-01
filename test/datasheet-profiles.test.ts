@@ -382,6 +382,31 @@ test("typed weapon keywords cover every occurrence and retain its recorded weapo
   ]);
 });
 
+test("typed weapon mechanics agree with the amounts and targets in the printing", () => {
+  const rifle = `${WARDENS}.ember-rifle`;
+  const rapid = { mechanic: "rapid-fire", rule: "rapid-fire", amount: 4 };
+  const wounds = { mechanic: "devastating-wounds", rule: "devastating-wounds-infantry", target: { anyOf: ["INFANTRY"] } };
+  const found = (mechanics: unknown[]) => errors((id, recs) => {
+    const rules = [
+      { kind: "weapon-ability", id: rapid.rule, name: "Rapid Fire" },
+      { kind: "weapon-ability", id: wounds.rule, name: "Devastating Wounds: INFANTRY" },
+    ];
+    id.entries.push(...rules);
+    entry(id, "weapon-profile", rifle).references!.push(...rules.map(({ kind, id }) => ({ kind, id })));
+    const data = record(recs, "weapon-profile", rifle).data;
+    data.keywords = ["RAPID FIRE 4", "DEVASTATING WOUNDS: INFANTRY"];
+    data.mechanics = mechanics;
+  });
+  assert.deepEqual(found([rapid, wounds]), []);
+  assert.equal(found([wounds, rapid]).length, 4);
+  assert.deepEqual(found([{ ...rapid, amount: 1 }, wounds]), [
+    `weapon-profile:${rifle} mechanics/0 does not describe the printed keyword RAPID FIRE 4`,
+  ]);
+  assert.deepEqual(found([rapid, { mechanic: wounds.mechanic, rule: wounds.rule }]), [
+    `weapon-profile:${rifle} mechanics/1 does not describe the printed keyword DEVASTATING WOUNDS: INFANTRY`,
+  ]);
+});
+
 test("a transport's Firing Deck is a positive number of models", () => {
   const id = identity("1.1");
   const recs = profileRecords("1.1");

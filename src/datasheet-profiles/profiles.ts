@@ -470,7 +470,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
     if (kind === "weapon-profile") {
       const weapon = data as WeaponProfileData;
       errors.push(...keywordRuleErrors(at, weapon, entries, sharedNames));
-      errors.push(...weaponMechanicErrors(at, weapon));
+      errors.push(...weaponMechanicErrors(at, weapon, entries));
       const { unit, baseProfile, withAbilities } = weapon;
       if (baseProfile && withAbilities) {
         const base = byKey.get(key("weapon-profile", baseProfile))?.data as WeaponProfileData | undefined;
@@ -511,17 +511,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       }
       const gear = capacity?.whenEquipped?.map(({ wargear, model }) => wargear ?? `model:${model}`) ?? [];
       if (new Set(gear).size !== gear.length) errors.push(`${at} has multiple capacities for the same wargear or model`);
-      if (capacity) {
-        const pools = [...capacity.loads.flat(), ...(capacity.whenEquipped ?? []).map(({ pool }) => pool)];
-        const caps = pools.flatMap(({ upTo, byWounds }) => [...(upTo ?? []), ...(byWounds ?? [])]);
-        const selectors = [...pools, ...caps, ...(capacity.excluded ?? []), ...(capacity.space ?? [])];
-        if (selectors.some(({ selectors, selectorTerms }) => selectorTerms && selectorTerms.length !== selectors?.length)) {
-          errors.push(`${at} needs one keyword set per typed capacity selector`);
-        }
-        if (capacity.excluded?.some(({ except, exceptTerms }) => exceptTerms && exceptTerms.length !== except?.length)) {
-          errors.push(`${at} needs one keyword set per typed capacity exception`);
-        }
-      }
+      if (capacity) errors.push(...transportTermsErrors(at, capacity));
     }
     const targets = [...(data.leads ?? []), ...(data.supports ?? []), ...((data as AttachmentData).conditional ?? []).flatMap((c) => c.units ?? [])];
     const led = new Set([...(data.leads ?? []), ...((data as AttachmentData).conditional ?? []).filter((c) => c.role === "leads").flatMap((c) => c.units ?? [])]);
@@ -640,17 +630,65 @@ export function keywordRuleErrors(at: string, data: Pick<WeaponProfileData, "key
   return errors;
 }
 
-/** Once typed, every keyword occurrence has one mechanic or an explicit unresolved value. */
-export function weaponMechanicErrors(at: string, data: Pick<WeaponProfileData, "keywords" | "keywordRules" | "mechanics">): string[] {
+/** Both datasheets and Combat Patrol sheets pair typed transport terms with their printed occurrences. */
+export function transportTermsErrors(at: string, capacity: NonNullable<TransportProfileData["capacity"]>): string[] {
+  const pools = [...capacity.loads.flat(), ...(capacity.whenEquipped ?? []).map(({ pool }) => pool)];
+  const caps = pools.flatMap(({ upTo, byWounds }) => [...(upTo ?? []), ...(byWounds ?? [])]);
+  const selectors = [...pools, ...caps, ...(capacity.excluded ?? []), ...(capacity.space ?? [])];
+  const errors: string[] = [];
+  if (selectors.some(({ selectors, selectorTerms }) => selectorTerms && selectorTerms.length !== selectors?.length)) {
+    errors.push(`${at} needs one keyword set per typed capacity selector`);
+  }
+  if (capacity.excluded?.some(({ except, exceptTerms }) => exceptTerms && exceptTerms.length !== except?.length)) {
+    errors.push(`${at} needs one keyword set per typed capacity exception`);
+  }
+  return errors;
+}
+
+const keywordSpelling = (label: string) => label.toUpperCase().replace(/[\s-]+/g, " ").replace(/\s*([:/+])\s*/g, "$1").trim();
+
+/** Recreate the expected printing for validation. A consumer reads the typed values directly. */
+function mechanicPrinting({ mechanic, rule, amount, threshold, target }: Exclude<WeaponMechanic, { unresolved: true }>): string {
+  const targetText = target ? ("anyOf" in target ? target.anyOf.join("/") : `non-${target.noneOf.join("/")}`) : "";
+  if (mechanic === "anti") return `ANTI-${targetText} ${threshold}+`;
+  const name = mechanic === "close-quarters" && rule === "pistol" ? "pistol" : mechanic;
+  const value = typeof amount === "object"
+    ? `${amount.dice === 1 ? "" : amount.dice}D${amount.sides}${amount.bonus === undefined ? "" : "+" + amount.bonus}`
+    : amount;
+  return `${name}${value === undefined ? "" : " " + value}${target ? ": " + targetText : ""}`;
+}
+
+/** Once typed, each occurrence agrees with its printing and recorded rule, or has an explicit unresolved value. */
+function weaponMechanicErrors(
+  at: string,
+  data: Pick<WeaponProfileData, "keywords" | "keywordRules" | "mechanics">,
+  entries: Map<string, Entry>,
+): string[] {
   const { keywords = [], keywordRules, mechanics } = data;
   if (!mechanics) return [];
   if (mechanics.length !== keywords.length) return [`${at} needs one mechanic per keyword occurrence`];
-  return mechanics.flatMap((mechanic, index) => {
-    const required = keywordRules?.[keywords[index]!];
-    return required !== undefined && (!("rule" in mechanic) || mechanic.rule !== required)
-      ? [`${at} mechanics/${index} must use its recorded weapon-ability:${required}`]
-      : [];
-  });
+  const errors: string[] = [];
+  for (const [index, mechanic] of mechanics.entries()) {
+    const keyword = keywords[index]!;
+    const required = keywordRules?.[keyword];
+    const where = `${at} mechanics/${index}`;
+    if (required !== undefined && (!("rule" in mechanic) || mechanic.rule !== required)) {
+      errors.push(`${where} must use its recorded weapon-ability:${required}`);
+      continue;
+    }
+    if (!("rule" in mechanic)) continue;
+    const spelling = keywordSpelling(keyword);
+    const rule = entries.get(key("weapon-ability", mechanic.rule));
+    const ruleName = rule && keywordSpelling(rule.name);
+    if (ruleName && spelling !== ruleName && !spelling.startsWith(`${ruleName} `)) {
+      errors.push(`${where} links keyword ${keyword} to weapon-ability:${mechanic.rule}, which has another name`);
+    }
+    const plainBlast = mechanic.mechanic === "blast" && mechanic.amount === 1 && !mechanic.target && spelling === "BLAST";
+    if (!plainBlast && spelling !== keywordSpelling(mechanicPrinting(mechanic))) {
+      errors.push(`${where} does not describe the printed keyword ${keyword}`);
+    }
+  }
+  return errors;
 }
 
 /**
