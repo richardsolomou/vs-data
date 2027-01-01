@@ -28,6 +28,36 @@ test("a piece of wargear has the rules its record names and each ability tied to
   assert.deepEqual(definitions.wargear?.[`${WARDENS}.rifle`]?.data.rules, [`${CHAMPION}.relic`, `${WARDENS}.volley`]);
 });
 
+test("the weapon an enhancement improves does not give the enhancement to its holder", () => {
+  const id = "ember.vow.sigil";
+  const rifle = { kind: "wargear", id: `${WARDENS}.rifle` };
+  const withTarget = (target: typeof rifle, asIdentityReference = false) => openRelease((path) => {
+    const value = JSON.parse(files.get(path)!);
+    if (path === `records/rules-reference/ability/${id}.json`) {
+      value.data.facts.fields.weaponUpgrade = { weapon: "Ember rifle", add: { damage: 1 } };
+      value.data.facts.fields.weaponUpgradeTargets = [target];
+    }
+    if (path === release.manifest.identity.path) {
+      value.entries.push({ kind: "weapon-profile", id: `${WARDENS}.rifle-profile`, name: "Ember rifle" });
+      if (asIdentityReference) value.entries.find((entry: { kind: string; id: string }) => entry.kind === "ability" && entry.id === id).references.push(target);
+    }
+    return value;
+  });
+  const targeted = withTarget(rifle);
+  const checked = validateSummaries(targeted.identity, targeted.records(["rules-reference"]));
+  if (!checked.ok) assert.fail(checked.errors.join("\n"));
+  assert.deepEqual(joinConstruction(targeted).definitions.wargear, definitions.wargear);
+
+  const mistakenGrant = withTarget(rifle, true);
+  assert.ok(joinConstruction(mistakenGrant).definitions.wargear?.[rifle.id]?.data.rules?.includes(id));
+  const grantErrors = validateSummaries(mistakenGrant.identity, mistakenGrant.records(["rules-reference"]));
+  assert.ok(!grantErrors.ok && grantErrors.errors.some((error) => error.includes("would grant the upgrade")));
+
+  const missingTarget = withTarget({ kind: "wargear", id: "ember.missing-rifle" });
+  const missingErrors = validateSummaries(missingTarget.identity, missingTarget.records(["rules-reference"]));
+  assert.ok(!missingErrors.ok && missingErrors.errors.some((error) => error.includes("not current in the identity release")));
+});
+
 test("a unit has the unit abilities and army rules that reference it, and no provisional, absent or retired one", () => {
   const { abilities, armyRules } = definitions.unit![WARDENS]!.data;
   assert.deepEqual({ abilities, armyRules }, { abilities: [BRAZIER, `${WARDENS}.vigil`, `${WARDENS}.volley`], armyRules: ["ember.oath"] });

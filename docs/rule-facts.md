@@ -393,7 +393,7 @@ A change to the attacks an enemy unit makes or takes is a `combat` effect, not p
 
 Options a rule keeps active for a unit, with no pick, are `combat` effects that `activates` them. A rule that makes every option active for a time keeps its `activates` effect, and also has a `picks` entry with `all` for who has them, for how long and how often.
 
-**`weaponUpgradeTargets`**: references to the wargear whose profiles the accompanying `weaponUpgrade` changes on the bearer. This block requires a typed `weaponUpgrade`; its `add` still gives the changes. Match the targets by wargear ID.
+**`weaponUpgradeTargets`**: references to the current wargear whose profiles the accompanying `weaponUpgrade` changes on the bearer. This block requires a typed `weaponUpgrade`; its `add` still gives the changes. Match the targets by wargear ID. Keep these links in the fact block. Package readers use an ability's identity references to wargear to tell which equipment grants the ability, so an upgrade's targets must stay out of those references.
 
 **`combatMetadata`**: information about individual choices and effects in a record's `combat` block. `reading` and `choice` are zero-based indices into `combat.readings` and the reading's `choices`. If `branch` is `shown` or `fallback`, use the choices of that branch. Each choice address occurs at most once.
 
