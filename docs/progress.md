@@ -1696,6 +1696,7 @@ The share done in the rules version current at each update. A number in brackets
 | Date | Rules version | Unit rosters | Model and weapon profiles | Abilities with typed effects | Stratagems with effects | Detachment rules | Enhancements | Attachments | Transports | Missions and twists with structured data |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027-01-01 | MFM 1.7 | 99.9% | 99.7% | 95.1% (261) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
+| 2027-01-01 | MFM 1.7 | 99.9% | 99.7% | 95.1% (261) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
 | 2026-12-31 | MFM 1.7 | 99.9% | 99.7% | 95.1% (261) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
 | 2026-12-31 | MFM 1.7 | 99.9% | 99.7% | 95.1% (263) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
 | 2026-12-31 | MFM 1.7 | 99.9% | 99.7% | 94.9% (278) | 84% (68) | 92.7% (27) | 89.4% (45) | 99.5% | 92.4% | 99.6% |
