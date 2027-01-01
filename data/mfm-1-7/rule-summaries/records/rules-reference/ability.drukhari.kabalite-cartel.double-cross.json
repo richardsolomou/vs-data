@@ -51,28 +51,39 @@
             "after": "enemy-selected-targets"
           },
           "target": {
-            "count": 1,
-            "side": "friendly",
-            "entity": "unit",
-            "anyOf": [
+            "allOf": [
               {
-                "keywords": [
-                  "KABAL"
-                ]
+                "anyOf": [
+                  {
+                    "keywords": [
+                      "KABAL"
+                    ]
+                  },
+                  {
+                    "keywords": [
+                      "BLADES FOR HIRE"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  "targeted-by-the-attacking-unit"
+                ],
+                "count": 1,
+                "entity": "unit",
+                "side": "friendly"
               },
               {
+                "count": 1,
+                "entity": "unit",
                 "keywords": [
-                  "BLADES FOR HIRE"
+                  "DRUKHARI"
+                ],
+                "side": "friendly",
+                "excludedKeywords": [
+                  "VEHICLE"
                 ]
               }
-            ],
-            "excludedKeywords": [
-              "VEHICLE"
-            ],
-            "conditions": [
-              "targeted-by-the-attacking-unit"
-            ],
-            "more": true
+            ]
           }
         },
         "reminder": {
@@ -84,11 +95,6 @@
             }
           ]
         },
-        "stratagemTargetRemainders": [
-          {
-            "scope": "can-affect-effects"
-          }
-        ],
         "references": [
           {
             "kind": "core-rule",
