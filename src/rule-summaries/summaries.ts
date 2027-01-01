@@ -136,9 +136,13 @@ type CombatMetadata = {
   optionRef?: OptionRef;
   effects?: { index: number; lasts?: unknown; activatesOptions?: OptionRef[] }[];
 };
+type CombatEffectAddress = Pick<CombatMetadata, "reading" | "branch" | "choice"> & { index: number };
+type CombatAttackerScope = (CombatEffectAddress | { extraAttack: number }) & { attackerScope: unknown };
+const attackerChoiceConditions = new Set(["enemy-status", "attacker-within", "target-closest", "selected-visible-attacker"]);
+const choosesByAttacker = (conditions: readonly { kind: string }[]) => conditions.some(({ kind }) => attackerChoiceConditions.has(kind));
 type CombatDurationDefaults = {
   rule: Ref;
-  effects: (Pick<CombatMetadata, "reading" | "branch" | "choice"> & { index: number })[];
+  effects: CombatEffectAddress[];
 };
 const optionKey = (option: OptionKey) => option.record ? key(option.record) : option.id;
 const savedOptionKey = (label: string) => label.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
@@ -804,6 +808,36 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
     if (metadata) {
       const ruleType = (byKey.get(at)?.data as AbilityData | undefined)?.ruleType;
       errors.push(...metadataErrors(metadata, combat, at, identitiesOf, new Set(picked.filter((pick) => pick.source === at).map((pick) => pick.ref)), ruleType !== undefined && STRATAGEMS.has(ruleType)));
+    }
+    const attackerScopes = fieldsOf(at)?.combatAttackerScopes as CombatAttackerScope[] | undefined;
+    if (attackerScopes) {
+      const slots = new Set<string>();
+      const extraAttacks = fieldsOf(at)?.extraAttacks;
+      for (const [i, address] of attackerScopes.entries()) {
+        const where = `${at} facts/combatAttackerScopes/${i}`;
+        const slot = "extraAttack" in address
+          ? `extraAttacks/${address.extraAttack}`
+          : `${address.reading}/${address.branch ?? "choices"}/${address.choice}/${address.index}`;
+        if (slots.has(slot)) errors.push(`${where} repeats effect ${slot}`);
+        slots.add(slot);
+        let defensive = false;
+        let choosesForAttacker = false;
+        if ("extraAttack" in address) {
+          const extra = Array.isArray(extraAttacks) ? extraAttacks[address.extraAttack] : undefined;
+          defensive = extra?.kind === "after-destroyed" && extra.attack === "fight";
+          choosesForAttacker = choosesByAttacker(extra?.rollInstead?.conditions ?? []);
+        } else {
+          const { reading, branch, choice, index } = address;
+          const row = combat?.readings[reading];
+          const choices = (branch ? row?.[branch] : row)?.choices;
+          defensive = choices?.[choice]?.effects[index]?.role === "defender";
+          choosesForAttacker = choices?.some(({ conditions }) => choosesByAttacker(conditions)) ?? false;
+        }
+        if (!defensive) errors.push(`${where} must name a defensive combat effect`);
+        if (address.attackerScope === "all-attackers" && choosesForAttacker) {
+          errors.push(`${where} cannot cover all attackers when the reading chooses by attacker`);
+        }
+      }
     }
     const defaults = fieldsOf(at)?.combatDurationDefaults as CombatDurationDefaults | undefined;
     if (defaults) {

@@ -2234,6 +2234,46 @@ test("a duration default links only effects with unresolved card durations to a 
   assert.deepEqual(check(true, unresolved, 1), wrongEffect);
 });
 
+test("attacker scope addresses one defensive Stratagem effect independently of duration", () => {
+  const where = `ability:${VOLLEY} facts/combatAttackerScopes`;
+  const slot = { reading: 0, choice: 0, index: 0, attackerScope: "triggering-enemy" };
+  const check = (entries: unknown[], role: "defender" | "attacker" = "defender", alternate = false) => errors((_, recs) => {
+    const combat = structuredClone(EFFECTS.fields.combat);
+    for (const reading of combat.readings) reading.roles = [role] as typeof reading.roles;
+    const choices = combat.readings[0].choices!;
+    choices[0].effects[0] = { role, attacks: ["melee"], rolls: { hitModifier: -1 } } as never;
+    if (alternate) choices.push({ ...choices[0], conditions: [{ kind: "enemy-status", status: "BATTLE-SHOCKED" }] } as never);
+    data(recs, "ability", VOLLEY).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: { combat, combatAttackerScopes: entries },
+    };
+  });
+  assert.deepEqual(check([slot]), []);
+  assert.deepEqual(check([{ ...slot, attackerScope: { unresolved: "The effect's scope is unclear." } }]), []);
+  assert.deepEqual(check([{ ...slot, index: 1 }]), [`${where}/0 must name a defensive combat effect`]);
+  assert.deepEqual(check([slot], "attacker"), [`${where}/0 must name a defensive combat effect`]);
+  assert.deepEqual(check([{ ...slot, attackerScope: "all-attackers" }], "defender", true), [
+    `${where}/0 cannot cover all attackers when the reading chooses by attacker`,
+  ]);
+  assert.deepEqual(check([slot, { ...slot, attackerScope: "all-attackers" }]), [`${where}/1 repeats effect 0/choices/0/0`]);
+});
+
+test("attacker scope can address a Stratagem that lets a destroyed model fight", () => {
+  const where = `ability:${VOLLEY} facts/combatAttackerScopes`;
+  const check = (extraAttack: number, attack = "fight") => errors((_, recs) => {
+    data(recs, "ability", VOLLEY).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: {
+        extraAttacks: [{ kind: "after-destroyed", attack, to: "unit", when: "after-attacker", lasts: "phase" }],
+        combatAttackerScopes: [{ extraAttack, attackerScope: "all-attackers" }],
+      },
+    };
+  });
+  assert.deepEqual(check(0), []);
+  assert.deepEqual(check(1), [`${where}/0 must name a defensive combat effect`]);
+  assert.deepEqual(check(0, "shoot"), [`${where}/0 must name a defensive combat effect`]);
+});
+
 test("only a defender's effect names the attacking models' keywords", () => {
   assert.ok(withEffect({ attackerKeywords: ["DAEMON"] }).includes(`ability:${OATH.id} facts/combat/readings/0/choices/0/effects/0 must NOT be valid`));
 });
