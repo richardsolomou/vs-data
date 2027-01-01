@@ -64,10 +64,12 @@ A unit's `coreAbilities` list the core abilities its datasheet gives it, as `{ "
 | `scouts` | `inches`. |
 | `lone-operative` | `inches` where the datasheet prints a distance, as Lone Operative 15"; without it, the core rule's own distance. |
 | `deadly-demise` | `mortalWounds`, a positive integer or dice, as `D3` or `2D6+6`. |
-| `damaged` | `wounds`, the remaining wounds at or below which a model is damaged: `5` means Damaged 5. |
+| `damaged` | `wounds`, the remaining wounds at or below which a model is damaged: `5` means Damaged 5. Optional `record` names the datasheet's own `ability` for the bracket, or `core-ability:damaged` where it uses the shared rule with the slot's wound count. |
 | `deep-strike`, `fights-first`, `hover`, `infiltrators`, `leader`, `stealth`, `super-heavy-walker`, `support` | None. |
 
-An empty list means the datasheet gives the unit no core ability, and a unit without `coreAbilities` has none recorded. A Firing Deck is its [transport profile](datasheet-profiles.md#transport-capacity)'s `firingDeck`. A datasheet's own Damaged rule, such as "DAMAGED: 1-9 WOUNDS REMAINING", is its `unit-ability` [rule summary](rule-summaries.md), not `damaged`. `leader` and `support` record only that the datasheet prints the ability; its attachment profile decides which units it joins. A core ability another rule grants, such as a Detachment rule or an Enhancement, is in that rule's [rule facts](rule-facts.md). `checkRoster` does not read `coreAbilities`.
+An empty list means the datasheet gives the unit no core ability, and a unit without `coreAbilities` has none recorded. A Firing Deck is its [transport profile](datasheet-profiles.md#transport-capacity)'s `firingDeck`. A Damaged slot gives the wound limit. Where it links the datasheet's own bracket, its `unit-ability` [rule summary](rule-summaries.md) gives the effects. Combat Patrols name their abilities through their own rules list. `leader` and `support` record that the datasheet prints the ability; its attachment profile decides which units it joins. A core ability another rule grants, such as a Detachment rule or an Enhancement, is in that rule's [rule facts](rule-facts.md). `checkRoster` does not read `coreAbilities`.
+
+Use the schema the archive ships to validate `coreAbilities[].record` and `eligibility.requiredWargearOnBearer`. Both fields are optional, but earlier version 2 validators reject records that carry them.
 
 ## Conditions
 
@@ -104,6 +106,7 @@ An enhancement's `eligibility` admits a unit with a fielded model whose keywords
 | `nonCharacters` | `true`: the model need not hold CHARACTER. Otherwise it must. |
 | `epicHeroes` | `true`: the model may hold EPIC HERO. Otherwise it may not. |
 | `requiredWargear` | The unit carries at least one of these wargear IDs, counting its models' and its own wargear as the options it takes change them, and the contents of bundles. |
+| `requiredWargearOnBearer` | When `true`, one fielded model must meet the eligibility requirements and carry one of the `requiredWargear` IDs. Count the model's equipment and the options that name its model ID as their carrier. |
 | `notWarlord` | `true`: the unit does not hold the warlord. |
 
 A unit with `enhancements: false` is never admitted, except to an `automatic` enhancement, which no unit takes. These are the Enhancement's [rule facts](rule-facts.md) eligibility with catalogue IDs: an entry's `factionKeywords` are among its `keywords`, and `requiredWargear` lists every wargear ID of the one item the facts name. Version 1 states eligibility as `keywords.all`, every one of which the model holds, and `keywords.none`, none of which it holds, with no CHARACTER or EPIC HERO rule beside them; `validateDefinitions` reads them as that `eligibility`, so they too match in any letter case.
@@ -127,6 +130,7 @@ A unit's `allegiances` entries offer it a choice of one of `choices`, which are 
 - A model's `keywords` are none of its unit's own `keywords`.
 - A unit's `factionKeywords` are all among its `keywords`.
 - A unit's `coreAbilities` name only its own models, and give no model one core ability twice.
+- A Damaged slot's `record` names a current ability the unit prints or the shared Damaged rule. The unit's identity entry references it.
 - A model's `min` is no more than its `max`, an option's `choose.min` no more than its `choose.max`, and an option group's `min` no more than its `max`.
 - An option's carrier belongs to its unit. It replaces no more of an item than one of its carriers carries, or for an option without one, than a model or the unit itself carries, and does not offer what it replaces.
 - An option caps only wargear it offers. Each of its requirements on another option names an option of the same unit and choices that option offers, and an option with such a requirement has no minimum. Each faction its army requirements name can hold the unit: the unit's own faction, a faction whose parent that is, or one whose ally entries offer the unit.

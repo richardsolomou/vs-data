@@ -111,7 +111,7 @@ function factsShape(kind: SummaryKind, data: SummaryData): string {
   return "plain";
 }
 
-type Choices = { choices: { conditions: { kind: string }[]; effects: (Record<string, unknown> & { coverFrom?: Ref })[]; option?: string }[]; default: number };
+type Choices = { choices: { conditions: { kind: string }[]; effects: (Record<string, unknown> & { coverFrom?: Ref; activates?: string[] })[]; option?: string }[]; default: number };
 type CombatFacts = {
   readings: (Partial<Choices> & { shown?: Choices | null; fallback?: Choices; picks?: { max: number } })[];
   optionSummaries?: Record<string, string>;
@@ -122,14 +122,83 @@ type CombatFacts = {
 /** A selection's parts, each with its name and the options it offers. */
 type Parts = { name: string; options: string[] }[];
 type OptionKey = { id: string; record?: never } | { record: Ref; id?: never };
+type OptionRef = OptionKey & { rule: Ref };
 type LabelledOption = OptionKey & { label: string };
 type OptionIdentity = {
   choices?: (LabelledOption & { aliases?: string[] })[];
   links?: { rule: Ref; category?: string; options?: LabelledOption[]; activates?: LabelledOption[] }[];
-  alert?: OptionKey & { rule: Ref };
+  alert?: OptionRef;
+};
+type CombatMetadata = {
+  reading: number;
+  branch?: "shown" | "fallback";
+  choice: number;
+  optionRef?: OptionRef;
+  effects?: { index: number; lasts?: unknown; activatesOptions?: OptionRef[] }[];
 };
 const optionKey = (option: OptionKey) => option.record ? key(option.record) : option.id;
 const savedOptionKey = (label: string) => label.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
+
+/** Metadata addresses one concrete choice so distinct readings of an option can have different durations. */
+function metadataErrors(
+  metadata: CombatMetadata[],
+  combat: CombatFacts | undefined,
+  source: string,
+  menuOf: (ref: string) => OptionIdentity | undefined,
+  pickedMenus: Set<string>,
+  stratagem: boolean,
+): string[] {
+  const errors: string[] = [];
+  const slots = new Set<string>();
+  const menuChoice = (option: OptionRef) => menuOf(key(option.rule))?.choices?.find((choice) => optionKey(choice) === optionKey(option));
+  const choiceLabels = (choice: LabelledOption & { aliases?: string[] }) => [choice.label, ...(choice.aliases ?? [])].map(savedOptionKey);
+  const links = menuOf(source)?.links ?? [];
+  for (const [i, row] of metadata.entries()) {
+    const path = `${source} facts/combatMetadata/${i}`;
+    const slot = `${row.reading}/${row.branch ?? "choices"}/${row.choice}`;
+    if (slots.has(slot)) errors.push(`${path} repeats choice ${slot}`);
+    slots.add(slot);
+    const reading = combat?.readings[row.reading];
+    const choice = (row.branch ? reading?.[row.branch] : reading)?.choices?.[row.choice];
+    if (!choice) {
+      errors.push(`${path} names a combat choice that does not exist`);
+      continue;
+    }
+    if (row.optionRef) {
+      const rule = key(row.optionRef.rule);
+      const option = menuChoice(row.optionRef);
+      if ((rule !== source && !pickedMenus.has(rule)) || !option || !choice.option || !choiceLabels(option).includes(savedOptionKey(choice.option))) {
+        errors.push(`${path}/optionRef does not identify this combat option`);
+      }
+    }
+    const effectIndexes = new Set<number>();
+    for (const [j, entry] of (row.effects ?? []).entries()) {
+      const where = `${path}/effects/${j}`;
+      if (effectIndexes.has(entry.index)) errors.push(`${where} repeats effect ${entry.index}`);
+      effectIndexes.add(entry.index);
+      const effect = choice.effects[entry.index];
+      if (!effect) {
+        errors.push(`${where} names a combat effect that does not exist`);
+        continue;
+      }
+      if (entry.lasts !== undefined && (!stratagem || effect.role !== "defender")) errors.push(`${where}/lasts needs a defensive Stratagem effect`);
+      if (!entry.activatesOptions) continue;
+      const matched = new Set<string>();
+      for (const activation of entry.activatesOptions) {
+        const rule = key(activation.rule);
+        const option = menuChoice(activation);
+        const linked = links.filter((link) => key(link.rule) === rule).flatMap((link) => link.activates ?? []);
+        const labels = linked.length ? linked.filter((item) => optionKey(item) === optionKey(activation)).map(({ label }) => savedOptionKey(label))
+          : option && (rule === source || pickedMenus.has(rule)) ? choiceLabels(option) : [];
+        const matches = (effect.activates ?? []).filter((label) => labels.includes(savedOptionKey(label)));
+        if (!option || matches.length !== 1 || matched.has(matches[0]!)) errors.push(`${where}/activatesOptions does not match an activation of this combat effect`);
+        else matched.add(matches[0]!);
+      }
+      if (matched.size !== (effect.activates?.length ?? 0)) errors.push(`${where}/activatesOptions leaves an activation without an identity`);
+    }
+  }
+  return errors;
+}
 
 /** The members of `options` that name another rule, as far as the checks the schema can't express read them. */
 type OptionsFacts = {
@@ -476,12 +545,28 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         }
         const rounds = (facts.fields.award as { rounds?: number[] } | undefined)?.rounds ?? [];
         if (rounds.some((r, i) => i > 0 && r <= rounds[i - 1])) errors.push(`${at} facts/award/rounds are not in ascending order`);
+        const weapons = facts.fields.weaponUpgradeTargets as Ref[] | undefined;
+        if (weapons) {
+          const where = `${at} facts/weaponUpgradeTargets`;
+          if (!(facts.fields.weaponUpgrade as { weapon?: string } | undefined)?.weapon) errors.push(`${where} needs a typed weapon upgrade`);
+          linked(where, weapons);
+          for (const weapon of weapons) if (entries.get(key(weapon))?.absent) errors.push(`${where} names ${key(weapon)}, which is absent`);
+        }
+        for (const row of facts.fields.combatMetadata as CombatMetadata[] | undefined ?? []) {
+          const refs = [row.optionRef, ...(row.effects ?? []).flatMap((effect) => effect.activatesOptions ?? [])];
+          for (const option of refs) if (option) linked(`${at} facts/combatMetadata`, option.record ? [option.rule, option.record] : [option.rule]);
+        }
         // A threshold a condition makes better is a lower roll.
-        const core = facts.fields.coreStratagems as { hitsOn?: number; hitsOnInstead?: { hitsOn: number } }[] | { unresolved: string } | undefined;
-        if (Array.isArray(core))
+        const core = facts.fields.coreStratagems as { hitsOn?: number; hitsOnInstead?: { hitsOn: number }; sharedLimit?: true; limit?: string; armyLimit?: true; stratagem: string }[] | { unresolved: string } | undefined;
+        if (Array.isArray(core)) {
           core.forEach((e, i) => {
             if (e.hitsOn !== undefined && e.hitsOnInstead && e.hitsOnInstead.hitsOn >= e.hitsOn) errors.push(`${at} facts/coreStratagems/${i}/hitsOnInstead is no better than hitsOn`);
           });
+          const shared = core.filter((e) => e.sharedLimit);
+          if (shared.length && (new Set(shared.map((e) => e.stratagem)).size < 2 || shared.some((e) => e.limit !== shared[0]!.limit || e.armyLimit !== shared[0]!.armyLimit))) {
+            errors.push(`${at} facts/coreStratagems sharedLimit needs two Stratagems with the same limit and scope`);
+          }
+        }
         const combat = facts.fields.combat as CombatFacts | { unresolved: string } | null | undefined;
         if (combat && !("unresolved" in combat)) {
           const sourceErrors = combatErrors(combat, (where, ref) => linked(`${at} facts/combat/${where}`, [ref]));
@@ -705,10 +790,15 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
   const identitiesOf = (ref: string) => fieldsOf(ref)?.optionIdentity as OptionIdentity | undefined;
   const optionsAt = (ref: string) => fieldsOf(ref)?.options as OptionsFacts | undefined;
   for (const at of checkedFacts) {
+    const combat = combatOf(at);
+    const metadata = fieldsOf(at)?.combatMetadata as CombatMetadata[] | undefined;
+    if (metadata) {
+      const ruleType = (byKey.get(at)?.data as AbilityData | undefined)?.ruleType;
+      errors.push(...metadataErrors(metadata, combat, at, identitiesOf, new Set(picked.filter((pick) => pick.source === at).map((pick) => pick.ref)), ruleType !== undefined && STRATAGEMS.has(ruleType)));
+    }
     const identity = identitiesOf(at);
     if (!identity) continue;
     const where = `${at} facts/optionIdentity`;
-    const combat = combatOf(at);
     const named = combat ? optionsOf(combat) : new Set<string>();
     const offered = (byKey.get(at)?.data as AbilityData | undefined)?.offers ?? [];
     for (const { label, record } of identity.choices ?? []) {

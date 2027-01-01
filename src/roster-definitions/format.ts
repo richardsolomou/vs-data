@@ -84,6 +84,7 @@ export type Eligibility = {
   anyOf: { keywords?: string[]; unit?: string }[];
   excludedKeywords?: string[];
   requiredWargear?: string[];
+  requiredWargearOnBearer?: true;
   epicHeroes?: true;
   nonCharacters?: true;
   notWarlord?: true;
@@ -103,7 +104,7 @@ export type CoreAbility = { models?: string[] } & (
   | { ability: "scouts"; inches: number }
   | { ability: "lone-operative"; inches?: number }
   | { ability: "deadly-demise"; mortalWounds: number | string }
-  | { ability: "damaged"; wounds: number }
+  | { ability: "damaged"; wounds: number; record?: { kind: "ability"; id: string } | { kind: "core-ability"; id: "damaged" } }
 );
 export type UnitRole = "epic-hero" | "character" | "battleline" | "dedicated-transport" | "fortification" | "mounted" | "vehicle" | "monster" | "swarm" | "beasts" | "drone" | "infantry" | "other";
 /** `enhancements: false` bars a unit that the keyword rules would otherwise admit. */

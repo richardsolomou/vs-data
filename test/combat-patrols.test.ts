@@ -60,6 +60,14 @@ test("a patrol's Enhancements all have an ID or none has, and name the patrol's 
 
 test("a patrol's units may carry their datasheets", () => assert.deepEqual(sheets(), []));
 
+test("patrol Damaged slots use the patrol's own rules", () => {
+  assert.deepEqual(sheets((v) => { v.units[0].coreAbilities = [{ ability: "damaged", wounds: 4 }]; }), []);
+  const found = sheets((v) => {
+    v.units[0].coreAbilities = [{ ability: "damaged", wounds: 4, record: { kind: "ability", id: "synthetic.damaged" } }];
+  });
+  assert.ok(found.some((error) => error.startsWith("/units/0/coreAbilities/0")), found.join("\n"));
+});
+
 test("a stat line states each characteristic or gives a gap for it", () => {
   assert.deepEqual(sheets((v) => { delete v.units[0].models[0].profile.save; }), ["/units/0/models/0/profile has no save and no gap for it"]);
   assert.deepEqual(sheets((v) => { delete v.units[0].models[0].profile.save; v.units[0].models[0].profile.gaps = [{ field: "save", reason: "unrepresentable" }]; }), []);

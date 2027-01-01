@@ -406,9 +406,9 @@ test("blocks spell limits, picks and durations in the ways the guide lists, and 
     armyLimit: ["core-stratagem", "extra-attack"],
     select: ["battle-shock-test", "restore-entry", "heal-entry", "extra-attack", "enemy-change"],
   };
-  const durations = ["phase", "turn", "battle-round", "battle", "next-own-turn", "next-own-command-phase", "next-own-movement-phase", "next-own-shooting-phase", "next-opponent-turn-end", "until-completed"];
+  const durations = ["phase", "turn", "battle-round", "battle", "next-own-turn", "next-command-phase", "next-own-command-phase", "next-own-movement-phase", "next-own-shooting-phase", "next-opponent-turn-end", "until-completed", "attacks", "attack"];
   const found: Record<string, Set<string>> = { limit: new Set(), armyLimit: new Set(), select: new Set() };
-  const lasting = new Set<string>(schema.$defs.lasts.enum);
+  const lasting = new Set<string>([...schema.$defs.lasts.enum, ...schema.$defs["combat-effect-lasts"].enum]);
   const read = (value: unknown, name: string): void => {
     if (!value || typeof value !== "object") return;
     const { properties } = value as { properties?: Record<string, { enum?: string[]; const?: string }> };
