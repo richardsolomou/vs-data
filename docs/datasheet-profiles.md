@@ -9,7 +9,7 @@ The [example profiles](../fixtures/datasheet-profiles/README.md) show how these 
 | Kind | `data` | Meaning |
 | --- | --- | --- |
 | `unit-profile` | `unit`, optional `models`, the unit characteristics, optional `gaps` | One stat line. With neither `models` nor a model gap, it describes every model of the unit. Its identity entry's `name` is the model's name where the line holds one kind of model. Where it holds several, no source prints a name for the line, and the entry takes its first model's: Aquila Kill Team's line for its Kill Team Sergeant and Deathwatch Veterans is named Kill Team Sergeant. A reader may name such a line after its unit instead. |
-| `weapon-profile` | `unit`, `wargear`, the weapon characteristics, optional `keywords`, `keywordRules`, `onlyAgainst` and `gaps` | One stat line of a weapon as this unit's datasheet prints it. A weapon with several modes has one profile per mode, all naming the same `wargear`. A profile with `onlyAgainst` may be used only against a target that holds at least one of those keywords, as a Hunter profile limited to MONSTER and VEHICLE targets; a reader picks another profile of the weapon against any other target. |
+| `weapon-profile` | `unit`, `wargear`, the weapon characteristics, optional `keywords`, `keywordRules`, `onlyAgainst`, `baseProfile`, `withAbilities` and `gaps` | One stat line of a weapon as this unit's datasheet prints it. A weapon with several modes has one profile per mode, all naming the same `wargear`. A profile with `onlyAgainst` may be used only against a target that holds at least one of those keywords, as a Hunter profile limited to MONSTER and VEHICLE targets; a reader picks another profile of the weapon against any other target. |
 | `attachment` | `unit`, optional `leads`, `supports`, `conditional`, `withAnotherLeader`, `joins`, `insteadOf`, `capacity` and `gaps` | The units this unit may join as a Leader (`leads`) or as a support attachment (`supports`) in any roster, those it may join only in some rosters (`conditional`), and the rules described under [attachment rules](#attachment-rules). |
 | `transport-profile` | `unit`, `capacity` or a capacity gap, optional `firingDeck` | The transport's alternative loads, passenger allowances, exceptions and equipment-dependent capacities, and its Firing Deck. |
 
@@ -33,6 +33,14 @@ A stat line's ID is scoped by its unit, as in `<unit ID>.<profile>`, because two
 | `keywordRules` | The [rule summary](rule-summaries.md) behind a keyword, by the keyword as `keywords` prints it and the ID of a `weapon-ability` record, such as `{ "CONVERSION": "conversion-12-without-success" }`. Where several weapon-ability records share a name, as the four Conversion records whose range and roll differ, the keyword alone does not say which applies, so every keyword spelling that name has an entry. Other keywords may have one. A reader reads the weapon's rule from the named record, and finds a keyword without an entry by its name. A reader that validates records against an earlier copy of the schema refuses a profile with `keywordRules`, so it takes the schema an archive ships before reading a release that carries them. |
 
 Unit profiles must state `movement`, `toughness`, `save`, `wounds`, `leadership` and `objectiveControl`, and weapon profiles `wargear`, `range`, `attacks`, `skill`, `strength`, `armourPenetration` and `damage`, unless a gap names the field.
+
+## Weapon profiles with abilities
+
+A weapon can have a printed line whose keywords already reflect abilities the unit holds. Give that line a `baseProfile`, the ID of the ordinary weapon profile it replaces, and `withAbilities`, the non-empty list of ability IDs it requires. An eligible line requires every listed ability. It keeps the base line's characteristics and keywords, adding any weapon keywords the abilities grant. Apply the abilities' other effects separately.
+
+The base is a profile of the same unit, wargear, attack phase and targets without `withAbilities`. Both lines are complete. A variant keeps any keyword rule references from the base. Each ability entry references the unit. Each base and set of abilities identifies at most one variant. Treat each base separately, so a plasma weapon's two firing modes can each have an ability-dependent line. When several eligible lines replace one base, use the line whose required abilities include every other eligible line's required abilities. If there is no unique such line, use the base and apply the rules separately.
+
+These fields are optional additions to format version 1 and first appear in a minor catalogue release. Readers can use the schema from the release archive to validate its records. A reader without support for this pair can still read the existing profile fields for display.
 
 ## Conditional attachments
 
@@ -114,6 +122,7 @@ A profile's `unit` bounds what else it may name. Its `models` must belong to tha
 - Each `keywordRules` key is one of the profile's `keywords`, and the record it names is named as the keyword is, alone or followed by a parameter. A keyword spelling a name that several current weapon-ability records share has an entry.
 - The local references above hold, and no unit attaches to itself.
 - A required characteristic is either stated or a gap, never both.
+- An ability variant only adds keywords to its complete ordinary profile. Its abilities apply to the same unit, and each set of abilities can replace that base at most once.
 - Only an attachment's `conditional` gap gives an `entry`, and only one its `conditional` has.
 - Only a `no-target` gap for a unit profile's `models` or a weapon profile's `wargear` gives `addedModels`.
 - A conditional entry's `when` never both needs and excludes the same detachment, unit or wargear.
