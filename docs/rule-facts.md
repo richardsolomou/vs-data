@@ -403,6 +403,10 @@ Options a rule keeps active for a unit, with no pick, are `combat` effects that 
 
 Readers can apply this block alongside `combat`. Older readers can still calculate the original combat choices and effects from their existing blocks.
 
+**`effectDurationDefault`**: a Core Rule's rule for an effect whose source gives no endpoint. With `preferTriggerPeriod: true`, the effect lasts for the stated trigger period if the rule names one. The `otherwise: "phase"` fallback ends it with the phase in which it was given. The rule's effect conditions still determine what it applies to.
+
+**`combatDurationDefaults`**: a Stratagem's opt-in to a Core Rule's `effectDurationDefault`. The block's `rule` references the Core Rule, and its `effects` lists the `reading`, optional `branch`, `choice` and `index` of each `combatMetadata` effect marked unresolved because its card gives no endpoint. Use any explicit `lasts` directly. Apply the default only to the listed effects and only with a resolved Core Rule. A reader that skips this companion block continues to see the unresolved `lasts` values.
+
 **`optionIdentity`**: optional identities for an ability, Enhancement or Stratagem's option facts. The fields below are independent. The existing `options` and `combat` blocks keep their labels and shapes so readers can keep reading them without this block.
 
 - `choices` lists the menu's options as `{ "label": "…", "id": "…" }`. An option that has a catalogue record of its own uses `record: { "kind": "ability", "id": "…" }` instead of `id`. Local IDs are scoped to this menu's record. Keep an ID when its label changes, and retain earlier labels in `aliases` for saved picks. Use each option identity and each display label only once per menu. Repeated readings of the same option share its identity. The current label is the one the combat choices print unless the option is an ability the menu lists in `offers`.

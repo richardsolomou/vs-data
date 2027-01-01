@@ -200,6 +200,9 @@
         "reservesArrival": {
           "$ref": "#/$defs/reserves-arrival"
         },
+        "effectDurationDefault": {
+          "$ref": "#/$defs/effect-duration-default"
+        },
         "detail": {
           "$ref": "#/$defs/detail"
         }
@@ -337,6 +340,9 @@
       "properties": {
         "combatMetadata": {
           "$ref": "#/$defs/combat-metadata"
+        },
+        "combatDurationDefaults": {
+          "$ref": "#/$defs/combat-duration-defaults"
         },
         "optionIdentity": {
           "$ref": "#/$defs/option-identity"
@@ -5531,6 +5537,43 @@
     },
     "combat-effect-lasts": {
       "enum": ["phase", "turn", "attacks", "next-command-phase", "next-own-command-phase", "next-own-turn", "battle", "attack"]
+    },
+    "effect-duration-default": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferTriggerPeriod", "otherwise"],
+      "properties": {
+        "preferTriggerPeriod": { "const": true },
+        "otherwise": { "const": "phase" }
+      }
+    },
+    "combat-duration-defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "effects"],
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/ref",
+          "type": "object",
+          "properties": { "kind": { "const": "core-rule" } }
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reading", "choice", "index"],
+            "properties": {
+              "reading": { "type": "integer", "minimum": 0 },
+              "branch": { "enum": ["shown", "fallback"] },
+              "choice": { "type": "integer", "minimum": 0 },
+              "index": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
     },
     "combat-metadata": {
       "type": "array",
