@@ -344,6 +344,9 @@
         "combatDurationDefaults": {
           "$ref": "#/$defs/combat-duration-defaults"
         },
+        "combatAttackerScopes": {
+          "$ref": "#/$defs/combat-attacker-scopes"
+        },
         "optionIdentity": {
           "$ref": "#/$defs/option-identity"
         },
@@ -5545,6 +5548,41 @@
       "properties": {
         "preferTriggerPeriod": { "const": true },
         "otherwise": { "const": "phase" }
+      }
+    },
+    "attacker-scope": {
+      "oneOf": [
+        { "enum": ["all-attackers", "triggering-enemy", "selected-enemy", "one-attack", "attacker-condition", "model-condition", "attack-condition"] },
+        { "$ref": "#/$defs/unresolved" }
+      ]
+    },
+    "combat-attacker-scopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reading", "choice", "index", "attackerScope"],
+            "properties": {
+              "reading": { "type": "integer", "minimum": 0 },
+              "branch": { "enum": ["shown", "fallback"] },
+              "choice": { "type": "integer", "minimum": 0 },
+              "index": { "type": "integer", "minimum": 0 },
+              "attackerScope": { "$ref": "#/$defs/attacker-scope" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["extraAttack", "attackerScope"],
+            "properties": {
+              "extraAttack": { "type": "integer", "minimum": 0 },
+              "attackerScope": { "$ref": "#/$defs/attacker-scope" }
+            }
+          }
+        ]
       }
     },
     "combat-duration-defaults": {
