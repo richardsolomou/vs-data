@@ -303,13 +303,14 @@ export function validateDefinitions(identityValue: unknown, records: CatalogueRe
     const given = new Set<string>();
     for (const [i, entry] of (unit.data.coreAbilities ?? []).entries()) {
       for (const id of entry.models ?? []) ownModel(`${at} coreAbilities/${i}`, id, unit.id);
-      if (entry.ability === "damaged" && entry.record) {
+      if (entry.record) {
         const target = key(entry.record.kind, entry.record.id);
         const ability = entries.get(target);
         const where = `${at} coreAbilities/${i}/record names ${target}`;
         if (!ability || ability.absent || ability.retired) errors.push(`${where}, which is not a current entry`);
         else if (!entries.get(at)?.references?.some((ref) => key(ref.kind, ref.id) === target)) errors.push(`${where} but its identity entry does not reference it`);
         else if (entry.record.kind === "ability" && !ability.references?.some((ref) => ref.kind === "unit" && ref.id === unit.id)) errors.push(`${where}, which this unit does not print`);
+        else if (entry.ability !== "damaged" && !ability.references?.some((ref) => ref.kind === "core-ability" && ref.id === entry.ability)) errors.push(`${where}, which does not reference core-ability:${entry.ability}`);
       }
       for (const id of entry.models ?? models.map((model) => model.id)) {
         if (given.has(`${id} ${entry.ability}`)) errors.push(`${at} gives model:${id} core ability ${entry.ability} more than once`);

@@ -32,6 +32,8 @@ type Card = "primary" | "secondary";
 export type AbilityData = SummaryData & {
   ruleType: "army-rule" | "detachment-rule" | "stratagem" | "core-stratagem" | "enhancement" | "unit-ability" | "core-ability" | "weapon-ability";
   group?: string;
+  /** Which placement a rule shared by several datasheets uses. */
+  sharedBy?: { kind: "army" | "datasheet-group" };
   /** The Detachment entry a Stratagem, Enhancement or detachment rule belongs to. */
   detachment?: Ref;
   /** The wargear entries a unit ability is the rule of. */
@@ -138,6 +140,11 @@ type CombatMetadata = {
 };
 type CombatEffectAddress = Pick<CombatMetadata, "reading" | "branch" | "choice"> & { index: number };
 type CombatAttackerScope = (CombatEffectAddress | { extraAttack: number }) & { attackerScope: unknown };
+type TargetRemainder = { alternative?: number; member?: number; scope: "selection-only" | "can-affect-effects" };
+type TargetSelection = { more?: true; oneOf?: TargetSelection[]; allOf?: TargetSelection[] };
+type GrantIdentity = { grant: number; normalized?: true; localId?: string; counterpartUnits?: Ref[] };
+type AbilityGrant = { ability: string; to: string; core?: Record<string, unknown>; option?: string; record?: string; statedIn?: string; counterpart?: string[] };
+type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: AbilityGrant[]; normalized?: { abilities: AbilityGrant[] } | null };
 const attackerChoiceConditions = new Set(["enemy-status", "attacker-within", "target-closest", "selected-visible-attacker"]);
 const choosesByAttacker = (conditions: readonly { kind: string }[]) => conditions.some(({ kind }) => attackerChoiceConditions.has(kind));
 type CombatDurationDefaults = {
@@ -308,6 +315,50 @@ function combatErrors(combat: CombatFacts, coverReference: (where: string, ref: 
   return errors;
 }
 const key = ({ kind, id }: Ref) => `${kind}:${id}`;
+
+function targetRemainderErrors(at: string, rows: TargetRemainder[], target: TargetSelection | undefined): string[] {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  for (const [index, { alternative, member }] of rows.entries()) {
+    const where = `${at} facts/stratagemTargetRemainders/${index}`;
+    const branch = alternative === undefined ? target : target?.oneOf?.[alternative];
+    const selected = member === undefined ? branch : branch?.allOf?.[member];
+    const address = JSON.stringify([alternative, member]);
+    if (!selected?.more) errors.push(`${where} must name a target with more: true`);
+    if (seen.has(address)) errors.push(`${where} repeats a target address`);
+    seen.add(address);
+  }
+  return errors;
+}
+
+function grantIdentityErrors(at: string, rows: GrantIdentity[], grants: Given | undefined, current: (ref: Ref) => boolean): string[] {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  const labels = new Map<string, string>();
+  for (const [index, row] of rows.entries()) {
+    const where = `${at} facts/grantIdentities/${index}`;
+    const address = `${row.normalized ? "normalized/" : ""}abilities/${row.grant}`;
+    if (seen.has(address)) errors.push(`${where} repeats grant ${address}`);
+    seen.add(address);
+    const grant = (row.normalized ? grants?.normalized : grants)?.abilities?.[row.grant];
+    if (!grant) {
+      errors.push(`${where} names no grant at ${address}`);
+      continue;
+    }
+    if (row.localId) {
+      if (grant.record || grant.core) errors.push(`${where} gives a local ID to an already identified ability`);
+      const label = labels.get(row.localId);
+      if (label !== undefined && label !== grant.ability) errors.push(`${where} reuses a local ID for a different ability`);
+      labels.set(row.localId, grant.ability);
+    }
+    if (row.counterpartUnits && !grant.counterpart?.length) errors.push(`${where} has no counterpart selector to resolve`);
+    for (const ref of row.counterpartUnits ?? []) {
+      // These units match a grant's condition. An identity edge would say they print the granting ability.
+      if (!current(ref)) errors.push(`${where} names ${key(ref)}, which is not current in the identity release`);
+    }
+  }
+  return errors;
+}
 /** An ability's name, whatever label in parentheses follows it: "Distortion Fields (Aura)" is granted as "Distortion Fields". */
 export const bareAbilityName = (name: string) =>
   name
@@ -490,6 +541,14 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       if (!target || target.retired) errors.push(`${at} prints ${key(printed)}, which is not current in the identity release`);
       else if (!entry.references?.some((r) => key(r) === key(printed))) errors.push(`${at} prints ${key(printed)} but its identity entry does not reference it`);
     }
+    if (isAbility(summary.kind)) {
+      const { sharedBy, ruleType } = summary.data as AbilityData;
+      if (sharedBy && (summary.kind !== "ability" || ruleType !== (sharedBy.kind === "army" ? "army-rule" : "unit-ability"))) {
+        errors.push(`${at} sharedBy/${sharedBy.kind} does not match its rule type`);
+      } else if (sharedBy && unitsOf(entry).length < 2) {
+        errors.push(`${at} sharedBy needs two or more referenced units`);
+      }
+    }
     const { summary: text, facts } = summary.data;
     // A summary may link its own rule's name, which needs no reference.
     const linked = (where: string, refs: Ref[]) => {
@@ -592,9 +651,20 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
           }
         }
         // Removals apply before grants, so taking away and giving one thing to one recipient says nothing.
-        type Given = { keywords?: { keyword: string; to: string; option?: string }[]; abilities?: { ability: string; core?: Record<string, unknown>; to: string; option?: string; record?: string; statedIn?: string }[]; normalized?: { abilities?: { ability: string; record?: string; statedIn?: string }[] } | null };
         const removes = facts.fields.removes as Given | { unresolved: string } | undefined;
         const grants = facts.fields.grants as Given | { unresolved: string } | undefined;
+        const grantIdentities = facts.fields.grantIdentities as GrantIdentity[] | undefined;
+        if (grantIdentities) {
+          errors.push(...grantIdentityErrors(at, grantIdentities, grants && !("unresolved" in grants) ? grants : undefined, (ref) => {
+            const target = entries.get(key(ref));
+            return Boolean(target && !target.absent && !target.retired);
+          }));
+        }
+        const remainders = facts.fields.stratagemTargetRemainders as TargetRemainder[] | undefined;
+        if (remainders) {
+          const target = (facts.fields.stratagem as { target?: TargetSelection } | undefined)?.target;
+          errors.push(...targetRemainderErrors(at, remainders, target));
+        }
         // A grant's option is one its rule's combat choices name, where they name any.
         const named = combat && !("unresolved" in combat) ? optionsOf(combat) : new Set<string>();
         if (named.size && grants && !("unresolved" in grants))

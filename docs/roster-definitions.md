@@ -69,6 +69,8 @@ A unit's `coreAbilities` list the core abilities its datasheet gives it, as `{ "
 
 An empty list means the datasheet gives the unit no core ability, and a unit without `coreAbilities` has none recorded. A Firing Deck is its [transport profile](datasheet-profiles.md#transport-capacity)'s `firingDeck`. A Damaged slot gives the wound limit. Where it links the datasheet's own bracket, its `unit-ability` [rule summary](rule-summaries.md) gives the effects. Combat Patrols name their abilities through their own rules list. `leader` and `support` record that the datasheet prints the ability; its attachment profile decides which units it joins. A core ability another rule grants, such as a Detachment rule or an Enhancement, is in that rule's [rule facts](rule-facts.md). `checkRoster` does not read `coreAbilities`.
 
+Other slots can also name their datasheet's separate `ability` record in `record`, for example where a Support rule lists its unit's hosts. The rule must be current, refer back to the unit, and reference the slot's core ability. Its unit's identity references it. A reader renders that record and the typed slot together. The slot still supplies its parameters and which models hold it.
+
 Use the schema the archive ships to validate `coreAbilities[].record` and `eligibility.requiredWargearOnBearer`. Both fields are optional, but earlier version 2 validators reject records that carry them.
 
 ## Conditions
