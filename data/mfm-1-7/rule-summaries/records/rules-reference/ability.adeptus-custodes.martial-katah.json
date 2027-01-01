@@ -135,7 +135,112 @@
               "roles": [
                 "attacker",
                 "defender"
-              ]
+              ],
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [],
+                    "option": "Conservai"
+                  },
+                  {
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [],
+                    "option": "Calistus"
+                  },
+                  {
+                    "option": "Salvus",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "ignoreSkillModifiers": true,
+                        "ignoreHitModifiers": true,
+                        "ignoreWoundModifiers": true
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Dacatarai",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "excludedTargetKeywords": [
+                          "MONSTER",
+                          "VEHICLE"
+                        ],
+                        "rolls": {
+                          "hitReroll": "ones"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Kaptaris",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Rendax",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "targetKeywords": [
+                          "MONSTER",
+                          "VEHICLE"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              }
             },
             {
               "choices": [],
@@ -254,7 +359,148 @@
               "roles": [
                 "attacker",
                 "defender"
-              ]
+              ],
+              "shown": {
+                "choices": [
+                  {
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ADEPTUS CUSTODES"
+                        ]
+                      }
+                    ],
+                    "effects": [],
+                    "option": "Conservai"
+                  },
+                  {
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ADEPTUS CUSTODES"
+                        ]
+                      }
+                    ],
+                    "effects": [],
+                    "option": "Calistus"
+                  },
+                  {
+                    "option": "Salvus",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ADEPTUS CUSTODES"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "ignoreSkillModifiers": true,
+                        "ignoreHitModifiers": true,
+                        "ignoreWoundModifiers": true
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Dacatarai",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ADEPTUS CUSTODES"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "excludedTargetKeywords": [
+                          "MONSTER",
+                          "VEHICLE"
+                        ],
+                        "rolls": {
+                          "hitReroll": "ones"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Kaptaris",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ADEPTUS CUSTODES"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "defender",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "rolls": {
+                          "hitModifier": -1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Rendax",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      },
+                      {
+                        "kind": "for-units",
+                        "keywords": [
+                          "ADEPTUS CUSTODES"
+                        ]
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "melee"
+                        ],
+                        "targetKeywords": [
+                          "MONSTER",
+                          "VEHICLE"
+                        ],
+                        "weaponAbility": "LETHAL HITS"
+                      }
+                    ]
+                  }
+                ],
+                "default": 0
+              }
             },
             {
               "choices": [
@@ -593,6 +839,34 @@
                 "turn": "own",
                 "start": true
               }
+            }
+          ]
+        },
+        "optionIdentity": {
+          "choices": [
+            {
+              "id": "conservai",
+              "label": "Conservai"
+            },
+            {
+              "id": "calistus",
+              "label": "Calistus"
+            },
+            {
+              "id": "salvus",
+              "label": "Salvus"
+            },
+            {
+              "id": "dacatarai",
+              "label": "Dacatarai"
+            },
+            {
+              "id": "kaptaris",
+              "label": "Kaptaris"
+            },
+            {
+              "id": "rendax",
+              "label": "Rendax"
             }
           ]
         },
