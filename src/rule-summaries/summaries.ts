@@ -569,6 +569,9 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
       else if (!check(facts.fields)) errors.push(...(check.errors ?? []).map((e) => `${at} facts${e.instancePath} ${e.message}`));
       else {
         checkedFacts.add(at);
+        if (facts.fields.scoutsTransport && at !== "core-rule:scouts") {
+          errors.push(`${at} facts/scoutsTransport belongs on core-rule:scouts`);
+        }
         if (typeof facts.fields.partOf === "string") {
           const ref = `ability:${facts.fields.partOf}`;
           const target = entries.get(ref);

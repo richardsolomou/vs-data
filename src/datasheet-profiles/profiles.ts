@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { resolve, validateRelease, type Entry, type Ref, type Release } from "../catalogue-identity/identity.ts";
 import type { CatalogueRecord } from "../catalogue-releases/catalogue.ts";
@@ -16,6 +17,15 @@ export type Gap = { field: string; reason: "no-source" | "no-target" | "unrepres
 export type Roll = number;
 /** A fixed amount, or dice such as `D6`, `2D3` or `D6+1`. */
 export type Amount = number | string;
+/** A weapon keyword occurrence, in the same position as its display keyword. */
+export type WeaponMechanic = { unresolved: true } | {
+  mechanic: string;
+  /** Current weapon-ability ID, including any specific variant declared for this occurrence. */
+  rule: string;
+  amount?: number | { dice: number; sides: 3 | 6; bonus?: number };
+  threshold?: Roll;
+  target?: { anyOf: string[] } | { noneOf: string[] };
+};
 /**
  * `against` limits the save to ranged or melee attacks; `conditional` means another rule of the datasheet sets when it
  * applies, and `summary` says when, in the rule summary grammar without links.
@@ -63,6 +73,7 @@ export type WeaponProfileData = {
   armourPenetration?: number;
   damage?: Amount;
   keywords?: string[];
+  mechanics?: WeaponMechanic[];
   onlyAgainst?: string[];
   /** The ordinary weapon profile this line replaces. */
   baseProfile?: string;
@@ -155,22 +166,29 @@ export type AttachedUnit = { bodyguard: string; startingStrength?: number; leade
  * `upTo` caps the models matching its selectors that ride in the pool, each still taking its places in the pool.
  * `byWounds` lets up to `limit` more models ride in it, each taking as many of its places as its Wounds characteristic.
  */
+type TransportTerms = (string[] | { unresolved: true })[];
+
 type TransportPool = {
   limit: number;
   count: "models" | "units";
   selectors: string[];
+  selectorTerms?: TransportTerms;
   maxWounds?: number;
-  upTo?: { limit: number; selectors: string[] }[];
-  byWounds?: { limit: number; selectors: string[] }[];
+  upTo?: { limit: number; selectors: string[]; selectorTerms?: TransportTerms }[];
+  byWounds?: { limit: number; selectors: string[]; selectorTerms?: TransportTerms }[];
 };
 export type TransportProfileData = {
   unit: string;
+  /** The datasheet ability that prints this transport capacity. */
+  capacityAbility?: string;
   capacity?: {
     loads: TransportPool[][];
     /** A pool that replaces the first load's first pool while the transport carries `wargear`, or its unit includes `model`. */
     whenEquipped?: (({ wargear: string; model?: never } | { model: string; wargear?: never }) & { pool: TransportPool })[];
-    excluded?: (({ selectors: string[]; moreWoundsThan?: number } | { selectors?: string[]; moreWoundsThan: number }) & { except?: string[] })[];
-    space?: { selectors?: string[]; moreWoundsThan?: number; size: number }[];
+    excluded?: (({ selectors: string[]; moreWoundsThan?: number } | { selectors?: string[]; moreWoundsThan: number }) & {
+      selectorTerms?: TransportTerms; except?: string[]; exceptTerms?: TransportTerms;
+    })[];
+    space?: { selectors?: string[]; selectorTerms?: TransportTerms; moreWoundsThan?: number; size: number }[];
     /** The places of models no selector tells apart from the rest of their unit, by model ID; read before `space`. */
     modelSpace?: { models: string[]; size: number }[];
   };
@@ -224,14 +242,18 @@ function namedRefs(kind: ProfileKind, data: any): Ref[] {
   if (kind === "weapon-profile") return [
     ...unit,
     ...refs("wargear", data.wargear ? [data.wargear] : []),
-    ...refs("weapon-ability", Object.values(data.keywordRules ?? {})),
+    ...refs("weapon-ability", [...new Set([
+      ...(Object.values(data.keywordRules ?? {}) as string[]),
+      ...((data.mechanics as WeaponMechanic[] | undefined)?.flatMap((mechanic) => "rule" in mechanic ? [mechanic.rule] : []) ?? []),
+    ])]),
     ...refs("weapon-profile", data.baseProfile ? [data.baseProfile] : []),
     ...refs("ability", data.withAbilities),
   ];
   if (kind === "transport-profile") {
     const { whenEquipped: equipped = [], modelSpace = [] } = (data as TransportProfileData).capacity ?? {};
     const models = [...equipped.flatMap(({ model }) => model ?? []), ...modelSpace.flatMap((entry) => entry.models)];
-    return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", models), ...refs("ability", data.splitAbility ? [data.splitAbility] : [])];
+    const abilities = [data.capacityAbility, data.splitAbility].filter((id): id is string => typeof id === "string");
+    return [...unit, ...refs("wargear", equipped.flatMap(({ wargear }) => wargear ?? [])), ...refs("model", models), ...refs("ability", [...new Set(abilities)])];
   }
   const conditional: ConditionalAttachment[] = data.conditional ?? [];
   const named = [...(data.withAnotherLeader ?? []).flatMap((b: BesideLeader) => [...b.units, ...(b.besideUnits ?? [])]), ...(data.insteadOf ?? []).flatMap((s: StandIn) => s.units), ...(data.joins ?? []).flatMap((j: Joining) => j.units ?? [])];
@@ -448,6 +470,7 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
     if (kind === "weapon-profile") {
       const weapon = data as WeaponProfileData;
       errors.push(...keywordRuleErrors(at, weapon, entries, sharedNames));
+      errors.push(...weaponMechanicErrors(at, weapon));
       const { unit, baseProfile, withAbilities } = weapon;
       if (baseProfile && withAbilities) {
         const base = byKey.get(key("weapon-profile", baseProfile))?.data as WeaponProfileData | undefined;
@@ -462,7 +485,11 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
           const replacedKeyword = base.keywords?.some((keyword) =>
             !weapon.keywords?.includes(keyword) || weapon.keywordRules?.[keyword] !== base.keywordRules?.[keyword],
           );
-          if (characteristics.some((field) => weapon[field] !== base[field]) || replacedKeyword) {
+          const replacedMechanic = weapon.mechanics !== undefined && base.mechanics?.some((mechanic, index) => {
+            const label = base.keywords![index]!;
+            return !isDeepStrictEqual(weapon.mechanics?.[weapon.keywords?.indexOf(label) ?? -1], mechanic);
+          });
+          if (characteristics.some((field) => weapon[field] !== base[field]) || replacedKeyword || replacedMechanic) {
             errors.push(`${at} can only add keywords to base weapon-profile:${baseProfile}`);
           }
         }
@@ -476,13 +503,25 @@ export function validateProfiles(identityValue: unknown, records: CatalogueRecor
       }
     }
     if (kind === "transport-profile") {
-      const { splitAbility, capacity } = data as TransportProfileData;
-      if (splitAbility) {
-        const ability = entries.get(key("ability", splitAbility));
-        if (ability?.absent || !refsOf(ability, "unit").includes(data.unit)) errors.push(`${at} names ability:${splitAbility}, which does not apply to unit:${data.unit}`);
+      const { capacityAbility, splitAbility, capacity } = data as TransportProfileData;
+      for (const id of new Set([capacityAbility, splitAbility])) {
+        if (!id) continue;
+        const ability = entries.get(key("ability", id));
+        if (ability?.absent || !refsOf(ability, "unit").includes(data.unit)) errors.push(`${at} names ability:${id}, which does not apply to unit:${data.unit}`);
       }
       const gear = capacity?.whenEquipped?.map(({ wargear, model }) => wargear ?? `model:${model}`) ?? [];
       if (new Set(gear).size !== gear.length) errors.push(`${at} has multiple capacities for the same wargear or model`);
+      if (capacity) {
+        const pools = [...capacity.loads.flat(), ...(capacity.whenEquipped ?? []).map(({ pool }) => pool)];
+        const caps = pools.flatMap(({ upTo, byWounds }) => [...(upTo ?? []), ...(byWounds ?? [])]);
+        const selectors = [...pools, ...caps, ...(capacity.excluded ?? []), ...(capacity.space ?? [])];
+        if (selectors.some(({ selectors, selectorTerms }) => selectorTerms && selectorTerms.length !== selectors?.length)) {
+          errors.push(`${at} needs one keyword set per typed capacity selector`);
+        }
+        if (capacity.excluded?.some(({ except, exceptTerms }) => exceptTerms && exceptTerms.length !== except?.length)) {
+          errors.push(`${at} needs one keyword set per typed capacity exception`);
+        }
+      }
     }
     const targets = [...(data.leads ?? []), ...(data.supports ?? []), ...((data as AttachmentData).conditional ?? []).flatMap((c) => c.units ?? [])];
     const led = new Set([...(data.leads ?? []), ...((data as AttachmentData).conditional ?? []).filter((c) => c.role === "leads").flatMap((c) => c.units ?? [])]);
@@ -599,6 +638,19 @@ export function keywordRuleErrors(at: string, data: Pick<WeaponProfileData, "key
     if (sharedNames.has(keyword.toUpperCase()) && data.keywordRules?.[keyword] === undefined) errors.push(`${at} has keyword ${keyword}, which several weapon-ability records share, without its record in keywordRules`);
   }
   return errors;
+}
+
+/** Once typed, every keyword occurrence has one mechanic or an explicit unresolved value. */
+export function weaponMechanicErrors(at: string, data: Pick<WeaponProfileData, "keywords" | "keywordRules" | "mechanics">): string[] {
+  const { keywords = [], keywordRules, mechanics } = data;
+  if (!mechanics) return [];
+  if (mechanics.length !== keywords.length) return [`${at} needs one mechanic per keyword occurrence`];
+  return mechanics.flatMap((mechanic, index) => {
+    const required = keywordRules?.[keywords[index]!];
+    return required !== undefined && (!("rule" in mechanic) || mechanic.rule !== required)
+      ? [`${at} mechanics/${index} must use its recorded weapon-ability:${required}`]
+      : [];
+  });
 }
 
 /**

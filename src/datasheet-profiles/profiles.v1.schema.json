@@ -186,11 +186,78 @@
         "gaps": { "$ref": "#/$defs/gaps" }
       }
     },
+    "mechanic-amount": {
+      "oneOf": [
+        { "$ref": "#/$defs/positive" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dice", "sides"],
+          "properties": {
+            "dice": { "$ref": "#/$defs/positive" },
+            "sides": { "enum": [3, 6] },
+            "bonus": { "$ref": "#/$defs/positive" }
+          }
+        }
+      ]
+    },
+    "mechanic-target": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["anyOf"] }, { "required": ["noneOf"] }],
+      "properties": {
+        "anyOf": { "$ref": "#/$defs/keywords" },
+        "noneOf": { "$ref": "#/$defs/keywords" }
+      }
+    },
+    "weapon-mechanic": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unresolved"],
+          "properties": { "unresolved": { "const": true } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mechanic", "rule"],
+          "properties": {
+            "mechanic": { "enum": ["anti", "assault", "blast", "cleave", "close-quarters", "conversion", "devastating-wounds", "extra-attacks", "harpooned", "hazardous", "heavy", "ignores-cover", "indirect-fire", "lance", "lethal-hits", "linked-fire", "melta", "one-shot", "overcharge", "plasma-warhead", "precision", "psychic", "psychic-assassin", "rapid-fire", "reverberating-summons", "snagged", "sustained-hits", "torrent", "twin-linked"] },
+            "rule": { "$ref": "#/$defs/id" },
+            "amount": { "$ref": "#/$defs/mechanic-amount" },
+            "threshold": { "type": "integer", "minimum": 2, "maximum": 6 },
+            "target": { "$ref": "#/$defs/mechanic-target" }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "mechanic": { "const": "anti" } } },
+              "then": { "required": ["threshold", "target"] },
+              "else": { "properties": { "threshold": false } }
+            },
+            {
+              "if": { "properties": { "mechanic": { "enum": ["blast", "cleave", "melta", "rapid-fire", "sustained-hits"] } } },
+              "then": {
+                "required": ["amount"],
+                "if": { "properties": { "mechanic": { "enum": ["blast", "cleave"] } } },
+                "then": { "properties": { "amount": { "$ref": "#/$defs/positive" } } }
+              },
+              "else": { "properties": { "amount": false } }
+            }
+          ]
+        }
+      ]
+    },
+    "weapon-mechanics": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/weapon-mechanic" }
+    },
     "weapon-profile": {
       "type": "object",
       "additionalProperties": false,
       "required": ["unit"],
-      "dependentRequired": { "withAbilities": ["baseProfile", "wargear"], "baseProfile": ["withAbilities"] },
+      "dependentRequired": { "withAbilities": ["baseProfile", "wargear"], "baseProfile": ["withAbilities"], "mechanics": ["keywords"] },
       "properties": {
         "unit": { "$ref": "#/$defs/id" },
         "wargear": { "$ref": "#/$defs/id" },
@@ -201,6 +268,7 @@
         "armourPenetration": { "type": "integer", "maximum": 0 },
         "damage": { "$ref": "#/$defs/amount" },
         "keywords": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "mechanics": { "$ref": "#/$defs/weapon-mechanics" },
         "onlyAgainst": { "$ref": "#/$defs/keywords" },
         "baseProfile": { "$ref": "#/$defs/id" },
         "withAbilities": { "$ref": "#/$defs/ids" },
@@ -315,6 +383,20 @@
       }
     },
     "selectors": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "transport-keyword-sets": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/keywords" },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["unresolved"],
+            "properties": { "unresolved": { "const": true } }
+          }
+        ]
+      }
+    },
     "transportPool": {
       "type": "object",
       "additionalProperties": false,
@@ -323,19 +405,28 @@
         "limit": { "$ref": "#/$defs/positive" },
         "count": { "enum": ["models", "units"] },
         "selectors": { "$ref": "#/$defs/selectors" },
+        "selectorTerms": { "$ref": "#/$defs/transport-keyword-sets" },
         "maxWounds": { "$ref": "#/$defs/positive" },
         "upTo": {
           "type": "array", "minItems": 1,
           "items": {
             "type": "object", "additionalProperties": false, "required": ["limit", "selectors"],
-            "properties": { "limit": { "$ref": "#/$defs/positive" }, "selectors": { "$ref": "#/$defs/selectors" } }
+            "properties": {
+              "limit": { "$ref": "#/$defs/positive" },
+              "selectors": { "$ref": "#/$defs/selectors" },
+              "selectorTerms": { "$ref": "#/$defs/transport-keyword-sets" }
+            }
           }
         },
         "byWounds": {
           "type": "array", "minItems": 1,
           "items": {
             "type": "object", "additionalProperties": false, "required": ["limit", "selectors"],
-            "properties": { "limit": { "$ref": "#/$defs/positive" }, "selectors": { "$ref": "#/$defs/selectors" } }
+            "properties": {
+              "limit": { "$ref": "#/$defs/positive" },
+              "selectors": { "$ref": "#/$defs/selectors" },
+              "selectorTerms": { "$ref": "#/$defs/transport-keyword-sets" }
+            }
           }
         }
       },
@@ -345,9 +436,11 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["unit"],
+      "dependentRequired": { "capacityAbility": ["capacity"] },
       "properties": {
         "firingDeck": { "$ref": "#/$defs/positive" },
         "splitAbility": { "$ref": "#/$defs/id" },
+        "capacityAbility": { "$ref": "#/$defs/id" },
         "unit": { "$ref": "#/$defs/id" },
         "capacity": {
           "type": "object",
@@ -370,15 +463,24 @@
               "type": "array", "minItems": 1,
               "items": {
                 "type": "object", "additionalProperties": false, "anyOf": [{ "required": ["selectors"] }, { "required": ["moreWoundsThan"] }],
-                "properties": { "selectors": { "$ref": "#/$defs/selectors" }, "moreWoundsThan": { "type": "integer", "minimum": 1 }, "except": { "$ref": "#/$defs/selectors" } }
+                "dependentRequired": { "selectorTerms": ["selectors"], "exceptTerms": ["except"] },
+                "properties": {
+                  "selectors": { "$ref": "#/$defs/selectors" },
+                  "selectorTerms": { "$ref": "#/$defs/transport-keyword-sets" },
+                  "moreWoundsThan": { "type": "integer", "minimum": 1 },
+                  "except": { "$ref": "#/$defs/selectors" },
+                  "exceptTerms": { "$ref": "#/$defs/transport-keyword-sets" }
+                }
               }
             },
             "space": {
               "type": "array", "minItems": 1,
               "items": {
                 "type": "object", "additionalProperties": false, "required": ["size"],
+                "dependentRequired": { "selectorTerms": ["selectors"] },
                 "properties": {
                   "selectors": { "$ref": "#/$defs/selectors" },
+                  "selectorTerms": { "$ref": "#/$defs/transport-keyword-sets" },
                   "moreWoundsThan": { "type": "integer", "minimum": 0 },
                   "size": { "$ref": "#/$defs/positive" }
                 }
