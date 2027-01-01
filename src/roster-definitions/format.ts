@@ -94,17 +94,18 @@ export type AllegianceOffer = { choices: string[]; required?: true; detachment?:
 export type AllegianceData = Record<string, never>;
 /** The first of `limits` for the roster's battle size whose `when` holds replaces `perRoster`. */
 export type Limit = { battleSize: string; perRoster: number; when?: When };
-/**
- * A core ability a datasheet gives its unit, or only its `models`: the Feel No Pain roll, the Scouts distance, a Lone
- * Operative distance where printed, the Deadly Demise mortal wounds and the Damaged wounds.
- */
-export type CoreAbility = { models?: string[] } & (
+type PrintedAbility = { kind: "ability"; id: string };
+type CoreAbilityValue =
   | { ability: "deep-strike" | "fights-first" | "hover" | "infiltrators" | "leader" | "stealth" | "super-heavy-walker" | "support" }
   | { ability: "feel-no-pain"; threshold: number }
   | { ability: "scouts"; inches: number }
   | { ability: "lone-operative"; inches?: number }
-  | { ability: "deadly-demise"; mortalWounds: number | string }
-  | { ability: "damaged"; wounds: number; record?: { kind: "ability"; id: string } | { kind: "core-ability"; id: "damaged" } }
+  | { ability: "deadly-demise"; mortalWounds: number | string };
+
+/** A core slot on the unit's datasheet, with its parameters, model scope, and any separate record that prints it. */
+export type CoreAbility = { models?: string[] } & (
+  | (CoreAbilityValue & { record?: PrintedAbility })
+  | { ability: "damaged"; wounds: number; record?: PrintedAbility | { kind: "core-ability"; id: "damaged" } }
 );
 export type UnitRole = "epic-hero" | "character" | "battleline" | "dedicated-transport" | "fortification" | "mounted" | "vehicle" | "monster" | "swarm" | "beasts" | "drone" | "infantry" | "other";
 /** `enhancements: false` bars a unit that the keyword rules would otherwise admit. */

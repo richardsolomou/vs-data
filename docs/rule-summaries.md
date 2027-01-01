@@ -15,7 +15,7 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 | `rules-reference` | `core-ability`, `weapon-ability` | `parameterized: true` when the keyword takes values, such as Sustained Hits X. |
 | `rules-reference` | `core-keyword` | None. |
 | `rules-reference` | `faq` | `publication`, `amends`, optional `amendsUnlisted`. |
-| `combat-patrols` | `patrol-rule` | As `ability`, without `wargear` and `offers`: a rule of a [Combat Patrol](combat-patrols.md#rules). |
+| `combat-patrols` | `patrol-rule` | A rule of a [Combat Patrol](combat-patrols.md#rules), with the applicable `ability` fields except `wargear`, `offers` and `sharedBy`. |
 | `mission-rules` | `mission-card` | `pack` and `card`. A card that prints no rules text beyond its awards and actions has `text: "none"` and a `reason` in place of `summary` (see [rules without text](#rules-without-text)). |
 | `mission-rules` | `mission-award` | `pack`, `card`, `vp` and optional `max`. |
 | `mission-rules` | `mission-action`, `mission-twist` | `pack`. |
@@ -27,6 +27,8 @@ The [MFM 1.6 input](../data/mfm-1-6/rule-summaries/README.md) holds the summarie
 - `type` is left out where the official source gives the Stratagem none; it is never inferred. It is the label the Stratagem's card prints, Battle Tactic, Strategic Ploy, Epic Deed or Wargear. The Core Rules define none of these labels, and no rule in VS Data names one, so a type has no rule to cite and no summary links one.
 
 A Stratagem's `parts` are its `when`, `target`, `effect` and optional `restrictions`, the four parts the official app gives it, each [summary text](#summary-text) that opens with a paragraph. Its `summary` is then `stratagemSummary(parts)`: the parts in that order, separated by a blank line, each opening with its bold label, such as `**When:**`. Show the parts where an app lays them out, or the summary as one block.
+
+An `ability` shared by several units can name its placement in `sharedBy`. Its `kind: "army"` puts an army rule on each referenced unit. Its `kind: "datasheet-group"` identifies one unit ability printed by the referenced variants of a datasheet. The ability's identity supplies the unit references in both cases.
 
 A `unit-ability`'s identity entry references the `unit` entry of each datasheet that prints it, by `{ kind: "unit", id }`, so an app joins a unit's rules to it without matching names or IDs. Its summary links no unit, so every `unit` it references is one that prints it. A `unit` reference says the datasheet prints the ability, not that the unit always has it: a unit ability with `wargear` applies only while the list takes one of those entries, as does an ability that some wargear's `rules` names, and one with neither applies always, unless another ability of the datasheet `offers` it. A unit ability several factions print on the same datasheet with the same text, such as the Chaos Land Raider's Damaged rule in each Chaos faction, can be one record for all of them, and then references each faction's unit. A unit ability whose datasheet has no current `unit` entry in its version references no unit.
 

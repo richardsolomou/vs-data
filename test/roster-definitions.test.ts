@@ -144,6 +144,28 @@ test("a unit may be marked as a Crucible datasheet", () => {
   assert.deepEqual(result.ok ? [] : result.errors, []);
 });
 
+test("a core slot can link the equivalent ability printed by its datasheet", () => {
+  const { identity, records } = input("1.2");
+  const record = { kind: "ability", id: `${WARDENS}.support` };
+  const core = { kind: "core-ability", id: "support" };
+  const printed = { ...record, name: "Support", references: [{ kind: "unit", id: WARDENS }, core] };
+  identity.entries.push(printed, { ...core, name: "Support" });
+  identity.entries.find(({ kind, id }) => kind === "unit" && id === WARDENS)!.references!.push(record);
+  Object.assign(find(records, "unit", WARDENS).data as object, { coreAbilities: [{ ability: "support", record }] });
+  const valid = validateDefinitions(identity, records);
+  assert.deepEqual(valid.ok ? [] : valid.errors, []);
+  printed.name = "An unrelated ability that mentions Support";
+  const misnamed = validateDefinitions(identity, records);
+  assert.ok(!misnamed.ok && misnamed.errors.includes(
+    `unit:${WARDENS} coreAbilities/0/record names ability:${record.id}, whose printed name is not Support`,
+  ));
+  printed.references.pop();
+  const invalid = validateDefinitions(identity, records);
+  assert.ok(!invalid.ok && invalid.errors.includes(
+    `unit:${WARDENS} coreAbilities/0/record names ability:${record.id}, which does not reference core-ability:support`,
+  ));
+});
+
 /** Errors of the 1.2 definitions with the flame wardens' `exact` set to `exact`. */
 const exactErrors = (exact: unknown) => {
   const { identity, records } = input("1.2");

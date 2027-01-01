@@ -1105,6 +1105,15 @@
         }
       }
     },
+    "printed-ability-record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "const": "ability" },
+        "id": { "$ref": "#/$defs/id" }
+      }
+    },
     "core-ability": {
       "type": "object",
       "required": [
@@ -1199,6 +1208,7 @@
             "properties": {
               "ability": true,
               "models": true,
+              "record": { "$ref": "#/$defs/printed-ability-record" },
               "mortalWounds": {
                 "oneOf": [
                   {
@@ -1234,6 +1244,7 @@
             "properties": {
               "ability": true,
               "models": true,
+              "record": { "$ref": "#/$defs/printed-ability-record" },
               "threshold": {
                 "type": "integer",
                 "minimum": 2,
@@ -1261,6 +1272,7 @@
             "properties": {
               "ability": true,
               "models": true,
+              "record": { "$ref": "#/$defs/printed-ability-record" },
               "inches": {
                 "type": "integer",
                 "minimum": 1
@@ -1288,6 +1300,7 @@
             "properties": {
               "ability": true,
               "models": true,
+              "record": { "$ref": "#/$defs/printed-ability-record" },
               "inches": {
                 "type": "integer",
                 "minimum": 1
@@ -1319,7 +1332,8 @@
             "additionalProperties": false,
             "properties": {
               "ability": true,
-              "models": true
+              "models": true,
+              "record": { "$ref": "#/$defs/printed-ability-record" }
             }
           }
         }

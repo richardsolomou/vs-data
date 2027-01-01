@@ -1347,6 +1347,22 @@ test("a grant can name the granted ability's record", () => {
   assert.deepEqual(grantingWard(), []);
 });
 
+test("an explicit reference identifies a grant across labels and namesakes", () => {
+  const check = (name: string) => errors((identity, records) => {
+    const ref = { kind: "ability", id: WARD };
+    const rule = identity.entries.find(({ id }) => id === WARD)!;
+    rule.name = name;
+    identity.entries.push({ kind: "ability", id: "synthetic.ember-host.another-cinder-ward", name });
+    identity.entries.find(({ id }) => id === OATH.id)!.references!.push(ref);
+    data(records, "ability", OATH.id).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: { grants: { abilities: [{ ability: "Cinder Ward", to: "unit", record: WARD }] }, references: [ref] },
+    };
+  });
+  assert.deepEqual(check("Cinder Ward"), []);
+  assert.deepEqual(check("Cinder Ward (Aura)"), []);
+});
+
 test("a grant's record is a reference of the granting rule's identity entry", () => {
   const given = structuredClone(EFFECTS);
   (given.fields.grants as Record<string, unknown>).abilities = [{ ability: "Cinder Ward", to: "unit", record: WARD }];
@@ -2232,6 +2248,80 @@ test("a duration default links only effects with unresolved card durations to a 
   const wrongEffect = [`${where}/effects/0 must name a combat effect with an unresolved duration`];
   assert.deepEqual(check(true, "phase"), wrongEffect);
   assert.deepEqual(check(true, unresolved, 1), wrongEffect);
+});
+
+test("target remainders address only incomplete target choices", () => {
+  const where = `ability:${VOLLEY} facts/stratagemTargetRemainders`;
+  const friendly = { count: 1, entity: "unit", side: "friendly" };
+  const enemy = { count: 1, entity: "unit", side: "enemy" };
+  const target = { oneOf: [friendly, { allOf: [{ ...friendly, more: true }, enemy] }] };
+  const entry = { alternative: 1, member: 0, scope: "selection-only" };
+  const check = (entries: unknown[]) => errors((_, recs) => {
+    data(recs, "ability", VOLLEY).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: { stratagem: { target, limit: "phase", when: { at: "phase", after: "enemy-selected-targets" } }, stratagemTargetRemainders: entries },
+    };
+  });
+  assert.deepEqual(check([entry]), []);
+  assert.ok(check([{ ...entry, member: 1 }]).includes(`${where}/0 must name a target with more: true`));
+  assert.ok(check([entry, { ...entry, scope: "can-affect-effects" }]).includes(`${where}/1 repeats a target address`));
+});
+
+test("a local grant identity identifies one ability across grant occurrences", () => {
+  const where = `ability:${OATH.id} facts/grantIdentities`;
+  const entry = { grant: 0, localId: "ember-cant" };
+  const check = (entries: unknown[], second = "Ember Cant") => errors((_, recs) => {
+    data(recs, "ability", OATH.id).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: {
+        grants: { abilities: [
+          { ability: "Ember Cant", to: "unit" },
+          { ability: "Stealth", core: { ability: "stealth" }, to: "unit" },
+          { ability: second, to: "bearer" },
+        ] },
+        grantIdentities: entries,
+      },
+    };
+  });
+  assert.deepEqual(check([entry]), []);
+  assert.ok(check([{ ...entry, grant: 1 }]).includes(`${where}/0 gives a local ID to an already identified ability`));
+  assert.ok(check([{ ...entry, grant: 3 }]).includes(`${where}/0 names no grant at abilities/3`));
+  assert.ok(check([entry, entry]).includes(`${where}/1 repeats grant abilities/0`));
+  assert.deepEqual(check([entry, { ...entry, grant: 2 }]), []);
+  assert.ok(check([entry, { ...entry, grant: 2 }], "Separate Cant").includes(`${where}/1 reuses a local ID for a different ability`));
+});
+
+test("a normalized grant can identify its counterpart without giving that unit the granting rule", () => {
+  const where = `ability:${OATH.id} facts/grantIdentities/0`;
+  const unit = { kind: "unit", id: "synthetic.ember-host.wardens" };
+  const check = (withUnit: boolean, counterpart?: string[]) => errors((identity, records) => {
+    if (withUnit) identity.entries.push({ ...unit, name: "Wardens" });
+    data(records, "ability", OATH.id).facts = {
+      format: "vs-data-facts", version: "1",
+      fields: {
+        grants: { normalized: { abilities: [{ ability: "Ember Cant", to: "unit", whileAttached: true, ...(counterpart ? { counterpart } : {}) }] } },
+        grantIdentities: [{ grant: 0, normalized: true, counterpartUnits: [unit] }],
+      },
+    };
+  });
+  assert.deepEqual(check(true, ["WARDENS"]), []);
+  assert.ok(check(false, ["WARDENS"]).includes(`${where} names unit:${unit.id}, which is not current in the identity release`));
+  assert.ok(check(true).includes(`${where} has no counterpart selector to resolve`));
+});
+
+test("a shared army rule needs referenced unit placements", () => {
+  const check = (count: number, kind = "army") => errors((id, recs) => {
+    data(recs, "ability", OATH.id).sharedBy = { kind };
+    const own = id.entries.find(({ kind, id }) => kind === OATH.kind && id === OATH.id)!;
+    for (const suffix of ["scouts", "wardens"].slice(0, count)) {
+      const ref = { kind: "unit", id: `synthetic.ember-host.${suffix}` };
+      id.entries.push({ ...ref, name: suffix });
+      own.references = [...(own.references ?? []), ref];
+    }
+  });
+  assert.deepEqual(check(2), []);
+  assert.ok(check(1).includes(`ability:${OATH.id} sharedBy needs two or more referenced units`));
+  assert.ok(check(2, "datasheet-group").includes(`ability:${OATH.id} sharedBy/datasheet-group does not match its rule type`));
 });
 
 test("attacker scope addresses one defensive Stratagem effect independently of duration", () => {

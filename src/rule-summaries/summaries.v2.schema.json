@@ -85,6 +85,12 @@
       "required": ["ruleType"],
       "properties": {
         "ruleType": { "enum": ["army-rule", "detachment-rule", "stratagem", "core-stratagem", "enhancement", "unit-ability", "core-ability", "weapon-ability"] },
+        "sharedBy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "enum": ["army", "datasheet-group"] } }
+        },
         "group": { "$ref": "#/$defs/text" },
         "detachment": { "type": "object", "$ref": "#/$defs/ref", "properties": { "kind": { "const": "detachment" } } },
         "wargear": {
@@ -143,6 +149,7 @@
       "type": "object",
       "properties": {
         "ruleType": { "enum": ["army-rule", "detachment-rule", "stratagem", "enhancement", "unit-ability"] },
+        "sharedBy": false,
         "wargear": false,
         "offers": false
       }
