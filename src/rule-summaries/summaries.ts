@@ -165,9 +165,10 @@ function metadataErrors(
       continue;
     }
     if (row.optionRef) {
+      const rule = key(row.optionRef.rule);
       const option = menuChoice(row.optionRef);
-      if (key(row.optionRef.rule) !== source || !option || !choice.option || !choiceLabels(option).includes(savedOptionKey(choice.option))) {
-        errors.push(`${path}/optionRef does not identify this rule's combat option`);
+      if ((rule !== source && !pickedMenus.has(rule)) || !option || !choice.option || !choiceLabels(option).includes(savedOptionKey(choice.option))) {
+        errors.push(`${path}/optionRef does not identify this combat option`);
       }
     }
     const effectIndexes = new Set<number>();

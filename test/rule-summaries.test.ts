@@ -1734,7 +1734,7 @@ test("option identity resolves against the menu while the old pick label still v
   }), []);
   refuses((_, menu) => {
     menu.combatMetadata = [{ reading: 0, choice: 0, optionRef: { rule: PICKED, id: "smoulder" } }];
-  }, "does not identify this rule's combat option");
+  }, "does not identify this combat option");
   refuses((_, menu) => {
     menu.combatMetadata = [{ reading: 0, choice: 100, optionRef: { rule: PICKED, id: "blaze" } }];
   }, "names a combat choice that does not exist");

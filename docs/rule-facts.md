@@ -397,7 +397,7 @@ Options a rule keeps active for a unit, with no pick, are `combat` effects that 
 
 **`combatMetadata`**: information about individual choices and effects in a record's `combat` block. `reading` and `choice` are zero-based indices into `combat.readings` and the reading's `choices`. If `branch` is `shown` or `fallback`, use the choices of that branch. Each choice address occurs at most once.
 
-- `optionRef` names that choice in its rule's `optionIdentity.choices`. It gives the `rule` reference and either a local `id` or an option `record` reference, as `optionIdentity.alert` does.
+- `optionRef` names that choice in the `optionIdentity.choices` of its rule or of a menu it picks from. It gives the `rule` reference and either a local `id` or an option `record` reference, as `optionIdentity.alert` does.
 - `effects` addresses the choice's effects by zero-based `index`, at most once per effect. Its `activatesOptions` identifies all options the effect activates, using the same reference shape as `optionRef`.
 - An effect's `duration` gives the endpoint of a defensive Stratagem effect. `end-of-phase` and `end-of-turn` refer to the current phase and turn. `end-of-attacks` refers to the triggering attacking unit finishing its attacks. `start-of-next-command-phase` means either player's next Command phase. `start-of-next-own-command-phase` and `start-of-next-own-turn` refer to the Stratagem user's next Command phase or turn. `end-of-battle` lasts for the rest of the battle. `one-attack` is limited to the specified attack. `{ "unresolved": "…" }` records a duration the source or the current vocabulary leaves open.
 
