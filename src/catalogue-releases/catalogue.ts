@@ -17,6 +17,7 @@ import pointsHistorySchema from "../points/history.v1.schema.json" with { type: 
 import pointsSchema from "../points/points.v1.schema.json" with { type: "json" };
 import factsSchema from "../rule-summaries/facts.v1.schema.json" with { type: "json" };
 import summariesSchema from "../rule-summaries/summaries.v2.schema.json" with { type: "json" };
+import { optionLinkCoverageErrors } from "../rule-summaries/summaries.ts";
 import { canonicalJson, checkReleaseFiles, releaseFiles, sha256, type ReleaseFiles } from "../releases/release.ts";
 import rosterSchema from "../roster-definitions/definitions.v1.schema.json" with { type: "json" };
 import rosterV2Schema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
@@ -179,6 +180,7 @@ export function buildCatalogueRelease(
   for (const name of included) {
     if (![...records.values()].some((r) => r.category === name)) errors.push(`records/${name}: an included category needs records`);
   }
+  errors.push(...optionLinkCoverageErrors([...records.values()].map(({ record }) => record)));
   for (const { record, sourceFile } of records.values()) {
     if (record.kind !== "mission-objective-setup") continue;
     if (!checkObjectiveSetup(record.data)) {
