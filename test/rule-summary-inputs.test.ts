@@ -195,6 +195,32 @@ for (const version of versions) {
     });
 }
 
+// Proposal validation runs these tests on the regenerated catalogue. Input checks in the converter
+// cannot catch a successfully written record that has lost one of these reviewed facts.
+const mfm17RuleFields = (file: string) =>
+  json(join(data, "mfm-1-7/rule-summaries/records/rules-reference", `${file}.json`)).data.facts.fields;
+
+test("MFM 1.7 Double-cross excludes VEHICLE from the second pick only", () => {
+  const { target } = mfm17RuleFields("ability.drukhari.kabalite-cartel.double-cross").stratagem;
+  assert.ok(!target.excludedKeywords?.includes("VEHICLE"), "the exclusion must not apply to both picks");
+  const excludesVehicle = (pick: { excludedKeywords?: string[] }) => pick.excludedKeywords?.includes("VEHICLE") ?? false;
+  assert.deepEqual(target.allOf?.map(excludesVehicle), [false, true]);
+});
+
+test("MFM 1.7 Mortal Thralls has a defender reading against shooting", () => {
+  const { combat } = mfm17RuleFields("ability.chaos-space-marines.chaos-cult.mortal-thralls");
+  const [{ reading }] = combat.trees[combat.contexts["stratagem-shooting.one.known"]];
+  assert.deepEqual(combat.readings[reading].roles, ["defender"]);
+});
+
+test("MFM 1.7 Scouts gives the Dedicated Transport and all-passengers condition", () => {
+  assert.deepEqual(mfm17RuleFields("core-rule.scouts").scoutsTransport, {
+    keyword: "DEDICATED TRANSPORT",
+    passengers: "every-model-has-scouts",
+    whollyWithin: "own-deployment-zone",
+  });
+});
+
 // For the Greater Good's conditions are a pairing the battle does not track: which unit is Guided, which enemy unit is
 // Spotted, and which Observer marked it. Its reading offers them as choices the player turns on, off by default, so a
 // reader calculates the rule rather than reporting it as not calculated (vs-data#382). Each choice adds the one before
