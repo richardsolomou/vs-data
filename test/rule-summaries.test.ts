@@ -1729,8 +1729,8 @@ test("building a catalogue requires one link for each cross-rule option label", 
   const renamed = buildWith();
   assert.equal(renamed.ok, false);
   if (!renamed.ok) assert.deepEqual(renamed.errors, [
-    `ability:${OATH.id} facts/optionIdentity/links/options: Blaze is unused for ability:${PICKED.id}`,
-    `ability:${OATH.id} facts/options/allowances/0: Flare needs exactly one optionIdentity link to ability:${PICKED.id} (found 0)`,
+    `option links: ability:${OATH.id} facts/optionIdentity/links/options: Blaze is unused for ability:${PICKED.id}`,
+    `option links: ability:${OATH.id} facts/options/allowances/0: Flare needs exactly one optionIdentity link to ability:${PICKED.id} (found 0)`,
   ]);
 });
 

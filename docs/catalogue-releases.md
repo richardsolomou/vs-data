@@ -144,13 +144,17 @@ If a selector gains or loses profile IDs since the previous release, add the exa
 
 Use the previous release's version for `since` and `weapon` or `excludedWeapons` for `field`. A review must match the complete change for that term. Every current term must still resolve. Old review entries can remain in the input for later builds. Verification of an existing archive still checks its integrity using the archive's published format.
 
+### Cross-rule option links
+
+A release build requires exactly one `optionIdentity` link for each cross-rule option label in a pick, extra use, selection override, restriction or bonus allowance. Each link must name a choice ID offered by its target rule. Unused links fail the build. Existing archives verify using their published format.
+
 ### Release lines
 
 A release follows the latest release of its own rules version, or of the rules version it replaces in play, so the history rules carry IDs forward. An earlier rules version published after a later one, to keep data saved under it resolvable, starts a line of its own with no previous release: it predates the later version's splits and retirements, so following that release would drop their IDs. IDs still name the same entity in every rules version that has it, and its catalogue revisions count from 1 within its own line.
 
 A retired line publishes no further releases; its published releases stay available and keep resolving. The Custodes codex line (`rules-custodes-11e-v*`) is retired: its data is folded into MFM 1.6, and v0.4.0 is its last release.
 
-MFM 1.7 is the active line. MFM 1.6 and the `current-rosters`, `legacy-marine-old`, `legacy-profiles`, `legacy-rosters`, `marine-2026-10-13`, `marine-main` and `marine-points-1013` lines are retired. CI checks the structure of their tracked inputs. The weapon-rule build checks apply to any new archive, and the archive verifier still checks published releases from retired lines.
+MFM 1.7 is the active line. MFM 1.6 and the `current-rosters`, `legacy-marine-old`, `legacy-profiles`, `legacy-rosters`, `marine-2026-10-13`, `marine-main` and `marine-points-1013` lines are retired. CI checks the structure of their tracked inputs. Weapon-rule and option-link checks apply when building a new archive. The archive verifier still checks published releases from retired lines.
 
 ### Release versions
 

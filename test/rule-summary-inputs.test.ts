@@ -192,7 +192,9 @@ for (const version of versions) {
   test(retired ? `the ${version} retired inputs pass structural checks` : `the ${version} rule summaries build as a catalogue release`, () => {
     const result = buildCatalogueRelease(summaries, options);
     if (result.ok) return;
-    const errors = retired ? result.errors.filter((error) => !error.startsWith("weapon rules: ")) : result.errors;
+    const errors = retired
+      ? result.errors.filter((error) => !error.startsWith("weapon rules: ") && !error.startsWith("option links: "))
+      : result.errors;
     if (errors.length) assert.fail(errors.slice(0, 20).join("\n"));
   });
 

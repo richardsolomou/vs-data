@@ -190,7 +190,6 @@ export function buildCatalogueRelease(
   for (const name of included) {
     if (![...records.values()].some((r) => r.category === name)) errors.push(`records/${name}: an included category needs records`);
   }
-  errors.push(...optionLinkCoverageErrors([...records.values()].map(({ record }) => record)));
   for (const { record, sourceFile } of records.values()) {
     if (record.kind !== "mission-objective-setup") continue;
     if (!checkObjectiveSetup(record.data)) {
@@ -390,13 +389,18 @@ export function buildCatalogueRelease(
     categories,
   };
   if (!checkManifest(manifest)) return { ok: false, errors: schemaErrors(MANIFEST, checkManifest.errors) };
-  const weaponRules = auditWeaponRules(identity, [...records.values()].map(({ record }) => record));
+  const releaseRecords = [...records.values()].map(({ record }) => record);
+  const weaponRules = auditWeaponRules(identity, releaseRecords);
   const previousWeaponRules = before && {
     release: before.manifest.release,
     audit: auditWeaponRules(before.identity, [...before.records.values()].map(({ path }) => JSON.parse(before.files.get(path)!))),
   };
   const weaponErrors = weaponRuleErrors(weaponRules, previousWeaponRules, (weaponMatches as AcceptedWeaponMatches | undefined)?.accepted);
-  if (weaponErrors.length > 0) return { ok: false, errors: weaponErrors.map((error) => `weapon rules: ${error}`).sort() };
+  const buildGuardErrors = [
+    ...weaponErrors.map((error) => `weapon rules: ${error}`),
+    ...optionLinkCoverageErrors(releaseRecords).map((error) => `option links: ${error}`),
+  ];
+  if (buildGuardErrors.length > 0) return { ok: false, errors: buildGuardErrors.sort() };
   files.set(MANIFEST, canonicalJson(manifest));
   return { ok: true, files: new Map([...files].sort(byPath)) };
 }
