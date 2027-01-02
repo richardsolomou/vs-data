@@ -33,14 +33,18 @@ if (command === "build" && (args.length === 3 || args.length === 4)) {
   if (previous && !previous.ok) fail(previous.errors.map((e) => `previous: ${e}`));
   // An official release line must compare against its predecessor. Skip the tag for the requested
   // version so the same checkout can still reproduce a release it already built.
-  const line = /^data\/([^/]+)\/rule-summaries$/.exec(inputPath.split(sep).join("/"))?.[1];
+  const sourcePath = inputPath.split(sep).join("/");
+  const line = /^data\/([^/]+)\/rule-summaries$/.exec(sourcePath)?.[1];
   if (line) {
     const prefix = `rules-${line}-v`;
     const tags = git("tag", "--merged", "HEAD", "--list", `${prefix}*`, "--sort=-version:refname").split("\n");
     const predecessor = tags.find((tag) => tag && tag !== `${prefix}${release}`);
     if (predecessor) {
       const manifest: Manifest | undefined = previous?.ok ? JSON.parse(previous.files.get("manifest.json")!) : undefined;
-      if (manifest?.release !== predecessor.slice(prefix.length) || manifest.commit !== git("rev-parse", `${predecessor}^{commit}`)) {
+      const { rulesVersion, revision }: Pick<Manifest, "rulesVersion" | "revision"> =
+        JSON.parse(git("show", `${predecessor}:${sourcePath}/identity.json`));
+      if (manifest?.release !== predecessor.slice(prefix.length) || manifest.commit !== git("rev-parse", `${predecessor}^{commit}`) ||
+        manifest.rulesVersion.edition !== rulesVersion.edition || manifest.rulesVersion.update !== rulesVersion.update || manifest.revision !== revision) {
         fail([`previous: supply the unpacked release for ${predecessor}`]);
       }
     } else if (!previous && !firstRelease) {

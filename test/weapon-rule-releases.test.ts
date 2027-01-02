@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { Ref } from "../src/catalogue-identity/resolve.ts";
 import { buildCatalogueRelease } from "../src/catalogue-releases/catalogue.ts";
-import type { ReleaseFiles } from "../src/releases/release.ts";
+import { writeRelease, type ReleaseFiles } from "../src/releases/release.ts";
 
 const source = { title: "Synthetic Iron Choir cards", page: "1" };
 const rulesVersion = { edition: "synthetic", update: "1.0" };
@@ -167,6 +167,7 @@ test("the release CLI requires the preceding tag's archive for a tracked release
   const first = run("build", input, previous, "1.0.0", "--first-release");
   assert.equal(first.status, 0, first.stderr);
   git("update-ref", "refs/tags/rules-synthetic-v1.0.0", "HEAD");
+  const taggedCommit = git("rev-parse", "HEAD").toString().trim();
   const identityPath = join(input, "identity.json");
   const identity = JSON.parse(readFileSync(identityPath, "utf8"));
   identity.revision++;
@@ -177,6 +178,11 @@ test("the release CLI requires the preceding tag's archive for a tracked release
   assert.equal(withoutPrevious.status, 1);
   assert.match(withoutPrevious.stderr, /supply the unpacked release for rules-synthetic-v1.0.0/);
   assert.equal(run("build", input, out, "1.1.0", "--first-release").status, 1);
+  const wrongPrevious = join(dir, "wrong-revision");
+  const wrong = buildCatalogueRelease(input, { release: "1.0.0", commit: taggedCommit });
+  if (!wrong.ok) assert.fail(wrong.errors.join("\n"));
+  writeRelease(wrongPrevious, wrong.files);
+  assert.match(run("build", input, out, "1.1.0", wrongPrevious).stderr, /supply the unpacked release for rules-synthetic-v1.0.0/);
   const next = run("build", input, out, "1.1.0", previous);
   assert.equal(next.status, 0, next.stderr);
 });
