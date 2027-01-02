@@ -227,6 +227,74 @@ type OptionsFacts = {
   restricts?: { rule: Ref; only: string[] }[];
 };
 
+function referencedOptions(options: OptionsFacts): [string, { rule: Ref }, string[], Parts?][] {
+  return [
+    ...(options.picks ?? []).map((p, i) => [`picks/${i}`, p, p.options ?? []] as [string, { rule: Ref }, string[]]),
+    ...(options.extraUses ?? []).map((u, i) => [`extraUses/${i}`, u, u.options ?? []] as [string, { rule: Ref }, string[]]),
+    ...(options.overrides ?? []).map((o, i) => [`overrides/${i}`, o, o.selection.starts ?? [], o.selection.parts] as [string, { rule: Ref }, string[], Parts?]),
+    ...(options.restricts ?? []).map((r, i) => [`restricts/${i}`, r, r.only] as [string, { rule: Ref }, string[]]),
+  ];
+}
+
+/** Before publishing, require each cross-rule option label to have one exact link to an existing option. */
+export function optionLinkCoverageErrors(records: Iterable<CatalogueRecord>): string[] {
+  const errors: string[] = [];
+  const fields = new Map<string, { options?: OptionsFacts; optionIdentity?: OptionIdentity }>();
+  const categories = new Map<string, string[]>();
+  for (const record of records) {
+    const data = record.data as SummaryData;
+    const facts = data.facts;
+    if (facts?.format !== "vs-data-facts" || (facts.fields?.options === undefined && facts.fields?.optionIdentity === undefined)) continue;
+    const at = key(record);
+    const check = checkFacts.get(factsShape(record.kind as SummaryKind, data))!;
+    if (!check(facts.fields)) {
+      errors.push(...(check.errors ?? []).map((e) => `${at} facts${e.instancePath} ${e.message}`));
+      continue;
+    }
+    const options = facts.fields.options as OptionsFacts | { unresolved: string } | undefined;
+    const usable = options && !("unresolved" in options) ? options : undefined;
+    const optionIdentity = facts.fields.optionIdentity as OptionIdentity | undefined;
+    fields.set(at, { options: usable, optionIdentity });
+    for (const category of usable?.offered ?? []) {
+      const offeredBy = categories.get(category);
+      if (offeredBy) offeredBy.push(at);
+      else categories.set(category, [at]);
+    }
+  }
+  for (const [source, { options, optionIdentity }] of fields) {
+    const links = (optionIdentity?.links ?? []).flatMap(({ rule, category, options }) =>
+      (options ?? []).map(({ label, ...option }) => ({ target: key(rule), category, label, id: optionKey(option) })),
+    );
+    const used = new Set<(typeof links)[number]>();
+    const check = (where: string, target: string, label: string, category?: string) => {
+      const matching = links.filter((link) => link.target === target && link.label === label && (category === undefined || link.category === category));
+      for (const link of matching) used.add(link);
+      if (matching.length !== 1) {
+        errors.push(`${source} facts/options/${where}: ${label} needs exactly one optionIdentity link to ${target} (found ${matching.length})`);
+      }
+    };
+    for (const [where, { rule }, labels, parts] of referencedOptions(options ?? {})) {
+      const target = key(rule);
+      for (const label of labels) check(where, target, label);
+      for (const [i, part] of (parts ?? []).entries())
+        for (const label of part.options) check(`${where}/selection/parts/${i}`, target, label);
+    }
+    for (const [i, { options: category, also }] of (options?.allowances ?? []).entries()) {
+      if (also === undefined) continue;
+      const menus = categories.get(category) ?? [];
+      if (!menus.length) errors.push(`${source} facts/options/allowances/${i}: no menu offers ${category} for ${also}`);
+      for (const target of menus) check(`allowances/${i}`, target, also, category);
+    }
+    for (const link of links) {
+      const where = `${source} facts/optionIdentity/links/options`;
+      if (!used.has(link)) errors.push(`${where}: ${link.label} is unused for ${link.target}`);
+      if (!fields.get(link.target)?.optionIdentity?.choices?.some((choice) => optionKey(choice) === link.id))
+        errors.push(`${where}: ${link.target} has no option ${link.id}`);
+    }
+  }
+  return errors;
+}
+
 /**
  * What a selection's parts get wrong about the options its rule offers: each part has its own name, and every option
  * is in exactly one part, so a reader can tell which part a pick belongs to.
@@ -782,13 +850,7 @@ export function validateSummaries(identityValue: unknown, records: CatalogueReco
         // that rule's options, and every option it names is one of them. A selection's starting options are the record's own.
         const options = facts.fields.options as OptionsFacts | { unresolved: string } | undefined;
         if (options && !("unresolved" in options)) {
-          const onRule: [string, { rule: Ref }, string[], Parts?][] = [
-            ...(options.picks ?? []).map((p, i) => [`picks/${i}`, p, p.options ?? []] as [string, { rule: Ref }, string[]]),
-            ...(options.extraUses ?? []).map((u, i) => [`extraUses/${i}`, u, u.options ?? []] as [string, { rule: Ref }, string[]]),
-            ...(options.overrides ?? []).map((o, i) => [`overrides/${i}`, o, o.selection.starts ?? [], o.selection.parts] as [string, { rule: Ref }, string[], Parts?]),
-            ...(options.restricts ?? []).map((r, i) => [`restricts/${i}`, r, r.only] as [string, { rule: Ref }, string[]]),
-          ];
-          for (const [member, { rule }, names, parts] of onRule) {
+          for (const [member, { rule }, names, parts] of referencedOptions(options)) {
             const where = `${at} facts/options/${member}/rule names ${key(rule)}`;
             const target = entries.get(key(rule));
             if (!target || target.retired) errors.push(`${where}, which is not current in the identity release`);

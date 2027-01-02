@@ -1697,6 +1697,43 @@ test("an allowance for a kind of option names exactly one way it widens it", () 
 });
 
 const PICKED = { kind: "ability", id: "synthetic.core.flare-up" };
+
+test("building a catalogue requires one link for each cross-rule option label", () => {
+  const dir = mkdtempSync(join(tmpdir(), "option-links-"));
+  test.after(() => rmSync(dir, { recursive: true, force: true }));
+  cpSync(fixtures, dir, { recursive: true });
+  const recordFile = (id: string) => join(dir, "records", "rules-reference", `ability.${id}.json`);
+  const source = JSON.parse(readFileSync(recordFile(OATH.id), "utf8"));
+  const menu = JSON.parse(readFileSync(recordFile(PICKED.id), "utf8"));
+  const link = { label: "Blaze", id: "blaze" };
+  menu.data.facts = {
+    format: "vs-data-facts", version: "1",
+    fields: { options: { offered: ["Flames"] }, optionIdentity: { choices: [link] } },
+  };
+  source.data.facts = {
+    format: "vs-data-facts", version: "1",
+    fields: {
+      options: { allowances: [{ options: "Flames", also: "Blaze" }] },
+      optionIdentity: { links: [{ rule: PICKED, category: "Flames", options: [link] }] },
+    },
+  };
+  writeFileSync(recordFile(PICKED.id), JSON.stringify(menu));
+  const buildWith = () => {
+    writeFileSync(recordFile(OATH.id), JSON.stringify(source));
+    return buildCatalogueRelease(dir, { release: "0.1.0", commit: "0".repeat(40) });
+  };
+  assert.equal(buildWith().ok, true);
+
+  const allowance = source.data.facts.fields.options.allowances[0];
+  allowance.also = "Flare";
+  const renamed = buildWith();
+  assert.equal(renamed.ok, false);
+  if (!renamed.ok) assert.deepEqual(renamed.errors, [
+    `option links: ability:${OATH.id} facts/optionIdentity/links/options: Blaze is unused for ability:${PICKED.id}`,
+    `option links: ability:${OATH.id} facts/options/allowances/0: Flare needs exactly one optionIdentity link to ability:${PICKED.id} (found 0)`,
+  ]);
+});
+
 // Smouldering Oath gives a unit its own pick of Flare Up's options, which Flare Up's combat choices name.
 function picksErrors(to: string, change: (identity: Release, records: CatalogueRecord[]) => void = () => {}) {
   return errors((id, recs) => {

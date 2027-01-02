@@ -17,6 +17,7 @@ import pointsHistorySchema from "../points/history.v1.schema.json" with { type: 
 import pointsSchema from "../points/points.v1.schema.json" with { type: "json" };
 import factsSchema from "../rule-summaries/facts.v1.schema.json" with { type: "json" };
 import summariesSchema from "../rule-summaries/summaries.v2.schema.json" with { type: "json" };
+import { optionLinkCoverageErrors } from "../rule-summaries/summaries.ts";
 import { canonicalJson, checkReleaseFiles, releaseFiles, sha256, type ReleaseFiles } from "../releases/release.ts";
 import rosterSchema from "../roster-definitions/definitions.v1.schema.json" with { type: "json" };
 import rosterV2Schema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
@@ -388,13 +389,18 @@ export function buildCatalogueRelease(
     categories,
   };
   if (!checkManifest(manifest)) return { ok: false, errors: schemaErrors(MANIFEST, checkManifest.errors) };
-  const weaponRules = auditWeaponRules(identity, [...records.values()].map(({ record }) => record));
+  const releaseRecords = [...records.values()].map(({ record }) => record);
+  const weaponRules = auditWeaponRules(identity, releaseRecords);
   const previousWeaponRules = before && {
     release: before.manifest.release,
     audit: auditWeaponRules(before.identity, [...before.records.values()].map(({ path }) => JSON.parse(before.files.get(path)!))),
   };
   const weaponErrors = weaponRuleErrors(weaponRules, previousWeaponRules, (weaponMatches as AcceptedWeaponMatches | undefined)?.accepted);
-  if (weaponErrors.length > 0) return { ok: false, errors: weaponErrors.map((error) => `weapon rules: ${error}`).sort() };
+  const buildGuardErrors = [
+    ...weaponErrors.map((error) => `weapon rules: ${error}`),
+    ...optionLinkCoverageErrors(releaseRecords).map((error) => `option links: ${error}`),
+  ];
+  if (buildGuardErrors.length > 0) return { ok: false, errors: buildGuardErrors.sort() };
   files.set(MANIFEST, canonicalJson(manifest));
   return { ok: true, files: new Map([...files].sort(byPath)) };
 }
