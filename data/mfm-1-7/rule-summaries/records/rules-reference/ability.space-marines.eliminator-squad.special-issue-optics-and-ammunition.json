@@ -64,7 +64,38 @@
               "default": 0,
               "roles": [
                 "attacker"
-              ]
+              ],
+              "shown": {
+                "choices": [
+                  {
+                    "option": "Ignores Cover",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": [
+                      {
+                        "role": "attacker",
+                        "attacks": [
+                          "ranged"
+                        ],
+                        "weaponAbility": "IGNORES COVER"
+                      }
+                    ]
+                  },
+                  {
+                    "option": "Increase detection range",
+                    "conditions": [
+                      {
+                        "kind": "option"
+                      }
+                    ],
+                    "effects": []
+                  }
+                ],
+                "default": 0
+              }
             }
           ],
           "trees": [
@@ -103,8 +134,64 @@
             "army.one.unknown": 0,
             "army.many.known": 0,
             "army.many.unknown": 0
+          },
+          "optionSummaries": {
+            "Ignores Cover": "The unit’s ranged attacks get **[IGNORES COVER]**.",
+            "Increase detection range": "Pick an enemy unit up to 24\" from this unit. It gets +6\" detection range until the Eliminators finish shooting."
           }
         },
+        "optionIdentity": {
+          "choices": [
+            {
+              "label": "Ignores Cover",
+              "id": "ignores-cover",
+              "aliases": [
+                "Option 1"
+              ]
+            },
+            {
+              "label": "Increase detection range",
+              "id": "increase-detection-range"
+            }
+          ]
+        },
+        "combatMetadata": [
+          {
+            "reading": 0,
+            "choice": 0,
+            "optionRef": {
+              "rule": {
+                "kind": "ability",
+                "id": "space-marines.eliminator-squad.special-issue-optics-and-ammunition"
+              },
+              "id": "ignores-cover"
+            }
+          },
+          {
+            "reading": 0,
+            "branch": "shown",
+            "choice": 0,
+            "optionRef": {
+              "rule": {
+                "kind": "ability",
+                "id": "space-marines.eliminator-squad.special-issue-optics-and-ammunition"
+              },
+              "id": "ignores-cover"
+            }
+          },
+          {
+            "reading": 0,
+            "branch": "shown",
+            "choice": 1,
+            "optionRef": {
+              "rule": {
+                "kind": "ability",
+                "id": "space-marines.eliminator-squad.special-issue-optics-and-ammunition"
+              },
+              "id": "increase-detection-range"
+            }
+          }
+        ],
         "references": [
           {
             "kind": "core-rule",
