@@ -15,6 +15,12 @@ const takes = (fields: object, check = ability) => assert.ok(check(fields), `${J
 const refuses = (fields: object, check = ability) => assert.ok(!check(fields), JSON.stringify(fields));
 
 const COMMAND = { phase: "command", turn: "own" };
+
+test("a reminder can record an open Command window or a unit's selection to move", () => {
+  takes({ reminder: { events: [{ at: "during-command-phase", turn: "own" }] } });
+  takes({ reminder: { events: [{ at: "unit-selected-to-move", turn: "own" }] } });
+  refuses({ reminder: { events: [{ at: "during-command-phase" }] } });
+});
 test("a CP gain follows a Stratagem's use or a kill, by a named subject, on a roll", () => {
   takes({ cpGain: { event: "stratagem-target", subject: "unit", roll: { min: 5, bonus: 1 } } });
   takes({ cpGain: { event: "stratagem-target", subject: "friendly", withinInches: 6, recipientKeywords: ["T'AU EMPIRE"], roll: { min: 5 } } });
