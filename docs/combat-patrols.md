@@ -59,4 +59,4 @@ Several of these army rules leave out a value the app shows only as a picture, s
 
 `patrolRuleErrors` checks the rules a patrol names against the release: each has a record, of a `ruleType` that belongs there, and with `rules` given, each Enhancement and Stratagem listed has exactly one. [`validateSummaries`](rule-summaries.md#validation) checks each `patrol-rule` as it does an `ability`.
 
-A release build runs both on every `combat-patrol` record, and refuses one whose identity entry does not reference its Detachment, its rules and each `weapon-ability` its `keywordRules` name, or whose Detachment has no record. It also refuses an Enhancement whose `id` is no current `patrol-rule` entry of its name, and a `patrol-rule` no patrol names.
+A release build runs both on every `combat-patrol` record, and checks each weapon mechanic against its keyword position. It refuses a patrol whose identity entry omits its Detachment, its rules or a `weapon-ability` named by `keywordRules` or `mechanics`. It also refuses a missing Detachment record, an Enhancement without a current `patrol-rule` entry of its name and a `patrol-rule` no patrol names.
