@@ -15,6 +15,7 @@ A release is built from one tracked directory:
 | `records/<category>/<name>.json` | One record for an entry of an included category. |
 | `localisation/<language>.json` | Optional [localised names](localisation.md) in one language, for entries of the identity and the force dispositions of its mission packs. |
 | `dropped-choices.json` | Optional [accepted drops](#dropped-choices) of roster option choices, left out of the artifact. |
+| `changed-weapon-matches.json` | Optional [reviewed changes](#weapon-rule-matches) to named weapon selectors, left out of the artifact. |
 | `README.md` | Optional review notes, left out of the artifact. |
 
 Each identity kind belongs to exactly one category. An included category holds records in this repository. A retained category holds no records and gives a `revision` for each source, such as a commit or an archive version.
@@ -116,11 +117,40 @@ To accept a drop, name it in the input's `dropped-choices.json`:
 
 `option` is the ID the previous release gave the option, even if it is retired now. `since` is that release's version, and an entry counts only for a build that follows it. Such a build fails when the entry names a choice it does not drop, which includes an unknown option or choice ID, so remove an entry once its choice is restored. Entries for other releases can stay as the record of what was accepted. A build without a previous release compares nothing and ignores every entry.
 
+### Weapon rule matches
+
+The build checks included and excluded weapon names in `combat` effects against eligible weapon profiles. A name must match the whole name of a profile as printed, including its mode qualifier where present, or its linked wargear name. The check normalises case, typography and the printed mode marker. It uses the rule's unit or detachment scope, recorded target and bearer restrictions, attack phase and attached reach. The check also covers effects that a consumer cannot calculate.
+
+The build checks weapon keyword grants, removals and predicates. Supa-Hazardous and Psychic Assassin are explicitly unsupported by the combat calculator. Other unknown keywords fail the build.
+
+If a selector gains or loses profile IDs since the previous release, add the exact change to `changed-weapon-matches.json` in the input directory. This example records one new match.
+
+```json
+{
+  "formatVersion": 1,
+  "accepted": [
+    {
+      "since": "1.2.0",
+      "rule": "ability:synthetic.lance-drill",
+      "field": "weapon",
+      "term": "Aether Lance",
+      "added": ["synthetic.retinue.burst"],
+      "removed": [],
+      "reason": "The Retinue's new weapon is an Aether Lance."
+    }
+  ]
+}
+```
+
+Use the previous release's version for `since` and `weapon` or `excludedWeapons` for `field`. A review must match the complete change for that term. Every current term must still resolve. Old review entries can remain in the input for later builds. Verification of an existing archive still checks its integrity using the archive's published format.
+
 ### Release lines
 
 A release follows the latest release of its own rules version, or of the rules version it replaces in play, so the history rules carry IDs forward. An earlier rules version published after a later one, to keep data saved under it resolvable, starts a line of its own with no previous release: it predates the later version's splits and retirements, so following that release would drop their IDs. IDs still name the same entity in every rules version that has it, and its catalogue revisions count from 1 within its own line.
 
 A retired line publishes no further releases; its published releases stay available and keep resolving. The Custodes codex line (`rules-custodes-11e-v*`) is retired: its data is folded into MFM 1.6, and v0.4.0 is its last release.
+
+MFM 1.7 is the active line. MFM 1.6 and the `current-rosters`, `legacy-marine-old`, `legacy-profiles`, `legacy-rosters`, `marine-2026-10-13`, `marine-main` and `marine-points-1013` lines are retired. CI checks the structure of their tracked inputs. The weapon-rule build checks apply to any new archive, and the archive verifier still checks published releases from retired lines.
 
 ### Release versions
 
@@ -147,10 +177,10 @@ The `vs-data` code package's MAJOR is that MAJOR, and it reads only releases on 
 Build from a clean checkout with every input tracked at the release commit:
 
 ```sh
-node src/catalogue-releases/cli.ts build <input-dir> <out-dir> <release> [<previous-release-dir>]
+node src/catalogue-releases/cli.ts build <input-dir> <out-dir> <release> [<previous-release-dir> | --first-release]
 ```
 
-It verifies the unpacked previous release first, writes the new release to `<out-dir>`, which must not exist yet, and writes the archive to `<out-dir>.tar`.
+Fetch the release tags before building. For a tracked release line, pass the unpacked archive of the preceding tag or `--first-release` when the line has no predecessor. The command verifies the previous archive, writes the new release to `<out-dir>`, which must not exist yet, and writes the archive to `<out-dir>.tar`.
 
 ```sh
 node src/catalogue-releases/cli.ts verify <release-dir>
