@@ -23,10 +23,12 @@ import rosterSchema from "../roster-definitions/definitions.v1.schema.json" with
 import rosterV2Schema from "../roster-definitions/definitions.v2.schema.json" with { type: "json" };
 import terrainSchema from "../terrain/terrain.v1.schema.json" with { type: "json" };
 import categoriesSchema from "./categories.v1.schema.json" with { type: "json" };
+import changedWeaponMatchesSchema from "./changed-weapon-matches.v1.schema.json" with { type: "json" };
 import definitionsSchema from "./definitions.v1.schema.json" with { type: "json" };
 import droppedChoicesSchema from "./dropped-choices.v1.schema.json" with { type: "json" };
 import manifestSchema from "./manifest.v1.schema.json" with { type: "json" };
 import recordSchema from "./record.v1.schema.json" with { type: "json" };
+import { auditWeaponRules, weaponRuleErrors, type AcceptedWeaponMatches } from "./weapon-rules.ts";
 
 // Mirrors the schemas in this directory, which are the contract consumers rely on.
 export type Source = { title: string; page?: string; url?: string; pageUrl?: string; revision?: string };
@@ -74,6 +76,7 @@ export type Build = { ok: true; files: ReleaseFiles } | { ok: false; errors: str
 const MANIFEST = "manifest.json";
 const IDENTITY = "identity.json";
 const DROPPED_CHOICES = "dropped-choices.json";
+const CHANGED_WEAPON_MATCHES = "changed-weapon-matches.json";
 const SCHEMAS = new Map<string, object>([
   ["schema/catalogue-identity/release.v1.schema.json", identitySchema],
   ["schema/catalogue-releases/definitions.v1.schema.json", definitionsSchema],
@@ -96,6 +99,7 @@ const SCHEMAS = new Map<string, object>([
 const ajv = new Ajv2020({ allErrors: true }).addSchema(definitionsSchema);
 const checkCategories = ajv.compile<Categories>(categoriesSchema);
 const checkDroppedChoices = ajv.compile<DroppedChoices>(droppedChoicesSchema);
+const checkChangedWeaponMatches = ajv.compile<AcceptedWeaponMatches>(changedWeaponMatchesSchema);
 const checkRecord = ajv.compile<CatalogueRecord>(recordSchema);
 const checkManifest = ajv.compile<Manifest>(manifestSchema);
 const checkObjectiveSetup = ajv.compile<{ layouts: Record<string, unknown> }>(objectiveSetupSchema);
@@ -119,7 +123,7 @@ export function buildCatalogueRelease(
   const errors: string[] = [];
   const top = sortedDir(dir);
   for (const entry of top) {
-    const allowed = entry.isFile() ? ["README.md", IDENTITY, "categories.json", DROPPED_CHOICES] : entry.isDirectory() ? ["records", "localisation"] : [];
+    const allowed = entry.isFile() ? ["README.md", IDENTITY, "categories.json", DROPPED_CHOICES, CHANGED_WEAPON_MATCHES] : entry.isDirectory() ? ["records", "localisation"] : [];
     if (!allowed.includes(entry.name)) errors.push(`${entry.name}: not a catalogue input`);
   }
 
@@ -130,6 +134,12 @@ export function buildCatalogueRelease(
   if (!categoriesOk) errors.push(...schemaErrors("categories.json", checkCategories.errors));
   const droppedValue = top.some((e) => e.name === DROPPED_CHOICES) ? readJson(join(dir, DROPPED_CHOICES), DROPPED_CHOICES, errors) : undefined;
   if (droppedValue !== undefined && !checkDroppedChoices(droppedValue)) errors.push(...schemaErrors(DROPPED_CHOICES, checkDroppedChoices.errors));
+  const weaponMatches = top.some((e) => e.name === CHANGED_WEAPON_MATCHES)
+    ? readJson(join(dir, CHANGED_WEAPON_MATCHES), CHANGED_WEAPON_MATCHES, errors)
+    : undefined;
+  if (weaponMatches !== undefined && !checkChangedWeaponMatches(weaponMatches)) {
+    errors.push(...schemaErrors(CHANGED_WEAPON_MATCHES, checkChangedWeaponMatches.errors));
+  }
   if (errors.length > 0 || !identityResult.ok || !categoriesOk) return { ok: false, errors: errors.sort() };
   const identity = identityResult.release;
   const entryByKey = new Map(identity.entries.map((entry) => [key(entry), entry]));
@@ -380,6 +390,13 @@ export function buildCatalogueRelease(
     categories,
   };
   if (!checkManifest(manifest)) return { ok: false, errors: schemaErrors(MANIFEST, checkManifest.errors) };
+  const weaponRules = auditWeaponRules(identity, [...records.values()].map(({ record }) => record));
+  const previousWeaponRules = before && {
+    release: before.manifest.release,
+    audit: auditWeaponRules(before.identity, [...before.records.values()].map(({ path }) => JSON.parse(before.files.get(path)!))),
+  };
+  const weaponErrors = weaponRuleErrors(weaponRules, previousWeaponRules, (weaponMatches as AcceptedWeaponMatches | undefined)?.accepted);
+  if (weaponErrors.length > 0) return { ok: false, errors: weaponErrors.map((error) => `weapon rules: ${error}`).sort() };
   files.set(MANIFEST, canonicalJson(manifest));
   return { ok: true, files: new Map([...files].sort(byPath)) };
 }
