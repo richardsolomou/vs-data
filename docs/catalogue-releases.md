@@ -150,6 +150,8 @@ A release follows the latest release of its own rules version, or of the rules v
 
 A retired line publishes no further releases; its published releases stay available and keep resolving. The Custodes codex line (`rules-custodes-11e-v*`) is retired: its data is folded into MFM 1.6, and v0.4.0 is its last release.
 
+MFM 1.7 is the active line. MFM 1.6 and the `current-rosters`, `legacy-marine-old`, `legacy-profiles`, `legacy-rosters`, `marine-2026-10-13`, `marine-main` and `marine-points-1013` lines are retired. CI checks the structure of their tracked inputs. The weapon-rule build checks apply to any new archive, and the archive verifier still checks published releases from retired lines.
+
 ### Release versions
 
 Each release is tagged `rules-<line>-vMAJOR.MINOR.PATCH`, and its manifest's `release` is the same `MAJOR.MINOR.PATCH`. The version compares a release with the previous release on its line:

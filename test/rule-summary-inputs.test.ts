@@ -22,7 +22,7 @@ const options = { release: "0.0.0", commit: "0".repeat(40) };
 // a version's categories.json adds to them is validated, and fails until the summary format registers it.
 const SUMMARY_CATEGORIES = ["rules-reference", "mission-rules"];
 const versions = readdirSync(data).filter((v) => existsSync(join(data, v, "rule-summaries", "identity.json")));
-// Preserve the structural build checks on retired input snapshots. Every new line still gets the release checks.
+// The retired lines in docs/catalogue-releases.md keep their structural checks. New lines get the full release checks.
 const retiredVersions = new Set([
   "current-rosters", "custodes-11e", "legacy-marine-old", "legacy-profiles", "legacy-rosters",
   "marine-2026-10-13", "marine-main", "marine-points-1013", "mfm-1-6",
@@ -188,10 +188,11 @@ for (const version of versions) {
     for (const result of results) if (!result.ok) assert.fail(result.errors.slice(0, 20).join("\n"));
   });
 
-  test(`the ${version} rule summaries build as a catalogue release`, () => {
+  const retired = retiredVersions.has(version);
+  test(retired ? `the ${version} retired inputs pass structural checks` : `the ${version} rule summaries build as a catalogue release`, () => {
     const result = buildCatalogueRelease(summaries, options);
     if (result.ok) return;
-    const errors = retiredVersions.has(version) ? result.errors.filter((error) => !error.startsWith("weapon rules: ")) : result.errors;
+    const errors = retired ? result.errors.filter((error) => !error.startsWith("weapon rules: ")) : result.errors;
     if (errors.length) assert.fail(errors.slice(0, 20).join("\n"));
   });
 
